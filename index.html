@@ -264,6 +264,8 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
   border:1px solid color-mix(in srgb,var(--go) 40%,transparent);
   background:color-mix(in srgb,var(--go) 7%,transparent);}
 .ydstat[hidden]{display:none;}
+.ydstat[onclick]{cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.ydstat[onclick]:active{filter:brightness(1.25);}
 .ydstat>.ydlogo{flex:none;width:24px;height:24px;display:block;}
 .ydstat>svg{flex:none;width:23px;height:23px;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
 .ydstat .ydw b{font-family:'Marcellus',serif;font-size:16px;font-weight:400;}
@@ -4149,7 +4151,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
          everything set apart at the bottom. A tile could carry none of that. -->
     <div class="set-card">
     <div class="set-sec">Your data</div>
-    <div class="ydstat" id="ydAuto" hidden>
+    <div class="ydstat" id="ydAuto" onclick="ydTile(event,this)" hidden>
       <svg viewBox="0 0 20 20"><path d="M16 10a6 6 0 1 1-2.2-4.6"/><path d="M16.2 3.6v3h-3"/></svg>
       <span class="ydw"><b>Automatic backup</b><span id="ydAutoSt"></span></span>
       <button class="sfx-tog" id="ydAutoTog" onclick="autoBkToggle()">ON</button>
@@ -4157,7 +4159,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <!-- The app's own history (v5.285). Always here, on the web as well as the phone, because it
          writes to the app's own storage and needs nothing from the device. No switch: it is the
          same promise the scrap heap makes about a deleted workout, kept about every day. -->
-    <div class="ydstat" id="ydVault">
+    <div class="ydstat" id="ydVault" onclick="ydTile(event,this)">
       <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.6"/><path d="M10 6.1v3.9l2.7 1.7"/></svg>
       <span class="ydw"><b>Its own history</b><span id="ydVaultSt"></span></span>
       <button class="sfx-tog" onclick="openVault()">OPEN</button>
@@ -4165,7 +4167,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <!-- The copy that is NOT on this phone (v5.286). Hidden entirely until a Google client id
          exists and the platform can actually sign in, because a switch that cannot work is
          worse than no switch. -->
-    <div class="ydstat" id="ydDrive" hidden>
+    <div class="ydstat" id="ydDrive" onclick="ydTile(event,this)" hidden>
       <img class="ydlogo" alt="Google Drive" width="24" height="24" src="data:image/png;base64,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">
       <span class="ydw"><b>A backup in your Drive</b><span id="ydDriveSt"></span></span>
       <button class="sfx-tog" id="ydDriveTog" onclick="driveToggle()">OFF</button>
@@ -8535,7 +8537,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.333';
+var APPV='v5.334';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -16311,6 +16313,14 @@ function driveToggle(){
     return;
   }
   driveStart();
+}
+// The whole tile is the control (owner, v5.334): the small ON, OFF or OPEN is the indicator, and
+// a tap anywhere on the tile does what that button does. A tap on the button itself is left
+// to the button so it never fires twice.
+function ydTile(e,el){
+  var b=el.querySelector('button.sfx-tog');
+  if(!b||(e&&e.target&&e.target.closest&&e.target.closest('button')))return;
+  b.click();
 }
 function driveOffNow(revoke){
   var tok=(DRV.tok&&Date.now()<DRV.exp)?DRV.tok:'';
