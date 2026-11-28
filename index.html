@@ -4157,7 +4157,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
          writes to the app's own storage and needs nothing from the device. No switch: it is the
          same promise the scrap heap makes about a deleted workout, kept about every day. -->
     <div class="ydstat" id="ydVault">
-      <svg viewBox="0 0 20 20"><path d="M4 10a6 6 0 1 0 6-6"/><path d="M4 6.6v3.4h3.4"/><path d="M10 7v3.3l2.4 1.5"/></svg>
+      <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.6"/><path d="M10 6.1v3.9l2.7 1.7"/></svg>
       <span class="ydw"><b>Its own history</b><span id="ydVaultSt"></span></span>
       <button class="sfx-tog" onclick="openVault()">OPEN</button>
     </div>
@@ -8534,7 +8534,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.330';
+var APPV='v5.331';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
