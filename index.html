@@ -264,6 +264,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
   border:1px solid color-mix(in srgb,var(--go) 40%,transparent);
   background:color-mix(in srgb,var(--go) 7%,transparent);}
 .ydstat[hidden]{display:none;}
+.ydstat>.ydlogo{flex:none;width:24px;height:24px;display:block;}
 .ydstat>svg{flex:none;width:23px;height:23px;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
 .ydstat .ydw b{font-family:'Marcellus',serif;font-size:16px;font-weight:400;}
 .ydstat .ydw span{color:var(--txt2);}
@@ -4165,7 +4166,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
          exists and the platform can actually sign in, because a switch that cannot work is
          worse than no switch. -->
     <div class="ydstat" id="ydDrive" hidden>
-      <svg viewBox="-6 -8 99.3 94" aria-label="Google Drive" style="stroke:none"><path style="fill:#0066da;stroke:none" d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z"/><path style="fill:#00ac47;stroke:none" d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z"/><path style="fill:#ea4335;stroke:none" d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z"/><path style="fill:#00832d;stroke:none" d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z"/><path style="fill:#2684fc;stroke:none" d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z"/><path style="fill:#ffba00;stroke:none" d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z"/></svg>
+      <img class="ydlogo" alt="Google Drive" width="24" height="24" src="data:image/png;base64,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">
       <span class="ydw"><b>A backup in your Drive</b><span id="ydDriveSt"></span></span>
       <button class="sfx-tog" id="ydDriveTog" onclick="driveToggle()">OFF</button>
     </div>
@@ -8534,7 +8535,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.332';
+var APPV='v5.333';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -16303,14 +16304,33 @@ async function drivePush(interactive,quiet){
 function driveToggle(){
   if(!driveAvail())return;
   if(driveOn()){
-    try{
-      localStorage.setItem('arc_drive','0');
-    }catch(e){}
-    DRV.tok=null;DRV.exp=0;
-    driveDraw();
+    // Off is a question since v5.333 (owner): PAUSE keeps Google's permission so ON is one tap
+    // again, DISCONNECT also withdraws it. Neither touches the file already in the Drive.
+    ask('Pause stops sending. Disconnect also withdraws Forge’s permission with Google. Either way your backup stays in your Drive until you delete it there.',
+      function(){driveOffNow(false);},'Turn Drive backup off?','PAUSE',null,{label:'DISCONNECT',fn:function(){driveOffNow(true);}});
     return;
   }
   driveStart();
+}
+function driveOffNow(revoke){
+  var tok=(DRV.tok&&Date.now()<DRV.exp)?DRV.tok:'';
+  try{localStorage.setItem('arc_drive','0');}catch(e){}
+  DRV.tok=null;DRV.exp=0;
+  driveDraw();
+  if(!revoke)return;
+  // Google's revoke endpoint takes any live token and withdraws the whole grant. Silent only:
+  // a sign in window to sign somebody out would be absurd. Play Services caches tokens, so the
+  // revoked one is named as dead and the next ask clears it (same door the 401 retry uses).
+  var bad=function(){mkNote('Drive backup is off, but Google did not confirm the disconnect. You can remove Forge under Third party access in your Google Account.','Not disconnected');};
+  (tok?Promise.resolve(tok):driveToken(false)).then(function(t){
+    if(!t)throw new Error('no token');
+    return fetch('https://oauth2.googleapis.com/revoke?token='+encodeURIComponent(t),
+      {method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'}}).then(function(r){
+        DRV.dead=t;DRV.tok=null;DRV.exp=0;
+        if(!r||!r.ok)throw new Error('revoke '+(r&&r.status));
+        mkNote('Forge no longer has permission to your Drive. Turning the backup on again will ask you to approve it.','Disconnected');
+      });
+  }).catch(function(){DRV.tok=null;DRV.exp=0;bad();});
 }
 // Turning it on signs in FIRST and only writes the switch once a real copy has landed, so the
 // row can never read ON over an account that was never granted.
