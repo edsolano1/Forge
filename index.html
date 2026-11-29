@@ -8572,7 +8572,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.341';
+var APPV='v5.342';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -10686,7 +10686,7 @@ function carryCard(id){
   var done=carryDone(id);
   return '<div class="card carry'+(done?' sealed':'')+'" data-carry="'+id+'" style="--c:'+dayC(id)+'" onclick="carryTap(\''+id+'\')">'+
     '<div class="card-top"><span class="card-name">'+esc(w.name.replace('Optional: ',''))+'</span>'+
-      '<span class="card-r">'+(done?'<span class="pill pill-done">'+TXT('done')+'</span>':'<span class="pill pill-bonus">Last week</span>')+'<span class="cardgap"></span></span></div></div>';
+      '<span class="card-r">'+(done?'<span class="pill pill-done">'+TXT('done')+'</span><span class="cardgap"></span>':'<span class="pill pill-bonus">Last week</span>'+CARDGRIP)+'</span></div></div>';
 }
 function bonusOn(dk){
   if(twoOff())return [];                       // the other week's board is a plan, not a record
@@ -22086,7 +22086,7 @@ function cardBind(){
     hd.addEventListener('pointerdown',function(ev){
       var el=hd.parentNode&&hd.parentNode.parentNode?hd.parentNode.parentNode.parentNode:null;
       if(!el||!el.getAttribute)return;
-      if(!el.getAttribute('data-base')&&!el.getAttribute('data-extra'))return;
+      if(!el.getAttribute('data-base')&&!el.getAttribute('data-extra')&&!el.getAttribute('data-carry'))return;
       // The card underneath carries both a tap-to-open and a hold-for-menu. Neither may fire
       // from a grab on the grip, so the event stops here.
       ev.preventDefault();ev.stopPropagation();
@@ -22150,7 +22150,10 @@ function cardGrab(el,sx,sy){
   closeOvl('savedOvl');
 }
 function cardStart(el,sx,sy){
-  var id=el.getAttribute('data-base')||el.getAttribute('data-extra');
+  var id=el.getAttribute('data-base')||el.getAttribute('data-extra')||el.getAttribute('data-carry');
+  // Last week's copy (v5.342) is not in DB.days: it moves its own entry in DB.carry, and the same
+  // workout may stand on its planned day too, so where it leaves from is read off the board.
+  var carry=!!el.getAttribute('data-carry');
   // Any day can move, in progress or finished. Moving used to RENAME which weekday a workout was,
   // and a running session was anchored to that name; days are containers now, so the session
   // belongs to the workout and travels with it.
@@ -22167,7 +22170,8 @@ function cardStart(el,sx,sy){
   // Out of the flow, so the slot alone represents where it will land.
   el.style.position='fixed';el.style.left=r.left+'px';el.style.top=r.top+'px';
   el.style.width=r.width+'px';el.style.margin='0';
-  CDRAG={el:el,id:id,slot:slot,from:dayKeyOf(id),src:null,h:Math.round(r.height),
+  var db0=carry&&el.closest?el.closest('.daybox'):null;
+  CDRAG={el:el,id:id,carry:carry,slot:slot,from:carry?(db0?db0.getAttribute('data-day'):null):dayKeyOf(id),src:null,h:Math.round(r.height),
          mb:slot.style.marginBottom,ghost:null,
          dx:sx-r.left,dy:sy-r.top,cx:sx,cy:sy,cx0:sx,cy0:sy,mv:false,zone:null};
   // The day it is leaving keeps the height it has right now, so the board under the finger does
@@ -22211,9 +22215,10 @@ function cardApply(){
   d.zone=z;
   if(!z)return;
   // Same day means no new occupant, so the cap does not apply to reordering within one.
+  if(d.carry&&z.bank){d.zone=null;return;}
   var here=(z.key&&z.key===d.from);
   var count=z.bank?(DB.extra||[]).length:((DB.days[z.key]||[]).length);
-  var full=!here&&(z.bank?count>=BANK_MAX:count>=DAY_MAX);
+  var full=!d.carry&&!here&&(z.bank?count>=BANK_MAX:count>=DAY_MAX);
   z.el.classList.toggle('dropfull',full);
   z.el.classList.toggle('dropok',!full);
   if(full)return;
@@ -22283,7 +22288,7 @@ function cardEnd(){
     var kids=[].slice.call(box.children);
     for(var i=0;i<kids.length;i++){
       if(kids[i]===d.slot)break;
-      if(kids[i].classList&&kids[i].classList.contains('card'))idx++;
+      if(kids[i].getAttribute&&(kids[i].getAttribute('data-base')||kids[i].getAttribute('data-extra')))idx++;
     }
   }
   [].forEach.call(document.querySelectorAll('.dropok,.dropfull'),function(x){x.classList.remove('dropok','dropfull');});
@@ -22299,6 +22304,13 @@ function cardEnd(){
   // dropped it into the page as a full width duplicate at the bottom, which is what it did on
   // the first run of this. renderHome redraws the real one from the data, so bin this one.
   if(d.orphan&&d.el.parentNode===document.body)document.body.removeChild(d.el);
+  if(d.carry){
+    if(d.mv&&key&&key!==d.from&&DB.carry&&DB.carry.ws===weekStartTs()){
+      (DB.carry.items||[]).forEach(function(x){if(x.id===d.id)x.dk=key;});
+      saveDB();try{sfxLog();}catch(e){}
+    }
+    renderHome();return;
+  }
   if(d.mv&&(key||bank)){
     var here=(key&&key===d.from);
     if(bank){
