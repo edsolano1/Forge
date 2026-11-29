@@ -2566,7 +2566,8 @@ body.forge .inp::placeholder{color:#7a5c46;}
 .pk-kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px;}
 .pk-kind{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px 11px;border:1px solid #2a1810;border-radius:12px;background:#0e0806;cursor:pointer;color:var(--txt2);
   box-shadow:inset 0 1px 0 rgba(255,190,130,.12),inset 0 -1px 0 rgba(0,0,0,.5);}
-.pk-kind .pk-ic{width:58px;height:58px;display:block;}
+.pk-kind .pk-ic{width:72px;height:72px;display:block;}
+.pk-kind .pk-ic canvas{width:100%;height:100%;display:block;}
 .pk-kind .pk-ic svg{width:100%;height:100%;display:block;overflow:visible;}
 .pk-kind b{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.12em;text-transform:uppercase;}
 .pk-kind:not(.on) .pk-ic{opacity:.55;}
@@ -8572,7 +8573,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.342';
+var APPV='v5.343';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -21661,7 +21662,7 @@ function openPump(){
   document.getElementById('pumpOvl').classList.add('on');
 }
 function pumpDraw(){
-  var K=[['upper','Upper',WZ.pump[0]],['lower','Lower',WZ.pump[1]],['full','Full body',WZ.pump[2]]];
+  var K=[['upper','Upper'],['lower','Lower'],['full','Full body']].map(function(k){return k.concat('<canvas width="144" height="144" data-pk="'+k[0]+'"></canvas>');});
   var U=pumpUnlock();
   document.getElementById('pkKinds').innerHTML=K.map(function(k){
     var st=U[k[0]];
@@ -21672,10 +21673,61 @@ function pumpDraw(){
       '<s>'+st.have+' of '+st.need+'</s></button>';
     return '<button class="pk-kind'+(PK.kind===k[0]?' on':'')+'" onclick="PK.kind=\''+k[0]+'\';pumpDraw();sfxTick&&sfxTick()"><span class="pk-ic">'+k[2]+'</span><b>'+k[1]+'</b></button>';
   }).join('');
+  try{pkPaint();}catch(e){}
   var T=[['gym','Gym'],['db','Dumbbells'],['none','Nothing']];
   document.getElementById('pkKits').innerHTML=T.map(function(t){
     return '<button class="pk-kit'+(PK.kit===t[0]?' on':'')+'" onclick="PK.kit=\''+t[0]+'\';pumpDraw();sfxTick&&sfxTick()">'+t[1]+'</button>';
   }).join('');
+}
+// Pump Day's three kinds wear the lifter (v5.343, owner picked B of three): the old stick figures
+// were the last of their kind in the app. An overhead press, a goblet squat and a deadlift, the same
+// ideas the stick figures drew, with the muscles at work lit as they are everywhere else. The kind
+// that is picked plays its lift; the others hold the middle of the rep, and all three hold still
+// when motion is off. A lift is drawn once into sixteen cropped frames, then only replayed.
+var PKFIG={upper:'dbohp',lower:'goblet',full:'dead'},PKF={},PKT=0;
+function pkFrames(id){
+  if(PKF[id])return PKF[id];
+  var L=FIGLIB.LIFTS[id];if(!L)return null;
+  var F=FIGLIB.FIG,span=swSpan(L),raw=[],x0=480,y0=480,x1=0,y1=0;
+  for(var i=0;i<16;i++){
+    var c=document.createElement('canvas');c.width=c.height=480;
+    var x=c.getContext('2d'),r=L.pose(FIGLIB.kOf(L,span*i/16));
+    F.draw(x,L.views[0],r.p,r.gear,L.lit,L.cx[0],L.ground,F.zoomOf(L,L.views[0]));x.setTransform(1,0,0,1,0,0);
+    // cropped to the lifter over the whole rep, so he fills the tile and does not drift in it
+    var d=x.getImageData(0,0,480,480).data;
+    for(var yy=0;yy<480;yy+=3)for(var xx=0;xx<480;xx+=3)if(d[(yy*480+xx)*4+3]>20){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy;}
+    raw.push(c);
+  }
+  if(x1<x0)return null;
+  var sz=Math.max(x1-x0,y1-y0)*1.08+8,cx=(x0+x1)/2,cy=(y0+y1)/2;
+  var fr=raw.map(function(c){var o=document.createElement('canvas');o.width=o.height=144;o.getContext('2d').drawImage(c,cx-sz/2,cy-sz/2,sz,sz,0,0,144,144);return o;});
+  return PKF[id]={fr:fr,ms:Math.max(40,Math.round(span/16))};
+}
+function pkShow(cv,img){var x=cv.getContext('2d');x.clearRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);}
+function pkPaint(){
+  clearInterval(PKT);PKT=0;
+  var cvs=[].slice.call(document.querySelectorAll('#pkKinds canvas[data-pk]'));
+  // the picked one first, so the tile being looked at is never the one still waiting
+  cvs.sort(function(a,b){return (b.getAttribute('data-pk')===PK.kind)-(a.getAttribute('data-pk')===PK.kind);});
+  var go=function(i){
+    if(i>=cvs.length){pkPlay();return;}
+    var cv=cvs[i],fx=null;try{fx=pkFrames(PKFIG[cv.getAttribute('data-pk')]);}catch(e){}
+    if(fx)pkShow(cv,fx.fr[8]);
+    if(PKF[PKFIG[(cvs[i+1]||cv).getAttribute('data-pk')]])go(i+1);else setTimeout(function(){go(i+1);},0);
+  };
+  go(0);
+}
+function pkPlay(){
+  if(FIGSTILL||MOTION==='off')return;
+  var cv=document.querySelector('#pkKinds .pk-kind.on canvas[data-pk]');if(!cv)return;
+  var fx=PKF[PKFIG[cv.getAttribute('data-pk')]];if(!fx)return;
+  var n=8;clearInterval(PKT);
+  PKT=setInterval(function(){
+    var o=document.getElementById('pumpOvl');
+    if(!o||!o.classList.contains('on')||!document.body.contains(cv)){clearInterval(PKT);PKT=0;return;}
+    if(document.hidden)return;
+    n=(n+1)%fx.fr.length;pkShow(cv,fx.fr[n]);
+  },fx.ms);
 }
 function pumpGo(){
   DB.pumpNow={kind:PK.kind,kit:PK.kit};
