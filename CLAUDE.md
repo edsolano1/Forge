@@ -1257,3 +1257,13 @@ writes through — `mkTouch()`, debounced 500ms. There is no "unsaved" state in 
    Choosing by muscle is legitimate — it just belongs to somebody building a workout
    deliberately, which is the BUILDER, where the muscle filter lives (`MKFILT`, `mkFiltHit`,
    builder-only, no path from `ez*`). Keep that separation when adding to either.
+
+## Changed by the owner, 28 Nov 2026 (v5.338)
+These replace older rules above where they disagree.
+- Nothing is locked. A workout finished this week says COMPLETE (no padlock) and a tap opens the workout itself with the logged sets ticked (`reopenW`). This replaces the v5.330 rule that a finished card opens Workouts finished, and the v5.112 per card Unlock, which is now "Do it again" (`unsealOne`).
+- Same day, more sets join the same saved entry. On a later day the first set asks once ("This workout is complete") and new sets are saved as a new entry dated today with `extra:1`, not `sealed`. Extra entries never count toward level ups (`lastFor`, `lastForSlot`, `attemptsFor` skip them) or toward the week, and the original entry is never rewritten.
+- Logging the last set brings up the "That was your last set" sheet (`#lastOvl`). A rest still counting when the last set lands is stopped.
+- Idle chime: 5 minutes after the rest ends with no set logged, the rest alert plays once, "Still there? Your workout is open." (notification id 8802, tag `arcanum-idle`). It re-arms only on the next logged set.
+- Level ups show evidence (Target, You did, Next) with LEVEL UP or NOT YET per exercise, or LEVEL UP ALL. NOT YET records `DB.upSkip`; the old "Not this time" question (`skipLevelSoft` / `skipLevelHard`) and tap a number to edit a raise are gone.
+- How to do it is the i button on the open exercise card, not a row in the three dot menu (v5.336).
+- Full colour icons are swapped in at run time from the `FCI` table (v5.335); Settings, Preferences, Icons switches Colour or Classic. The classic drawings stay in the source.

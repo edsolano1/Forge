@@ -900,6 +900,7 @@ body:has(#make.on) .card-day::after,body:has(#make.on) .dayglow::before,body:has
 .sheet p{font-size:13px;color:var(--txt3);margin-bottom:16px;line-height:1.55;}
 .sheet textarea{width:100%;min-height:230px;background:var(--bg);border:1px solid var(--line);border-radius:11px;color:var(--txt2);font-family:var(--mono);font-size:13px;padding:13px;line-height:1.65;resize:vertical;}
 .sheet-btns{display:flex;gap:8px;margin-top:16px;}
+.last-no{margin-top:8px;padding:12px 4px 2px;text-align:center;font-size:14px;color:var(--txt3);cursor:pointer;}
 /* Centred both ways. The row stretches every button to match the tallest, so as soon as one of
    them wrapped to two lines - JUST TODAY, ADD PERMANENTLY - the single-line CANCEL beside it kept its
    text up at the top of a box that had grown underneath it. */
@@ -2696,6 +2697,21 @@ html.mo-off .fin-lvl::after{animation:none;display:none;}
 .lvl-hint{margin-top:10px;text-align:center;font-size:13px;color:var(--txt3);line-height:1.4;}
 .lvl-skip{margin-top:10px;text-align:center;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--txt2);cursor:pointer;padding:11px;border:1px solid #4a2c1c;border-radius:12px;}
 .lvl-skip:hover{color:var(--txt);border-color:#8a5433;}
+/* Level ups you can judge: the count line, then one card per exercise with its evidence. */
+.lvl-ask{position:relative;margin:26px 2px 0;text-align:center;}
+.lvl-ask b{display:block;font-family:'Marcellus',serif;font-weight:400;font-size:21px;color:#fff6e6;line-height:1.2;}
+.lvl-ask span{display:block;margin-top:7px;font-size:13px;color:var(--txt2);line-height:1.4;}
+.lvl-card{border:1px solid #4a2c1c;border-radius:12px;padding:11px 12px 12px;background:#130c09;margin-bottom:9px;}
+#lvlList{max-height:calc(var(--usablevh) * .56);}
+.lvl-card:last-child{margin-bottom:0;}
+.lvl-card .lvl-n{display:block;font-size:16px;margin-bottom:4px;overflow-wrap:anywhere;}
+.lvl-ev{font-size:13px;color:var(--txt2);line-height:1.45;overflow-wrap:anywhere;}
+.lvl-ev.nx{color:var(--gold);}
+.lvl-ev.up{color:#7fe0a8;}
+.lvl-card .sheet-btns{margin-top:10px;}
+.lvl-card .sheet-btns .btn{flex:1;min-width:0;}
+body.forge .lvl-card .sheet-btns .btn.on-up{border-color:#3d6a35;color:#7fe0a8;background:rgba(127,224,168,.1);}
+body.forge .lvl-card .sheet-btns .btn.on-no{border-color:#a0521c;color:var(--gold);background:rgba(255,138,31,.08);}
 #lvlOvl.busy .lvl-foot,#lvlOvl.busy .lvl-row{pointer-events:none;}
 html.mo-off .lvl-rays,html.mo-off .lvl-beam,html.mo-off .lvl-row.lit .lvl-num{animation:none;}
 html.mo-off .lvl-row{opacity:1;transform:none;transition:none;}
@@ -3948,6 +3964,22 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
   </div>
 </div>
 
+<!-- The last set sheet (x1). Comes up on its own when a logged set completes the workout, so
+     Finish does not have to be scrolled for. Every button calls what the session already has. -->
+<div class="ovl" id="lastOvl">
+  <div class="sheet" style="max-width:400px">
+    <h3>That was your last set</h3>
+    <div class="sheet-btns">
+      <div class="btn btn-prime" onclick="lastDo('fin')">FINISH WORKOUT</div>
+    </div>
+    <div class="sheet-btns" style="margin-top:8px">
+      <div class="btn" onclick="lastDo('note')">ADD A NOTE</div>
+      <div class="btn" onclick="lastDo('add')">ADD ONE MORE EXERCISE</div>
+    </div>
+    <div class="last-no" onclick="lastDo()">Not yet</div>
+  </div>
+</div>
+
 <div class="ovl" id="askOvl">
   <div class="sheet" style="max-width:400px">
     <!-- A question that came off a decorated sheet can wear that sheet's banner, so it reads as
@@ -3978,17 +4010,17 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 
 <div class="ovl" id="lvlOvl">
   <div class="sheet lvl-s" style="max-width:440px">
-    <!-- The ledger of gains (v5.147): the mark, the count, then a plate per lift with its own
-         RAISE. The foot raises whatever is left. CANCEL is gone; back and tapping outside do that. -->
-    <!-- The banner (v5.149, owner picked S): a beam of light with LEVEL UP on it, rays behind, the lifts
-         landing one at a time beneath with their numbers counting up. One button. -->
+    <!-- Level ups you can judge: with more than one ready the sheet first says how many and offers
+         LEVEL UP ALL or LET ME LOOK; the list is a card per exercise (target, what you did, what it
+         goes to) answered one at a time. One ready: its card straight away. Back and tapping
+         outside record nothing. -->
     <i class="lvl-glow"></i><i class="lvl-rays"></i>
     <div class="lvl-beam"><b>Level up</b><small id="lvlTitle"></small></div>
+    <div class="lvl-ask" id="lvlAsk"><b id="lvlCount"></b><span>You hit every set and every rep on these.</span></div>
     <div id="lvlList" class="lvl-list"></div>
-    <div class="lvl-foot">
-      <div class="btn btn-go lvl-go" id="lvlGo" onclick="applyLevel()">RAISE ALL</div>
-      <div class="lvl-hint" id="lvlHint">Tap an exercise to raise just that one. Tap its number to change it first.</div>
-      <div class="lvl-skip" id="lvlSkipRow" onclick="skipLevel()">Not this time</div>
+    <div class="lvl-foot" id="lvlFootRow">
+      <div class="btn btn-go lvl-go" id="lvlGo" onclick="applyLevel()">LEVEL UP ALL</div>
+      <div class="lvl-skip" id="lvlLook" onclick="lvlLook()">LET ME LOOK</div>
     </div>
   </div>
 </div>
@@ -5217,11 +5249,11 @@ var THEMES_ON=0;
 var ONE_THEME='forge';
 var GENERIC=1;
 var GEN_TXT={
-  done:      'Locked in',
+  done:      'Complete',
   unsealBtn: 'Unlock the week',
   unsealMsg: 'Every locked day opens again so you can run it again. Nothing is deleted. All of it stays in your history.',
   unsealTtl: 'Unlock the week?',
-  unsealYes: 'UNLOCK',
+  unsealYes: 'GO ROUND AGAIN',
   sealTtl1:  'Close out the open session?',
   sealTtlN:  'Close out the open sessions?',
   sealYes:   'CLOSE OUT & CONTINUE',
@@ -8540,7 +8572,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.337';
+var APPV='v5.338';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -8766,7 +8798,7 @@ function exOfKey(L,k){
 // the day ran it twice. "Last" means what you did last time, not what one block of it did.
 function lastFor(exId){
   for(var i=DB.logs.length-1;i>=0;i--){
-    var L=DB.logs[i];if(!L.entries)continue;
+    var L=DB.logs[i];if(!L.entries||L.extra)continue;   // extra sets are no "last time" (x3)
     var sets=[];
     for(var k in L.entries){
       if(exOfKey(L,k)===exId&&L.entries[k].length)sets=sets.concat(L.entries[k]);
@@ -8784,7 +8816,7 @@ function lastForSlot(exId,slot){
   var s=String(slot||''),rep=s.indexOf('~')>=0;
   if(!rep)slot=null;
   for(var i=DB.logs.length-1;i>=0;i--){
-    var L=DB.logs[i];if(!L.entries)continue;
+    var L=DB.logs[i];if(!L.entries||L.extra)continue;   // extra sets neither earn nor cancel a raise (x3)
     var sets=[];
     for(var k in L.entries){
       if(rep?(k!==s):(k.indexOf('~')>=0))continue;
@@ -9545,7 +9577,7 @@ function levelPlan(wk,showAll){
 function attemptsFor(exId,sinceMs){
   var n=0,ns=0,best=null,last=0,inv=!!invEx(exId);
   (DB.logs||[]).forEach(function(L){
-    if(!L.entries)return;
+    if(!L.entries||L.extra)return;
     var got=false;
     for(var k in L.entries){
       if(exOfKey(L,k)!==exId)continue;
@@ -9714,141 +9746,114 @@ var LVLWK=null,LVLALL=false;
 // lift has not been logged since. There is nothing left on the card to tap, so this is how the
 // card's hold menu knows to offer a way back to them (v5.218).
 function lvlHidden(wk){try{return levelPlan(wk,true).length>levelPlan(wk).length;}catch(e){return false;}}
-// What the chip's inline editor is actually editing, read off the target's shape:
-// a zero-weight line edits reps, a timed line edits seconds, anything else the weight.
-function lvlKind(t){return /^0x\d+$/.test(t)?'r':/sec$/.test(t)?'s':'w';}
-// The plan the sheet shows is CACHED, because the sheet lets you correct it. applyLevel
-// used to recompute levelPlan on confirm; with editable offers that would silently discard
-// every adjustment made in the sheet. The cache is rebuilt every time the sheet opens.
-var LVLPLAN=null,LVLED=null,LVLEDV=0;
+// Level ups the owner can judge for himself. The plan is cached while the sheet is open so the
+// answers given on the cards (p.pick) are the ones DONE applies.
+//   LVLMODE 'ask'  : more than one ready. How many, LEVEL UP ALL or LET ME LOOK.
+//           'list' : a card per exercise, each answered LEVEL UP or NOT YET, then DONE.
+//           'one'  : a single exercise. Its card, and either button answers and closes.
+var LVLPLAN=null,LVLMODE='';
 function openLevel(wk,showAll){
-  LVLWK=wk;LVLED=null;LVLALL=!!showAll;
+  LVLWK=wk;LVLALL=!!showAll;
   LVLPLAN=levelPlan(wk,LVLALL);
   var plan=LVLPLAN,W1=W[wk];
-  plan.forEach(function(p){p.done=false;});
+  plan.forEach(function(p){p.done=false;p.pick='';});
   document.getElementById('lvlTitle').textContent=plan.length?(W1?W1.name.replace('Optional: ',''):''):'Nothing to raise yet';
-  var go=document.getElementById('lvlGo');
-  go.style.display=plan.length?'':'none';
-  document.getElementById('lvlSkipRow').style.display=plan.length?'':'none';
-  document.getElementById('lvlHint').style.display=plan.length?'':'none';
-  lvlFoot();
-  LVLLANDED=false;
+  LVLMODE=plan.length>1?'ask':(plan.length?'one':'');
   lvlRender();
+  document.getElementById('lvlList').scrollTop=0;
   document.getElementById('lvlOvl').classList.add('on');
-  lvlLand();
 }
-// three identical sets read as one line with a count, not the same numbers three times.
-// `at` is where the group's run of lines starts, so an edit can write back to the plan.
-function lvlGroups(p){
+// One target line in plain words: "8 at 160 lb", "12 reps", "30 sec".
+function lvlLine(s){
+  var t=parseTarget(s);
+  if(t.type==='wr')return t.w===0?(t.r+(t.r===1?' rep':' reps')):(t.r+' at '+fmtW(t.w)+' '+wUnitName());
+  if(t.unit)return t.r+' '+t.unit;
+  return String(s).trim();
+}
+// The targets it was judged against: "4 sets of 8 at 160 lb". Sets that differ are listed in order.
+function lvlTarget(p){
   var g=[];
+  p.from.forEach(function(f){
+    var x=lvlLine(f),last=g[g.length-1];
+    if(last&&last.x===x)last.n++;else g.push({x:x,n:1});
+  });
+  return g.map(function(q){return q.n+(q.n===1?' set of ':' sets of ')+q.x;}).join(', ');
+}
+// What was done in the session that earned it, set by set, read through lastForSlot (the same
+// log isReady judged). A weight that was not the target's is said: "8 at 165".
+function lvlDid(p){
+  var L=lastForSlot(p.id,p.slot),units={},out=[];
+  if(!L)return '';
+  // sets with different target weights: say every weight, so each number can be matched to its set
+  var w0=parseTarget(p.from[0]).w,mixed=p.from.some(function(f){return parseTarget(f).w!==w0;});
   p.from.forEach(function(f,i){
-    var last=g[g.length-1];
-    if(last&&last.f===f&&last.t===p.to[i])last.n++;
-    else g.push({f:f,t:p.to[i],n:1,at:i});
+    var t=parseTarget(f),s=L.sets[i];if(!s)return;
+    var x=String(s.r);
+    if(typeof s.w==='number'&&s.w>0&&(mixed||fmtW(s.w)!==fmtW(t.w||0)))x+=' at '+fmtW(s.w);
+    units[t.type==='wr'?'':(t.unit||'')]=1;
+    out.push(x);
   });
-  return g;
+  var u=Object.keys(units);
+  return out.join(', ')+((u.length===1&&u[0])?' '+u[0]:'');
 }
-// One line per lift: the name, the new number large and white-hot, the gain in green. The row
-// itself raises that lift; the number edits it. A raised row keeps its number and wears the mark.
-function lvlDelta(f,t){
-  var k=lvlKind(t),a=parseTarget(f),b=parseTarget(t);
-  if(k==='r'){var dr=(b.r||0)-(a.r||0);return dr?((dr>0?'+':'')+dr):'';}
-  if(k==='s'){var ds=(b.r||0)-(a.r||0);return ds?((ds>0?'+':'')+ds):'';}
-  var dw=dspW(b.w||0)-dspW(a.w||0);dw=Math.round(dw*100)/100;
-  return dw?((dw>0?'+':'')+dw):'';
-}
-function lvlUnit(t){var k=lvlKind(t);return k==='r'?'reps':k==='s'?'sec':wUnitName();}
-function lvlVal(t){var k=lvlKind(t),p=parseTarget(t);return k==='w'?dspW(p.w||0):(p.r||0);}
-var LVLLANDED=false;
-function lvlRender(){
-  var plan=LVLPLAN||[];
-  document.getElementById('lvlList').innerHTML=plan.map(function(p,pi){
-    var gs=lvlGroups(p);
-    var nums=gs.map(function(x,gi){
-      if(LVLED&&LVLED.pi===pi&&LVLED.gi===gi){
-        var k=lvlKind(x.t),t0=parseTarget(x.t);
-        var v0=k==='w'?fmtW(t0.w):t0.r;
-        var em=k==='w'?wUnitName():k==='r'?'reps':'sec';
-        return '<span class="mk-sr open" onclick="event.stopPropagation()"><input class="mk-num sm" type="number" inputmode="decimal" step="'+(k==='w'?'0.5':'1')+'" value="'+v0+'" oninput="lvlEditVal(this.value)"><em>'+em+'</em>'+
-               '<button class="mk-rest-ok" onclick="lvlEditOK()">OK</button></span>';
-      }
-      var from=lvlVal(x.f),to=lvlVal(x.t);
-      return '<span class="lvl-num'+(p.done?'':' up')+'" data-from="'+from+'" data-to="'+to+'"'+(p.done?'':' onclick="event.stopPropagation();lvlEdit('+pi+','+gi+')" title="Tap to set a different number"')+'>'+
-        (gs.length>1?'<em class="lvl-gn">'+x.n+'\u00d7</em>':'')+'<b class="lvl-cnt">'+(LVLLANDED||p.done?to:from)+'</b><small>'+lvlUnit(x.t)+'</small></span>';
-    }).join('');
-    var d=lvlDelta(gs[0].f,gs[0].t);
-    return '<div class="lvl-row'+(p.done?' done':'')+(LVLLANDED?' landed':'')+'" style="--i:'+pi+'" data-pi="'+pi+'" onclick="raiseOne('+pi+')">'+
-      '<span class="lvl-n">'+esc(p.name)+'</span>'+
-      '<span class="lvl-nums">'+nums+'</span>'+
-      '<span class="lvl-gain'+(p.est?' approx':'')+'">'+(p.done?'<i class="lvl-ok">\u2713</i>':(d?d+(p.est?'<small>approx</small>':''):''))+'</span>'+
-      '</div>';
-  }).join('');
-  lvlFoot();
-}
-// The landing: rows arrive one after another, each number counting up from the old to the new
-// with a tick as it starts and a flash of light as it lands. Off motion: everything is simply there.
-var LVLTIMERS=[];
-function lvlLand(){
-  LVLTIMERS.forEach(clearTimeout);LVLTIMERS=[];
-  var rows=document.querySelectorAll('#lvlList .lvl-row');
-  if(MOTION==='off'||!rows.length){LVLLANDED=true;[].forEach.call(rows,function(r){r.classList.add('landed');[].forEach.call(r.querySelectorAll('.lvl-cnt'),function(b){b.textContent=b.parentNode.getAttribute('data-to');});});return;}
-  [].forEach.call(rows,function(r,i){
-    var t=setTimeout(function(){
-      r.classList.add('landed');
-      try{sfxTick&&sfxTick();}catch(e){}
-      [].forEach.call(r.querySelectorAll('.lvl-num'),function(n){
-        var b=n.querySelector('.lvl-cnt'),a=parseFloat(n.getAttribute('data-from'))||0,z=parseFloat(n.getAttribute('data-to'))||0;
-        var t0=performance.now(),dur=620;
-        var step=function(now){var k=Math.min(1,(now-t0)/dur);k=1-Math.pow(1-k,3);var v=a+(z-a)*k;
-          b.textContent=(Math.round(v*2)/2)%1?(Math.round(v*2)/2).toFixed(1):Math.round(v);
-          if(k<1)requestAnimationFrame(step);else{b.textContent=z%1?z:z;r.classList.add('lit');try{sfxLog&&sfxLog();}catch(e){}}};
-        requestAnimationFrame(step);
-      });
-      if(i===rows.length-1)LVLLANDED=true;
-    },520+i*420);
-    LVLTIMERS.push(t);
+// Where a set of targets stands, as one short phrase: "165 lb", "14 reps", "35 sec". Sets that
+// differ are listed in order.
+function lvlWhere(lines){
+  var v=[],u=[];
+  lines.forEach(function(s){
+    var t=parseTarget(s);
+    if(t.type==='wr'){if(t.w===0){v.push(String(t.r));u.push('reps');}else{v.push(fmtW(t.w));u.push(wUnitName());}}
+    else if(t.unit){v.push(String(t.r));u.push(t.unit);}
+    else{v.push(String(s).trim());u.push('');}
   });
+  var sameU=u.every(function(x){return x===u[0];}),sameV=v.every(function(x){return x===v[0];});
+  if(sameU)return (sameV?v[0]:v.join(', '))+(u[0]?' '+((u[0]==='reps'&&sameV&&v[0]==='1')?'rep':u[0]):'');
+  return v.map(function(x,i){return x+(u[i]?' '+u[i]:'');}).join(', ');
 }
-// The foot button says what is left to do.
-function lvlFoot(){
-  var plan=LVLPLAN||[],go=document.getElementById('lvlGo'),sk=document.getElementById('lvlSkipRow'),h=document.getElementById('lvlHint');
-  if(!go)return;
-  var left=plan.filter(function(p){return !p.done;}).length;
-  go.textContent=left===0?'DONE':(left===plan.length?'RAISE ALL':'RAISE THE REST');
-  if(sk)sk.style.display=(plan.length&&left)?'':'none';
-  if(h)h.style.display=(plan.length&&left)?'':'none';
-}
-function lvlEdit(pi,gi){
-  if(LVLBUSY)return;
-  var p=LVLPLAN&&LVLPLAN[pi];if(!p)return;
-  LVLED={pi:pi,gi:gi,typed:false};
-  // v5.182: start from the number the box shows (kg, reps or seconds), never the raw pounds. It used
-  // to seed with the target's weight, so OK without typing wrote 1 rep, 1 sec, or a kg weight x2.2.
-  LVLEDV=lvlVal(lvlGroups(p)[gi].t);
-  lvlRender();
-}
-function lvlEditVal(v){LVLEDV=parseFloat(v)||0;if(LVLED)LVLED.typed=true;}
-function lvlEditOK(){
-  var p=LVLPLAN&&LVLED?LVLPLAN[LVLED.pi]:null;
-  if(p&&!LVLED.typed)p=null;   // opened and closed without typing: nothing changes, not even by rounding
-  if(p){
-    var g=lvlGroups(p)[LVLED.gi],kind=lvlKind(g.t);
-    var v=Math.max(0,LVLEDV);
-    for(var i=g.at;i<g.at+g.n;i++){
-      if(kind==='r')p.to[i]='0x'+Math.max(1,Math.round(v));
-      else if(kind==='s')p.to[i]=Math.max(1,Math.round(v))+' sec';
-      else{
-        // typed in the display unit, stored in pounds - converted exactly once
-        var lb=Math.round(inW(v)*100)/100;
-        p.to[i]=String(lb%1?lb:lb)+'x'+String(p.to[i]).split('x')[1];
-      }
-    }
-    // a hand-set number is the truth about the machine; the estimate mark comes off
-    p.est=false;
+function lvlCard(p,pi){
+  var body;
+  if(p.pick==='up')body='<div class="lvl-ev up">Goes to '+esc(lvlWhere(p.to))+'</div>';
+  else if(p.pick==='no')body='<div class="lvl-ev">Stays at '+esc(lvlWhere(p.from))+'</div>';
+  else{
+    var did=lvlDid(p);
+    body='<div class="lvl-ev">Target: '+esc(lvlTarget(p))+'</div>'+
+         (did?'<div class="lvl-ev">You did: '+esc(did)+'</div>':'')+
+         '<div class="lvl-ev nx">Next: '+esc(lvlWhere(p.to))+'</div>';
   }
-  LVLED=null;lvlRender();
+  return '<div class="lvl-card" data-pi="'+pi+'">'+
+    '<span class="lvl-n">'+esc(p.name)+'</span>'+body+
+    '<div class="sheet-btns">'+
+      '<div class="btn'+(p.pick==='up'?' on-up':'')+'" onclick="lvlPick('+pi+',\'up\')">LEVEL UP</div>'+
+      '<div class="btn'+(p.pick==='no'?' on-no':'')+'" onclick="lvlPick('+pi+',\'no\')">NOT YET</div>'+
+    '</div></div>';
 }
-var LVLBUSY=false,LVLT=null;
+function lvlRender(){
+  var plan=LVLPLAN||[],n=plan.length,m=LVLMODE;
+  var ask=document.getElementById('lvlAsk'),list=document.getElementById('lvlList');
+  var go=document.getElementById('lvlGo'),look=document.getElementById('lvlLook');
+  ask.style.display=m==='ask'?'':'none';
+  document.getElementById('lvlCount').textContent=n+(n===1?' level up ready':' level ups ready');
+  var cards=(m==='list'||m==='one');
+  list.style.display=cards?'':'none';
+  list.innerHTML=cards?plan.map(lvlCard).join(''):'';
+  document.getElementById('lvlFootRow').style.display=(m==='ask'||m==='list')?'':'none';
+  go.textContent=m==='ask'?'LEVEL UP ALL':'DONE';
+  look.style.display=m==='ask'?'':'none';
+}
+function lvlLook(){
+  LVLMODE='list';lvlRender();
+  document.getElementById('lvlList').scrollTop=0;
+}
+// An answer on a card. In the list it only marks the card and can be changed until DONE; a
+// single exercise has nothing else to wait for, so its answer is carried out there and then.
+function lvlPick(pi,v){
+  var p=LVLPLAN&&LVLPLAN[pi];if(!p)return;
+  if(LVLMODE==='one'){lvlFinish(v==='up'?[p]:[],v==='up'?[]:[p]);return;}
+  p.pick=v;
+  var list=document.getElementById('lvlList'),st=list.scrollTop;
+  lvlRender();
+  list.scrollTop=st;
+}
 // The write, shared by RAISE on a plate and by the foot button. Lands in THIS workout's own rows,
 // one day's copy, nobody else's; a lift with no row to carry it falls back to the global table.
 function lvlWrite(items){
@@ -9876,75 +9881,22 @@ function lvlWrite(items){
   });
   saveDB();
 }
-// Strike the given plates: the old number drains, the spark crosses, the new number charges, then
-// the write lands and the sheet redraws with those plates marked Raised.
-function lvlStrike(items,after){
-  if(LVLBUSY||!items.length)return;
-  if(LVLED)lvlEditOK();
-  LVLBUSY=true;
-  document.getElementById('lvlOvl').classList.add('busy');
-  var last=0,n=0;
-  items.forEach(function(p){
-    var r=document.querySelector('#lvlList .lvl-row[data-pi="'+LVLPLAN.indexOf(p)+'"]');if(!r)return;
-    var d=n*0.11;n++;
-    r.style.setProperty('--sd',d+'s');
-    r.classList.add('xfer');
-    last=d;
-  });
-  sfxIgnite();
-  var wait=MOTION==='off'?0:(last+0.7)*1000;
-  LVLT=setTimeout(function(){
-    LVLT=null;LVLBUSY=false;
-    document.getElementById('lvlOvl').classList.remove('busy');
-    lvlWrite(items);
-    after();
-  },wait);
-}
-function raiseOne(pi){
-  var p=LVLPLAN&&LVLPLAN[pi];if(!p||p.done)return;
-  lvlStrike([p],function(){
-    lvlRender();renderHome();if(sessionOpen())renderSession();
-  });
-}
+// LEVEL UP ALL on the count sheet raises everything, as confirming all always did. DONE on the
+// list raises only the cards answered LEVEL UP; every other card, answered or not, is a not yet.
 function applyLevel(){
-  if(LVLBUSY)return;
-  var plan=LVLPLAN||levelPlan(LVLWK);
-  var left=plan.filter(function(p){return !p.done;});
-  if(!left.length){closeOvl('lvlOvl');renderHome();if(sessionOpen())renderSession();return;}
-  lvlStrike(left,function(){
-    closeOvl('lvlOvl');renderHome();if(sessionOpen())renderSession();
-  });
+  var plan=LVLPLAN||[];
+  if(LVLMODE==='ask'){lvlFinish(plan.slice(),[]);return;}
+  lvlFinish(plan.filter(function(p){return p.pick==='up';}),plan.filter(function(p){return p.pick!=='up';}));
 }
-// Any exit from the sheet drops a pending write. Without this the animation's timeout still
-// fires after a cancel and raises the targets anyway.
-function lvlAbort(){
-  if(LVLT){clearTimeout(LVLT);LVLT=null;}
-  LVLTIMERS.forEach(clearTimeout);LVLTIMERS=[];
-  LVLBUSY=false;
-  var o=document.getElementById('lvlOvl');
-  if(o)o.classList.remove('busy');
-}
-// Turning a raise down is a question now, with two honest answers (v5.218, owner: a silent no is
-// how one gets lost). Backing out or tapping outside still records nothing at all.
-// v5.258, owner: the beam off option C with no explanation at all. The paragraph said in five
-// lines what the two buttons already say in two, and this is a question asked by somebody who
-// has just read a sheet. The title and the answers are the whole dialog now.
-function skipLevel(){
-  lvlAbort();
-  askCrest('Level up');
-  ask('',function(){skipLevelSoft();},
-      'Not this time?','REMIND ME NEXT TIME',
-      function(){skipLevelHard();},null,'STOP SUGGESTING IT');
-}
-// The soft no leaves the arrow where it is. Asked from the hold menu, where the rows on screen are
-// ones already turned down, it also takes that refusal back: the answer is remind me, so the card
-// has to carry the arrow again for there to be anything to remind with.
-function skipLevelSoft(){
-  var plan=(LVLPLAN&&LVLPLAN.length)?LVLPLAN:levelPlan(LVLWK,LVLALL);
+// NOT YET is remembered the way a declined level up always was: DB.upSkip, pinned to the session
+// that earned it and the targets it was judged against (skipSig). levelPlan keeps it quiet until
+// the exercise is logged again, and it comes back the next time every set is met. The card's
+// hold menu and the day sheet still show it before that (lvlHidden).
+function lvlFinish(ups,nos){
   DB.upSkip=DB.upSkip||{};
-  var n=0;
-  plan.forEach(function(p){if(p.done)return;var k=p.sk||p.id;if(DB.upSkip[k]){delete DB.upSkip[k];n++;}});
-  if(n)saveDB();
+  nos.forEach(function(p){DB.upSkip[p.sk||p.id]=skipSig(p.id,p.from);});
+  if(ups.length){try{sfxIgnite();}catch(e){}lvlWrite(ups);}
+  else saveDB();
   closeOvl('lvlOvl');renderHome();
   if(sessionOpen())renderSession();
 }
@@ -10132,15 +10084,6 @@ function easeNotice(){
         'Worth a look after the import','SHOW ME',
         function(){easeNoteDone();},{label:'LATER',fn:function(){}},'LEAVE AS IMPORTED');
   }catch(e){}
-}
-// The hard no. Pinned to this session and these targets, so logging the lift again brings it back
-// on its own, and the hold menu brings it back before that.
-function skipLevelHard(){
-  var plan=(LVLPLAN&&LVLPLAN.length)?LVLPLAN:levelPlan(LVLWK,LVLALL);
-  DB.upSkip=DB.upSkip||{};
-  plan.forEach(function(p){if(p.done)return;DB.upSkip[p.sk||p.id]=skipSig(p.id,p.from);});
-  saveDB();closeOvl('lvlOvl');renderHome();
-  if(sessionOpen())renderSession();
 }
 function totalSets(wk){
   var w=W[wk],n=0;
@@ -10523,7 +10466,7 @@ function planCard(id,i,nx,dk){
   if(waiting&&waitingCount()>=3)waiting=false;
   var pills='';
   if(live)pills+='<span class="pill pill-live">Resume '+loggedCount(id)+'/'+totalSets(id)+'</span>';
-  else if(sealed)pills+='<span class="pill pill-done">'+LOCKI+TXT('done')+'</span>';
+  else if(sealed)pills+='<span class="pill pill-done">'+TXT('done')+'</span>';
   else{
     if(waiting)pills+='<span class="pill pill-wait" title="This day passed without it. Do it any day this week">Skipped</span>';
     if(rdy)pills+='<span class="lvl" title="Level up" onclick="event.stopPropagation();openLevel(\''+id+'\')">'+ARROW+'</span>';
@@ -10733,6 +10676,8 @@ function carryDone(id){
   });
 }
 function carryTap(id){
+  var li=-1;try{li=lockedLog(id,'lw');}catch(e){}
+  if(li>=0){reopenW(id,'lw',li);return;}
   if(carryDone(id)){showHistory();return;}
   openW(id,'lw');
 }
@@ -10811,7 +10756,7 @@ function xcard(id,i){
   var sealed=!live&&!!loggedThisWeek()[id];
   var pills='';
   if(live)pills+='<span class="pill pill-live">Resume '+loggedCount(id)+'/'+totalSets(id)+'</span>';
-  else if(sealed)pills+='<span class="pill pill-done">'+LOCKI+TXT('done')+'</span>';
+  else if(sealed)pills+='<span class="pill pill-done">'+TXT('done')+'</span>';
   else if(rdy)pills+='<span class="lvl" title="Level up" onclick="event.stopPropagation();openLevel(\''+id+'\')">'+ARROW+'</span>';
   return '<div class="card'+(sealed?' sealed':'')+'" data-extra="'+id+'" style="--c:'+dayC(id)+';--gd:-'+(i*0.63).toFixed(2)+'s" onclick="mkTap(\''+id+'\')">'+
     (sealed?'<svg class="seal" viewBox="0 0 100 100">'+ouroboros('var(--gold)','var(--surface)',false)+'</svg>':'')+
@@ -10870,18 +10815,20 @@ function doUnseal(){
 function unsealOne(id){
   var nm=(W[id]&&W[id].name.replace('Optional: ',''))||'this workout';
   closeOvl('mkActOvl');
-  ask('Unlock '+nm+'? It opens again this week. Everything you logged stays in your history.',function(){
+  ask('Start '+nm+' fresh again this week? Everything you logged stays in your history.',function(){
     var ws=weekStartTs(),we=ws+7*86400000;
     for(var i=DB.logs.length-1;i>=0;i--){
       var l=DB.logs[i];
-      if(l.day!==id||!l.sealed||l.unsealed)continue;
+      if(l.day!==id||(!l.sealed&&!l.extra)||l.unsealed)continue;   // its extra sets step aside with it
       var t=new Date(l.date+'T12:00:00').getTime();
       if(t<ws||t>=we)continue;
       if(l.marked&&!Object.keys(l.entries||{}).length)DB.logs.splice(i,1);else l.unsealed=1;
     }
     saveDB();renderHome();
+    // the day sheet behind the question would still show the old state (x3)
+    try{if(document.getElementById('dayOvl').classList.contains('on'))closeOvl('dayOvl');}catch(e){}
     try{sfxUnseal();}catch(e){}
-  },'Unlock this one','UNLOCK');
+  },'Do it again','DO IT AGAIN');
 }
 // Done without a set in it. Marking and skipping are the same act as far as the week is
 // concerned - both say "this one is behind me" - so there is one action rather than two words
@@ -11010,8 +10957,8 @@ function weekHello(){
   // One sentence (owner, 30 Sep: "just say week has been reset, something super simple"). The
   // four line version was right about what it said and wrong about when it said it: this lands
   // at launch, before anybody has asked a question. It waits behind the i now.
-  var tail=missed.length?' '+(missed.length===1?missed[0]+' did not happen last week. It is':missed.slice(0,-1).join(', ')+' and '+missed[missed.length-1]+' did not happen last week. They are')+' back on the board, unlocked, no catching up owed.':'';
-  askAlso('Every day is unlocked and ready to go, and last week is saved in your history.'+tail);
+  var tail=missed.length?' '+(missed.length===1?missed[0]+' did not happen last week. It is':missed.slice(0,-1).join(', ')+' and '+missed[missed.length-1]+' did not happen last week. They are')+' back on the board, no catching up owed.':'';
+  askAlso('Every day is open and ready to go, and last week is saved in your history.'+tail);
   ask('Your week has been reset.',null,'A new week','OK',false);
 }
 // Offered once per week, and only after the last day is done. Finishing the week left you with
@@ -11028,9 +10975,9 @@ function offerReopen(){
   try{seen=localStorage.getItem(REOPENKEY)||'';}catch(e){}
   if(seen===wk)return;
   try{localStorage.setItem(REOPENKEY,wk);}catch(e){}
-  ask('Unlock them all to go round again, or leave it and the week starts fresh when it turns over.',
+  ask('Start every workout fresh to go round again, or leave it and the week starts fresh when it turns over.',
       function(){sfxUnseal();runWipe(doUnseal);},
-      'The whole week, locked in',TXT('unsealYes'));
+      'The whole week, complete',TXT('unsealYes'));
 }
 // Service worker - what makes Chrome on Android and Edge on Windows offer "Install app".
 // Only registers on your own host, in a top-level window. Anywhere else (design previews,
@@ -11742,6 +11689,7 @@ function openElsewhere(wk){
 function sealAway(wk){
   var A=DB.active[wk];
   if(!A)return;
+  if(A.re&&reCommit(wk))return;   // a reopened workout goes back where it came from (x3)
   var entries={};
   for(var k in A.entries){var arr=A.entries[k].filter(function(x){return x;});if(arr.length)entries[k]=arr;}
   if(Object.keys(entries).length)DB.logs.push({day:wk,date:A.date,entries:entries,note:A.note||'',swaps:A.swaps||{}});
@@ -11757,6 +11705,8 @@ function reconcileActive(){
   for(var k in DB.active){
     var A=DB.active[k];
     if(!W[k]){delete DB.active[k];changed=true;continue;}
+    // A finished workout that was only looked at when the app closed leaves nothing behind (x3).
+    if(A&&A.re&&reClean(k)){delete DB.active[k];changed=true;continue;}
     // an empty stub is only junk once its day has passed - never bin one from today,
     // or a cold start mid-session throws the whole day away
     if(loggedCount(k)===0&&(!A||(A.date!==td&&!A.note&&!Object.keys(A.swaps||{}).length))){
@@ -11789,6 +11739,115 @@ function reconcileActive(){
     changed=true;
   }
   if(changed)saveDB();
+}
+// ---- A finished workout opened again (x3, owner: "we just mark them as complete") ----
+// Tapping a workout finished this week opens it with what was done already ticked. The open
+// session is a COPY of the finished entry, marked A.re. Same day: what is added is written back
+// into that same entry when the session is finished or closed out. A later day: the copied sets
+// are frozen (_b) and only the sets logged now are saved, as a new entry dated today and flagged
+// extra:1, which is not sealed, so the week never counts it as a second finish and the level up
+// readers skip it. Opened and left untouched, the copy is thrown away and nothing has changed.
+function reDayName(iso){var d=new Date(iso+'T12:00:00');return isNaN(d.getTime())?'':DAYS[d.getDay()].n;}
+function reExtras(id,L){
+  var ws=weekStartTs(),out=[];
+  (DB.logs||[]).forEach(function(X){
+    if(!X||!X.extra||X.unsealed||X.day!==id||(X.wk||'')!==(L.wk||''))return;
+    var t=new Date(X.date+'T12:00:00').getTime();
+    if(isNaN(t)||t<ws)return;
+    out.push(X);
+  });
+  return out;
+}
+function reBuild(id,li,dk){
+  var L=DB.logs[li];if(!L||!W[id])return false;
+  if(dk==='undefined'||dk==='null')dk=null;
+  var td=today(),xs=reExtras(id,L),late=(L.date!==td)||xs.length>0,ent={},n=0;
+  var add=function(src){
+    for(var k in (src.entries||{}))(src.entries[k]||[]).forEach(function(s){
+      if(!s)return;
+      var c=JSON.parse(JSON.stringify(s));if(late)c._b=1;
+      (ent[k]=ent[k]||[]).push(c);n++;
+    });
+  };
+  add(L);xs.forEach(add);
+  var sw=JSON.parse(JSON.stringify(L.swaps||{}));
+  xs.forEach(function(X){for(var k in (X.swaps||{}))sw[k]=X.swaps[k];});
+  DB.active[id]={date:late?td:L.date,entries:ent,note:late?'':(L.note||''),swaps:sw,wk:L.wk||dk||dayGuess(id),
+    re:{i:li,date:L.date,late:late?1:0,n:n}};
+  return true;
+}
+function reopenW(wk,dk,li){
+  initAudio();
+  // It opens on the first exercise still waiting, not on whichever card was open last time.
+  pageTurn(false,function(){try{if(reBuild(wk,li,dk)){SF.wk=wk;SF.id=null;clearTimeout(SF.t);}}catch(e){}openWNow(wk,dk);});
+}
+// The finished entry a reopened session came from. The index is checked, because history can be
+// edited while the session is open.
+function reLog(A,id){
+  var r=A.re,L=DB.logs[r.i];
+  if(L&&L.day===id&&L.date===r.date&&L.sealed&&!L.extra)return L;
+  for(var i=DB.logs.length-1;i>=0;i--){L=DB.logs[i];if(L&&L.day===id&&L.date===r.date&&L.sealed&&!L.extra&&!L.marked)return L;}
+  return null;
+}
+function reCompact(A){var o={};for(var k in A.entries){var a=A.entries[k].filter(function(x){return x;});if(a.length)o[k]=a;}return o;}
+// Only what was logged since it was opened again.
+function reNew(A){
+  var o={},n=0;
+  for(var k in (A.entries||{}))(A.entries[k]||[]).forEach(function(s){if(s&&!s._b){(o[k]=o[k]||[]).push(s);n++;}});
+  return {entries:o,n:n};
+}
+// True when a reopened session holds nothing the finished entry does not already hold.
+function reClean(id){
+  var A=DB.active&&DB.active[id];if(!A||!A.re)return false;
+  if(A.re.late)return reNew(A).n===0;
+  var L=reLog(A,id);if(!L)return false;
+  return JSON.stringify(reCompact(A))===JSON.stringify(L.entries||{})&&(A.note||'')===(L.note||'')&&
+    JSON.stringify(A.swaps||{})===JSON.stringify(L.swaps||{});
+}
+// Files a reopened session and removes it from DB.active. Returns null when the session is not a
+// reopened one (or its finished entry has gone), so the caller files it the ordinary way.
+function reCommit(id){
+  var A=DB.active[id];if(!A||!A.re)return null;
+  if(reClean(id)){delete DB.active[id];return {kind:'none'};}
+  var res,mins=sessMins(A);
+  if(A.re.late){
+    var nw=reNew(A),X=null,k;
+    (DB.logs||[]).forEach(function(Y){if(Y&&Y.extra&&!Y.unsealed&&Y.day===id&&Y.date===A.date&&(Y.wk||'')===(A.wk||''))X=Y;});
+    var sw={};
+    for(k in nw.entries){var sx=(A.swaps||{})[k]||(A.swaps||{})[slotBase(k)];if(sx)sw[(A.swaps||{})[k]?k:slotBase(k)]=sx;}
+    if(X){
+      // today's extra entry already exists: the new sets join it
+      for(k in nw.entries)X.entries[k]=(X.entries[k]||[]).concat(nw.entries[k]);
+      X.swaps=X.swaps||{};for(k in sw)X.swaps[k]=sw[k];
+      if(mins)X.mins=(X.mins||0)+mins;
+      if(A.note)X.note=X.note?X.note+'\n'+A.note:A.note;
+    }else{
+      X={day:id,name:(W[id]||{}).name||'',date:A.date,entries:nw.entries,note:A.note||'',swaps:sw,wk:A.wk||dayGuess(id),mins:mins,extra:1};
+      DB.logs.push(X);
+    }
+    res={kind:'extra',log:X};
+  }else{
+    var L=reLog(A,id);
+    if(!L){delete A.re;return null;}
+    L.entries=reCompact(A);L.note=A.note||'';L.swaps=A.swaps||{};
+    if(mins)L.mins=(L.mins||0)+mins;      // the second sitting is added to the first
+    res={kind:'same',log:L};
+  }
+  delete DB.active[id];
+  return res;
+}
+// The line an extra entry wears in Workouts finished.
+function reExtraLine(L){
+  var by={},names=[],n=0;
+  for(var k in (L.entries||{})){
+    var c=(L.entries[k]||[]).length;if(!c)continue;
+    var x=exOfKey(L,k),e=null;try{e=R(x);}catch(z){}
+    var nm=(e&&e.name)||x;
+    if(by[nm]===undefined){by[nm]=0;names.push(nm);}
+    by[nm]+=c;n+=c;
+  }
+  var sets=n+(n===1?' set':' sets');
+  return 'Extra sets &middot; '+(names.length===1?esc(names[0])+' '+sets:sets+' across '+names.length+' exercises');
 }
 function openW(wk,dk){
   initAudio();
@@ -12284,6 +12343,7 @@ function edPad(){
 function openEdit(id,i,which,quiet){
   initAudio();
   var A=DB.active[CUR],r=null,rex=null;
+  if(A&&A.re&&A.re.late){var fz0=(A.entries[id]||[])[i];if(fz0&&fz0._b){mkNote('That set is already saved. It stays as it is.','Already saved');return;}}
   // Walk the day the way the session itself does. This read W[CUR].sections directly, which is
   // the day as PLANNED - it does not include anything added to the day, so tapping the weight on
   // an exercise you had just added found no row, threw on the next line, and the sheet never
@@ -12436,10 +12496,10 @@ function toggleSet(id,i,rest,unit){
   // The moment browsing becomes training: first set into this workout while another session
   // holds logged sets. Ask now - close that one out, or go back to it - never earlier.
   var others=openElsewhere(CUR);
-  if(others.length&&loggedCount(CUR)===0){
+  if(others.length&&(loggedCount(CUR)===0||reClean(CUR))){
     var nm=W[others[0]].name.replace('Optional: ',''),n1=loggedCount(others[0]);
     var msg=(others.length===1?nm+' is still open with '+n1+(n1===1?' set':' sets')+' on it.':others.length+' other sessions are still open.')+
-      ' Logging here closes '+(others.length===1?'it':'them')+' out. Every set you logged is saved to your history, but a closed-out day does not show as LOCKED IN. Only finishing from inside does that.';
+      ' Logging here closes '+(others.length===1?'it':'them')+' out. Every set you logged is saved to your history, but a closed-out day does not show as COMPLETE. Only finishing from inside does that.';
     ask(msg,function(){
       others.forEach(sealAway);saveDB();
       toggleSet(id,i,rest,unit);
@@ -12454,6 +12514,20 @@ function toggleSet(id,i,rest,unit){
     stopHold();
   }
   var A=DB.active[CUR];
+  // A workout finished on an earlier day (x3): what was done then is not changed from here, and
+  // the first new set asks once where it will be saved. Cancel logs nothing.
+  if(A&&A.re&&A.re.late){
+    var rs0=(A.entries[id]||[])[i];
+    if(rs0&&rs0._b){mkNote('That set is already saved. It stays as it is.','Already saved');return;}
+    if(!rs0&&!A.re.ok){
+      ask('You finished it '+reDayName(A.re.date)+'. Anything you log now is saved under today, '+reDayName(today())+'.',function(){
+        var A2=DB.active[CUR];if(!A2||!A2.re)return;
+        A2.re.ok=1;A2.date=today();
+        toggleSet(id,i,rest,unit);
+      },'This workout is complete','LOG IT TODAY');
+      return;
+    }
+  }
   // Grade against the swapped lift, not the slot - and a slot is no longer always an exercise
   // id, so a repeated row ("bench~2") has to fall back to its base or setGrade would be handed
   // a name no library holds and every set in that block would read as a first.
@@ -12470,6 +12544,7 @@ function toggleSet(id,i,rest,unit){
     row.classList.remove('ismatch');row.classList.remove('isunder');
     sfxUndo();
     stopTimer();   // a set taken back has nothing to rest from
+    lastOff();
   }else{
     var wEl=document.getElementById('w-'+key);
     var w=wEl.dataset.lb!==undefined?(parseFloat(wEl.dataset.lb)||0):inW(wEl.value);
@@ -12509,6 +12584,10 @@ function toggleSet(id,i,rest,unit){
     // of whoever built the workout: every day earns it, generated or hand-made.
     var dayDone=loggedCount(CUR)>=totalSets(CUR);
     if(secs>0&&!dayDone)startTimer(secs,(EX[exId]||{}).name);
+    // The rest still counting from the set before is over too: no next set is left to be ready.
+    if(dayDone&&timerInt)stopTimer();
+    try{idleArm();}catch(e){}                     // still there? five minutes after the rest
+    try{if(dayDone)lastSoon(gr);}catch(e){}         // that was your last set
     WEARJUST={id:id,i:i,g:gr};   // v5.284: what this set graded, for the wrist's own cue
     try{wearPush();}catch(e){}   // the wrist moves on with the phone
     try{
@@ -12774,11 +12853,116 @@ function exMoreGo(k){
   else if(k==='swap')openSwap(m.row);
   else if(k==='edit')openExEdit(id);
 }
+// ---- that was your last set (x1) ----
+// Raised by toggleSet only, on the set that takes the workout from not all logged to all logged,
+// so opening a workout that is already complete never shows it and logging a set back in does.
+// It waits for the tick, the stamp and a gold fanfare to land first, and stands down if another
+// sheet got there before it. No rest starts after the last set (that was already so).
+var LASTT=null;
+function lastOff(){clearTimeout(LASTT);LASTT=null;}
+function lastSoon(gr){
+  lastOff();
+  var wk=CUR;
+  LASTT=setTimeout(function(){
+    LASTT=null;
+    if(CUR!==wk||!sessionOpen()||!DB.active[wk])return;
+    if(loggedCount(wk)<totalSets(wk)||topOvl())return;
+    try{hintHide();}catch(e){}
+    document.getElementById('lastOvl').classList.add('on');
+  },(gr==='pr'||gr==='up')?1500:1000);
+}
+function lastDo(what){
+  closeOvl('lastOvl');
+  if(what==='fin')finishSession();
+  else if(what==='add')exEdAdd();
+  else if(what==='note'){
+    noteShow();
+    var nb=document.getElementById('noteBox');
+    if(nb)try{nb.scrollIntoView({block:'center'});}catch(e){}
+  }
+}
+// ---- still there? (x1) ----
+// A workout left open on the bench. Five minutes after the rest ends (or after the last set, when
+// no rest ran or it was skipped) with nothing logged, the rest alert goes once more with its own
+// words. It rides the rest alert's own rails: the page plays it when the page is awake, and in
+// the app Android is handed it ahead of time, because a locked phone freezes the page.
+// IDLE lives from a logged set until it fires, the workout is finished, or the session is left.
+var IDLE=null,IDLE_MS=300000,NATIVE_IDLE_ID=8802;
+var IDLE_TTL='Forge',IDLE_MSG='Still there? Your workout is open.';
+function idleNativeOff(){
+  var ln=LN();
+  if(ln)try{ln.cancel({notifications:[{id:NATIVE_IDLE_ID}]});}catch(e){}
+  // The sound player holds one alarm. Only take it back when it is ours, not a running rest's.
+  if(IDLE&&IDLE.snd){IDLE.snd=0;if(!timerInt)nativeSoundCancel();}
+}
+function idleSet(at){
+  if(!IDLE||IDLE.done)return;
+  clearTimeout(IDLE.t);idleNativeOff();
+  at=Math.max(at,Date.now()+1000);
+  IDLE.at=at;
+  IDLE.t=setTimeout(idleFire,at-Date.now());
+  var ln=LN();
+  if(ln&&NOTIF_ON)try{
+    try{ln.removeDeliveredNotifications({notifications:[{id:NATIVE_IDLE_ID,tag:null}]});}catch(e){}
+    ln.schedule({notifications:[{
+      id:NATIVE_IDLE_ID,title:IDLE_TTL,body:IDLE_MSG,smallIcon:'ic_stat_arcanum',
+      channelId:'arcanum-rest-'+curTheme()+'-v3',
+      schedule:{at:new Date(at),allowWhileIdle:true}
+    }]});
+  }catch(e){}
+  // While a rest is counting the one sound alarm belongs to the rest; ours is handed over when
+  // the rest ends, if the page is awake to do it. The notice above is scheduled either way.
+  if(!timerInt&&SFX_ON&&!alertMuted()&&nativeSound((at-Date.now())/1000))IDLE.snd=1;
+}
+function idleArm(){
+  if(!CUR||!DB.active[CUR]||!sessionOpen())return;
+  if(IDLE){clearTimeout(IDLE.t);idleNativeOff();try{clearNotifTag('arcanum-idle');}catch(e){}}
+  IDLE={wk:CUR,last:Date.now(),at:0,t:null,snd:0,done:0};
+  idleSet(((timerInt&&timerEnd>Date.now())?timerEnd:Date.now())+IDLE_MS);
+}
+// end: when the rest ended or will end. 0 means it was cut short, so count from the last set.
+// undefined means nothing about the rest changed, only Android needs handing the alarm again.
+function idleRest(end){
+  if(!IDLE)return;
+  if(!CUR||IDLE.wk!==CUR||!DB.active[CUR]||loggedCount(CUR)===0){idleOff();return;}
+  if(IDLE.done)return;
+  idleSet(end===undefined?IDLE.at:(end||IDLE.last)+IDLE_MS);
+}
+function idleOff(){
+  if(!IDLE)return;
+  clearTimeout(IDLE.t);idleNativeOff();
+  try{clearNotifTag('arcanum-idle');}catch(e){}
+  IDLE=null;
+}
+function idleFire(){
+  if(!IDLE||IDLE.done)return;
+  var late=Date.now()-IDLE.at;
+  if(late<-400){IDLE.t=setTimeout(idleFire,-late);return;}
+  if(!CUR||IDLE.wk!==CUR||!DB.active[CUR]||loggedCount(CUR)===0){idleOff();return;}
+  IDLE.done=1;IDLE.snd=0;
+  // The page slept through it. In the app Android has already said it on time, and either way
+  // a chime for somebody who has just picked the phone back up is late news.
+  if(late>60000)return;
+  idleAlert(IDLE_MSG);
+}
+// restAlert, once and with other words: the same notice, the same phrase, the same buzz, behind
+// the same switches (Rest alerts, the sound switch, the volume dial inside sfxRest).
+function idleAlert(msg){
+  var bg=(document.visibilityState!=='visible')||(actx&&actx.state!=='running');
+  var loud=bg&&notifLive();
+  if(!isNative())pushNotif(IDLE_TTL,msg,{tag:'arcanum-idle',silent:!loud,renotify:true,requireInteraction:!!loud,vibrate:loud?REST_VIB:[]});
+  if(!isNative()&&!bg&&SFX_ON)try{sfxRest();}catch(e){}
+  vib(REST_VIB);
+}
+// Opening the app is being there: a notice still waiting in Android from before is taken back.
+try{(function(){var ln=LN();if(ln)ln.cancel({notifications:[{id:NATIVE_IDLE_ID}]});})();}catch(e){}
 function updateProg(){
   try{sfApply();}catch(e){}
   var tot=totalSets(CUR),done=loggedCount(CUR),pct=tot?done/tot:0;
   var tm=estLabel(CUR,done,tot);
-  document.getElementById('sSub').innerHTML='<b>'+done+'</b> of '+tot+(tot===1?' set':' sets')+
+  var reA=DB.active[CUR];reA=(reA&&reA.re)?reA.re:null;
+  if(reA)tm='';
+  document.getElementById('sSub').innerHTML=(reA?'Finished '+(reA.date===today()?'today':reDayName(reA.date))+' &middot; ':'')+'<b>'+done+'</b> of '+tot+(tot===1?' set':' sets')+
     (tm?' &middot; '+tm:'');
   var C=106.8;
   document.getElementById('ringBar').setAttribute('stroke-dashoffset',C-C*pct);
@@ -13199,7 +13383,7 @@ function lockedLog(id,dk){
   if(!W[id]||twoOff()||loggedCount(id)>0)return -1;
   var ws=weekStartTs(),best=-1;
   (DB.logs||[]).forEach(function(l,i){
-    if(!l||l.day!==id||!l.sealed||l.unsealed)return;
+    if(!l||l.day!==id||!l.sealed||l.unsealed||l.extra)return;
     if(dk&&l.wk&&l.wk!==dk)return;
     if(!Object.keys(l.entries||{}).length)return;
     var t=new Date(l.date+'T12:00:00').getTime();
@@ -13211,7 +13395,7 @@ function lockedLog(id,dk){
 function mkTap(wk,dk){
   if(LP.fired){LP.fired=false;return;}
   var li=-1;try{li=lockedLog(wk,dk);}catch(e){}
-  if(li>=0){showHistory();try{histOpen(li);}catch(e){}return;}
+  if(li>=0){reopenW(wk,dk,li);return;}   // complete, not locked: it opens with what was done (x3)
   openW(wk,dk);
 }
 var LP={t:null,fired:false,x:0,y:0};
@@ -13514,7 +13698,7 @@ function moveWeekLogs(id,from,to){
   if(!id||!from||!to||from===to)return 0;
   var ws=weekStartTs(),we=ws+7*864e5,n=0;
   (DB.logs||[]).forEach(function(L){
-    if(!L||L.day!==id||!L.sealed||L.unsealed)return;
+    if(!L||L.day!==id||(!L.sealed&&!L.extra)||L.unsealed)return;
     if(L.wk!==from)return;                    // '*' and the unstamped stay as they are
     var t=new Date(L.date+'T12:00:00').getTime();
     if(isNaN(t)||t<ws||t>=we)return;
@@ -13636,6 +13820,7 @@ var DSI={
   bin:'<path d="M4 6h12M8 6V4.5h4V6M6.5 6l.7 10h5.6l.7-10M9 9v4M11 9v4"/>',
   send:'<path d="M10 14V4M10 4L6.6 7.4M10 4l3.4 3.4M4 14.5v2h12v-2"/>',
   unlock:'<rect x="5" y="9.5" width="10" height="7" rx="2"/><path d="M7.5 9.5V6.8A2.5 2.5 0 0 1 12 5.4"/>',
+  again:'<path d="M16 10a6 6 0 1 1-2.2-4.6"/><path d="M16.2 3.6v3h-3"/>',
   forge:'<path d="M3.5 15.5h13"/><path d="M6 15.5c0-3 1.6-4.4 4-4.4s4 1.4 4 4.4"/><path d="M10 10.6V4.5M7.6 6.3L10 4.5l2.4 1.8"/>',
   build:'<path d="M4 16l4.5-4.5"/><path d="M11 3.5l5.5 5.5-2.2 2.2-5.5-5.5z"/><path d="M8.8 5.7l2.2-2.2"/>',
   rest:'<path d="M5 15.5h10"/><path d="M6.5 15.5c0-2.6 1.6-4 3.5-4s3.5 1.4 3.5 4"/><path d="M10 8.5V4.6"/>'
@@ -13651,7 +13836,7 @@ function dsActions(id,dk){
   var raise=levelPlan(id).length||lvlHidden(id);
   var far=easePlan(id).length;
   var h='<div class="dsrow">';
-  if(locked)h+=dsBtn('unlock','Unlock','unsealOne(\''+id+'\')');
+  if(locked)h+=dsBtn('again','Do it again','unsealOne(\''+id+'\')');
   if(raise)h+=dsBtn('up','Level up','closeOvl(\'dayOvl\');openLevel(\''+id+'\',true)');
   if(far)h+=dsBtn('down','Lower targets','closeOvl(\'dayOvl\');openEase(\''+id+'\')');
   h+=dsBtn('edit','Edit','closeOvl(\'dayOvl\');openMake(\''+id+'\',\''+(mine?id:'')+'\')');
@@ -13671,7 +13856,7 @@ function dsCard(id,dk){
   var w=W[id];if(!w)return '';
   var live=loggedCount(id)>0,sealed=!live&&lwOn(loggedThisWeek(),id,dk);
   var pill=live?'<span class="pill pill-live">Resume '+loggedCount(id)+'/'+totalSets(id)+'</span>':
-           sealed?'<span class="pill pill-done">'+LOCKI+TXT('done')+'</span>':'';
+           sealed?'<span class="pill pill-done">'+TXT('done')+'</span>':'';
   return '<div class="card'+(sealed?' sealed':'')+'" style="--c:'+dayC(id)+'" onclick="closeOvl(\'dayOvl\');mkTap(\''+id+'\',\''+dk+'\')">'+
     '<div class="card-top"><span class="card-name">'+esc(w.name.replace('Optional: ',''))+'</span>'+
     '<span class="card-r">'+pill+'</span></div></div>';
@@ -13724,7 +13909,6 @@ function mkActions(id,dk){
   // for again (v5.218): the same sheet, the declined rows included.
   var hid=lvlHidden(id),far=easePlan(id).length;
   document.getElementById('mkActBody').innerHTML=
-    (locked?'<div class="btn btn-go" onclick="unsealOne(\''+id+'\')">UNLOCK THIS ONE</div>':'')+
     (hid?'<div class="btn" onclick="closeOvl(\'mkActOvl\');openLevel(\''+id+'\',true)">SHOW THE LEVEL UP</div>':'')+
     (far?'<div class="btn" onclick="closeOvl(\'mkActOvl\');openEase(\''+id+'\')">TARGETS OUT OF REACH</div>':'')+
     '<div class="btn" onclick="closeOvl(\'mkActOvl\');openMake(\''+id+'\',\''+(mine?id:'')+'\')">EDIT THIS WORKOUT</div>'+
@@ -13759,7 +13943,7 @@ function mkActionsX(id){
   var locked=loggedCount(id)===0&&!!loggedThisWeek()[id];
   var hid=lvlHidden(id),far=easePlan(id).length;
   document.getElementById('mkActBody').innerHTML=
-    (locked?'<div class="btn btn-go" onclick="unsealOne(\''+id+'\')">UNLOCK THIS ONE</div>':'')+
+    (locked?'<div class="btn" onclick="unsealOne(\''+id+'\')">DO IT AGAIN</div>':'')+
     (hid?'<div class="btn" onclick="closeOvl(\'mkActOvl\');openLevel(\''+id+'\',true)">SHOW THE LEVEL UP</div>':'')+
     (far?'<div class="btn" onclick="closeOvl(\'mkActOvl\');openEase(\''+id+'\')">TARGETS OUT OF REACH</div>':'')+
     '<div class="btn" onclick="closeOvl(\'mkActOvl\');openMake(null,\''+id+'\')">EDIT THIS WORKOUT</div>'+
@@ -15104,6 +15288,7 @@ function finRecs(){var l=document.getElementById('finRecList'),b=document.getEle
 function finRaise(){closeOvl('exportOvl');if(FINWK)openLevel(FINWK);}
 function finishSession(){
   var wk=CUR;
+  if(reClean(wk)){leaveSession();return;}   // reopened and nothing added: there is nothing to finish (x3)
   if(loggedCount(wk)===0){
     ask('Log a set first.',null,'Nothing logged yet');
     return;
@@ -15112,7 +15297,7 @@ function finishSession(){
   // rest of the workout with no way back. Zero logged already had a guard; partway now asks.
   var left=totalSets(wk)-loggedCount(wk);
   if(left>0){
-    ask(left+' set'+(left===1?' is':'s are')+' still unlogged. Finish now and this day is locked in as it stands until the week turns over.',
+    ask(left+' set'+(left===1?' is':'s are')+' still unlogged. You can open this workout again later to do the rest.',
       finishGate,'Finish with '+left+' left?','FINISH');
     return;
   }
@@ -15140,13 +15325,24 @@ function finishGate(){
 }
 function finishNow(){
   var wk=CUR,A=DB.active[wk];
-  var sum=summarize(wk,A);
+  // A reopened workout (x3). Nothing new: just leave. Otherwise it is filed by reCommit, into the
+  // entry it came from on the same day, or as extra sets under today on a later one.
+  var reF=(A&&A.re)?A:null,rc=null,sum;
+  if(reF&&reClean(wk)){leaveSession();return;}
+  if(reF&&reF.re.late){
+    sum=summarize(wk,{entries:reNew(reF).entries,swaps:reF.swaps,start:reF.start,last:reF.last,date:reF.date});
+    sum.miss=missedLifts(wk,reF);sum.planned=0;
+  }else sum=summarize(wk,A);
+  if(reF){rc=reCommit(wk);if(rc&&rc.kind==='same')sum.mins=rc.log.mins||0;}
+  if(rc){A=null;}
   var entries={};
+  if(A){
   for(var k in A.entries){var arr=A.entries[k].filter(function(x){return x;});if(arr.length)entries[k]=arr;}
   // The name rides on the log so history can still say what it was after the workout is deleted.
   // The minutes ride on the log too (v5.177): first set to finish, rounded, never under one.
   var mins=sessMins(A);
   DB.logs.push({day:wk,name:(W[wk]||{}).name||'',date:A.date,entries:entries,note:A.note||'',swaps:A.swaps||{},sealed:1,wk:A.wk||dayGuess(wk),mins:mins});
+  }
   delete DB.active[wk];
   saveDB();
   try{autoBk();}catch(e){}
@@ -17690,7 +17886,7 @@ function histRowHtml(it){
       '<div class="hrow-b">'+
         '<div class="hrow-d">'+pretty(L.date)+'</div>'+
         '<div class="hrow-n">'+esc(w?w.name.replace('Optional: ',''):(L.name||'A deleted workout'))+'</div>'+
-        (L.marked?'<div class="hrow-m">Marked done</div>':
+        (L.marked?'<div class="hrow-m">Marked done</div>':L.extra?'<div class="hrow-m">'+reExtraLine(L)+'</div>':
         '<div class="hrow-hero"><b>'+s.n+'</b><span>'+of+'</span>'+(L.mins?'<i class="hrow-min">'+fmtMins(L.mins)+'</i>':'')+(s.pr?'<em class="hrow-rec">'+s.pr+' record'+(s.pr>1?'s':'')+'</em>':'')+'</div>')+
       '</div>'+
     '</div>';
@@ -17988,6 +18184,7 @@ function renderHist(){
     }
     body.innerHTML='<div class="hback" onclick="histBack()">&larr; All finished workouts</div>'+
       '<div class="hdet-n">'+esc(w?w.name.replace('Optional: ',''):(L.name||'A deleted workout'))+'</div>'+
+      (L.extra?'<div class="hrow-m" style="margin:2px 0 8px">Extra sets</div>':'')+
       (L.marked?'':'<button class="hdet-t" onclick="histMinsEdit()">'+MK_GLASS+'<span>'+(L.mins?fmtMins(L.mins):'Add the time')+'</span></button>')+
       '<div class="hscroll">'+rows+(L.note?'<div class="hnote">'+esc(L.note)+'</div>':'')+'</div>'+
       '<div class="hdel" onclick="deleteLog('+HIST.sel+')"><svg viewBox="0 0 20 20"><path d="M4 6h12M8.5 6V4.5h3V6M6 6l.8 10h6.4L14 6M8.4 8.6v4.8M11.6 8.6v4.8"/></svg>Delete this finished workout</div>';
@@ -18134,7 +18331,6 @@ function backCloses(id){
   ask('You changed something on this sheet and have not saved it.',function(){u.save();},'Keep the change?','SAVE',function(){closeOvl(id);},null,'DISCARD');
 }
 function closeOvl(id){
-  if(id==='lvlOvl')lvlAbort();
   if(id==='instrOvl')insAnimStop();
   document.getElementById(id).classList.remove('on');
   if(id==='askOvl')askDrain();   // whatever was asked while this one was up gets its turn
@@ -18307,7 +18503,10 @@ function leaveSession(){
   // the rest timer is NOT stopped (owner catch, 6 Sep): the pill is fixed-position and keeps
   // counting on the home board, so peeking at the week never eats a rest alert
   stopHold();resetHoldState();
+  try{idleOff();lastOff();}catch(e){}   // nobody to ask "still there?" once the session is left
   // a browsed day that was never touched leaves nothing behind - no ghost half-open session
+  // A finished workout that was opened and not added to: the copy goes, nothing was changed (x3).
+  if(CUR&&reClean(CUR)){delete DB.active[CUR];saveDB();}
   var A=CUR&&DB.active&&DB.active[CUR];
   if(A&&loggedCount(CUR)===0&&!A.note&&!A.start&&!A.edit&&Object.keys(A.swaps||{}).length===0){
     delete DB.active[CUR];saveDB();
@@ -21220,6 +21419,7 @@ function startTimer(secs,exName){
       flFrac=1;flFlare=1;
       if(skipQuiet){clearRestNotif();nativeCancel();nativeSoundCancel();nativeTimerHide();}   // v5.182: a skip from the watch or the shade takes back the phone's alarm too
       else restAlert();   // posts the notice itself, so it can decide which of the two sounds
+      try{idleRest(skipQuiet?0:timerEnd);}catch(e){}
       skipQuiet=false;
       restEndedAt=Date.now();
       // Tell the wrist the rest is over (v5.199). The watch chip is posted once and counts to the
@@ -21251,9 +21451,11 @@ function adjustTimer(d){
   if(SFX_ON&&!alertMuted())nativeSound(left);
   nativeTimer(left);
   sfxTick(d>0);
+  try{idleRest(timerEnd);}catch(e){}
   try{wearPush();}catch(e){}   // v5.182: the watch's countdown follows -15 and +15
 }
 function stopTimer(){
+  var idleWas=!!timerInt;
   if(timerInt){clearInterval(timerInt);timerInt=null;}
   // A scheduled alert outlives the page, so skipping a rest or logging the next set early has to
   // reach into Android and take it back - otherwise it buzzes later for a rest that is long over.
@@ -21265,6 +21467,8 @@ function stopTimer(){
   stopFlame();
   restTick=null;restEndedAt=0;clearTimeout(restHideT);restHideT=null;
   timerEnd=0;   // v5.182: a stopped rest is over, so no later watch push can bring it back
+  // A skipped rest counts the idle chime from the last set; a finished workout cancels it.
+  try{idleRest(idleWas?0:undefined);}catch(e){}
   var p=document.getElementById('timerPill');
   p.classList.remove('on');p.classList.remove('ring');p.classList.remove('ring2');
   try{wearPush();}catch(e){}
