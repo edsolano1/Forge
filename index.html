@@ -8573,7 +8573,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.343';
+var APPV='v5.344';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -21683,51 +21683,91 @@ function pumpDraw(){
 // were the last of their kind in the app. An overhead press, a goblet squat and a deadlift, the same
 // ideas the stick figures drew, with the muscles at work lit as they are everywhere else. The kind
 // that is picked plays its lift; the others hold the middle of the rep, and all three hold still
-// when motion is off. A lift is drawn once into sixteen cropped frames, then only replayed.
-var PKFIG={upper:'dbohp',lower:'goblet',full:'dead'},PKF={},PKT=0;
-function pkFrames(id){
-  if(PKF[id])return PKF[id];
-  var L=FIGLIB.LIFTS[id];if(!L)return null;
-  var F=FIGLIB.FIG,span=swSpan(L),raw=[],x0=480,y0=480,x1=0,y1=0;
-  for(var i=0;i<16;i++){
-    var c=document.createElement('canvas');c.width=c.height=480;
-    var x=c.getContext('2d'),r=L.pose(FIGLIB.kOf(L,span*i/16));
-    F.draw(x,L.views[0],r.p,r.gear,L.lit,L.cx[0],L.ground,F.zoomOf(L,L.views[0]));x.setTransform(1,0,0,1,0,0);
-    // cropped to the lifter over the whole rep, so he fills the tile and does not drift in it
-    var d=x.getImageData(0,0,480,480).data;
-    for(var yy=0;yy<480;yy+=3)for(var xx=0;xx<480;xx+=3)if(d[(yy*480+xx)*4+3]>20){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy;}
-    raw.push(c);
-  }
-  if(x1<x0)return null;
-  var sz=Math.max(x1-x0,y1-y0)*1.08+8,cx=(x0+x1)/2,cy=(y0+y1)/2;
-  var fr=raw.map(function(c){var o=document.createElement('canvas');o.width=o.height=144;o.getContext('2d').drawImage(c,cx-sz/2,cy-sz/2,sz,sz,0,0,144,144);return o;});
-  return PKF[id]={fr:fr,ms:Math.max(40,Math.round(span/16))};
+// when motion is off.
+var PKFIG={upper:'dbohp',lower:'goblet',full:'dead'},PKF={},PKS={},PKT=0,PKB=0,PKO=null;
+// v5.344 (owner: bad frames): v5.343 drew sixteen pictures for a whole rep, about four a second,
+// and that was the stutter. The lift that plays now has one picture per ~42ms of the rep, made a
+// few at a time between ticks; the others only ever need their one still. The crop is measured
+// once from sixteen samples across the rep, so the lifter fills the tile without drifting in it.
+var PK_MS=42,PK_MAX=96,PK_BATCH=6;
+function pkDraw480(L,k){
+  if(!PKO){PKO=document.createElement('canvas');PKO.width=PKO.height=480;}
+  var x=PKO.getContext('2d'),F=FIGLIB.FIG,r=L.pose(k);
+  x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,480,480);
+  F.draw(x,L.views[0],r.p,r.gear,L.lit,L.cx[0],L.ground,F.zoomOf(L,L.views[0]));x.setTransform(1,0,0,1,0,0);
+  return x;
 }
-function pkShow(cv,img){var x=cv.getContext('2d');x.clearRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);}
+function pkBox(id){
+  if(PKS[id]&&PKS[id].box)return PKS[id].box;
+  var L=FIGLIB.LIFTS[id];if(!L)return null;
+  // measured on a 96 square copy: reading back the full 480 cost 160ms on a desktop
+  var span=swSpan(L),x0=96,y0=96,x1=-1,y1=-1,m=document.createElement('canvas');m.width=m.height=96;
+  var mx=m.getContext('2d',{willReadFrequently:true});
+  for(var i=0;i<16;i++){
+    pkDraw480(L,FIGLIB.kOf(L,span*i/16));mx.clearRect(0,0,96,96);mx.drawImage(PKO,0,0,480,480,0,0,96,96);
+    var d=mx.getImageData(0,0,96,96).data;
+    for(var yy=0;yy<96;yy++)for(var xx=0;xx<96;xx++)if(d[(yy*96+xx)*4+3]>10){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy;}
+  }
+  if(x1<0)return null;
+  x0*=5;y0*=5;x1=x1*5+5;y1=y1*5+5;
+  if(x1<x0)return null;
+  var sz=Math.max(x1-x0,y1-y0)*1.08+8;
+  PKS[id]=PKS[id]||{};
+  return PKS[id].box={x:(x0+x1)/2-sz/2,y:(y0+y1)/2-sz/2,s:sz,span:span};
+}
+function pkShot(id,k){
+  var L=FIGLIB.LIFTS[id],bx=pkBox(id);if(!L||!bx)return null;
+  pkDraw480(L,k);
+  var o=document.createElement('canvas');o.width=o.height=144;
+  o.getContext('2d').drawImage(PKO,bx.x,bx.y,bx.s,bx.s,0,0,144,144);
+  return o;
+}
+// the middle of the rep, the same moment the frames start from
+function pkStill(id){
+  PKS[id]=PKS[id]||{};
+  if(!PKS[id].still){var L=FIGLIB.LIFTS[id];if(!L)return null;var bx=pkBox(id);if(!bx)return null;PKS[id].still=pkShot(id,FIGLIB.kOf(L,bx.span/2));}
+  return PKS[id].still;
+}
+function pkShow(cv,img){if(!img)return;var x=cv.getContext('2d');x.clearRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);}
 function pkPaint(){
-  clearInterval(PKT);PKT=0;
+  clearInterval(PKT);PKT=0;clearTimeout(PKB);PKB=0;
   var cvs=[].slice.call(document.querySelectorAll('#pkKinds canvas[data-pk]'));
   // the picked one first, so the tile being looked at is never the one still waiting
   cvs.sort(function(a,b){return (b.getAttribute('data-pk')===PK.kind)-(a.getAttribute('data-pk')===PK.kind);});
   var go=function(i){
     if(i>=cvs.length){pkPlay();return;}
-    var cv=cvs[i],fx=null;try{fx=pkFrames(PKFIG[cv.getAttribute('data-pk')]);}catch(e){}
-    if(fx)pkShow(cv,fx.fr[8]);
-    if(PKF[PKFIG[(cvs[i+1]||cv).getAttribute('data-pk')]])go(i+1);else setTimeout(function(){go(i+1);},0);
+    var id=PKFIG[cvs[i].getAttribute('data-pk')],ready=!!(PKS[id]&&PKS[id].still);
+    try{pkShow(cvs[i],pkStill(id));}catch(e){}
+    if(ready)go(i+1);else PKB=setTimeout(function(){go(i+1);},0);
   };
   go(0);
 }
 function pkPlay(){
   if(FIGSTILL||MOTION==='off')return;
   var cv=document.querySelector('#pkKinds .pk-kind.on canvas[data-pk]');if(!cv)return;
-  var fx=PKF[PKFIG[cv.getAttribute('data-pk')]];if(!fx)return;
-  var n=8;clearInterval(PKT);
+  var id=PKFIG[cv.getAttribute('data-pk')],L=FIGLIB.LIFTS[id],bx=pkBox(id);if(!L||!bx)return;
+  var live=function(){var o=document.getElementById('pumpOvl');return o&&o.classList.contains('on')&&document.body.contains(cv);};
+  var n=Math.max(16,Math.min(PK_MAX,Math.round(bx.span/PK_MS)));
+  var fx=PKF[id];
+  if(!fx||fx.fr.length<n){
+    // made in small batches from the middle of the rep on, so the sheet never stalls to build it
+    fx=PKF[id]={fr:[],ms:bx.span/n};
+    var mk=function(){
+      if(!live())return;
+      for(var j=0;j<PK_BATCH&&fx.fr.length<n;j++){var i=fx.fr.length;fx.fr.push(pkShot(id,FIGLIB.kOf(L,bx.span/2+bx.span*i/n)));}
+      if(fx.fr.length<n)PKB=setTimeout(mk,0);else pkPlay();
+    };
+    PKB=setTimeout(mk,0);
+    return;
+  }
+  // one clock for the loop, so a slow frame is skipped rather than stretching the rep
+  var t0=performance.now(),last=-1;clearInterval(PKT);
   PKT=setInterval(function(){
-    var o=document.getElementById('pumpOvl');
-    if(!o||!o.classList.contains('on')||!document.body.contains(cv)){clearInterval(PKT);PKT=0;return;}
+    if(!live()){clearInterval(PKT);PKT=0;return;}
     if(document.hidden)return;
-    n=(n+1)%fx.fr.length;pkShow(cv,fx.fr[n]);
-  },fx.ms);
+    var i=Math.floor((performance.now()-t0)/fx.ms)%fx.fr.length;
+    if(i!==last){last=i;pkShow(cv,fx.fr[i]);}
+  },Math.max(16,Math.floor(fx.ms/2)));
 }
 function pumpGo(){
   DB.pumpNow={kind:PK.kind,kit:PK.kit};
