@@ -1267,3 +1267,4 @@ These replace older rules above where they disagree.
 - Level ups show evidence (Target, You did, Next) with LEVEL UP or NOT YET per exercise, or LEVEL UP ALL. NOT YET records `DB.upSkip`; the old "Not this time" question (`skipLevelSoft` / `skipLevelHard`) and tap a number to edit a raise are gone.
 - How to do it is the i button on the open exercise card, not a row in the three dot menu (v5.336).
 - Full colour icons are swapped in at run time from the `FCI` table (v5.335); Settings, Preferences, Icons switches Colour or Classic. The classic drawings stay in the source.
+- A tap on a COMPLETE card asks first (v5.339, `doneTap`): VIEW WORKOUT opens it with the logged sets ticked, DO WORKOUT AGAIN starts it fresh (`againNow`). Owner wording: plain American words, not "carry on".

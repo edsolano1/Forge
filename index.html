@@ -8572,7 +8572,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.338';
+var APPV='v5.339';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -10677,7 +10677,7 @@ function carryDone(id){
 }
 function carryTap(id){
   var li=-1;try{li=lockedLog(id,'lw');}catch(e){}
-  if(li>=0){reopenW(id,'lw',li);return;}
+  if(li>=0){doneTap(id,'lw',li);return;}
   if(carryDone(id)){showHistory();return;}
   openW(id,'lw');
 }
@@ -10815,7 +10815,10 @@ function doUnseal(){
 function unsealOne(id){
   var nm=(W[id]&&W[id].name.replace('Optional: ',''))||'this workout';
   closeOvl('mkActOvl');
-  ask('Start '+nm+' fresh again this week? Everything you logged stays in your history.',function(){
+  ask('Start '+nm+' fresh again this week? Everything you logged stays in your history.',function(){againNow(id);},'Do workout again','DO WORKOUT AGAIN');
+}
+function againNow(id){
+  {
     var ws=weekStartTs(),we=ws+7*86400000;
     for(var i=DB.logs.length-1;i>=0;i--){
       var l=DB.logs[i];
@@ -10828,7 +10831,17 @@ function unsealOne(id){
     // the day sheet behind the question would still show the old state (x3)
     try{if(document.getElementById('dayOvl').classList.contains('on'))closeOvl('dayOvl');}catch(e){}
     try{sfxUnseal();}catch(e){}
-  },'Do it again','DO IT AGAIN');
+  }
+}
+// A tap on a COMPLETE card asks which of the two he means (owner, v5.339): open it with what
+// was done ticked, or start it fresh. Both are plain words on purpose.
+function doneTap(wk,dk,li){
+  var l=DB.logs[li],nm=(W[wk]&&W[wk].name.replace('Optional: ',''))||'This workout';
+  var n=0;try{Object.keys(l.entries||{}).forEach(function(k){(l.entries[k]||[]).forEach(function(x){if(x)n++;});});}catch(e){}
+  var tot=0;try{tot=totalSets(wk);}catch(e){}
+  var when=l.date===today()?'today':reDayName(l.date);
+  ask('Finished '+when+(tot?', '+n+' of '+tot+' sets':'')+'.',function(){reopenW(wk,dk,li);},nm,'VIEW WORKOUT',null,
+    {label:'DO WORKOUT AGAIN',fn:function(){againNow(wk);openW(wk,dk);}});
 }
 // Done without a set in it. Marking and skipping are the same act as far as the week is
 // concerned - both say "this one is behind me" - so there is one action rather than two words
@@ -13395,7 +13408,7 @@ function lockedLog(id,dk){
 function mkTap(wk,dk){
   if(LP.fired){LP.fired=false;return;}
   var li=-1;try{li=lockedLog(wk,dk);}catch(e){}
-  if(li>=0){reopenW(wk,dk,li);return;}   // complete, not locked: it opens with what was done (x3)
+  if(li>=0){doneTap(wk,dk,li);return;}   // complete, not locked: View workout or Do workout again
   openW(wk,dk);
 }
 var LP={t:null,fired:false,x:0,y:0};
@@ -13836,7 +13849,7 @@ function dsActions(id,dk){
   var raise=levelPlan(id).length||lvlHidden(id);
   var far=easePlan(id).length;
   var h='<div class="dsrow">';
-  if(locked)h+=dsBtn('again','Do it again','unsealOne(\''+id+'\')');
+  if(locked)h+=dsBtn('again','Do again','unsealOne(\''+id+'\')');
   if(raise)h+=dsBtn('up','Level up','closeOvl(\'dayOvl\');openLevel(\''+id+'\',true)');
   if(far)h+=dsBtn('down','Lower targets','closeOvl(\'dayOvl\');openEase(\''+id+'\')');
   h+=dsBtn('edit','Edit','closeOvl(\'dayOvl\');openMake(\''+id+'\',\''+(mine?id:'')+'\')');
@@ -13943,7 +13956,7 @@ function mkActionsX(id){
   var locked=loggedCount(id)===0&&!!loggedThisWeek()[id];
   var hid=lvlHidden(id),far=easePlan(id).length;
   document.getElementById('mkActBody').innerHTML=
-    (locked?'<div class="btn" onclick="unsealOne(\''+id+'\')">DO IT AGAIN</div>':'')+
+    (locked?'<div class="btn" onclick="unsealOne(\''+id+'\')">DO WORKOUT AGAIN</div>':'')+
     (hid?'<div class="btn" onclick="closeOvl(\'mkActOvl\');openLevel(\''+id+'\',true)">SHOW THE LEVEL UP</div>':'')+
     (far?'<div class="btn" onclick="closeOvl(\'mkActOvl\');openEase(\''+id+'\')">TARGETS OUT OF REACH</div>':'')+
     '<div class="btn" onclick="closeOvl(\'mkActOvl\');openMake(null,\''+id+'\')">EDIT THIS WORKOUT</div>'+
