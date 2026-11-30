@@ -8569,17 +8569,18 @@ function insAnimShow(exId){
   {
     wrap.style.display="flex";
     var F=FIGLIB.FIG, two=function(t){
-      var r=L.pose(FIGSTILL?.5:FIGLIB.kOf(L,t));
+      var r=L.pose(FIGLIB.kOf(L,t));
       F.draw(cf,L.views[0],r.p,r.gear,L.lit,L.cx[0],L.ground,F.zoomOf(L,L.views[0]));
       F.draw(cs,L.views[1],r.p,r.gear,L.lit,L.cx[1],L.ground,F.zoomOf(L,L.views[1]));
     };
     two(0);
-    if(FIGSTILL)return;                       // reduced motion: a still at the middle of the rep
+    // v5.346 (owner): the lifter shows how the lift is done, so it moves whatever the Animation
+    // setting or the phone's own reduced motion says. Those are for decoration, not for teaching.
     var lf=function(t){two(t);insAnimRAF=requestAnimationFrame(lf);};
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.345';
+var APPV='v5.346';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -13030,7 +13031,8 @@ function swDraw(cv,L,k){
 // How long one loop of a lift is, the same three cases kOf answers.
 // 3800 is the rig's own lift, squeeze, lower and pause added up; PACE is sealed inside FIGLIB.
 function swSpan(L){return L.cycle?(L.period||1600):L.hold?4000:3800;}
-function swMoves(){return !FIGSTILL&&MOTION!=='off';}
+// v5.346 (owner): always. The lifter teaches the lift; Animation Off is for decoration only.
+function swMoves(){return true;}
 // The lifters play by themselves (v5.311, owner). Drawing a lifter costs real time, so a lift's
 // loop is drawn ONCE into a short strip of frames and replayed from there, which is nearly free.
 // Only rows on screen are drawn or played, frames are made a few at a time between ticks and
@@ -21702,8 +21704,8 @@ function pumpDraw(){
 // Pump Day's three kinds wear the lifter (v5.343, owner picked B of three): the old stick figures
 // were the last of their kind in the app. An overhead press, a goblet squat and a deadlift, the same
 // ideas the stick figures drew, with the muscles at work lit as they are everywhere else. The kind
-// that is picked plays its lift; the others hold the middle of the rep, and all three hold still
-// when motion is off.
+// that is picked plays its lift; the others hold the middle of the rep. It plays whatever the
+// Animation setting says (v5.346, owner): the lifter teaches, it is not decoration.
 var PKFIG={upper:'dbohp',lower:'goblet',full:'dead'},PKF={},PKS={},PKT=0,PKB=0,PKO=null;
 // v5.344 (owner: bad frames): v5.343 drew sixteen pictures for a whole rep, about four a second,
 // and that was the stutter. The lift that plays now has one picture per ~42ms of the rep, made a
@@ -21763,7 +21765,6 @@ function pkPaint(){
   go(0);
 }
 function pkPlay(){
-  if(FIGSTILL||MOTION==='off')return;
   var cv=document.querySelector('#pkKinds .pk-kind.on canvas[data-pk]');if(!cv)return;
   var id=PKFIG[cv.getAttribute('data-pk')],L=FIGLIB.LIFTS[id],bx=pkBox(id);if(!L||!bx)return;
   var live=function(){var o=document.getElementById('pumpOvl');return o&&o.classList.contains('on')&&document.body.contains(cv);};

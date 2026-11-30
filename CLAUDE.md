@@ -426,8 +426,8 @@ main constraint on how to work in it. See **Traps** below before editing.
   frames (`SWP.fr`, at most `SW_FRAMES` 28) and replayed from there. `swSee` measures which rows
   are on screen, `swTick` runs on a 50ms interval while the sheet is open: it makes frames for a
   few milliseconds a tick, never while the list is being scrolled, then shows each visible row
-  its current frame. Only the last `SW_CACHE` (14) lifts keep their frames. Motion Off and
-  reduced motion get stills. **It is an interval and a measurement on purpose, not rAF and not an
+  its current frame. Only the last `SW_CACHE` lifts keep their frames. (v5.346: lifters move
+  whatever the Animation setting or reduced motion says.) **It is an interval and a measurement on purpose, not rAF and not an
   IntersectionObserver**: neither fires in a page that is not being painted, and the first
   version came out blank in the preview with nothing to say why. `PACE` is sealed inside FIGLIB,
   so `swSpan` carries the 3800ms loop as a number. Measured in the preview: five visible rows all
@@ -1272,3 +1272,4 @@ These replace older rules above where they disagree.
 - The Last week card (DO IT TODAY on the new week question) has the drag handle like any card (v5.342, owner picked A). Dragging it changes only its own `DB.carry.items[].dk`; it never enters `DB.days`, has no day cap, never goes to Saved, and a finished one keeps no handle. Where a dropped planned card lands in a day counts only planned cards, not the carry or bonus cards drawn above them.
 - **No stick figures anywhere** (v5.343, owner: we do not use stick figures any more). Pump Day's Upper, Lower and Full body tiles wear the lifter (`PKFIG`: dbohp, goblet, dead; owner picked B of three): the picked kind plays its lift at about 24 frames a second (v5.344: `PK_MS` 42, built in batches by `pkPlay`; the first cut drew 16 frames a rep, about 4 a second, and the owner saw the stutter), the others hold the middle of the rep, all still when motion is off. Any new picture of a person is the lifter, never a hand drawn figure. `WZ.pump` is no longer drawn anywhere.
 - **Swap list lifters play smooth** (v5.345, owner: frames on the swap page). One frame per `SW_MS`=42ms of the rep (90 for most lifts, about 24 a second), made every eighth first then the gaps (`swOrder`), so each lifter moves at once and fills in; the lift furthest behind is made next; 8ms of making per 20ms tick; `SW_CACHE`=10. Never go back to a fixed small frame count. Also paused under a sheet, a day or the builder: Forge's hearth light, the mark glow and today's day glow (their own rules outranked the old pause; the day glow repainted its shadow every frame).
+- **Lifters always move** (v5.346, owner: the lifter is instructional, the rest is decorative). The how-to sheet, the swap list and Pump Day play their lifter whatever the Animation setting (Full, Low, Off) or the phone's reduced motion says. Animation Off is for decoration only: the background, the anvil stamp, screens sliding in. Never tie a lifter to `MOTION` or `FIGSTILL` again.
