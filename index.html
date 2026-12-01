@@ -8580,7 +8580,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.347';
+var APPV='v5.348';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -13008,47 +13008,39 @@ function listTop(id,q){var e=document.getElementById(id);if(!e)return;if(e._q!==
 // The lifter beside each swap (v5.306, owner's idea): a still of the lift on every row, so an
 // overhead press and a machine press can be told apart without knowing the names. Tap the row
 // and it swaps, as before.
-var SWP={off:null,t:0,iv:0,fr:{},lru:[],q:[],vis:[],scr:0};
-// v5.345 (owner: frames on the swap page): 28 pictures a rep was about seven a second. Now one per
-// ~42ms of the rep, the same as Pump Day. They are made every eighth one first, then the gaps, so a
-// lifter moves the moment it appears and only gets smoother. Fewer lifts are kept, as each is bigger.
-var SW_CACHE=10,SW_MS=42,SW_MAX=96;
-function swOrder(n){var o=[],had={};[8,4,2,1].forEach(function(st){for(var i=0;i<n;i+=st)if(!had[i]){had[i]=1;o.push(i);}});return o;}
-// v5.347 (owner: still slightly low frames). The pictures are ~42ms apart; storing one per screen
-// refresh would cost several times the memory. So the lifter plays on the screen's own refresh and
-// shows the two neighbouring pictures mixed by how far between them it is. Added as light ('lighter'
-// over a cleared canvas), the mix is exact: (1-a) of one plus a of the next, with no ghost left over.
-function figBlend(cv,A,B,a){
-  var x=cv.getContext('2d'),w=cv.width,h=cv.height;x.clearRect(0,0,w,h);
-  if(!B||a<0.04){x.drawImage(A,0,0,w,h);return;}
-  if(a>0.96){x.drawImage(B,0,0,w,h);return;}
-  x.globalAlpha=1-a;x.drawImage(A,0,0,w,h);
-  x.globalCompositeOperation='lighter';x.globalAlpha=a;x.drawImage(B,0,0,w,h);
-  x.globalCompositeOperation='source-over';x.globalAlpha=1;
+var SWP={t:0,raf:0,rr:0,vis:[],scr:0};
+// v5.348 (owner picked C of three, on his phone). Every lifter is drawn fresh on every screen
+// refresh, straight at the size it is shown, the same way the how-to sheet draws its lifter.
+// Stored pictures (v5.311 to v5.347) were drawn in the 480 square and shrunk, and the shrinking
+// made the edges land a little differently in each one: when the lifter moved less than a pixel
+// between pictures, that read as stutter, at any frame rate. Measured on the Fold: the screen
+// held 120 a second with three lifters drawn live. Never go back to stored, shrunk pictures.
+// figLive draws lifter L at moment k into c at c's own size, or only box {x,y,s} of the 480
+// square when one is given. FIGLIB sets its own transform as it draws, so for the one call the
+// context's setTransform puts this canvas's scale under whatever FIGLIB asks for.
+function figLive(c,L,k,box){
+  var x=c.getContext('2d'),P=CanvasRenderingContext2D.prototype,F=FIGLIB.FIG,r=L.pose(k);
+  var sc=c.width/(box?box.s:480),ox=box?box.x:0,oy=box?box.y:0;
+  P.setTransform.call(x,1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);
+  x.setTransform=function(a,b,cc,d,e,g){P.setTransform.call(this,a*sc,b*sc,cc*sc,d*sc,(e-ox)*sc,(g-oy)*sc);};
+  try{F.draw(x,L.views[0],r.p,r.gear,L.lit,L.cx[0],L.ground,F.zoomOf(L,L.views[0]));}
+  finally{delete x.setTransform;P.setTransform.call(x,1,0,0,1,0,0);}
 }
+// the swap list's picture is 58px across; its canvas matches the screen's own pixels
+function swPx(){return Math.round(58*Math.min(3,window.devicePixelRatio||1));}
 function swapItem(k){
-  var pic=figOf(k)?'<span class="swpic"><canvas width="116" height="116" data-fig="'+k+'"></canvas></span>':'';
+  var w=swPx(),pic=figOf(k)?'<span class="swpic"><canvas width="'+w+'" height="'+w+'" data-fig="'+k+'"></canvas></span>':'';
   return '<div class="swapitem'+(pic?' swf':'')+'" onclick="doSwap(\''+k+'\')">'+pic+'<span class="swtx">'+esc(EX[k].name)+'<small>'+esc(EX[k].sets.split('\n').map(fmtLine).join(', '))+'</small></span></div>';
-}
-// One pose of one lifter into a small canvas. Drawn big off screen and brought down, because the
-// rig draws to a 480 square.
-function swDraw(cv,L,k){
-  if(!SWP.off){SWP.off=document.createElement('canvas');SWP.off.width=SWP.off.height=480;}
-  var ox=SWP.off.getContext('2d'),F=FIGLIB.FIG,r=L.pose(k);
-  ox.setTransform(1,0,0,1,0,0);ox.clearRect(0,0,480,480);
-  F.draw(ox,L.views[0],r.p,r.gear,L.lit,L.cx[0],L.ground,F.zoomOf(L,L.views[0]));
-  ox.setTransform(1,0,0,1,0,0);
-  var x=cv.getContext('2d');x.clearRect(0,0,cv.width,cv.height);x.drawImage(SWP.off,0,0,480,480,0,0,cv.width,cv.height);
 }
 // How long one loop of a lift is, the same three cases kOf answers.
 // 3800 is the rig's own lift, squeeze, lower and pause added up; PACE is sealed inside FIGLIB.
 function swSpan(L){return L.cycle?(L.period||1600):L.hold?4000:3800;}
 // v5.346 (owner): always. The lifter teaches the lift; Animation Off is for decoration only.
 function swMoves(){return true;}
-// The lifters play by themselves (v5.311, owner). Drawing a lifter costs real time, so a lift's
-// loop is drawn ONCE into a short strip of frames and replayed from there, which is nearly free.
-// Only rows on screen are drawn or played, frames are made a few at a time between ticks and
-// never while the list is being scrolled, and only the last SW_CACHE lifts keep their frames.
+// The lifters play by themselves (v5.311, owner). Only rows on screen are drawn. Each row gets a
+// still the moment it comes near, so nothing is ever blank, and the rows in view move.
+// It is a measurement of where the rows are, not an IntersectionObserver: that does not fire in a
+// page that is not being painted, and the first version came out blank in the preview.
 function swSee(){
   SWP.t=0;
   var list=document.getElementById('swapList');if(!list)return;
@@ -13059,66 +13051,27 @@ function swSee(){
     var c=cvs[i],r=c.getBoundingClientRect();
     if(r.bottom<lr.top-200)continue;
     if(r.top>lr.bottom+200)break;
-    var key=c.getAttribute('data-fig'),L=figOf(key);if(!L)continue;
-    if(!c.hasAttribute('data-done')){c.setAttribute('data-done','1');try{swDraw(c,L,.5);}catch(e){}}
-    if(r.bottom>lr.top&&r.top<lr.bottom){
-      vis.push(c);
-      if(swMoves()&&!(SWP.fr[key]&&SWP.fr[key].ok===2)&&SWP.q.indexOf(key)<0)SWP.q.push(key);
-    }
+    var L=figOf(c.getAttribute('data-fig'));if(!L)continue;
+    if(!c.hasAttribute('data-done')){c.setAttribute('data-done','1');try{figLive(c,L,.5);}catch(e){}}
+    if(r.bottom>lr.top&&r.top<lr.bottom)vis.push(c);
   }
   SWP.vis=vis;
-  if(swMoves()&&!SWP.iv)SWP.iv=setInterval(swTick,20);
   if(swMoves()&&!SWP.raf)SWP.raf=requestAnimationFrame(swPlay);
 }
-function swTick(){
-  var ov=document.getElementById('swapOvl');
-  if(!ov||!ov.classList.contains('on')){clearInterval(SWP.iv);SWP.iv=0;SWP.q=[];SWP.vis=[];return;}
-  if(document.hidden)return;
-  var now=performance.now(),t0=now;
-  var onScr=function(key){return SWP.vis.some(function(c){return c.getAttribute('data-fig')===key;});};
-  // make frames, a few milliseconds' worth, unless a finger is moving the list. The lift furthest
-  // behind goes next, so every lifter on screen starts moving before any one of them is finished.
-  if(Date.now()-SWP.scr>160){
-    while(SWP.q.length&&performance.now()-t0<8){
-      var best=-1,bp=2;
-      for(var j=SWP.q.length-1;j>=0;j--){
-        var kj=SWP.q[j],fj=SWP.fr[kj];
-        if(!figOf(kj)||(fj&&fj.ok===2)||!onScr(kj)){SWP.q.splice(j,1);if(best>j)best--;continue;}   // scrolled away, or done
-        var p=fj?fj.pos/fj.n:0;if(p<=bp){bp=p;best=j;}
-      }
-      if(best<0)break;
-      var key=SWP.q[best],L=figOf(key),f=SWP.fr[key];
-      if(!f){
-        var T=swSpan(L),n=Math.max(16,Math.min(SW_MAX,Math.round(T/SW_MS)));
-        f=SWP.fr[key]={T:T,n:n,fs:new Array(n),ord:swOrder(n),pos:0,ok:0};SWP.lru.push(key);
-        while(SWP.lru.length>SW_CACHE){
-          var old=SWP.lru[0];
-          if(onScr(old))break;
-          SWP.lru.shift();delete SWP.fr[old];
-        }
-      }
-      var i=f.ord[f.pos++],c=document.createElement('canvas');c.width=c.height=116;
-      try{swDraw(c,L,FIGLIB.kOf(L,i*f.T/f.n));}catch(e){}
-      f.fs[i]=c;
-      if(f.pos>=Math.ceil(f.n/8))f.ok=1;              // every eighth is in: it can move
-      if(f.pos>=f.n){f.ok=2;SWP.q.splice(best,1);}
-    }
-  }
-}
-// plays on the screen's refresh (v5.347); the nearest picture already made stands in for one to come
+// Each refresh draws as many rows as fit in a few milliseconds and carries on from there on the
+// next, so a long list on a slower phone shares the time instead of holding the screen up.
+// Less time while a finger is moving the list, so the scroll stays first.
 function swPlay(){
   SWP.raf=0;
-  var ov=document.getElementById('swapOvl');if(!ov||!ov.classList.contains('on'))return;
-  if(!document.hidden){
-    var now=performance.now();
-    for(var v=0;v<SWP.vis.length;v++){
-      var cv=SWP.vis[v],g=SWP.fr[cv.getAttribute('data-fig')];
-      if(!g||!g.ok||!cv.isConnected)continue;
-      var n=g.n,p=(now%g.T)/g.T*n,i=Math.floor(p)%n,t=p-Math.floor(p),j=(i+1)%n,sig;
-      if(g.fs[i]&&g.fs[j])sig=i*16+Math.round(t*8);
-      else{while(!g.fs[i])i=(i+n-1)%n;j=-1;sig=-1-i;}
-      if(cv._f===sig&&cv._g===g)continue;cv._f=sig;cv._g=g;
-      figBlend(cv,g.fs[i],j<0?null:g.fs[j],t);
+  var ov=document.getElementById('swapOvl');if(!ov||!ov.classList.contains('on')){SWP.vis=[];return;}
+  var n=SWP.vis.length;
+  if(!document.hidden&&n){
+    var t0=performance.now(),cap=Date.now()-SWP.scr<160?3:6;
+    for(var done=0;done<n;done++){
+      var cv=SWP.vis[SWP.rr%n];SWP.rr=(SWP.rr+1)%n;
+      var L=cv.isConnected&&figOf(cv.getAttribute('data-fig'));
+      if(L)try{figLive(cv,L,FIGLIB.kOf(L,t0));}catch(e){}
+      if(performance.now()-t0>cap)break;
     }
   }
   SWP.raf=requestAnimationFrame(swPlay);
@@ -21706,7 +21659,7 @@ function openPump(){
   document.getElementById('pumpOvl').classList.add('on');
 }
 function pumpDraw(){
-  var K=[['upper','Upper'],['lower','Lower'],['full','Full body']].map(function(k){return k.concat('<canvas width="144" height="144" data-pk="'+k[0]+'"></canvas>');});
+  var K=[['upper','Upper'],['lower','Lower'],['full','Full body']].map(function(k){var w=PKW();return k.concat('<canvas width="'+w+'" height="'+w+'" data-pk="'+k[0]+'"></canvas>');});
   var U=pumpUnlock();
   document.getElementById('pkKinds').innerHTML=K.map(function(k){
     var st=U[k[0]];
@@ -21728,12 +21681,11 @@ function pumpDraw(){
 // ideas the stick figures drew, with the muscles at work lit as they are everywhere else. The kind
 // that is picked plays its lift; the others hold the middle of the rep. It plays whatever the
 // Animation setting says (v5.346, owner): the lifter teaches, it is not decoration.
-var PKFIG={upper:'dbohp',lower:'goblet',full:'dead'},PKF={},PKS={},PKT=0,PKB=0,PKO=null;
-// v5.344 (owner: bad frames): v5.343 drew sixteen pictures for a whole rep, about four a second,
-// and that was the stutter. The lift that plays now has one picture per ~42ms of the rep, made a
-// few at a time between ticks; the others only ever need their one still. The crop is measured
-// once from sixteen samples across the rep, so the lifter fills the tile without drifting in it.
-var PK_MS=42,PK_MAX=96,PK_BATCH=6;
+var PKFIG={upper:'dbohp',lower:'goblet',full:'dead'},PKS={},PKT=0,PKB=0,PKO=null;
+// v5.348 (owner picked C of three): the picked kind is drawn fresh on every refresh at the tile's
+// own sharpness (figLive, by the swap list), cropped to the lifter. The crop is measured once from
+// sixteen samples across the rep, so the lifter fills the tile without drifting in it.
+function PKW(){return Math.round(72*Math.min(3,window.devicePixelRatio||1));}
 function pkDraw480(L,k){
   if(!PKO){PKO=document.createElement('canvas');PKO.width=PKO.height=480;}
   var x=PKO.getContext('2d'),F=FIGLIB.FIG,r=L.pose(k);
@@ -21761,12 +21713,11 @@ function pkBox(id){
 }
 function pkShot(id,k){
   var L=FIGLIB.LIFTS[id],bx=pkBox(id);if(!L||!bx)return null;
-  pkDraw480(L,k);
-  var o=document.createElement('canvas');o.width=o.height=144;
-  o.getContext('2d').drawImage(PKO,bx.x,bx.y,bx.s,bx.s,0,0,144,144);
+  var o=document.createElement('canvas');o.width=o.height=PKW();
+  figLive(o,L,k,bx);
   return o;
 }
-// the middle of the rep, the same moment the frames start from
+// the middle of the rep, the same moment the lift starts playing from
 function pkStill(id){
   PKS[id]=PKS[id]||{};
   if(!PKS[id].still){var L=FIGLIB.LIFTS[id];if(!L)return null;var bx=pkBox(id);if(!bx)return null;PKS[id].still=pkShot(id,FIGLIB.kOf(L,bx.span/2));}
@@ -21790,28 +21741,11 @@ function pkPlay(){
   var cv=document.querySelector('#pkKinds .pk-kind.on canvas[data-pk]');if(!cv)return;
   var id=PKFIG[cv.getAttribute('data-pk')],L=FIGLIB.LIFTS[id],bx=pkBox(id);if(!L||!bx)return;
   var live=function(){var o=document.getElementById('pumpOvl');return o&&o.classList.contains('on')&&document.body.contains(cv);};
-  var n=Math.max(16,Math.min(PK_MAX,Math.round(bx.span/PK_MS)));
-  var fx=PKF[id];
-  if(!fx||fx.fr.length<n){
-    // made in small batches from the middle of the rep on, so the sheet never stalls to build it
-    fx=PKF[id]={fr:[],ms:bx.span/n};
-    var mk=function(){
-      if(!live())return;
-      for(var j=0;j<PK_BATCH&&fx.fr.length<n;j++){var i=fx.fr.length;fx.fr.push(pkShot(id,FIGLIB.kOf(L,bx.span/2+bx.span*i/n)));}
-      if(fx.fr.length<n)PKB=setTimeout(mk,0);else pkPlay();
-    };
-    PKB=setTimeout(mk,0);
-    return;
-  }
-  // one clock, on the screen's refresh, blending neighbouring pictures (v5.347)
-  var t0=performance.now(),N=fx.fr.length,T=fx.ms*N,last=-1;cancelAnimationFrame(PKT);
+  var t0=performance.now()-bx.span/2;cancelAnimationFrame(PKT);
   var step=function(){
     PKT=0;
     if(!live())return;
-    if(!document.hidden){
-      var p=((performance.now()-t0)%T)/fx.ms,i=Math.floor(p)%N,t=p-Math.floor(p),q=i*16+Math.round(t*8);
-      if(q!==last){last=q;figBlend(cv,fx.fr[i],fx.fr[(i+1)%N],t);}
-    }
+    if(!document.hidden){try{figLive(cv,L,FIGLIB.kOf(L,performance.now()-t0),bx);}catch(e){}}
     PKT=requestAnimationFrame(step);
   };
   PKT=requestAnimationFrame(step);
