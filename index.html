@@ -8580,7 +8580,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.348';
+var APPV='v5.349';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -10683,11 +10683,25 @@ function carryDone(id){
     var t=new Date(L.date+'T12:00:00').getTime();return !isNaN(t)&&t>=ws;
   });
 }
+// The tap asks first (v5.349, owner picked B of three): START IT opens the workout, LET IT GO
+// takes the extra copy off the board. It was a lot of steps to get rid of one before, and the
+// only other way out was waiting for the week to end. A copy already under way just resumes,
+// no question. Tapping outside the sheet or Back only closes it; nothing is let go by accident.
 function carryTap(id){
   var li=-1;try{li=lockedLog(id,'lw');}catch(e){}
   if(li>=0){doneTap(id,'lw',li);return;}
   if(carryDone(id)){showHistory();return;}
-  openW(id,'lw');
+  var a=DB.active&&DB.active[id];
+  if(a&&a.wk==='lw'&&loggedCount(id)>0){openW(id,'lw');return;}
+  var w=W[id];if(!w)return;
+  askCrest('FROM LAST WEEK');
+  ask('You did not get to it last week.',function(){openW(id,'lw');},w.name.replace('Optional: ',''),'START IT',function(){carryLetGo(id);},null,'LET IT GO');
+}
+// Only the extra copy goes. The workout's own day this week, the plan and every log stay as they are.
+function carryLetGo(id){
+  if(!DB.carry||!DB.carry.items)return;
+  DB.carry.items=DB.carry.items.filter(function(x){return x.id!==id;});
+  saveDB();renderHome();
 }
 function carryCard(id){
   var w=W[id];if(!w)return '';
