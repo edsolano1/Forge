@@ -798,7 +798,7 @@ body.arriving .foot{animation-delay:.72s;}
 .timer-pill.on{display:flex;}
 /* The undo note (v5.350, owner picked A of three): one line at the bottom for 5 seconds after
    something is let go, with UNDO. The line under it runs down so the time left can be seen. */
-#undoNote{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);width:min(420px,calc(100% - 32px));box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:4px 6px 4px 16px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;color:var(--txt);box-shadow:0 10px 34px rgba(0,0,0,.55);z-index:130;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;overflow:hidden;}
+#undoNote{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);width:min(420px,calc(100% - 32px));box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:4px 6px 4px 16px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;color:var(--txt);box-shadow:0 10px 34px rgba(0,0,0,.55);z-index:310;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;overflow:hidden;}
 #undoNote.on{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
 #undoNote span{flex:1;min-width:0;font-size:15px;color:var(--txt2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 #undoNote button{all:unset;cursor:pointer;min-height:44px;padding:0 12px;display:flex;align-items:center;font-family:var(--mono,ui-monospace,monospace);font-size:13px;letter-spacing:.16em;color:var(--gold);}
@@ -8592,7 +8592,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.350';
+var APPV='v5.351';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -14106,20 +14106,48 @@ function scrapBurn(i){
   var e=(DB.scrap||[])[i];if(!e)return;
   askDanger();
   var nm=String((e.w&&e.w.name)||'this workout').replace('Optional: ','');
-  ask('Delete '+nm+' for good? This one cannot be undone.',function(){
-    (DB.scrap||[]).splice(i,1);
+  ask('Delete '+nm+' for good? You get 5 seconds to undo it, then it is gone.',function(){
+    var L=DB.scrap||[];if(L[i]!==e)return;
+    L.splice(i,1);
     saveDB();scrapDraw();renderHome();
+    undoOffer(nm+' deleted for good.',function(){
+      var T=DB.scrap=DB.scrap||[];if(T.indexOf(e)>=0)return;
+      T.splice(Math.min(i,T.length),0,e);
+      saveDB();scrapDraw();renderHome();try{scrapApply();}catch(x){}
+    });
   },'Gone for good','DELETE');
+}
+// What a workout delete takes, kept so UNDO can put all of it back: the workout, where it stood,
+// its open shell and its variation, and the scrap heap as it was (a full heap drops its oldest).
+function wkUndo(id){
+  try{dayMap();}catch(e){}
+  var cp=function(x){return x===undefined?undefined:JSON.parse(JSON.stringify(x));};
+  var c=cp(DB.custom&&DB.custom[id]),a=cp(DB.active&&DB.active[id]),v=DB.vOvr?DB.vOvr[id]:undefined;
+  var days=cp(DB.days||{}),extra=(DB.extra||[]).slice(),scrap=(DB.scrap||[]).slice(),order=Object.keys(DB.custom||{});
+  return function(){
+    if(!c||(DB.custom&&DB.custom[id]))return;
+    // back in its old place among your workouts, not added on the end
+    var now=DB.custom||{},o={};
+    order.forEach(function(k){if(k===id)o[k]=c;else if(now[k])o[k]=now[k];});
+    for(var k in now)if(!o[k])o[k]=now[k];
+    DB.custom=o;
+    if(a){DB.active=DB.active||{};DB.active[id]=a;}
+    if(v!==undefined){DB.vOvr=DB.vOvr||{};DB.vOvr[id]=v;}
+    DB.days=days;DB.extra=extra;DB.scrap=scrap;
+    saveDB();mergeCustom();renderHome();try{scrapApply();}catch(e){}
+  };
 }
 function mkDeleteX(id){
   if(openHere(id)){closeOvl('mkActOvl');mkNote('This workout has a session open. Finish it first.');return;}
   var nm=(W[id]&&W[id].name.replace('Optional: ',''))||'this workout';
   closeOvl('mkActOvl');
   ask('Delete '+nm+'? It goes to the scrap heap, and sessions you already logged stay in your history.',function(){
+    var back=wkUndo(id);
     scrapPut(id);
     DB.extra=(DB.extra||[]).filter(function(x){return x!==id;});
     if(DB.custom)delete DB.custom[id];
     saveDB();mergeCustom();renderHome();
+    undoOffer(nm+' deleted.',back);
   },'Delete this workout','DELETE');
 }
 function mkRestore(id){
@@ -14158,6 +14186,7 @@ function mkDelete(id){
   var msg='Delete '+nm+'? It goes to the scrap heap, and sessions you already logged stay in your history.';
   ask(msg,
     function(){
+      var back=wkUndo(id);
       scrapPut(id);                          // recoverable for the next twenty deletes (v5.236)
       planDropSilent(id);                    // out of whichever day held it, and off the rack
       if(DB.custom)delete DB.custom[id];
@@ -14166,6 +14195,7 @@ function mkDelete(id){
       saveDB();mergeCustom();
       try{closeMake();}catch(e){}            // deleted from inside the editor - do not leave it open
       renderHome();
+      undoOffer(nm+' deleted.',back);
     },'Delete this workout','DELETE');
 }
 // Reshaping a day starts from the day that is already there. Building from nothing is still
@@ -14826,7 +14856,15 @@ function mkDelRow(i){
   var r=MK.rows[i];if(!r)return;
   function go(){
     var j=MK.rows.indexOf(r);if(j<0)return;
+    var M=MK,rows=MK.rows.slice(),gs=rows.map(function(x){return x.g;});
     MK.rows.splice(j,1);mkTidyGroups();mkTouch();mkRender();
+    // UNDO only while the same editor is still open: nothing is saved until SAVE anyway.
+    undoOffer((EX[r.id]?EX[r.id].name:r.id)+' removed.',function(){
+      if(MK!==M||!document.getElementById('make').classList.contains('on'))return;
+      MK.rows.splice.apply(MK.rows,[0,MK.rows.length].concat(rows));
+      rows.forEach(function(x,k){x.g=gs[k];});
+      mkTouch();mkRender();
+    });
   }
   var b=r.base,typed=!!r.typed||!!(b&&(r.w!==b.w||r.r!==b.r));
   if(typed||mkRowLogged(r)){
@@ -18168,10 +18206,18 @@ function deleteLog(i){
   if(!L)return;
   var w=W[L.day],s=histSetsOf(L);
   askDanger();
-  ask('This erases '+s.n+' set'+(s.n===1?'':'s')+' from '+pretty(L.date)+' and cannot be undone.',function(){
+  ask('This erases '+s.n+' set'+(s.n===1?'':'s')+' from '+pretty(L.date)+'. You get 5 seconds to undo it.',function(){
+    if(DB.logs[i]!==L)return;
     DB.logs.splice(i,1);
     saveDB();
     HIST.sel=null;
+    // UNDO puts the same session back in the same place, sets, grades and all.
+    undoOffer('Session from '+pretty(L.date)+' deleted.',function(){
+      if(DB.logs.indexOf(L)>=0)return;
+      DB.logs.splice(Math.min(i,DB.logs.length),0,L);
+      saveDB();renderHome();
+      try{if(document.getElementById('histOvl').classList.contains('on'))renderHist();}catch(x){}
+    });
     if(!DB.logs.length){closeOvl('histOvl');renderHome();return;}
     renderHist();renderHome();
   },'Delete '+(w?w.name.replace('Optional: ',''):(L.name||'A deleted workout'))+'?','DELETE');
@@ -20741,8 +20787,16 @@ function walkRm(i){
     // The tombstone keeps its time window now, not just its id: with two apps writing,
     // the same outing can come back later under a different id, and a removal has to
     // hold against the twin too.
+    if(DB.walks[i]!==w)return;
+    var had=(w.hc&&DB.walkGone)?DB.walkGone[w.hc]:undefined;
     if(w.hc){DB.walkGone=DB.walkGone||{};DB.walkGone[w.hc]=(w.ts?{t:w.ts,m:(w.min||0)}:1);}
     DB.walks.splice(i,1);saveDB();renderHist();
+    undoOffer('Walk removed.',function(){
+      DB.walks=DB.walks||[];if(DB.walks.indexOf(w)>=0)return;
+      if(w.hc&&DB.walkGone){if(had===undefined)delete DB.walkGone[w.hc];else DB.walkGone[w.hc]=had;}
+      DB.walks.splice(Math.min(i,DB.walks.length),0,w);
+      saveDB();renderHist();renderHome();
+    });
   },'Remove this walk?','REMOVE');
 }
 // SYNC WALKS NOW, where the walks are. In Settings it was a button that described a
@@ -21676,6 +21730,7 @@ function pumpHello(seedOnly){
 function pumpHideAsk(){
   ask('It leaves Saved workouts. Settings can put it back, and nothing you logged is lost.',function(){
     DB.pumpHide=1;saveDB();closeOvl('pumpOvl');renderHome();pumpBackDraw();
+    undoOffer('Pump Day removed.',function(){if(!DB.pumpHide)return;delete DB.pumpHide;saveDB();renderHome();pumpBackDraw();});
   },'Remove Pump Day?','REMOVE');
 }
 function pumpBack(){
@@ -22070,10 +22125,21 @@ function exEdSave(keep){
 function exEdRemove(){
   var e=EXED;if(!e||exLogged(e.wk,e.id))return;
   var n=document.getElementById('exEdName').textContent;
+  // UNDO puts back both places a removal can be written: the kept edits and today's.
+  function gone(keep){
+    var wk=e.wk,A=DB.active&&DB.active[wk];
+    var kept=JSON.parse(JSON.stringify(DB.dayEdit||{})),today=(A&&A.edit)?JSON.parse(JSON.stringify(A.edit)):null;
+    exEdWrite(keep,function(t){t.hide=t.hide||{};t.hide[e.id]=1;});
+    undoOffer(n+(keep?' removed.':' removed for today.'),function(){
+      DB.dayEdit=kept;
+      var B=DB.active&&DB.active[wk];if(B){if(today)B.edit=today;else delete B.edit;}
+      saveDB();if(CUR)renderSession();renderHome();
+    });
+  }
   ask('It comes off this workout. Nothing already in your history is touched.',
-    function(){exEdWrite(true,function(t){t.hide=t.hide||{};t.hide[e.id]=1;});},
+    function(){gone(true);},
     'Remove '+n+'?','REMOVE PERMANENTLY',null,
-    {label:'JUST TODAY',fn:function(){exEdWrite(false,function(t){t.hide=t.hide||{};t.hide[e.id]=1;});}});
+    {label:'JUST TODAY',fn:function(){gone(false);}});
 }
 // A block that stops being a superset must lose the superset's heading too, or a lone
 // exercise is left sitting under a title that no longer describes it.
