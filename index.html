@@ -796,6 +796,17 @@ body.arriving .foot{animation-delay:.72s;}
 /* Sat under the navigation bar in the app build - the timer was there, just unreadable. */
 .timer-pill{display:none;align-items:center;gap:9px;position:fixed;bottom:calc(22px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--surface2);border:1px solid var(--line);color:var(--txt);padding:9px 11px 9px 13px;border-radius:16px;z-index:120;box-shadow:0 10px 34px rgba(0,0,0,.55);white-space:nowrap;}
 .timer-pill.on{display:flex;}
+/* The undo note (v5.350, owner picked A of three): one line at the bottom for 5 seconds after
+   something is let go, with UNDO. The line under it runs down so the time left can be seen. */
+#undoNote{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);width:min(420px,calc(100% - 32px));box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:4px 6px 4px 16px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;color:var(--txt);box-shadow:0 10px 34px rgba(0,0,0,.55);z-index:130;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;overflow:hidden;}
+#undoNote.on{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
+#undoNote span{flex:1;min-width:0;font-size:15px;color:var(--txt2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#undoNote button{all:unset;cursor:pointer;min-height:44px;padding:0 12px;display:flex;align-items:center;font-family:var(--mono,ui-monospace,monospace);font-size:13px;letter-spacing:.16em;color:var(--gold);}
+#undoNote button:focus-visible{outline:2px solid var(--gold);outline-offset:-4px;border-radius:10px;}
+#undoNote i{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold);transform-origin:left;}
+#undoNote.on i{animation:undoRun 5s linear forwards;}
+@keyframes undoRun{from{transform:scaleX(1);}to{transform:scaleX(0);}}
+body:has(.timer-pill.on) #undoNote{bottom:calc(84px + env(safe-area-inset-bottom,0px));}
 .ttime{font-family:var(--mono);font-size:20px;font-weight:500;min-width:58px;text-align:center;letter-spacing:-.03em;}
 .tbtn{font-size:13px;font-weight:500;padding:10px 11px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--txt2);cursor:pointer;}
 .tbtn:hover{color:var(--txt);}
@@ -4015,6 +4026,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
   </div>
 </div>
 
+<div id="undoNote" role="status" aria-live="polite"><span id="undoMsg"></span><button type="button" onclick="undoNow()">UNDO</button><i></i></div>
 <div class="ovl" id="lvlOvl">
   <div class="sheet lvl-s" style="max-width:440px">
     <!-- Level ups you can judge: with more than one ready the sheet first says how many and offers
@@ -8580,7 +8592,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.349';
+var APPV='v5.350';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -10698,11 +10710,34 @@ function carryTap(id){
   ask('You did not get to it last week.',function(){openW(id,'lw');},w.name.replace('Optional: ',''),'START IT',function(){carryLetGo(id);},null,'LET IT GO');
 }
 // Only the extra copy goes. The workout's own day this week, the plan and every log stay as they are.
+// UNDO (v5.350) puts the same entry back where it was, same day and same place in the list, so
+// nothing new is made and it still clears when the week ends.
 function carryLetGo(id){
   if(!DB.carry||!DB.carry.items)return;
+  var ws=DB.carry.ws,at=-1,item=null;
+  DB.carry.items.forEach(function(x,i){if(x.id===id&&at<0){at=i;item={id:x.id,dk:x.dk};}});
+  if(at<0)return;
   DB.carry.items=DB.carry.items.filter(function(x){return x.id!==id;});
   saveDB();renderHome();
+  var nm=W[id]?W[id].name.replace('Optional: ',''):'Workout';
+  undoOffer(nm+' let go.',function(){
+    if(!DB.carry||DB.carry.ws!==ws||!DB.carry.items)return;   // the week turned over meanwhile
+    if(DB.carry.items.some(function(x){return x.id===id;}))return;
+    DB.carry.items.splice(Math.min(at,DB.carry.items.length),0,item);
+    saveDB();renderHome();
+  });
 }
+// One note at a time: a new one replaces the last, and its UNDO goes with it.
+var UNDO={t:0,fn:null};
+function undoOffer(msg,fn){
+  var n=document.getElementById('undoNote');if(!n)return;
+  clearTimeout(UNDO.t);UNDO.fn=fn;
+  document.getElementById('undoMsg').textContent=msg;
+  n.classList.remove('on');void n.offsetWidth;n.classList.add('on');   // restart the line
+  UNDO.t=setTimeout(undoHide,5000);
+}
+function undoHide(){clearTimeout(UNDO.t);UNDO.fn=null;var n=document.getElementById('undoNote');if(n)n.classList.remove('on');}
+function undoNow(){var fn=UNDO.fn;undoHide();if(fn)fn();}
 function carryCard(id){
   var w=W[id];if(!w)return '';
   var done=carryDone(id);
