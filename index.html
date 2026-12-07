@@ -8614,7 +8614,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.355';
+var APPV='v5.356';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -13965,6 +13965,7 @@ function forgeFilm(f,dk,id,kit){
   var HS=[[0,[58,52,48]],[.2,[110,30,12]],[.4,[200,48,16]],[.6,[255,122,26]],[.8,[255,208,96]],[1,[255,246,224]]];
   var heat=function(h,a){h=cl(h,0,1);for(var i=1;i<HS.length;i++){if(h<=HS[i][0]){var p=(h-HS[i-1][0])/(HS[i][0]-HS[i-1][0]),c0=HS[i-1][1],c1=HS[i][1];
     return 'rgba('+Math.round(lerp(c0[0],c1[0],p))+','+Math.round(lerp(c0[1],c1[1],p))+','+Math.round(lerp(c0[2],c1[2],p))+','+(a===undefined?1:a)+')';}}return 'rgba(255,246,224,1)';};
+  var rrp=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();};
   var rr=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();};
   // The lifter, made once at the size the finished card shows it: a stamped outline, and for each
   // blow the muscles that blow lights, cut out against the unlit body.
@@ -13987,7 +13988,12 @@ function forgeFilm(f,dk,id,kit){
   var live=mk();
   // ---- times, in stage seconds; the whole thing plays 1.2 times slower than these
   var SLOW=1.2,AL=1.1,HT=[.3,.8,1.3],QS=1.9,QE=2.45,LAND=2.6,LEND=.8;
-  var SZ=[[120,50,20],[166,84,12],[206,118,8],[240,150,5]],CX=150,CY=360,POT={x:112,y:168};
+  var SZ=[[120,50,20],[166,84,12],[204,116,8],[228,140,5]],CX=150,CY=366,POT={x:112,y:168};
+  // The hammer is a cross peen held just off the right edge. HD is the handle's angle at the blow,
+  // HC where its face lands, HP the hand it swings from (worked back from those), HR at rest.
+  var HD=160*Math.PI/180,HL=170,HC={x:CX+16,y:CY-6},HR=HD+1.0;
+  var HP={x:HC.x-(HL*Math.cos(HD)+33*Math.sin(HD)),y:HC.y-(HL*Math.sin(HD)-33*Math.cos(HD))};
+  var DC=[.7,.85,.99];   // the three metals' heats: copper, gold, white
   var prect=function(tt){var n=0;HT.forEach(function(h){if(tt>=h)n++;});var z=SZ[n];
     if(n>0){var a=SZ[n-1],p=ease(seg(tt,HT[n-1],HT[n-1]+.07)),sq=Math.sin(seg(tt,HT[n-1],HT[n-1]+.16)*Math.PI)*.05;
       z=[lerp(a[0],z[0],p)*(1+sq),lerp(a[1],z[1],p)*(1-sq*.4),lerp(a[2],z[2],p)];}
@@ -14002,19 +14008,78 @@ function forgeFilm(f,dk,id,kit){
     var g=c.createRadialGradient(x,y,0,x,y,260);g.addColorStop(0,'rgba(255,246,224,'+a+')');g.addColorStop(1,'rgba(255,160,60,0)');c.fillStyle=g;c.fillRect(SX,SY,SWd,SHd);};
   var shake=function(t){var v=0;HT.forEach(function(h){var d=t-h;if(d>=0&&d<.2)v+=(1-d/.2)*6*Math.sin(d*90);});return v;};
   var glowFloor=function(a,t){var g=c.createRadialGradient(150,SY+SHd+40,10,150,SY+SHd+40,SHd*.8);g.addColorStop(0,'rgba(255,120,30,'+(.55*a*(.9+.1*Math.sin(t*9)))+')');g.addColorStop(.5,'rgba(140,40,10,'+(.25*a)+')');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(SX,SY,SWd,SHd);};
-  var anvil=function(a){if(a<=0)return;c.save();c.globalAlpha*=a;
-    c.beginPath();c.moveTo(22,286);c.lineTo(0,330);c.lineTo(0,350);c.lineTo(22,440);c.closePath();c.fillStyle='#241a16';c.fill();
-    rr(22,276,256,168,14);var fg=c.createLinearGradient(0,276,0,444);fg.addColorStop(0,'#4a3c36');fg.addColorStop(1,'#2c221e');c.fillStyle=fg;c.fill();
-    c.strokeStyle='rgba(255,140,50,.35)';c.lineWidth=1.5;c.stroke();
-    c.fillStyle='#1a1210';c.fillRect(30,444,240,34);c.beginPath();c.moveTo(70,478);c.lineTo(230,478);c.lineTo(256,540);c.lineTo(44,540);c.closePath();c.fill();
+  // A London pattern anvil seen from above and in front, on a wooden stump: horn to the left, the
+  // hardy and pritchel holes at the heel, a face wide enough for the finished plate. g is the heat
+  // of the metal on it, thrown back off the face.
+  var anvil=function(a,g){if(a<=0)return;c.save();c.globalAlpha*=a;
+    var sb=SY+SHd;
+    var wg=c.createLinearGradient(56,0,272,0);wg.addColorStop(0,'#24160d');wg.addColorStop(.5,'#4a2f1c');wg.addColorStop(1,'#1e120b');
+    c.fillStyle=wg;c.fillRect(56,546,216,Math.max(10,sb-546));
+    c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1;
+    for(var i=0;i<6;i++){var gx=72+i*36+rnd(i+200)*10;c.beginPath();c.moveTo(gx,552);c.lineTo(gx+rnd(i+210)*6-3,sb);c.stroke();}
+    c.fillStyle='#5a3a22';c.beginPath();c.ellipse(164,546,108,8,0,0,7);c.fill();
+    // feet
+    c.beginPath();c.moveTo(108,506);c.lineTo(220,506);c.lineTo(262,536);c.quadraticCurveTo(266,546,256,546);c.lineTo(72,546);c.quadraticCurveTo(62,546,66,536);c.closePath();
+    var bg=c.createLinearGradient(0,506,0,546);bg.addColorStop(0,'#2e2a2b');bg.addColorStop(1,'#191617');c.fillStyle=bg;c.fill();
+    // waist
+    c.beginPath();c.moveTo(76,468);c.lineTo(252,468);c.quadraticCurveTo(222,486,222,508);c.lineTo(106,508);c.quadraticCurveTo(106,486,76,468);c.closePath();
+    var ws=c.createLinearGradient(76,0,252,0);ws.addColorStop(0,'#1c1a1b');ws.addColorStop(.45,'#3c3839');ws.addColorStop(1,'#151314');c.fillStyle=ws;c.fill();
+    // the face's front edge, and the horn's underside
+    c.beginPath();c.moveTo(40,446);c.lineTo(288,446);c.lineTo(288,462);c.quadraticCurveTo(288,470,280,470);c.lineTo(48,470);c.quadraticCurveTo(40,470,40,462);c.closePath();
+    var fb=c.createLinearGradient(0,446,0,470);fb.addColorStop(0,'#3f3b3d');fb.addColorStop(1,'#222021');c.fillStyle=fb;c.fill();
+    c.beginPath();c.moveTo(44,446);c.quadraticCurveTo(20,420,4,378);c.quadraticCurveTo(22,436,44,468);c.closePath();c.fillStyle='#211e1f';c.fill();
+    // the horn, rounded, with a shine along its top
+    c.beginPath();c.moveTo(46,318);c.quadraticCurveTo(14,340,4,378);c.quadraticCurveTo(16,416,46,446);c.closePath();
+    var hg=c.createLinearGradient(0,318,0,446);hg.addColorStop(0,'#2a2729');hg.addColorStop(.42,'#77726f');hg.addColorStop(.58,'#57524f');hg.addColorStop(1,'#272425');c.fillStyle=hg;c.fill();
+    // the face
+    rr(40,292,248,154,8);var ft=c.createLinearGradient(0,292,0,446);ft.addColorStop(0,'#2e2b2d');ft.addColorStop(.5,'#3a3638');ft.addColorStop(1,'#2a2729');c.fillStyle=ft;c.fill();
+    var wn=c.createRadialGradient(164,369,10,164,369,140);wn.addColorStop(0,'rgba(190,185,180,.22)');wn.addColorStop(1,'rgba(190,185,180,0)');c.fillStyle=wn;c.fill();
+    c.strokeStyle='rgba(235,228,220,.16)';c.lineWidth=1;c.stroke();
+    c.strokeStyle='rgba(240,232,224,.4)';c.lineWidth=1.4;c.beginPath();c.moveTo(48,445);c.lineTo(280,445);c.stroke();
+    c.fillStyle='#0a0808';c.fillRect(269,312,11,11);c.beginPath();c.arc(274.5,340,3.6,0,7);c.fill();
+    if(g>0){var hw=c.createRadialGradient(CX,CY,20,CX,CY,175);hw.addColorStop(0,'rgba(255,150,60,'+(.5*g)+')');hw.addColorStop(1,'rgba(255,120,30,0)');
+      c.save();rr(40,292,248,154,8);c.clip();c.fillStyle=hw;c.fillRect(0,280,300,180);c.restore();
+      c.fillStyle='rgba(255,140,50,'+(.25*g)+')';c.fillRect(40,446,248,2);}
     c.restore();};
+  // The cross peen: a hickory handle, tapered, through a steel head whose face is on the side it
+  // swings toward. g lights the face's edge with the metal's glow as it comes close.
+  var hammer=function(px,py,ang,g,al){if(al<=0)return;
+    var ca=Math.cos(ang),sa=Math.sin(ang),ex=px+HL*ca,ey=py+HL*sa,nx=-sa,ny=ca,bx=px-140*ca,by=py-140*sa;
+    c.save();c.globalAlpha*=al;
+    c.beginPath();c.moveTo(bx+nx*5.6,by+ny*5.6);c.lineTo(ex+nx*3.4,ey+ny*3.4);c.lineTo(ex-nx*3.4,ey-ny*3.4);c.lineTo(bx-nx*5.6,by-ny*5.6);c.closePath();
+    var hw=c.createLinearGradient(ex+nx*4,ey+ny*4,ex-nx*4,ey-ny*4);hw.addColorStop(0,'#4a2e1a');hw.addColorStop(.42,'#b8834f');hw.addColorStop(1,'#573620');c.fillStyle=hw;c.fill();
+    c.strokeStyle='rgba(70,36,14,.55)';c.lineWidth=.8;c.beginPath();c.moveTo(bx+nx*1.5,by+ny*1.5);c.lineTo(ex+nx*.8,ey+ny*.8);c.stroke();
+    c.translate(ex,ey);c.rotate(ang);
+    c.fillStyle='#8a5c36';c.fillRect(14,-3,4,6);
+    var sg=c.createLinearGradient(-17,0,17,0);sg.addColorStop(0,'#202227');sg.addColorStop(.28,'#8e949d');sg.addColorStop(.42,'#c3c8cf');sg.addColorStop(.6,'#5d626a');sg.addColorStop(1,'#1a1c20');
+    c.beginPath();c.moveTo(-15,-34);c.lineTo(15,-34);c.lineTo(17,-30);c.lineTo(17,-25);c.lineTo(14,-22);c.lineTo(14,22);c.lineTo(16,25);c.lineTo(16,29);c.lineTo(13,32);c.lineTo(-13,32);c.lineTo(-16,29);c.lineTo(-16,25);c.lineTo(-14,22);c.lineTo(-14,-22);c.lineTo(-17,-25);c.lineTo(-17,-30);c.closePath();
+    c.fillStyle=sg;c.fill();c.strokeStyle='rgba(255,255,255,.2)';c.lineWidth=1;c.stroke();
+    c.strokeStyle='rgba(0,0,0,.45)';c.beginPath();c.moveTo(-14,-22);c.lineTo(14,-22);c.moveTo(-14,22);c.lineTo(14,22);c.stroke();
+    c.fillStyle='#14161a';c.fillRect(-14,-3.5,3,7);
+    c.fillStyle='rgba(255,150,60,'+(.2+.65*g)+')';c.fillRect(-15,-34,30,2.6);
+    c.restore();};
+  // a blow's ring, spreading across the metal
+  var ring=function(t,t0){var d=t-t0;if(d<0||d>.3)return;var k=d/.3,rx=12+k*110;
+    c.save();c.strokeStyle=heat(1,(1-k)*.7);c.lineWidth=.6+2.4*(1-k);c.beginPath();c.ellipse(HC.x,HC.y,rx,rx*.42,0,0,7);c.stroke();c.restore();};
+  // The quench cools the plate from its edges in: a front runs to the middle, the temper colours
+  // (straw, then blue) riding just ahead of the steel it leaves behind.
+  var quenchFront=function(r,cool){
+    var k=cool*(Math.min(r.w,r.h)/2+8),iw=r.w-2*k,ih=r.h-2*k,fa=1-ease(seg(cool,.6,1));
+    c.save();rr(r.x,r.y,r.w,r.h,10);c.clip();
+    if(iw>1&&ih>1){
+      c.shadowColor='rgba(84,100,190,.8)';c.shadowBlur=6*S;c.strokeStyle='rgba(84,100,190,'+(.32*fa)+')';c.lineWidth=4;rr(r.x+k-5,r.y+k-5,iw+10,ih+10,12);c.stroke();
+      c.shadowColor='rgba(236,196,112,.8)';c.strokeStyle='rgba(236,196,112,'+(.5*fa)+')';c.lineWidth=2;rr(r.x+k-1.5,r.y+k-1.5,iw+3,ih+3,11);c.stroke();c.shadowBlur=0;
+      rr(r.x+k,r.y+k,iw,ih,10);var g=c.createLinearGradient(0,r.y+k,0,r.y+k+ih);g.addColorStop(0,heat(.56-.1*cool));g.addColorStop(1,heat(.46-.1*cool));
+      c.globalAlpha*=fa;c.fillStyle=g;c.shadowColor=heat(.5);c.shadowBlur=12*S;c.fill();}
+    c.restore();rr(r.x,r.y,r.w,r.h,10);};
   // the piece: o.stamp (lifter pressed in), o.stage (muscles lit), o.pulse (fresh blow), o.liveA (moving lifter), o.txt (name)
   var plate=function(r,ht,o){
     var a=cl(ht/.5,0,1);
     c.fillStyle='rgba(0,0,0,.45)';rr(r.x+5,r.y+7,r.w,r.h+r.th,10);c.fill();
     if(r.th>.5){rr(r.x,r.y+r.th,r.w,r.h,10);c.fillStyle=a>0?heat(ht*.72):'#0c0705';c.fill();}
     rr(r.x,r.y,r.w,r.h,10);c.fillStyle='#160d08';c.fill();
-    if(a>0){c.save();c.globalAlpha*=a;var g=c.createLinearGradient(r.x,r.y,r.x,r.y+r.h);g.addColorStop(0,heat(ht*.95+.05));g.addColorStop(1,heat(ht*.8));
+    if(o.cool>0&&o.cool<1)quenchFront(r,o.cool);
+    else if(a>0){c.save();c.globalAlpha*=a;var g=c.createLinearGradient(r.x,r.y,r.x,r.y+r.h);g.addColorStop(0,heat(ht*.95+.05));g.addColorStop(1,heat(ht*.8));
       c.fillStyle=g;c.shadowColor=heat(.7,.8);c.shadowBlur=30*a*S;c.fill();c.restore();}
     c.strokeStyle=a>.05?heat(Math.min(1,ht+.2)):'#c57a34';c.lineWidth=1.5;c.stroke();
     c.save();rr(r.x,r.y,r.w,r.h,10);c.clip();var ga=c.globalAlpha;
@@ -14042,58 +14107,106 @@ function forgeFilm(f,dk,id,kit){
     var cool=ease(seg(tt,QS,QE));
     glowFloor(1-.6*cool,tt);embers(tt,28,1-.5*cool);
     c.save();c.translate(shake(tt),0);
-    anvil(1);
+    anvil(1,tt<QS?1:1-cool);
     var r=prect(tt),ht=tt<QS?1-.38*ease(seg(tt,0,.28))-.03*n:.5*(1-cool);
     var pulse=n?1-ease(seg(tt,HT[n-1],HT[n-1]+.35)):0;
     if(tt>=QS)figTo(live,L,FIGLIB.kOf(L,box.span/2+(tt-QS)*1000*SLOW),box,V,lits[3]);
-    plate(r,ht,{stamp:n?ease(seg(tt,HT[0],HT[0]+.06)):0,stage:n,pulse:pulse,liveA:tt>=QS?ease(seg(tt,QS,QE)):0,txt:n>=3?ease(seg(tt,HT[2],HT[2]+.08)):0});
-    // the hammer, pivoting off to the right
-    var D=Math.atan2(CY-250,CX-310),R=D+.95,ang=R;
-    HT.forEach(function(h){var d=tt-h;if(d>=-.08&&d<0)ang=lerp(R,D,(d+.08)/.08);else if(d>=0&&d<.22)ang=lerp(D,R,ease(d/.22));});
-    var away=ease(seg(tt,HT[2]+.2,HT[2]+.45)),ha=(1-away)*ease(seg(tt,0,.2));
-    if(ha>0){c.save();c.globalAlpha*=ha;var px=310+away*90,py=250,hx=px+175*Math.cos(ang),hy=py+175*Math.sin(ang);
-      c.strokeStyle='#6b4a30';c.lineWidth=8;c.lineCap='round';c.beginPath();c.moveTo(px,py);c.lineTo(hx,hy);c.stroke();
-      c.translate(hx,hy);c.rotate(ang-Math.PI);var hg=c.createLinearGradient(0,-26,0,20);hg.addColorStop(0,'#8a8a92');hg.addColorStop(1,'#3a3a40');c.fillStyle=hg;rr(-22,-34,30,44,4);c.fill();c.restore();}
+    plate(r,ht,{stamp:n?ease(seg(tt,HT[0],HT[0]+.06)):0,stage:n,pulse:pulse,liveA:tt>=QS?ease(seg(tt,QS,QE)):0,txt:n>=3?ease(seg(tt,HT[2],HT[2]+.08)):0,cool:tt>=QS?cool:0});
+    // The hammer: up at rest, a little higher to wind up, then down hard and fast onto the face,
+    // and back up. Its shadow closes on the metal as it comes, and a fast stroke leaves a blur.
+    var ang=HR,down=0;
+    HT.forEach(function(h){var d=tt-h;
+      if(d>=-.22&&d<-.08)ang=HR+.2*ease((d+.22)/.14);
+      else if(d>=-.08&&d<0){var q=(d+.08)/.08;ang=lerp(HR+.2,HD,q*q);down=1;}
+      else if(d>=0&&d<.28)ang=lerp(HD,HR,ease(d/.28));});
+    var away=ease(seg(tt,HT[2]+.2,HT[2]+.45)),ha=(1-away)*ease(seg(tt,0,.2)),near=cl(1-(ang-HD)/(HR+.2-HD),0,1);
+    if(ha>0){
+      var wind=0;HT.forEach(function(h){var d=tt-h;if(d>=-.22&&d<0)wind=1;});
+      if(wind&&near>.2){var sa=.22*ha*(near-.2)/.8,shg=c.createRadialGradient(HC.x,HC.y+4,0,HC.x,HC.y+4,28);
+        shg.addColorStop(0,'rgba(40,10,0,'+sa+')');shg.addColorStop(1,'rgba(40,10,0,0)');c.fillStyle=shg;c.beginPath();c.ellipse(HC.x,HC.y+4,28,12,0,0,7);c.fill();}
+      var hx=HP.x+away*90;
+      if(down)for(var gk=3;gk>=1;gk--)hammer(hx,HP.y,ang+gk*.1,0,ha*.16/gk);
+      hammer(hx,HP.y,ang,tt<QS?near:0,ha);
+    }
     c.restore();
-    HT.forEach(function(h,i){flash(tt,h,CX,CY);sparks(tt,h,CX,CY-10,44,i*100+3);});
+    HT.forEach(function(h,i){flash(tt,h,HC.x,HC.y);ring(tt,h);sparks(tt,h,HC.x,HC.y-6,44,i*100+3);});
     // steam
+    // Steam: soft and light, warm where the metal lights it from below, white as it climbs, and
+    // thin hissing wisps curling off the surface.
     var stm=seg(tt,QS-.05,QE+.1);
-    if(stm>0&&stm<1)for(var i=0;i<22;i++){var d0=rnd(i+40)*.35,p=cl((stm-d0)/(1-d0),0,1);if(p<=0)continue;
-      var sx=r.x+12+rnd(i+60)*(r.w-24)+Math.sin(p*5+i)*8,sy=r.y+r.h*.6-p*(120+rnd(i+80)*120),sr=12+p*30,sa=.34*(1-p)*Math.min(1,p*6);
-      var sg=c.createRadialGradient(sx,sy,0,sx,sy,sr);sg.addColorStop(0,'rgba(240,234,226,'+sa+')');sg.addColorStop(.6,'rgba(220,214,206,'+(sa*.5)+')');sg.addColorStop(1,'rgba(200,196,190,0)');
-      c.fillStyle=sg;c.beginPath();c.arc(sx,sy,sr,0,7);c.fill();}
+    if(stm>0&&stm<1){c.save();c.globalCompositeOperation='lighter';
+      for(var i=0;i<18;i++){var d0=rnd(i+40)*.4,p=cl((stm-d0)/(1-d0),0,1);if(p<=0||p>=1)continue;
+        var sx=r.x+14+rnd(i+60)*(r.w-28)+Math.sin(p*4+i)*14*p,sy=r.y+r.h*.55-p*(110+rnd(i+80)*140),sr=12+p*44,sa=.3*(1-p)*Math.min(1,p*5);
+        var col=Math.round(lerp(255,246,p))+','+Math.round(lerp(226,243,p))+','+Math.round(lerp(204,240,p));
+        var sg=c.createRadialGradient(sx,sy,0,sx,sy,sr);sg.addColorStop(0,'rgba('+col+','+sa+')');sg.addColorStop(.55,'rgba('+col+','+(sa*.45)+')');sg.addColorStop(1,'rgba('+col+',0)');
+        c.fillStyle=sg;c.beginPath();c.arc(sx,sy,sr,0,7);c.fill();}
+      c.lineCap='round';
+      for(var i=0;i<5;i++){var d0=rnd(i+140)*.35,p=cl((stm-d0)/(1-d0),0,1);if(p<=0||p>=1)continue;
+        var wx=r.x+20+rnd(i+150)*(r.w-40),wy=r.y+r.h*.4,hh=30+p*80;c.strokeStyle='rgba(255,246,236,'+(.1*(1-p))+')';c.lineWidth=2+4*p;
+        c.beginPath();c.moveTo(wx,wy-hh*.2);c.bezierCurveTo(wx+14*Math.sin(i+p*3),wy-hh*.5,wx-14*Math.cos(i+p*4),wy-hh*.8,wx+6*Math.sin(i*2+p*5),wy-hh);c.stroke();}
+      c.restore();}
     // the words, written in as each group is struck
     if(n){c.save();c.textAlign='center';
       if(n>=3){c.globalAlpha*=ease(seg(tt,HT[2],HT[2]+.15));c.fillStyle='#fff6e6';c.font='34px Marcellus,Georgia,serif';c.fillText(NAME,150,92);c.globalAlpha=1;}
-      c.fillStyle='#ffd8a8';c.font='15px Barlow,sans-serif';c.shadowColor='rgba(255,140,40,.9)';c.shadowBlur=8*pulse*S;
+      c.fillStyle='#ffd8a8';c.font='17px Barlow,sans-serif';c.shadowColor='rgba(255,140,40,.9)';c.shadowBlur=8*pulse*S;
       c.fillText(n>=3?LINE:FD.words[n-1],150,n>=3?118:100);c.restore();}
   };
   var alloy=function(t){
     glowFloor(ease(seg(t,0,.4)),t);embers(t,24,ease(seg(t,0,.4)));
-    anvil(ease(seg(t,.25,.6)));
-    var mA=ease(seg(t,.25,.55)),fill=ease(seg(t,.78,1.02)),I=SZ[0],ix=CX-I[0]/2,iy=CY-I[1]/2,open=ease(seg(t,1.02,1.1));
-    if(fill>=1)plate({x:ix,y:iy,w:I[0],h:I[1],th:I[2]},1,{stamp:0,stage:0,pulse:0,liveA:0,txt:0});
-    if(mA>0&&open<1){c.save();c.globalAlpha*=mA*(1-open);var o=10+open*18;
-      rr(ix-o,iy-o,I[0]+o*2,I[1]+o*2,10);c.fillStyle='#2a201c';c.fill();c.strokeStyle='#5a4a42';c.lineWidth=1.5;c.stroke();
-      if(fill<1){rr(ix,iy,I[0],I[1],8);c.fillStyle='#0a0604';c.fill();
-        if(fill>0){var fw=I[0]*fill,fh=I[1]*Math.min(1,fill*1.6);rr(CX-fw/2,CY-fh/2,fw,fh,8);c.fillStyle=heat(1);c.shadowColor=heat(.8);c.shadowBlur=18*S;c.fill();c.shadowBlur=0;}}
+    var mA=ease(seg(t,.25,.55)),fill=ease(seg(t,.78,1.02)),I=SZ[0],ix=CX-I[0]/2,iy=CY-I[1]/2,open=ease(seg(t,1.0,1.1));
+    anvil(ease(seg(t,.25,.6)),fill);
+    // the mould's well, and the metal spreading out from where the stream lands
+    if(fill<1&&mA>0){c.save();c.globalAlpha*=mA;rr(ix,iy,I[0],I[1],6);c.fillStyle='#070505';c.fill();
+      if(fill>0){c.clip();var pr=fill*95,pg=c.createRadialGradient(CX+8,CY,0,CX+8,CY,pr);pg.addColorStop(0,heat(1));pg.addColorStop(.8,heat(.95));pg.addColorStop(1,heat(.85));
+        c.fillStyle=pg;c.shadowColor=heat(.8);c.shadowBlur=18*S;c.beginPath();c.arc(CX+8,CY,pr,0,7);c.fill();}
       c.restore();}
+    if(fill>=1)plate({x:ix,y:iy,w:I[0],h:I[1],th:I[2]},1,{stamp:0,stage:0,pulse:0,liveA:0,txt:0});
+    // The ingot mould: cast iron with a lug on each side. Once the metal sets it splits down the
+    // middle and its halves pull apart, leaving the ingot on the anvil.
+    if(mA>0&&open<1){
+      var ox0=ix-14,oy0=iy-12,ow=I[0]+28,oh=I[1]+24;
+      for(var side=0;side<2;side++){c.save();c.globalAlpha*=mA*(1-open);c.translate((side?1:-1)*46*open,0);
+        c.beginPath();c.rect(side?CX:SX,SY,side?SWd:CX-SX,SHd);c.clip();
+        c.fillStyle='#29252a';rr(ix-30,CY-8,18,16,3);c.fill();rr(ix+I[0]+12,CY-8,18,16,3);c.fill();
+        c.beginPath();rrp(ox0,oy0,ow,oh,8);rrp(ix-1,iy-1,I[0]+2,I[1]+2,5);
+        var mg=c.createLinearGradient(0,oy0,0,oy0+oh);mg.addColorStop(0,'#57525b');mg.addColorStop(.5,'#3d393f');mg.addColorStop(1,'#25222a');c.fillStyle=mg;c.fill('evenodd');
+        c.strokeStyle='rgba(235,225,215,.25)';c.lineWidth=1.2;c.stroke();
+        if(fill>0){c.strokeStyle=heat(.9,.55*fill);c.lineWidth=2;c.beginPath();rrp(ix-1,iy-1,I[0]+2,I[1]+2,5);c.stroke();}
+        if(!side){c.strokeStyle='rgba(0,0,0,.55)';c.lineWidth=1;c.beginPath();c.moveTo(CX,oy0);c.lineTo(CX,iy-1);c.moveTo(CX,iy+I[1]+1);c.lineTo(CX,oy0+oh);c.stroke();}
+        c.restore();}
+    }
+    // The crucible: graphite, rounded at the foot, with a pouring lip, held in a shank whose
+    // handle runs off to the left. It glows through as the metals go in, then tips to pour.
     var cA=ease(seg(t,0,.2))*(1-ease(seg(t,1.0,1.1))),tip=ease(seg(t,.66,.8))*1.15,lvl=0;
     FD.drops.forEach(function(d,i){if(t>=.05+i*.17+.28)lvl++;});
-    if(cA>0){c.save();c.globalAlpha*=cA;c.translate(POT.x,POT.y);c.rotate(tip);
-      c.beginPath();c.moveTo(-32,-34);c.lineTo(32,-34);c.lineTo(23,26);c.lineTo(-23,26);c.closePath();
-      var cg=c.createLinearGradient(-32,0,32,0);cg.addColorStop(0,'#3a2a22');cg.addColorStop(1,'#1a120e');c.fillStyle=cg;c.fill();c.strokeStyle='rgba(255,140,50,.4)';c.lineWidth=1.2;c.stroke();
-      c.fillStyle=lvl?heat(.75+.08*lvl):'#120c0a';c.shadowColor=heat(.8);c.shadowBlur=lvl*7*S;c.beginPath();c.ellipse(0,-32,29,6,0,0,7);c.fill();c.restore();}
-    if(t>.74&&t<1.03){var lx=POT.x+32*Math.cos(tip)+34*Math.sin(tip),ly=POT.y+32*Math.sin(tip)-34*Math.cos(tip);
-      c.save();c.strokeStyle=heat(.96);c.shadowColor=heat(.8);c.shadowBlur=16*S;c.lineWidth=6+Math.sin(t*40);c.lineCap='round';
-      c.beginPath();c.moveTo(lx,ly);c.quadraticCurveTo(lx+26,ly+10,CX,CY);c.stroke();c.restore();
-      sparks(t,Math.floor(t*12)/12,CX,CY,6,Math.floor(t*12)*13);}
-    FD.drops.forEach(function(d,i){var st=.05+i*.17,p=seg(t,st,st+.28);if(p<=0)return;var y=lerp(-20,POT.y-34,p*p),x=POT.x+(i-1)*9;
-      if(p<1){c.save();c.fillStyle=heat(.88);c.shadowColor=heat(.75);c.shadowBlur=14*S;c.beginPath();c.arc(x,y,7,0,7);c.fill();c.beginPath();c.moveTo(x-5,y-3);c.lineTo(x,y-16);c.lineTo(x+5,y-3);c.fill();c.restore();}
-      else sparks(t,st+.28,x,POT.y-34,10,i*31+7);
-      // each name appears in its own line as its drop starts falling, so no name ever crosses another
+    if(cA>0){c.save();c.globalAlpha*=cA;c.translate(POT.x,POT.y);c.rotate(tip);c.lineCap='round';
+      c.strokeStyle='#141011';c.lineWidth=6;c.beginPath();c.moveTo(-34,-4);c.lineTo(-460,-4);c.stroke();
+      c.strokeStyle='rgba(150,140,140,.35)';c.lineWidth=1.2;c.beginPath();c.moveTo(-34,-6.5);c.lineTo(-460,-6.5);c.stroke();
+      c.beginPath();c.moveTo(-29,-33);c.bezierCurveTo(-37,-14,-35,10,-25,23);c.quadraticCurveTo(-20,29,-12,29);c.lineTo(12,29);c.quadraticCurveTo(20,29,25,23);c.bezierCurveTo(35,10,37,-14,29,-33);c.closePath();
+      var cg=c.createLinearGradient(-36,0,36,0);cg.addColorStop(0,'#1c1614');cg.addColorStop(.35,'#5c4c44');cg.addColorStop(.6,'#3a2e29');cg.addColorStop(1,'#140f0d');c.fillStyle=cg;c.fill();
+      if(lvl){var ig=c.createRadialGradient(0,-30,4,0,-30,46);ig.addColorStop(0,'rgba(255,150,50,'+(.18*lvl)+')');ig.addColorStop(1,'rgba(255,100,20,0)');c.fillStyle=ig;c.fill();}
+      c.strokeStyle='#120e0f';c.lineWidth=4.5;c.beginPath();c.moveTo(-35,-4);c.quadraticCurveTo(0,4,35,-4);c.stroke();
+      c.strokeStyle='rgba(150,140,140,.3)';c.lineWidth=1;c.beginPath();c.moveTo(-35,-6);c.quadraticCurveTo(0,2,35,-6);c.stroke();
+      c.beginPath();c.moveTo(-33,-38);c.lineTo(31,-38);c.lineTo(44,-43);c.lineTo(38,-33);c.lineTo(-33,-32);c.closePath();c.fillStyle='#4e413b';c.fill();
+      c.strokeStyle='rgba(255,150,60,.45)';c.lineWidth=1;c.stroke();
+      c.fillStyle=lvl?heat(.75+.08*lvl):'#120c0a';c.shadowColor=heat(.8);c.shadowBlur=lvl*7*S;c.beginPath();c.ellipse(0,-36,27,4.5,0,0,7);c.fill();
+      c.restore();}
+    // the pour, from the lip into the mould, thinning to nothing as the crucible empties
+    if(t>.74&&t<1.03){var lx=POT.x+44*Math.cos(tip)+43*Math.sin(tip),ly=POT.y+44*Math.sin(tip)-43*Math.cos(tip),thin=ease(seg(t,.95,1.03));
+      c.save();c.strokeStyle=heat(.97);c.shadowColor=heat(.8);c.shadowBlur=16*S;c.lineWidth=(5.5+Math.sin(t*40)*.8)*(1-thin*.75);c.lineCap='round';
+      c.beginPath();c.moveTo(lerp(lx,CX+8,thin*.6),lerp(ly,CY,thin*.6));c.quadraticCurveTo(lx+26,ly+12,CX+8,CY);c.stroke();c.restore();
+      sparks(t,Math.floor(t*12)/12,CX+8,CY,6,Math.floor(t*12)*13);}
+    // Three metals fall in, one per muscle group, each its own heat: copper, gold, white. Their
+    // names wait in their own lines beside the crucible, each with a bead of its metal's colour.
+    FD.drops.forEach(function(d,i){var st=.05+i*.17,p=seg(t,st,st+.28);if(p<=0)return;var y=lerp(-20,POT.y-36,p*p),x=POT.x+(i-1)*9;
+      if(p<1){c.save();c.strokeStyle=heat(DC[i],.35);c.lineWidth=3;c.lineCap='round';c.beginPath();c.moveTo(x,y-10-22*p);c.lineTo(x,y-6);c.stroke();
+        c.translate(x,y);c.rotate(t*7+i*2);c.fillStyle=heat(DC[i]);c.shadowColor=heat(DC[i]*.9);c.shadowBlur=12*S;c.beginPath();
+        for(var k=0;k<7;k++){var an=k/7*6.2832,rd=5+rnd(i*9+k)*3.2;if(k)c.lineTo(Math.cos(an)*rd,Math.sin(an)*rd);else c.moveTo(Math.cos(an)*rd,Math.sin(an)*rd);}
+        c.closePath();c.fill();c.restore();}
+      else sparks(t,st+.28,x,POT.y-36,10,i*31+7);
       var la=ease(seg(t,st,st+.12))*(1-ease(seg(t,.72,.9)));if(la<=0)return;var ly2=POT.y-96+i*26;
-      c.save();c.globalAlpha*=la;c.fillStyle='#ffd8a8';c.font='19px Marcellus,Georgia,serif';c.shadowColor='rgba(255,140,40,.9)';c.shadowBlur=8*S;c.fillText(d,POT.x+48,ly2);c.restore();});
+      c.save();c.globalAlpha*=la;c.fillStyle=heat(DC[i]);c.shadowColor=heat(DC[i]*.9);c.shadowBlur=6*S;c.beginPath();c.arc(POT.x+44,ly2-6,4,0,7);c.fill();
+      c.fillStyle='#ffe2bd';c.font='19px Marcellus,Georgia,serif';c.shadowColor='rgba(255,140,40,.9)';c.shadowBlur=8*S;c.fillText(d,POT.x+54,ly2);c.restore();});
   };
   // The card flies to where the real one now sits on the board, and the board shows through.
   var land=function(tl,now){
