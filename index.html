@@ -2547,6 +2547,23 @@ html.mo-off body.forge .sheet::after{display:none;}
    The flip button is deliberately left out of the turn and painted by hand: it always wears the
    colour of the week it takes you to, so it reads as the way over rather than part of the board. */
 body.forge.wkother #weekCards{filter:hue-rotate(168deg) saturate(.62) brightness(1.04);}
+body.forge.wkpast #weekCards{filter:hue-rotate(168deg) saturate(.62) brightness(1.04);}
+body.forge.wkpast #bg{filter:hue-rotate(168deg) saturate(.5);}
+body.forge.wkpast #weekLabel{color:#d8e4ee;}
+#weekCards{touch-action:pan-y;}
+.pw-dots{display:flex;align-items:center;gap:7px;margin-left:auto;}
+.pw-dots:empty{display:none;}
+.pw-dots i{width:7px;height:7px;border-radius:50%;background:#4a2c1c;cursor:pointer;transition:background .2s,transform .2s;position:relative;}
+.pw-dots i::after{content:'';position:absolute;inset:-9px;}
+.pw-dots i.on{background:var(--gold);transform:scale(1.25);}
+body.wkpast .pw-dots i.on{background:#9fb0c2;}
+.pw-sum{font-size:13px;color:#9fb0c2;margin:-6px 2px 12px;}
+.pw-back{display:block;margin:6px auto 4px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#ffb070;
+  background:transparent;border:1px solid #7a4a2a;border-radius:999px;padding:11px 20px;min-height:42px;cursor:pointer;}
+.pw-back[hidden]{display:none;}
+.pwc{cursor:pointer;}
+.pwc.pwmiss{cursor:default;opacity:.8;}
+.dayempty.pwrest{cursor:default;pointer-events:none;min-height:30px;}
 body.forge.wkother #bg{filter:hue-rotate(168deg) saturate(.5);}
 /* the hearth glow is not in #bg: it is painted by body::before and #home::before (v5.141) */
 body.forge.wkother::before,body.forge.wkother #home::before{filter:hue-rotate(168deg) saturate(.5);}
@@ -3709,9 +3726,11 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
   </div>
   <div class="storenote" id="storeNote"></div>
 
-  <div class="sec-row"><div class="sec-label" id="weekLabel">Your Week</div><div class="wk-flip" id="weekFlip" onclick="twoFlip()" hidden></div></div>
+  <div class="sec-row"><div class="sec-label" id="weekLabel">Your Week</div><div class="wk-flip" id="weekFlip" onclick="twoFlip()" hidden></div><div class="pw-dots" id="pwDots"></div></div>
+  <div class="pw-sum" id="pwSum" hidden></div>
   <div class="mk-hint" id="weekHint"></div>
   <div id="weekCards"></div>
+  <button class="pw-back" id="pwBack" hidden onclick="pwGo(0)">Back to this week</button>
   <div class="sides" id="sides"></div>
   <div class="foot" id="foot"></div>
 </div>
@@ -8595,7 +8614,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.352';
+var APPV='v5.353';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -10552,6 +10571,179 @@ function dayBox(d,nx,n0){
   }
   return h+'</div>';
 }
+// ---------- past weeks on the board (v5.353) ----------
+// Owner's idea (6 Dec 2026): the week turned over, he had missed a day, and he wanted last week back
+// on the board without going into Workouts finished. Swipe the board right for the week before,
+// left to come forward; the dots show where you are and can be tapped. A past week is cooled iron
+// (the two week program's cool), shows what was finished on each day with its sets, time and
+// records, and says Missed for a planned day that went by. Look only: nothing on it can be moved
+// or edited, and a finished day opens that session in Workouts finished. Menus are untouched.
+// Which days were planned was never kept before this, so DB.wplan now remembers each week's
+// board as it stands (with when each piece landed, so a late drop never reads as Missed). Weeks
+// from before v5.353 show what was finished and no Missed, because the plan is not known.
+var PW={off:0,on:false,lock:null,sx:0,sy:0,dx:0,swiped:0,hid:0};
+function wplanSnap(){
+  if(SANDBOX||twoOff())return;
+  var ws=weekStartTs(),o={};
+  DAYS.forEach(function(d){
+    var a=[];
+    (DB.days[d.k]||[]).forEach(function(id){
+      var wk=W[id];if(!wk||id==='rest')return;
+      var v='';try{v=wkVar(id);}catch(e){}
+      if(v==='rest'||v==='opt')return;
+      a.push([id,String(wk.name||'').replace('Optional: ',''),(DB.put||{})[putKey(id,d.k)]||0]);
+    });
+    if(a.length)o[d.k]=a;
+  });
+  DB.wplan=DB.wplan||{};
+  if(JSON.stringify(DB.wplan[ws]||null)===JSON.stringify(o))return;
+  DB.wplan[ws]=o;
+  // half a year is plenty to look back on
+  Object.keys(DB.wplan).forEach(function(k){if(+k<ws-26*7*864e5)delete DB.wplan[k];});
+  saveDB();
+}
+function pwStart(off){var d=new Date(weekStartTs());d.setDate(d.getDate()-7*off);return d;}
+// How far back there is anything to see: the week of the oldest session.
+function pwMax(){
+  var lo=Infinity;
+  (DB.logs||[]).forEach(function(L){var t=new Date(L.date+'T12:00:00').getTime();if(t<lo)lo=t;});
+  if(!isFinite(lo))return 0;
+  return Math.max(0,Math.min(104,Math.ceil((weekStartTs()-lo)/(7*864e5))));
+}
+function pwName(off){return off===1?'Last week':off+' weeks ago';}
+function pwApply(){
+  var max=pwMax();if(PW.off>max)PW.off=max;
+  var past=PW.off>0;
+  document.body.classList.toggle('wkpast',past);
+  if(past)document.body.classList.remove('wkother');
+  var dots=document.getElementById('pwDots'),sum=document.getElementById('pwSum'),back=document.getElementById('pwBack'),wf=document.getElementById('weekFlip');
+  // five dots at most: this week and the four before it, sliding along once you go further back
+  if(dots){
+    if(!max)dots.innerHTML='';
+    else{var n=Math.min(max+1,5),hi=Math.max(n-1,PW.off),h='';
+      for(var i=hi;i>hi-n;i--)h+='<i class="'+(i===PW.off?'on':'')+'" onclick="event.stopPropagation();pwGo('+i+')" title="'+(i?pwName(i):'This week')+'"></i>';
+      dots.innerHTML=h;}
+  }
+  if(back)back.hidden=!past;
+  if(sum)sum.hidden=!past;
+  if(!past)return;
+  if(wf)wf.hidden=true;
+  var d0=pwStart(PW.off),y=d0.getFullYear(),m=d0.getMonth(),dd=d0.getDate();
+  var isoAt=function(js){return isoOf(new Date(y,m,dd+js).getTime());};
+  var endAt=function(js){return new Date(y,m,dd+js+1).getTime();};
+  var first=isoAt(0),last=isoAt(6),plan=(DB.wplan||{})[d0.getTime()]||null;
+  var inWk=[];(DB.logs||[]).forEach(function(L,i){if(L.date>=first&&L.date<=last)inWk.push(i);});
+  var sets=0,recs=0,planned=0,done=0;
+  var wl=document.getElementById('weekLabel');if(wl)wl.textContent=pwName(PW.off);
+  var rows=DAYS.map(function(dy){
+    var iso=isoAt(dy.js),h='',any=false;
+    inWk.forEach(function(i){
+      var L=DB.logs[i];if(L.date!==iso)return;any=true;
+      var st=histSetsOf(L),wk=W[L.day],nm=wk?wk.name.replace('Optional: ',''):(L.name||'A deleted workout'),col='var(--gold)';
+      try{col=dayC(L.day);}catch(e){}
+      sets+=st.n;recs+=st.pr;
+      var meta=L.marked?'Marked done':st.n+' set'+(st.n===1?'':'s')+(L.mins?' &middot; '+fmtMins(L.mins):'')+(st.pr?' &middot; '+st.pr+' record'+(st.pr>1?'s':''):'');
+      // done reads bright with its tag, so a Missed day is the quiet one, not the other way round
+      h+='<div class="card pwc pwdone" style="--c:'+col+'" onclick="pwOpen('+i+')">'+
+        '<div class="card-top"><span class="card-name">'+esc(nm)+'</span><span class="card-r"><span class="pill pill-done">'+TXT('done')+'</span></span></div><div class="card-meta">'+meta+'</div></div>';
+    });
+    // what was planned here and never done, if this week's plan was kept
+    if(plan&&plan[dy.k])plan[dy.k].forEach(function(p){
+      if(p[2]>=endAt(dy.js))return;         // put there after the day was over
+      planned++;
+      var ok=inWk.some(function(i){var L=DB.logs[i];return L.day===p[0]&&(L.wk===dy.k||!L.wk);});
+      if(ok){done++;return;}
+      any=true;
+      var col='var(--txt3)';try{if(W[p[0]])col=dayC(p[0]);}catch(e){}
+      h+='<div class="card waiting pwc pwmiss" style="--c:'+col+'"><div class="card-top"><span class="card-name">'+esc(p[1])+'</span>'+
+        '<span class="card-r"><span class="pill pill-wait">Missed</span></span></div></div>';
+    });
+    if(!any)h='<div class="dayempty dayadd quiet pwrest">'+(plan?'<span class="dayrest">REST</span>':'')+'</div>';
+    return '<div class="daybox'+(any?'':' empty')+'"><div class="dayhead"><span><b class="dh-n">'+dy.n.slice(0,3).toUpperCase()+'</b><b class="dh-d">'+new Date(y,m,dd+dy.js).getDate()+'</b></span></div>'+h+'</div>';
+  }).join('');
+  document.getElementById('weekCards').innerHTML=rows;
+  var MOs=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],d6=new Date(y,m,dd+6);
+  var line=MOs[m]+' '+dd+' to '+MOs[d6.getMonth()]+' '+d6.getDate();
+  if(plan&&planned)line+=' \u00b7 '+done+' of '+planned+' done';
+  else line+=' \u00b7 '+(inWk.length?inWk.length+' session'+(inWk.length>1?'s':''):'nothing logged');
+  if(sets)line+=' \u00b7 '+sets+' sets';
+  if(recs)line+=' \u00b7 '+recs+' record'+(recs>1?'s':'');
+  if(sum)sum.textContent=line;
+}
+// A finished day opens that very session in Workouts finished, on its week, so Back lands there.
+function pwOpen(i){
+  if(Date.now()-PW.swiped<400||!DB.logs[i])return;
+  HIST.mode='week';HIST.wk0=pwStart(PW.off).getTime();HIST.day=DB.logs[i].date;HIST.mon=null;HIST.wkAll=false;HIST.ed=null;HIST.sel=i;
+  renderHist();
+  document.getElementById('histOvl').classList.add('on');
+  try{sfxTick&&sfxTick();}catch(e){}
+}
+// Slide the board off the way the finger went and the next week in from the other side.
+function pwGo(n,dir){
+  var max=pwMax();n=Math.max(0,Math.min(max,n));
+  var el=document.getElementById('weekCards');
+  if(dir===undefined)dir=n>PW.off?1:-1;
+  if(n===PW.off){pwSnap();return;}
+  var swap=function(){PW.off=n;renderHome();try{sfxPage&&sfxPage();}catch(e){}};
+  if(!el||MOTION==='off'||document.hidden){if(el){el.style.transition='none';el.style.transform='';el.style.opacity='';}swap();return;}
+  var wd=el.clientWidth||320;
+  el.style.transition='transform .16s ease-in,opacity .16s ease-in';
+  el.style.transform='translateX('+(dir*wd*.6)+'px)';el.style.opacity='0';
+  setTimeout(function(){
+    swap();
+    el.style.transition='none';el.style.transform='translateX('+(-dir*wd*.35)+'px)';el.style.opacity='0';
+    void el.offsetWidth;
+    el.style.transition='transform .26s cubic-bezier(.2,.8,.2,1),opacity .22s ease-out';
+    el.style.transform='';el.style.opacity='';
+  },160);
+}
+function pwSnap(){
+  var el=document.getElementById('weekCards');if(!el)return;
+  el.style.transition='transform .22s cubic-bezier(.2,.8,.2,1),opacity .2s';el.style.transform='';el.style.opacity='';
+}
+// The board listens in the capture phase so it sees the finger before any card does. A sideways
+// move past 12px, clearly more sideways than down, is a swipe: the card's hold is cancelled and the
+// tap that would follow is swallowed. Anything more vertical is a scroll and is left alone. A card
+// being dragged by its grip is never a swipe.
+function pwBind(){
+  var el=document.getElementById('weekCards');if(!el||el._pw)return;el._pw=1;
+  var dragging=function(){return typeof CDRAG!=='undefined'&&CDRAG;};
+  el.addEventListener('pointerdown',function(e){
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    if(dragging()||!pwMax()){PW.on=false;return;}
+    PW.on=true;PW.lock=null;PW.sx=e.clientX;PW.sy=e.clientY;PW.dx=0;
+  },true);
+  el.addEventListener('pointermove',function(e){
+    if(!PW.on)return;
+    if(dragging()){PW.on=false;pwSnap();return;}
+    var dx=e.clientX-PW.sx,dy=e.clientY-PW.sy;
+    if(PW.lock===null){
+      if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.4){PW.lock='x';try{clearTimeout(LP.t);}catch(x){}}
+      else if(Math.abs(dy)>10){PW.on=false;return;}
+      else return;
+    }
+    PW.dx=dx;
+    var r=dx;if((PW.off===0&&dx<0)||(PW.off>=pwMax()&&dx>0))r=dx*.25;
+    el.style.transition='none';el.style.transform='translateX('+r+'px)';el.style.opacity=String(1-Math.min(.45,Math.abs(r)/700));
+  },true);
+  var end=function(){
+    if(!PW.on)return;PW.on=false;
+    if(PW.lock!=='x')return;
+    PW.swiped=Date.now();
+    var wd=el.clientWidth||320,dx=PW.dx;
+    if(dx>wd*.2&&PW.off<pwMax())pwGo(PW.off+1,1);
+    else if(dx<-wd*.2&&PW.off>0)pwGo(PW.off-1,-1);
+    else pwSnap();
+  };
+  el.addEventListener('pointerup',end,true);
+  el.addEventListener('pointercancel',function(){if(PW.on&&PW.lock==='x')end();else{PW.on=false;}},true);
+  el.addEventListener('click',function(e){if(Date.now()-PW.swiped<400){e.stopPropagation();e.preventDefault();}},true);
+  // Away for ten minutes or more, the board comes back on this week.
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){PW.hid=Date.now();return;}
+    if(PW.off&&PW.hid&&Date.now()-PW.hid>600000){PW.off=0;try{renderHome();}catch(x){}}
+  });
+}
 // A rest day you chose reads differently from a day you have not filled in: it says Rest instead
 // of asking. The built-in rest day is the card that says so, and it is exempt from the one day per
 // workout rule, so it can stand on as many days as you rest (v5.192, F1).
@@ -11643,6 +11835,8 @@ function renderHome(){
   document.getElementById('weekCards').innerHTML=hint+(twoOff()?'':pumpOpen)+DAYS.map(function(d){
     var h=dayBox(d,pnx,n0);n0+=(DB.days[d.k]||[]).length;return h;
   }).join('');
+  try{wplanSnap();}catch(e){}
+  try{pwApply();pwBind();}catch(e){}
   // The wide new-workout bar is gone (Aug 22): every day carries its own + and so does
   // Saved workouts, and two pluses stacked at the foot of the page read as a mistake.
   // Multi-day placement lives on in Workout Settings, where the day grid still is.
