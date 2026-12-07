@@ -3336,6 +3336,9 @@ html.mo-off .ez-card,html.mo-off .ez-art svg,html.mo-off .ez-card.picked .ez-art
 .ez-card small{display:block;margin-top:3px;font-size:13px;line-height:1.45;color:var(--txt3);}
 .ez-art{width:58px;height:58px;flex-shrink:0;color:var(--go);}
 .ez-art svg{width:100%;height:100%;}
+.ez-art.df-art canvas{width:100%;height:100%;display:block;border-radius:10px;background:rgba(0,0,0,.25);}
+.ez-card small.df-why{color:#ffc58a;}
+.ez-card.df-me{border-color:#c57a34;}
 .ez-art .au{stroke:var(--gold);}
 #welcome{display:none;position:fixed;inset:0;z-index:210;background:var(--bg);
   padding:calc(28px + env(safe-area-inset-top,0px)) 22px calc(28px + env(safe-area-inset-bottom,0px));
@@ -8592,7 +8595,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.351';
+var APPV='v5.352';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -13545,14 +13548,67 @@ function dfForge(){
 }
 // The pictures are setup's own kit drawings (owner, 29 Nov 2026): the Pump Day lifters it borrowed
 // meant nothing next to Gym, Dumbbells and Nothing, and had no colour version.
-function dfForgeGo(kit){DFKIT=kit;closeOvl('dfOvl');forgeDay(DFDAY,kit);}
+function dfForgeGo(kit){
+  DFKIT=kit;
+  // With nothing in the room a push or pull day would be a name with nothing under it, so there is
+  // no choice to offer: the day is full body, and the film says so as it forges it.
+  if(kit==='none'){closeOvl('dfOvl');forgeDay(DFDAY,kit,'full',true);return;}
+  dfKind(kit);
+}
+// What kind of day (v5.352, owner picked version 1 of two). The trainer's name leads and the muscles
+// sit under it, the bigger idea before the smaller one (owner). Pick for me comes first and always
+// shows what it would build and why, so there is nothing to open before choosing it. Each kind
+// plays its own lift, drawn live like every other lifter.
+var DFK={push:{n:'Push day',d:'Chest, shoulders and triceps',fig:'bench'},pull:{n:'Pull day',d:'Back, lats and biceps',fig:'pull'},
+  legs:{n:'Leg day',d:'Quads, glutes, hamstrings and calves',fig:'squat'},full:{n:'Full body day',d:'Every major muscle, a little of each',fig:'dead'}};
+var DFT=0;
+function dfKind(kit){
+  var d=null;DAYS.forEach(function(x){if(x.k===DFDAY)d=x;});
+  document.getElementById('dfTtl').textContent='What kind of day?';
+  dfSay('Built on '+(d?d.n:'this day')+', '+(kit==='db'?'with dumbbells':'for a gym')+'.');
+  var f=forgeFocus();
+  document.getElementById('dfPicks').innerHTML=
+    '<button class="ez-card df-me" style="--i:0" onclick="dfKindGo(\''+f+'\')"><span class="ez-art">'+WZ.xp1[2]+'</span>'+
+      '<span><b>Pick for me</b><small class="df-why">'+esc(forgeWhy())+'</small></span></button>'+
+    ['push','pull','legs','full'].map(function(k,i){var o=DFK[k];
+      return '<button class="ez-card" style="--i:'+(i+1)+'" onclick="dfKindGo(\''+k+'\')"><span class="ez-art df-art"><canvas data-df="'+k+'"></canvas></span>'+
+        '<span><b>'+o.n+'</b><small>'+o.d+'</small></span></button>';
+    }).join('');
+  dfFigs();
+}
+function dfKindGo(f){cancelAnimationFrame(DFT);DFT=0;closeOvl('dfOvl');forgeDay(DFDAY,DFKIT,f,true);}
+// All four play at once, each a little apart in its rep. A lifter's crop is measured the first time
+// it is needed, one per refresh, so opening the sheet never waits on all four.
+function dfFigs(){
+  cancelAnimationFrame(DFT);
+  var px=Math.round(58*Math.min(3,window.devicePixelRatio||1));
+  var cvs=[].slice.call(document.querySelectorAll('#dfPicks canvas[data-df]'));
+  cvs.forEach(function(c){c.width=c.height=px;});
+  var t0=performance.now();
+  var step=function(){
+    DFT=0;
+    var o=document.getElementById('dfOvl');
+    if(!o||!o.classList.contains('on')||!cvs.length||!document.body.contains(cvs[0]))return;
+    if(!document.hidden){var measured=false;
+      cvs.forEach(function(c,i){
+        var id=DFK[c.getAttribute('data-df')].fig,L=FIGLIB.LIFTS[id];if(!L)return;
+        if(!(PKS[id]&&PKS[id].box)){if(measured)return;measured=true;}
+        var bx=pkBox(id);if(!bx)return;
+        try{figLive(c,L,FIGLIB.kOf(L,performance.now()-t0+bx.span/2+i*950),bx);}catch(e){}
+      });}
+    DFT=requestAnimationFrame(step);
+  };
+  DFT=requestAnimationFrame(step);
+}
 // The wizard's own five kits collapse to the three a person can answer on the spot.
 function ezKitShort(k){return (k==='dbb'||k==='dbo')?'db':(k==='none'?'none':'gym');}
 function ezKitLong(k){return k==='db'?'dbo':k==='none'?'none':'gym';}
 // What the week is missing: every exercise already on the board counts toward pushing, pulling or
 // legs, and the day forged is the one with the least. An empty board gets a full body day. This is
 // the app's opinion of balance, the same as Forge me a week: it never asks which muscles you want.
-function forgeFocus(){
+function forgeFocus(){return forgeCount().f;}
+// The count behind it, kept apart so Pick for me can say why (v5.352).
+function forgeCount(){
   var B={push:0,pull:0,legs:0},M={'chest-press':'push','chest-fly':'push','delt-press':'push','delt-side':'push','triceps':'push',
     'back-vertical':'pull','back-horizontal':'pull','back-straight':'pull','biceps':'pull','delt-rear':'pull','traps':'pull',
     'quad':'legs','glute':'legs','hamstring':'legs','calf':'legs','posterior':'legs'};
@@ -13563,17 +13619,23 @@ function forgeFocus(){
       var ex=Array.isArray(r)?r[0]:r,b=M[grpOf(ex)];if(b){B[b]++;any++;}
     });});
   });});
-  if(!any)return 'full';
+  if(!any)return {f:'full',any:0,B:B};
   // A week already balanced within an exercise gets a full body day rather than a second helping
   // of whichever area happened to win the tie.
   var lo=Math.min(B.push,B.pull,B.legs),hi=Math.max(B.push,B.pull,B.legs);
-  if(hi-lo<=1)return 'full';
+  if(hi-lo<=1)return {f:'full',any:any,B:B,even:1};
   var best='legs';['legs','pull','push'].forEach(function(k){if(B[k]<B[best])best=k;});
-  return best;
+  return {f:best,any:any,B:B};
 }
-function forgeDay(k,kit){
+function forgeWhy(){
+  var c=forgeCount();
+  if(!c.any)return 'A Full body day: your week is empty, so it starts with everything.';
+  if(c.f==='full')return 'A Full body day: your week is already balanced.';
+  return 'A '+DFK[c.f].n+': your week has the least '+({push:'chest, shoulders and triceps',pull:'back and biceps',legs:'leg'})[c.f]+' work.';
+}
+function forgeDay(k,kit,focus,film){
   if(!k)return;
-  var f=forgeFocus();
+  var f=DFK[focus]?focus:forgeFocus();
   // With nothing in the room there is no vertical pull and one horizontal one, so a push or pull
   // day would be a name with nothing under it. The body is the equipment: the day is full body.
   if(kit==='none')f='full';
@@ -13616,14 +13678,258 @@ function forgeDay(k,kit){
   if(straight.length)sections.push({title:'Straight sets',ss:false,rows:straight});
   if(!sections.length){mkNote(kit==='none'?'Nothing could be built with no equipment at all. Build this one yourself.'
       :'Nothing could be forged with that equipment. Build this one yourself.','Nothing to forge');return;}
-  var NM={legs:'Legs',push:'Push',pull:'Pull',full:'Full body'};
+  // The trainer's names (v5.352), the same words the kind cards lead with.
+  var NM={legs:'Leg day',push:'Push day',pull:'Pull day',full:'Full body day'};
   var TAG=kit==='none'?' (bodyweight)':kit==='db'?' (dumbbells)':'';
   var id='cus'+Date.now().toString(36)+'f';
   DB.custom[id]={name:(NM[f]||'Day')+TAG,custom:1,made:Date.now(),kind:'lift',tag:'Yours',time:'~9:00 PM',
     color:MK_COLS[Object.keys(DB.custom).length%MK_COLS.length],sections:sections};
   DB.days[k]=DB.days[k]||[];if(DB.days[k].indexOf(id)<0)DB.days[k].push(id);
   mergeCustom();saveDB();renderHome();
+  if(film){forgeFilm(f,k,id,kit);return;}
   try{sfxIgnite();}catch(e){}
+}
+// ---------- the day, forged (v5.352) ----------
+// Owner picked it from three films, then married them (6 Dec 2026): the day is an alloy. Its three
+// muscle groups drop into a crucible and pour one white-hot ingot; three hammer blows spread it
+// wider and THINNER, never bigger, the way real metal moves, each pressing the lifter in and lighting
+// one group; the quench cools it to steel, the lifter starts moving, and the card flies onto the
+// real board. Full length every time (owner: it is forged every few weeks at most), a little slower
+// than the mockup so the words can be read. It is decoration: Animation Off and the phone's reduced
+// motion skip it, and a tap ends it.
+var FFILM={
+  pull:{fig:'pull',view:1,drops:['Back','Lats','Biceps'],lit:[{traps:2,delt:2},{lats:2},{biceps:2,forearm:1}],words:['Back','Back, lats','Back, lats and biceps']},
+  push:{fig:'bench',view:0,drops:['Chest','Shoulders','Triceps'],lit:[{chest:2},{delt:2},{triceps:2}],words:['Chest','Chest, shoulders','Chest, shoulders and triceps']},
+  legs:{fig:'squat',view:0,drops:['Quads','Glutes','Hamstrings'],lit:[{quad:2},{glute:2},{ham:2,calf:2}],words:['Quads','Quads, glutes','Quads, glutes, hamstrings and calves']},
+  full:{fig:'dead',view:0,drops:['Legs','Back','Chest'],lit:[{quad:2,glute:2,ham:2},{lats:2,traps:2,lowback:2},{chest:2,delt:2,forearm:1}],words:['Legs','Legs, back','Every major muscle']}
+};
+// figLive for any view and any lit muscles. Same transform trick, so it is still drawn at the
+// canvas's own sharpness.
+function figTo(c,L,k,box,v,lit){
+  var x=c.getContext('2d'),P=CanvasRenderingContext2D.prototype,F=FIGLIB.FIG,r=L.pose(k);
+  var sc=c.width/box.s,ox=box.x,oy=box.y;
+  P.setTransform.call(x,1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);
+  x.setTransform=function(a,b,cc,d,e,g){P.setTransform.call(this,a*sc,b*sc,cc*sc,d*sc,(e-ox)*sc,(g-oy)*sc);};
+  try{F.draw(x,L.views[v],r.p,r.gear,lit||L.lit,L.cx[v],L.ground,F.zoomOf(L,L.views[v]));}
+  finally{delete x.setTransform;P.setTransform.call(x,1,0,0,1,0,0);}
+}
+// pkBox for any view: the crop that holds the whole rep, measured once.
+var FFB={};
+function ffBox(id,v){
+  var key=id+'@'+v;if(FFB[key])return FFB[key];
+  var L=FIGLIB.LIFTS[id];if(!L)return null;
+  var span=swSpan(L),m=document.createElement('canvas');m.width=m.height=96;
+  var mx=m.getContext('2d',{willReadFrequently:true}),whole={x:0,y:0,s:480},x0=96,y0=96,x1=-1,y1=-1;
+  for(var i=0;i<16;i++){
+    figTo(m,L,FIGLIB.kOf(L,span*i/16),whole,v,null);
+    var d=mx.getImageData(0,0,96,96).data;
+    for(var yy=0;yy<96;yy++)for(var xx=0;xx<96;xx++)if(d[(yy*96+xx)*4+3]>10){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy;}
+  }
+  if(x1<0)return null;
+  x0*=5;y0*=5;x1=x1*5+5;y1=y1*5+5;
+  var sz=Math.max(x1-x0,y1-y0)*1.08+8;
+  return FFB[key]={x:(x0+x1)/2-sz/2,y:(y0+y1)/2-sz/2,s:sz,span:span};
+}
+function forgeFilm(f,dk,id,kit){
+  var FD=FFILM[f]||FFILM.full,L=FIGLIB.LIFTS[FD.fig],V=FD.view;
+  var reduce=false;
+  try{reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  var box=null;
+  if(MOTION!=='off'&&!reduce&&L){try{box=ffBox(FD.fig,V);}catch(e){box=null;}}
+  if(!box){try{sfxIgnite();}catch(e){}return;}
+  var NAME=(DFK[f]||DFK.full).n,LINE=kit==='none'?'Bodyweight, every major muscle':FD.words[2];
+  var ov=document.createElement('div');
+  ov.className='forgefilm';
+  ov.style.cssText='position:fixed;inset:0;z-index:120;touch-action:none;transition:opacity .2s ease';
+  var cv=document.createElement('canvas');
+  cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block';
+  ov.appendChild(cv);document.body.appendChild(ov);
+  var Wd=ov.clientWidth||window.innerWidth,Hd=ov.clientHeight||window.innerHeight,dpr=Math.min(3,window.devicePixelRatio||1);
+  cv.width=Math.round(Wd*dpr);cv.height=Math.round(Hd*dpr);
+  var c=cv.getContext('2d');
+  if(!c){ov.parentNode.removeChild(ov);try{sfxIgnite();}catch(e){}return;}
+  // The film is laid out on a 300 by 560 stage, centred and scaled to fit the screen; the glow,
+  // embers and fades still reach every edge.
+  var S=Math.min(Wd/300,Hd/560),OX=(Wd-300*S)/2,OY=(Hd-560*S)/2,SX=-OX/S,SY=-OY/S,SWd=Wd/S,SHd=Hd/S;
+  var rnd=function(i){var x=Math.sin(i*12.9898+78.233)*43758.5453;return x-Math.floor(x);};
+  var cl=function(x,a,b){return Math.max(a,Math.min(b,x));};
+  var ease=function(x){x=cl(x,0,1);return x*x*(3-2*x);};
+  var seg=function(t,a,b){return cl((t-a)/(b-a),0,1);};
+  var lerp=function(a,b,p){return a+(b-a)*p;};
+  var HS=[[0,[58,52,48]],[.2,[110,30,12]],[.4,[200,48,16]],[.6,[255,122,26]],[.8,[255,208,96]],[1,[255,246,224]]];
+  var heat=function(h,a){h=cl(h,0,1);for(var i=1;i<HS.length;i++){if(h<=HS[i][0]){var p=(h-HS[i-1][0])/(HS[i][0]-HS[i-1][0]),c0=HS[i-1][1],c1=HS[i][1];
+    return 'rgba('+Math.round(lerp(c0[0],c1[0],p))+','+Math.round(lerp(c0[1],c1[1],p))+','+Math.round(lerp(c0[2],c1[2],p))+','+(a===undefined?1:a)+')';}}return 'rgba(255,246,224,1)';};
+  var rr=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();};
+  // The lifter, made once at the size the finished card shows it: a stamped outline, and for each
+  // blow the muscles that blow lights, cut out against the unlit body.
+  var LP=Math.max(64,Math.min(600,Math.round(156*S*dpr))),k0=FIGLIB.kOf(L,box.span/2);
+  var mk=function(){var o=document.createElement('canvas');o.width=o.height=LP;return o;};
+  var base=mk();figTo(base,L,k0,box,V,{});
+  var silD=mk(),silL=mk();
+  [[silD,'rgb(60,16,2)'],[silL,'rgb(255,240,210)']].forEach(function(p){var x=p[0].getContext('2d');x.drawImage(base,0,0);x.globalCompositeOperation='source-in';x.fillStyle=p[1];x.fillRect(0,0,LP,LP);x.globalCompositeOperation='source-over';});
+  var masks=[null],lits=[{}],bd=null;
+  try{bd=base.getContext('2d').getImageData(0,0,LP,LP).data;}catch(e){bd=null;}
+  for(var n=1;n<=3;n++){
+    var lit={};for(var j=0;j<n;j++)for(var mu in FD.lit[j])lit[mu]=FD.lit[j][mu];lits.push(lit);
+    var st=mk();figTo(st,L,k0,box,V,lit);
+    if(bd){var sx=st.getContext('2d'),im=sx.getImageData(0,0,LP,LP),d=im.data;
+      for(var p=0;p<d.length;p+=4){var df=Math.abs(d[p]-bd[p])+Math.abs(d[p+1]-bd[p+1])+Math.abs(d[p+2]-bd[p+2]);
+        if(d[p+3]>40&&df>60){d[p]=255;d[p+1]=236;d[p+2]=190;d[p+3]=255;}else d[p+3]=0;}
+      sx.putImageData(im,0,0);masks.push(st);}
+    else masks.push(null);
+  }
+  var live=mk();
+  // ---- times, in stage seconds; the whole thing plays 1.2 times slower than these
+  var SLOW=1.2,AL=1.1,HT=[.3,.8,1.3],QS=1.9,QE=2.45,LAND=2.6,LEND=.8;
+  var SZ=[[120,50,20],[166,84,12],[206,118,8],[240,150,5]],CX=150,CY=360,POT={x:112,y:168};
+  var prect=function(tt){var n=0;HT.forEach(function(h){if(tt>=h)n++;});var z=SZ[n];
+    if(n>0){var a=SZ[n-1],p=ease(seg(tt,HT[n-1],HT[n-1]+.07)),sq=Math.sin(seg(tt,HT[n-1],HT[n-1]+.16)*Math.PI)*.05;
+      z=[lerp(a[0],z[0],p)*(1+sq),lerp(a[1],z[1],p)*(1-sq*.4),lerp(a[2],z[2],p)];}
+    return {x:CX-z[0]/2,y:CY-z[1]/2,w:z[0],h:z[1],th:z[2]};};
+  var embers=function(t,n,str){for(var i=0;i<n;i++){var sp=40+rnd(i)*90,x=SX+rnd(i+7)*SWd+Math.sin(t*2+i)*10,y=SY+SHd-((t*sp+rnd(i+3)*SHd)%(SHd+40)),r=.8+rnd(i+11)*1.8;
+    c.fillStyle=heat(.6+rnd(i+5)*.3,str*(.4+.6*Math.abs(Math.sin(t*3+i))));c.beginPath();c.arc(x,y,r,0,7);c.fill();}};
+  var sparks=function(t,t0,ox,oy,n,seed){var dt=t-t0;if(dt<0||dt>.8)return;
+    for(var i=0;i<n;i++){var a=-Math.PI*(.08+.84*rnd(seed+i)),sp=160+rnd(seed+i+50)*380,vx=Math.cos(a)*sp,vy=Math.sin(a)*sp,
+      x=ox+vx*dt,y=oy+vy*dt+450*dt*dt,life=.45+rnd(seed+i+90)*.35;if(dt>life)continue;
+      c.strokeStyle=heat(1-dt/life*.5,1-dt/life);c.lineWidth=1.6;c.beginPath();c.moveTo(x,y);c.lineTo(x-vx*.025,y-(vy+900*dt)*.025);c.stroke();}};
+  var flash=function(t,t0,x,y){var d=t-t0;if(d<0||d>.18)return;var a=(1-d/.18)*.5;
+    var g=c.createRadialGradient(x,y,0,x,y,260);g.addColorStop(0,'rgba(255,246,224,'+a+')');g.addColorStop(1,'rgba(255,160,60,0)');c.fillStyle=g;c.fillRect(SX,SY,SWd,SHd);};
+  var shake=function(t){var v=0;HT.forEach(function(h){var d=t-h;if(d>=0&&d<.2)v+=(1-d/.2)*6*Math.sin(d*90);});return v;};
+  var glowFloor=function(a,t){var g=c.createRadialGradient(150,SY+SHd+40,10,150,SY+SHd+40,SHd*.8);g.addColorStop(0,'rgba(255,120,30,'+(.55*a*(.9+.1*Math.sin(t*9)))+')');g.addColorStop(.5,'rgba(140,40,10,'+(.25*a)+')');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(SX,SY,SWd,SHd);};
+  var anvil=function(a){if(a<=0)return;c.save();c.globalAlpha*=a;
+    c.beginPath();c.moveTo(22,286);c.lineTo(0,330);c.lineTo(0,350);c.lineTo(22,440);c.closePath();c.fillStyle='#241a16';c.fill();
+    rr(22,276,256,168,14);var fg=c.createLinearGradient(0,276,0,444);fg.addColorStop(0,'#4a3c36');fg.addColorStop(1,'#2c221e');c.fillStyle=fg;c.fill();
+    c.strokeStyle='rgba(255,140,50,.35)';c.lineWidth=1.5;c.stroke();
+    c.fillStyle='#1a1210';c.fillRect(30,444,240,34);c.beginPath();c.moveTo(70,478);c.lineTo(230,478);c.lineTo(256,540);c.lineTo(44,540);c.closePath();c.fill();
+    c.restore();};
+  // the piece: o.stamp (lifter pressed in), o.stage (muscles lit), o.pulse (fresh blow), o.liveA (moving lifter), o.txt (name)
+  var plate=function(r,ht,o){
+    var a=cl(ht/.5,0,1);
+    c.fillStyle='rgba(0,0,0,.45)';rr(r.x+5,r.y+7,r.w,r.h+r.th,10);c.fill();
+    if(r.th>.5){rr(r.x,r.y+r.th,r.w,r.h,10);c.fillStyle=a>0?heat(ht*.72):'#0c0705';c.fill();}
+    rr(r.x,r.y,r.w,r.h,10);c.fillStyle='#160d08';c.fill();
+    if(a>0){c.save();c.globalAlpha*=a;var g=c.createLinearGradient(r.x,r.y,r.x,r.y+r.h);g.addColorStop(0,heat(ht*.95+.05));g.addColorStop(1,heat(ht*.8));
+      c.fillStyle=g;c.shadowColor=heat(.7,.8);c.shadowBlur=30*a*S;c.fill();c.restore();}
+    c.strokeStyle=a>.05?heat(Math.min(1,ht+.2)):'#c57a34';c.lineWidth=1.5;c.stroke();
+    c.save();rr(r.x,r.y,r.w,r.h,10);c.clip();var ga=c.globalAlpha;
+    if(a<1){c.globalAlpha=ga*(1-a);c.fillStyle='#e07a22';c.fillRect(r.x,r.y+r.h*.12,4,r.h*.76);}
+    var Lz=r.h*1.04,lx=r.x+r.w*.27-Lz/2,ly=r.y+r.h/2-Lz/2;
+    if(o.stamp>0){
+      if(a>0){c.globalAlpha=ga*.3*o.stamp*a;c.drawImage(silL,lx-1,ly-1,Lz,Lz);c.globalAlpha=ga*.62*o.stamp*a;c.drawImage(silD,lx,ly,Lz,Lz);
+        var m=masks[o.stage];
+        if(m){c.save();c.globalAlpha=ga*o.stamp*a;c.shadowColor='rgba(255,210,130,1)';c.shadowBlur=(6+14*o.pulse)*S;c.drawImage(m,lx,ly,Lz,Lz);if(o.pulse>0)c.drawImage(m,lx,ly,Lz,Lz);c.restore();}}
+      if(o.liveA>0){c.globalAlpha=ga*o.liveA*o.stamp;c.drawImage(live,lx,ly,Lz,Lz);}
+    }
+    if(o.txt>0){var fs=Math.max(15,r.h*.2),tx=r.x+r.w*.52,maxw=r.w*.45;c.font=fs+'px Marcellus,Georgia,serif';
+      var tw=c.measureText(NAME).width;if(tw>maxw){fs=fs*maxw/tw;c.font=fs+'px Marcellus,Georgia,serif';}
+      var ty=r.y+r.h/2+fs*.35;
+      if(a>0){c.globalAlpha=ga*o.txt*a;c.fillStyle='rgba(255,236,190,.35)';c.fillText(NAME,tx-1,ty-1);c.fillStyle='rgba(60,18,4,.88)';c.fillText(NAME,tx,ty);}
+      if(a<1){c.globalAlpha=ga*o.txt*(1-a);c.fillStyle='#fff6e6';c.fillText(NAME,tx,ty);}}
+    c.restore();};
+  var hits=0,quenched=false,target=null,t0=performance.now(),raf=0,done=false;
+  var heard=function(tt){
+    while(hits<3&&tt>=HT[hits]){hits++;try{sfxLog();}catch(e){}vib(16);}
+    if(!quenched&&tt>=QS){quenched=true;try{sfxQuench();}catch(e){}vib([18,50,120]);}
+  };
+  var strike=function(tt,now){
+    var n=0;HT.forEach(function(h){if(tt>=h)n++;});
+    var cool=ease(seg(tt,QS,QE));
+    glowFloor(1-.6*cool,tt);embers(tt,28,1-.5*cool);
+    c.save();c.translate(shake(tt),0);
+    anvil(1);
+    var r=prect(tt),ht=tt<QS?1-.38*ease(seg(tt,0,.28))-.03*n:.5*(1-cool);
+    var pulse=n?1-ease(seg(tt,HT[n-1],HT[n-1]+.35)):0;
+    if(tt>=QS)figTo(live,L,FIGLIB.kOf(L,box.span/2+(tt-QS)*1000*SLOW),box,V,lits[3]);
+    plate(r,ht,{stamp:n?ease(seg(tt,HT[0],HT[0]+.06)):0,stage:n,pulse:pulse,liveA:tt>=QS?ease(seg(tt,QS,QE)):0,txt:n>=3?ease(seg(tt,HT[2],HT[2]+.08)):0});
+    // the hammer, pivoting off to the right
+    var D=Math.atan2(CY-250,CX-310),R=D+.95,ang=R;
+    HT.forEach(function(h){var d=tt-h;if(d>=-.08&&d<0)ang=lerp(R,D,(d+.08)/.08);else if(d>=0&&d<.22)ang=lerp(D,R,ease(d/.22));});
+    var away=ease(seg(tt,HT[2]+.2,HT[2]+.45)),ha=(1-away)*ease(seg(tt,0,.2));
+    if(ha>0){c.save();c.globalAlpha*=ha;var px=310+away*90,py=250,hx=px+175*Math.cos(ang),hy=py+175*Math.sin(ang);
+      c.strokeStyle='#6b4a30';c.lineWidth=8;c.lineCap='round';c.beginPath();c.moveTo(px,py);c.lineTo(hx,hy);c.stroke();
+      c.translate(hx,hy);c.rotate(ang-Math.PI);var hg=c.createLinearGradient(0,-26,0,20);hg.addColorStop(0,'#8a8a92');hg.addColorStop(1,'#3a3a40');c.fillStyle=hg;rr(-22,-34,30,44,4);c.fill();c.restore();}
+    c.restore();
+    HT.forEach(function(h,i){flash(tt,h,CX,CY);sparks(tt,h,CX,CY-10,44,i*100+3);});
+    // steam
+    var stm=seg(tt,QS-.05,QE+.1);
+    if(stm>0&&stm<1)for(var i=0;i<22;i++){var d0=rnd(i+40)*.35,p=cl((stm-d0)/(1-d0),0,1);if(p<=0)continue;
+      var sx=r.x+12+rnd(i+60)*(r.w-24)+Math.sin(p*5+i)*8,sy=r.y+r.h*.6-p*(120+rnd(i+80)*120),sr=12+p*30,sa=.34*(1-p)*Math.min(1,p*6);
+      var sg=c.createRadialGradient(sx,sy,0,sx,sy,sr);sg.addColorStop(0,'rgba(240,234,226,'+sa+')');sg.addColorStop(.6,'rgba(220,214,206,'+(sa*.5)+')');sg.addColorStop(1,'rgba(200,196,190,0)');
+      c.fillStyle=sg;c.beginPath();c.arc(sx,sy,sr,0,7);c.fill();}
+    // the words, written in as each group is struck
+    if(n){c.save();c.textAlign='center';
+      if(n>=3){c.globalAlpha*=ease(seg(tt,HT[2],HT[2]+.15));c.fillStyle='#fff6e6';c.font='34px Marcellus,Georgia,serif';c.fillText(NAME,150,92);c.globalAlpha=1;}
+      c.fillStyle='#ffd8a8';c.font='15px Barlow,sans-serif';c.shadowColor='rgba(255,140,40,.9)';c.shadowBlur=8*pulse*S;
+      c.fillText(n>=3?LINE:FD.words[n-1],150,n>=3?118:100);c.restore();}
+  };
+  var alloy=function(t){
+    glowFloor(ease(seg(t,0,.4)),t);embers(t,24,ease(seg(t,0,.4)));
+    anvil(ease(seg(t,.25,.6)));
+    var mA=ease(seg(t,.25,.55)),fill=ease(seg(t,.78,1.02)),I=SZ[0],ix=CX-I[0]/2,iy=CY-I[1]/2,open=ease(seg(t,1.02,1.1));
+    if(fill>=1)plate({x:ix,y:iy,w:I[0],h:I[1],th:I[2]},1,{stamp:0,stage:0,pulse:0,liveA:0,txt:0});
+    if(mA>0&&open<1){c.save();c.globalAlpha*=mA*(1-open);var o=10+open*18;
+      rr(ix-o,iy-o,I[0]+o*2,I[1]+o*2,10);c.fillStyle='#2a201c';c.fill();c.strokeStyle='#5a4a42';c.lineWidth=1.5;c.stroke();
+      if(fill<1){rr(ix,iy,I[0],I[1],8);c.fillStyle='#0a0604';c.fill();
+        if(fill>0){var fw=I[0]*fill,fh=I[1]*Math.min(1,fill*1.6);rr(CX-fw/2,CY-fh/2,fw,fh,8);c.fillStyle=heat(1);c.shadowColor=heat(.8);c.shadowBlur=18*S;c.fill();c.shadowBlur=0;}}
+      c.restore();}
+    var cA=ease(seg(t,0,.2))*(1-ease(seg(t,1.0,1.1))),tip=ease(seg(t,.66,.8))*1.15,lvl=0;
+    FD.drops.forEach(function(d,i){if(t>=.05+i*.17+.28)lvl++;});
+    if(cA>0){c.save();c.globalAlpha*=cA;c.translate(POT.x,POT.y);c.rotate(tip);
+      c.beginPath();c.moveTo(-32,-34);c.lineTo(32,-34);c.lineTo(23,26);c.lineTo(-23,26);c.closePath();
+      var cg=c.createLinearGradient(-32,0,32,0);cg.addColorStop(0,'#3a2a22');cg.addColorStop(1,'#1a120e');c.fillStyle=cg;c.fill();c.strokeStyle='rgba(255,140,50,.4)';c.lineWidth=1.2;c.stroke();
+      c.fillStyle=lvl?heat(.75+.08*lvl):'#120c0a';c.shadowColor=heat(.8);c.shadowBlur=lvl*7*S;c.beginPath();c.ellipse(0,-32,29,6,0,0,7);c.fill();c.restore();}
+    if(t>.74&&t<1.03){var lx=POT.x+32*Math.cos(tip)+34*Math.sin(tip),ly=POT.y+32*Math.sin(tip)-34*Math.cos(tip);
+      c.save();c.strokeStyle=heat(.96);c.shadowColor=heat(.8);c.shadowBlur=16*S;c.lineWidth=6+Math.sin(t*40);c.lineCap='round';
+      c.beginPath();c.moveTo(lx,ly);c.quadraticCurveTo(lx+26,ly+10,CX,CY);c.stroke();c.restore();
+      sparks(t,Math.floor(t*12)/12,CX,CY,6,Math.floor(t*12)*13);}
+    FD.drops.forEach(function(d,i){var st=.05+i*.17,p=seg(t,st,st+.28);if(p<=0)return;var y=lerp(-20,POT.y-34,p*p),x=POT.x+(i-1)*9;
+      if(p<1){c.save();c.fillStyle=heat(.88);c.shadowColor=heat(.75);c.shadowBlur=14*S;c.beginPath();c.arc(x,y,7,0,7);c.fill();c.beginPath();c.moveTo(x-5,y-3);c.lineTo(x,y-16);c.lineTo(x+5,y-3);c.fill();c.restore();}
+      else sparks(t,st+.28,x,POT.y-34,10,i*31+7);
+      // each name appears in its own line as its drop starts falling, so no name ever crosses another
+      var la=ease(seg(t,st,st+.12))*(1-ease(seg(t,.72,.9)));if(la<=0)return;var ly2=POT.y-96+i*26;
+      c.save();c.globalAlpha*=la;c.fillStyle='#ffd8a8';c.font='19px Marcellus,Georgia,serif';c.shadowColor='rgba(255,140,40,.9)';c.shadowBlur=8*S;c.fillText(d,POT.x+48,ly2);c.restore();});
+  };
+  // The card flies to where the real one now sits on the board, and the board shows through.
+  var land=function(tl,now){
+    if(!target){
+      var el=document.querySelector('.daybox[data-day="'+dk+'"] .card[data-base="'+id+'"]');
+      if(el){var rc=el.getBoundingClientRect();
+        if(rc.bottom<0||rc.top>Hd){try{el.scrollIntoView({block:'center'});}catch(e){}rc=el.getBoundingClientRect();}
+        target={x:(rc.left-OX)/S,y:(rc.top-OY)/S,w:rc.width/S,h:rc.height/S};}
+      else target={x:CX-60,y:CY-25,w:120,h:50,none:1};
+    }
+    var p=ease(seg(tl,0,.55)),f0=prect(QE);
+    var r={x:lerp(f0.x,target.x,p),y:lerp(f0.y,target.y,p),w:lerp(f0.w,target.w,p),h:lerp(f0.h,target.h,p),th:lerp(f0.th,0,p)};
+    figTo(live,L,FIGLIB.kOf(L,box.span/2+((AL+LAND+tl)*SLOW-(AL+QS)*SLOW)*1000),box,V,lits[3]);
+    c.save();c.globalAlpha=1-ease(seg(tl,.45,LEND));plate(r,0,{stamp:1,stage:3,pulse:0,liveA:1,txt:1});c.restore();
+  };
+  var fin=function(){
+    if(done)return;done=true;cancelAnimationFrame(raf);
+    // the overlay keeps catching touches for a moment, so a tap that ends the film never lands on
+    // the board underneath it
+    ov.style.opacity='0';
+    setTimeout(function(){if(ov.parentNode)ov.parentNode.removeChild(ov);},350);
+  };
+  ov.addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();fin();});
+  ov.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();});
+  try{sfxIgnite();}catch(e){}
+  var frame=function(now){
+    raf=0;if(done)return;
+    var t=(now-t0)/1000/SLOW;
+    if(window.__FFIX!=null)t=window.__FFIX;
+    if(t>=AL+LAND+LEND){fin();return;}
+    var P=CanvasRenderingContext2D.prototype;P.setTransform.call(c,dpr,0,0,dpr,0,0);c.clearRect(0,0,Wd,Hd);
+    var bg=t<AL+LAND?.97:.97*(1-ease(seg(t-AL-LAND,0,.5)));
+    c.fillStyle='rgba(10,6,4,'+bg+')';c.fillRect(0,0,Wd,Hd);
+    P.setTransform.call(c,dpr*S,0,0,dpr*S,dpr*OX,dpr*OY);
+    try{
+      if(t<AL)alloy(t);
+      else if(t<AL+LAND){heard(t-AL);strike(t-AL,now);}
+      else land(t-AL-LAND,now);
+    }catch(e){fin();return;}
+    raf=requestAnimationFrame(frame);
+  };
+  raf=requestAnimationFrame(frame);
 }
 function openNewDayNow(k){
   if(k&&dayFull(k)){mkNote('That day is full. Move something off it first.');return;}
