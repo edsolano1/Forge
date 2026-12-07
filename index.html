@@ -8614,7 +8614,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.353';
+var APPV='v5.354';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -9468,8 +9468,16 @@ function paceU(id,w){
   return p10;
 }
 function paceFor(id,w){var u=paceU(id,w);return u?ls(u):0;}
+// Every weight moves by 2.5 lb, raise, plus, minus and easing alike (v5.354, owner, from the gym:
+// lat pulldown at 90 was offered 120). The step used to be LEARNED from the weights logged on a
+// lift, and a history of 60 and 90 taught it that the machine moves in thirties, so the next
+// rung up from 90 was 120. A weight a third heavier in one session is how someone gets hurt.
+// Machines also do not step the way their logs suggest: add-on plates, half pins and different
+// machines in different gyms. 2.5 is the smallest step anywhere and never dangerous; anything
+// bigger he dials himself. Kilograms keep their plate step (plateNext), which is already small.
 function stepFor(id,w){
-  return paceFor(id,w)||(w>=40?5:2.5);
+  if(!UNIT_KG)return 2.5;
+  return w>=40?5:2.5;
 }
 // The next weight that actually EXISTS on this exercise's stack, above (or below, for
 // assisted work) the given one. Null when no trusted lattice is known - plate math stands
@@ -9478,6 +9486,7 @@ function stepFor(id,w){
 // of walking 22.5, 25.5, 28.5 forever. Anchored on a logged weight, because logged weights
 // sit on the lattice by definition; integer tenths throughout, floats stay out of it.
 function latticeNext(id,w,down){
+  return null;   // retired in v5.354: a learned rung is never used to step a weight (see stepFor)
   var s10=stackU(id);if(!s10)return null;
   var p10=paceU(id,w);if(!p10)return null;
   var r=latRes(id,s10);if(r===null)return null;
@@ -9492,6 +9501,9 @@ function latticeNext(id,w,down){
 // lift with fewer than two logged weights is never judged: silence means "no idea", never "fine".
 // Anchored on a logged weight, because a logged weight is on the lattice by definition.
 function offLattice(id,w){
+  // Retired in v5.354 with the learned rungs: a 92.5 is now a weight the app itself offers, so it
+  // must never be called a weight the machine does not have and pulled back.
+  return false;
   var s10=stackU(id);if(!s10)return false;
   var r=latRes(id,s10);if(r===null)return false;
   return (((lu(w)-r)%s10)+s10)%s10!==0;
