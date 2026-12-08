@@ -8647,7 +8647,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.359';
+var APPV='v5.360';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -12676,6 +12676,7 @@ function openEdit(id,i,which,quiet){
   // and the symbol won over kgs, which is not a unit.
   document.getElementById('edUnit').textContent=which==='w'?wUnitName():(isSec?'seconds':'reps');
   edPad();
+  edCtx.plan=(r.sets.split('\n')[i]||'').trim();   // the plan's own line, in pounds, for the drum
   var tgt=fmtLine((r.sets.split('\n')[i]||'').trim());
   document.getElementById('edHint').textContent='Target for this set: '+tgt;
   edShow();
@@ -12811,7 +12812,9 @@ function edStep(dir){
 // walked out of notchW, the same step the plus and minus use, so a dumbbell lift only offers
 // dumbbells that exist and a kilogram lifter gets the kilogram lattice. LAST marks what was
 // lifted on this set last time and UP the planned level up, so how far you are moving shows.
-// Dragging UP brings a bigger number into the window, as in the mockup he picked.
+// Bigger numbers sit ABOVE (owner, v5.360, flipped from the mockup): the drum follows the
+// finger, so pulling it DOWN brings the bigger number above into the window, and a mouse
+// wheel or arrow key going up goes up. The watch's drum has always run this way; they match.
 // Whatever it lands on is written to the typed field and kept as exact pounds in edCtx.lb, so
 // DONE saves it the way the plus and minus always have. TYPE IT puts the keypad back.
 var EDD=null;
@@ -12838,7 +12841,9 @@ function edDrumOpen(curEl){
   // what this set was last time, and the plan's weight for it
   var last=null,upW=null;
   try{var lf=lastFor(ctx.ex);if(lf&&lf.sets.length){var ls=lf.sets[Math.min(ctx.i,lf.sets.length-1)];if(ls&&ls.w>0)last={w:ls.w,r:ls.r};}}catch(e){}
-  try{if(curEl&&curEl.placeholder){var pw=inW(curEl.placeholder);if(pw>0)upW=pw;}}catch(e){}
+  // The plan's weight comes from the plan's own line, not the box: the box shows a draft once
+  // anything has been changed, and calling a draft the plan was wrong.
+  try{var pm0=String(ctx.plan||'').match(/^\s*([0-9]+(?:\.[0-9]+)?)\s*[x\u00d7]/i);if(pm0){var pw=parseFloat(pm0[1]);if(pw>0)upW=pw;}}catch(e){}
   function near(a,b){return b!=null&&Math.abs(a-b)<0.6;}
   var chips='';
   if(last)chips+='<span>LAST TIME '+fmtW(last.w)+(last.r?' &times; '+last.r:'')+'</span>';
@@ -12863,7 +12868,7 @@ function edDrumOpen(curEl){
       if(i<0||i>N||Math.abs(a)>76){d.style.opacity=0;return;}
       var v=vals[i];
       if(d.dataset.v!==String(v)){d.dataset.v=v;d.innerHTML=fmtW(v)+'<small>'+unitTxt+'</small>'+tag(v);}
-      d.style.transform='translateZ('+(-R)+'px) rotateX('+(-a)+'deg) translateZ('+R+'px)';
+      d.style.transform='translateZ('+(-R)+'px) rotateX('+a+'deg) translateZ('+R+'px)';
       d.style.opacity=Math.pow(Math.max(0,Math.cos(a*Math.PI/180)),1.5);
     });
     var v=vals[Math.max(0,Math.min(N,Math.round(S.pos)))];
@@ -12894,7 +12899,7 @@ function edDrumOpen(curEl){
   function kick(){if(!S.raf)S.raf=requestAnimationFrame(loop);}
   stage.onpointerdown=function(e){initAudio();S.drag={p:e.clientY,hist:[]};S.vel=0;try{stage.setPointerCapture(e.pointerId);}catch(x){}kick();};
   stage.onpointermove=function(e){
-    if(!S.drag)return;var now=performance.now(),d=-(e.clientY-S.drag.p)/40;
+    if(!S.drag)return;var now=performance.now(),d=(e.clientY-S.drag.p)/40;
     S.pos+=d;clamp();S.drag.hist.push({d:d,t:now});S.drag.hist=S.drag.hist.filter(function(h){return now-h.t<90;});S.drag.p=e.clientY;kick();
   };
   function end(){
