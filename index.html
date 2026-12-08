@@ -8614,7 +8614,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.357';
+var APPV='v5.358';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -20838,7 +20838,7 @@ var WEARSET=null;
 // A correction is its own thing: it steals no aim and clears itself when saved.
 var WEARREDO=null;
 function wearPick(rowId,setIdx){
-  if(!CUR||!DB.active[CUR])return;
+  if(!CUR||!DB.active[CUR]){wearPush();return;}
   var s=(typeof setIdx==='number'&&setIdx>=0)?setIdx:null;
   var E=(s!=null)?((DB.active[CUR].entries[rowId]||[])[s]):null;
   if(E){WEARREDO={i:rowId,s:s};wearPush();return;}
@@ -21030,7 +21030,7 @@ function wearOpen(id){
     wearPush();return;
   }
   var w=W[id]||DB.custom[id];
-  if(!w)return;
+  if(!w){wearPush();return;}
   WEARFOCUS=null;WEARSET=null;WEARREDO=null;   // a fresh session never inherits the last one's aim
   var dk=dayKeyOf(id);
   try{openWNow(id,dk);}catch(e){}
@@ -21202,7 +21202,8 @@ function skipRestNow(){
   return true;
 }
 function wearSkipRest(){
-  try{if(skipRestNow())wearPush();}catch(e){}
+  try{skipRestNow();}catch(e){}
+  try{wearPush();}catch(e){}   // v5.358: answer even when there was no rest left to skip
 }
 function wearRestEnd(){
   try{
@@ -21287,14 +21288,17 @@ function wearStartAt(id,rowId,setIdx,w,r){
   else wearPush();
 }
 function wearDoLog(id,i,w,r){
-  if(!CUR||!DB.active[CUR]||SANDBOX)return;
+  // v5.358: every way out answers the watch. Since 1.29 the wrist waits for the phone to
+  // reply after a press and says "Your phone did not answer" when nothing comes; a stale or
+  // dropped log still sends the fresh state, so the watch redraws instead of crying wolf.
+  if(!CUR||!DB.active[CUR]||SANDBOX){wearPush();return;}
   var nx=wearNext();
-  if(!nx)return;
+  if(!nx){wearPush();return;}
   // Only ever the set the watch was actually showing. If the phone has moved on since -
   // somebody logged it here first - the message is stale and dropped rather than applied
   // to whatever happens to be next.
-  if(id&&nx.id!==id)return;
-  if(typeof i==='number'&&nx.i!==i)return;
+  if(id&&nx.id!==id){wearPush();return;}
+  if(typeof i==='number'&&nx.i!==i){wearPush();return;}
   if(nx.redo){
     var E=(DB.active[CUR].entries[nx.id]||[])[nx.i];
     if(E){
