@@ -3497,6 +3497,28 @@ body.forge .exc .srow{grid-template-columns:18px 1fr 1fr 48px;padding:6px 4px;}
 .ed-pm button{width:84px;height:52px;padding:0;border-radius:999px;border:1px solid #6a3f26;background:#130c09;color:var(--gold);
   font-family:var(--mono);font-size:26px;line-height:1;cursor:pointer;}
 .ed-pm button:active{background:rgba(255,138,31,.18);}
+/* The weight drum (v5.359). Ported from the mockup the owner picked (pick A, weightwheel). */
+.ed-drumwrap{display:flex;flex-direction:column;align-items:center;gap:8px;margin:10px 0 4px;}
+.ed-ctx{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:22px;}
+.ed-ctx span{font-family:var(--mono);font-size:11px;letter-spacing:1px;border:1px solid #4a2c1c;border-radius:999px;padding:3px 9px;color:#cdb59b;}
+.ed-ctx span.t{border-color:#7a4a2a;color:#ffb070;}
+.ed-stage{position:relative;height:236px;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;outline:none;}
+.ed-stage:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:18px;}
+.ed-dw{position:relative;}
+.ed-drum{position:relative;width:220px;height:236px;perspective:520px;border-radius:18px;background:linear-gradient(#0c0704 0%,#2a180e 22%,#3a2214 50%,#2a180e 78%,#0c0704 100%);border:1px solid #5a3622;overflow:hidden;box-shadow:inset 0 0 0 6px #22140c,inset 0 10px 18px rgba(0,0,0,.6),inset 0 -10px 18px rgba(0,0,0,.6);}
+.ed-drum .rim{position:absolute;inset:0 0 0 auto;width:14px;background:repeating-linear-gradient(#5a3622 0 2px,transparent 2px 9px);opacity:.5;}
+.ed-drum .rim.l{inset:0 auto 0 0;}
+.ed-drum .win{position:absolute;left:8px;right:8px;top:50%;height:46px;margin-top:-23px;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);background:rgba(255,138,31,.08);border-radius:4px;pointer-events:none;z-index:3;}
+.ed-drum .it{position:absolute;left:0;right:0;top:50%;height:44px;margin-top:-22px;display:flex;align-items:center;justify-content:center;gap:5px;font-family:var(--mono);font-size:30px;color:#f3e6d4;backface-visibility:hidden;will-change:transform,opacity;}
+.ed-drum .it small{font-size:12px;color:#bd9678;align-self:flex-end;margin-bottom:10px;}
+.ed-drum .it .mk{position:absolute;left:18px;font-size:10px;letter-spacing:1px;font-family:var(--mono);}
+.ed-drum .it .mk.last{color:#9fb0c2;}.ed-drum .it .mk.up{color:#8fd486;}.ed-drum .it .mk.plan{color:#ffb070;}
+.ed-flap{position:absolute;right:-16px;top:50%;width:26px;height:20px;margin-top:-10px;z-index:4;transform-origin:100% 50%;pointer-events:none;}
+.ed-flap svg{display:block;}
+.ed-dhint{font-family:var(--mono);font-size:11px;color:#8a7766;letter-spacing:1px;}
+.ed-type{all:unset;box-sizing:border-box;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:2px;color:#9fb0c2;border:1px solid #3a434d;border-radius:999px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;}
+.ed-type:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){.ed-flap{transition:none;}}
 body.forge .exc .srow:has(.inp.wide){grid-template-columns:18px 1fr 1fr 48px;}
 body.forge .exc .srow:has(.inp.wide):has(.hold){grid-template-columns:18px 1fr 1fr 40px 48px;}
 body.forge .exc .sno{font-size:13px;}
@@ -3822,6 +3844,17 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div class="ed-set" id="edSet"></div>
     <input class="ed-big" id="edBig" inputmode="decimal" enterkeyhint="done" oninput="if(edCtx)delete edCtx.lb" onfocus="this.select()">
     <div class="ed-unit" id="edUnit"></div>
+    <!-- The weight drum (v5.359, owner picked A): a drum on its side with a flapper, like the
+         big wheel on the game show. Only weights that exist for this lift are on it. -->
+    <div class="ed-drumwrap" id="edDrumWrap" hidden>
+      <div class="ed-ctx" id="edCtxChips"></div>
+      <div class="ed-stage" id="edStage" tabindex="0" role="slider" aria-label="Weight wheel. Arrow keys move one step." aria-valuenow="0">
+        <div class="ed-dw"><div class="ed-drum" id="edDrum"><div class="rim l"></div><div class="rim"></div><div class="win"></div></div>
+        <div class="ed-flap" id="edFlap"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M2 10 L22 3 Q26 10 22 17 Z" fill="#ff8a1f" stroke="#ffcf7a" stroke-width="1"/><circle cx="21" cy="10" r="2.4" fill="#1a0d05"/></svg></div></div>
+      </div>
+      <div class="ed-dhint">FLICK UP OR DOWN &middot; IT COASTS AND CLICKS INTO PLACE</div>
+      <button class="ed-type" type="button" onclick="edTypeIt()">TYPE IT</button>
+    </div>
     <div class="ed-pm"><button aria-label="Less" onclick="edStep(-1)">&minus;</button><button aria-label="More" onclick="edStep(1)">+</button></div>
     <div class="ed-hint" id="edHint"></div>
     <div class="sheet-btns">
@@ -8614,7 +8647,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.358';
+var APPV='v5.359';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -12647,6 +12680,8 @@ function openEdit(id,i,which,quiet){
   document.getElementById('edHint').textContent='Target for this set: '+tgt;
   edShow();
   if(quiet)return;      // the plus and minus set the number without the sheet
+  // A weight opens on the drum (v5.359, owner pick A); reps and seconds keep the typed field.
+  if(which==='w'){try{edDrumOpen(curEl);}catch(e){edDrumClose();}}else edDrumClose();
   document.getElementById('editOvl').classList.add('on');
   // The keyboard stays down on open now (v5.309): the plus and minus are the one thumb way in,
   // and a keyboard that jumps up over them defeats that. Tapping the number brings it up, and
@@ -12769,6 +12804,112 @@ function edStep(dir){
     big.value=Math.max(st,edRead()+dir*st);
   }
   try{sfxTick&&sfxTick();}catch(e){}
+}
+// ---------- the weight drum (v5.359, owner pick A from the weightwheel mockup) ----------
+// A drum on its side. Flick it and it coasts, then eases onto a real number; a flapper on the
+// right kicks at every notch, with a short buzz. The notches are not a fixed 2.5 grid: they are
+// walked out of notchW, the same step the plus and minus use, so a dumbbell lift only offers
+// dumbbells that exist and a kilogram lifter gets the kilogram lattice. LAST marks what was
+// lifted on this set last time and UP the planned level up, so how far you are moving shows.
+// Dragging UP brings a bigger number into the window, as in the mockup he picked.
+// Whatever it lands on is written to the typed field and kept as exact pounds in edCtx.lb, so
+// DONE saves it the way the plus and minus always have. TYPE IT puts the keypad back.
+var EDD=null;
+function edDrumClose(){
+  var w=document.getElementById('edDrumWrap');if(w)w.hidden=true;
+  ['edBig','edUnit'].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display='';});
+  var pm=document.querySelector('#editOvl .ed-pm');if(pm)pm.style.display='';
+  if(EDD&&EDD.raf)cancelAnimationFrame(EDD.raf);
+  EDD=null;
+}
+function edTypeIt(){
+  edDrumClose();
+  var b=document.getElementById('edBig');if(b){try{b.focus();b.select();}catch(e){}}
+}
+function edDrumOpen(curEl){
+  var ctx=edCtx;if(!ctx)return;
+  var cur=(curEl&&curEl.dataset.lb!==undefined&&curEl.dataset.lb!=='')?(parseFloat(curEl.dataset.lb)||0):inW(ctx.val);
+  cur=Math.max(0,Math.round(cur*100)/100);
+  var down=[],x=cur,g=0;
+  while(x>0&&g++<400){var n=notchW(ctx.ex,ctx.nm,x,true);if(!(n<x))break;down.push(n);x=n;}
+  var up=[],y=cur;g=0;
+  while(g++<400){var m=notchW(ctx.ex,ctx.nm,y,false);if(!(m>y)||m>2000)break;up.push(m);y=m;}
+  var vals=down.reverse().concat([cur],up);
+  // what this set was last time, and the plan's weight for it
+  var last=null,upW=null;
+  try{var lf=lastFor(ctx.ex);if(lf&&lf.sets.length){var ls=lf.sets[Math.min(ctx.i,lf.sets.length-1)];if(ls&&ls.w>0)last={w:ls.w,r:ls.r};}}catch(e){}
+  try{if(curEl&&curEl.placeholder){var pw=inW(curEl.placeholder);if(pw>0)upW=pw;}}catch(e){}
+  function near(a,b){return b!=null&&Math.abs(a-b)<0.6;}
+  var chips='';
+  if(last)chips+='<span>LAST TIME '+fmtW(last.w)+(last.r?' &times; '+last.r:'')+'</span>';
+  if(upW!=null&&(!last||!near(upW,last.w)))chips+='<span class="t">'+(last&&upW>last.w?'LEVEL UP ':'PLAN ')+fmtW(upW)+'</span>';
+  document.getElementById('edCtxChips').innerHTML=chips;
+  var drum=document.getElementById('edDrum'),flap=document.getElementById('edFlap'),stage=document.getElementById('edStage');
+  drum.querySelectorAll('.it').forEach(function(e){e.remove();});
+  var POOL=[];for(var k=0;k<13;k++){var d=document.createElement('div');d.className='it';drum.appendChild(d);POOL.push(d);}
+  document.getElementById('edDrumWrap').hidden=false;
+  ['edBig','edUnit'].forEach(function(id){document.getElementById(id).style.display='none';});
+  var pm=document.querySelector('#editOvl .ed-pm');if(pm)pm.style.display='none';
+  if(EDD&&EDD.raf)cancelAnimationFrame(EDD.raf);
+  var S=EDD={vals:vals,pos:down.length,vel:0,drag:null,raf:0,lastTick:down.length};
+  var ANG=22,R=115,N=vals.length-1,unitTxt=wUnitName();
+  // UP only when the plan really is a raise on last time; otherwise it is just the plan.
+  var isUp=upW!=null&&last&&upW>last.w+0.6;
+  function tag(v){return near(v,last&&last.w)?'<span class="mk last">LAST</span>':(upW!=null&&near(v,upW)?(isUp?'<span class="mk up">UP</span>':'<span class="mk plan">PLAN</span>'):'');}
+  function paint(){
+    var base=Math.round(S.pos);
+    POOL.forEach(function(d,k){
+      var i=base+k-6,a=(i-S.pos)*ANG;
+      if(i<0||i>N||Math.abs(a)>76){d.style.opacity=0;return;}
+      var v=vals[i];
+      if(d.dataset.v!==String(v)){d.dataset.v=v;d.innerHTML=fmtW(v)+'<small>'+unitTxt+'</small>'+tag(v);}
+      d.style.transform='translateZ('+(-R)+'px) rotateX('+(-a)+'deg) translateZ('+R+'px)';
+      d.style.opacity=Math.pow(Math.max(0,Math.cos(a*Math.PI/180)),1.5);
+    });
+    var v=vals[Math.max(0,Math.min(N,Math.round(S.pos)))];
+    stage.setAttribute('aria-valuenow',fmtW(v));
+    stage.setAttribute('aria-valuetext',fmtW(v)+' '+unitTxt);
+  }
+  function settle(){
+    if(EDD!==S||!edCtx)return;
+    var v=vals[Math.max(0,Math.min(N,Math.round(S.pos)))];
+    edCtx.lb=v;
+    document.getElementById('edBig').value=fmtW(v);
+  }
+  function tick(dir){
+    try{flap.animate([{transform:'rotate('+(dir>0?-22:22)+'deg)'},{transform:'rotate(0)'}],{duration:140,easing:'cubic-bezier(.2,1.6,.4,1)'});}catch(e){}
+    try{sfx(function(t){pt(t,1800,0.025,0.045,'square');});}catch(e){}
+    vib(6);
+  }
+  function check(){var r=Math.round(S.pos);if(r!==S.lastTick){tick(r>S.lastTick?1:-1);S.lastTick=r;}}
+  function clamp(){if(S.pos<0){S.pos=0;S.vel=0;}if(S.pos>N){S.pos=N;S.vel=0;}}
+  function loop(){
+    S.raf=0;if(EDD!==S)return;
+    if(!S.drag){
+      if(Math.abs(S.vel)>0.004){S.pos+=S.vel;S.vel*=0.95;clamp();}
+      else{var t=Math.round(S.pos),dd=t-S.pos;if(Math.abs(dd)<0.002){S.pos=t;S.vel=0;check();paint();settle();return;}S.pos+=dd*0.22;S.vel=0;}
+    }
+    check();paint();S.raf=requestAnimationFrame(loop);
+  }
+  function kick(){if(!S.raf)S.raf=requestAnimationFrame(loop);}
+  stage.onpointerdown=function(e){initAudio();S.drag={p:e.clientY,hist:[]};S.vel=0;try{stage.setPointerCapture(e.pointerId);}catch(x){}kick();};
+  stage.onpointermove=function(e){
+    if(!S.drag)return;var now=performance.now(),d=-(e.clientY-S.drag.p)/40;
+    S.pos+=d;clamp();S.drag.hist.push({d:d,t:now});S.drag.hist=S.drag.hist.filter(function(h){return now-h.t<90;});S.drag.p=e.clientY;kick();
+  };
+  function end(){
+    if(!S.drag)return;var h=S.drag.hist,dt=h.length>1?(h[h.length-1].t-h[0].t)||16:16;
+    S.vel=Math.max(-3,Math.min(3,h.reduce(function(a,x){return a+x.d;},0)/dt*16));S.drag=null;kick();
+  }
+  stage.onpointerup=end;stage.onpointercancel=end;
+  stage.onwheel=function(e){e.preventDefault();S.pos=Math.round(S.pos)+(e.deltaY<0?1:-1);clamp();kick();};
+  stage.onkeydown=function(e){
+    if(e.key==='ArrowUp'||e.key==='ArrowRight')S.pos=Math.round(S.pos)+1;
+    else if(e.key==='ArrowDown'||e.key==='ArrowLeft')S.pos=Math.round(S.pos)-1;
+    else return;
+    e.preventDefault();clamp();kick();
+  };
+  paint();settle();
 }
 function toggleSet(id,i,rest,unit){
   initAudio();stopRestAlert();
