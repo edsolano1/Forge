@@ -8663,10 +8663,16 @@ FIG.gear.g9_kb=function(x,V,g){
   var foot=r*.72, rise=r+drop-foot, arch=[], i, t;
   for(i=0;i<=16;i++){t=i/16*Math.PI;
     arch.push(V.p(FIG.add(FIG.add(b,FIG.mul(up,foot+rise*Math.sin(t))),FIG.mul(ax,-hw*Math.cos(t)*(1+.22*(1-Math.sin(t)))))));}
-  var loop=function(){x.beginPath();arch.forEach(function(q,j){if(j)x.lineTo(q[0],q[1]);else x.moveTo(q[0],q[1]);});};
+  // the far side of the arch is drawn thinner than the near side (owner, 23 Nov, owed until 8 Dec): a round bar going
+  // away from you looks narrower, and it is what tells near from far when the arch is seen from a slant. Width follows
+  // each point's true depth (V.p's third value, bigger is nearer), down to half at the far end; square on, where both
+  // sides are as near as each other, nothing changes.
+  var dmin=Infinity,dmax=-Infinity;arch.forEach(function(q){dmin=Math.min(dmin,q[2]);dmax=Math.max(dmax,q[2]);});
+  var span=dmax-dmin, wAt=function(j){return span<1?1:.5+.5*((arch[j][2]+arch[j-1][2])/2-dmin)/span;};
+  var pass=function(col,add){x.strokeStyle=col;
+    for(var j=1;j<arch.length;j++){x.beginPath();x.moveTo(arch[j-1][0],arch[j-1][1]);x.lineTo(arch[j][0],arch[j][1]);x.lineWidth=LW*wAt(j)+add;x.stroke();}};
   x.lineJoin='round';x.lineCap='round';
-  loop();x.strokeStyle=EDGE;x.lineWidth=LW+2.6;x.stroke();
-  loop();x.strokeStyle=GO;x.lineWidth=LW;x.stroke();
+  pass(EDGE,2.6);pass(GO,0);
   // the ball, with a flat foot to stand on
   var pts=FIG.blobPts(V,b,[[r,0,0],[0,r,0],[0,0,r]],28), base=FIG.add(b,FIG.mul(up,-r*.9));
   pts=pts.concat(FIG.blobPts(V,base,[FIG.mul(ax,r*.5),FIG.mul(FIG.cross(up,ax),r*.5),FIG.mul(up,.5)],10));
@@ -8767,7 +8773,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.364';
+var APPV='v5.365';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -9343,8 +9349,8 @@ function gradeClass(e){
 }
 // ---- EASE IN (v5.293, owner picked 3A) ----
 // Progression only went up, and a break is the one time it should not. A lift not done in
-// BACK_DAYS is offered one notch lighter before the first set of the workout, two past
-// BACK_LONG, and the lifter says yes or no ONCE for the lot: he asked for as little phone as
+// BACK_DAYS is offered lighter before the first set of the workout, one notch for every two
+// weeks missed (backSteps), and the lifter says yes or no ONCE for the lot: he asked for as little phone as
 // possible in the gym. Measured per LIFT from the last day it was logged, not by counting
 // workouts, so a month off legs eases the legs and leaves the rest alone.
 // A notch is a weight the machine HAS: the same chain a level up walks, pointed the other way,
@@ -9352,7 +9358,12 @@ function gradeClass(e){
 // tap, and backing out records nothing, so it is asked again.
 // DB.backDone[wk|slot] remembers which break was answered ('e' eased, 'k' kept, then the date
 // of the last session), so one break is one question, and logging the lift ends it by itself.
-var BACK_DAYS=21,BACK_LONG=35,BKPLAN=null,BKWK=null;
+// One step lighter for every two weeks missed (v5.365, owner). Measured from the last day the
+// lift was logged, so a weekly lift last done 21 days ago has missed two weeks: one step; 35 days,
+// four missed: two; 49: three, and on. backDown's quarter cap still stops a long break from
+// starting him over. Before v5.365 it stopped at two steps (BACK_LONG 35).
+var BACK_DAYS=21,BKPLAN=null,BKWK=null;
+function backSteps(g){return Math.max(1,Math.floor((g-7)/14));}
 function backGap(exId){
   var L=lastFor(exId);if(!L||!L.date)return null;
   var a=new Date(L.date+'T12:00:00'),b=new Date(today()+'T12:00:00');
@@ -9371,7 +9382,7 @@ function backDown(id,name,w,n){
     }
     nx=Math.round(nx*100)/100;
     if(dn&&nx<=0)break;      // a loaded lift is never eased to nothing
-    // The second notch is refused when it would take off more than a quarter: on a light stack
+    // A further notch is refused when it would take off more than a quarter: on a light stack
     // two notches of four is 10 down to 2, which is not easing in, it is starting again.
     if(i>0&&dn&&nx<w*0.75)break;
     x=nx;
@@ -9388,7 +9399,7 @@ function backPlan(wk){
     var sk=(String(rf.id).indexOf('~')>=0)?rf.id:id,last=lastFor(id).date;
     var was=done[wk+'|'+sk];
     if(was&&was.slice(1)===last)return;
-    var n=g>BACK_LONG?2:1,lines=rf.data.sets.split('\n'),ch=false;
+    var n=backSteps(g),lines=rf.data.sets.split('\n'),ch=false;
     // A target already lighter than what he last lifted needs no easing: he is under it as it is.
     var inv=!!invEx(id),top=null;
     lastFor(id).sets.forEach(function(e){if(e&&typeof e.w==='number'&&(top===null||(inv?e.w<top:e.w>top)))top=e.w;});

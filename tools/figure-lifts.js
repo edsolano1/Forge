@@ -2383,10 +2383,16 @@ FIG.gear.g9_kb=function(x,V,g){
   var foot=r*.72, rise=r+drop-foot, arch=[], i, t;
   for(i=0;i<=16;i++){t=i/16*Math.PI;
     arch.push(V.p(FIG.add(FIG.add(b,FIG.mul(up,foot+rise*Math.sin(t))),FIG.mul(ax,-hw*Math.cos(t)*(1+.22*(1-Math.sin(t)))))));}
-  var loop=function(){x.beginPath();arch.forEach(function(q,j){if(j)x.lineTo(q[0],q[1]);else x.moveTo(q[0],q[1]);});};
+  // the far side of the arch is drawn thinner than the near side (owner, 23 Nov, owed until 8 Dec): a round bar going
+  // away from you looks narrower, and it is what tells near from far when the arch is seen from a slant. Width follows
+  // each point's true depth (V.p's third value, bigger is nearer), down to half at the far end; square on, where both
+  // sides are as near as each other, nothing changes.
+  var dmin=Infinity,dmax=-Infinity;arch.forEach(function(q){dmin=Math.min(dmin,q[2]);dmax=Math.max(dmax,q[2]);});
+  var span=dmax-dmin, wAt=function(j){return span<1?1:.5+.5*((arch[j][2]+arch[j-1][2])/2-dmin)/span;};
+  var pass=function(col,add){x.strokeStyle=col;
+    for(var j=1;j<arch.length;j++){x.beginPath();x.moveTo(arch[j-1][0],arch[j-1][1]);x.lineTo(arch[j][0],arch[j][1]);x.lineWidth=LW*wAt(j)+add;x.stroke();}};
   x.lineJoin='round';x.lineCap='round';
-  loop();x.strokeStyle=EDGE;x.lineWidth=LW+2.6;x.stroke();
-  loop();x.strokeStyle=GO;x.lineWidth=LW;x.stroke();
+  pass(EDGE,2.6);pass(GO,0);
   // the ball, with a flat foot to stand on
   var pts=FIG.blobPts(V,b,[[r,0,0],[0,r,0],[0,0,r]],28), base=FIG.add(b,FIG.mul(up,-r*.9));
   pts=pts.concat(FIG.blobPts(V,base,[FIG.mul(ax,r*.5),FIG.mul(FIG.cross(up,ax),r*.5),FIG.mul(up,.5)],10));
