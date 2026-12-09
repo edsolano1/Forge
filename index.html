@@ -4186,7 +4186,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
   </div>
 </div>
 
-<!-- Ease in (v5.293): asked once before the first set, for lifts not done in three weeks. -->
+<!-- Ease in (v5.293): asked once before the first set, for lifts not done in two weeks. -->
 <div class="ovl" id="backOvl">
   <div class="sheet bk-s" style="max-width:440px">
     <div class="bk-beam"><b>Ease in</b><small id="bkTitle"></small></div>
@@ -8773,7 +8773,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.365';
+var APPV='v5.366';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -9349,8 +9349,8 @@ function gradeClass(e){
 }
 // ---- EASE IN (v5.293, owner picked 3A) ----
 // Progression only went up, and a break is the one time it should not. A lift not done in
-// BACK_DAYS is offered lighter before the first set of the workout, one notch for every two
-// weeks missed (backSteps), and the lifter says yes or no ONCE for the lot: he asked for as little phone as
+// BACK_DAYS is offered lighter before the first set of the workout, one notch at two weeks and
+// one more each week after (backSteps), and the lifter says yes or no ONCE for the lot: he asked for as little phone as
 // possible in the gym. Measured per LIFT from the last day it was logged, not by counting
 // workouts, so a month off legs eases the legs and leaves the rest alone.
 // A notch is a weight the machine HAS: the same chain a level up walks, pointed the other way,
@@ -9358,12 +9358,12 @@ function gradeClass(e){
 // tap, and backing out records nothing, so it is asked again.
 // DB.backDone[wk|slot] remembers which break was answered ('e' eased, 'k' kept, then the date
 // of the last session), so one break is one question, and logging the lift ends it by itself.
-// One step lighter for every two weeks missed (v5.365, owner). Measured from the last day the
-// lift was logged, so a weekly lift last done 21 days ago has missed two weeks: one step; 35 days,
-// four missed: two; 49: three, and on. backDown's quarter cap still stops a long break from
-// starting him over. Before v5.365 it stopped at two steps (BACK_LONG 35).
-var BACK_DAYS=21,BKPLAN=null,BKWK=null;
-function backSteps(g){return Math.max(1,Math.floor((g-7)/14));}
+// Two weeks off starts it, then one more step for every week after (v5.366, owner, from his own
+// October break: strength fell off sharply after the second week). Counted from the last day the
+// lift was logged: 14 to 20 days is one step, 21 two, 28 three, and on. backDown's quarter cap
+// still stops a long break from starting him over. v5.365 had one step per two weeks, a misreading.
+var BACK_DAYS=14,BKPLAN=null,BKWK=null;
+function backSteps(g){return Math.max(1,Math.floor(g/7)-1);}
 function backGap(exId){
   var L=lastFor(exId);if(!L||!L.date)return null;
   var a=new Date(L.date+'T12:00:00'),b=new Date(today()+'T12:00:00');
