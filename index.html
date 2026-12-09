@@ -3538,7 +3538,7 @@ body.forge .exc{position:relative;}
 @keyframes sfGlow{0%,45%{border-color:var(--gold);box-shadow:0 0 0 1px rgba(255,138,31,.4),0 0 24px rgba(255,138,31,.26);}100%{box-shadow:0 0 0 1px rgba(255,138,31,0),0 0 24px rgba(255,138,31,0);}}
 /* Ease in (v5.293, owner picked 3A): the level up sheet turned around, in cooled steel so it
    can never be mistaken for one. */
-#backOvl .sheet.bk-s{position:relative;overflow:hidden;background:#0a0605;border-color:#3b4a5a;padding-top:30px;}
+#backOvl .sheet.bk-s,#rfOvl .sheet.bk-s{position:relative;overflow:hidden;background:#0a0605;border-color:#3b4a5a;padding-top:30px;}
 .bk-beam{position:relative;margin:0 -30px;padding:14px 32px 16px;text-align:center;transform:skewY(-2deg);
   background:linear-gradient(90deg,transparent,rgba(111,134,158,.85) 18%,rgba(201,216,230,.95) 50%,rgba(111,134,158,.85) 82%,transparent);
   box-shadow:0 0 40px rgba(143,166,189,.35);}
@@ -3551,9 +3551,15 @@ body.forge .exc{position:relative;}
 .bk-w i{font-style:normal;font-size:11px;color:#8fa6bd;}
 .bk-w b{font-size:24px;font-weight:700;color:#dfe9f3;}
 .bk-w small{font-size:10px;color:var(--txt2);}
-#backOvl .bk-note{margin:16px 0 0;text-align:center;font-size:13px;color:var(--txt2);}
-#backOvl .bk-foot{position:relative;margin-top:18px;}
-#backOvl .bk-go{width:100%;box-sizing:border-box;padding:0 14px;min-height:40px;border-radius:999px;display:flex;align-items:center;text-align:center;justify-content:center;font-weight:800;letter-spacing:.16em;font-size:11px;
+.rf-why{position:relative;margin:24px 0 10px;text-align:center;font-size:15px;color:var(--txt2);}
+.rf-nums{position:relative;display:flex;justify-content:center;align-items:baseline;gap:12px;font-family:var(--mono);white-space:nowrap;}
+.rf-nums s{font-size:22px;color:var(--txt3);}
+.rf-nums i{font-style:normal;font-size:18px;color:#8fa6bd;}
+.rf-nums b{font-size:40px;font-weight:400;color:#dfe9f3;}
+.rf-nums small{font-size:12px;color:var(--txt2);}
+#backOvl .bk-note,#rfOvl .bk-note{margin:16px 0 0;text-align:center;font-size:13px;color:var(--txt2);}
+#backOvl .bk-foot,#rfOvl .bk-foot{position:relative;margin-top:18px;}
+#backOvl .bk-go,#rfOvl .bk-go{width:100%;box-sizing:border-box;padding:0 14px;min-height:40px;border-radius:999px;display:flex;align-items:center;text-align:center;justify-content:center;font-weight:800;letter-spacing:.16em;font-size:11px;
   background:linear-gradient(180deg,#c9d8e6,#8fa6bd 60%,#6c8298);color:#0d141b;border-color:transparent;box-shadow:inset 0 1px 0 rgba(240,248,255,.7);}
 body.forge .exc .srow.next .inp{border-color:#6a3f26;}
 body.forge .ex-rest,body.forge .ex-pr{font-size:13px;}
@@ -4108,6 +4114,21 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div class="bk-foot">
       <div class="btn btn-go bk-go" id="bkGo" onclick="backGo()">EASE ALL</div>
       <div class="lvl-skip" onclick="backKeep()">Keep my weights</div>
+    </div>
+  </div>
+</div>
+
+<!-- Reforge (v5.362, owner picked A): two sessions in a row under a target, asked right after
+     the first set of the second. The Ease in sheet's steel, one lift, one button. -->
+<div class="ovl" id="rfOvl">
+  <div class="sheet bk-s" style="max-width:440px">
+    <div class="bk-beam"><b>Reforge</b><small id="rfName"></small></div>
+    <p class="rf-why" id="rfWhy"></p>
+    <div class="rf-nums"><s id="rfFrom"></s><i>&rarr;</i><b id="rfTo"></b><small id="rfU"></small></div>
+    <p class="bk-note">Level ups bring it back up, one small step at a time.</p>
+    <div class="bk-foot">
+      <div class="btn btn-go bk-go" id="rfGoB" onclick="rfGo()">LOWER IT</div>
+      <div class="lvl-skip" id="rfKeepB" onclick="rfKeep()">Keep it</div>
     </div>
   </div>
 </div>
@@ -8647,7 +8668,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.361';
+var APPV='v5.362';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -9330,6 +9351,101 @@ function backGo(){
   backEnd('e');
 }
 function backKeep(){backEnd('k');}
+// ---- REFORGE (v5.362, owner picked A, 8 Dec) ----
+// The other way a target comes down. Ease in waits for a three week break; this one watches the
+// trend. Owner's words: you dropped last workout and dropped weight or stayed the same lower weight
+// again, do you want to reduce the goal. So when the last session of a lift was UNDER its target
+// and the first set today is under it again (lighter still, the same, or climbing back but still
+// short), Forge asks once, right after that set, whether to set the target to what was just lifted.
+// He named it Reforge; it is never called "level down" in the app.
+// Weight only, never reps (the v5.225 rule). Bodyweight, cardio and Pump Day are outside it, and
+// on an assisted machine more help is the lighter side. A target written AFTER that last session
+// has not been tried, so being under it then means nothing: a level up taken at the finish must
+// never be met by Reforge on the next first set. KEEP is remembered as the weight it was declined
+// at, against those exact targets (DB.rfKeep[wk|slot]={w,t}), and asks again only when he goes
+// lighter than that or the target changes. Nothing is written without the tap, and backing out
+// records nothing. A pyramid keeps its shape: every line moves by the same amount.
+var RFPLAN=null;
+function rfSoon(slot,i,exId,e,dayDone){
+  if(SANDBOX||dayDone||!CUR||CUR==='pump')return;
+  var wk=CUR,A=DB.active[wk];if(!A||(A.re&&A.re.late))return;
+  var got=(A.entries[slot]||[]).filter(function(x){return !!x;}).length;
+  if(got!==1)return;                                  // the first set of this row today, only
+  var p=rfPlan(wk,slot,i,exId,e);if(!p)return;
+  // After the set's own flare and sound, never on top of them.
+  setTimeout(function(){try{rfAsk(p);}catch(err){}},900);
+}
+function rfPlan(wk,slot,i,exId,e){
+  var EXD=EX[exId]||{};
+  if(EXD.cardio||EXD.bw||!e||typeof e.w!=='number'||!(e.w>0))return null;
+  var A=DB.active[wk],rf=null;
+  edAllRows(wk).forEach(function(row){if(rf)return;var r=rowFor(A&&A.swaps,row,wk);if(r.id===slot)rf=r;});
+  if(!rf||rf.exId!==exId||rf.data.bw)return null;
+  var lines=String(rf.data.sets||'').split('\n'),t=parseTarget(lines[Math.min(i,lines.length-1)]);
+  if(!t||t.type!=='wr'||!(t.w>0))return null;
+  var inv=!!invEx(exId);
+  // Compared as shown, like isReady: in kilograms a stored target and a typed weight can differ in
+  // the second decimal of a pound.
+  function under(w,tw){return inv?gradeW(w)>gradeW(tw):gradeW(w)<gradeW(tw);}
+  if(!under(e.w,t.w))return null;
+  var L=lastForSlot(exId,slot);if(!L||!L.date)return null;
+  var top=null,tTop=backTop(lines,inv);
+  L.sets.forEach(function(x){if(x&&typeof x.w==='number'&&(top===null||(inv?x.w<top:x.w>top)))top=x.w;});
+  if(top===null||tTop===null||!under(top,tTop))return null;
+  var sk=(String(rf.id).indexOf('~')>=0)?rf.id:exId,sig=lines.join('\n');
+  var stamp=(DB.upAt||{})[sk],wrote=(DB.upSet||{})[sk];
+  if(stamp&&wrote!==undefined&&wrote!==sig)stamp=0;
+  if(stamp&&new Date(L.date+'T12:00:00').getTime()<=dayNoon(stamp))return null;
+  var kp=(DB.rfKeep||{})[wk+'|'+sk];
+  if(kp&&kp.t===sig&&!under(e.w,kp.w))return null;
+  var d=t.w-e.w,ch=false;
+  var to=lines.map(function(s){
+    var x=parseTarget(s);
+    if(!x||x.type!=='wr'||!(x.w>0))return s;
+    var nw=Math.round((x.w-d)*100)/100;
+    if(nw<=0||nw===x.w)return s;
+    ch=true;return nw+'x'+x.r;
+  });
+  if(!ch)return null;
+  return {wk:wk,id:exId,name:rf.data.name,from:lines,to:to,slot:rf.id,baseId:rf.baseId,swapped:!!rf.swapId,sk:sk,sig:sig,at:t.w,w:e.w,inv:inv};
+}
+function rfAsk(p){
+  if(SANDBOX||CUR!==p.wk||!DB.active[p.wk])return false;
+  if(document.querySelector('.ovl.on'))return false;   // never over another question
+  RFPLAN=p;
+  // The set's own line, so the numbers say what the sentence says; a pyramid moves as a whole.
+  var a=fmtW(p.at),b=fmtW(p.w),at=a;
+  document.getElementById('rfName').textContent=p.name;
+  document.getElementById('rfWhy').textContent=p.inv?
+    'You used more help than '+at+' last time and again today.':
+    'You went lighter than '+at+' last time and again today.';
+  document.getElementById('rfFrom').textContent=a;
+  document.getElementById('rfTo').textContent=b;
+  document.getElementById('rfU').textContent=wUnitName();
+  document.getElementById('rfGoB').textContent=(p.inv?'CHANGE TO ':'LOWER TO ')+b;
+  document.getElementById('rfKeepB').textContent='Keep '+a;
+  document.getElementById('rfOvl').classList.add('on');
+  return true;
+}
+function rfEnd(){
+  RFPLAN=null;
+  saveDB();closeOvl('rfOvl');renderHome();
+  if(sessionOpen())renderSession();
+  try{wearPush();}catch(e){}
+}
+function rfGo(){
+  var p=RFPLAN;if(!p){closeOvl('rfOvl');return;}
+  var keep=LVLWK;LVLWK=p.wk;lvlWrite([p]);LVLWK=keep;
+  // lvlWrite files what it writes as a raise; this is the opposite of one (as backGo).
+  if(DB.upSet)delete DB.upSet[p.sk];
+  if(DB.rfKeep)delete DB.rfKeep[p.wk+'|'+p.sk];
+  rfEnd();
+}
+function rfKeep(){
+  var p=RFPLAN;
+  if(p){DB.rfKeep=DB.rfKeep||{};DB.rfKeep[p.wk+'|'+p.sk]={w:p.w,t:p.sig};}
+  rfEnd();
+}
 // An eased lift is not offered a raise off the heavier session from before the break: that
 // would hand back the very weight he just stepped down from. Logging it once ends this.
 function backHeld(exId,slot){
@@ -13013,6 +13129,7 @@ function toggleSet(id,i,rest,unit){
     if(dayDone&&timerInt)stopTimer();
     try{idleArm();}catch(e){}                     // still there? five minutes after the rest
     try{if(dayDone)lastSoon(gr);}catch(e){}         // that was your last set
+    try{rfSoon(id,i,exId,e,dayDone);}catch(err){}   // v5.362: two light sessions in a row
     WEARJUST={id:id,i:i,g:gr};   // v5.284: what this set graded, for the wrist's own cue
     try{wearPush();}catch(e){}   // the wrist moves on with the phone
     try{
