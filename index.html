@@ -2693,11 +2693,6 @@ html.mo-off .fin-lvl::after{animation:none;display:none;}
    to change it, RAISE ALL for the lot. */
 #lvlOvl .sheet.lvl-s{position:relative;overflow:hidden;overflow:clip;background:#0a0605;border-color:#4a2c1c;padding-top:30px;}
 .lvl-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 30% at 50% 16%,rgba(255,150,50,.45),transparent 70%),radial-gradient(90% 55% at 50% 108%,rgba(255,120,30,.28),transparent 70%);}
-.lvl-rays{position:absolute;left:-40%;right:-40%;top:-30%;height:90%;pointer-events:none;
-  background:repeating-conic-gradient(from 0deg at 50% 40%,rgba(255,180,80,.16) 0deg 4deg,transparent 4deg 12deg);
-  -webkit-mask-image:radial-gradient(60% 45% at 50% 40%,#000 20%,transparent 70%);mask-image:radial-gradient(60% 45% at 50% 40%,#000 20%,transparent 70%);
-  animation:lvlRays 40s linear infinite;}
-@keyframes lvlRays{to{transform:rotate(360deg);}}
 .lvl-beam{position:relative;margin:0 -30px;padding:14px 32px 16px;text-align:center;transform:skewY(-2deg);
   background:linear-gradient(90deg,transparent,rgba(255,138,31,.85) 18%,rgba(255,208,138,.95) 50%,rgba(255,138,31,.85) 82%,transparent);
   box-shadow:0 0 40px rgba(255,150,50,.55),0 0 90px rgba(255,120,30,.35);animation:lvlBeam .6s cubic-bezier(.2,.8,.2,1) both;}
@@ -2748,10 +2743,71 @@ html.mo-off .fin-lvl::after{animation:none;display:none;}
 body.forge .lvl-card .sheet-btns .btn.on-up{border-color:#3d6a35;color:#7fe0a8;background:rgba(127,224,168,.1);}
 body.forge .lvl-card .sheet-btns .btn.on-no{border-color:#a0521c;color:var(--gold);background:rgba(255,138,31,.08);}
 #lvlOvl.busy .lvl-foot,#lvlOvl.busy .lvl-row{pointer-events:none;}
-html.mo-off .lvl-rays,html.mo-off .lvl-beam,html.mo-off .lvl-row.lit .lvl-num{animation:none;}
+html.mo-off .lvl-beam,html.mo-off .lvl-row.lit .lvl-num{animation:none;}
 html.mo-off .lvl-row{opacity:1;transform:none;transition:none;}
-@media (prefers-reduced-motion:reduce){.lvl-rays,.lvl-beam,.lvl-row.lit .lvl-num{animation:none;}.lvl-row{opacity:1;transform:none;transition:none;}}
+@media (prefers-reduced-motion:reduce){.lvl-beam,.lvl-row.lit .lvl-num{animation:none;}.lvl-row{opacity:1;transform:none;transition:none;}}
 
+
+/* ---- Level up and Reforge crests, v5.363 (owner's picks from the Forge crests mockup, 8 Dec) ----
+   One crest svg sits behind each banner: two thick swords that slide in and clash (level up),
+   or a sword driven into the coals (Reforge). The banner sits across the crossing. Sparks are
+   one canvas over the whole sheet (lu-fx). Nothing here starts at opacity 0 (Trap 8). */
+.lu-crest{position:absolute;left:50%;top:6px;width:260px;height:211px;margin-left:-130px;overflow:visible;pointer-events:none;}
+#lvlOvl .lu-crest{filter:drop-shadow(0 0 10px rgba(255,140,40,.45));}
+#lvlOvl .lu-beam,#rfOvl .lu-beam{margin-top:30px;}
+.lu-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6;}
+.lu-sl,.lu-sr{transform-box:view-box;transform-origin:160px 110px;}
+#lvlOvl.lv-play .lu-sl{animation:luInL .55s cubic-bezier(.5,0,.75,0) both;}
+#lvlOvl.lv-play .lu-sr{animation:luInR .55s cubic-bezier(.5,0,.75,0) both;}
+#lvlOvl.lv-play .lu-swp{animation:luKick .35s .55s ease-out both;}
+@keyframes luInL{from{transform:translate(-190px,30px) rotate(-38deg);opacity:.3;}to{transform:none;opacity:1;}}
+@keyframes luInR{from{transform:translate(190px,30px) rotate(38deg);opacity:.3;}to{transform:none;opacity:1;}}
+@keyframes luKick{30%{transform:translateY(-4px);}}
+#lvlOvl .lu-list{margin-top:52px;}
+.lu-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 10px;padding:10px 2px;border-bottom:1px solid rgba(255,180,100,.14);opacity:.3;transform:translateX(-14px);transition:opacity .35s,transform .35s;}
+.lu-row.land{opacity:1;transform:none;}
+.lu-row:last-child{border-bottom:0;}
+.lu-nm,.lu-nums,.lu-did{grid-column:1;min-width:0;}
+.lu-nm{font-family:'Marcellus',serif;font-size:16px;color:var(--txt);line-height:1.25;overflow-wrap:anywhere;}
+.lu-gain{font-family:var(--mono);font-size:13px;color:#7fe0a8;white-space:nowrap;opacity:0;transition:opacity .3s;}
+.lu-gain.on{opacity:1;}
+.lu-nums{font-family:var(--mono);display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 7px;}
+.lu-old{color:#8a7766;font-size:14px;}
+.lu-new{font-size:22px;color:#fff6e6;}
+.lu-new small{font-size:11px;color:var(--txt3);margin-left:3px;}
+.lu-row.y .lu-new{color:var(--gold);text-shadow:0 0 14px rgba(255,200,120,.85);}
+.lu-row.n .lu-new{color:#8a7766;}
+.lu-did{font-size:12px;color:var(--txt3);line-height:1.35;overflow-wrap:anywhere;}
+.lu-act{grid-column:2;grid-row:1 / span 3;display:flex;flex-direction:column;gap:6px;width:112px;}
+#lvlOvl .lu-b{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;min-height:36px;border-radius:999px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;white-space:nowrap;}
+#lvlOvl .lu-b.l{background:linear-gradient(180deg,#ffb35c,#e0842f 60%,#b85d20);color:#1b0f06;box-shadow:inset 0 1px 0 rgba(255,245,220,.7);}
+#lvlOvl .lu-b.l svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;}
+#lvlOvl .lu-b.n{background:#1a100b;border:1px solid #6a4430;color:var(--txt2);}
+#lvlOvl .lu-b.u{min-height:30px;font-size:10px;color:#8a7766;border:1px dashed #4a2c1c;}
+.lu-stamp{font-family:var(--mono);font-size:11px;letter-spacing:.12em;border-radius:999px;min-height:30px;display:flex;align-items:center;justify-content:center;}
+.lu-stamp.y{color:#1b0f06;background:var(--gold);}
+.lu-stamp.n{color:var(--txt3);border:1px solid #4a2c1c;}
+.lu-foot{position:relative;display:flex;flex-direction:column;gap:8px;margin-top:14px;}
+.lu-foot:empty{display:none;}
+#lvlOvl .lu-go{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:46px;border-radius:999px;padding:12px;font-family:var(--mono);letter-spacing:.14em;font-size:13px;
+  background:linear-gradient(180deg,#ffb35c,#e0842f 60%,#b85d20);color:#1b0f06;box-shadow:inset 0 1px 0 rgba(255,245,220,.7),0 0 24px -4px rgba(255,150,50,.7);}
+#lvlOvl .lu-later{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:42px;border-radius:999px;padding:10px;font-family:var(--mono);letter-spacing:.14em;font-size:12px;background:#1a100b;border:1px solid #6a4430;color:var(--txt2);}
+.lu-chk{display:flex;align-items:center;justify-content:center;gap:9px;min-height:36px;cursor:pointer;font-size:14px;color:var(--txt2);}
+.lu-chk input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border:1.5px solid #7a4a2a;border-radius:5px;background:#140c08;display:grid;place-content:center;margin:0;cursor:pointer;}
+.lu-chk input:checked{background:var(--gold);border-color:var(--gold);}
+.lu-chk input:checked::after{content:"";width:10px;height:6px;border-left:2.5px solid #1b0f06;border-bottom:2.5px solid #1b0f06;transform:translateY(-1px) rotate(-45deg);}
+.lu-done{text-align:center;padding:18px 6px 6px;display:flex;flex-direction:column;gap:8px;}
+.lu-done b{font-family:'Marcellus',serif;font-weight:400;font-size:24px;color:var(--txt);}
+.lu-done p{margin:0;font-size:14px;color:var(--txt2);line-height:1.45;}
+#rfOvl .sheet.rf-s{background:#0c1013;}
+.rf-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 26% at 50% 18%,rgba(150,180,205,.18),transparent 70%);}
+#rfOvl .lu-beam{animation:luBeam .6s cubic-bezier(.2,.8,.2,1) both;}
+@keyframes luBeam{from{transform:skewY(-2deg) scaleX(.2);opacity:.3;}to{transform:skewY(-2deg) scaleX(1);opacity:1;}}
+.rf-ask{position:relative;margin-top:94px;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s;pointer-events:none;}
+.rf-ask.show{opacity:1;transform:none;pointer-events:auto;}
+html.mo-off #lvlOvl .lu-row,html.mo-off .rf-ask{transition:none;}
+html.mo-off #rfOvl .lu-beam{animation:none;}
+@media (prefers-reduced-motion:reduce){#lvlOvl .lu-row,.rf-ask{transition:none;}#rfOvl .lu-beam,#lvlOvl.lv-play .lu-sl,#lvlOvl.lv-play .lu-sr,#lvlOvl.lv-play .lu-swp{animation:none;}}
 .pill-done{background:transparent;border:1px solid color-mix(in srgb,var(--gold) 42%,transparent);color:var(--gold);
   display:inline-flex;align-items:center;gap:4px;}
 .pill-done svg{width:10px;height:10px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;}
@@ -4088,20 +4144,45 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 </div>
 
 <div id="undoNote" role="status" aria-live="polite"><span id="undoMsg"></span><button type="button" onclick="undoNow()">UNDO</button><i></i></div>
+<!-- The SVG parts the Level up and Reforge crests share (v5.363, owner picked them from the
+     Forge crests mockup, 8 Dec): a thick sword, its steel and bronze, the heat that climbs a
+     blade from the tip, and a coal. Prefixed fx so nothing else in the page can collide. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="fxSteel" x1="0" x2="1"><stop offset="0" stop-color="#7f8d99"/><stop offset=".45" stop-color="#e3eaf0"/><stop offset=".55" stop-color="#b9c5cf"/><stop offset="1" stop-color="#6c7985"/></linearGradient>
+    <linearGradient id="fxHeat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c8"/><stop offset=".14" stop-color="#ffb347"/><stop offset=".34" stop-color="#e0541a"/><stop offset=".52" stop-color="#8a3a1e"/><stop offset=".7" stop-color="#6b4a44" stop-opacity=".6"/><stop offset="1" stop-color="#6b4a44" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fxBronze" x1="0" x2="1"><stop offset="0" stop-color="#7a4a1e"/><stop offset=".5" stop-color="#e09a4a"/><stop offset="1" stop-color="#7a4a1e"/></linearGradient>
+    <radialGradient id="fxCoal"><stop offset="0" stop-color="#ffcf6a"/><stop offset=".45" stop-color="#ff6a1a"/><stop offset="1" stop-color="#3a1408"/></radialGradient>
+    <g id="fxSw">
+      <path d="M0,-134 L11,-112 L11,58 L-11,58 L-11,-112 Z" fill="url(#fxSteel)" stroke="#2a2f34" stroke-width="1"/>
+      <path d="M0,-116 L0,52" stroke="#6c7985" stroke-width="2.6"/>
+      <rect x="-40" y="56" width="80" height="13" rx="5" fill="url(#fxBronze)" stroke="#3a2210" stroke-width="1"/>
+      <rect x="-7" y="69" width="14" height="38" rx="4" fill="#5a3420"/>
+      <path d="M-7,75h14M-7,82h14M-7,89h14M-7,96h14M-7,103h14" stroke="#2e1a0e" stroke-width="1.8"/>
+      <circle cx="0" cy="115" r="10" fill="url(#fxBronze)" stroke="#3a2210" stroke-width="1"/>
+    </g>
+    <path id="fxBlade" d="M0,-134 L11,-112 L11,58 L-11,58 L-11,-112 Z"/>
+    <clipPath id="fxHeatClip"><rect id="fxHeatRect" x="-20" y="-142" width="40" height="0"/></clipPath>
+  </defs>
+</svg>
 <div class="ovl" id="lvlOvl">
-  <div class="sheet lvl-s" style="max-width:440px">
-    <!-- Level ups you can judge: with more than one ready the sheet first says how many and offers
-         LEVEL UP ALL or LET ME LOOK; the list is a card per exercise (target, what you did, what it
-         goes to) answered one at a time. One ready: its card straight away. Back and tapping
-         outside record nothing. -->
-    <i class="lvl-glow"></i><i class="lvl-rays"></i>
-    <div class="lvl-beam"><b>Level up</b><small id="lvlTitle"></small></div>
-    <div class="lvl-ask" id="lvlAsk"><b id="lvlCount"></b><span>You hit every set and every rep on these.</span></div>
-    <div id="lvlList" class="lvl-list"></div>
-    <div class="lvl-foot" id="lvlFootRow">
-      <div class="btn btn-go lvl-go" id="lvlGo" onclick="applyLevel()">LEVEL UP ALL</div>
-      <div class="lvl-skip" id="lvlLook" onclick="lvlLook()">LET ME LOOK</div>
-    </div>
+  <div class="sheet lvl-s" style="max-width:440px" onclick="lvlSkip(event)">
+    <!-- Level up (v5.363, owner picked version A of the stat sheet, 8 Dec). Two swords slide in
+         and clash with sparks behind the banner, then each lift lands with a clank on the rack,
+         its number counting from the old target to the new one. Every row answers LEVEL UP or
+         NOT YET; LEVEL UP ALL answers the rest, NOT NOW FOR ALL records nothing and leaves them
+         on the workout's arrow. It opens by itself on the finish screen (lvlAutoOpen) unless
+         Don't ask again was ticked (DB.lvlNoAuto), which Settings turns back on. Back and
+         tapping outside record nothing. A tap on the sheet skips the landing. -->
+    <i class="lvl-glow"></i>
+    <svg class="lu-crest" viewBox="0 0 320 260" aria-hidden="true" focusable="false">
+      <g class="lu-swp"><g class="lu-sl"><g transform="translate(160,110) rotate(-36)"><use href="#fxSw"/></g></g>
+      <g class="lu-sr"><g transform="translate(160,110) rotate(36)"><use href="#fxSw"/></g></g></g>
+    </svg>
+    <div class="lvl-beam lu-beam"><b>Level up</b><small id="lvlTitle"></small></div>
+    <div id="lvlList" class="lvl-list lu-list"></div>
+    <div class="lu-foot" id="lvlFootRow"></div>
+    <canvas class="lu-fx" id="lvlFx"></canvas>
   </div>
 </div>
 
@@ -4121,15 +4202,31 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 <!-- Reforge (v5.362, owner picked A): two sessions in a row under a target, asked right after
      the first set of the second. The Ease in sheet's steel, one lift, one button. -->
 <div class="ovl" id="rfOvl">
-  <div class="sheet bk-s" style="max-width:440px">
-    <div class="bk-beam"><b>Reforge</b><small id="rfName"></small></div>
-    <p class="rf-why" id="rfWhy"></p>
-    <div class="rf-nums"><s id="rfFrom"></s><i>&rarr;</i><b id="rfTo"></b><small id="rfU"></small></div>
-    <p class="bk-note">Level ups bring it back up, one small step at a time.</p>
-    <div class="bk-foot">
-      <div class="btn btn-go bk-go" id="rfGoB" onclick="rfGo()">LOWER IT</div>
-      <div class="lvl-skip" id="rfKeepB" onclick="rfKeep()">Keep it</div>
+  <!-- v5.363 (owner picked Back in the fire, and Strike in): a cold sword is driven into the
+       coals, embers jump, it heats from the tip, the coals brighten, then the question fades
+       in (rfPlay). About 2.5 seconds; a tap on the sheet skips to the question. -->
+  <div class="sheet bk-s rf-s" style="max-width:440px" onclick="rfSkip(event)">
+    <i class="rf-glow"></i>
+    <svg class="lu-crest" viewBox="0 0 320 260" aria-hidden="true" focusable="false">
+      <ellipse id="rfPit" cx="145" cy="238" rx="90" ry="26" fill="rgba(255,110,30,.2)"/>
+      <g id="rfMove"><g transform="translate(168,120) rotate(200)">
+        <use href="#fxSw"/>
+        <use href="#fxBlade" fill="url(#fxHeat)" clip-path="url(#fxHeatClip)"/>
+      </g></g>
+      <g><circle cx="95" cy="232" r="18" fill="url(#fxCoal)"/><circle cx="120" cy="240" r="16" fill="url(#fxCoal)"/><circle cx="145" cy="236" r="20" fill="url(#fxCoal)"/><circle cx="170" cy="242" r="15" fill="url(#fxCoal)"/><circle cx="195" cy="234" r="17" fill="url(#fxCoal)"/><circle cx="110" cy="250" r="14" fill="url(#fxCoal)"/><circle cx="160" cy="252" r="15" fill="url(#fxCoal)"/><circle cx="135" cy="224" r="12" fill="url(#fxCoal)"/><circle cx="182" cy="224" r="11" fill="url(#fxCoal)"/></g>
+      <ellipse id="rfHot" cx="128" cy="232" rx="44" ry="15" fill="rgba(255,190,90,.35)" opacity="0"/>
+    </svg>
+    <div class="bk-beam lu-beam"><b>Reforge</b><small id="rfName"></small></div>
+    <div class="rf-ask" id="rfAskBox">
+      <p class="rf-why" id="rfWhy"></p>
+      <div class="rf-nums"><s id="rfFrom"></s><i>&rarr;</i><b id="rfTo"></b><small id="rfU"></small></div>
+      <p class="bk-note">Level ups bring it back up, one small step at a time.</p>
+      <div class="bk-foot">
+        <div class="btn btn-go bk-go" id="rfGoB" onclick="rfGo()">LOWER IT</div>
+        <div class="lvl-skip" id="rfKeepB" onclick="rfKeep()">Keep it</div>
+      </div>
     </div>
+    <canvas class="lu-fx" id="rfFx"></canvas>
   </div>
 </div>
 
@@ -4255,6 +4352,8 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div class="presets" style="grid-template-columns:1fr 1fr" id="distRow"></div>
     <div class="sfx-lbl" style="margin-top:14px"><span>Icons</span></div>
     <div class="presets" style="grid-template-columns:1fr 1fr" id="icoRow"></div>
+    <div class="sfx-lbl" style="margin-top:14px"><span>Level ups</span></div>
+    <div class="presets" style="grid-template-columns:1fr 1fr" id="lvlAutoRow"></div>
     <div class="sfx-lbl" style="margin-top:14px"><span>Week</span></div>
     <div class="presets" style="grid-template-columns:1fr 1fr" id="twoRow"></div>
     <div class="footnote" style="margin:6px 2px 0">Two weeks take turns by the calendar, and you flip to the other one with the button at the top of the week.</div>
@@ -8668,7 +8767,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.362';
+var APPV='v5.363';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -9425,7 +9524,48 @@ function rfAsk(p){
   document.getElementById('rfGoB').textContent=(p.inv?'CHANGE TO ':'LOWER TO ')+b;
   document.getElementById('rfKeepB').textContent='Keep '+a;
   document.getElementById('rfOvl').classList.add('on');
+  rfPlay();
   return true;
+}
+// The film (v5.363): the cold sword strikes into the coals in 380ms (accelerating, k cubed),
+// embers jump and the coals answer, then it heats from the tip over 1.5s while the coals
+// brighten, and only then does the question fade in. A timer shows the question as well, so a
+// page that paints no frames still asks it.
+var RFA={raf:0,t:[]},RFFX=null,RF_DIR=[.34,-.94];
+function rfStop(){cancelAnimationFrame(RFA.raf);RFA.raf=0;RFA.t.forEach(clearTimeout);RFA.t=[];if(RFFX)RFFX.clear();}
+function rfSet(off,heat,coal){
+  var mv=document.getElementById('rfMove');if(!mv)return;
+  mv.setAttribute('transform','translate('+(RF_DIR[0]*off).toFixed(1)+','+(RF_DIR[1]*off).toFixed(1)+')');
+  document.getElementById('fxHeatRect').setAttribute('height',(heat*150).toFixed(1));
+  document.getElementById('rfHot').setAttribute('opacity',coal.toFixed(2));
+  document.getElementById('rfPit').setAttribute('fill','rgba(255,110,30,'+(.2+coal*.2).toFixed(2)+')');
+}
+function rfShow(){rfStop();rfSet(0,1,1);document.getElementById('rfAskBox').classList.add('show');}
+function rfPlay(){
+  rfStop();
+  document.getElementById('rfAskBox').classList.remove('show');
+  RFFX=RFFX||fxLayer(document.getElementById('rfFx'));
+  if(lvlCalm()){rfShow();return;}
+  var IN=380,HEAT=1500,D=240,t0=performance.now()+250,landed=false;
+  var sh=document.querySelector('#rfOvl .sheet'),svg=sh.querySelector('.lu-crest');
+  rfSet(D,0,0);
+  function f(now){
+    var t=now-t0;
+    if(t<IN){var k=Math.max(0,t/IN);rfSet(D*(1-k*k*k),0,0);}
+    else{
+      if(!landed){landed=true;var c=fxAt(svg,sh,128,236);
+        RFFX.burst(c[0],c[1],26,{up:true,spread:1.8,min:120,max:280,lift:20,life:.7});sfx(luCoals);}
+      var h=Math.min(1,(t-IN)/HEAT);rfSet(0,1-Math.pow(1-h,2),Math.min(1,h*1.6));
+      if(h>=1){rfShow();return;}
+    }
+    RFA.raf=requestAnimationFrame(f);
+  }
+  RFA.raf=requestAnimationFrame(f);
+  RFA.t.push(setTimeout(rfShow,250+IN+HEAT+700));
+}
+function rfSkip(e){
+  if(e&&e.target&&e.target.closest&&e.target.closest('.sheet-x,.sheet-grab,.btn,.lvl-skip'))return;
+  if(!document.getElementById('rfAskBox').classList.contains('show'))rfShow();
 }
 function rfEnd(){
   RFPLAN=null;
@@ -9951,21 +10091,80 @@ var LVLWK=null,LVLALL=false;
 function lvlHidden(wk){try{return levelPlan(wk,true).length>levelPlan(wk).length;}catch(e){return false;}}
 // Level ups the owner can judge for himself. The plan is cached while the sheet is open so the
 // answers given on the cards (p.pick) are the ones DONE applies.
-//   LVLMODE 'ask'  : more than one ready. How many, LEVEL UP ALL or LET ME LOOK.
-//           'list' : a card per exercise, each answered LEVEL UP or NOT YET, then DONE.
-//           'one'  : a single exercise. Its card, and either button answers and closes.
-var LVLPLAN=null,LVLMODE='';
-function openLevel(wk,showAll){
-  LVLWK=wk;LVLALL=!!showAll;
+//   LVLMODE 'land' : the crest is playing and the lifts are landing one by one; a tap skips it.
+//           'pick' : every row answers LEVEL UP or NOT YET, LEVEL UP ALL answers the rest.
+//           'done' : NOT NOW FOR ALL (or a Don't ask again) has been said; OK closes.
+// LVLAUTO is true when the finish screen opened it by itself, the only time Don't ask again shows.
+var LVLPLAN=null,LVLMODE='',LVLAUTO=false,LVLNOASK=false,LVLT=[],LVLFX=null;
+var LVARROW='<svg viewBox="0 0 24 24"><path d="M12 19V6M6 11l6-6 6 6"/></svg>';
+function openLevel(wk,showAll,auto){
+  LVLWK=wk;LVLALL=!!showAll;LVLAUTO=!!auto;LVLNOASK=!!DB.lvlNoAuto;
   LVLPLAN=levelPlan(wk,LVLALL);
   var plan=LVLPLAN,W1=W[wk];
-  plan.forEach(function(p){p.done=false;p.pick='';});
-  document.getElementById('lvlTitle').textContent=plan.length?(W1?W1.name.replace('Optional: ',''):''):'Nothing to raise yet';
-  LVLMODE=plan.length>1?'ask':(plan.length?'one':'');
-  lvlRender();
-  document.getElementById('lvlList').scrollTop=0;
+  plan.forEach(function(p){p.done=false;p.pick='';p.nums=lvlNums(p);});
+  document.getElementById('lvlTitle').textContent=plan.length?
+    ((W1?W1.name.replace('Optional: ',''):'')+' · '+plan.length+(plan.length===1?' lift':' lifts')):'Nothing to raise yet';
   document.getElementById('lvlOvl').classList.add('on');
+  document.getElementById('lvlList').scrollTop=0;
+  lvlPlay();
 }
+// Decoration only: Animation Off and reduced motion land everything at once, with no clank.
+function lvlCalm(){
+  var r=false;try{r=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);}catch(e){}
+  return r||MOTION==='off';
+}
+function lvlLater(f,ms){LVLT.push(setTimeout(f,ms));}
+function lvlStop(){LVLT.forEach(clearTimeout);LVLT=[];if(LVLFX)LVLFX.clear();}
+// Where the swords cross, in the sheet's own pixels (the spark canvas covers the sheet).
+function fxAt(svg,box,x,y){
+  var r=svg.getBoundingClientRect(),b=box.getBoundingClientRect(),k=r.width/320;
+  return [r.left-b.left+x*k,r.top-b.top+y*k];
+}
+function lvlPlay(){
+  var ov=document.getElementById('lvlOvl'),sh=ov.querySelector('.sheet'),list=document.getElementById('lvlList');
+  var plan=LVLPLAN||[],calm=lvlCalm();
+  lvlStop();
+  ov.classList.remove('lv-play');void ov.offsetWidth;
+  if(!calm)ov.classList.add('lv-play');
+  LVLFX=LVLFX||fxLayer(document.getElementById('lvlFx'));
+  if(calm||!plan.length){LVLMODE='pick';lvlDraw();return;}
+  LVLMODE='land';
+  list.innerHTML=plan.map(function(p,i){return lvlRowHTML(p,i,true);}).join('');
+  lvlFoot();
+  var svg=sh.querySelector('.lu-crest');
+  lvlLater(function(){
+    var c=fxAt(svg,sh,160,110);LVLFX.burst(c[0],c[1],34,{min:80,max:260,lift:70,life:.8});
+    sfx(function(t){luNoise(t,.03,'highpass',4000,1,.12);});
+  },550);
+  lvlLater(function(){var c=fxAt(svg,sh,160,110);LVLFX.burst(c[0],c[1],8,{min:20,max:70,lift:40,g:-30,life:1.2});},900);
+  var rows=list.querySelectorAll('.lu-row');
+  Array.prototype.forEach.call(rows,function(r,i){
+    var at=1000+Math.min(i,7)*520;
+    lvlLater(function(){
+      r.classList.add('land');
+      if(i<8)sfx(function(t){luRack(t,i);});
+      var n=plan[i].nums,el=r.querySelector('.lu-new');
+      if(n&&el)lvlCount(el,n.a,n.b,520);
+      lvlLater(function(){var g=r.querySelector('.lu-gain');if(g)g.classList.add('on');},540);
+    },at);
+  });
+  lvlLater(function(){LVLMODE='pick';lvlDraw();},1000+Math.min(plan.length,8)*520+400);
+}
+// A tap on the sheet while the lifts are landing lands them all.
+function lvlSkip(e){
+  if(LVLMODE!=='land')return;
+  if(e&&e.target&&e.target.closest&&e.target.closest('.sheet-x,.sheet-grab'))return;
+  lvlStop();LVLMODE='pick';lvlDraw();
+}
+// The number counts from the old target to the new one in real steps; a timer sets the end
+// value too, because a page that is not being painted runs no animation frames.
+function lvlCount(el,a,b,ms){
+  var t0=performance.now(),step=(Math.round(a)===a&&Math.round(b)===b&&Math.abs(b-a)<=10)?1:2.5;
+  var put=function(v){if(el.firstChild)el.firstChild.nodeValue=lvlN(v);};
+  (function f(t){var k=Math.min(1,(t-t0)/ms),v=a+(b-a)*(1-Math.pow(1-k,3));put(k<1?Math.floor(v/step)*step:b);if(k<1)requestAnimationFrame(f);})(t0);
+  lvlLater(function(){put(b);},ms+60);
+}
+function lvlN(x){var v=Math.round(x*10)/10;return String(v);}
 // One target line in plain words: "8 at 160 lb", "12 reps", "30 sec".
 function lvlLine(s){
   var t=parseTarget(s);
@@ -10013,49 +10212,95 @@ function lvlWhere(lines){
   if(sameU)return (sameV?v[0]:v.join(', '))+(u[0]?' '+((u[0]==='reps'&&sameV&&v[0]==='1')?'rep':u[0]):'');
   return v.map(function(x,i){return x+(u[i]?' '+u[i]:'');}).join(', ');
 }
-function lvlCard(p,pi){
-  var body;
-  if(p.pick==='up')body='<div class="lvl-ev up">Goes to '+esc(lvlWhere(p.to))+'</div>';
-  else if(p.pick==='no')body='<div class="lvl-ev">Stays at '+esc(lvlWhere(p.from))+'</div>';
-  else{
-    var did=lvlDid(p);
-    body='<div class="lvl-ev">Target: '+esc(lvlTarget(p))+'</div>'+
-         (did?'<div class="lvl-ev">You did: '+esc(did)+'</div>':'')+
-         '<div class="lvl-ev nx">Next: '+esc(lvlWhere(p.to))+'</div>';
+// One number each side when the raise moves one thing by one amount on every set ("90 lb" to
+// "92.5 lb", "12 reps" to "14 reps"); null for a pyramid or a mixed change, which is said in words.
+function lvlNums(p){
+  try{
+    var F=p.from.map(parseTarget),T=p.to.map(parseTarget);
+    var one=function(L,f){var v=L.map(f);return v.every(function(x){return x!==null&&x===v[0];})?v[0]:null;};
+    var kinds=F.concat(T).map(function(t){return t.type==='wr'?(t.w>0?'w':'r'):(t.unit||'?');});
+    if(!kinds.every(function(k){return k===kinds[0];})||kinds[0]==='?')return null;
+    if(kinds[0]==='w'){
+      var a=one(F,function(t){return t.w;}),b=one(T,function(t){return t.w;});
+      if(a!==null&&b!==null&&a!==b){var A=Number(fmtW(a)),B=Number(fmtW(b));if(isFinite(A)&&isFinite(B))return {a:A,b:B,u:wUnitName()};}
+    }
+    var ra=one(F,function(t){return t.r;}),rb=one(T,function(t){return t.r;});
+    if(ra!==null&&rb!==null&&ra!==rb&&isFinite(ra)&&isFinite(rb))return {a:+ra,b:+rb,u:kinds[0]==='w'||kinds[0]==='r'?'reps':kinds[0]};
+  }catch(e){}
+  return null;
+}
+function lvlRowHTML(p,pi,pre){
+  var n=p.nums,s=pre?'':p.pick,act='';
+  if(!pre){
+    if(s==='up')act='<span class="lu-stamp y">LEVELED UP</span><button type="button" class="lu-b u" onclick="lvlPick('+pi+',\'\')">UNDO</button>';
+    else if(s==='no')act='<span class="lu-stamp n">NOT YET</span><button type="button" class="lu-b u" onclick="lvlPick('+pi+',\'\')">UNDO</button>';
+    else act='<button type="button" class="lu-b l" onclick="lvlPick('+pi+',\'up\')">'+LVARROW+'LEVEL UP</button>'+
+             '<button type="button" class="lu-b n" onclick="lvlPick('+pi+',\'no\')">NOT YET</button>';
   }
-  return '<div class="lvl-card" data-pi="'+pi+'">'+
-    '<span class="lvl-n">'+esc(p.name)+'</span>'+body+
-    '<div class="sheet-btns">'+
-      '<div class="btn'+(p.pick==='up'?' on-up':'')+'" onclick="lvlPick('+pi+',\'up\')">LEVEL UP</div>'+
-      '<div class="btn'+(p.pick==='no'?' on-no':'')+'" onclick="lvlPick('+pi+',\'no\')">NOT YET</div>'+
-    '</div></div>';
+  var nums,gain='';
+  if(n){
+    var shown=pre?n.a:(s==='no'?n.a:n.b),d=Math.round((n.b-n.a)*10)/10;
+    nums='<span class="lu-old">'+lvlN(n.a)+' →</span><span class="lu-new">'+lvlN(shown)+'<small>'+esc(n.u)+'</small></span>';
+    gain=' <span class="lu-gain'+(pre?'':' on')+'">'+(d>0?'+':'')+lvlN(d)+' '+esc(n.u)+'</span>';
+  }else{
+    nums='<span class="lu-old">'+esc(lvlWhere(p.from))+' →</span><span class="lu-new">'+esc(lvlWhere(s==='no'?p.from:p.to))+'</span>';
+  }
+  var did=lvlDid(p);
+  return '<div class="lu-row'+(pre?'':' land')+(s==='up'?' y':s==='no'?' n':'')+'">'+
+    '<span class="lu-nm">'+esc(p.name)+gain+'</span>'+
+    '<span class="lu-nums">'+nums+'</span>'+
+    (did?'<span class="lu-did">You did '+esc(did)+'</span>':'')+
+    '<span class="lu-act">'+act+'</span></div>';
 }
-function lvlRender(){
-  var plan=LVLPLAN||[],n=plan.length,m=LVLMODE;
-  var ask=document.getElementById('lvlAsk'),list=document.getElementById('lvlList');
-  var go=document.getElementById('lvlGo'),look=document.getElementById('lvlLook');
-  ask.style.display=m==='ask'?'':'none';
-  document.getElementById('lvlCount').textContent=n+(n===1?' level up ready':' level ups ready');
-  var cards=(m==='list'||m==='one');
-  list.style.display=cards?'':'none';
-  list.innerHTML=cards?plan.map(lvlCard).join(''):'';
-  document.getElementById('lvlFootRow').style.display=(m==='ask'||m==='list')?'':'none';
-  go.textContent=m==='ask'?'LEVEL UP ALL':'DONE';
-  look.style.display=m==='ask'?'':'none';
+function lvlDraw(){
+  var plan=LVLPLAN||[],list=document.getElementById('lvlList'),st=list.scrollTop;
+  list.innerHTML=plan.map(function(p,i){return lvlRowHTML(p,i,false);}).join('');
+  list.scrollTop=st;
+  lvlFoot();
 }
-function lvlLook(){
-  LVLMODE='list';lvlRender();
-  document.getElementById('lvlList').scrollTop=0;
+function lvlFoot(){
+  var plan=LVLPLAN||[],foot=document.getElementById('lvlFootRow'),h='';
+  var open=plan.filter(function(p){return !p.pick;}).length;
+  if(LVLMODE==='land'){foot.innerHTML='';return;}
+  if(!plan.length)h='<button type="button" class="lu-go" onclick="closeOvl(\'lvlOvl\')">OK</button>';
+  else if(open)h='<button type="button" class="lu-go" onclick="lvlAllUp()">LEVEL UP ALL'+(open<plan.length?' '+open+' LEFT':'')+'</button>'+
+                 '<button type="button" class="lu-later" onclick="lvlNotNow()">NOT NOW FOR ALL</button>';
+  else h='<button type="button" class="lu-go" onclick="applyLevel()">DONE</button>';
+  if(plan.length&&LVLAUTO)h+='<label class="lu-chk"><input type="checkbox"'+(LVLNOASK?' checked':'')+' onchange="LVLNOASK=this.checked"> Don\'t ask again</label>';
+  foot.innerHTML=h;
 }
-// An answer on a card. In the list it only marks the card and can be changed until DONE; a
-// single exercise has nothing else to wait for, so its answer is carried out there and then.
+// A row's answer only marks it, and UNDO takes it back, until DONE. LEVEL UP plays the light
+// quench (owner picked it eased in, 8 Dec: the old one hit at once and was too abrupt).
 function lvlPick(pi,v){
   var p=LVLPLAN&&LVLPLAN[pi];if(!p)return;
-  if(LVLMODE==='one'){lvlFinish(v==='up'?[p]:[],v==='up'?[]:[p]);return;}
   p.pick=v;
-  var list=document.getElementById('lvlList'),st=list.scrollTop;
-  lvlRender();
-  list.scrollTop=st;
+  if(v==='up')sfx(luQuench);else if(v==='no')sfx(luThud);
+  lvlDraw();
+}
+function lvlAllUp(){
+  (LVLPLAN||[]).forEach(function(p){if(!p.pick)p.pick='up';});
+  sfx(luQuench);lvlDraw();
+}
+// Don't ask again is only offered on a sheet that opened by itself. Returns true when this
+// answer has just switched the opening off, so the sheet can say where to turn it back on.
+function lvlSaveAsk(){
+  if(!LVLAUTO||LVLNOASK===!!DB.lvlNoAuto)return false;
+  if(LVLNOASK)DB.lvlNoAuto=1;else delete DB.lvlNoAuto;
+  saveDB();try{drawLvlAutoRow();}catch(e){}
+  return LVLNOASK;
+}
+function lvlSaid(title,msg){
+  LVLMODE='done';
+  document.getElementById('lvlList').innerHTML='<div class="lu-done"><b>'+esc(title)+'</b><p>'+esc(msg)+'</p></div>';
+  document.getElementById('lvlFootRow').innerHTML='<button type="button" class="lu-go" onclick="closeOvl(\'lvlOvl\')">OK</button>';
+}
+var LVL_OFFNOTE='This won\'t open by itself any more. Turn it back on in Settings, under Preferences.';
+// NOT NOW FOR ALL records nothing: every level up stays on the workout's arrow, as before.
+function lvlNotNow(){
+  sfx(luThud);
+  var off=lvlSaveAsk();
+  lvlStop();
+  lvlSaid('Not now','Your level ups are waiting on the workout\'s arrow whenever you want them.'+(off?' '+LVL_OFFNOTE:''));
 }
 // The write, shared by RAISE on a plate and by the foot button. Lands in THIS workout's own rows,
 // one day's copy, nobody else's; a lift with no row to carry it falls back to the global table.
@@ -10084,24 +10329,28 @@ function lvlWrite(items){
   });
   saveDB();
 }
-// LEVEL UP ALL on the count sheet raises everything, as confirming all always did. DONE on the
-// list raises only the cards answered LEVEL UP; every other card, answered or not, is a not yet.
+// DONE raises the rows answered LEVEL UP and files the NOT YET ones. Every row is answered by
+// then: DONE only shows once none is left open.
 function applyLevel(){
-  var plan=LVLPLAN||[];
-  if(LVLMODE==='ask'){lvlFinish(plan.slice(),[]);return;}
-  lvlFinish(plan.filter(function(p){return p.pick==='up';}),plan.filter(function(p){return p.pick!=='up';}));
+  var plan=LVLPLAN||[],off=lvlSaveAsk();
+  var ups=plan.filter(function(p){return p.pick==='up';}),nos=plan.filter(function(p){return p.pick!=='up';});
+  lvlFinish(ups,nos,off);
+  if(off)lvlSaid('Saved',(ups.length?ups.length+(ups.length===1?' lift':' lifts')+' leveled up. ':'')+LVL_OFFNOTE);
 }
 // NOT YET is remembered the way a declined level up always was: DB.upSkip, pinned to the session
 // that earned it and the targets it was judged against (skipSig). levelPlan keeps it quiet until
 // the exercise is logged again, and it comes back the next time every set is met. The card's
 // hold menu and the day sheet still show it before that (lvlHidden).
-function lvlFinish(ups,nos){
+// The sound was already played on the row (v5.363), so this one writes silently.
+function lvlFinish(ups,nos,stay){
   DB.upSkip=DB.upSkip||{};
   nos.forEach(function(p){DB.upSkip[p.sk||p.id]=skipSig(p.id,p.from);});
-  if(ups.length){try{sfxIgnite();}catch(e){}lvlWrite(ups);}
+  if(ups.length)lvlWrite(ups);
   else saveDB();
-  closeOvl('lvlOvl');renderHome();
+  if(!stay)closeOvl('lvlOvl');
+  renderHome();
   if(sessionOpen())renderSession();
+  try{finLvlDraw();}catch(e){}
 }
 // The hard no. Pinned to this session and these targets, so logging the lift again brings it back
 // on its own, and the hold menu brings it back before that.
@@ -16262,10 +16511,7 @@ function renderSummary(s){
     }
   }
   // The raise you earned, offered right here (v5.150). Later is DONE; the arrow waits on the board.
-  var lv=document.getElementById('finLvl'),n=0;
-  try{n=levelPlan(FINWK).length;}catch(e){}
-  lv.hidden=!n;
-  if(n)document.getElementById('finLvlT').innerHTML='Level up <b class="fin-x">× '+n+'</b>';
+  finLvlDraw();
   // The first real session gets the one place the colours are explained (v5.99).
   var real=(DB.logs||[]).filter(function(l){return !l.marked;}).length;
   var t=document.getElementById('sumTitle'),note=document.getElementById('sumNote');
@@ -16273,7 +16519,27 @@ function renderSummary(s){
   if(note)note.hidden=true;
 }
 function finRecs(){var l=document.getElementById('finRecList'),b=document.getElementById('finRec');if(!l)return;l.hidden=!l.hidden;b.classList.toggle('open',!l.hidden);}
+function finLvlDraw(){
+  var lv=document.getElementById('finLvl'),n=0;if(!lv)return;
+  try{n=FINWK?levelPlan(FINWK).length:0;}catch(e){}
+  lv.hidden=!n;
+  if(n)document.getElementById('finLvlT').innerHTML='Level up <b class="fin-x">× '+n+'</b>';
+}
 function finRaise(){closeOvl('exportOvl');if(FINWK)openLevel(FINWK);}
+// The level up opens by itself over the finish screen (v5.363, owner picked By itself: right
+// after I finish the workout), unless Don't ask again was ticked. The finish screen stays under
+// it, so closing the level up lands back on the result. Never over any other question.
+function lvlAutoOpen(){
+  if(SANDBOX||DB.lvlNoAuto||!FINWK)return;
+  setTimeout(function(){
+    var fin=document.getElementById('exportOvl');
+    if(!fin||!fin.classList.contains('on'))return;
+    var other=Array.prototype.some.call(document.querySelectorAll('.ovl.on'),function(o){return o!==fin;});
+    if(other)return;
+    var n=0;try{n=levelPlan(FINWK).length;}catch(e){}
+    if(n)openLevel(FINWK,false,true);
+  },900);
+}
 function finishSession(){
   var wk=CUR;
   if(reClean(wk)){leaveSession();return;}   // reopened and nothing added: there is nothing to finish (x3)
@@ -16345,7 +16611,7 @@ function finishNow(){
   HINT_FIN=Date.now();try{localStorage.setItem('arc_hintfin',String(HINT_FIN));}catch(e){}
   stopTimer();renderHome();
   try{wearPush();}catch(e){}   // the wrist finds out the day is done
-  sessionSeal(function(){document.getElementById('exportOvl').classList.add('on');});
+  sessionSeal(function(){document.getElementById('exportOvl').classList.add('on');lvlAutoOpen();});
 }
 // Forge's finish. The piece comes out white-hot, then goes under: the colour walks
 // back down the heat scale it actually follows - white to straw to cherry to dull red
@@ -19328,6 +19594,8 @@ function backCloses(id){
 }
 function closeOvl(id){
   if(id==='instrOvl')insAnimStop();
+  if(id==='lvlOvl')lvlStop();
+  if(id==='rfOvl')rfStop();
   document.getElementById(id).classList.remove('on');
   if(id==='askOvl')askDrain();   // whatever was asked while this one was up gets its turn
 }
@@ -19942,6 +20210,11 @@ function fcOne(s){if(s.__fc)return;s.__fc=1;var c;try{c=FCI[fcKey(s.innerHTML)];
 function fcScan(n){if(!n||n.nodeType!==1)return;if(n.closest&&n.closest('svg')){if(n.tagName&&n.tagName.toLowerCase()==='svg')fcOne(n);return;}var L=n.querySelectorAll?n.querySelectorAll('svg'):[];for(var i=0;i<L.length;i++)fcOne(L[i]);}
 if(ICO_FC){try{fcScan(document.documentElement);new MutationObserver(function(R){for(var i=0;i<R.length;i++){var A=R[i].addedNodes;for(var j=0;j<A.length;j++){try{fcScan(A[j]);}catch(e){}}}}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}}
 function icoSet(on){try{localStorage.setItem('arc_fc',on?'1':'0');}catch(e){}if(!!on!==ICO_FC)location.reload();}
+// Whether the level up opens by itself after a workout (v5.363). Off is DB.lvlNoAuto, set by the
+// sheet's own Don't ask again; this is the way back.
+function drawLvlAutoRow(){var e=document.getElementById('lvlAutoRow');if(!e)return;var off=!!DB.lvlNoAuto;
+  e.innerHTML=[['0','Open by itself'],['1','When I tap']].map(function(u){var on=(off?'1':'0')===u[0];return '<button class="preset sm'+(on?' on':'')+'" onclick="lvlAutoSet('+u[0]+')">'+u[1]+'</button>';}).join('');}
+function lvlAutoSet(off){if(off)DB.lvlNoAuto=1;else delete DB.lvlNoAuto;saveDB();drawLvlAutoRow();}
 function drawIcoRow(){var e=document.getElementById('icoRow');if(!e)return;e.innerHTML=[['1','Colour'],['0','Classic']].map(function(u){var on=(ICO_FC?'1':'0')===u[0];return '<button class="preset sm'+(on?' on':'')+'" onclick="icoSet('+u[0]+')">'+u[1]+'</button>';}).join('');}
 function kgSet(on){
   var was=UNIT_KG,snapped=0;
@@ -20257,6 +20530,78 @@ function sfx(fn){
   }catch(e){}
 }
 function vib(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}
+// ---- Level up and Reforge sounds, v5.363 (owner's picks, 8 Dec) ----
+// On the rack: each lift that lands is a bar set down on steel, a little higher for each one.
+// The light quench: LEVEL UP and LEVEL UP ALL, a hiss that EASES in over 160ms (the old quench
+// hit .40 in 30ms and he found it abrupt). The thud: NOT YET and NOT NOW FOR ALL. Coals: the
+// sword striking into the fire on Reforge. All of them go through sfx(), so a hidden page or a
+// suspended context plays nothing.
+function luNoise(t,dur,type,f,q,peak,att){
+  var c=actx,s=c.createBufferSource();s.buffer=nbuf;s.loop=true;
+  var fl=c.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q||1;
+  var g=c.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+(att||0.003));g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  s.connect(fl);fl.connect(g);g.connect(BUS||mbus);s.start(t,Math.random());s.stop(t+dur+0.05);
+  return fl;
+}
+function luTone(t,f,dur,peak){
+  var o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+0.004);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g);g.connect(BUS||mbus);o.start(t);o.stop(t+dur+0.05);
+}
+function luDrop(t,f0,f1,dur,peak){
+  var o=actx.createOscillator(),g=actx.createGain();o.type='sine';
+  o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g);g.connect(BUS||mbus);o.start(t);o.stop(t+dur+0.05);
+}
+function luRack(t,i){
+  var b=150+i*9;luNoise(t,0.05,'lowpass',2600,0.7,0.55);
+  [[1,0.24,0.9],[2.76,0.15,0.7],[5.4,0.09,0.5],[8.93,0.05,0.35]].forEach(function(p){luTone(t+0.002,b*p[0],p[2],p[1]);});
+  luTone(t,70,0.18,0.3);
+}
+function luQuench(t){
+  var len=0.95,f=luNoise(t,len,'lowpass',4200,0.8,0.13,0.16);
+  f.frequency.setValueAtTime(4200,t);f.frequency.exponentialRampToValueAtTime(650,t+len*0.9);
+  luDrop(t,140,55,0.45,0.1);
+  for(var k=0;k<3;k++)luNoise(t+0.4+Math.random()*0.5,0.01,'bandpass',2200+Math.random()*2400,4,0.07);
+}
+function luThud(t){luNoise(t,0.05,'lowpass',900,0.7,0.25);luTone(t,110,0.12,0.15);}
+function luCoals(t){
+  luDrop(t,120,50,0.3,0.4);
+  for(var k=0;k<6;k++)luNoise(t+k*0.03,0.04,'bandpass',700+Math.random()*900,3,0.2);
+  var f=luNoise(t+0.1,1.6,'lowpass',250,0.9,0.12,0.5);
+  f.frequency.setValueAtTime(250,t+0.1);f.frequency.exponentialRampToValueAtTime(900,t+1.6);
+}
+// Sparks and embers: additive streaks on a canvas laid over a sheet. One loop per layer, and it
+// stops itself when the last particle dies.
+function fxLayer(cv){
+  var ctx=cv&&cv.getContext&&cv.getContext('2d'),ps=[],raf=0,last=0,W=0,H=0;
+  if(!ctx)return {burst:function(){},clear:function(){}};
+  function fit(){var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,3);W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);}
+  function step(now){
+    var dt=Math.min(0.05,(now-last)/1000||0.016);last=now;ctx.clearRect(0,0,W,H);
+    ps=ps.filter(function(p){return (p.age+=dt)<p.life;});
+    ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
+    ps.forEach(function(p){
+      var px=p.x,py=p.y;p.vy+=p.g*dt;p.vx*=1-0.6*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;var k=1-p.age/p.life;
+      ctx.strokeStyle=k>0.6?'rgba(255,244,210,'+k+')':k>0.3?'rgba(255,170,70,'+k+')':'rgba(230,90,30,'+k+')';
+      ctx.lineWidth=p.s*(0.5+k*0.7);ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(p.x,p.y);ctx.stroke();
+    });
+    ctx.globalCompositeOperation='source-over';
+    raf=ps.length?requestAnimationFrame(step):0;
+  }
+  return {
+    burst:function(x,y,n,o){
+      o=o||{};if(!raf)fit();
+      for(var i=0;i<n;i++){
+        var a=o.up?-Math.PI/2+(Math.random()-0.5)*(o.spread||1.6):Math.random()*Math.PI*2,sp=(o.min||90)+Math.random()*(o.max||240);
+        ps.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-(o.lift||60),g:o.g||420,age:0,life:0.5+Math.random()*(o.life||0.7),s:1.2+Math.random()*1.4});
+      }
+      if(!raf){last=performance.now();raf=requestAnimationFrame(step);}
+    },
+    clear:function(){ps=[];if(raf){cancelAnimationFrame(raf);raf=0;}if(W)ctx.clearRect(0,0,W,H);}
+  };
+}
 // set logged - low struck weight in a stone room
 var LOG_DUR=0.42;
 function sfxLog(){
@@ -22783,7 +23128,7 @@ function openTimerSheet(){
 }
 function openSettings(){
   initAudio();
-  drawAlertLvl();drawThemePick();drawMotion();drawSfxKeys();drawUnitRow();drawDistRow();drawIcoRow();drawTwoRow();drawHintRow();ntDraw();hcDraw();autoBkDraw();vaultDraw();driveDraw();
+  drawAlertLvl();drawThemePick();drawMotion();drawSfxKeys();drawUnitRow();drawDistRow();drawIcoRow();drawLvlAutoRow();drawTwoRow();drawHintRow();ntDraw();hcDraw();autoBkDraw();vaultDraw();driveDraw();
   scrapApply();pumpBackDraw();
   var ts=document.getElementById('themeSet');
   if(ts)ts.style.display=THEMES_ON?'':'none';
