@@ -8767,7 +8767,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.363';
+var APPV='v5.364';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -14394,6 +14394,7 @@ function forgeDay(k,kit,focus,film){
     }
   }
   if(straight.length)sections.push({title:'Straight sets',ss:false,rows:straight});
+  forgeKnown(sections);
   if(!sections.length){mkNote(kit==='none'?'Nothing could be built with no equipment at all. Build this one yourself.'
       :'Nothing could be forged with that equipment. Build this one yourself.','Nothing to forge');return;}
   // The trainer's names (v5.352), the same words the kind cards lead with.
@@ -14406,6 +14407,33 @@ function forgeDay(k,kit,focus,film){
   mergeCustom();saveDB();renderHome();
   if(film){forgeFilm(f,k,id,kit);return;}
   try{sfxIgnite();}catch(e){}
+}
+// A lift he has already done starts at the weight he last did, not at the level's guess (v5.364,
+// owner: the forge handed him a preacher curl at 15 because a hand built week never answered the
+// level question). Only lifts with no history keep the starting numbers, which stay light for a
+// beginner. The weight is the one most of that session's sets used (the lighter on a tie, so a
+// pyramid starts at its working weight, not its top set). Reps, sets and rest are the forge's.
+function forgeLastW(id){
+  var L=null;try{L=lastFor(id);}catch(e){}
+  if(!L||!L.sets)return 0;
+  var n={};
+  L.sets.forEach(function(x){var w=x&&typeof x.w==='number'?x.w:parseFloat(x&&x.w);if(w>0)n[w]=(n[w]||0)+1;});
+  var best=0,cnt=0;
+  Object.keys(n).forEach(function(k){var w=+k;if(n[k]>cnt||(n[k]===cnt&&w<best)){best=w;cnt=n[k];}});
+  return best;
+}
+function forgeKnown(sections){
+  sections.forEach(function(sec){
+    (sec.rows||[]).forEach(function(row){
+      var o=row[1];if(!o||!o.sets)return;
+      var w=forgeLastW(row[0]);if(!w)return;
+      o.sets=String(o.sets).split('\n').map(function(line){
+        var t=parseTarget(line);
+        if(!t||t.type!=='wr'||!(t.w>0))return line;
+        return (Math.round(w*100)/100)+'x'+t.r;
+      }).join('\n');
+    });
+  });
 }
 // ---------- the day, forged (v5.352) ----------
 // Owner picked it from three films, then married them (6 Dec 2026): the day is an alloy. Its three
