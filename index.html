@@ -8804,7 +8804,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.375';
+var APPV='v5.376';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -15243,18 +15243,18 @@ function forgeFilm(f,dk,id,kit){
     for(var i=0;i<6;i++){var gx=72+i*36+rnd(i+200)*10;c.beginPath();c.moveTo(gx,552);c.lineTo(gx+rnd(i+210)*6-3,sb);c.stroke();}
     c.fillStyle='#5a3a22';c.beginPath();c.ellipse(164,546,108,8,0,0,7);c.fill();
     // feet
-    c.beginPath();c.moveTo(108,506);c.lineTo(220,506);c.lineTo(262,536);c.quadraticCurveTo(266,546,256,546);c.lineTo(72,546);c.quadraticCurveTo(62,546,66,536);c.closePath();
+    c.beginPath();c.moveTo(118,504);c.lineTo(210,504);c.lineTo(258,534);c.quadraticCurveTo(263,546,252,546);c.lineTo(198,546);c.quadraticCurveTo(164,528,130,546);c.lineTo(76,546);c.quadraticCurveTo(65,546,70,534);c.closePath();
     var bg=c.createLinearGradient(0,506,0,546);bg.addColorStop(0,'#2e2a2b');bg.addColorStop(1,'#191617');c.fillStyle=bg;c.fill();
     // waist
-    c.beginPath();c.moveTo(76,468);c.lineTo(252,468);c.quadraticCurveTo(222,486,222,508);c.lineTo(106,508);c.quadraticCurveTo(106,486,76,468);c.closePath();
+    c.beginPath();c.moveTo(96,460);c.lineTo(232,460);c.quadraticCurveTo(200,474,202,490);c.quadraticCurveTo(204,500,212,506);c.lineTo(116,506);c.quadraticCurveTo(124,500,126,490);c.quadraticCurveTo(128,474,96,460);c.closePath();
     var ws=c.createLinearGradient(76,0,252,0);ws.addColorStop(0,'#1c1a1b');ws.addColorStop(.45,'#3c3839');ws.addColorStop(1,'#151314');c.fillStyle=ws;c.fill();
     // the face's front edge, and the horn's underside
-    c.beginPath();c.moveTo(40,446);c.lineTo(288,446);c.lineTo(288,462);c.quadraticCurveTo(288,470,280,470);c.lineTo(48,470);c.quadraticCurveTo(40,470,40,462);c.closePath();
-    var fb=c.createLinearGradient(0,446,0,470);fb.addColorStop(0,'#3f3b3d');fb.addColorStop(1,'#222021');c.fillStyle=fb;c.fill();
-    c.beginPath();c.moveTo(44,446);c.quadraticCurveTo(20,420,4,378);c.quadraticCurveTo(22,436,44,468);c.closePath();c.fillStyle='#211e1f';c.fill();
+    c.beginPath();c.moveTo(40,446);c.lineTo(288,446);c.lineTo(288,456);c.quadraticCurveTo(288,462,281,462);c.lineTo(47,462);c.quadraticCurveTo(40,462,40,456);c.closePath();
+    var fb=c.createLinearGradient(0,446,0,462);fb.addColorStop(0,'#3f3b3d');fb.addColorStop(1,'#222021');c.fillStyle=fb;c.fill();
+    c.beginPath();c.moveTo(44,446);c.quadraticCurveTo(22,430,1,404);c.quadraticCurveTo(20,442,44,460);c.closePath();c.fillStyle='#211e1f';c.fill();
     // the horn, rounded, with a shine along its top
-    c.beginPath();c.moveTo(46,318);c.quadraticCurveTo(14,340,4,378);c.quadraticCurveTo(16,416,46,446);c.closePath();
-    var hg=c.createLinearGradient(0,318,0,446);hg.addColorStop(0,'#2a2729');hg.addColorStop(.42,'#77726f');hg.addColorStop(.58,'#57524f');hg.addColorStop(1,'#272425');c.fillStyle=hg;c.fill();
+    c.beginPath();c.moveTo(46,330);c.quadraticCurveTo(22,362,1,404);c.quadraticCurveTo(24,428,46,446);c.closePath();
+    var hg=c.createLinearGradient(0,330,0,446);hg.addColorStop(0,'#2a2729');hg.addColorStop(.42,'#77726f');hg.addColorStop(.58,'#57524f');hg.addColorStop(1,'#272425');c.fillStyle=hg;c.fill();
     // the face
     rr(40,292,248,154,8);var ft=c.createLinearGradient(0,292,0,446);ft.addColorStop(0,'#2e2b2d');ft.addColorStop(.5,'#3a3638');ft.addColorStop(1,'#2a2729');c.fillStyle=ft;c.fill();
     var wn=c.createRadialGradient(164,369,10,164,369,140);wn.addColorStop(0,'rgba(190,185,180,.22)');wn.addColorStop(1,'rgba(190,185,180,0)');c.fillStyle=wn;c.fill();
@@ -15270,17 +15270,36 @@ function forgeFilm(f,dk,id,kit){
   var hammer=function(px,py,ang,g,al){if(al<=0)return;
     var ca=Math.cos(ang),sa=Math.sin(ang),ex=px+HL*ca,ey=py+HL*sa,nx=-sa,ny=ca,bx=px-140*ca,by=py-140*sa;
     c.save();c.globalAlpha*=al;
-    c.beginPath();c.moveTo(bx+nx*5.6,by+ny*5.6);c.lineTo(ex+nx*3.4,ey+ny*3.4);c.lineTo(ex-nx*3.4,ey-ny*3.4);c.lineTo(bx-nx*5.6,by-ny*5.6);c.closePath();
-    var hw=c.createLinearGradient(ex+nx*4,ey+ny*4,ex-nx*4,ey-ny*4);hw.addColorStop(0,'#4a2e1a');hw.addColorStop(.42,'#b8834f');hw.addColorStop(1,'#573620');c.fillStyle=hw;c.fill();
+    c.beginPath();c.moveTo(bx+nx*7,by+ny*7);c.lineTo(ex+nx*4.4,ey+ny*4.4);c.lineTo(ex-nx*4.4,ey-ny*4.4);c.lineTo(bx-nx*7,by-ny*7);c.closePath();
+    var hw=c.createLinearGradient(ex+nx*4,ey+ny*4,ex-nx*4,ey-ny*4);hw.addColorStop(0,'#2e1a0d');hw.addColorStop(.4,'#a06a3a');hw.addColorStop(1,'#3a2212');c.fillStyle=hw;c.fill();
     c.strokeStyle='rgba(70,36,14,.55)';c.lineWidth=.8;c.beginPath();c.moveTo(bx+nx*1.5,by+ny*1.5);c.lineTo(ex+nx*.8,ey+ny*.8);c.stroke();
     c.translate(ex,ey);c.rotate(ang);
-    c.fillStyle='#8a5c36';c.fillRect(14,-3,4,6);
-    var sg=c.createLinearGradient(-17,0,17,0);sg.addColorStop(0,'#202227');sg.addColorStop(.28,'#8e949d');sg.addColorStop(.42,'#c3c8cf');sg.addColorStop(.6,'#5d626a');sg.addColorStop(1,'#1a1c20');
-    c.beginPath();c.moveTo(-15,-34);c.lineTo(15,-34);c.lineTo(17,-30);c.lineTo(17,-25);c.lineTo(14,-22);c.lineTo(14,22);c.lineTo(16,25);c.lineTo(16,29);c.lineTo(13,32);c.lineTo(-13,32);c.lineTo(-16,29);c.lineTo(-16,25);c.lineTo(-14,22);c.lineTo(-14,-22);c.lineTo(-17,-25);c.lineTo(-17,-30);c.closePath();
-    c.fillStyle=sg;c.fill();c.strokeStyle='rgba(255,255,255,.2)';c.lineWidth=1;c.stroke();
-    c.strokeStyle='rgba(0,0,0,.45)';c.beginPath();c.moveTo(-14,-22);c.lineTo(14,-22);c.moveTo(-14,22);c.lineTo(14,22);c.stroke();
-    c.fillStyle='#14161a';c.fillRect(-14,-3.5,3,7);
-    c.fillStyle='rgba(255,150,60,'+(.2+.65*g)+')';c.fillRect(-15,-34,30,2.6);
+    // the wood coming through the eye, with its steel wedge
+    var wd=c.createLinearGradient(0,-4,0,4);wd.addColorStop(0,'#c4905a');wd.addColorStop(1,'#6a4324');c.fillStyle=wd;c.fillRect(10,-4,6.5,8);
+    c.fillStyle='#d6dbe2';c.fillRect(12.4,-3.2,1.2,6.4);
+    // a bronze collar where the handle meets the head
+    var cg=c.createLinearGradient(0,-6,0,6);cg.addColorStop(0,'#8a5a22');cg.addColorStop(.35,'#ffd98a');cg.addColorStop(1,'#6e4416');c.fillStyle=cg;
+    c.beginPath();c.moveTo(-21,-5.4);c.lineTo(-11,-6.4);c.lineTo(-11,6.4);c.lineTo(-21,5.4);c.closePath();c.fill();
+    c.strokeStyle='rgba(40,20,4,.6)';c.lineWidth=.7;c.stroke();
+    // the head: a broad striking face, a waist at the eye, and a wedge peen on the far side
+    var hp=new Path2D('M-13 -34L13 -34L16.5 -30.5L16.5 -17Q16.5 -13 12.5 -11.4L11 -8L11 8.5Q14.4 11.5 13.4 16L6.4 32.4Q0 36.6 -6.4 32.4L-13.4 16Q-14.4 11.5 -11 8.5L-11 -8L-12.5 -11.4Q-16.5 -13 -16.5 -17L-16.5 -30.5Z');
+    var sg=c.createLinearGradient(-17,0,17,0);sg.addColorStop(0,'#101216');sg.addColorStop(.22,'#6c727b');sg.addColorStop(.38,'#eef1f5');sg.addColorStop(.5,'#9aa0a9');sg.addColorStop(.78,'#3a3e45');sg.addColorStop(1,'#0e0f12');
+    c.fillStyle=sg;c.fill(hp);
+    c.save();c.clip(hp);
+    // forged, not machined: darker toward the peen, a polished band at the face
+    var vg=c.createLinearGradient(0,-34,0,36);vg.addColorStop(0,'rgba(255,255,255,.28)');vg.addColorStop(.16,'rgba(255,255,255,0)');vg.addColorStop(.6,'rgba(0,0,0,.05)');vg.addColorStop(1,'rgba(0,0,0,.5)');c.fillStyle=vg;c.fillRect(-18,-36,36,74);
+    c.fillStyle='rgba(8,9,12,.55)';c.fillRect(-18,-30.6,36,.9);
+    // bronze bands set into the steel, either side of the eye
+    [[-13.6,2.6],[9.4,2.6]].forEach(function(b){var bg=c.createLinearGradient(-16,0,16,0);bg.addColorStop(0,'#5c3810');bg.addColorStop(.36,'#ffe09a');bg.addColorStop(.6,'#c98a3a');bg.addColorStop(1,'#4a2c0c');
+     c.fillStyle=bg;c.fillRect(-18,b[0],36,b[1]);c.fillStyle='rgba(0,0,0,.5)';c.fillRect(-18,b[0]-.6,36,.6);c.fillRect(-18,b[0]+b[1],36,.6);});
+    // a maker's mark on the cheek
+    c.strokeStyle='rgba(255,214,140,.85)';c.lineWidth=.9;c.beginPath();c.moveTo(0,-4.6);c.lineTo(3.4,0);c.lineTo(0,4.6);c.lineTo(-3.4,0);c.closePath();c.stroke();
+    c.fillStyle='rgba(255,214,140,.9)';c.beginPath();c.arc(0,0,.9,0,7);c.fill();
+    // the face glows from the hot metal
+    c.fillStyle='rgba(255,150,60,'+(.15+.7*g)+')';c.fillRect(-17,-34,34,3);
+    c.restore();
+    c.strokeStyle='rgba(5,6,8,.8)';c.lineWidth=1.1;c.stroke(hp);
+    c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=.8;c.beginPath();c.moveTo(-12.6,-33.4);c.lineTo(12.6,-33.4);c.stroke();
     c.restore();};
   // a blow's ring, spreading across the metal
   var ring=function(t,t0){var d=t-t0;if(d<0||d>.3)return;var k=d/.3,rx=12+k*110;
