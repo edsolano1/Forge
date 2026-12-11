@@ -3276,6 +3276,11 @@ html.light .sp-mark .cut,body.light .sp-mark .cut{fill:#e9eef5;}
 :root.mo-off .lx-in{transition:opacity .28s ease;}
 :root.mo-off #splash.out .lx-in{transform:none;}
 @media(max-width:360px){.lx-word{font-size:27px;}}
+/* v5.368: the forge launch is the anvil film. It brings its own word, line and hearth glow. */
+#splash.film .lx-in,#splash.film .lx-flash{display:none;}
+#splash.film::after{display:none;}
+#splash .spf{position:absolute;left:50%;bottom:0;width:300px;height:560px;transform-origin:50% 100%;pointer-events:none;transition:opacity .34s ease;}
+#splash.out .spf{opacity:0;}
 
 /* ===== WELCOME ===== the first screen with a question on it.
    Sits on the app's own ground rather than over a scrim, because there is nothing behind it
@@ -8773,7 +8778,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.367';
+var APPV='v5.368';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -11784,6 +11789,8 @@ function dismissSplash(){
   // because a launch that never strikes still has to hand over.
   try{
     var sps=document.getElementById('splash'),age=Date.now()-bootT0;
+    // the anvil film (v5.368) runs about four seconds and says when it is done; a stalled one still hands over
+    if(sps&&sps.__filmEnd&&Date.now()<sps.__filmEnd&&age<7000){setTimeout(dismissSplash,120);return;}
     if(sps&&SPLASH_ON&&age<4200&&!sps.classList.contains('struck')){setTimeout(dismissSplash,120);return;}
     if(sps&&sps.__struckAt&&age<4600&&(Date.now()-sps.__struckAt)<820){setTimeout(dismissSplash,120);return;}
   }catch(e){}
@@ -11938,6 +11945,486 @@ function logoSvgParts(cls,size){
            '<path d="M842 418L760 546L748 526Z"/><path d="M958 468L850 566L764 572Z"/>'+
          '</g></svg>';
 }
+// ===== THE ANVIL FILM ===== (v5.368, owner, 10 Dec) The forge launch: a bronze ingot on the anvil takes
+// three blows - the first spreads it, the second gives it the breastplate's outline, the third brings up
+// the detail - then it flips up and rises straight into the app icon, with FORGE and the tagline under it.
+// No side to side turn (owner). Built in the mockups as a 300x560 stage drawn as a pure function of time.
+(function(){
+var N=0;
+
+var ANV2='M40 32.4L97 32.4L97 40.6Q97 42.6 95 42.6L80 43Q72.5 45.8 72 54Q72.5 62.5 86 66L89 68L89 73.7L20 73.7L20 68L23 66Q36.5 62.5 37 54Q36.5 47.5 32.5 44.8Q19 43.6 12.6 39.2Q10.6 37.9 11.6 36.6Q21 34.8 33 35L40 35Z';
+var KIT={
+ defs:function(u){
+  return '<defs><radialGradient id="'+u+'bg" cx=".5" cy=".62" r=".72"><stop offset="0" stop-color="#3d1c0b"/><stop offset=".55" stop-color="#170b06"/><stop offset="1" stop-color="#0a0605"/></radialGradient>'+
+    '<linearGradient id="'+u+'s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7b0b6"/><stop offset=".22" stop-color="#666f75"/><stop offset=".7" stop-color="#2b3034"/><stop offset="1" stop-color="#191c1f"/></linearGradient>'+
+    '<linearGradient id="'+u+'o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc061"/><stop offset=".35" stop-color="#ff8a1f"/><stop offset="1" stop-color="#b9480b"/></linearGradient>'+
+    '<linearGradient id="'+u+'hv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".3" stop-color="#ffb347"/><stop offset=".7" stop-color="#ff6a1a"/><stop offset="1" stop-color="#9a2f07"/></linearGradient>'+
+    '<radialGradient id="'+u+'hr" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#fff6dc"/><stop offset=".3" stop-color="#ffc061"/><stop offset=".7" stop-color="#ff6a1a"/><stop offset="1" stop-color="#8a2606"/></radialGradient>'+
+    '<radialGradient id="'+u+'ci" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#6e777d"/><stop offset=".5" stop-color="#30363b"/><stop offset="1" stop-color="#14171a"/></radialGradient>'+
+    '<radialGradient id="'+u+'z" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#f6c47e"/><stop offset=".55" stop-color="#b56e2e"/><stop offset="1" stop-color="#5a3214"/></radialGradient>'+
+    '<linearGradient id="'+u+'w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b07444"/><stop offset="1" stop-color="#5e3517"/></linearGradient>'+
+    '<filter id="'+u+'g" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter></defs>'+
+    '<rect x="0" y="0" width="108" height="108" fill="url(#'+u+'bg)"/>';
+},
+anv:function(tx,ty,sc,fill){return '<path d="'+ANV2+'" transform="translate('+tx+' '+ty+') scale('+sc+')" fill="'+fill+'"/>';},
+spark:function(x,y,r,c){return '<path d="M'+x+' '+(y-r)+'L'+(x+r*.28)+' '+(y-r*.28)+'L'+(x+r)+' '+y+'L'+(x+r*.28)+' '+(y+r*.28)+'L'+x+' '+(y+r)+'L'+(x-r*.28)+' '+(y+r*.28)+'L'+(x-r)+' '+y+'L'+(x-r*.28)+' '+(y-r*.28)+'Z" fill="'+(c||'#fff1c2')+'"/>';},
+hex:function(cx,cy,r,rot){var p='';for(var i=0;i<6;i++){var a=(i*60+rot)*Math.PI/180;p+=(i?'L':'M')+(cx+Math.cos(a)*r).toFixed(2)+' '+(cy+Math.sin(a)*r).toFixed(2);}return p+'Z';}
+};
+
+// Forge icon: bronze muscle cuirass. bp1 = forged on the anvil, bp2 = cuirass alone with maker's mark.
+function finBP(kind,sc){
+ var mark=({p1:'none',p2:'none',n1:'none',n2:'none',n3:'F',n4:'hammer'})[kind]||'anvil', hot=kind!=='r1', fire=kind==='r3'||kind==='r4', spk=kind==='r4', seams=kind==='n2';
+ var u='BP'+(N++);
+ function M(d){ // mirror an absolute M/L/C/Q path across x=54
+  return d.replace(/([MLCQ])([^MLCQZ]*)/g,function(m,c,s){
+   var n=s.trim().split(/[\s,]+/);return c+n.map(function(v,i){return i%2?v:(108-parseFloat(v)).toFixed(2);}).join(' ')+' ';});
+ }
+ // left half of the front plate, neck centre -> bottom centre, as cubic segments
+ var S=[54,36.6],G=[
+  [49.2,36.6,45.6,34.3,44.6,30.6],
+  [40.3,30.9,35.8,31.5,32.4,33.7],
+  [36.8,36.6,39.6,43.6,35.4,48.8],
+  [37.4,53.6,41.6,57.6,41.6,62.6],
+  [41.6,66.4,40.4,69.6,39.6,72.4],
+  [39.8,75,43.2,77,47,78.6],
+  [50.2,79.8,52.6,81.2,54,81.8]
+ ];
+ function P(i){return i<0?S:[G[i][4],G[i][5]];}
+ function fw(i,j){var s='';for(var k=i;k<=j;k++)s+='C'+G[k].join(' ')+' ';return s;}
+ function bw(i,j){var s='';for(var k=j;k>=i;k--){var g=G[k],p=P(k-1);s+='C'+g[2]+' '+g[3]+' '+g[0]+' '+g[1]+' '+p[0]+' '+p[1]+' ';}return s;}
+ function m1(p){return 'M'+p[0]+' '+p[1]+' ';}
+ var left=m1(S)+fw(0,6);
+ var sil=left+M('L54 80.8 '+bw(0,6).replace(/C/g,'C'))+'Z';
+ // right half = mirrored reversed left half
+ sil=m1(S)+fw(0,6)+M(bw(0,6))+'Z';
+ var neck=m1(P(0))+bw(0,0)+M(fw(0,0));
+ var armL=m1(P(1))+fw(2,2), armR=M(armL);
+ var bot=kind==='p1'?m1(P(4))+fw(5,6)+M(bw(5,6)):m1(P(3))+fw(4,6)+M(bw(4,6));
+ var ring=m1(P(1))+fw(2,6)+M(bw(2,6));
+
+ var d='<defs>'+
+  '<linearGradient id="'+u+'bt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a2a12"/><stop offset=".1" stop-color="#8f5a28"/><stop offset=".27" stop-color="#e9b46c"/><stop offset=".38" stop-color="#d0924a"/><stop offset=".62" stop-color="#9c5f2a"/><stop offset=".86" stop-color="#5c3314"/><stop offset="1" stop-color="#8a4f22"/></linearGradient>'+
+  '<linearGradient id="'+u+'bv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0cc" stop-opacity=".22"/><stop offset=".35" stop-color="#fff0cc" stop-opacity="0"/><stop offset=".7" stop-color="#1c0a02" stop-opacity="0"/><stop offset="1" stop-color="#1c0a02" stop-opacity=".55"/></linearGradient>'+
+  '<radialGradient id="'+u+'m" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#ffe7b4"/><stop offset=".3" stop-color="#e9ad62"/><stop offset=".62" stop-color="#a5652c"/><stop offset=".86" stop-color="#6a3a16"/><stop offset="1" stop-color="#9a5c28"/></radialGradient>'+
+  '<radialGradient id="'+u+'m2" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#f3c787"/><stop offset=".35" stop-color="#c4843f"/><stop offset=".66" stop-color="#874d20"/><stop offset=".88" stop-color="#55300f"/><stop offset="1" stop-color="#7e4a20"/></radialGradient>'+
+  '<linearGradient id="'+u+'rm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe4ad"/><stop offset=".5" stop-color="#d0924c"/><stop offset="1" stop-color="#8a4f20"/></linearGradient>'+
+  '<radialGradient id="'+u+'in" cx=".5" cy=".9" r=".8"><stop offset="0" stop-color="#7a4419"/><stop offset=".6" stop-color="#4a2810"/><stop offset="1" stop-color="#22100a"/></radialGradient>'+
+  '<radialGradient id="'+u+'eb" cx=".85" cy=".95" r=".6"><stop offset="0" stop-color="#ff7a26" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a26" stop-opacity="0"/></radialGradient>'+
+  '<filter id="'+u+'sb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".45"/></filter>'+
+  '<linearGradient id="'+u+'ht" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#ff5a0a" stop-opacity="0"/><stop offset=".78" stop-color="#ff6a12" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity=".95"/></linearGradient>'+
+  '<linearGradient id="'+u+'hrm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".5" stop-color="#ffb347"/><stop offset="1" stop-color="#ff6a1a"/></linearGradient>'+
+  '<clipPath id="'+u+'cl"><path d="'+sil+'"/></clipPath>'+
+  '</defs>';
+
+ // relief helper: shadow, body, optional highlight
+ function relief(p,fill,hl){
+  return '<path d="'+p+'" transform="translate(.55 1.1)" fill="#1e0b02" opacity=".85" filter="url(#'+u+'sb)"/>'+
+   '<path d="'+p+'" transform="translate(-.3 -.35)" fill="#ffe2a8" opacity=".55"/>'+
+   '<path d="'+p+'" fill="'+fill+'"/>'+(hl?'<path d="'+hl+'" fill="none" stroke="#fff3d6" stroke-width=".55" stroke-linecap="round" opacity=".85"/>':'');
+ }
+ var pecL=mark==='anvil'?'M53.2 38.8C49 37.4 43 37.6 38.8 40.8C37.8 44.8 39.4 49.2 43.6 51.1C46.6 52.2 49 51 50.2 48.8C50.8 46.4 52.2 43.6 53.2 42.6Z':'M53.2 38.8C49 37.4 43 37.6 38.8 40.8C37.8 44.8 39.4 49.2 43.6 51.1C47.2 52.4 50.8 51.6 53.2 49.4Z';
+ var pecHL='M41 41.2C43.6 39.4 47.6 39 50.6 39.6';
+ function ab(y0,y1,xo){var xi=53.25;return 'M'+xi+' '+y0+'L'+(xo+1.3)+' '+(y0+.3)+'Q'+xo+' '+(y0+.5)+' '+xo+' '+(y0+1.7)+'L'+(xo+.2)+' '+(y1-1.3)+'Q'+(xo+.3)+' '+y1+' '+(xo+1.5)+' '+y1+'L'+xi+' '+y1+'Z';}
+ var abs=[ab(53.2,58.4,47.0),ab(59.3,64.4,47.4),ab(65.3,70.4,47.9)];
+ var low='M53.25 71.3L48.6 71.3Q47.9 71.5 48.4 72.6C49.6 74.9 51.4 77.2 53.25 78.3Z';
+ var obl='M41.6 52.6C43.8 53.4 45.4 54.2 45.9 56L46.3 69.6C44.6 68 42.2 65.6 40.2 63C40 59.2 40.5 55.6 41.6 52.6Z';
+ var ser='M40.6 51.2C41.8 51.4 42.8 52 43.3 52.8';
+
+ var t='';
+ // glow behind
+ t+='<ellipse cx="54" cy="58" rx="24" ry="26" fill="#ff6a1a" opacity=".38" filter="url(#'+u+'g)"/>';
+ // back plate seen through the neck
+ var back='M42.4 32.8C45 28.6 63 28.6 65.6 32.8L65.6 37L42.4 37Z';
+ t+='<path d="'+back+'" fill="#140803" stroke="#140803" stroke-width="2.6" stroke-linejoin="round"/>';
+ t+='<path d="'+back+'" fill="url(#'+u+'in)"/>';
+ t+='<path d="M42.8 32.6C45.4 29.2 62.6 29.2 65.2 32.6" fill="none" stroke="url(#'+u+'rm)" stroke-width="2" stroke-linecap="round"/>';
+ // outline + body
+ t+='<path d="'+sil+'" fill="#140803" stroke="#140803" stroke-width="2.8" stroke-linejoin="round"/>';
+ t+='<path d="'+sil+'" fill="url(#'+u+'bt)"/>';
+ t+='<g clip-path="url(#'+u+'cl)">';
+ t+='<path d="'+sil+'" fill="url(#'+u+'eb)"/>';
+ // flanks / obliques
+ var og='M42.4 52.4C45.6 54.6 46.6 58 46.6 62.6C46.6 66.6 47.6 70.4 50.6 75.4';
+ t+='<path d="'+og+'" fill="none" stroke="#1e0b02" stroke-width=".9" stroke-linecap="round" opacity=".7" filter="url(#'+u+'sb)" transform="translate(.4 .3)"/>'+
+  '<path d="'+og+'" fill="none" stroke="#ffe2a8" stroke-width=".55" stroke-linecap="round" opacity=".5" transform="translate(-.6 0)"/>'+
+  '<path d="'+M(og)+'" fill="none" stroke="#1e0b02" stroke-width=".9" stroke-linecap="round" opacity=".7" filter="url(#'+u+'sb)" transform="translate(.4 .3)"/>'+
+  '<path d="'+M(og)+'" fill="none" stroke="#f0c180" stroke-width=".5" stroke-linecap="round" opacity=".35" transform="translate(.6 0)"/>';
+ t+='<path d="'+ser+'" fill="none" stroke="#2a1206" stroke-width=".6" stroke-linecap="round" opacity=".7"/>';
+ // pecs
+ t+=relief(pecL,'url(#'+u+'m)',pecHL)+relief(M(pecL),'url(#'+u+'m2)',M('M51.6 40.2C49.4 39.4 47 39.6 45.4 40.2'));
+ // abs
+ abs.forEach(function(a,i){t+=relief(a,'url(#'+u+'m)',i==0?'M48.4 54.2L51.8 54':'')+relief(M(a),'url(#'+u+'m2)');});
+ t+=relief(low,'url(#'+u+'m)')+relief(M(low),'url(#'+u+'m2)');
+ // linea alba and sternum groove
+ t+='<path d="M54 38.6L54 78.6" stroke="#1e0c03" stroke-width=".7" opacity=".8"/>';
+ if(seams){var sm='M54 39L54 78.4M48.8 58.85L59.2 58.85M49 64.85L59 64.85M49.4 70.85L58.6 70.85M40.2 47.6C41.6 50.2 44 51.5 46.8 51.6C49.6 51.5 51.8 50.6 54 49.4M67.8 47.6C66.4 50.2 64 51.5 61.2 51.6C58.4 51.5 56.2 50.6 54 49.4';
+  t+='<path d="'+sm+'" fill="none" stroke="#ff6a1a" stroke-width="2.6" stroke-linecap="round" opacity=".75" filter="url(#'+u+'sb)"/>'+
+   '<path d="'+sm+'" fill="none" stroke="#ffb347" stroke-width="1" stroke-linecap="round"/>'+
+   '<path d="'+sm+'" fill="none" stroke="#fff3cf" stroke-width=".35" stroke-linecap="round"/>';}
+ t+='<path d="'+sil+'" fill="url(#'+u+'bv)"/>';
+ if(kind!=='p1')t+='<path d="'+M(m1(P(2))+fw(3,4))+'" fill="none" stroke="#ff8a3a" stroke-width="2.4" opacity=".55"/>';
+ // polished vertical gloss on the lit side
+ t+='<ellipse cx="44.5" cy="43" rx="5.5" ry="3.2" transform="rotate(-18 44.5 43)" fill="#fff4d8" opacity=".28" filter="url(#'+u+'sb)"/>';
+ t+='<path d="M37 50.4C38.6 55.6 39.8 61.2 38 69.4" fill="none" stroke="#fff1cf" stroke-width="1" stroke-linecap="round" opacity=".55"/>';
+ if(fire)t+='<path d="'+sil+'" fill="url(#'+u+'ht)" style="mix-blend-mode:screen"/>';
+ t+='</g>';
+ // rolled rims
+ function rim(p){return '<path d="'+p+'" fill="none" stroke="#140803" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>'+
+   '<path d="'+p+'" fill="none" stroke="url(#'+u+'rm)" stroke-width="1.8" stroke-linecap="round"/>'+
+   '<path d="'+p+'" transform="translate(-.15 -.35)" fill="none" stroke="#fff3d6" stroke-width=".45" stroke-linecap="round" opacity=".8"/>';}
+ t+=kind==='p2'?rim(neck)+rim(ring):rim(neck)+rim(armL)+rim(armR)+(fire?rim(bot).replace('url(#'+u+'rm)','url(#'+u+'hrm)'):rim(bot));
+ if(fire)t+='<path d="'+bot+'" fill="none" stroke="#ff7a1a" stroke-width="3" opacity=".6" filter="url(#'+u+'g)"/>';
+ // shoulder rivets
+ [[39.6,32.8],[68.4,32.8]].forEach(function(p){t+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.05" fill="#140803"/><circle cx="'+(p[0]-.15)+'" cy="'+(p[1]-.15)+'" r=".7" fill="#f2c27c"/>';});
+
+ 
+ var body='<svg viewBox="21 21 66 66">'+KIT.defs(u)+d;
+ var aw=.165,ax=54-53.5*aw,ay=47.6-53*aw;
+ var mk='<path d="'+ANV2+'" transform="translate('+ax+' '+ay+') scale('+aw+')" fill="#160802" stroke="#160802" stroke-width="10" stroke-linejoin="round"/>';
+ if(hot){
+  mk='<ellipse cx="54" cy="47.4" rx="9" ry="5" fill="#ff7a1a" opacity=".55" filter="url(#'+u+'g)"/>'+mk+
+   KIT.anv(ax,ay,aw,'url(#'+u+'hr)')+
+   '<path d="M'+(ax+40*aw)+' '+(ay+33.6*aw)+'L'+(ax+96*aw)+' '+(ay+33.6*aw)+'" stroke="#fffbe8" stroke-width=".55" stroke-linecap="round"/>';
+ }else{
+  mk+=KIT.anv(ax-.25,ay-.3,aw,'#fff0cc')+KIT.anv(ax+.1,ay+.15,aw,'url(#'+u+'m)');
+ }
+ var hp=null;
+ if(mark==='F')hp='M51.2 43.2L58 43.2L58 45.6L54.2 45.6L54.2 47.1L57 47.1L57 49.4L54.2 49.4L54.2 52L51.2 52Z';
+ if(mark==='hammer')hp='M48.4 40.6L57.8 40.6L59.4 41.8L59.4 44L57.8 45.2L54.8 45.2L54.8 55.4Q53.6 56.4 52.4 55.4L52.4 45.2L48.4 45.2Z';
+ if(mark==='none')mk='';
+ if(hp)mk='<ellipse cx="54" cy="47.6" rx="7" ry="6" fill="#ff7a1a" opacity=".55" filter="url(#'+u+'g)"/><g'+(mark==='hammer'?' transform="rotate(-38 54 48)"':'')+'><path d="'+hp+'" fill="#160802" stroke="#160802" stroke-width="1.6" stroke-linejoin="round"/><path d="'+hp+'" fill="url(#'+u+'hr)"/></g>';
+ if(spk){var sx=62,sy=43.6;mk+='<circle cx="'+sx+'" cy="'+sy+'" r="3.4" fill="#ffb347" opacity=".7" filter="url(#'+u+'g)"/>'+KIT.spark(sx,sy,3.8,'#fff1c2')+KIT.spark(sx+5,sy-4,1.6,'#ffc061')+KIT.spark(sx+1.4,sy-6.4,1.2,'#ffd890')+KIT.spark(45.2,42.8,1.6,'#ffc061')+KIT.spark(42.4,46.4,1,'#ffd890');}
+ return body+'<g transform="translate(54 54) scale('+(sc||1.1)+') translate(-54 -55)">'+t+mk+'</g></svg>';
+}
+
+// The anvil opening, round 3. Needs kit.js and fin_bp.js first.
+// A cast bronze ingot, thick as a brick, lies on the anvil. Blow one spreads it wide, blow two gives it the
+// breastplate's outline, blow three brings up the detail. After the first blow it keeps its thickness.
+// It flips up with a quarter turn, showing its thickness and a sheen, and rises into the icon.
+// A 300x560 stage drawn as a pure function of time, so ?t=ms pins a still.
+var F=(function(){ var STY="A",V="T",REST=0;
+ function clamp(v){return v<0?0:v>1?1:v;}
+ function seg(t,a,b){return clamp((t-a)/(b-a));}
+ function eo(k){return 1-Math.pow(1-k,3);}
+ function eio(k){return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;}
+ function back(k){var c1=1.9,c3=c1+1;return 1+c3*Math.pow(k-1,3)+c1*Math.pow(k-1,2);}
+ function lerp(a,b,k){return a+(b-a)*k;}
+ function rnd(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+
+ // Rounder muscles for the film: every pec and ab gets its own dome, a bright spot up and to the left
+ // where the light hits it and a shadow round its lower edge, and the torso darkens toward its sides
+ // so it reads as a barrel, not a sheet. Same light from the upper left on both sides.
+ function mirror(d){var n=0;return d.replace(/-?\d*\.?\d+/g,function(v){return (n++%2===0)?String(+(108-+v).toFixed(2)):v;});}
+
+ function bb(d){var n=d.match(/-?\d*\.?\d+/g).map(Number),x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  for(var i=0;i+1<n.length;i+=2){x0=Math.min(x0,n[i]);x1=Math.max(x1,n[i]);y0=Math.min(y0,n[i+1]);y1=Math.max(y1,n[i+1]);}
+  return {x:x0,y:y0,w:x1-x0,h:y1-y0};}
+ // Three ways games draw armor so it reads as round metal at a glance:
+ // A painted (WoW): every muscle a dome with a hard white highlight, bounce light along its lower edge, dark creases
+ // B dark metal (Diablo): low colour, a bright rim light down the lit edges, thin hard lines along each muscle's top
+ // C turned: A's painting, and the plate comes to rest turned a little, so its far side curves away
+ function roundUp(s){
+  var u=(s.match(/id="(\w+?)cl"/)||[])[1]||'BP0',X='r'+STY;
+  var sil=(s.match(/<path d="([^"]+)" fill="url\(#\w+?bt\)"/)||[])[1];
+  var pec='M53.2 38.8C49 37.4 43 37.6 38.8 40.8C37.8 44.8 39.4 49.2 43.6 51.1C47.2 52.4 50.8 51.6 53.2 49.4Z';
+  function ab(y0,y1,xo){var xi=53.25;return 'M'+xi+' '+y0+'L'+(xo+1.3)+' '+(y0+.3)+'Q'+xo+' '+(y0+.5)+' '+xo+' '+(y0+1.7)+'L'+(xo+.2)+' '+(y1-1.3)+'Q'+(xo+.3)+' '+y1+' '+(xo+1.5)+' '+y1+'L'+xi+' '+y1+'Z';}
+  var abs=[ab(53.2,58.4,47.0),ab(59.3,64.4,47.4),ab(65.3,70.4,47.9)];
+  var low='M53.25 71.3L48.6 71.3Q47.9 71.5 48.4 72.6C49.6 74.9 51.4 77.2 53.25 78.3Z';
+  var mus=[pec,mirror(pec)].concat(abs,abs.map(mirror),[low,mirror(low)]);
+  var dark=STY==='B';
+  var defs='<defs>'+
+   '<radialGradient id="'+X+'S" cx=".5" cy=".42" r=".7"><stop offset=".42" stop-color="#1c0902" stop-opacity="0"/><stop offset=".8" stop-color="#1c0902" stop-opacity="'+(dark?.6:.55)+'"/><stop offset="1" stop-color="#0e0400" stop-opacity=".9"/></radialGradient>'+
+   '<radialGradient id="'+X+'H" cx=".34" cy=".28" r=".6"><stop offset="0" stop-color="#fff8e6" stop-opacity="'+(dark?.35:.7)+'"/><stop offset=".3" stop-color="#ffe4b0" stop-opacity="'+(dark?.15:.35)+'"/><stop offset=".7" stop-color="#ffe4b0" stop-opacity="0"/></radialGradient>'+
+   '<linearGradient id="'+X+'B" gradientUnits="userSpaceOnUse" x1="36" y1="0" x2="72" y2="0"><stop offset="0" stop-color="#120500" stop-opacity="'+(STY==='C'?.55:.75)+'"/><stop offset=".22" stop-color="#120500" stop-opacity="0"/><stop offset=".68" stop-color="#120500" stop-opacity="0"/><stop offset="1" stop-color="#120500" stop-opacity="'+(STY==='C'?.9:.78)+'"/></linearGradient>'+
+   (dark?'<filter id="'+X+'f" x="-10%" y="-10%" width="120%" height="120%"><feColorMatrix type="saturate" values=".28"/><feComponentTransfer><feFuncR type="linear" slope=".78"/><feFuncG type="linear" slope=".8"/><feFuncB type="linear" slope=".9"/></feComponentTransfer></filter>':'')+
+   mus.map(function(p,i){return '<clipPath id="'+X+'c'+i+'"><path d="'+p+'"/></clipPath>';}).join('')+
+   (sil?'<clipPath id="'+X+'cs"><path d="'+sil+'"/></clipPath>':'')+
+   '</defs>';
+  var o='<g clip-path="url(#'+u+'cl)"><rect x="21" y="21" width="66" height="66" fill="url(#'+X+'B)"/></g>';
+  if(dark&&sil)o+='<g clip-path="url(#'+X+'cs)"><path d="'+sil+'" fill="none" stroke="#f4f1ea" stroke-width="1.5" opacity=".75" transform="translate(.8 1)"/><path d="'+sil+'" fill="none" stroke="#000" stroke-width="2.2" opacity=".55" transform="translate(-1.1 -1.3)"/></g>';
+  mus.forEach(function(p,i){var b=bb(p),cl=' clip-path="url(#'+X+'c'+i+')"';
+   o+='<path d="'+p+'" fill="url(#'+X+'S)"/><path d="'+p+'" fill="url(#'+X+'H)"/>';
+   if(dark){
+    o+='<g'+cl+'><path d="'+p+'" fill="none" stroke="#fbf6ec" stroke-width=".55" opacity=".9" transform="translate(.15 .5)"/></g>'+
+     '<path d="'+p+'" fill="none" stroke="#000" stroke-width=".5" opacity=".9"/>';
+   }else{
+    var sx=b.x+b.w*.36,sy=b.y+b.h*.3;
+    o+='<g'+cl+'><path d="'+p+'" fill="none" stroke="#ffbb6e" stroke-width="1" opacity=".6" transform="translate(0 -.6)"/>'+
+     '<ellipse cx="'+sx+'" cy="'+sy+'" rx="'+(b.w*.24)+'" ry="'+(b.h*.15)+'" transform="rotate(-14 '+sx+' '+sy+')" fill="#fff3d8" opacity=".45"/>'+
+     '<ellipse cx="'+sx+'" cy="'+sy+'" rx="'+(b.w*.13)+'" ry="'+(b.h*.075)+'" transform="rotate(-14 '+sx+' '+sy+')" fill="#fffdf6" opacity=".95"/></g>'+
+     '<path d="'+p+'" fill="none" stroke="#120500" stroke-width=".5" opacity=".85"/>';
+   }});
+  var i=s.lastIndexOf('</g></svg>');
+  s=s.slice(0,i)+o+s.slice(i);
+  if(dark)s=s.replace('<g transform="translate(54 54)','<g filter="url(#'+X+'f)" transform="translate(54 54)');
+  return s.replace('<svg viewBox="21 21 66 66">','<svg viewBox="21 21 66 66">'+defs);}
+ // Soft rounding, nothing glossy: each muscle darkens toward its lower edge and the torso toward its sides.
+ function softRound(s){
+  var u=(s.match(/id="(\w+?)cl"/)||[])[1]||'BP0',X='sr';
+  var pec='M53.2 38.8C49 37.4 43 37.6 38.8 40.8C37.8 44.8 39.4 49.2 43.6 51.1C47.2 52.4 50.8 51.6 53.2 49.4Z';
+  function ab(y0,y1,xo){var xi=53.25;return 'M'+xi+' '+y0+'L'+(xo+1.3)+' '+(y0+.3)+'Q'+xo+' '+(y0+.5)+' '+xo+' '+(y0+1.7)+'L'+(xo+.2)+' '+(y1-1.3)+'Q'+(xo+.3)+' '+y1+' '+(xo+1.5)+' '+y1+'L'+xi+' '+y1+'Z';}
+  var abs=[ab(53.2,58.4,47.0),ab(59.3,64.4,47.4),ab(65.3,70.4,47.9)];
+  var low='M53.25 71.3L48.6 71.3Q47.9 71.5 48.4 72.6C49.6 74.9 51.4 77.2 53.25 78.3Z';
+  var mus=[pec,mirror(pec)].concat(abs,abs.map(mirror),[low,mirror(low)]);
+  var defs='<defs><radialGradient id="'+X+'S" cx=".42" cy=".3" r=".78"><stop offset=".45" stop-color="#1c0902" stop-opacity="0"/><stop offset="1" stop-color="#1c0902" stop-opacity=".5"/></radialGradient>'+
+   '<linearGradient id="'+X+'B" gradientUnits="userSpaceOnUse" x1="36" y1="0" x2="72" y2="0"><stop offset="0" stop-color="#120500" stop-opacity=".45"/><stop offset=".2" stop-color="#120500" stop-opacity="0"/><stop offset=".72" stop-color="#120500" stop-opacity="0"/><stop offset="1" stop-color="#120500" stop-opacity=".55"/></linearGradient></defs>';
+  var o='<g clip-path="url(#'+u+'cl)"><rect x="21" y="21" width="66" height="66" fill="url(#'+X+'B)"/></g>';
+  mus.forEach(function(p){o+='<path d="'+p+'" fill="url(#'+X+'S)"/>';});
+  var i=s.lastIndexOf('</g></svg>');s=s.slice(0,i)+o+s.slice(i);
+  return s.replace('<svg viewBox="21 21 66 66">','<svg viewBox="21 21 66 66">'+defs);}
+ var PSVG=(function(){var s=finBP('p2',1.0);
+  s=s.replace(/<rect x="0" y="0" width="108" height="108"[^>]*\/>/,'').replace(/<ellipse cx="54" cy="58"[^>]*\/>/,'');
+  if(V==='H')s=s.replace(/(<path d="M42\.4 32\.8C[^"]*") fill="url\(#\w+?in\)"\/>/,'$1 fill="url(#cav)"/>');
+  s=s.replace('<svg viewBox="21 21 66 66">','<svg viewBox="21 21 66 66"><defs>'+
+   // looking into the shell: the inside of the back catches light under its rim, then falls to dark where the front's neckline shades it
+   '<linearGradient id="cav" gradientUnits="userSpaceOnUse" x1="0" y1="29.6" x2="0" y2="37.2"><stop offset="0" stop-color="#d88a3c"/><stop offset=".28" stop-color="#7a3c12"/><stop offset=".62" stop-color="#2c1205"/><stop offset="1" stop-color="#080200"/></linearGradient>'+
+   // brighter and more vivid, like the painted gold of game armor
+   '<filter id="viv" x="-10%" y="-10%" width="120%" height="120%"><feColorMatrix type="saturate" values="1.4"/><feComponentTransfer><feFuncR type="linear" slope="1.16"/><feFuncG type="linear" slope="1.1"/><feFuncB type="linear" slope=".95"/></feComponentTransfer></filter></defs>');
+  return V==='H'?softRound(s):s;})();
+ // The hollow: a thin metal edge, side walls that wrap back around an empty inside, and the inside of the back plate.
+ var GT=(PSVG.match(/<g (?:filter="[^"]*" )?transform="(translate\(54 54\) scale\([^)]*\) translate\(-54 -55\))"/)||[])[1]||'';
+ var SIL=(PSVG.match(/<path d="([^"]+)" fill="url\(#\w+?bt\)"/)||[])[1]||'';
+ var NW=12,WD=7,DEEP=36,COLL='M42.4 32.8C45 28.6 63 28.6 65.6 32.8L65.6 37L42.4 37Z';
+ function hx(a,b,k){var p=function(c,i){return parseInt(c.substr(1+2*i,2),16);};return '#'+[0,1,2].map(function(i){return ('0'+Math.round(lerp(p(a,i),p(b,i),k)).toString(16)).slice(-2);}).join('');}
+ function wall(k){var c=STY==='B'?hx('#6a625a','#141210',k):hx('#80491f','#1e0c05',k);
+  return '<svg width="100%" height="100%" viewBox="21 21 66 66"><defs><clipPath id="hw'+STY+'n"><path clip-rule="evenodd" d="M0 0H108V108H0ZM41.6 20H66.4V40.5H41.6Z"/></clipPath></defs><g transform="'+GT+'"><path clip-path="url(#hw'+STY+'n)" d="'+SIL+'" fill="none" stroke="'+c+'" stroke-width="1.7" stroke-linejoin="round"/></g></svg>';}
+ function inside(){var B=STY==='B',dk=B?'#0f0d0b':'#170803',lt=B?'#8a8078':'#b06a2e',X='hw'+STY;
+  return '<svg width="100%" height="100%" viewBox="21 21 66 66"><defs><clipPath id="'+X+'k"><path d="'+SIL+'"/><path d="'+COLL+'"/></clipPath>'+
+   '<linearGradient id="'+X+'i" gradientUnits="userSpaceOnUse" x1="0" y1="29.5" x2="0" y2="40"><stop offset="0" stop-color="'+lt+'"/><stop offset=".45" stop-color="'+(B?'#3a3530':'#4a250e')+'"/><stop offset="1" stop-color="'+dk+'"/></linearGradient>'+
+   '<linearGradient id="'+X+'r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe4ad"/><stop offset=".5" stop-color="#d0924c"/><stop offset="1" stop-color="#8a4f20"/></linearGradient></defs>'+
+   '<g transform="'+GT+'"'+(B?' style="filter:saturate(.3)"':'')+'><path d="'+SIL+'" fill="'+dk+'"/>'+
+   '<g clip-path="url(#'+X+'k)"><path d="'+SIL+'" fill="none" stroke="'+lt+'" stroke-width="3.2" opacity=".4"/><path d="'+COLL+'" fill="url(#'+X+'i)"/></g>'+
+   '<path d="'+SIL+'" fill="none" stroke="#140803" stroke-width="2.6" stroke-linejoin="round"/><path d="'+SIL+'" fill="none" stroke="url(#'+X+'r)" stroke-width="1.5" stroke-linejoin="round"/>'+
+   '<path d="'+COLL.replace(/L65\.6 37L42\.4 37Z/,'')+'" fill="none" stroke="#140803" stroke-width="2.8" stroke-linecap="round"/>'+
+   '<path d="M42.8 32.6C45.4 29.2 62.6 29.2 65.2 32.6" fill="none" stroke="url(#'+X+'r)" stroke-width="2" stroke-linecap="round"/></g></svg>';}
+ function plate(){return PSVG.replace('<svg ','<svg width="100%" height="100%" ');}
+ var MASK='url("data:image/svg+xml,'+encodeURIComponent(PSVG.indexOf('xmlns')<0?PSVG.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '):PSVG)+'")';
+ var S=[900,1400,1900],FLIP=2150,DUR=3900,TILT=64,ED=10;
+ // The flat plate's box on the anvil, and the camera, as CSS has them; P() puts a point of that plane on screen.
+ var BW=178,BX=61,BB=414,PD=800,PO={x:150,y:300};
+ var CT=Math.cos(TILT*Math.PI/180),ST=Math.sin(TILT*Math.PI/180);
+ function P(u,v,lift){var X=BX+u*BW,Yr=(v-1)*BW,yy=Yr*CT,z=Yr*ST,s=PD/(PD-z);return {x:PO.x+(X-PO.x)*s,y:PO.y+(BB+yy-PO.y)*s-(lift||0)};}
+ // The breastplate's outline as a distance from its middle at N angles, read off the drawing itself.
+ var N=72,CU=.5,CV=.54,RP=null,READY;
+ READY=new Promise(function(res){var im=new Image();im.onload=function(){try{
+   var Z=216,cv=document.createElement('canvas');cv.width=cv.height=Z;var x=cv.getContext('2d');x.drawImage(im,0,0,Z,Z);
+   var px=x.getImageData(0,0,Z,Z).data,r=[];
+   for(var i=0;i<N;i++){var a=i/N*Math.PI*2,last=.05;for(var d=0;d<.75;d+=.004){var u=CU+Math.cos(a)*d,v=CV+Math.sin(a)*d;
+     if(u<0||v<0||u>=1||v>=1)break;if(px[(Math.floor(v*Z)*Z+Math.floor(u*Z))*4+3]>60)last=d;}r.push(last);}
+   // the radial hull jumps where a ray grazes a shoulder; soften it with its neighbours
+   RP=r.map(function(v,i){var a=r[(i+N-1)%N],b=r[(i+1)%N];return (a+2*v+b)/4;});}catch(e){}res();};
+  im.onerror=function(){res();};im.src='data:image/svg+xml,'+encodeURIComponent(PSVG.indexOf('xmlns')<0?PSVG.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '):PSVG);});
+ function rPlate(i){if(RP)return RP[i];var a=i/N*Math.PI*2;return .42/Math.sqrt(Math.pow(Math.cos(a)/1,2)+Math.pow(Math.sin(a)/1.05,2));}
+ function rRect(a,A,B){var c=Math.abs(Math.cos(a)),s=Math.abs(Math.sin(a)),p=7;return Math.pow(Math.pow(c/A,p)+Math.pow(s/B,p),-1/p);}
+ // stages between blows: half width, half depth (plate units), thickness (px), how far it has become the breastplate, how much the sides lean in
+ var STG=[{a:.27,b:.19,fh:34,m:0,tp:.8,dt:0},{a:.41,b:.35,fh:12,m:.08,tp:.95,dt:0},{a:.46,b:.42,fh:9,m:1,tp:.98,dt:0},{a:.46,b:.42,fh:8,m:1,tp:1,dt:1}];
+ function stage(t){var n=0;S.forEach(function(s){if(t>=s)n++;});if(n===0)return STG[0];
+  var A=STG[n-1],B=STG[n],p=eo(seg(t,S[n-1],S[n-1]+80)),sq=Math.sin(seg(t,S[n-1],S[n-1]+170)*Math.PI)*.07,o={};
+  for(var k in A)o[k]=lerp(A[k],B[k],p);o.a*=1+sq;o.b*=1+sq*.6;o.fh*=1-sq*1.5;return o;}
+ function outline(g,lift,sc){var pts=[];for(var i=0;i<N;i++){var a=i/N*Math.PI*2,rr=lerp(rRect(a,g.a,g.b),rPlate(i)*(g.a/.46),g.m)*sc;
+   pts.push(P(CU+Math.cos(a)*rr,CV+Math.sin(a)*rr,lift));}return pts;}
+ function path(c,pts){c.beginPath();pts.forEach(function(p,i){if(i)c.lineTo(p.x,p.y);else c.moveTo(p.x,p.y);});c.closePath();}
+ // metal colour by heat: dark, cherry, orange, yellow, white
+ var HC5=[[70,40,30],[190,60,25],[255,120,40],[255,190,90],[255,246,220]];
+ function hcol(h,a,dk){h=clamp(h)*4;var i=Math.min(3,Math.floor(h)),f=h-i,A=HC5[i],B=HC5[i+1],m=dk||1;
+  return 'rgba('+Math.round(lerp(A[0],B[0],f)*m)+','+Math.round(lerp(A[1],B[1],f)*m)+','+Math.round(lerp(A[2],B[2],f)*m)+','+a+')';}
+ // The metal before it is the breastplate: a solid, its sides drawn as layers rising to the top face.
+ function metal(c,g,h,al){if(al<=0)return;c.save();c.globalAlpha=al;
+  var steps=Math.max(2,Math.round(g.fh));
+  for(var i=0;i<=steps;i++){var k=i/steps,pts=outline(g,g.fh*k,lerp(1,g.tp,k));path(c,pts);
+   c.fillStyle=hcol(h*lerp(.62,.8,k),1,lerp(.55,.78,k));c.fill();}
+  // a lit lip along the top edge of the sides
+  var top=outline(g,g.fh,g.tp);path(c,top);
+  var y0=Math.min.apply(null,top.map(function(p){return p.y;})),y1=Math.max.apply(null,top.map(function(p){return p.y;}));
+  var tg=c.createLinearGradient(0,y0,0,y1);tg.addColorStop(0,hcol(h*.86,1));tg.addColorStop(.6,hcol(h,1));tg.addColorStop(1,hcol(Math.min(1,h*1.06),1));
+  c.fillStyle=tg;c.fill();
+  c.save();c.clip();
+  // the face is not a sheet of paper: a soft hollow in the middle and hammer marks
+  var mid=P(CU,CV,g.fh);c.save();c.translate(mid.x,mid.y);c.scale(1,.28);
+  var hg=c.createRadialGradient(0,0,0,0,0,90*g.a/.46+20);hg.addColorStop(0,'rgba(255,255,240,.16)');hg.addColorStop(1,'rgba(60,20,0,.18)');c.fillStyle=hg;c.beginPath();c.arc(0,0,140,0,7);c.fill();c.restore();
+  var nM=Math.round(lerp(0,5,clamp(g.m*1.2)));
+  for(var j=0;j<nM;j++){var q=P(CU+(rnd(j+500)-.5)*g.a*1.4,CV+(rnd(j+510)-.5)*g.b*1.4,g.fh);c.strokeStyle='rgba(80,30,5,.14)';c.lineWidth=.8;c.beginPath();c.ellipse(q.x,q.y,4+3*rnd(j+520),1.3,0,0,7);c.stroke();}
+  // the breastplate's own lines come up out of the metal: the middle line and the chest
+  var dm=g.dt;
+  if(dm>0){c.strokeStyle='rgba(90,30,0,'+(.55*dm)+')';c.lineWidth=1.4;
+   var a1=P(.5,.32,g.fh),a2=P(.5,.92,g.fh);c.beginPath();c.moveTo(a1.x,a1.y);c.lineTo(a2.x,a2.y);c.stroke();
+   [[.22,.5],[.78,.5]].forEach(function(e){var s0=P(e[0],.36,g.fh),s1=P(lerp(e[0],.5,.55),.52,g.fh),s2=P(.5,.47,g.fh);c.beginPath();c.moveTo(s0.x,s0.y);c.quadraticCurveTo(s1.x,s1.y,s2.x,s2.y);c.stroke();});
+   for(var r=0;r<3;r++){var yv=.6+r*.1,l=P(.4,yv,g.fh),rr2=P(.6,yv,g.fh);c.globalAlpha=al*.7;c.beginPath();c.moveTo(l.x,l.y);c.lineTo(rr2.x,rr2.y);c.stroke();}
+   c.globalAlpha=al;}
+  c.restore();
+  c.strokeStyle=hcol(Math.min(1,h*1.1),.9);c.lineWidth=1.2;path(c,top);c.stroke();
+  // a cast skin on the unworked brick: a few fine streaks, gone once it is hammered
+  if(g.m<.3){var sk=1-g.m/.3;c.save();path(c,top);c.clip();for(var i2=0;i2<7;i2++){var q2=P(CU+(rnd(i2+70)-.5)*g.a*1.4,CV+(rnd(i2+80)-.5)*g.b*1.5,g.fh);c.strokeStyle='rgba(120,40,5,'+(.28*sk)+')';c.lineWidth=1;c.beginPath();c.moveTo(q2.x-8-8*rnd(i2+95),q2.y);c.lineTo(q2.x+8+8*rnd(i2+96),q2.y+.5);c.stroke();}c.restore();}
+  c.restore();}
+ // what the hammer lands on
+ function topAt(t){var g=stage(t);return P(CU,CV,g.fh).y;}
+ var HL=170,HD=172*Math.PI/180;
+ function hand(hc){var ca=Math.cos(HD),sa=Math.sin(HD),fx=34*sa,fy=-34*ca;return {x:hc.x-fx-HL*ca,y:hc.y-fy-HL*sa};}
+ function build(host,kind){
+  var ed='<div class="hb" style="position:absolute;inset:0;display:none">'+inside()+'</div>';
+  for(var k=NW;k>=1;k--)ed+='<div class="wl" data-k="'+(k/NW)+'" style="position:absolute;inset:0">'+wall(k/NW)+'</div>';
+  for(var k=2;k>=1;k--)ed+='<div class="ed" style="position:absolute;inset:0;transform:translateZ(-'+(k*.6)+'px)">'+plate()+'</div>';
+  host.innerHTML='<div class="sp4" style="position:relative;width:300px;height:560px;overflow:hidden;border-radius:28px;background:#0a0605;margin:0 auto">'+
+   '<div class="hearth" style="position:absolute;left:-60px;right:-60px;bottom:-140px;height:420px;background:radial-gradient(closest-side,rgba(255,106,26,.55),rgba(160,50,10,.25) 55%,transparent);opacity:0"></div>'+
+   '<div class="shake" style="position:absolute;inset:0;perspective:'+PD+'px;perspective-origin:'+PO.x+'px '+PO.y+'px">'+
+    '<canvas class="cb" width="600" height="1120" style="position:absolute;inset:0;width:300px;height:560px"></canvas>'+
+    '<div class="plw" style="position:absolute;opacity:0;transform-origin:50% 100%;transform-style:preserve-3d">'+ed+
+     '<div class="p0" style="position:absolute;inset:0;transform:translateZ(.2px)">'+plate()+'</div>'+
+     '<div class="p1" style="position:absolute;inset:0;transform:translateZ(.4px);filter:sepia(1) saturate(7) hue-rotate(-14deg) brightness(1.15) drop-shadow(0 0 14px #ff6a1a)">'+plate()+'</div>'+
+     '<div class="p2" style="position:absolute;inset:0;transform:translateZ(.6px);filter:sepia(1) saturate(3) hue-rotate(-18deg) brightness(2.1) drop-shadow(0 0 20px #ffb347)">'+plate()+'</div>'+
+     '<div class="shn" style="position:absolute;inset:0;transform:translateZ(.8px);opacity:0;-webkit-mask-image:'+MASK+';mask-image:'+MASK+';-webkit-mask-size:100% 100%;mask-size:100% 100%;background:linear-gradient(110deg,transparent 44%,rgba(255,244,222,.6) 50%,transparent 56%);background-size:300% 100%"></div>'+
+    '</div>'+
+    '<canvas class="cf" width="600" height="1120" style="position:absolute;inset:0;width:300px;height:560px;pointer-events:none"></canvas>'+
+   '</div>'+
+   '<div class="word" style="position:absolute;left:0;right:0;top:372px;text-align:center;font-family:Marcellus,Georgia,serif;font-size:40px;letter-spacing:.28em;padding-left:.28em;color:#fff6e6;opacity:0">FORGE</div>'+
+   '<div class="tag" style="position:absolute;left:0;right:0;top:428px;text-align:center;font-family:\'Share Tech Mono\',monospace;font-size:12px;letter-spacing:.08em;color:#e0c8ae;opacity:0">The metal keeps what you give it</div>'+
+   '</div>';
+  var r=host.firstChild,q=function(s){return r.querySelector(s);};
+  return {r:r,q:q,b:q('.cb').getContext('2d'),c:q('.cf').getContext('2d'),ed:[].slice.call(r.querySelectorAll('.ed')),wl:[].slice.call(r.querySelectorAll('.wl')),hb:r.querySelector('.hb'),kind:kind};
+ }
+ function heat(d,h){d.q('.p2').style.opacity=clamp((h-.6)/.4);d.q('.p1').style.opacity=clamp(h/.6);
+  // the plate's thickness: dark bronze cold, glowing when hot, a touch darker toward the back
+  d.ed.forEach(function(e,i){var k=i/(d.ed.length-1);e.style.filter='brightness('+lerp(.34,.95,h)*lerp(.8,1,k)+') sepia('+h+') saturate('+lerp(1,5,h)+')';});
+  var hf='brightness('+lerp(1,1.6,h)+') sepia('+h+') saturate('+lerp(1,4,h)+')';d.wl.forEach(function(e){e.style.filter=hf;});d.hb.style.filter=hf;}
+ function glow(c,X,Y,r,a,col,sy){if(a<=0||r<=0)return;c.save();c.translate(X,Y);c.scale(1,sy||1);var g=c.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,'rgba('+col+','+a+')');g.addColorStop(1,'rgba('+col+',0)');c.fillStyle=g;c.beginPath();c.arc(0,0,r,0,7);c.fill();c.restore();}
+ // A London pattern anvil on a stump, seen from a little above: the face is a shallow trapezoid.
+ function anvil(c,a,g){if(a<=0)return;c.save();c.globalAlpha=a;
+  var wg=c.createLinearGradient(68,0,232,0);wg.addColorStop(0,'#24160d');wg.addColorStop(.5,'#4a2f1c');wg.addColorStop(1,'#1e120b');
+  c.fillStyle=wg;c.fillRect(70,488,160,80);
+  c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1;for(var i=0;i<5;i++){var gx=84+i*32+rnd(i+200)*8;c.beginPath();c.moveTo(gx,494);c.lineTo(gx+rnd(i+210)*6-3,560);c.stroke();}
+  c.fillStyle='#5a3a22';c.beginPath();c.ellipse(150,488,80,6,0,0,7);c.fill();
+  c.beginPath();c.moveTo(100,462);c.lineTo(200,462);c.lineTo(238,484);c.quadraticCurveTo(240,490,232,490);c.lineTo(68,490);c.quadraticCurveTo(60,490,62,484);c.closePath();
+  var bg=c.createLinearGradient(0,462,0,490);bg.addColorStop(0,'#2e2a2b');bg.addColorStop(1,'#191617');c.fillStyle=bg;c.fill();
+  c.beginPath();c.moveTo(66,432);c.lineTo(234,432);c.quadraticCurveTo(200,446,200,464);c.lineTo(100,464);c.quadraticCurveTo(100,446,66,432);c.closePath();
+  var ws=c.createLinearGradient(66,0,234,0);ws.addColorStop(0,'#1c1a1b');ws.addColorStop(.45,'#3c3839');ws.addColorStop(1,'#151314');c.fillStyle=ws;c.fill();
+  c.beginPath();c.moveTo(42,416);c.quadraticCurveTo(16,404,2,376);c.quadraticCurveTo(18,424,42,434);c.closePath();c.fillStyle='#1d1a1b';c.fill();
+  c.beginPath();c.moveTo(60,334);c.quadraticCurveTo(22,350,2,376);c.quadraticCurveTo(16,404,42,416);c.closePath();
+  var hg=c.createLinearGradient(0,334,0,416);hg.addColorStop(0,'#3a3638');hg.addColorStop(.5,'#6c6764');hg.addColorStop(1,'#2a2729');c.fillStyle=hg;c.fill();
+  c.beginPath();c.moveTo(40,416);c.lineTo(260,416);c.lineTo(260,428);c.quadraticCurveTo(260,433,254,433);c.lineTo(46,433);c.quadraticCurveTo(40,433,40,428);c.closePath();
+  var fb=c.createLinearGradient(0,416,0,433);fb.addColorStop(0,'#46413f');fb.addColorStop(1,'#1f1d1e');c.fillStyle=fb;c.fill();
+  c.beginPath();c.moveTo(60,334);c.lineTo(240,334);c.lineTo(260,416);c.lineTo(40,416);c.closePath();
+  var ft=c.createLinearGradient(0,334,0,416);ft.addColorStop(0,'#2a2729');ft.addColorStop(1,'#4a4547');c.fillStyle=ft;c.fill();
+  c.save();c.clip();
+  c.strokeStyle='rgba(240,232,224,.35)';c.lineWidth=1.4;c.beginPath();c.moveTo(42,415);c.lineTo(258,415);c.stroke();
+  c.fillStyle='#0a0808';c.beginPath();c.moveTo(222,340);c.lineTo(233,340);c.lineTo(235,348);c.lineTo(223,348);c.closePath();c.fill();
+  c.beginPath();c.ellipse(209,345,3.4,2.2,0,0,7);c.fill();
+  if(g>0){var hw=c.createRadialGradient(150,378,10,150,378,140);hw.addColorStop(0,'rgba(255,150,60,'+(.55*g)+')');hw.addColorStop(1,'rgba(255,120,30,0)');c.fillStyle=hw;c.fillRect(0,330,300,90);}
+  c.restore();
+  if(g>0){c.fillStyle='rgba(255,140,50,'+(.3*g)+')';c.fillRect(40,416,220,2);}
+  c.restore();}
+ function sparks(c,t,ts,X,Y,n,seed){
+  var dt=t-ts;if(dt<0||dt>700)return;
+  for(var i=0;i<n;i++){var a=-Math.PI*(.06+.88*rnd(seed+i)),v=.18+.34*rnd(seed+i+50),life=380+300*rnd(seed+i+90);if(dt>life)continue;
+   var k=dt/life,x=X+Math.cos(a)*v*dt,y=Y+Math.sin(a)*v*dt+.0007*dt*dt,al=1-k;
+   c.strokeStyle='rgba(255,'+Math.round(200-80*k)+','+Math.round(120-90*k)+','+al+')';c.lineWidth=2*(1-k*.6);
+   c.beginPath();c.moveTo(x,y);c.lineTo(x-Math.cos(a)*v*20,y-Math.sin(a)*v*20-.0014*dt*20);c.stroke();}
+ }
+ function ring(c,t,ts,y){var dt=t-ts;if(dt<0||dt>320)return;var k=dt/320,rx=14+k*100;
+  c.save();c.strokeStyle=hcol(1,(1-k)*.6);c.lineWidth=.6+2.4*(1-k);c.beginPath();c.ellipse(150,y,rx,rx*.2,0,0,7);c.stroke();c.restore();}
+ // The forging hammer from Forge it for me: a hickory handle, tapered, through a chamfered steel head.
+ function hammer(c,px,py,ang,g,al){if(al<=0)return;
+  var ca=Math.cos(ang),sa=Math.sin(ang),ex=px+HL*ca,ey=py+HL*sa,nx=-sa,ny=ca,bx=px-140*ca,by=py-140*sa;
+  c.save();c.globalAlpha=al;
+  c.beginPath();c.moveTo(bx+nx*5.6,by+ny*5.6);c.lineTo(ex+nx*3.4,ey+ny*3.4);c.lineTo(ex-nx*3.4,ey-ny*3.4);c.lineTo(bx-nx*5.6,by-ny*5.6);c.closePath();
+  var hw=c.createLinearGradient(ex+nx*4,ey+ny*4,ex-nx*4,ey-ny*4);hw.addColorStop(0,'#4a2e1a');hw.addColorStop(.42,'#b8834f');hw.addColorStop(1,'#573620');c.fillStyle=hw;c.fill();
+  c.strokeStyle='rgba(70,36,14,.55)';c.lineWidth=.8;c.beginPath();c.moveTo(bx+nx*1.5,by+ny*1.5);c.lineTo(ex+nx*.8,ey+ny*.8);c.stroke();
+  c.translate(ex,ey);c.rotate(ang);
+  c.fillStyle='#8a5c36';c.fillRect(14,-3,4,6);
+  var sg=c.createLinearGradient(-17,0,17,0);sg.addColorStop(0,'#202227');sg.addColorStop(.28,'#8e949d');sg.addColorStop(.42,'#c3c8cf');sg.addColorStop(.6,'#5d626a');sg.addColorStop(1,'#1a1c20');
+  c.beginPath();c.moveTo(-15,-34);c.lineTo(15,-34);c.lineTo(17,-30);c.lineTo(17,-25);c.lineTo(14,-22);c.lineTo(14,22);c.lineTo(16,25);c.lineTo(16,29);c.lineTo(13,32);c.lineTo(-13,32);c.lineTo(-16,29);c.lineTo(-16,25);c.lineTo(-14,22);c.lineTo(-14,-22);c.lineTo(-17,-25);c.lineTo(-17,-30);c.closePath();
+  c.fillStyle=sg;c.fill();c.strokeStyle='rgba(255,255,255,.2)';c.lineWidth=1;c.stroke();
+  c.strokeStyle='rgba(0,0,0,.45)';c.beginPath();c.moveTo(-14,-22);c.lineTo(14,-22);c.moveTo(-14,22);c.lineTo(14,22);c.stroke();
+  c.fillStyle='#14161a';c.fillRect(-14,-3.5,3,7);
+  c.fillStyle='rgba(255,150,60,'+(.2+.65*g)+')';c.fillRect(-15,-34,30,2.6);
+  c.restore();}
+ function lift(t){
+  if(t<S[0]-150)return {L:lerp(1.3,.95,eo(seg(t,350,750))),dn:0};
+  for(var i=0;i<3;i++){
+   if(t>=S[i]-150&&t<S[i]){var k=seg(t,S[i]-150,S[i]);return {L:.95*(1-k*k),dn:k};}
+   var nx=i<2?S[i+1]-150:1e9;
+   if(t>=S[i]&&t<nx)return {L:(i<2?.95:1.45)*eo(seg(t,S[i]+25,S[i]+(i<2?300:420))),dn:0};
+  }
+  return {L:.95,dn:0};}
+ function showHam(){return true;}
+ function draw(d,t){
+  var b=d.b,c=d.c;
+  b.setTransform(2,0,0,2,0,0);b.clearRect(0,0,300,560);c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,300,560);
+  d.q('.hearth').style.opacity=.9*seg(t,0,600);
+  // heat: bright orange yellow to start (white would wash out its faces), a step cooler each blow
+  var h=.86;S.forEach(function(s){h-=.17*eo(seg(t,s,s+260));});
+  var flip=seg(t,FLIP,FLIP+460),rise=eio(seg(t,FLIP+140,FLIP+820)),hp=h*(1-eio(seg(t,FLIP,FLIP+950)));
+  var anvA=seg(t,0,400)*(1-seg(t,FLIP+320,FLIP+780));
+  anvil(b,anvA,Math.max(0,h)*seg(t,0,400)*(1-flip));
+  // the plate: flat on the face, then a flip with a quarter turn, then it rises to the icon
+  var plw=d.q('.plw'),pa=seg(t,S[2]-20,S[2]+110);
+  var th=TILT*(1-back(flip)),ry=0;
+  var w=lerp(BW,170,rise),x=lerp(BX,65,rise),bot=lerp(BB,320,rise);
+  plw.style.left=x+'px';plw.style.top=(bot-w)+'px';plw.style.width=plw.style.height=w+'px';plw.style.opacity=pa;
+  var dd=eio(seg(t,S[2]-60,FLIP+420)),dz=WD*dd,lay=clamp(1-back(flip)),bz=DEEP*eio(seg(t,FLIP+80,FLIP+700));
+  d.wl.forEach(function(e){var k=+e.dataset.k;e.style.transform='translateZ(-'+(k*dz)+'px) scale('+lerp(1,.97,k*dd)+',1)';});
+  d.hb.style.transform='translateZ(-'+bz+'px)';d.hb.style.opacity=seg(t,FLIP+80,FLIP+300);
+  plw.style.transform='rotateX('+th+'deg) rotateY('+ry+'deg) translateZ('+(dz*lay)+'px)';
+  heat(d,hp);
+  var sw=seg(t,FLIP+250,FLIP+1100),shn=d.q('.shn');shn.style.opacity=Math.sin(sw*Math.PI);shn.style.backgroundPosition=lerp(100,0,sw)+'% 0';
+  // the metal before it is the breastplate
+  var g=stage(t);metal(c,g,h,(1-seg(t,S[2]+10,S[2]+150))*seg(t,0,350));
+  var hcY=topAt(t),hc={x:152,y:hcY+2};
+  c.globalCompositeOperation='lighter';
+  glow(c,150,378,120,.4*Math.max(0,h)*anvA,'255,110,30',.45);
+  glow(c,150,235,120,.35*hp*rise,'255,110,30');
+  var sh=0;
+  S.forEach(function(s,i){var dt=t-s;if(dt>=0&&dt<90)sh=(i%2?-1:1)*2.6*(1-dt/90);
+   sparks(c,t,s,hc.x,hc.y,26,i*100+3);ring(c,t,s,P(CU,CV,0).y);
+   var fk=seg(t,s,s+(i===2?240:170));if(t>=s)glow(c,hc.x,hc.y+4,(i===2?100:56)*(1-fk*.4),(i===2?.55:.45)*(1-fk),'255,236,200');});
+  c.globalCompositeOperation='source-over';
+  if(showHam()){var lf=lift(t),ang=HD+lf.L,ha=seg(t,350,650)*(1-seg(t,S[2]+250,S[2]+520)),HP=hand(hc);
+   if(ha>0){
+    if(lf.dn>.25)for(var gk=3;gk>=1;gk--)hammer(c,HP.x,HP.y,ang+gk*.09,0,ha*.18/gk);
+    if(lf.dn>.2){var sa=.3*ha*lf.dn,shg=c.createRadialGradient(hc.x,hc.y+2,0,hc.x,hc.y+2,26);shg.addColorStop(0,'rgba(30,8,0,'+sa+')');shg.addColorStop(1,'rgba(30,8,0,0)');c.fillStyle=shg;c.beginPath();c.ellipse(hc.x,hc.y+2,26,7,0,0,7);c.fill();}
+    hammer(c,HP.x,HP.y,ang,Math.max(lf.dn,1-lf.L)*Math.max(0,h),ha);}}
+  var ws=FLIP+780;
+  d.q('.word').style.opacity=seg(t,ws,ws+400);d.q('.word').style.transform='translateY('+(8*(1-eo(seg(t,ws,ws+400))))+'px)';
+  d.q('.tag').style.opacity=seg(t,ws+300,ws+700);
+  d.q('.shake').style.transform='translate('+sh+'px,'+(-Math.abs(sh)*.4)+'px)';
+ }
+ return {draw:draw,build:build,ready:READY,S:S};
+})();
+
+
+// The runner. Film time drives everything; the three blows each sound once, and the last one is
+// the launch's 'struck', which is what dismissSplash has always waited on.
+var REST=3650,HOLD=4000;
+var sp=document.getElementById('splash');
+if(!sp||!SPLASH_ON||!document.documentElement.classList.contains('forge'))return;
+sp.classList.add('film');
+var host=document.createElement('div');host.className='spf';sp.appendChild(host);
+var d=F.build(host,'app'),r=d.r;
+r.style.borderRadius='0';r.style.overflow='visible';r.style.background='transparent';r.style.margin='0';
+// Fit by height, but let up to 18 of the stage's 300 units go off each side on a narrow phone: the
+// horn's tip and the hammer's handle can leave the screen, the plate and the word never do. The stage
+// stands on the bottom edge so the stump runs off it instead of ending in mid air.
+function fit(){var W=window.innerWidth||360,H=sp.offsetHeight||window.innerHeight||640;
+ host.style.transform='translateX(-50%) scale('+Math.min(H/560,W/264).toFixed(4)+')';}
+fit();window.addEventListener('resize',fit);
+// the line under the word is the launch's one tagline, the same one the home screen keeps
+var tg=d.q('.tag'),old=document.getElementById('lxTag');if(old)old.removeAttribute('id');
+tg.id='lxTag';tg.textContent='';tg.style.padding='0 22px';tg.style.lineHeight='1.5';
+var off=document.documentElement.classList.contains('mo-off');
+var started=false,t0=0,blown=0;
+function strike(){if(sp.classList.contains('struck'))return;sp.__struckAt=Date.now();sp.classList.add('struck');}
+function frame(now){
+ if(splashGone||sp.classList.contains('out'))return;
+ var t=now-t0;
+ while(blown<3&&t>=F.S[blown]){if(t-F.S[blown]<160){try{splashBlow();}catch(e){}}blown++;if(blown===3)strike();}
+ F.draw(d,Math.min(t,REST));
+ if(t<REST)requestAnimationFrame(frame);
+}
+function go(){if(started)return;started=true;
+ if(off||!window.requestAnimationFrame){F.draw(d,REST);strike();sp.__filmEnd=Date.now()+900;return;}
+ t0=performance.now();sp.__filmEnd=Date.now()+HOLD;requestAnimationFrame(frame);
+ setTimeout(strike,HOLD);}
+F.ready.then(go);setTimeout(go,700);
+})();
 (function(){
   var L=document.getElementById('lxLogo');
   if(L)L.innerHTML=logoSvgParts('lx-mark',104);
@@ -11946,7 +12433,7 @@ function logoSvgParts(cls,size){
   // the light by exactly as much as it delayed the hammer.
   var sp=document.getElementById('splash');
   var hm=L&&L.querySelector('.lx-hammer');
-  if(!sp)return;
+  if(!sp||sp.classList.contains('film'))return;    // the forge runs the anvil film instead (v5.368)
   function strike(){
     if(!sp||sp.classList.contains('struck'))return;
     sp.__struckAt=Date.now();sp.classList.add('struck');
@@ -24840,7 +25327,9 @@ function sbEnd(){
   // day-coalescing means opening the app twice is still one entry.
   setTimeout(function(){try{vaultPut();}catch(e){}},4000);
   // A first run is asked how it wants to start. Everyone else is already where they belong.
-  setTimeout(function(){if(STARTPEND)offerStart();},1600);
+  // It waits for the launch to finish (v5.368): the anvil film runs about four seconds, and the
+  // welcome used to land on top of it after its second blow.
+  setTimeout(function wait(){if(!STARTPEND)return;if(!splashGone){setTimeout(wait,150);return;}offerStart();},1600);
   // And, if the week is finished, the offer to run it again. After the tour offer, and it stands
   // down if that one is up: two questions on one launch is one too many.
   setTimeout(function(){autoRun(offerReopen);},2400);
