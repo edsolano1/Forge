@@ -3276,6 +3276,19 @@ html.light .sp-mark .cut,body.light .sp-mark .cut{fill:#e9eef5;}
 :root.mo-off .lx-in{transition:opacity .28s ease;}
 :root.mo-off #splash.out .lx-in{transform:none;}
 @media(max-width:360px){.lx-word{font-size:27px;}}
+/* v5.370: Pump Day earned, the lock melts (owner picked A of three, 9 Dec). The three kinds sit under the
+   question; the one just earned fills its last notch, its padlock heats white and melts off, and its lifter
+   starts moving. */
+.pm-tiles{display:flex;gap:8px;justify-content:center;margin:4px 0 16px;}
+.pm-tile{position:relative;flex:1;max-width:92px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px 8px;border:1px solid #4a2c1c;border-radius:12px;background:#1a100a;overflow:hidden;}
+.pm-tile canvas{width:64px;height:64px;display:block;}
+.pm-tile b{font-family:'Marcellus',serif;font-weight:400;font-size:13px;color:var(--txt);white-space:nowrap;}
+.pm-tile .pm-bar{display:block;width:56px;height:5px;border-radius:3px;background:#2e1c12;overflow:hidden;}
+.pm-tile .pm-bar u{display:block;height:100%;background:#8a6a52;border-radius:3px;}
+.pm-tile.open .pm-bar u{background:#ff8a1f;}
+.pm-tile s{text-decoration:none;font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--txt3);}
+.pm-tile.lk canvas,.pm-tile.lk b{filter:grayscale(1);opacity:.42;}
+.pm-tile svg.pm-lock{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;}
 /* v5.368: the forge launch is the anvil film. It brings its own word, line and hearth glow. */
 #splash.film .lx-in,#splash.film .lx-flash{display:none;}
 #splash.film::after{display:none;}
@@ -8778,7 +8791,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.369';
+var APPV='v5.370';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -11861,10 +11874,13 @@ var OU_EYE={x:'55.37',y:'16.12',r:'1.5'};
 // (53.5,53) as the old anvil, so anvilAt and every caller are untouched. It is shorter than
 // the old one (y 32-74 instead of 26-80): a flat top slab with bevelled ends, a waist that
 // curves in and a foot that flares back out. The full mark with the hammer lives in LOGO.
-var ANVIL='M10 32.4L97 32.4L90.9 39.2L87.4 42L72.4 42C68.9 45.5 66.3 49.9 65.4 53.4C64.7 57 66.3 60.5 71.5 64L77.7 68.4L77.7 73.7L28.9 73.7L28.9 68.4L35.1 64C40.3 60.5 41.9 57 41.2 53.4C40.3 49.9 37.7 45.5 34.2 42L19.2 42L15.3 39.2Z';
+// v5.369 (owner picked the new outline, 9 Dec): a tapered horn on the left with a small step down to it
+// from the face, a heel, a waist that curves in and feet that flare. Same box (x 10-97, y 32.4-73.7) as
+// the v5.102 mark, so anvilAt and every caller are untouched. The launch film's anvil is built from it.
+var ANVIL='M40 32.4L97 32.4L97 40.6Q97 42.6 95 42.6L80 43Q72.5 45.8 72 54Q72.5 62.5 86 66L89 68L89 73.7L20 73.7L20 68L23 66Q36.5 62.5 37 54Q36.5 47.5 32.5 44.8Q19 43.6 12.6 39.2Q10.6 37.9 11.6 36.6Q21 34.8 33 35L40 35Z';
 // The same anvil at the size it was traced (a 1240 box), for the full mark below and for the
 // small theme glyphs that scale it themselves.
-var ANVIL_RAW='M130 590H1120L1050 668L1010 700H840C800 740 770 790 760 830C752 870 770 910 830 950L900 1000V1060H345V1000L415 950C475 910 493 870 485 830C475 790 445 740 405 700H235L190 668Z';
+var ANVIL_RAW='M471 590L1120 590L1120 683Q1120 706 1097 706L927 711Q841 743 835 836Q841 933 995 972L1029 995L1029 1060L244 1060L244 995L278 972Q432 933 437 836Q432 762 386 731Q232 717 160 667Q137 653 148 638Q255 617 392 620L471 620Z';
 // ============================================================
 // THE LOGO - one definition, one place
 // ============================================================
@@ -13179,8 +13195,8 @@ var CHAIN='<svg class="sslink" viewBox="0 0 20 20"><path d="M8.4 11.6a3.4 3.4 0 
 // Anything else a person can work out by looking at it, and they do.
 var HINTS={
   log:   'Tap the anvil to log a set.',
-  grip:  'Hold the lines on a workout, then drag it to another day.',
-  exhold:'Hold an exercise to change its sets or rest.'
+  grip:  'Hold the three lines on a workout and drag it to another day.',
+  exhold:'Press and hold an exercise\'s name to change its sets or rest.'
 };
 function hintsOff(){try{return localStorage.getItem('arc_hints')==='0';}catch(e){return false;}}
 function hintBook(){try{return JSON.parse(localStorage.getItem('arc_hintseen')||'{}')||{};}catch(e){return {};}}
@@ -20100,6 +20116,7 @@ function askMore(){
   if(b)b.hidden=true;
 }
 function askNow(msg,onYes,title,yesLabel,onNo,alt,noLabel,info,crest,danger){
+  var pmx=document.getElementById('askPump');if(pmx)pmx.parentNode.removeChild(pmx);   // the Pump Day tiles belong to that one question (v5.370)
   ASKCUR=String(title)+' '+String(msg);   // what is on screen, so a repeat of it is not queued
   document.getElementById('askTitle').textContent=title||'Are you sure?';
   document.getElementById('askMsg').textContent=msg||'';
@@ -23516,6 +23533,63 @@ function pumpHello(seedOnly){
   askCrest('Unlocked');
   ask('Pump Day, '+names+', is in Saved workouts. It is built from the exercises you have been doing.',
     function(){try{renderHome();savedShow();}catch(e){}},'You earned a Pump Day','SHOW ME',null,null,'LATER');
+  // the melt rides on the question only when it is the one on screen now; a queued one is plain
+  try{if(document.getElementById('askTitle').textContent==='You earned a Pump Day'&&document.getElementById('askOvl').classList.contains('on'))pumpMelt(fresh);}catch(e){}
+}
+// ===== PUMP DAY EARNED: THE LOCK MELTS ===== (v5.370, owner picked A of three, 9 Dec)
+// The question that says a Pump Day was earned carries the three kinds under it. Each kind just
+// earned starts one short, fills its last notch, its padlock heats from iron to white and melts down
+// off the tile, and its lifter starts moving. Kinds still locked stay grey with their bars. Motion
+// Off gets the finished picture. The loop stops the moment the question leaves.
+var PM_NAME={upper:'Upper',lower:'Lower',full:'Full body'};
+function pumpMelt(fresh){
+  var msg=document.getElementById('askMsg'),ov=document.getElementById('askOvl');if(!msg||!ov)return;
+  var old=document.getElementById('askPump');if(old)old.parentNode.removeChild(old);
+  var u=pumpUnlock(),w=PKW(),off=document.documentElement.classList.contains('mo-off');
+  var h='<div class="pm-tiles" id="askPump">';
+  ['upper','lower','full'].forEach(function(k){
+    var o=u[k],fr=fresh.indexOf(k)>=0,have=fr&&!off?o.need-1:o.have;
+    h+='<div class="pm-tile'+(o.open&&!fr?' open':'')+(!o.open||(fr&&!off)?' lk':'')+(fr?' fr':'')+'" data-k="'+k+'">'+
+      '<canvas width="'+w+'" height="'+w+'"></canvas><b>'+PM_NAME[k]+'</b>'+
+      '<i class="pm-bar"><u style="width:'+(100*have/o.need)+'%"></u></i><s>'+have+' of '+o.need+'</s>'+
+      (fr&&!off?'<svg class="pm-lock" viewBox="0 0 86 136"><defs><filter id="pmG'+k+'" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter></defs>'+
+        '<g class="pm-l"><g class="pm-lg" filter="url(#pmG'+k+')" opacity="0"><path d="M31 44V34a12 12 0 0 1 24 0v10" fill="none" stroke-width="7"/><rect x="25" y="43" width="36" height="28" rx="5"/></g>'+
+        '<path class="pm-ls" d="M31 44V34a12 12 0 0 1 24 0v10" fill="none" stroke="#6a6159" stroke-width="6"/><rect class="pm-lb" x="25" y="43" width="36" height="28" rx="5" fill="#6a6159" stroke="#120a06" stroke-width="1.5"/>'+
+        '<circle cx="43" cy="55" r="3.2" fill="#120a06"/><rect x="41.6" y="56" width="2.8" height="7" fill="#120a06"/></g><g class="pm-d"></g></svg>':'')+
+      '</div>';
+  });
+  msg.insertAdjacentHTML('afterend',h+'</div>');
+  var box=document.getElementById('askPump');
+  var tiles=[].slice.call(box.querySelectorAll('.pm-tile'));
+  tiles.forEach(function(t){try{pkShow(t.querySelector('canvas'),pkStill(PKFIG[t.getAttribute('data-k')]));}catch(e){}});
+  var live=function(){return document.body.contains(box)&&ov.classList.contains('on');};
+  var moving=tiles.filter(function(t){return t.classList.contains('open')||(off&&t.classList.contains('fr'));});
+  var melt=off?[]:tiles.filter(function(t){return t.classList.contains('fr');});
+  function cl(v){return v<0?0:v>1?1:v;}function sg(t,a,b){return cl((t-a)/(b-a));}function eo(k){return 1-Math.pow(1-k,3);}
+  function mx(a,b,k){var A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16),r=function(sh){return Math.round(((A>>sh)&255)+(((B>>sh)&255)-((A>>sh)&255))*k);};return 'rgb('+r(16)+','+r(8)+','+r(0)+')';}
+  var drops=[];for(var i=0;i<7;i++)drops.push({x:30+i*4.4+Math.sin(i*7.1)*3,v:.04+.03*((i*37)%10)/10,r:1.6+((i*53)%10)/10*1.4,d:(i*61)%180});
+  var t0=performance.now()+380,raf=0;
+  function frame(now){
+    raf=0;if(!live())return;
+    var t=now-t0;
+    melt.forEach(function(tl){
+      var k=tl.getAttribute('data-k'),o=u[k],f=eo(sg(t,0,500)),bar=tl.querySelector('.pm-bar u');
+      bar.style.width=(100*((o.need-1)+f)/o.need)+'%';if(f>.98){bar.style.background='#ff8a1f';tl.querySelector('s').textContent=o.need+' of '+o.need;}
+      var hh=sg(t,500,1100),m=eo(sg(t,1100,1450)),col=mx('#6a6159','#fff1c2',hh),hot=mx('#ff6a1a','#ffd890',hh);
+      var lk=tl.querySelector('.pm-l');
+      if(lk){tl.querySelector('.pm-ls').setAttribute('stroke',col);tl.querySelector('.pm-lb').setAttribute('fill',col);
+        var g=tl.querySelector('.pm-lg');g.setAttribute('opacity',hh*.95);g.setAttribute('stroke',hot);g.setAttribute('fill',hot);
+        lk.setAttribute('transform','translate(43 71) scale('+(1+.3*m)+' '+(1-.75*m)+') translate(-43 -71) translate(0 '+12*m+')');lk.style.opacity=1-sg(t,1150,1500);}
+      var dg=tl.querySelector('.pm-d'),dh='';
+      if(t>1100&&t<2300)drops.forEach(function(d){var e=t-1100-d.d;if(e<0)return;var y=71+d.v*e+.00018*e*e,a=1-sg(e,300,900);if(a>0)dh+='<circle cx="'+d.x+'" cy="'+y.toFixed(1)+'" r="'+d.r+'" fill="'+hot+'" opacity="'+a.toFixed(2)+'"/>';});
+      dg.innerHTML=dh;
+      if(t>=1300&&!tl.classList.contains('open')){tl.classList.remove('lk');tl.classList.add('open');moving.push(tl);}
+      if(t>=1300){var q=sg(t,1300,2500);tl.style.borderColor=mx('#ff8a1f','#4a2c1c',q*.5);tl.style.boxShadow='0 0 '+(22*(1-q)+4)+'px rgba(255,140,40,'+(.7-.4*q)+')';}
+    });
+    if(!document.hidden)moving.forEach(function(tl){var id=PKFIG[tl.getAttribute('data-k')],L=FIGLIB.LIFTS[id],bx=pkBox(id);if(L&&bx){try{figLive(tl.querySelector('canvas'),L,FIGLIB.kOf(L,now-t0+bx.span/2),bx);}catch(e){}}});
+    if(moving.length||t<2600)raf=requestAnimationFrame(frame);
+  }
+  raf=requestAnimationFrame(frame);
 }
 // Pump Day can be taken off the shelf and put back (v5.308, owner). Nothing is deleted: it is a
 // built in, so removing it is a flag, and Settings carries the way back for as long as it is set.
