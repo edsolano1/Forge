@@ -5453,7 +5453,7 @@ var KEY='baseline:db',TKEY='baseline:theme';
 var THEMES=[
   ['dark','Obsidian','A dark study. Ink and ledger lines, an orrery turning slowly behind the week.'],
   ['light','Tundra','An expedition depot. Wind across open ice, field notes, ground covered.'],
-  ['forge','Forge','A smithy. Heat, hammer and quench \u2014 every finished day a piece worked.'],
+  ['forge','Forge','A smithy. Heat, hammer and quench, every finished day a piece worked.'],
   ['moon','Moonwell','A still pool under the sky. Bowed glass, phases, nothing hurried.']
 ];
 // The picker used to show a moon for Obsidian and a moon-with-star for Moonwell, and a sun
@@ -5514,7 +5514,7 @@ function TXT(k){
   if(m)return ({
     done:      'Kept',
     unsealBtn: 'Return the week',
-    unsealMsg: 'Every kept day opens again so you can walk it a second time. Nothing is deleted \u2014 all of it stays in your history.',
+    unsealMsg: 'Every kept day opens again so you can walk it a second time. Nothing is deleted. All of it stays in your history.',
     unsealTtl: 'Return the week?',
     unsealYes: 'RETURN',
     sealTtl1:  'Keep the open session?',
@@ -5532,12 +5532,12 @@ function TXT(k){
     restTtl:   'Rest over',
     restBody:  'Next set is ready.',
     closeTtl:  'Close Moonwell?',
-    closeMsg:  'Moonwell closes. Your session stays exactly where it is \u2014 nothing is lost.'
+    closeMsg:  'Moonwell closes. Your session stays exactly where it is. Nothing is lost.'
   })[k];
   if(l)return ({
     done:      'Marked',
     unsealBtn: 'Retrace the week',
-    unsealMsg: 'Every marked day opens again so you can walk it a second time. Nothing is deleted \u2014 all of it stays in your history.',
+    unsealMsg: 'Every marked day opens again so you can walk it a second time. Nothing is deleted. All of it stays in your history.',
     unsealTtl: 'Retrace the week?',
     unsealYes: 'RETRACE',
     sealTtl1:  'Mark the open session?',
@@ -5555,13 +5555,13 @@ function TXT(k){
     restTtl:   'Rest over',
     restBody:  'Next set is ready.',
     closeTtl:  'Break camp?',
-    closeMsg:  'Camp comes down. Your session stays exactly where it is \u2014 nothing is lost.'
+    closeMsg:  'Camp comes down. Your session stays exactly where it is. Nothing is lost.'
   })[k];
   return ({
     done:      f?'Forged':'Sealed',
     unsealBtn: f?'Back to the fire':'Unseal the week',
-    unsealMsg: f?'Every forged day goes back in the fire so you can work it again. Nothing is lost \u2014 all of it stays in your history.'
-                :'Every sealed day opens again so you can run it a second time. Nothing is deleted \u2014 all of it stays in your history.',
+    unsealMsg: f?'Every forged day goes back in the fire so you can work it again. Nothing is lost. All of it stays in your history.'
+                :'Every sealed day opens again so you can run it a second time. Nothing is deleted. All of it stays in your history.',
     unsealTtl: f?'Back to the fire?':'Unseal the week?',
     unsealYes: f?'REHEAT':'UNSEAL',
     sealTtl1:  f?'Set the open piece aside?':'Close out the open session?',
@@ -5579,9 +5579,9 @@ function TXT(k){
     restTtl:   f?'Back to the anvil':'Rest over',
     restBody:  f?'The iron is ready.':'Next set is ready.',
     closeTtl:  f?'Bank the fire?':l?'Break camp?':'Close Arcanum?',
-    closeMsg:  f?'Forge closes. Your piece stays exactly where it is \u2014 nothing is lost.'
-                :l?'Camp comes down. Your session stays exactly where it is \u2014 nothing is lost.'
-                :'Arcanum closes. Your session stays exactly where it is \u2014 nothing is lost.'
+    closeMsg:  f?'Forge closes. Your piece stays exactly where it is. Nothing is lost.'
+                :l?'Camp comes down. Your session stays exactly where it is. Nothing is lost.'
+                :'Arcanum closes. Your session stays exactly where it is. Nothing is lost.'
   })[k];
 }
 function curTheme(){
@@ -7851,7 +7851,7 @@ bwcalf:{name:'Standing Calf Raise',views:['side','back'],cx:[196,240],ground:[70
 
 stcalf:{name:'Standing Calf Raise Machine',views:['side','back'],cx:[190,240],ground:[70,400],up:1,
   lit:{calf:2},
-  says:'The calf does all of it. The pads press down on the shoulders and the heels do the travelling.',
+  says:'The calf does all of it. The pads press down on the shoulders and the heels do the traveling.',
   pose:function(k){
     var BH=16, c=bfoot([-20,BH,30],lerp(-14,36,k)), TZ=122, PY=296;
     var dz=22-c.ank[2], hip=[0,c.ank[1]+Math.sqrt(176.6*176.6-dz*dz),22], lean=2, S=S_of(hip,lean);
@@ -8816,7 +8816,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.377';
+var APPV='v5.378';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -21139,7 +21139,7 @@ function icoSet(on){try{localStorage.setItem('arc_fc',on?'1':'0');}catch(e){}if(
 function drawLvlAutoRow(){var e=document.getElementById('lvlAutoRow');if(!e)return;var off=!!DB.lvlNoAuto;
   e.innerHTML=[['0','Open by itself'],['1','When I tap']].map(function(u){var on=(off?'1':'0')===u[0];return '<button class="preset sm'+(on?' on':'')+'" onclick="lvlAutoSet('+u[0]+')">'+u[1]+'</button>';}).join('');}
 function lvlAutoSet(off){if(off)DB.lvlNoAuto=1;else delete DB.lvlNoAuto;saveDB();drawLvlAutoRow();}
-function drawIcoRow(){var e=document.getElementById('icoRow');if(!e)return;e.innerHTML=[['1','Colour'],['0','Classic']].map(function(u){var on=(ICO_FC?'1':'0')===u[0];return '<button class="preset sm'+(on?' on':'')+'" onclick="icoSet('+u[0]+')">'+u[1]+'</button>';}).join('');}
+function drawIcoRow(){var e=document.getElementById('icoRow');if(!e)return;e.innerHTML=[['1','Color'],['0','Classic']].map(function(u){var on=(ICO_FC?'1':'0')===u[0];return '<button class="preset sm'+(on?' on':'')+'" onclick="icoSet('+u[0]+')">'+u[1]+'</button>';}).join('');}
 function kgSet(on){
   var was=UNIT_KG,snapped=0;
   UNIT_KG=!!on;
@@ -25626,7 +25626,7 @@ function ezForge(){
   renderHome();window.scrollTo(0,0);
   try{sfxIgnite();}catch(e){}
   var EZ_WHY={
-    strong:'Progress here is more weight on the bar. Some weeks it will feel easy. That is on purpose: strength is a skill you practise, not a beating you take.',
+    strong:'Progress here is more weight on the bar. Some weeks it will feel easy. That is on purpose: strength is a skill you practice, not a beating you take.',
     muscle:'Every set here is chosen for how it changes your shape. You will get stronger as a side effect, and the long rests on the big lifts are where the growth is earned.',
     lean:'The lifting stays heavy on purpose. It keeps your muscle while the weight comes off.',
     move:'This week will not maximise any one thing. It makes almost everything better at once, and it is the easiest plan to keep for years, which is the whole trick.'};
