@@ -8816,7 +8816,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.378';
+var APPV='v5.379';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -22641,7 +22641,60 @@ function wearHome(){
 }
 // Everything the wrist is told is worked out for the running workout, whatever the phone has on
 // screen, and CUR is put back afterwards so the phone's own screen is untouched.
+// ---------- the home screen widget (v5.379, phone app 1.9, owner picked A) ----------
+// Today's workout and one button. The page decides what it says and the phone app only draws
+// it, the same split as the watch. It is sent whenever the session changes and whenever the
+// app comes to the front, and only when what it says has changed. The date goes with it so the
+// widget can stop repeating a day that has passed. An older phone app has no widget call: the
+// promise is refused and nothing else happens.
+var WIDGET={last:'',id:null};
+function widgetState(){
+  var D=DAYS[new Date().getDay()],lab='TODAY \u00b7 '+String(D.n).toUpperCase(),run=null;
+  var nm=function(id){var w=W[id]||(DB.custom||{})[id];return w?String(w.name||'').replace('Optional: ',''):'';};
+  try{run=wearRun();}catch(e){}
+  if(run&&loggedCount(run)>0&&nm(run))return {id:run,label:'STILL OPEN',title:nm(run),sub:loggedCount(run)+' of '+totalSets(run)+' sets logged',btn:'RESUME'};
+  var ids=((liveDays()||{})[D.k]||[]).filter(function(id){return id!=='rest'&&nm(id);}),done=loggedThisWeek()||{};
+  if(!ids.length)return {id:null,label:lab,title:'Rest day',sub:'Nothing planned today',btn:''};
+  var todo=ids.filter(function(id){return !done[id];});
+  if(!todo.length)return {id:null,label:lab,title:nm(ids[0]),sub:'Done for today',btn:''};
+  var id=todo[0],n=0,est='';
+  try{n=totalSets(id);}catch(e){}
+  try{est=estLabel(id,0,n)||'';}catch(e){}
+  return {id:id,label:lab,title:nm(id),sub:n+(n===1?' set':' sets')+(est?' \u00b7 about '+est:''),btn:'START'};
+}
+function widgetPush(){
+  try{
+    var wr=WR();if(!wr||SANDBOX)return;
+    var st=widgetState();st.date=today();
+    WIDGET.id=st.id;
+    var js=JSON.stringify(st);if(js===WIDGET.last)return;
+    WIDGET.last=js;
+    var p=wr.widget({label:st.label,title:st.title,sub:st.sub,btn:st.btn,date:st.date});
+    if(p&&p.catch)p.catch(function(){});
+  }catch(e){}
+}
+// A tap on the widget opens the workout it was showing. Only from the home screen: with a
+// workout or a sheet already open, the tap just brings the app forward.
+function widgetTapCheck(){
+  try{
+    var wr=WR();if(!wr||SANDBOX)return;
+    var p=wr.widgetTap();if(!p||!p.then)return;
+    p.then(function(r){
+      if(!r||!r.t||Date.now()-r.t>20000)return;
+      widgetPush();
+      var id=WIDGET.id,wl=document.getElementById('welcome');
+      if(!id||sessionOpen()||document.querySelector('.ovl.on')||(wl&&wl.offsetParent!==null))return;
+      openW(id);
+    }).catch(function(){});
+  }catch(e){}
+}
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState!=='visible')return;
+  widgetPush();widgetTapCheck();
+});
+window.addEventListener('load',function(){setTimeout(function(){widgetPush();widgetTapCheck();},2500);});
 function wearPush(detailId){
+  try{widgetPush();}catch(e){}
   var keep=CUR,run=null;
   try{run=wearRun();}catch(e){}
   if(run&&run!==CUR)CUR=run;
