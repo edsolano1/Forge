@@ -8791,7 +8791,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.370';
+var APPV='v5.371';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -11877,10 +11877,13 @@ var OU_EYE={x:'55.37',y:'16.12',r:'1.5'};
 // v5.369 (owner picked the new outline, 9 Dec): a tapered horn on the left with a small step down to it
 // from the face, a heel, a waist that curves in and feet that flare. Same box (x 10-97, y 32.4-73.7) as
 // the v5.102 mark, so anvilAt and every caller are untouched. The launch film's anvil is built from it.
-var ANVIL='M40 32.4L97 32.4L97 40.6Q97 42.6 95 42.6L80 43Q72.5 45.8 72 54Q72.5 62.5 86 66L89 68L89 73.7L20 73.7L20 68L23 66Q36.5 62.5 37 54Q36.5 47.5 32.5 44.8Q19 43.6 12.6 39.2Q10.6 37.9 11.6 36.6Q21 34.8 33 35L40 35Z';
+// v5.371 (owner: the v5.369 outline was accurate but a little chunky): the sleek anvil. A thinner face,
+// a narrower waist, a longer horn ending in a fine point and an arch cut between the feet. Spans x 5.6-97,
+// y 32.4-75, close enough to the old box that anvilAt and every caller are untouched.
+var ANVIL='M37 32.4L97 32.4L97 37.4Q97 39 95.4 39.1L79 39.5Q68.5 42 67 52Q67 61 80 66.2L86 69L86 75L63 75Q55.5 69.8 48 75L25 75L25 69L31 66.2Q44 61 44 52Q43.6 44.2 37.6 41.4Q21 40.4 7.4 36.4Q5.6 35.6 7.6 34.8Q20 33.8 32 34.4L37 34.4Z';
 // The same anvil at the size it was traced (a 1240 box), for the full mark below and for the
 // small theme glyphs that scale it themselves.
-var ANVIL_RAW='M471 590L1120 590L1120 683Q1120 706 1097 706L927 711Q841 743 835 836Q841 933 995 972L1029 995L1029 1060L244 1060L244 995L278 972Q432 933 437 836Q432 762 386 731Q232 717 160 667Q137 653 148 638Q255 617 392 620L471 620Z';
+var ANVIL_RAW='M437 590L1120 590L1120 647Q1120 665 1102 666L915 671Q796 699 779 813Q779 915 927 975L995 1007L995 1075L733 1075Q648 1016 562 1075L301 1075L301 1007L369 975Q517 915 517 813Q512 724 444 692Q255 681 100 636Q80 626 103 617Q244 606 380 613L437 613Z';
 // ============================================================
 // THE LOGO - one definition, one place
 // ============================================================
@@ -12506,7 +12509,8 @@ F.ready.then(go);setTimeout(go,700);
 // w is how wide the anvil should sit inside a 100-unit box; the scale follows from its own
 // width, so changing the path does not silently resize every mark that uses it.
 function anvilAt(w,attr){
-  return '<g transform="translate(50 50) scale('+(w/87).toFixed(4)+') translate(-53.5 -53)">'+
+  // centred on the sleek outline's own middle (v5.371: x 5.6-97, y 32.4-75)
+  return '<g transform="translate(50 50) scale('+(w/91.4).toFixed(4)+') translate(-51.3 -53.7)">'+
          '<path '+attr+' d="'+ANVIL+'"/></g>';
 }
 // Tundra's mark. Three crossed spokes alone read as a sparkle - the shape a polish advert puts
@@ -17238,7 +17242,7 @@ function quenchAnvil(cb){
   // change ANVIL and this follows. getPointAtLength walks by distance, so the outline comes out
   // already uniform and the steam does not bunch where the corners crowd.
   var AP=anvilPts(),SC=(2.1*R)/87;
-  var P=AP.map(function(p){return [cx+(p[0]-53.5)*SC,cy+(p[1]-53)*SC];});
+  var P=AP.map(function(p){return [cx+(p[0]-51.3)*SC,cy+(p[1]-53.7)*SC];});
   function ptAt(f){
     var t=(((f%1)+1)%1)*P.length,i=Math.floor(t)%P.length,u=t-Math.floor(t);
     var a=P[i],b=P[(i+1)%P.length];
