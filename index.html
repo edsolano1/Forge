@@ -42,7 +42,12 @@
     // 137ms, mark 269 -> 265. Five fixes went looking for this in the viewport. It was a theme
     // class arriving one paint late.
     // The fallback has to stay in step with ONE_THEME - there is a note on it saying so.
-    if(!th)th='forge';
+    // v5.382: and not only when it is empty. A phone that saved a theme before themes were switched
+    // off still holds it ('plain' on the owner's), so this added no forge class, the anvil film's
+    // runner saw no forge and stood down, and the phone got the old short splash on every launch
+    // while the browser, with nothing stored, played the film. Boot forces ONE_THEME whatever is
+    // stored, so the first paint must too; when themes come back, this goes back to obeying th.
+    th='forge';
     if(th==='light'||th==='forge'||th==='moon')d.classList.add(th);
   }catch(e){}
   // Motion goes on for the same reason and in the same breath as the theme: set it after the
@@ -8820,7 +8825,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.381';
+var APPV='v5.382';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
