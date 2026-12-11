@@ -2850,6 +2850,17 @@ body.light #wcover{background:linear-gradient(180deg,#04322f 0%,#021c1b 42%,#010
 .hback::after{content:'';position:absolute;left:-10px;right:-14px;top:-9px;bottom:-19px;}
 .hsegb.on{background:color-mix(in srgb,var(--go) 16%,transparent);color:var(--go);}
 .hscroll{max-height:calc(var(--usablevh) * .56);overflow-y:auto;}
+/* Achievements, the hallmark shelf (v5.377). Four tabs now, so the tabs sit a little tighter. */
+.hsegb{padding:7px 9px;}
+.ach-sum{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3);text-align:center;margin:4px 0 10px;}
+.ach-shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 6px;padding:16px 8px;border:1px solid var(--line);border-radius:16px;background:rgba(0,0,0,.25);}
+.achm{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;min-width:0;}
+.achm svg{width:46px;height:46px;}
+.achm svg path{stroke:#ffd98a;}.achm svg text{font-family:'Marcellus',serif;fill:#3a1c06;}
+.achm b{font-family:var(--mono);font-weight:400;font-size:10px;line-height:1.2;color:var(--txt);}
+.achm small{font-size:10px;line-height:1.25;color:var(--txt3);}
+.achm.off svg path{stroke:var(--line);}.achm.off svg text{fill:var(--txt3);}
+.achm.off b{color:var(--txt3);}
 .hrow{display:flex;align-items:center;gap:11px;padding:12px 13px;border:1px solid var(--line);border-radius:11px;margin-bottom:6px;background:var(--surface);cursor:pointer;transition:.15s;}
 .hrow:hover{border-color:color-mix(in srgb,var(--hc) 45%,var(--line));background:var(--surface2);}
 .hrow-b{flex:1;min-width:0;}
@@ -4732,6 +4743,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
         <div class="hsegb on" id="hsegWeek" onclick="histMode('week')">Week</div>
         <div class="hsegb" id="hsegCal" onclick="histMode('cal')">Month</div>
         <div class="hsegb" id="hsegList" onclick="histMode('list')">All</div>
+        <div class="hsegb" id="hsegAch" onclick="histMode('ach')">Marks</div>
       </div>
     </div>
     <div id="histBody"></div>
@@ -8804,7 +8816,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.376';
+var APPV='v5.377';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -13731,7 +13743,7 @@ function openEdit(id,i,which,quiet){
   edShow();
   if(quiet)return;      // the plus and minus set the number without the sheet
   // A weight opens on the drum (v5.359, owner pick A); reps and seconds keep the typed field.
-  if(which==='w'){try{edDrumOpen(curEl);}catch(e){edDrumClose();}}else edDrumClose();
+  if(which==='w'||!isSec){try{edDrumOpen(curEl);}catch(e){edDrumClose();}}else edDrumClose();
   document.getElementById('editOvl').classList.add('on');
   // The keyboard stays down on open now (v5.309): the plus and minus are the one thumb way in,
   // and a keyboard that jumps up over them defeats that. Tapping the number brings it up, and
@@ -13880,23 +13892,35 @@ function edTypeIt(){
 }
 function edDrumOpen(curEl){
   var ctx=edCtx;if(!ctx)return;
-  var cur=(curEl&&curEl.dataset.lb!==undefined&&curEl.dataset.lb!=='')?(parseFloat(curEl.dataset.lb)||0):inW(ctx.val);
-  cur=Math.max(0,Math.round(cur*100)/100);
-  var down=[],x=cur,g=0;
-  while(x>0&&g++<400){var n=notchW(ctx.ex,ctx.nm,x,true);if(!(n<x))break;down.push(n);x=n;}
-  var up=[],y=cur;g=0;
-  while(g++<400){var m=notchW(ctx.ex,ctx.nm,y,false);if(!(m>y)||m>2000)break;up.push(m);y=m;}
+  // Reps ride the same drum (v5.377, owner picked it from the backlog mockup): whole numbers
+  // from 1 up, LAST and PLAN marked the same way. Seconds keep the typed field.
+  var isR=ctx.which==='r',F=isR?String:fmtW;
+  var cur,down=[],up=[],x,y,g=0;
+  if(isR){
+    cur=Math.max(1,Math.round(ctx.val||1));
+    for(x=1;x<cur;x++)down.push(x);
+    for(y=cur+1;y<=Math.max(60,cur+20);y++)up.push(y);
+    down.reverse();
+  }else{
+    cur=(curEl&&curEl.dataset.lb!==undefined&&curEl.dataset.lb!=='')?(parseFloat(curEl.dataset.lb)||0):inW(ctx.val);
+    cur=Math.max(0,Math.round(cur*100)/100);
+    x=cur;
+    while(x>0&&g++<400){var n=notchW(ctx.ex,ctx.nm,x,true);if(!(n<x))break;down.push(n);x=n;}
+    y=cur;g=0;
+    while(g++<400){var m=notchW(ctx.ex,ctx.nm,y,false);if(!(m>y)||m>2000)break;up.push(m);y=m;}
+  }
   var vals=down.reverse().concat([cur],up);
   // what this set was last time, and the plan's weight for it
   var last=null,upW=null;
-  try{var lf=lastFor(ctx.ex);if(lf&&lf.sets.length){var ls=lf.sets[Math.min(ctx.i,lf.sets.length-1)];if(ls&&ls.w>0)last={w:ls.w,r:ls.r};}}catch(e){}
+  try{var lf=lastFor(ctx.ex);if(lf&&lf.sets.length){var ls=lf.sets[Math.min(ctx.i,lf.sets.length-1)];if(ls&&(isR?ls.r>0:ls.w>0))last={w:isR?ls.r:ls.w,r:ls.r,lw:ls.w};}}catch(e){}
   // The plan's weight comes from the plan's own line, not the box: the box shows a draft once
   // anything has been changed, and calling a draft the plan was wrong.
-  try{var pm0=String(ctx.plan||'').match(/^\s*([0-9]+(?:\.[0-9]+)?)\s*[x\u00d7]/i);if(pm0){var pw=parseFloat(pm0[1]);if(pw>0)upW=pw;}}catch(e){}
+  try{var pm0=String(ctx.plan||'').match(/^\s*([0-9]+(?:\.[0-9]+)?)\s*[x\u00d7]/i);if(pm0&&!isR){var pw=parseFloat(pm0[1]);if(pw>0)upW=pw;}
+    if(isR){var pr0=String(ctx.plan||'').match(/[x\u00d7]\s*([0-9]+)/i);if(pr0&&parseInt(pr0[1],10)>0)upW=parseInt(pr0[1],10);}}catch(e){}
   function near(a,b){return b!=null&&Math.abs(a-b)<0.6;}
   var chips='';
-  if(last)chips+='<span>LAST TIME '+fmtW(last.w)+(last.r?' &times; '+last.r:'')+'</span>';
-  if(upW!=null&&(!last||!near(upW,last.w)))chips+='<span class="t">'+(last&&upW>last.w?'LEVEL UP ':'PLAN ')+fmtW(upW)+'</span>';
+  if(last)chips+=isR?'<span>LAST TIME '+(last.lw>0?fmtW(last.lw)+' &times; ':'')+last.r+'</span>':'<span>LAST TIME '+fmtW(last.w)+(last.r?' &times; '+last.r:'')+'</span>';
+  if(upW!=null&&(!last||!near(upW,last.w)))chips+='<span class="t">'+(isR?'PLAN '+upW+' REPS':(last&&upW>last.w?'LEVEL UP ':'PLAN ')+fmtW(upW))+'</span>';
   document.getElementById('edCtxChips').innerHTML=chips;
   var drum=document.getElementById('edDrum'),flap=document.getElementById('edFlap'),stage=document.getElementById('edStage');
   drum.querySelectorAll('.it').forEach(function(e){e.remove();});
@@ -13906,9 +13930,10 @@ function edDrumOpen(curEl){
   var pm=document.querySelector('#editOvl .ed-pm');if(pm)pm.style.display='none';
   if(EDD&&EDD.raf)cancelAnimationFrame(EDD.raf);
   var S=EDD={vals:vals,pos:down.length,vel:0,drag:null,raf:0,lastTick:down.length};
-  var ANG=22,R=115,N=vals.length-1,unitTxt=wUnitName();
+  var ANG=22,R=115,N=vals.length-1,unitTxt=isR?'reps':wUnitName();
+  stage.setAttribute('aria-label',(isR?'Reps':'Weight')+' wheel. Arrow keys move one step.');
   // UP only when the plan really is a raise on last time; otherwise it is just the plan.
-  var isUp=upW!=null&&last&&upW>last.w+0.6;
+  var isUp=!isR&&upW!=null&&last&&upW>last.w+0.6;
   function tag(v){return near(v,last&&last.w)?'<span class="mk last">LAST</span>':(upW!=null&&near(v,upW)?(isUp?'<span class="mk up">UP</span>':'<span class="mk plan">PLAN</span>'):'');}
   function paint(){
     var base=Math.round(S.pos);
@@ -13916,19 +13941,19 @@ function edDrumOpen(curEl){
       var i=base+k-6,a=(i-S.pos)*ANG;
       if(i<0||i>N||Math.abs(a)>76){d.style.opacity=0;return;}
       var v=vals[i];
-      if(d.dataset.v!==String(v)){d.dataset.v=v;d.innerHTML=fmtW(v)+'<small>'+unitTxt+'</small>'+tag(v);}
+      if(d.dataset.v!==String(v)){d.dataset.v=v;d.innerHTML=F(v)+'<small>'+unitTxt+'</small>'+tag(v);}
       d.style.transform='translateZ('+(-R)+'px) rotateX('+a+'deg) translateZ('+R+'px)';
       d.style.opacity=Math.pow(Math.max(0,Math.cos(a*Math.PI/180)),1.5);
     });
     var v=vals[Math.max(0,Math.min(N,Math.round(S.pos)))];
-    stage.setAttribute('aria-valuenow',fmtW(v));
-    stage.setAttribute('aria-valuetext',fmtW(v)+' '+unitTxt);
+    stage.setAttribute('aria-valuenow',F(v));
+    stage.setAttribute('aria-valuetext',F(v)+' '+unitTxt);
   }
   function settle(){
     if(EDD!==S||!edCtx)return;
     var v=vals[Math.max(0,Math.min(N,Math.round(S.pos)))];
-    edCtx.lb=v;
-    document.getElementById('edBig').value=fmtW(v);
+    if(!isR)edCtx.lb=v;
+    document.getElementById('edBig').value=F(v);
   }
   function tick(dir){
     try{flap.animate([{transform:'rotate('+(dir>0?-22:22)+'deg)'},{transform:'rotate(0)'}],{duration:140,easing:'cubic-bezier(.2,1.6,.4,1)'});}catch(e){}
@@ -19973,6 +19998,43 @@ function showHistory(){
 // totals live behind one row instead of sitting on top of everything.
 var HIST={mode:'week',mon:null,sel:null,wk0:null,day:null};
 function histMode(m){HIST.mode=m;HIST.sel=null;HIST.ed=null;HIST.day=null;renderHist();}
+// ---- Achievements (v5.377, owner picked A, hallmarks, from the backlog mockup) ----
+// A shelf of stamped gold marks under Workouts finished, MARKS tab. Everything is counted from
+// DB.logs each time it is drawn, so nothing is stored and nothing can drift: delete a workout
+// and its mark goes with it. Weeks in a row is the best run ever, not the current one, so a
+// week off never takes a mark back. Nothing here nags or notifies; you open it yourself.
+var ACH=[{t:'1',n:'First workout',d:'Finish one workout',k:'fin',need:1},
+  {t:'10',n:'Ten down',d:'Finish 10 workouts',k:'fin',need:10},
+  {t:'4w',n:'Four weeks',d:'Train 4 weeks in a row',k:'weeks',need:4},
+  {t:'25',n:'Record breaker',d:'Beat 25 records',k:'recs',need:25},
+  {t:'P3',n:'Full pump',d:'Earn all three Pump Days',k:'pump',need:3},
+  {t:'50',n:'Fifty down',d:'Finish 50 workouts',k:'fin',need:50},
+  {t:'1k',n:'Thousand sets',d:'Log 1,000 sets',k:'sets',need:1000},
+  {t:'12',n:'Quarter year',d:'Train 12 weeks in a row',k:'weeks',need:12}];
+function achStats(){
+  var fin=0,sets=0,recs=0,wk={},ws=weekStartTs();
+  (DB.logs||[]).forEach(function(L){
+    if(!L||L.marked)return;
+    var s=histSetsOf(L);sets+=s.n;recs+=s.pr;
+    if(L.sealed&&!L.extra){fin++;var t=new Date(L.date+'T12:00:00').getTime();if(!isNaN(t))wk[Math.floor((t-ws)/6048e5)]=1;}
+  });
+  var ks=Object.keys(wk).map(Number).sort(function(a,b){return a-b;}),best=0,run=0,prev=null;
+  ks.forEach(function(k){run=(prev!==null&&k===prev+1)?run+1:1;if(run>best)best=run;prev=k;});
+  var pu=0;try{var u=pumpUnlock();['upper','lower','full'].forEach(function(k){if(u[k]&&u[k].open)pu++;});}catch(e){}
+  return {fin:fin,sets:sets,recs:recs,weeks:best,pump:pu};
+}
+function achHtml(){
+  var S=achStats(),got=0;
+  var tiles=ACH.map(function(a){
+    var have=Math.min(S[a.k]||0,a.need),on=have>=a.need;if(on)got++;
+    return '<div class="achm'+(on?'':' off')+'" title="'+a.d+'"><svg viewBox="0 0 40 40" aria-hidden="true">'+
+      '<path d="M20 3l14 6v12c0 8-6 13-14 16C12 34 6 29 6 21V9z" fill="'+(on?'url(#achG)':'none')+'" stroke-width="1.6"/>'+
+      '<text x="20" y="25" text-anchor="middle" font-size="13">'+a.t+'</text></svg>'+
+      '<b>'+a.n+'</b><small>'+(on?a.d:have.toLocaleString()+' of '+a.need.toLocaleString())+'</small></div>';
+  }).join('');
+  return '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="achG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#e0a03c"/><stop offset="1" stop-color="#8a5216"/></linearGradient></defs></svg>'+
+    '<div class="hscroll"><div class="ach-sum">'+got+' of '+ACH.length+' earned</div><div class="ach-shelf">'+tiles+'</div></div>';
+}
 function histWeek(d){HIST.wk0=(HIST.wk0||weekStartTs())+d*7*86400000;HIST.day=null;renderHist();}
 function histDay(iso){HIST.day=(HIST.day===iso?null:iso);renderHist();}
 // One card for a session or a walk, shared by every view of this sheet.
@@ -20316,6 +20378,8 @@ function renderHist(){
   document.getElementById('hsegWeek').className='hsegb'+(HIST.mode==='week'||HIST.mode==='walks'?' on':'');
   document.getElementById('hsegList').className='hsegb'+(HIST.mode==='list'?' on':'');
   document.getElementById('hsegCal').className='hsegb'+(HIST.mode==='cal'?' on':'');
+  document.getElementById('hsegAch').className='hsegb'+(HIST.mode==='ach'?' on':'');
+  if(HIST.mode==='ach'){body.innerHTML=achHtml();return;}
   if(HIST.mode==='week'){body.innerHTML=histWeekHtml();return;}
   if(HIST.mode==='walks'){body.innerHTML=walksHtml();return;}
   if(HIST.mode==='list'){
