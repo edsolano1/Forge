@@ -8825,7 +8825,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.384';
+var APPV='v5.385';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -10413,6 +10413,7 @@ function lvlFinish(ups,nos,stay){
   if(!stay)closeOvl('lvlOvl');
   renderHome();
   if(sessionOpen())renderSession();
+  try{wearPush();}catch(e){}   // v5.385: a raise taken mid workout reaches the wrist at once
   try{finLvlDraw();}catch(e){}
 }
 // The hard no. Pinned to this session and these targets, so logging the lift again brings it back
@@ -14322,6 +14323,10 @@ function sfTap(id){
   if(!el||!el.classList.contains('shut'))return;
   var sb=document.getElementById('sBody');if(sb&&sb.classList.contains('rearrange'))return;
   clearTimeout(SF.t);sfStill();var from=SF.id;SF.id=id;
+  // v5.385: a lift opened by hand on the phone is the lift he is doing next, so the wrist goes
+  // there too (owner: saving the knee raises for last, the watch kept putting him on them).
+  // The same aim a tap on the wrist sets (wearPick); it clears itself once that lift is done.
+  try{if(CUR&&DB.active[CUR]){WEARREDO=null;WEARFOCUS=id;WEARSET=null;wearPush();}}catch(e){}
   var u=null;sfUnits().forEach(function(x){if(x.has(id))u=x;});
   SF.was=u?u.done:false;
   sfApply(true);
@@ -16189,6 +16194,9 @@ function closeMake(){
     renderSession();
     var sv=document.getElementById('session');
     sv.classList.add('on');sv.scrollTop=0;
+    // v5.385: the wrist hears about the new shape now, not at the next logged set (owner: the
+    // lifts he added never reached the watch, which stayed on the workout as it was).
+    try{wearPush();}catch(e){}
   }else if(SESSEDIT)SESSEDIT.on=false;
 }
 function mkSlotTog(k){
