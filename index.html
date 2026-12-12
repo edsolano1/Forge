@@ -8825,7 +8825,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.383';
+var APPV='v5.384';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -16933,11 +16933,35 @@ function mkPickList(){
   document.getElementById('mkList').innerHTML=h;
   listTop('mkList',q);
 }
+// What this lift already looks like in his plan (v5.384, owner: adding a lift "starts me all over",
+// and "doesn't add the rest time I usually have"). The library's numbers are a stranger's starting
+// point. Look first for the same lift in his own workouts, the board on show first, and take its
+// sets and rest whole, level ups included. Not in any workout: the library's sets with the weight
+// he lifted last time (forgeLastW, the same rule Forge it for me uses), and the library's rest.
+function exUsual(id){
+  var base=slotBase(id),seen={},order=[],hit=null;
+  try{[DB.days,(DB.two&&DB.two.other)||{}].forEach(function(b){for(var d in b)(b[d]||[]).forEach(function(w){if(!seen[w]){seen[w]=1;order.push(w);}});});}catch(e){}
+  for(var w in DB.custom)if(!seen[w]){seen[w]=1;order.push(w);}
+  order.some(function(w){
+    if(MK&&MK.id===w)return false;          // never copy from the workout being edited
+    var c=DB.custom[w];if(!c||!c.sections)return false;
+    return c.sections.some(function(sec){return (sec.rows||[]).some(function(r){
+      if(slotBase(r[0])!==base||!r[1]||!r[1].sets)return false;
+      hit={sets:String(r[1].sets),rest:r[1].rest||''};return true;});});
+  });
+  if(hit)return hit;
+  var sets=String(EX[id].sets||''),lw=0;
+  try{lw=forgeLastW(id);}catch(e){}
+  if(lw>0)sets=sets.split('\n').map(function(line){var t=parseTarget(line);
+    return (t&&t.type==='wr'&&t.w>0)?(Math.round(lw*100)/100)+'x'+t.r:line;}).join('\n');
+  return {sets:sets,rest:EX[id].rest||''};
+}
 function mkAddEx(id){
-  var p=mkParse(EX[id].sets);
+  var u=exUsual(id);
+  var p=mkParse(u.sets);
   // Same as the load path: an exercise whose library entry varies between sets keeps that when it
   // is added, rather than being flattened on the way in.
-  var addLines=String(EX[id].sets||"").split("\n"),addRest=EX[id].rest||'';
+  var addLines=String(u.sets||"").split("\n"),addRest=u.rest||'';
   MK.rows.push({id:id,n:p.n,w:p.w,r:p.r,hold:p.hold,unit:p.unit,exp:mkExpNeed(addLines,addRest),
     lines:addLines,base:{n:p.n,w:p.w,r:p.r,hold:p.hold},
     rest:addRest,g:null});
