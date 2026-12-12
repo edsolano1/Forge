@@ -8825,7 +8825,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.382';
+var APPV='v5.383';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -13882,9 +13882,11 @@ function edStep(dir){
 // walked out of notchW, the same step the plus and minus use, so a dumbbell lift only offers
 // dumbbells that exist and a kilogram lifter gets the kilogram lattice. LAST marks what was
 // lifted on this set last time and UP the planned level up, so how far you are moving shows.
-// Bigger numbers sit ABOVE and swiping UP raises the number (owner, v5.361: "as I scroll up the
-// numbers increase"). Up means up, for a swipe, a mouse wheel and an arrow key alike, and the
-// watch's drum and tiles run the same way from watch 1.32.
+// Swiping UP raises the number (owner, v5.361: "as I scroll up the numbers increase"), and since
+// v5.383 the bigger numbers sit BELOW, so the wheel moves WITH the finger the way every scrolling
+// list does (owner, 11 Dec: with bigger numbers above, swiping up dragged the wheel the opposite
+// way). A swipe up pulls the next bigger number up into the window. Mouse wheel and arrow keys
+// still raise on up.
 // Whatever it lands on is written to the typed field and kept as exact pounds in edCtx.lb, so
 // DONE saves it the way the plus and minus always have. TYPE IT puts the keypad back.
 var EDD=null;
@@ -13947,7 +13949,7 @@ function edDrumOpen(curEl){
   function paint(){
     var base=Math.round(S.pos);
     POOL.forEach(function(d,k){
-      var i=base+k-6,a=(i-S.pos)*ANG;
+      var i=base+k-6,a=(S.pos-i)*ANG;   // v5.383: bigger numbers BELOW, so the wheel follows the finger
       if(i<0||i>N||Math.abs(a)>76){d.style.opacity=0;return;}
       var v=vals[i];
       if(d.dataset.v!==String(v)){d.dataset.v=v;d.innerHTML=F(v)+'<small>'+unitTxt+'</small>'+tag(v);}
