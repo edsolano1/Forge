@@ -8930,7 +8930,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.388';
+var APPV='v5.389';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -16342,7 +16342,9 @@ function closeMake(){
     sv.classList.add('on');sv.scrollTop=0;
     // v5.385: the wrist hears about the new shape now, not at the next logged set (owner: the
     // lifts he added never reached the watch, which stayed on the workout as it was).
-    try{wearPush();}catch(e){}
+    // v5.389: the workout's own list rides along, so a watch sitting on the overview redraws
+    // with the new lifts instead of holding the list it was sent before the change.
+    try{wearPush(CUR);}catch(e){}
   }else if(SESSEDIT)SESSEDIT.on=false;
 }
 function mkSlotTog(k){
