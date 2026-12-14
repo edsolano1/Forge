@@ -8856,7 +8856,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.386';
+var APPV='v5.387';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -10404,9 +10404,13 @@ function lvlRemind(){
 // YES opens the level up. NO asks whether to remind again; a second NO stops the asking for
 // that workout, and its flexing arm still opens the level up.
 var LVLREMT=0;
+var LVLSPL=false;
 function lvlRemindAsk(){
   try{
     if(SANDBOX||DB.lvlNoAuto||!DB.lvlRem)return;
+    // The opening film can outlast the three second wait. Hold until the launch has been gone for
+    // a full beat, so the question never lands on top of it (v5.387).
+    if(typeof splashGone!=='undefined'&&(!splashGone||!LVLSPL)){LVLSPL=!!splashGone;setTimeout(function(){autoRun(lvlRemindAsk);},1200);return;}
     if(Date.now()-LVLREMT<600000)return;
     if(sessionOpen()||document.querySelector('.ovl.on'))return;
     var wk=null;
