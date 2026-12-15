@@ -8924,7 +8924,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.393';
+var APPV='v5.394';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -12303,6 +12303,18 @@ function finBP(kind,sc){
  return body+'<g transform="translate(54 54) scale('+(sc||1.1)+') translate(-54 -55)">'+t+mk+'</g></svg>';
 }
 
+// Gold in the forge (v5.394, owner's pick): the same drawing, its bronze turned to a saturated gold while the light
+// behind it stays Forge orange. The icon files are exported through these same numbers.
+function finGold(v){
+ function hsl(h){var r=parseInt(h.substr(1,2),16)/255,g=parseInt(h.substr(3,2),16)/255,b=parseInt(h.substr(5,2),16)/255,M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,d=M-m,s=d?d/(1-Math.abs(2*l-1)):0,H=0;if(d)H=M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4;return [H*60,s,l];}
+ function hex(H,s,l){var f=function(n){var k=(n+H/30)%12,a=s*Math.min(l,1-l);return ('0'+Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16)).slice(-2);};return '#'+f(0)+f(8)+f(4);}
+ var at=v.indexOf('/>',v.indexOf('<rect x="0" y="0" width="108"'));
+ return v.slice(0,at)+v.slice(at).replace(/#[0-9a-f]{6}/g,function(h){var q=hsl(h);if(q[2]<.07)return h;
+   var l=q[2]>.85?Math.min(.95,q[2]):.5+(q[2]-.5)*1.12+.065;return hex((q[0]+8)%360,Math.min(q[2]>.85?1:.94,q[1]*1.75),Math.max(.03,Math.min(.95,l)));})
+  .replace(/(rx="24" ry="26" fill=")#[0-9a-f]{6}(" opacity=")[.\d]+/,'$1#ff5a10$2.78')
+  .replace('stop-opacity=".22"','stop-opacity=".099"').replace('opacity=".28"','opacity="0.18"');
+}
+
 // The anvil film, v5.390 (owner: the sculpted 3D armor did not match the app; keep it drawn, forge it the long way along the
 // anvil, pick it up in one sweep, shine once it faces you, and make the metal thick). The ingot takes three blows along the
 // anvil's length, the third raises it into a dome, then it lifts, swings upright and tips to face you with no side turn.
@@ -12315,7 +12327,7 @@ var F=(function(){
  function lerp(a,b,k){return a+(b-a)*k;}
  function rnd(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);}
 
- var PSVG=finBP('p2',1.0).replace(/<rect x="0" y="0" width="108" height="108"[^>]*\/>/,'').replace(/<ellipse cx="54" cy="58"[^>]*\/>/,'');
+ var PSVG=finGold(finBP('p2',1.0)).replace(/<rect x="0" y="0" width="108" height="108"[^>]*\/>/,'').replace(/<ellipse cx="54" cy="58"[^>]*\/>/,'');
  var GT=(PSVG.match(/<g transform="(translate\(54 54\) scale\([^)]*\) translate\(-54 -55\))"/)||[])[1]||'';
  var SIL=(PSVG.match(/<path d="([^"]+)" fill="url\(#\w+?bt\)"/)||[])[1]||'';
  var S=[900,1400,1900],FLIP=2300,TILT=64;
@@ -12503,7 +12515,7 @@ var F=(function(){
   return 'rgb('+v.map(function(q){return Math.round(Math.max(0,Math.min(255,l+(q-l)*sa)));}).join(',')+')';}
  var PICS={base:PSVG,hot:variant('1.15 .85 .2 0 .2  .32 .72 .1 0 .03  0 .16 .1 0 0  0 0 0 1 0'),sh:variant('.2 0 0 0 0  0 .17 0 0 0  0 0 .16 0 0  0 0 0 1 0'),
   lit:variant('1.3 0 0 0 .14  0 1.26 0 0 .11  0 0 1.1 0 .05  0 0 0 1 0'),ins:solid('#241006','#120602')};
- for(var ek=1;ek<=NE;ek++){var eb=1-.45*ek/NE;PICS['c'+ek]=solid(tone([168,106,48],eb,1),tone([106,60,24],eb,1));PICS['h'+ek]=solid(tone([168,106,48],eb*2.1,3.2),tone([106,60,24],eb*2.1,3.2));}
+ for(var ek=1;ek<=NE;ek++){var eb=1-.45*ek/NE;PICS['c'+ek]=solid(tone([196,138,32],eb,1),tone([124,78,12],eb,1));PICS['h'+ek]=solid(tone([196,138,32],eb*2.1,3.2),tone([124,78,12],eb*2.1,3.2));}
  var BAKED=Promise.all(Object.keys(PICS).map(function(k){return new Promise(function(res){var im=new Image();im.onerror=function(){res();};
   im.onload=function(){try{var cv=document.createElement('canvas');cv.width=cv.height=BZ;cv.getContext('2d').drawImage(im,0,0,BZ,BZ);IMG[k]=cv;}catch(e){}res();};
   im.src='data:image/svg+xml,'+encodeURIComponent(sx(PICS[k]));});}));
