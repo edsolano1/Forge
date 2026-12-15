@@ -127,13 +127,13 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 #home{max-width:600px;margin:0 auto;padding:calc(26px + env(safe-area-inset-top,0px)) 18px calc(80px + env(safe-area-inset-bottom,0px));}
 .brand{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
 .brandtxt{min-width:0;flex:1;}
-@media(max-width:400px){.wordmark{font-size:23px;}}
+@media(max-width:400px){.wordmark{font-size:22px;}}
 .wordmark{font-family:'Bricolage Grotesque',sans-serif;font-size:26px;font-weight:800;letter-spacing:-.035em;color:var(--txt);line-height:1;}
 /* Temporary build tag. Small, quiet, and never inheriting the theme's display face. */
 .tagline{font-size:13px;color:var(--txt3);margin-top:5px;letter-spacing:-.005em;}
 .storenote{font-size:11px;color:var(--txt3);margin:16px 0 0;}
 .sec-label{font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:600;letter-spacing:-.01em;color:var(--txt2);margin:26px 0 12px;}
-.iconbtn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;color:var(--txt2);flex-shrink:0;transition:.15s;}
+.iconbtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;color:var(--txt2);flex-shrink:0;transition:.15s;}
 .iconbtn:hover{color:var(--txt);border-color:#33373d;}
 
 /* Three levels on the board (v5.136): the ground, the day panel, the card. The card sits a step
@@ -159,7 +159,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
   box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 14%,transparent),0 6px 22px -16px var(--c);}
 .card.today::before{width:5px;}
 .card.today .card-day{text-shadow:0 0 11px color-mix(in srgb,var(--c) 60%,transparent);}
-.pill{font-size:11px;font-weight:600;padding:4px 9px;border-radius:7px;letter-spacing:.04em;white-space:nowrap;}
+.pill{font-size:11px;font-weight:600;padding:4px 9px;border-radius:8px;letter-spacing:.04em;white-space:nowrap;}
 .pill-live{background:var(--go);color:#0b0c0e;}
 /* a passed day still undone: quiet, outlined, not a scolding */
 .pill-wait{background:transparent;border:1px solid color-mix(in srgb,var(--txt3) 55%,transparent);color:var(--txt3);}
@@ -176,7 +176,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
    clutter was the containers, not the content. */
 .wk-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
 .wk-h b{flex:1;font-family:'Marcellus',serif;font-weight:400;font-size:20px;color:var(--txt);}
-.wk-add{flex:none;width:32px;height:32px;border:1px solid var(--line);border-radius:9px;background:var(--surface2);
+.wk-add{flex:none;width:32px;height:32px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);
   color:var(--txt2);display:flex;align-items:center;justify-content:center;cursor:pointer;}
 .wk-add svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;}
 /* The ember: a bonus you notice, never a scoreboard you can fail. Dim early, lit at seven, gone
@@ -301,7 +301,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
    glyph costs one line and settles it. */
 .dsh{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
 .dsd{display:flex;flex-direction:column;align-items:center;justify-content:center;width:46px;height:46px;
-  border:1px solid #4a2c1c;border-radius:9px;background:#1a100b;font-family:var(--mono);flex:none;}
+  border:1px solid #4a2c1c;border-radius:10px;background:#1a100b;font-family:var(--mono);flex:none;}
 .dsd b{font-size:10px;letter-spacing:.14em;color:var(--txt2);font-weight:800;}
 .dsd i{font-style:normal;font-size:15px;color:var(--txt);font-weight:500;}
 .dst{flex:1;font-family:'Marcellus',serif;font-size:20px;color:var(--txt);min-width:0;
@@ -309,7 +309,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .dsrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px;}
 .dsrow.two .dsb{flex:1;}
 .dsb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
-  min-width:62px;min-height:58px;padding:8px 6px;border:1px solid #3a2214;border-radius:11px;
+  min-width:62px;min-height:58px;padding:8px 6px;border:1px solid #3a2214;border-radius:12px;
   background:#130c09;color:var(--txt2);cursor:pointer;}
 .dsb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
 .dsb b{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;font-weight:500;}
@@ -333,7 +333,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .card.waiting .card-name{color:var(--txt2);}
 /* Level up: a lit arrow rather than a word. The old RISE/ASCEND/HEAT labels made you read
    four different nouns to find the one day that was ready. */
-.lvl{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:9px;
+.lvl{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:10px;
   border:1px solid color-mix(in srgb,var(--go) 45%,transparent);cursor:pointer;
   background:color-mix(in srgb,var(--go) 12%,transparent);color:var(--go);
   position:relative;transition:background .15s;}
@@ -347,7 +347,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
    this is where it was still living: a ready day sits on the board doing this forever. The lit
    state is now a bare pseudo-element holding the wide shadow at full strength, and the pulse
    is its opacity. Nothing under it repaints. */
-.lvl::after{content:'';position:absolute;inset:0;border-radius:9px;pointer-events:none;
+.lvl::after{content:'';position:absolute;inset:0;border-radius:10px;pointer-events:none;
   box-shadow:0 0 13px 1px color-mix(in srgb,var(--go) 45%,transparent);
   opacity:0;will-change:opacity;animation:lvlpulse 2.8s ease-in-out infinite;}
 @keyframes lvlpulse{0%,100%{opacity:0;}50%{opacity:1;}}
@@ -457,7 +457,7 @@ html.mo-off .dropslot{transition:none;}
 /* 1.5px of ring at half strength was invisible on the phone. Three and a half, at full strength,
    with a second arc chasing the first so some edge is always lit and the movement reads even
    when you catch it out of the corner of your eye. */
-.daybox.today > .dayglow{position:absolute;inset:-3.5px;border-radius:17px;overflow:hidden;
+.daybox.today > .dayglow{position:absolute;inset:-3.5px;border-radius:18px;overflow:hidden;
   pointer-events:none;z-index:-1;}
 /* The two arcs turn inside a rounded overflow:hidden box. Unpromoted, that clip has to be
    re-applied to whatever is inside it on every frame either arc moves - and one of these is on
@@ -530,7 +530,7 @@ body.light .daybox.today > .dayglow::after{animation-duration:4.8s;opacity:.45;}
 /* What a hold does in here, said once and quietly, because the gesture has no other home now
    that the shelf is not sitting next to the days it drops onto. */
 .sv-tip{margin-top:13px;text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--txt3);}
-.sv-btn{height:32px;min-width:32px;padding:0 8px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--txt2);display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font:inherit;font-size:11px;letter-spacing:.06em;text-transform:uppercase;transition:.15s;}
+.sv-btn{height:32px;min-width:32px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--txt2);display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font:inherit;font-size:11px;letter-spacing:.06em;text-transform:uppercase;transition:.15s;}
 .sv-btn:hover{color:var(--txt);border-color:#33373d;}
 .sv-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;}
 #extraCards[hidden],#extraHint[hidden],#extraForge[hidden]{display:none;}
@@ -541,7 +541,7 @@ body.light .daybox.today > .dayglow::after{animation-duration:4.8s;opacity:.45;}
 #extraHint{margin-top:0;}
 .sec-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 0 12px;}
 .sec-row .sec-label{margin:0;}
-.wk-flip{display:flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2);border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:6px 10px;cursor:pointer;white-space:nowrap;transition:.15s;}
+.wk-flip{display:flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2);border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 10px;cursor:pointer;white-space:nowrap;transition:.15s;}
 .wk-flip:hover{color:var(--txt);border-color:#33373d;}
 .wk-flip[hidden]{display:none;}
 .wk-flip svg{width:15px;height:15px;stroke-width:1.6;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;}
@@ -571,7 +571,7 @@ body.light .daybox.today > .dayglow::after{animation-duration:4.8s;opacity:.45;}
 #sBody.rearrange .sect-t{padding:11px 2px 5px;}
 #sBody.rearrange .ssgrp{padding:4px;margin-bottom:5px;}
 #sBody.rearrange .ssgrp .exc{margin-bottom:4px;}
-.exdrag{display:flex;align-items:center;justify-content:center;width:26px;height:30px;border-radius:9px;margin-left:-7px;
+.exdrag{display:flex;align-items:center;justify-content:center;width:26px;height:30px;border-radius:10px;margin-left:-7px;
   cursor:grab;touch-action:none;color:var(--txt3);flex-shrink:0;transition:.15s;}
 .exdrag:hover{color:var(--txt2);background:var(--surface2);}
 .exdrag:active{cursor:grabbing;}
@@ -617,7 +617,7 @@ body:not(:has(#session.on)) #timerPill{display:none;}
 .ring.full .bar{stroke:var(--go);}
 .ring.full .lbl{color:var(--go);}
 .s-body{max-width:600px;margin:0 auto;padding:16px 16px 0;}
-.sect-t{font-family:'Bricolage Grotesque',sans-serif;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--txt3);padding:20px 2px 9px;}
+.sect-t{font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--txt3);padding:20px 2px 9px;}
 .sect-t .ss{color:var(--c);}
 /* Two supersets back to back read as one four-exercise group unless the pair is drawn as
    a unit, so the members sit inside a tinted, accented enclosure of their own. */
@@ -633,7 +633,7 @@ body:not(:has(#session.on)) #timerPill{display:none;}
 .ex-nrow{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
 .ex-n{font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600;letter-spacing:-.02em;color:var(--txt);line-height:1.25;flex:1;}
 .ex-tools{display:flex;gap:6px;align-items:center;flex-shrink:0;}
-.ex-swap{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--txt3);cursor:pointer;font-size:15px;transition:.15s;}
+.ex-swap{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--txt3);cursor:pointer;font-size:15px;transition:.15s;}
 .ex-swap:hover{color:var(--txt);background:var(--surface2);}
 .ex-note{font-size:13px;color:var(--txt3);margin-top:5px;line-height:1.5;}
 .ex-stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13px;}
@@ -653,7 +653,7 @@ body:not(:has(#session.on)) #timerPill{display:none;}
 .ins-c{margin:0 0 14px;padding-left:20px;}
 .ins-c li{font-size:15px;line-height:1.5;margin:7px 0;color:var(--txt);}
 .ins-c li::marker{color:var(--go);}
-.ins-m{font-size:13px;line-height:1.5;padding:10px 12px;border:1px solid var(--line);border-radius:9px;margin-bottom:12px;}
+.ins-m{font-size:13px;line-height:1.5;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:12px;}
 .ins-m span{color:var(--go);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;}
 .ins-m em{font-style:normal;color:var(--txt2);}
 /* Your own note reads as a margin annotation, not as more of the app's voice: indented behind a
@@ -663,7 +663,7 @@ body:not(:has(#session.on)) #timerPill{display:none;}
 
 /* set rows */
 .sets{padding:0 10px 10px;}
-.srow{display:flex;align-items:center;gap:8px;padding:7px 6px;border-radius:11px;transition:background .22s;}
+.srow{display:flex;align-items:center;gap:8px;padding:7px 6px;border-radius:12px;transition:background .22s;}
 .srow.done{background:color-mix(in srgb,var(--match) 8%,transparent);}
 .srow.ispr{background:color-mix(in srgb,var(--gold) 10%,transparent);}
 .srow.isunder{background:color-mix(in srgb,var(--txt3) 14%,transparent);}
@@ -671,7 +671,7 @@ body:not(:has(#session.on)) #timerPill{display:none;}
 .srow.done.isunder .inp{color:var(--txt2);text-shadow:none;}
 .srow.done.isunder .chk{background:var(--txt3);border-color:var(--txt3);box-shadow:none;}
 .srow.done.isunder .chk svg{stroke:var(--bg);}
-.sno{width:22px;height:22px;border-radius:7px;background:var(--surface2);color:var(--txt3);font-family:var(--mono);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sno{width:22px;height:22px;border-radius:8px;background:var(--surface2);color:var(--txt3);font-family:var(--mono);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .srow.done .sno{background:color-mix(in srgb,var(--match) 18%,transparent);color:var(--match);}
 .srow.ispr .sno{background:color-mix(in srgb,var(--gold) 20%,transparent);color:var(--gold);}
 .inp{background:transparent;border:none;border-bottom:1.5px solid var(--line);color:var(--txt);font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:18px;font-weight:500;padding:5px 2px;border-radius:0;text-align:center;width:64px;letter-spacing:-.02em;}
@@ -737,7 +737,7 @@ body:not(:has(#session.on)) #timerPill{display:none;}
 }
 /* and the release that ended the long press must not land on a button that was not there
    when the finger went down */
-.ovl.fresh .sheet-btns,.ovl.fresh .mk-acts{pointer-events:none;}
+.ovl.fresh .sheet-btns,.ovl.fresh .mk-acts,.ovl.fresh .xm-list{pointer-events:none;}
 
 /* Cardio and the pump day are not week slots, so they sit under the board rather than in
    it - two plain doors below the builder. They used to be 46px pebbles pinned to the bottom
@@ -813,7 +813,7 @@ body.arriving .foot{animation-delay:.72s;}
 @keyframes undoRun{from{transform:scaleX(1);}to{transform:scaleX(0);}}
 body:has(.timer-pill.on) #undoNote{bottom:calc(84px + env(safe-area-inset-bottom,0px));}
 .ttime{font-family:var(--mono);font-size:20px;font-weight:500;min-width:58px;text-align:center;letter-spacing:-.03em;}
-.tbtn{font-size:13px;font-weight:500;padding:10px 11px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--txt2);cursor:pointer;}
+.tbtn{font-size:13px;font-weight:500;padding:10px 11px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--txt2);cursor:pointer;}
 .tbtn:hover{color:var(--txt);}
 .timer-pill.ring2{background:var(--go);border-color:var(--go);color:#08130d;}
 .timer-pill.ring2 .tbtn{background:rgba(0,0,0,.12);border-color:rgba(0,0,0,.16);color:#08130d;}
@@ -920,7 +920,7 @@ body.forge:has(#make.on) .daybox.today .dayhead{animation-play-state:paused;}
 .sheet{max-width:520px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;}
 .sheet h3{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:600;letter-spacing:-.02em;color:var(--txt);margin-bottom:5px;}
 .sheet p{font-size:13px;color:var(--txt3);margin-bottom:16px;line-height:1.55;}
-.sheet textarea{width:100%;min-height:230px;background:var(--bg);border:1px solid var(--line);border-radius:11px;color:var(--txt2);font-family:var(--mono);font-size:13px;padding:13px;line-height:1.65;resize:vertical;}
+.sheet textarea{width:100%;min-height:230px;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--txt2);font-family:var(--mono);font-size:13px;padding:13px;line-height:1.65;resize:vertical;}
 .sheet-btns{display:flex;gap:8px;margin-top:16px;}
 .last-no{margin-top:8px;padding:12px 4px 2px;text-align:center;font-size:14px;color:var(--txt3);cursor:pointer;}
 /* Centred both ways. The row stretches every button to match the tallest, so as soon as one of
@@ -929,7 +929,7 @@ body.forge:has(#make.on) .daybox.today .dayhead{animation-play-state:paused;}
 .sheet-btns .btn{flex:1;text-align:center;padding:13px;display:flex;align-items:center;justify-content:center;}
 .swaplist{max-height:calc(var(--usablevh) * .58);overflow-y:auto;}
 .swaphead{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--go);margin:16px 0 8px;}
-.swapitem{padding:13px 14px;border:1px solid var(--line);border-radius:11px;margin-bottom:7px;font-size:15px;color:var(--txt);cursor:pointer;transition:.15s;}
+.swapitem{padding:13px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:7px;font-size:15px;color:var(--txt);cursor:pointer;transition:.15s;}
 .swapitem:hover{border-color:#3d434a;background:var(--surface2);}
 .swapitem small{display:block;color:var(--txt3);font-family:var(--mono);font-size:11px;margin-top:4px;}
 
@@ -970,7 +970,7 @@ body.forge:has(#make.on) .daybox.today .dayhead{animation-play-state:paused;}
 body.forge .dayact.del{color:var(--txt2);border-color:#4a2c1c;border-top-color:#6a3f26;border-radius:12px;background:#130c09;}
 body.forge .dayact.del:hover{color:var(--gold);background:#130c09;border-color:#6a3f26;}
 body.light .dayact.del{--bad:#b1332c;}
-.mk-in{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:11px;border:1px solid var(--line);background:var(--surface2);color:var(--txt);font-family:inherit;font-size:15px;}
+.mk-in{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:var(--txt);font-family:inherit;font-size:15px;}
 .mk-in::placeholder{color:var(--txt3);}
 .mk-in:focus{outline:none;border-color:color-mix(in srgb,var(--go) 55%,var(--line));}
 .mk-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;}
@@ -1069,11 +1069,8 @@ body.light .dayact.del{--bad:#b1332c;}
    a control that disappears as the thing it moves reaches the end reads as a bug. */
 /* On the work screen the day states what it is in one line instead of four fields. The settings
    are a door, not a gate - they sit beside the name rather than in front of the list. */
-.mk-head{display:flex;align-items:center;gap:9px;padding:0 0 4px;margin-bottom:14px;
-  border-bottom:1px solid var(--line);}
-.mk-head-n{font-size:16px;font-weight:600;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .mk-head-b{margin-left:auto;flex-shrink:0;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
-  color:var(--txt3);background:transparent;border:1px solid var(--line);border-radius:7px;
+  color:var(--txt3);background:transparent;border:1px solid var(--line);border-radius:8px;
   padding:6px 9px;cursor:pointer;transition:.15s;}
 .mk-head-b:hover{color:var(--go);border-color:var(--go);}
 /* Every exercise was a panel the same colour as the panel behind it, so three in a row read as
@@ -1111,7 +1108,7 @@ body.light .dayact.del{--bad:#b1332c;}
 .mk-foot .mk-setadj{margin-top:0;flex:1;}
 .mk-foot .mk-link{padding:8px 10px;}
 .mk-setadj{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:9px;
-  padding:7px;border-radius:9px;border:1px dashed color-mix(in srgb,var(--line) 70%,transparent);
+  padding:7px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--line) 70%,transparent);
   background:color-mix(in srgb,var(--txt3) 6%,transparent);}
 .mk-setadj > span{font-family:var(--mono);font-size:13px;letter-spacing:.09em;color:var(--txt3);
   min-width:52px;text-align:center;}
@@ -1150,9 +1147,9 @@ body.light .dayact.del{--bad:#b1332c;}
   margin:-8px -6px;border-radius:8px;cursor:pointer;color:var(--txt3);transition:.15s;}
 .dayhead-add:hover{color:var(--go);background:color-mix(in srgb,var(--go) 10%,transparent);}
 .dayhead-add svg{width:13px;height:13px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;}
-.mk-num{width:56px;padding:9px 4px;text-align:center;border-radius:9px;border:1px solid var(--line);background:var(--surface2);color:var(--txt);font-family:var(--mono);font-size:13px;}
+.mk-num{width:56px;padding:9px 4px;text-align:center;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--txt);font-family:var(--mono);font-size:13px;}
 .mk-num:focus{outline:none;border-color:var(--go);}
-.mk-sel{padding:9px 8px;border-radius:9px;border:1px solid var(--line);background:var(--surface2);color:var(--txt2);font-family:inherit;font-size:13px;}
+.mk-sel{padding:9px 8px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--txt2);font-family:inherit;font-size:13px;}
 /* .mk-x:hover and .mk-x svg were declared a SECOND time here, 20 lines below the real ones,
    and won. The delete control hovered plain grey instead of red and drew 13px instead of 15,
    which is the exact opposite of the intent stated above it. Found by the trap sweep. */
@@ -1176,7 +1173,7 @@ body.light .dayact.del{--bad:#b1332c;}
 .pl-stick{position:sticky;top:2px;z-index:3;background:var(--surface);margin:0 -22px;padding:0 22px 8px;}
 .pl-wrap{background:var(--card2,rgba(255,255,255,.03));border:1px solid var(--line);border-radius:12px;padding:14px 8px 10px;margin:4px 0 10px;overflow-x:auto;}
 .pl-wrap svg{display:block;margin:0 auto;max-width:100%;height:auto;}
-.pl-total{text-align:center;font-size:34px;font-weight:700;line-height:1.1;margin:2px 0 2px;color:var(--txt);font-variant-numeric:tabular-nums;}
+.pl-total{text-align:center;font-size:32px;font-weight:700;line-height:1.1;margin:2px 0 2px;color:var(--txt);font-variant-numeric:tabular-nums;}
 .pl-total small{font-size:15px;font-weight:600;color:var(--txt3);margin-left:3px;}
 .pl-read{text-align:center;font-size:13px;color:var(--txt2);margin:0 2px 6px;line-height:1.5;}
 .pl-read b{color:var(--txt);font-weight:600;}
@@ -1226,10 +1223,6 @@ body.light .dayact.del{--bad:#b1332c;}
    button was CANCEL uses the same one rather than inventing a third. */
 .sheet-head{display:flex;align-items:center;gap:10px;margin:0 0 4px;}
 .sheet-head h3{flex:1;min-width:0;margin:0;}
-.pl-glyph{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);flex:none;
-  display:grid;grid-template-columns:1fr 1fr;place-items:center;padding:3px;
-  font-size:10px;line-height:1;color:var(--go);}
-.pl-glyph i{font-style:normal;}
 .sheet-x{width:30px;height:30px;border-radius:999px;border:1px solid var(--line);background:transparent;
   color:var(--txt2);font-size:16px;line-height:1;flex:none;cursor:pointer;padding:0;}
 .sheet-x:active{background:rgba(255,255,255,.08);}
@@ -1462,8 +1455,8 @@ body.forge .sec-label,body.forge .sect-t,body.forge .swaphead,body.forge .finish
 body.forge .num,body.forge .ttime,body.forge .inp,body.forge .sp-tag,
 body.forge .pill,body.forge .sfx-tog,body.forge .card-day{
   font-family:'Share Tech Mono',ui-monospace,monospace;}
-body.forge .wordmark{font-size:31px;font-weight:800;letter-spacing:.13em;}
-@media(max-width:400px){body.forge .wordmark{font-size:27px;letter-spacing:.11em;}}
+body.forge .wordmark{font-size:30px;font-weight:800;letter-spacing:.13em;}
+@media(max-width:400px){body.forge .wordmark{font-size:26px;letter-spacing:.11em;}}
 body.forge .card-name{font-size:16px;font-weight:400;letter-spacing:.01em;}
 body.forge .s-title{font-size:18px;font-weight:400;letter-spacing:.01em;}
 body.forge .ex-n{font-size:20px;letter-spacing:.012em;}
@@ -2030,7 +2023,7 @@ body.light .markglow,body.booting .markglow{animation:none;opacity:0;}
 body.light .card-day,body.light .srow.done .inp,body.light .srow.ispr .inp{text-shadow:none;}
 body.light .srow.done .chk,body.light .srow.ispr .chk,body.light .finishbtn{box-shadow:none;}
 .card::before{display:none;}
-.card{border-radius:13px;}
+.card{border-radius:12px;}
 .pill{border-radius:6px;font-family:var(--mono);font-weight:400;letter-spacing:.07em;text-transform:uppercase;}
 .iconbtn{border-radius:10px;}
 .iconbtn svg,.ex-swap svg,.hold svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
@@ -2042,7 +2035,7 @@ body.light .srow.done .chk,body.light .srow.ispr .chk,body.light .finishbtn{box-
 .ex-links a svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.7;
   stroke-linecap:round;stroke-linejoin:round;}
 .ex-links a{border-radius:8px;}
-.chk,.hold{border-radius:11px;}
+.chk,.hold{border-radius:12px;}
 .srow{border-radius:10px;}
 .mark{flex-shrink:0;}
 /* logging a set lights it */
@@ -2153,7 +2146,7 @@ body.forge .daybox.today .card{border-color:#a0521c;border-top-color:#c06a30;
 body.forge .card .card-name{font-size:16px;white-space:normal;overflow:hidden;text-overflow:clip;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word;}
 body.forge .card-r .pill{font-size:10px;letter-spacing:.04em;padding:3px 6px;}
 body.forge .card-r{gap:6px;}
-body.forge .card-r .lvl{width:22px;height:22px;border-radius:7px;}
+body.forge .card-r .lvl{width:22px;height:22px;border-radius:8px;}
 body.forge .card-r .lvl svg{width:12px;height:12px;}
 /* One drag handle for the whole app (v5.316): 18px in the warm tan. This one was 12px at half
    strength, which is why the hint about it once lit a card with nothing visibly on it. */
@@ -2203,7 +2196,7 @@ body.forge .bg-vig{background:radial-gradient(130% 100% at 50% 30%,transparent 4
    place to tap or drop. A four-workout week fits one phone screen. */
 body.forge .daybox{display:block;position:relative;padding:0 0 0 54px;margin:0 0 8px;}
 body.forge .dayhead{position:absolute;left:0;top:0;bottom:0;width:46px;display:flex;flex-direction:column;align-items:stretch;padding:0;margin:0;box-sizing:border-box;
-  border:1px solid #4a2c1c;border-radius:9px;background:#1a100b;}
+  border:1px solid #4a2c1c;border-radius:10px;background:#1a100b;}
 body.forge .dayhead > span:first-child{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;margin:0;top:0;
   padding:4px 0 0;border:0;background:transparent;box-shadow:none;font-size:10px;line-height:1.15;letter-spacing:.14em;color:var(--txt2);}
 body.forge .dayhead > span:first-child::before{display:none;}
@@ -2322,7 +2315,7 @@ body.forge .ex-links{order:0;margin:0;padding:8px 12px 4px;gap:7px;}
    share the width, so nothing wraps and nothing has to be aimed at. */
 body.forge .ex-links a{flex:1;min-width:0;min-height:54px;height:auto;padding:8px 4px;
   flex-direction:column;justify-content:center;gap:5px;border:1px solid #3a2214;background:#130c09;
-  color:var(--txt3);border-radius:11px;
+  color:var(--txt3);border-radius:12px;
   font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;}
 body.forge .ex-links a svg{width:19px;height:19px;}
 body.forge .ex-links a:active{transform:scale(.97);}
@@ -2334,16 +2327,16 @@ body.forge .sets{padding:0 8px 6px;}
 body.forge .srow{display:grid;grid-template-columns:18px 1fr 1fr 40px;gap:8px;align-items:center;padding:5px 4px;border-radius:0;border-top:1px solid #1e120c;}
 body.forge .srow:first-child{border-top:0;}
 body.forge .sno{width:18px;height:18px;border-radius:5px;font-size:10px;background:transparent;border:0;color:var(--txt3);}
-body.forge .inp{width:100%;box-sizing:border-box;text-align:center;font-size:16px;font-weight:600;padding:7px 0;border:1px solid #241510;border-radius:7px;background:#130c09;color:var(--txt);}
+body.forge .inp{width:100%;box-sizing:border-box;text-align:center;font-size:16px;font-weight:600;padding:7px 0;border:1px solid #241510;border-radius:8px;background:#130c09;color:var(--txt);}
 /* A reps-only or timed set is one cell the size of a weight cell, with its unit beside it, not a bar
    across the row (v5.163). A timed set keeps its hold button before the anvil. */
 body.forge .srow:has(.inp.wide){grid-template-columns:18px 1fr 1fr 40px;}
 body.forge .srow:has(.inp.wide):has(.hold){grid-template-columns:18px 1fr 1fr 40px 40px;}
 body.forge .inp.wide{grid-column:2;}
 body.forge .srow .unit{grid-column:3;justify-self:start;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--txt3);padding-left:4px;}
-body.forge .srow .hold{width:40px;height:34px;border-radius:9px;margin:0;}
+body.forge .srow .hold{width:40px;height:34px;border-radius:10px;margin:0;}
 body.forge .mul{display:none;}
-body.forge .chk{width:40px;height:34px;border-radius:9px;margin:0;border:1px solid #4a2c1c;background:#130c09;}
+body.forge .chk{width:40px;height:34px;border-radius:10px;margin:0;border:1px solid #4a2c1c;background:#130c09;}
 body.forge .srow.done{background:rgba(143,111,190,.08);}
 body.forge .srow.done .inp{border-color:#4a3a6a;color:var(--match);}
 body.forge .srow.ispr{background:rgba(255,138,31,.10);}
@@ -2439,15 +2432,16 @@ body.forge .mk-in::placeholder{color:var(--txt3);}
 /* the two-way and three-way choices (Lifting or Cardio, On or Off, Pounds or Kilograms...) */
 body.forge .preset{border-radius:999px;border:1px solid #4a2c1c;background:#130c09;color:var(--txt3);font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;}
 body.forge .preset.sm{font-family:var(--mono);font-size:11px;letter-spacing:.12em;}
-body.forge .preset.on{background:linear-gradient(180deg,#ffb35c,#ff7a1a 62%,#c85a14);color:#1b0f06;border-color:#ff7a1a;box-shadow:inset 0 1px 0 rgba(255,240,210,.5);}
+/* a picked option is a glowing outline, never filled (v5.392): filled orange is a button you press */
+body.forge .preset.on{background:#1f1109;color:#ffd9b5;border-color:#ff8a1f;box-shadow:0 0 12px rgba(255,138,31,.18);}
 body.forge .mfilt .preset{min-height:38px;}
 /* rows: the picker and the swap list */
-body.forge .swapitem{background:#0e0806;border:1px solid #3a2214;border-radius:12px;color:#fff6e6;}
+body.forge .swapitem{background:#0e0806;border:1px solid #3a2214;border-radius:12px;color:#fff6e6;font-family:'Marcellus',serif;font-size:16px;}   /* a lift's name wears the Forge font in every list (v5.392) */
 body.forge .swapitem.sel{border-color:var(--gold);background:rgba(255,138,31,.08);}
 /* The lifter beside each swap (v5.306). */
 .swapitem.swf{display:flex;align-items:center;gap:11px;padding:9px 12px;}
 .swpic{position:relative;flex:none;width:58px;height:58px;}
-.swpic canvas{display:block;width:58px;height:58px;border-radius:9px;background:#1d1915;border:1px solid #2a1810;}
+.swpic canvas{display:block;width:58px;height:58px;border-radius:10px;background:#1d1915;border:1px solid #2a1810;}
 .swtx{flex:1;min-width:0;}
 body.forge .swaphead{font-family:var(--mono);font-weight:600;font-size:10px;letter-spacing:.18em;color:var(--gold);}
 /* the workout settings page and the builder's chrome */
@@ -2477,8 +2471,7 @@ body.forge .pl-badge{background:#130c09;border-color:#4a2c1c;font-family:var(--m
 body.forge .pl-badge.up{border-color:#8a5433;}
 body.forge .pl-bar{border-color:#4a2c1c;background:#130c09;font-family:var(--mono);}
 body.forge .pl-bar.on{border-color:#8a5433;background:#1d1209;}
-body.forge .pl-glyph,body.forge .sheet-x{border-color:#4a2c1c;background:#130c09;}
-body.forge .pl-glyph{font-family:var(--mono);}
+body.forge .sheet-x{border-color:#4a2c1c;background:#130c09;}
 body.forge .pl-bar{background:#0e0806;border:1px solid #3a2214;border-radius:12px;color:var(--txt2);}
 body.forge .pl-bar.on{border-color:var(--gold);color:#fff6e6;background:rgba(255,138,31,.08);}
 body.forge .pl-bar small{color:var(--txt3);}
@@ -2516,10 +2509,10 @@ body.forge .iconbtn{border-radius:12px;border:1px solid #4a2c1c;border-top-color
   box-shadow:inset 0 1px 0 rgba(255,215,170,.1);}
 body.forge .iconbtn:hover{color:var(--gold);border-color:#6a3f26;}
 /* S6: the history's chips and sub-rows. */
-body.forge .hset{font-family:var(--mono);border-radius:9px;border:1px solid #3a2214;background:#0e0806;color:var(--txt2);}
+body.forge .hset{font-family:var(--mono);border-radius:10px;border:1px solid #3a2214;background:#0e0806;color:var(--txt2);}
 body.forge .hset.pr{border-color:#6a3f26;color:var(--gold);background:rgba(255,138,31,.08);}
 body.forge .hset.mt{border-color:#4a3a6a;color:var(--match);background:rgba(143,111,190,.08);}
-body.forge .hrow-rec{border-radius:9px;}
+body.forge .hrow-rec{border-radius:10px;}
 body.forge .hex-n{font-family:'Marcellus',serif;font-weight:400;font-size:16px;color:#fff6e6;}
 body.forge .hnote{border-radius:10px;}
 /* the forge beam: the same gradient and glow the level-up sheet's own banner is made of */
@@ -2563,7 +2556,7 @@ body.forge.wkpast #weekLabel{color:#d8e4ee;}
 .pw-dots i.on{background:var(--gold);transform:scale(1.25);}
 body.wkpast .pw-dots i.on{background:#9fb0c2;}
 .pw-sum{font-size:13px;color:#9fb0c2;margin:-6px 2px 12px;}
-.pw-back{display:block;margin:6px auto 4px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#ffb070;
+.pw-back{display:block;margin:6px auto 4px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#ffb070;
   background:transparent;border:1px solid #7a4a2a;border-radius:999px;padding:11px 20px;min-height:42px;cursor:pointer;}
 .pw-back[hidden]{display:none;}
 .pwc{cursor:pointer;}
@@ -2640,7 +2633,7 @@ body.forge .inp::placeholder{color:#7a5c46;}
 .pk-lbl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3);text-align:center;margin:14px 0 8px;}
 .pk-kits{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;}
 .pk-kit{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--txt3);background:#0e0806;border:1px solid #2a1810;border-radius:999px;padding:7px 13px;cursor:pointer;}
-.pk-kit.on{color:var(--gold);border-color:#6a3f26;}
+.pk-kit.on{background:#1f1109;color:#ffd9b5;border-color:#ff8a1f;box-shadow:0 0 12px rgba(255,138,31,.18);}
 
 /* Finish screen E (v5.372). The stage sits above the card in the dark; the card keeps every fact it had. */
 .fin-stage{position:relative;width:min(100%,340px);margin:0 auto 4px;aspect-ratio:300/384;}
@@ -2669,17 +2662,15 @@ body.forge .inp::placeholder{color:#7a5c46;}
 .fq-sheet{width:100%;max-width:520px;margin:0 auto;background:var(--surface);border-top:2px solid #b87a3c;border-radius:20px 20px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom,0px));max-height:78vh;overflow-y:auto;animation:fqUp .3s cubic-bezier(.2,.9,.3,1.05);}
 @keyframes fqUp{from{transform:translateY(100%);}to{transform:none;}}
 /* ---------- add an exercise: muscle tiles, picture chips, tick and ADD n (v5.388) ---------- */
-#axOvl.on{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;padding:0;overflow:hidden;}
-.ax-sh{width:100%;max-width:520px;margin:0 auto;box-sizing:border-box;height:min(90dvh,820px);display:flex;flex-direction:column;gap:10px;
-  background:var(--surface);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;
-  padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));animation:fqUp .34s cubic-bezier(.2,.9,.3,1.04);}
+/* the same sheet as every other since v5.392 (owner's pick): margin, corners, grab bar, title */
+#axOvl.on{overflow:hidden;}
+body.forge .ax-sh{box-sizing:border-box;height:min(84dvh,780px,calc(100dvh - 54px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--kb,0px)));display:flex;flex-direction:column;gap:10px;padding:22px 14px 14px;}
 .ax-tt{display:flex;align-items:center;gap:8px;min-height:40px;}
 .ax-tt h3{flex:1;min-width:0;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .ax-bk{width:0;height:40px;padding:0;border:0 solid var(--line);border-radius:999px;background:transparent;color:var(--txt2);opacity:0;overflow:hidden;
   display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;transition:width .3s,opacity .3s;}
 .ax-bk svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;}
 #axOvl.inl .ax-bk{width:40px;border-width:1px;opacity:1;}
-.ax-tt .sheet-x{width:40px;height:40px;flex:none;}
 .ax-vp{flex:1;min-height:0;overflow:hidden;}
 .ax-trk{display:flex;width:200%;height:100%;transition:transform .36s cubic-bezier(.3,.8,.3,1);}
 #axOvl.inl .ax-trk{transform:translateX(-50%);}
@@ -2691,21 +2682,21 @@ body.forge .inp::placeholder{color:#7a5c46;}
 .ax-tl:active{transform:scale(.96);}
 .ax-tl svg{width:100%;height:92px;display:block;}
 .ax-tl b{display:block;font:400 16px 'Marcellus',serif;color:var(--txt);}
-.ax-tl small{font-family:var(--mono);font-size:10.5px;color:var(--txt3);}
-.ax-all{margin:10px 0 4px;padding:14px;text-align:center;border:1px solid var(--line);border-radius:999px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--txt2);cursor:pointer;}
-.ax-mk{margin:8px 0 4px;padding:14px;text-align:center;border:1px dashed color-mix(in srgb,var(--go) 40%,var(--line));border-radius:999px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--go);cursor:pointer;}
+.ax-tl small{font-family:var(--mono);font-size:11px;color:var(--txt3);}
+.ax-all{margin:10px 0 4px;padding:14px;text-align:center;border:1px solid var(--line);border-radius:999px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--txt2);cursor:pointer;}
+.ax-mk{margin:8px 0 4px;padding:14px;text-align:center;border:1px dashed color-mix(in srgb,var(--go) 40%,var(--line));border-radius:999px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--go);cursor:pointer;}
 .ax-sub{display:flex;gap:7px;overflow-x:auto;padding:0 0 8px;scrollbar-width:none;align-items:stretch;}
 .ax-sub::-webkit-scrollbar{display:none;}
 .ax-sub:empty{display:none;}
 .ax-ch{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:62px;padding:6px 10px 7px;cursor:pointer;
-  border:1px solid var(--line);border-radius:14px;background:#140b07;color:var(--txt2);font-size:12.5px;}
+  border:1px solid var(--line);border-radius:14px;background:#140b07;color:var(--txt2);font-size:13px;}
 .ax-ch svg{width:60px;height:60px;display:block;}
 .ax-ch.on{background:#2a160b;border-color:var(--gold);color:#ffd9a8;box-shadow:0 0 0 1px var(--gold) inset;}
 .ax-h{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--txt3);padding:8px 2px 4px;}
 .ax-it{display:flex;align-items:center;gap:10px;min-height:52px;padding:9px 2px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);cursor:pointer;animation:axIn .3s both;}
 @keyframes axIn{from{opacity:0;transform:translateX(14px);}to{opacity:1;transform:none;}}
-.ax-it>div{flex:1;min-width:0;font-size:15px;color:var(--txt);}
-.ax-it small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--txt3);margin-top:2px;}
+.ax-it>div{flex:1;min-width:0;font-family:'Marcellus',serif;font-size:16px;color:var(--txt);}
+.ax-it small{display:block;font-family:var(--mono);font-size:11px;color:var(--txt3);margin-top:2px;}
 .ax-it small i{font-style:normal;color:#ffcf6a;}
 .ax-it u{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--line);text-decoration:none;display:flex;align-items:center;justify-content:center;flex:none;transition:background .15s,transform .15s;}
 .ax-it u svg{width:16px;height:16px;fill:none;stroke:#1a0c05;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0;}
@@ -2715,16 +2706,16 @@ body.forge .inp::placeholder{color:#7a5c46;}
 .ax-it.inw u svg{opacity:1;stroke:var(--txt3);}
 .ax-it .ax-ed{width:36px;height:36px;border-radius:999px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;}
 .ax-it .ax-ed svg{width:16px;height:16px;fill:none;stroke:var(--txt2);stroke-width:1.6;stroke-linejoin:round;}
-.ax-go{flex:none;text-align:center;padding:15px;border-radius:999px;border:0;font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;
+.ax-go{flex:none;text-align:center;padding:15px;border-radius:999px;border:0;font-family:var(--mono);font-size:13px;letter-spacing:.14em;
   background:linear-gradient(#ffa54a,#e0761c);color:#1a0c05;cursor:pointer;transition:opacity .2s;}
 .ax-go.off{opacity:.4;}
 #session .exc.ax-new{animation:axPop .7s cubic-bezier(.2,1.4,.4,1);border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 22px rgba(255,138,31,.35);}
 @keyframes axPop{from{opacity:0;transform:translateY(18px) scale(.95);}to{opacity:1;transform:none;}}
-html.mo-off .ax-sh,html.mo-off .ax-it,html.mo-off #session .exc.ax-new{animation:none;}
+html.mo-off .ax-it,html.mo-off #session .exc.ax-new{animation:none;}
 html.mo-off .ax-trk,html.mo-off .ax-bk{transition:none;}
 
 :root.mo-off .fq-sheet{animation:none;}
-.fq-st{display:flex;align-items:center;gap:9px;font-size:21px;margin-bottom:10px;color:var(--txt);}
+.fq-st{display:flex;align-items:center;gap:9px;font-size:20px;margin-bottom:10px;color:var(--txt);}
 .fq-st svg{width:26px;height:26px;flex:none;}
 .fq-x{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;color:var(--txt2);}
 .lvl svg.bcp{width:19px;height:19px;stroke:none;}
@@ -2799,7 +2790,7 @@ html.mo-off .fin-lvl::after{animation:none;display:none;}
 .lvl-row:hover{background:rgba(255,138,31,.08);}
 .lvl-n{flex:1;min-width:0;font-family:'Marcellus',serif;font-size:15px;font-weight:400;color:var(--txt);margin:0;white-space:normal;line-height:1.2;}
 .lvl-nums{display:flex;flex-direction:column;align-items:flex-end;gap:2px;}
-.lvl-num{display:inline-flex;align-items:baseline;gap:3px;font-family:var(--mono);font-weight:700;font-size:24px;color:#fff6e6;border-radius:7px;padding:0 4px;white-space:nowrap;}
+.lvl-num{display:inline-flex;align-items:baseline;gap:3px;font-family:var(--mono);font-weight:700;font-size:24px;color:#fff6e6;border-radius:8px;padding:0 4px;white-space:nowrap;}
 .lvl-num small{font-size:10px;font-weight:500;color:var(--txt2);letter-spacing:.03em;}
 .lvl-num.up:hover{background:rgba(255,138,31,.14);}
 .lvl-gn{font-size:11px;font-weight:500;color:var(--txt3);font-style:normal;margin-right:3px;}
@@ -2821,7 +2812,7 @@ html.mo-off .fin-lvl::after{animation:none;display:none;}
 .lvl-skip:hover{color:var(--txt);border-color:#8a5433;}
 /* Level ups you can judge: the count line, then one card per exercise with its evidence. */
 .lvl-ask{position:relative;margin:26px 2px 0;text-align:center;}
-.lvl-ask b{display:block;font-family:'Marcellus',serif;font-weight:400;font-size:21px;color:#fff6e6;line-height:1.2;}
+.lvl-ask b{display:block;font-family:'Marcellus',serif;font-weight:400;font-size:20px;color:#fff6e6;line-height:1.2;}
 .lvl-ask span{display:block;margin-top:7px;font-size:13px;color:var(--txt2);line-height:1.4;}
 .lvl-card{border:1px solid #4a2c1c;border-radius:12px;padding:11px 12px 12px;background:#130c09;margin-bottom:9px;}
 #lvlList{max-height:calc(var(--usablevh) * .56);}
@@ -2869,10 +2860,10 @@ html.mo-off .lvl-row{opacity:1;transform:none;transition:none;}
 .lu-new small{font-size:11px;color:var(--txt3);margin-left:3px;}
 .lu-row.y .lu-new{color:var(--gold);text-shadow:0 0 14px rgba(255,200,120,.85);}
 .lu-row.n .lu-new{color:#8a7766;}
-.lu-did{font-size:12px;color:var(--txt3);line-height:1.35;overflow-wrap:anywhere;}
+.lu-did{font-size:13px;color:var(--txt3);line-height:1.35;overflow-wrap:anywhere;}
 .lu-act{grid-column:2;grid-row:1 / span 3;display:flex;flex-direction:column;gap:6px;width:112px;}
 #lvlOvl .lu-b{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;min-height:36px;border-radius:999px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;white-space:nowrap;}
-#lvlOvl .lu-b.l{background:rgba(79,214,138,.1);border:1.5px solid #4fd68a;color:#4fd68a;min-height:34px;font-size:10.5px;}
+#lvlOvl .lu-b.l{background:rgba(79,214,138,.1);border:1.5px solid #4fd68a;color:#4fd68a;min-height:34px;font-size:11px;}
 #lvlOvl .lu-b.l svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;}
 #lvlOvl .lu-b.n{background:#1a100b;border:1px solid #6a4430;color:var(--txt2);}
 #lvlOvl .lu-b.u{min-height:30px;font-size:10px;color:#8a7766;border:1px dashed #4a2c1c;}
@@ -2883,7 +2874,7 @@ html.mo-off .lvl-row{opacity:1;transform:none;transition:none;}
 .lu-foot:empty{display:none;}
 #lvlOvl .lu-go{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:46px;border-radius:999px;padding:12px;font-family:var(--mono);letter-spacing:.14em;font-size:13px;
   background:linear-gradient(180deg,#ffb35c,#e0842f 60%,#b85d20);color:#1b0f06;box-shadow:inset 0 1px 0 rgba(255,245,220,.7),0 0 24px -4px rgba(255,150,50,.7);}
-#lvlOvl .lu-later{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:42px;border-radius:999px;padding:10px;font-family:var(--mono);letter-spacing:.14em;font-size:12px;background:#1a100b;border:1px solid #6a4430;color:var(--txt2);}
+#lvlOvl .lu-later{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:42px;border-radius:999px;padding:10px;font-family:var(--mono);letter-spacing:.14em;font-size:11px;background:#1a100b;border:1px solid #6a4430;color:var(--txt2);}
 .lu-chk{display:flex;align-items:center;justify-content:center;gap:9px;min-height:36px;cursor:pointer;font-size:14px;color:var(--txt2);}
 .lu-chk input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border:1.5px solid #7a4a2a;border-radius:5px;background:#140c08;display:grid;place-content:center;margin:0;cursor:pointer;}
 .lu-chk input:checked{background:var(--gold);border-color:var(--gold);}
@@ -2918,7 +2909,7 @@ body.light #wcover{background:linear-gradient(180deg,#04322f 0%,#021c1b 42%,#010
 /* ---------- history ---------- */
 .hh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px;}
 .hh h3{margin-bottom:0;}
-.hseg{display:flex;gap:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex-shrink:0;}
+.hseg{display:flex;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-shrink:0;}
 .hsegb{padding:7px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);cursor:pointer;background:transparent;transition:.15s;}
 .hsegb:hover{color:var(--txt2);}
 /* Touch sizes on Workouts finished. Nothing here changes what is drawn or how tall anything
@@ -2944,7 +2935,7 @@ body.light #wcover{background:linear-gradient(180deg,#04322f 0%,#021c1b 42%,#010
 .achm small{font-size:10px;line-height:1.25;color:var(--txt3);}
 .achm.off svg path{stroke:var(--line);}.achm.off svg text{fill:var(--txt3);}
 .achm.off b{color:var(--txt3);}
-.hrow{display:flex;align-items:center;gap:11px;padding:12px 13px;border:1px solid var(--line);border-radius:11px;margin-bottom:6px;background:var(--surface);cursor:pointer;transition:.15s;}
+.hrow{display:flex;align-items:center;gap:11px;padding:12px 13px;border:1px solid var(--line);border-radius:12px;margin-bottom:6px;background:var(--surface);cursor:pointer;transition:.15s;}
 .hrow:hover{border-color:color-mix(in srgb,var(--hc) 45%,var(--line));background:var(--surface2);}
 .hrow-b{flex:1;min-width:0;}
 .hrow-d{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--hc);}
@@ -2959,7 +2950,7 @@ body.light #wcover{background:linear-gradient(180deg,#04322f 0%,#021c1b 42%,#010
 .hrow.hadd:hover{color:var(--gold);}
 .hcal-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}
 .hcal-t{font-family:'Marcellus',serif;font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt);}
-.hnav{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--txt2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;}
+.hnav{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--txt2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;}
 .hnav:hover{color:var(--txt);border-color:color-mix(in srgb,var(--go) 40%,var(--line));}
 .hgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
 /* the week strip: seven days, lit where something happened, gold where a record fell */
@@ -2980,12 +2971,12 @@ body.light #wcover{background:linear-gradient(180deg,#04322f 0%,#021c1b 42%,#010
 .hnone{color:var(--txt3);font-size:13px;padding:14px 4px 18px;text-align:center;}
 /* What a day was carrying and never got (v5.264). Dashed and grey on purpose: it is a record,
    not a telling off, and it must never compete with the sessions above it. */
-.hmiss{margin-top:9px;padding:11px 14px;border:1px dashed var(--line);border-radius:11px;}
+.hmiss{margin-top:9px;padding:11px 14px;border:1px dashed var(--line);border-radius:12px;}
 .hmiss b{display:block;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.16em;
   text-transform:uppercase;color:var(--txt3);}
 .hmiss span{display:block;font-size:13px;color:var(--txt2);margin-top:5px;line-height:1.5;}
 .hdow{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--txt3);text-align:center;padding:2px 0 4px;}
-.hcell{position:relative;aspect-ratio:1;border-radius:9px;border:1px solid transparent;display:flex;align-items:center;justify-content:center;
+.hcell{position:relative;aspect-ratio:1;border-radius:10px;border:1px solid transparent;display:flex;align-items:center;justify-content:center;
   font-family:var(--mono);font-size:11px;color:var(--txt3);}
 .hcell.pad{opacity:0;}
 .hcell.has{background:var(--surface2);border-color:color-mix(in srgb,var(--hc) 40%,var(--line));color:var(--txt);cursor:pointer;transition:.15s;}
@@ -2999,7 +2990,7 @@ body.light #wcover{background:linear-gradient(180deg,#04322f 0%,#021c1b 42%,#010
 .hex{padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);}
 .hex-n{font-size:13px;color:var(--txt2);margin-bottom:6px;}
 .hex-s{display:flex;flex-wrap:wrap;gap:5px;}
-.hset{font-family:var(--mono);font-size:11px;color:var(--txt);background:var(--surface2);border:1px solid var(--line);border-radius:7px;padding:4px 8px;cursor:pointer;}
+.hset{font-family:var(--mono);font-size:11px;color:var(--txt);background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:4px 8px;cursor:pointer;}
 .hset.pr{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,transparent);}
 .hset.mt{color:var(--match);border-color:color-mix(in srgb,var(--match) 45%,transparent);}
 /* a chip mid-correction: the inputs take the chip's seat, sized like the builder's m/s pair */
@@ -3007,11 +2998,10 @@ body.light #wcover{background:linear-gradient(180deg,#04322f 0%,#021c1b 42%,#010
 .hset.hed i{font-style:normal;color:var(--txt3);font-size:11px;}
 .hset.hed .mk-num.sm{font-size:13px;}
 .hnote{margin-top:14px;font-size:13px;color:var(--txt3);line-height:1.6;font-style:italic;}
-.hdel{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding:13px;border-radius:11px;cursor:pointer;transition:.15s;
-  border:1px solid var(--line);background:var(--surface);
-  font-family:'Marcellus',serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--txt2);}
-.hdel svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;}
-.hdel:hover{color:var(--gold);border-color:#6a3f26;}
+/* Delete is one button everywhere (v5.392, owner's pick): the red bin with words, at the bottom. */
+.hdel{display:flex;align-items:center;justify-content:center;gap:9px;box-sizing:border-box;width:100%;min-height:40px;margin-top:12px;padding:0 14px;border-radius:999px;cursor:pointer;
+  border:1px solid #4a2c1c;background:#130c09;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--txt2);}
+.hdel svg{width:18px;height:18px;fill:none;stroke:#ff5d6c;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
 .hdel:active{transform:scale(.99);}
 
 /* ---------- footer: a real panel, not fine print ---------- */
@@ -3021,7 +3011,7 @@ body.light #wcover{background:linear-gradient(180deg,#04322f 0%,#021c1b 42%,#010
 .fbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
   padding:15px 6px 13px;border-radius:12px;border:1px solid var(--line);cursor:pointer;transition:.15s;
   background:linear-gradient(180deg,rgba(190,214,255,.05),rgba(190,214,255,.008)),var(--surface);
-  font-family:'Marcellus',serif;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--txt2);text-align:center;line-height:1.25;}
+  font-family:'Marcellus',serif;font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--txt2);text-align:center;line-height:1.25;}
 .fbtn svg{width:17px;height:17px;fill:none;stroke:var(--txt3);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:.15s;}
 .fbtn:hover{color:var(--txt);border-color:color-mix(in srgb,var(--go) 40%,var(--line));
   box-shadow:0 0 22px -12px color-mix(in srgb,var(--go) 80%,transparent);}
@@ -3331,7 +3321,7 @@ html.light .sp-mark .cut,body.light .sp-mark .cut{fill:#e9eef5;}
   background:linear-gradient(90deg,transparent,var(--gold),transparent);}
 #splash.struck .lx-rule{animation:lxRule .5s cubic-bezier(.3,.7,.3,1) .04s both;}
 .lx-word{font-family:'Big Shoulders Display','Barlow Condensed',var(--sans);font-weight:800;
-  font-size:31px;line-height:1.2;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;
+  font-size:30px;line-height:1.2;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;
   color:var(--txt);opacity:0;}
 #splash.struck .lx-word{animation:lxIn .5s cubic-bezier(.2,.7,.3,1) .08s both;}
 /* The ember the mark is standing on. Static - it is a light source, not an effect. */
@@ -3378,7 +3368,7 @@ html.light .sp-mark .cut,body.light .sp-mark .cut{fill:#e9eef5;}
 :root.mo-off #splash.struck .lx-rule,:root.mo-off .lx-rule{animation:none;width:112px;}
 :root.mo-off .lx-in{transition:opacity .28s ease;}
 :root.mo-off #splash.out .lx-in{transform:none;}
-@media(max-width:360px){.lx-word{font-size:27px;}}
+@media(max-width:360px){.lx-word{font-size:26px;}}
 /* v5.370: Pump Day earned, the lock melts (owner picked A of three, 9 Dec). The three kinds sit under the
    question; the one just earned fills its last notch, its padlock heats white and melts off, and its lifter
    starts moving. */
@@ -3552,14 +3542,14 @@ body.wcon{overflow:hidden;}
 .wc-rule{width:104px;height:1px;margin:19px 0 17px;
   background:linear-gradient(90deg,transparent,var(--gold),transparent);}
 .wc-t{font-family:'Big Shoulders Display','Barlow Condensed',var(--sans);font-weight:800;
-  font-size:33px;line-height:1.15;letter-spacing:.13em;text-transform:uppercase;color:var(--txt);}
+  font-size:32px;line-height:1.15;letter-spacing:.13em;text-transform:uppercase;color:var(--txt);}
 .wc-s{margin-top:11px;font-size:13px;line-height:1.5;color:var(--txt2);}
 .wc-picks{display:flex;flex-direction:column;gap:11px;width:100%;margin-top:27px;}
 .wc-picks .ez-card{margin-bottom:0;}
 /* Two answers, weighted the same. Neither is the recommended one - somebody walking into a gym
    either has a plan or wants one handed to them, and the app has no business guessing which. */
 .wc-pick{display:block;width:100%;text-align:left;cursor:pointer;
-  padding:16px 17px;border-radius:13px;border:1px solid var(--line);
+  padding:16px 17px;border-radius:12px;border:1px solid var(--line);
   background:linear-gradient(180deg,rgba(255,150,70,.05),rgba(255,150,70,.01)),var(--surface);
   color:var(--txt);transition:border-color .15s,background .15s,transform .12s;}
 .wc-pick b{display:block;font-size:15px;font-weight:600;letter-spacing:.01em;}
@@ -3569,7 +3559,7 @@ body.wcon{overflow:hidden;}
 /* The safety pair: a question and its No/Yes, styled like everything else on the welcome so
    it reads as part of the conversation rather than a form that wandered in. */
 .wc-q{width:100%;text-align:left;font-size:15px;line-height:1.5;color:var(--txt);
-  padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:var(--surface);}
+  padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);}
 .wc-yn{display:flex;gap:9px;margin-top:11px;}
 .wc-yn-b{flex:1;padding:10px 0;border-radius:10px;border:1px solid var(--line);cursor:pointer;
   background:none;color:var(--txt2);font-size:15px;font-weight:600;letter-spacing:.02em;
@@ -3687,13 +3677,13 @@ body.forge .exc .srow{grid-template-columns:18px 1fr 1fr 48px;padding:6px 4px;}
 .ed-drum .rim.l{inset:0 auto 0 0;}
 .ed-drum .win{position:absolute;left:8px;right:8px;top:50%;height:46px;margin-top:-23px;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);background:rgba(255,138,31,.08);border-radius:4px;pointer-events:none;z-index:3;}
 .ed-drum .it{position:absolute;left:0;right:0;top:50%;height:44px;margin-top:-22px;display:flex;align-items:center;justify-content:center;gap:5px;font-family:var(--mono);font-size:30px;color:#f3e6d4;backface-visibility:hidden;will-change:transform,opacity;}
-.ed-drum .it small{font-size:12px;color:#bd9678;align-self:flex-end;margin-bottom:10px;}
+.ed-drum .it small{font-size:13px;color:#bd9678;align-self:flex-end;margin-bottom:10px;}
 .ed-drum .it .mk{position:absolute;left:18px;font-size:10px;letter-spacing:1px;font-family:var(--mono);}
 .ed-drum .it .mk.last{color:#9fb0c2;}.ed-drum .it .mk.up{color:#8fd486;}.ed-drum .it .mk.plan{color:#ffb070;}
 .ed-flap{position:absolute;right:-16px;top:50%;width:26px;height:20px;margin-top:-10px;z-index:4;transform-origin:100% 50%;pointer-events:none;}
 .ed-flap svg{display:block;}
 .ed-dhint{font-family:var(--mono);font-size:11px;color:#8a7766;letter-spacing:1px;}
-.ed-type{all:unset;box-sizing:border-box;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:2px;color:#9fb0c2;border:1px solid #3a434d;border-radius:999px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;}
+.ed-type{all:unset;box-sizing:border-box;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:2px;color:#9fb0c2;border:1px solid #3a434d;border-radius:999px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;}
 .ed-type:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 @media (prefers-reduced-motion:reduce){.ed-flap{transition:none;}}
 body.forge .exc .srow:has(.inp.wide){grid-template-columns:18px 1fr 1fr 48px;}
@@ -3733,9 +3723,12 @@ body.forge .exc{position:relative;}
 .rf-nums s{font-size:22px;color:var(--txt3);}
 .rf-nums i{font-style:normal;font-size:18px;color:#8fa6bd;}
 .rf-nums b{font-size:40px;font-weight:400;color:#dfe9f3;}
-.rf-nums small{font-size:12px;color:var(--txt2);}
+.rf-nums small{font-size:13px;color:var(--txt2);}
 #backOvl .bk-note,#rfOvl .bk-note{margin:16px 0 0;text-align:center;font-size:13px;color:var(--txt2);}
 #backOvl .bk-foot,#rfOvl .bk-foot{position:relative;margin-top:18px;}
+/* same font and shape as every other button; only the steel is its own (v5.392) */
+#backOvl .bk-go,#rfOvl .bk-go,#backOvl .lvl-skip,#rfOvl .lvl-skip{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;}
+#backOvl .lvl-skip,#rfOvl .lvl-skip{border-radius:999px;min-height:40px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 14px;background:#130c09;}
 #backOvl .bk-go,#rfOvl .bk-go{width:100%;box-sizing:border-box;padding:0 14px;min-height:40px;border-radius:999px;display:flex;align-items:center;text-align:center;justify-content:center;font-weight:800;letter-spacing:.16em;font-size:11px;
   background:linear-gradient(180deg,#c9d8e6,#8fa6bd 60%,#6c8298);color:#0d141b;border-color:transparent;box-shadow:inset 0 1px 0 rgba(240,248,255,.7);}
 body.forge .exc .srow.next .inp{border-color:#6a3f26;}
@@ -3786,7 +3779,9 @@ body.forge .sheet.has-x>h3:first-of-type{padding-right:46px;}
    further out now, and the title keeps clear air under it. */
 body.forge .sheet.has-x>h3:first-of-type:not([data-ttl]){margin-bottom:14px;}
 body.forge .sheet-head{margin-bottom:12px;}
-body.forge .sheet.edsheet.has-x>.ed-ex{padding:0 46px;}
+/* the number sheet says what it is, with the lift under it (v5.392) */
+body.forge .edsheet>.ed-ex{font-size:20px;letter-spacing:.01em;line-height:1.2;color:#fff6e6;text-align:left;padding-right:46px;}
+body.forge .edsheet>.ed-set{text-align:left;color:var(--txt2);margin:1px 0 12px;padding-right:46px;}
 body.forge .sheet.has-x>.hh{flex-wrap:wrap;gap:10px 12px;}
 body.forge .sheet.has-x>.hh h3{flex:1 0 100%;padding-right:46px;}
 body.forge .sheet-head>.sheet-x,body.forge .dsh>.sheet-x{margin:-8px -8px 0 0;}
@@ -3838,7 +3833,7 @@ html.mo-off body.forge #settingsOvl .set-sec::after{transition:none;}
    way a chosen setting is. */
 body.forge .wc-yn-b{border-radius:999px;min-height:40px;padding:0 14px;border:1px solid #4a2c1c;background:#130c09;color:var(--txt2);
   font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;}
-body.forge .wc-yn-b.on{background:linear-gradient(180deg,#ffb35c,#ff7a1a 62%,#c85a14);border-color:#ff7a1a;color:#1b0f06;}
+body.forge .wc-yn-b.on{background:#1f1109;border-color:#ff8a1f;color:#ffd9b5;box-shadow:0 0 12px rgba(255,138,31,.18);}
 body.forge .wc-go{border-radius:999px;padding:12px 18px;text-align:center;background:rgba(255,138,31,.08);border:1px solid #4a2c1c;}
 body.forge .wc-go:not(:disabled){border-color:#a0521c;}
 body.forge .wc-go b{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);}
@@ -3970,6 +3965,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
       <div class="s-title" id="mkTitle">New workout</div>
       <div class="s-sub" id="mkSub"></div>
     </div>
+    <button class="mk-head-b" id="mkSet" onclick="mkShell(true)" hidden>WORKOUT SETTINGS</button>
   </div>
   <div class="s-body" id="mkBody"></div>
 </div>
@@ -3978,13 +3974,12 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 
 <div class="ovl" id="pumpOvl">
   <div class="sheet" style="max-width:400px">
-    <div class="exed-h"><h3 style="margin-bottom:0">Pump Day</h3>
-      <button class="dayact del" title="Remove Pump Day" aria-label="Remove Pump Day from Saved workouts" onclick="pumpHideAsk()">
-        <svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4.5h4V6M6.5 6l.7 10h5.6l.7-10M9 9v4M11 9v4"/></svg></button></div>
+    <div class="exed-h"><h3 style="margin-bottom:0">Pump Day</h3></div>
     <p>High reps, light weight, short rests. Its numbers stay separate, so nothing here touches your real progression.</p>
     <div class="pk-kinds" id="pkKinds"></div>
     <div class="pk-lbl">What do you have today?</div>
     <div class="pk-kits" id="pkKits"></div>
+    <button class="hdel" style="margin-top:16px" onclick="pumpHideAsk()"><svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4.5h4V6M6.5 6l.7 10h5.6l.7-10M9 9v4M11 9v4"/></svg>Delete Pump Day</button>
     <div class="sheet-btns">
       <div class="btn" onclick="closeOvl('pumpOvl')">Not now</div>
       <div class="btn btn-go" onclick="pumpGo()">Start</div>
@@ -4602,7 +4597,6 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 <div class="ovl" id="scrapOvl">
   <div class="sheet" style="max-width:440px">
     <div class="dsh">
-      <span class="dsd"><b>OUT</b><i id="scrapN"></i></span>
       <span class="dst">Scrap heap</span>
       <button class="dsb dsx" onclick="closeOvl('scrapOvl')" title="Close"><svg viewBox="0 0 20 20"><path d="M6 6l8 8M14 6l-8 8"/></svg></button>
     </div>
@@ -4616,7 +4610,6 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 <div class="ovl" id="vaultOvl">
   <div class="sheet" style="max-width:440px">
     <div class="dsh">
-      <span class="dsd"><b>DAYS</b><i id="vaultN"></i></span>
       <span class="dst">Go back to a day</span>
       <button class="dsb dsx" onclick="closeOvl('vaultOvl')" title="Close"><svg viewBox="0 0 20 20"><path d="M6 6l8 8M14 6l-8 8"/></svg></button>
     </div>
@@ -4651,7 +4644,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
      narrow with picture chips, lifts are ticked and added together. The two older pickers
      (#exAddOvl, #mkPickOvl) stay in the page unopened, only so their closeOvl calls still land. -->
 <div class="ovl" id="axOvl" onclick="if(event.target===this)axClose()">
-  <div class="ax-sh">
+  <div class="sheet ax-sh">
     <div class="ax-tt"><button class="ax-bk" onclick="axBack()" aria-label="Back to muscles"><svg viewBox="0 0 20 20"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
       <h3 id="axTtl">Add an exercise</h3>
       <button class="sheet-x" onclick="axClose()" aria-label="Close"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
@@ -4772,8 +4765,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 <div class="ovl" id="plateOvl" style="z-index:300">
   <div class="sheet" style="max-width:440px">
     <div class="sheet-head">
-      <span class="pl-glyph" aria-hidden="true"><i>+</i><i>&minus;</i><i>&times;</i><i>=</i></span>
-      <h3 id="plTitle">Plate calculator</h3>
+      <h3 id="plTitle" data-ttl="Plate calculator"></h3>
       <!-- The way out is the X now, and it is still a plain undo of the whole visit: nothing on
            this sheet touches stored data until CONFIRM. -->
       <button class="sheet-x" onclick="plCancel()" aria-label="Close">&times;</button>
@@ -8930,7 +8922,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.391';
+var APPV='v5.392';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -11597,9 +11589,9 @@ function bonusActions(id,dk){
   var w=W[id];if(!w)return;
   document.getElementById('mkActTtl').textContent=w.name.replace('Optional: ','');
   document.getElementById('mkActSub').textContent='A bonus, not on this week\'s plan.';
-  document.getElementById('mkActBody').innerHTML=
-    '<div class="btn btn-go" onclick="closeOvl(\'mkActOvl\');bonusTap(\''+id+'\',\''+dk+'\')">OPEN THE SESSION</div>'+
-    (bonusKept(id)?'':'<div class="btn" onclick="bonusKeep(\''+id+'\')">SAVE THIS WORKOUT</div>');
+  document.getElementById('mkActBody').innerHTML=dsRows(
+    dsRow('again','Open the session','closeOvl(\'mkActOvl\');bonusTap(\''+id+'\',\''+dk+'\')')+
+    (bonusKept(id)?'':dsRow('shelf','Save this workout','bonusKeep(\''+id+'\')')));
   openHeld('mkActOvl');
 }
 function bonusKeep(id){
@@ -13762,8 +13754,8 @@ function openEdit(id,i,which,quiet){
   var cur=parseFloat(curEl.value)||parseFloat(curEl.placeholder)||0;
   var isSec=(r.sets.split('\n')[i]||'').indexOf('sec')>-1;
   edCtx={id:id,i:i,which:which,val:cur,open:cur,isSec:isSec,ex:rex,nm:r.name};
-  document.getElementById('edEx').textContent=r.name;
-  document.getElementById('edSet').textContent='Set '+(i+1)+' \u00b7 '+(which==='w'?'Weight':(isSec?'Seconds':'Reps'));
+  document.getElementById('edEx').textContent=which==='w'?'Weight':(isSec?'Seconds':'Reps');
+  document.getElementById('edSet').textContent=r.name+' \u00b7 Set '+(i+1);
   // wUnitName itself, so this label cannot drift from the unit beside every number (v5.266).
   // It used to spell the weight out because the other two branches are whole words; short won,
   // and the symbol won over kgs, which is not a unit.
@@ -15821,6 +15813,12 @@ var DSI={
 function dsBtn(icon,label,call,cls){
   return '<button class="dsb'+(cls?' '+cls:'')+'" onclick="'+call+'"><svg viewBox="0 0 20 20">'+DSI[icon]+'</svg><b>'+label+'</b></button>';
 }
+// Menus are rows, icon and words, delete last (v5.392, owner's pick): the day sheet, a held workout,
+// a bonus and the exercise menu all draw this one row.
+function dsRow(icon,label,call){
+  return '<button class="xm-row" onclick="'+call+'"><svg viewBox="0 0 20 20">'+DSI[icon]+'</svg><span>'+label+'</span></button>';
+}
+function dsRows(h){return '<div class="xm-list">'+h+'</div>';}
 var DSDAY=null;
 // Everything the hold used to offer, for one workout, as icons with their words under them.
 function dsActions(id,dk){
@@ -15828,16 +15826,16 @@ function dsActions(id,dk){
   var locked=loggedCount(id)===0&&lwOn(loggedThisWeek(),id,dk);
   var raise=levelPlan(id).length||lvlHidden(id);
   var far=easePlan(id).length;
-  var h='<div class="dsrow">';
-  if(locked)h+=dsBtn('again','Do again','unsealOne(\''+id+'\')');
-  if(raise)h+=dsBtn('up','Level up','closeOvl(\'dayOvl\');openLevel(\''+id+'\',true)');
-  if(far)h+=dsBtn('down','Lower targets','closeOvl(\'dayOvl\');openEase(\''+id+'\')');
-  h+=dsBtn('edit','Edit','closeOvl(\'dayOvl\');openMake(\''+id+'\',\''+(mine?id:'')+'\')');
-  h+=dsBtn('copy','Duplicate','closeOvl(\'dayOvl\');mkDuplicate(\''+id+'\')');
-  h+=dsBtn('send','Send','closeOvl(\'dayOvl\');shareOne(\''+id+'\')');
-  h+=dsBtn('shelf',mine?'Move to Saved':'Off the week','closeOvl(\'dayOvl\');savedOpen();planDropDay(\''+id+'\',\''+dk+'\');dsMoved(\''+id+'\')');
-  if(mine)h+=dsBtn('bin','Delete','dsDelete(\''+id+'\')','bad');
-  return h+'</div>';
+  var h='';
+  if(locked)h+=dsRow('again','Do again','unsealOne(\''+id+'\')');
+  if(raise)h+=dsRow('up','Level up','closeOvl(\'dayOvl\');openLevel(\''+id+'\',true)');
+  if(far)h+=dsRow('down','Lower targets','closeOvl(\'dayOvl\');openEase(\''+id+'\')');
+  h+=dsRow('edit','Edit','closeOvl(\'dayOvl\');openMake(\''+id+'\',\''+(mine?id:'')+'\')');
+  h+=dsRow('copy','Duplicate','closeOvl(\'dayOvl\');mkDuplicate(\''+id+'\')');
+  h+=dsRow('send','Send','closeOvl(\'dayOvl\');shareOne(\''+id+'\')');
+  h+=dsRow('shelf',mine?'Move to Saved':'Off the week','closeOvl(\'dayOvl\');savedOpen();planDropDay(\''+id+'\',\''+dk+'\');dsMoved(\''+id+'\')');
+  if(mine)h+=dsRow('bin','Delete','dsDelete(\''+id+'\')');
+  return dsRows(h);
 }
 function dsDelete(id){closeOvl('dayOvl');mkDelete(id);}
 // Says so only when it really landed in Saved workouts: not when it was refused, and not when
@@ -15868,13 +15866,11 @@ function openDay(k){
   bonusOn(k).forEach(function(id){h+=bonusCard(id,k);});
   if(!ids.length){
     h+='<div class="dsnone">Nothing on this day yet.</div>'+
-       '<div class="dsrow two">'+
-       dsBtn('build','I\'ll build it','closeOvl(\'dayOvl\');openNewDayNow(\''+k+'\')')+
-       dsBtn('forge','Forge it for me','closeOvl(\'dayOvl\');DFDAY=\''+k+'\';dfAsk(\''+k+'\');dfForge()')+
-       '</div>'+
-       '<div class="dsrow"><button class="dsb dswide" onclick="closeOvl(\'dayOvl\');markRest(\''+k+'\')"><svg viewBox="0 0 20 20">'+DSI.rest+'</svg><b>This is a rest day</b></button></div>';
+       dsRows(dsRow('forge','Forge it for me','closeOvl(\'dayOvl\');DFDAY=\''+k+'\';dfAsk(\''+k+'\');dfForge()')+
+       dsRow('build','I\'ll build it','closeOvl(\'dayOvl\');openNewDayNow(\''+k+'\')')+
+       dsRow('rest','This is a rest day','closeOvl(\'dayOvl\');markRest(\''+k+'\')'));
   }else if(ids.length<DAY_MAX&&k!=='rest'){
-    h+='<div class="dsrow"><button class="dsb dswide" onclick="closeOvl(\'dayOvl\');openNewDay(\''+k+'\')"><svg viewBox="0 0 20 20">'+DSI.add+'</svg><b>Add another workout to '+d.n+'</b></button></div>';
+    h+=dsRows(dsRow('add','Add another workout','closeOvl(\'dayOvl\');openNewDay(\''+k+'\')'));
   }
   document.getElementById('dsBody').innerHTML=h;
   openHeld('dayOvl');
@@ -15894,22 +15890,22 @@ function mkActions(id,dk){
   // on (the rest day just comes off, Pump Day lives on its own button), so for them the
   // honest label is still the removal. DELETE stays the only destroyer.
   var off=held
-    ?'<div class="btn" onclick="savedOpen();planDropDay(\''+id+'\',\''+held.k+'\')">'+(mine?'MOVE TO SAVED WORKOUTS':'TAKE IT OFF '+held.n.toUpperCase())+'</div>'
-    :(onDays.length?'<div class="btn" onclick="savedOpen();mkRestore(\''+id+'\')">'+(mine?'MOVE TO SAVED WORKOUTS':'TAKE IT OFF THE WEEK')+'</div>':'');
+    ?dsRow('shelf',mine?'Move to Saved workouts':'Take it off '+held.n,'savedOpen();planDropDay(\''+id+'\',\''+held.k+'\')')
+    :(onDays.length?dsRow('shelf',mine?'Move to Saved workouts':'Take it off the week','savedOpen();mkRestore(\''+id+'\')'):'');
   // Locked this week: the first thing offered is to open just this one again (v5.112).
   var locked=loggedCount(id)===0&&lwOn(loggedThisWeek(),id,dk);
   // A raise that was turned down leaves nothing on the card. The menu is where it can be asked
   // for again (v5.218): the same sheet, the declined rows included.
   var hid=lvlHidden(id),far=easePlan(id).length;
-  document.getElementById('mkActBody').innerHTML=
-    (hid?'<div class="btn" onclick="closeOvl(\'mkActOvl\');openLevel(\''+id+'\',true)">SHOW THE LEVEL UP</div>':'')+
-    (far?'<div class="btn" onclick="closeOvl(\'mkActOvl\');openEase(\''+id+'\')">TARGETS OUT OF REACH</div>':'')+
-    '<div class="btn" onclick="closeOvl(\'mkActOvl\');openMake(\''+id+'\',\''+(mine?id:'')+'\')">EDIT THIS WORKOUT</div>'+
-    '<div class="btn" onclick="closeOvl(\'mkActOvl\');mkDuplicate(\''+id+'\')">DUPLICATE THIS WORKOUT</div>'+
+  document.getElementById('mkActBody').innerHTML=dsRows(
+    (hid?dsRow('up','Show the level up','closeOvl(\'mkActOvl\');openLevel(\''+id+'\',true)'):'')+
+    (far?dsRow('down','Lower targets','closeOvl(\'mkActOvl\');openEase(\''+id+'\')'):'')+
+    dsRow('edit','Edit','closeOvl(\'mkActOvl\');openMake(\''+id+'\',\''+(mine?id:'')+'\')')+
+    dsRow('copy','Duplicate','closeOvl(\'mkActOvl\');mkDuplicate(\''+id+'\')')+
     // Adding a second workout to this day moved here from the day column (v5.145).
-    (held&&held.k!=='rest'&&(DB.days[held.k]||[]).length<DAY_MAX?'<div class="btn" onclick="closeOvl(\'mkActOvl\');openNewDay(\''+held.k+'\')">ADD ANOTHER WORKOUT TO '+held.n.toUpperCase()+'</div>':'')+
+    (held&&held.k!=='rest'&&(DB.days[held.k]||[]).length<DAY_MAX?dsRow('add','Add another workout','closeOvl(\'mkActOvl\');openNewDay(\''+held.k+'\')'):'')+
     off+
-    (mine?'<div class="btn" onclick="mkDelete(\''+id+'\')">DELETE THIS WORKOUT</div>':'');
+    (mine?dsRow('bin','Delete','mkDelete(\''+id+'\')'):''));
   openHeld('mkActOvl');
 }
 // Off ONE day, everything else untouched. If that was its last placement it lands on the
@@ -15935,14 +15931,14 @@ function mkActionsX(id){
   document.getElementById('mkActSub').textContent='';
   var locked=loggedCount(id)===0&&!!loggedThisWeek()[id];
   var hid=lvlHidden(id),far=easePlan(id).length;
-  document.getElementById('mkActBody').innerHTML=
-    (locked?'<div class="btn" onclick="unsealOne(\''+id+'\')">DO WORKOUT AGAIN</div>':'')+
-    (hid?'<div class="btn" onclick="closeOvl(\'mkActOvl\');openLevel(\''+id+'\',true)">SHOW THE LEVEL UP</div>':'')+
-    (far?'<div class="btn" onclick="closeOvl(\'mkActOvl\');openEase(\''+id+'\')">TARGETS OUT OF REACH</div>':'')+
-    '<div class="btn" onclick="closeOvl(\'mkActOvl\');openMake(null,\''+id+'\')">EDIT THIS WORKOUT</div>'+
-    '<div class="btn" onclick="closeOvl(\'mkActOvl\');mkDuplicate(\''+id+'\')">DUPLICATE THIS WORKOUT</div>'+
-    '<div class="btn" onclick="closeOvl(\'mkActOvl\');shareOne(\''+id+'\')">SEND THIS WORKOUT</div>'+
-    '<div class="btn" onclick="mkDeleteX(\''+id+'\')">DELETE THIS WORKOUT</div>';
+  document.getElementById('mkActBody').innerHTML=dsRows(
+    (locked?dsRow('again','Do workout again','unsealOne(\''+id+'\')'):'')+
+    (hid?dsRow('up','Show the level up','closeOvl(\'mkActOvl\');openLevel(\''+id+'\',true)'):'')+
+    (far?dsRow('down','Lower targets','closeOvl(\'mkActOvl\');openEase(\''+id+'\')'):'')+
+    dsRow('edit','Edit','closeOvl(\'mkActOvl\');openMake(null,\''+id+'\')')+
+    dsRow('copy','Duplicate','closeOvl(\'mkActOvl\');mkDuplicate(\''+id+'\')')+
+    dsRow('send','Send','closeOvl(\'mkActOvl\');shareOne(\''+id+'\')')+
+    dsRow('bin','Delete','mkDeleteX(\''+id+'\')'));
   openHeld('mkActOvl');
 }
 // opened from a long press: its buttons stay dead until the finger that opened it is up
@@ -15986,7 +15982,6 @@ function scrapApply(){
   var L=document.getElementById('scrapLine'),T=document.getElementById('scrapLineTxt');
   if(L)L.hidden=!(n>0);   // it lives inside the Saved sheet now, so only the count decides
   if(T)T.textContent='Scrap heap ('+n+')';
-  var C=document.getElementById('scrapN');if(C)C.textContent=n;
 }
 function openScrap(){
   scrapDraw();
@@ -16279,12 +16274,8 @@ function mkRender(){
   document.getElementById('mkTitle').textContent=MK.name||MKTXT().t;
   document.getElementById('mkSub').textContent=
     making?'Give it a name':(function(n){return n+(n===1?' set':' sets');})(MK.rows.reduce(function(a,r){return a+(r.n||0);},0));
-  if(!shell){
-    // No shared-days chip any more: under the day-to-day model (v4.156) an edit here can
-    // only ever touch the one day this workout stands on, so there is nothing to warn about.
-    h+='<div class="mk-head"><span class="mk-head-n">'+(mkEsc(MK.name)||'Untitled workout')+'</span>'+
-       '<button class="mk-head-b" onclick="mkShell(true)">WORKOUT SETTINGS</button></div>';
-  }
+  // The name shows once, up in the header, with its settings beside it (v5.392, owner's pick).
+  document.getElementById('mkSet').hidden=shell;
   if(shell){
   h+='<div class="mk-lbl">Name</div>'+
      '<input class="mk-in" placeholder="Name this workout" value="'+mkEsc(MK.name)+'" oninput="MK.name=this.value;mkTouch()">';
@@ -16319,9 +16310,6 @@ function mkRender(){
     if(mine){
       h+='<button class="dayact" title="Make a copy of this workout" onclick="mkDuplicate(\''+MK.open+'\')">'+
          '<svg viewBox="0 0 20 20"><path d="M7 7V4.5h8.5V13H13M4.5 7H13v8.5H4.5z"/></svg>Duplicate</button>';
-      h+='<button class="dayact del" title="Delete this workout" onclick="mkDelete(\''+MK.open+'\')">'+
-         '<svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4.5h4V6M6.5 6l.7 10h5.6l.7-10M9 9v4M11 9v4"/></svg>'+
-         '</button>';
     }
     h+='</div>';
   }
@@ -16368,7 +16356,8 @@ function mkRender(){
     return;
   }
   if(shell){
-    h+='<button class="finishbtn" style="margin-top:20px" onclick="mkShell(false)">DONE</button>';
+    h+='<button class="finishbtn" style="margin-top:20px" onclick="mkShell(false)">DONE</button>'+
+      (MK.open&&DB.custom&&DB.custom[MK.open]?'<button class="hdel" onclick="mkDelete(\''+MK.open+'\')"><svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4.5h4V6M6.5 6l.7 10h5.6l.7-10M9 9v4M11 9v4"/></svg>Delete workout</button>':'');
     document.getElementById('mkBody').innerHTML=h;
     return;
   }
@@ -19015,7 +19004,6 @@ function vaultWhen(e){
 function vaultDrawList(){
   var b=document.getElementById('vaultBody');if(!b)return;
   var L=VAULT.e,h='',n=0;
-  var C=document.getElementById('vaultN');if(C)C.textContent=L.length;
   // Newest first, because the day you want is nearly always a recent one. The count beside each
   // date is how many sessions existed on that day, which is what tells you whether you are
   // looking far enough back.
@@ -19711,7 +19699,7 @@ function openPlates(id,lb,row){
     PL.on=want?plLoadFor(want):[];
     document.getElementById('plType').value=want?plNum(want):'';
   }
-  document.getElementById('plTitle').textContent=name||'Plate calculator';
+  document.getElementById('plTitle').textContent=name||'';
   PL.open0={bar:PL.bar,on:PL.on.slice()};   // what the sheet opened with, so back can tell a change from a look
   plDraw();
   document.getElementById('plateOvl').classList.add('on');
@@ -20399,7 +20387,7 @@ function renderHist(){
       (L.extra?'<div class="hrow-m" style="margin:2px 0 8px">Extra sets</div>':'')+
       (L.marked?'':'<button class="hdet-t" onclick="histMinsEdit()">'+MK_GLASS+'<span>'+(L.mins?fmtMins(L.mins):'Add the time')+'</span></button>')+
       '<div class="hscroll">'+rows+(L.note?'<div class="hnote">'+esc(L.note)+'</div>':'')+'</div>'+
-      '<div class="hdel" onclick="deleteLog('+HIST.sel+')"><svg viewBox="0 0 20 20"><path d="M4 6h12M8.5 6V4.5h3V6M6 6l.8 10h6.4L14 6M8.4 8.6v4.8M11.6 8.6v4.8"/></svg>Delete this finished workout</div>';
+      '<div class="hdel" onclick="deleteLog('+HIST.sel+')"><svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4.5h4V6M6.5 6l.7 10h5.6l.7-10M9 9v4M11 9v4"/></svg>Delete workout</div>';
     return;
   }
   seg.style.visibility='';
@@ -24032,8 +24020,8 @@ function pumpMelt(fresh){
 function pumpHideAsk(){
   ask('It leaves Saved workouts. Settings can put it back, and nothing you logged is lost.',function(){
     DB.pumpHide=1;saveDB();closeOvl('pumpOvl');renderHome();pumpBackDraw();
-    undoOffer('Pump Day removed.',function(){if(!DB.pumpHide)return;delete DB.pumpHide;saveDB();renderHome();pumpBackDraw();});
-  },'Remove Pump Day?','REMOVE');
+    undoOffer('Pump Day deleted.',function(){if(!DB.pumpHide)return;delete DB.pumpHide;saveDB();renderHome();pumpBackDraw();});
+  },'Delete Pump Day?','DELETE');
 }
 function pumpBack(){
   delete DB.pumpHide;saveDB();renderHome();pumpBackDraw();
