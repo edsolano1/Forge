@@ -8930,7 +8930,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.390';
+var APPV='v5.391';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -11781,7 +11781,19 @@ function autoOK(){
   try{if(sessionOpen())return false;}catch(e){}
   return true;
 }
+// Nothing speaks over the opening film (v5.391, owner: the missed workout question came up before it
+// finished). Whatever comes due while it plays waits in line, in the order it came due, until the
+// launch has been off the screen for a beat and the week is there to look at.
+var AUTOQ=[],AUTOQT=0,AUTOCLR=0;
+function autoDrain(){
+  AUTOQT=0;
+  if(!splashGone||document.body.classList.contains('booting'))AUTOCLR=0;
+  else if(!AUTOCLR)AUTOCLR=Date.now();
+  if(AUTOCLR&&Date.now()-AUTOCLR>=1000){var q=AUTOQ;AUTOQ=[];q.forEach(function(f){autoRun(f);});return;}
+  AUTOQT=setTimeout(autoDrain,150);
+}
 function autoRun(fn){
+  if(!AUTOCLR||Date.now()-AUTOCLR<1000){AUTOQ.push(fn);if(!AUTOQT)autoDrain();return;}
   if(!autoOK())return;
   try{fn();}catch(e){}
   if(document.querySelector('.ovl.on'))AUTOSAID=true;
