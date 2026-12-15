@@ -2422,8 +2422,9 @@ body.forge .sheet .footnote{color:var(--txt3);}
 body.forge .sheet-btns .btn,body.forge .mk-acts .btn{border-radius:999px;min-height:40px;padding:0 14px;border:1px solid #4a2c1c;background:#130c09;color:var(--txt2);
   display:flex;align-items:center;justify-content:center;text-align:center;
   font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;}
-body.forge .sheet-btns .btn-go,body.forge .mk-acts .btn-go{border-color:#a0521c;color:var(--gold);background:rgba(255,138,31,.08);}
-body.forge .sheet-btns .btn.btn-danger{border-color:#b3402f;color:#ff7a66;background:rgba(226,91,74,.12);}
+/* the main button is filled on every sheet (v5.393, owner's pick): one bright button, everything else quiet */
+body.forge .sheet-btns .btn-go,body.forge .mk-acts .btn-go{background:linear-gradient(180deg,#ffb35c,#ff7a1a 62%,#c85a14);color:#1b0f06;border-color:#ff7a1a;box-shadow:inset 0 1px 0 rgba(255,240,210,.5);}
+body.forge .sheet-btns .btn.btn-danger{box-shadow:none;border-color:#b3402f;color:#ff7a66;background:rgba(226,91,74,.12);}
 body.forge .sheet-btns .btn-prime,body.forge .mk-acts .btn-prime{background:linear-gradient(180deg,#ffb35c,#ff7a1a 62%,#c85a14);color:#1b0f06;border-color:#ff7a1a;box-shadow:inset 0 1px 0 rgba(255,240,210,.5);}
 /* fields */
 body.forge .mk-in{background:#0e0806;border:1px solid #3a2214;border-radius:12px;color:#fff6e6;}
@@ -3835,7 +3836,8 @@ body.forge .wc-yn-b{border-radius:999px;min-height:40px;padding:0 14px;border:1p
   font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;}
 body.forge .wc-yn-b.on{background:#1f1109;border-color:#ff8a1f;color:#ffd9b5;box-shadow:0 0 12px rgba(255,138,31,.18);}
 body.forge .wc-go{border-radius:999px;padding:12px 18px;text-align:center;background:rgba(255,138,31,.08);border:1px solid #4a2c1c;}
-body.forge .wc-go:not(:disabled){border-color:#a0521c;}
+body.forge .wc-go:not(:disabled){background:linear-gradient(180deg,#ffb35c,#ff7a1a 62%,#c85a14);border-color:#ff7a1a;box-shadow:inset 0 1px 0 rgba(255,240,210,.5);}
+body.forge .wc-go:not(:disabled) b,body.forge .wc-go:not(:disabled) small{color:#1b0f06;}
 body.forge .wc-go b{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);}
 body.forge .wc-go small{margin-top:2px;}
 
@@ -8922,7 +8924,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.392';
+var APPV='v5.393';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -20505,7 +20507,8 @@ function askNow(msg,onYes,title,yesLabel,onNo,alt,noLabel,info,crest,danger){
     a.style.display='none';a.onclick=null;a.textContent='';
   }
   y.classList.add('btn-go');
-  y.classList.toggle('btn-danger',!!danger);
+  // the main button is filled orange since v5.393, so an answer that removes or overwrites is always the red outline
+  y.classList.toggle('btn-danger',!!danger||(!!onYes&&/^(DELETE|REMOVE|RESTORE)/.test(yesLabel||'')));
   n.onclick=function(){closeOvl('askOvl');if(onNo)onNo();};
   n.textContent=noLabel||'CANCEL';
   if(onYes){
