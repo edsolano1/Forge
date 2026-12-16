@@ -507,7 +507,6 @@ body.light .daybox.today > .dayglow::after{animation-duration:4.8s;opacity:.45;}
 .dayempty.dayadd:hover{background:color-mix(in srgb,var(--go) 8%,transparent);
   border-color:color-mix(in srgb,var(--go) 60%,var(--line));}
 .dayempty.dayadd:active{transform:scale(.99);}
-.inp.pl-landed{border-color:var(--go);box-shadow:0 0 0 2px color-mix(in srgb,var(--go) 30%,transparent);transition:box-shadow .6s,border-color .6s;}
 .dayempty.dayadd.quiet{padding:8px 4px;color:color-mix(in srgb,var(--go) 70%,var(--txt3));}
 .dayempty.dayadd svg{width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;flex-shrink:0;}
 /* a day with no room left still shows, so the grid keeps its shape and you can see WHY */
@@ -1168,54 +1167,6 @@ body.light .dayact.del{--bad:#b1332c;}
 .prog-key{display:flex;gap:14px;justify-content:center;font-size:11px;color:var(--txt3);margin:10px 0 4px;}
 .prog-key b{font-size:10px;}
 .prog-wrap{max-height:calc(var(--usablevh) * .58);overflow-y:auto;text-align:left;margin-top:6px;}
-/* ---- the plate calculator: a drawn bar, loaded ---- */
-.pl-stick{position:sticky;top:2px;z-index:3;background:var(--surface);margin:0 -22px;padding:0 22px 8px;}
-.pl-wrap{background:var(--card2,rgba(255,255,255,.03));border:1px solid var(--line);border-radius:12px;padding:14px 8px 10px;margin:4px 0 10px;overflow-x:auto;}
-.pl-wrap svg{display:block;margin:0 auto;max-width:100%;height:auto;}
-.pl-total{text-align:center;font-size:40px;font-weight:700;line-height:1.1;margin:2px 0 2px;color:var(--txt);font-variant-numeric:tabular-nums;}
-.pl-total small{font-size:15px;font-weight:600;color:var(--txt3);margin-left:3px;}
-.pl-read{text-align:center;font-size:13px;color:var(--txt2);margin:0 2px 6px;line-height:1.5;}
-.pl-read b{color:var(--txt);font-weight:600;}
-.pl-read i{font-style:normal;color:var(--txt3);padding:0 5px;}
-.pl-read em{font-style:normal;color:var(--txt3);}
-.pl-read em::before{content:" · ";color:var(--txt3);}
-.pl-read .pl-warn{color:var(--gold);}
-.pl-lbl{font-size:10px;letter-spacing:.1em;color:var(--txt3);margin:12px 0 6px;}
-.pl-typerow{display:flex;align-items:center;gap:8px;}
-.pl-type{flex:1;text-align:center;font-size:18px;font-weight:600;}
-.pl-tu{font-size:13px;color:var(--txt3);width:24px;}
-/* A plate and its own pair of buttons. Nothing else on the chip is tappable: with a minus
-   sitting right there, letting the body add too meant a near-miss on the minus silently
-   put a plate ON. Explicit controls only. */
-/* The plates ARE the buttons (v5.256, owner picked version two). A plate seen face on is a
-   ring, so a ring is what you tap: sized against its neighbours, coloured like the one on the
-   bar, and carrying its own number. The old three-wide grid of chips with a coloured dot in the
-   corner is gone, and so are the labels over it, because a row of plates needs no caption. */
-.pl-donuts{display:flex;align-items:center;justify-content:flex-start;gap:7px;margin:15px 0 5px;
-  overflow-x:auto;padding:11px 2px 19px;}
-.pl-dnt{position:relative;background:none;border:0;padding:0;line-height:0;flex:none;cursor:pointer;
-  -webkit-tap-highlight-color:transparent;}
-.pl-dnt:active{transform:scale(.94);}
-/* Centred by margins, not justify-content (v5.327): a centred row that overflows cannot be
-   scrolled to its first plate, which hid half of the 25 on a 360 screen. */
-.pl-donuts>.pl-dnt:first-child{margin-left:auto;}
-.pl-donuts>.pl-dnt:last-child{margin-right:auto;}
-.pl-dnt svg{display:block;}
-.pl-dnt text{font-family:var(--mono,inherit);font-weight:600;}
-/* The plus and the minus sit ON the plate, so the control is the thing it controls. The minus
-   only exists on a plate that is actually loaded: nothing to take off, nothing to press. */
-.pl-badge{position:absolute;left:50%;transform:translateX(-50%);width:21px;height:21px;
-  border-radius:999px;border:1px solid var(--line);background:var(--surface2,var(--surface));
-  color:var(--txt2);font-size:15px;line-height:19px;text-align:center;cursor:pointer;padding:0;}
-.pl-badge.up{top:-10px;border-color:var(--go);color:var(--go);}
-.pl-badge.dn{bottom:-17px;}
-.pl-badge:active{background:rgba(255,255,255,.1);}
-/* One scrolling row, not six tiles. Which bar you are on still never leaves the sheet, which is
-   the rule that killed hiding it behind a CHANGE BAR button; it just costs one row now. */
-.pl-bars{display:flex;gap:6px;overflow-x:auto;padding-bottom:3px;margin-top:10px;}
-.pl-bar{flex:none;white-space:nowrap;font-size:11px;letter-spacing:.06em;padding:8px 13px;
-  border:1px solid var(--line);background:transparent;color:var(--txt3);border-radius:999px;cursor:pointer;}
-.pl-bar.on{border-color:var(--go);color:var(--go);}
 /* The head: the calculator's own mark, the name, and the way out. */
 /* A sheet's own header: title on the left, the way out on the right. The X was picked for the
    plate calculator in v5.256 and generalised here in v5.271, so every sheet whose only footer
@@ -2464,19 +2415,7 @@ body.forge .set-sec{font-family:'Marcellus',serif;font-weight:400;font-size:16px
 body.forge .sfx-lbl{font-family:var(--mono);font-weight:600;letter-spacing:.16em;color:var(--txt3);}
 body.forge .slider-row input[type=range]::-webkit-slider-runnable-track{background:#241510;}
 body.forge .slider-row input[type=range]::-webkit-slider-thumb{background:var(--gold);}
-/* the plate calculator */
-body.forge .pl-stick{background:#1d120c;}
-body.forge .pl-wrap{background:#0e0806;border:1px solid #3a2214;border-radius:12px;}
-body.forge .pl-total{font-family:var(--mono);font-weight:700;color:#fff6e6;}
-body.forge .pl-lbl{font-family:var(--mono);font-weight:600;letter-spacing:.16em;}
-body.forge .pl-badge{background:#130c09;border-color:#4a2c1c;font-family:var(--mono);}
-body.forge .pl-badge.up{border-color:#8a5433;}
-body.forge .pl-bar{border-color:#4a2c1c;background:#130c09;font-family:var(--mono);}
-body.forge .pl-bar.on{border-color:#8a5433;background:#1d1209;}
 body.forge .sheet-x{border-color:#4a2c1c;background:#130c09;}
-body.forge .pl-bar{background:#0e0806;border:1px solid #3a2214;border-radius:12px;color:var(--txt2);}
-body.forge .pl-bar.on{border-color:var(--gold);color:#fff6e6;background:rgba(255,138,31,.08);}
-body.forge .pl-bar small{color:var(--txt3);}
 
 /* ---- v5.178, the consistency pass (owner approved T1-T4, S2, S4-S6, D2-D5). ---- */
 /* S2: the rest timer, the thing you look at between sets, was the last of the old glass. */
@@ -3682,6 +3621,26 @@ body.forge .exc .srow{grid-template-columns:18px 1fr 1fr 48px;padding:6px 4px;}
 .ed-drum .it .mk.last{color:#9fb0c2;}.ed-drum .it .mk.up{color:#8fd486;}.ed-drum .it .mk.plan{color:#ffb070;}
 .ed-flap{position:absolute;right:-16px;top:50%;width:26px;height:20px;margin-top:-10px;z-index:4;transform-origin:100% 50%;pointer-events:none;}
 .ed-flap svg{display:block;}
+/* The plates on the wheel (v5.397): one end of the bar over the wheel, its words, the bar on a row. */
+.edp-art{border:1px solid #3a2214;border-radius:12px;background:#0b0604;padding:8px 0;}
+.edp-art svg{display:block;width:100%;height:auto;}.edp-art text{font-family:var(--sans);}
+.edp-say{min-height:40px;margin-top:8px;text-align:center;font-size:15px;line-height:1.35;color:var(--txt2);}
+.edp-say b{font-size:16px;font-weight:600;color:var(--txt);}
+.edp-say em{display:block;font-style:normal;font-size:13px;color:#ffb070;}
+.edp-on .ed-stage,.edp-on .ed-drum{height:168px;}.edp-on .ed-dhint{display:none;}.edp-on .ed-drumwrap{margin-top:4px;}
+.edp-row,.edp-list button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 14px;font-family:var(--sans);font-size:15px;color:var(--txt);text-align:left;}
+.edp-row{border:1px solid #4a2c1c;border-radius:12px;background:#130c09;margin-top:12px;}
+.edp-row span,.edp-list span{flex:1;}.edp-row i,.edp-list i{font-style:normal;font-family:var(--mono);color:var(--txt2);}
+.edp-row svg{width:18px;height:18px;fill:none;stroke:var(--txt2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.edp-row[aria-expanded=true] svg{transform:rotate(180deg);}
+.edp-list{margin-top:8px;border:1px solid #4a2c1c;border-radius:12px;background:#130c09;overflow:hidden;}
+.edp-list button{min-height:44px;border-bottom:1px solid #2a1810;}.edp-list button:last-child{border-bottom:0;}
+.edp-list .on{background:#1f1109;box-shadow:inset 0 0 0 1px var(--gold);border-radius:11px;}
+.edp-row:focus-visible,.edp-list button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;}
+.ed-drumwrap[hidden]{display:none;}
+.edp-on .ed-hint{display:none;}
+@media (max-height:700px){.edp-on .ed-stage,.edp-on .ed-drum{height:132px;}}
+.edp-pick #edPlates,.edp-pick .ed-drumwrap,.edp-pick .ed-big,.edp-pick .ed-unit,.edp-pick .ed-pm,.edp-pick .ed-hint{display:none!important;}
 .ed-dhint{font-size:13px;line-height:1.4;color:var(--txt2);}
 .ed-type{all:unset;box-sizing:border-box;cursor:pointer;color:var(--txt2);border:1px solid #4a2c1c;border-radius:999px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;}
 .ed-type:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
@@ -4035,7 +3994,8 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
   <div class="sheet edsheet">
     <div class="ed-ex" id="edEx"></div>
     <div class="ed-set" id="edSet"></div>
-    <input class="ed-big" id="edBig" inputmode="decimal" enterkeyhint="done" oninput="if(edCtx)delete edCtx.lb" onfocus="this.select()">
+    <div id="edPlates" hidden><div class="edp-art" id="edpArt"></div><div class="edp-say" id="edpSay"></div></div>
+    <input class="ed-big" id="edBig" inputmode="decimal" enterkeyhint="done" oninput="if(edCtx)delete edCtx.lb;edPlates()" onfocus="this.select()">
     <div class="ed-unit" id="edUnit"></div>
     <!-- The weight drum (v5.359, owner picked A): a drum on its side with a flapper, like the
          big wheel on the game show. Only weights that exist for this lift are on it. -->
@@ -4049,6 +4009,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
       <button class="ed-type" type="button" onclick="edTypeIt()">Type it</button>
     </div>
     <div class="ed-pm"><button aria-label="Less" onclick="edStep(-1)">&minus;</button><button aria-label="More" onclick="edStep(1)">+</button></div>
+    <div id="edpBar"></div>
     <div class="ed-hint" id="edHint"></div>
     <div class="sheet-btns">
       <div class="btn" onclick="closeOvl('editOvl')">Cancel</div>
@@ -4762,50 +4723,6 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     </div>
   </div>
 </div>
-<!-- What goes on the bar. A picture, not a sum: the bar is drawn with the plates you
-     would actually slide on, one side of it, in the order they load. -->
-<div class="ovl" id="plateOvl" style="z-index:300">
-  <div class="sheet" style="max-width:440px">
-    <div class="sheet-head">
-      <h3 id="plTitle" data-ttl="Plate calculator"></h3>
-      <!-- The way out is the X now, and it is still a plain undo of the whole visit: nothing on
-           this sheet touches stored data until CONFIRM. -->
-      <button class="sheet-x" onclick="plCancel()" aria-label="Close">&times;</button>
-    </div>
-    <!-- Both ends drawn, always. Halving a number, doubling it back and remembering to add
-         the bar is the actual hard part in a gym; seeing the whole bar removes all three.
-         Pinned to the top while the rest scrolls: the bar list lives at the foot of this
-         sheet now, and choosing from it REDRAWS this - so it has to stay in sight. -->
-    <div class="pl-stick">
-      <div class="pl-wrap"><div id="plArt"></div></div>
-      <div class="pl-total" id="plTotal"></div>
-    </div>
-    <div class="pl-read" id="plRead"></div>
-    <!-- Two ways in, because both are natural: name the weight you want and let it load the bar,
-         or build it plate by plate. Neither is labelled any more: a number box with a unit beside
-         it and a row of plates under it do not need telling. -->
-    <div class="pl-typerow">
-      <input class="mk-in pl-type" id="plType" type="number" inputmode="decimal"
-             placeholder="e.g. 145" oninput="plTypeLoad(this.value)" onfocus="try{this.select();}catch(e){}">
-      <span class="pl-tu" id="plTypeUnit">lb</span>
-    </div>
-    <!-- Carries nothing for an ordinary bar. It only speaks when the arrangement is unusual:
-         one horn counts each plate once, loose plates are not doubled. -->
-    <div class="pl-lbl" id="plTapLbl"></div>
-    <div class="pl-donuts" id="plGrid"></div>
-    <!-- Always on the sheet, never behind a button. Which bar you are on is half the answer
-         to what goes on it, so hiding it behind CHANGE BAR hid half the calculator. It is one
-         scrolling row rather than six tiles now, which buys the height without hiding it. -->
-    <div class="pl-bars" id="plBars"></div>
-    <!-- Nothing here is written until SAVE, which is what lets CANCEL be a plain undo
-         of the whole visit rather than one step of it. -->
-    <div class="sheet-btns">
-      <div class="btn" onclick="plClear()">Strip</div>
-      <div class="btn btn-prime" onclick="plSave()">Confirm</div>
-    </div>
-  </div>
-</div>
-
 <!-- A weigh-in, entered from the Progress sheet. Stored to the day: a second entry for
      the same date replaces the first, and saving an empty weight removes that day's. -->
 <!-- How long a session took, in minutes, corrected by hand (v5.177). Stacks over Workouts finished. -->
@@ -8925,7 +8842,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.396';
+var APPV='v5.397';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -13630,14 +13547,6 @@ function renderSession(){
       var rl=refLink(rf.swapId||id,r.name);
       var hasIns=!!exInstrFor(rf.swapId||rf.exId)||!!figOf(rf.swapId||rf.exId);   // words OR a moving figure both earn the button
       var insEx=rf.swapId||rf.exId;
-      // What goes on the bar, for the lifts that have one. Seeded with this exercise's
-      // own target so the answer is already drawn when it opens.
-      // Any lift with a weight offers it; see plateRow.
-      var showPl=plateRow(r,tg),plw=0;
-      if(showPl){
-        var m1=String(r.sets).match(/^([\d.]+)x/);
-        if(m1)plw=parseFloat(m1[1])||0;
-      }
       html+='<div class="ex-links">'+
             // The dot of the i is a filled circle, not a stroke pretending to be one (v5.258b).
             // It used to be "M10 6.2v.1", a tenth of a unit of line, which is a hairline at any
@@ -13650,15 +13559,9 @@ function renderSession(){
             // would open an empty sheet whose only switch controls a line that is not there.
             (L?'<a onclick="event.stopPropagation();openExHist(\''+rf.exId+'\')">'+
               '<svg viewBox="0 0 20 20"><path d="M3 15V9M7.3 15V5M11.6 15v-4M16 15V7"/></svg> History</a>':'')+
-            // Only the id and the weight cross into the attribute. The NAME used to ride
-            // along as JSON, and a name is full of double quotes - which closed the
-            // onclick attribute early, left a syntax error behind, and made the tap fall
-            // through to the card. openPlates looks the name up itself now.
-            (showPl?'<a onclick="event.stopPropagation();openPlates(\''+rf.exId+'\','+plw+',\''+id+'\')">'+
-              '<svg viewBox="0 0 20 20"><path d="M2 10h16"/><path d="M5 6.5v7M7.5 5v10M12.5 5v10M15 6.5v7"/></svg> Plates</a>':'')+
             '</div>';
       // What the menu needs, kept by row. Only the row id ever crosses into an onclick.
-      XMORE[id]={row:rf.id,ex:rf.exId,ins:hasIns?insEx:'',rl:hasIns?'':(rl||''),hist:!!L,pl:showPl?plw:-1,note:!!un,name:r.name};
+      XMORE[id]={row:rf.id,ex:rf.exId,ins:hasIns?insEx:'',rl:hasIns?'':(rl||''),hist:!!L,note:!!un,name:r.name};
       html+='</div>';
       if(t0.type==='wr'&&!r.bw)html+='<div class="shead"><span></span><span>'+wUnitName().toUpperCase()+'</span><span>REPS</span><span></span></div>';
       html+='<div class="sets">';
@@ -13667,7 +13570,7 @@ function renderSession(){
         var dr=draftOf(A,id,i);   // what you set but have not logged yet (v5.182)
         var vw=e?e.w:(dr&&dr.w!=null?dr.w:(t.type==='wr'?t.w:0));
         var vr=e?e.r:(dr&&dr.r!=null?dr.r:t.r);
-        // Typed means logged, carried down, or landed from the plate calculator. Everything
+        // Typed means logged, or carried down. Everything
         // else is the plan, and the plan is shown as the ghost in the box (v5.196).
         var typedW=!!e||!!(dr&&dr.w!=null),typedR=!!e||!!(dr&&dr.r!=null);
         html+='<div class="srow'+(e?' done':'')+gradeClass(e)+'" id="sr-'+id+'-'+i+'"><span class="sno num">'+(i+1)+'</span>';
@@ -13782,6 +13685,7 @@ function openEdit(id,i,which,quiet){
   edShow();
   if(quiet)return;      // the plus and minus set the number without the sheet
   // A weight opens on the drum (v5.359, owner pick A); reps and seconds keep the typed field.
+  edpOpen();
   if(which==='w'||!isSec){try{edDrumOpen(curEl);}catch(e){edDrumClose();}}else edDrumClose();
   document.getElementById('editOvl').classList.add('on');
   // The keyboard stays down on open now (v5.309): the plus and minus are the one thumb way in,
@@ -13832,6 +13736,7 @@ function saveEdit(){
     var lb=edCtx.lb!==undefined?edCtx.lb:(same?parseFloat(el.dataset.lb)||0:inW(edCtx.val));
     el.dataset.lb=lb;
     inpOwn(el,fmtW(lb));
+    if(edCtx.bar&&edCtx.bar!==edCtx.bar0)barRemember(edCtx.ex,edCtx.bar);   // this lift uses this bar from now on
   }else{
     inpOwn(el,Math.round(edCtx.val*100)/100);
   }
@@ -13899,7 +13804,7 @@ function edStep(dir){
     else cur=inW(v);
     var nv=notchW(edCtx.ex,edCtx.nm,cur,dir<0);
     if(nv<=0||nv===cur)return;
-    edCtx.lb=nv;big.value=fmtW(nv);
+    edCtx.lb=nv;big.value=fmtW(nv);edPlates();
   }else{
     var st=edCtx.isSec?5:1;
     big.value=Math.max(st,edRead()+dir*st);
@@ -13995,13 +13900,14 @@ function edDrumOpen(curEl){
     var v=vals[Math.max(0,Math.min(N,Math.round(S.pos)))];
     if(!isR)edCtx.lb=v;
     document.getElementById('edBig').value=F(v);
+    if(!isR)edPlates();
   }
   function tick(dir){
     try{flap.animate([{transform:'rotate('+(dir>0?-22:22)+'deg)'},{transform:'rotate(0)'}],{duration:140,easing:'cubic-bezier(.2,1.6,.4,1)'});}catch(e){}
     try{sfx(function(t){pt(t,1800,0.025,0.045,'square');});}catch(e){}
     vib(6);
   }
-  function check(){var r=Math.round(S.pos);if(r!==S.lastTick){tick(r>S.lastTick?1:-1);S.lastTick=r;}}
+  function check(){var r=Math.round(S.pos);if(r!==S.lastTick){tick(r>S.lastTick?1:-1);S.lastTick=r;if(!isR)edPlates(dspW(vals[Math.max(0,Math.min(N,r))]));}}
   function clamp(){if(S.pos<0){S.pos=0;S.vel=0;}if(S.pos>N){S.pos=N;S.vel=0;}}
   function loop(){
     S.raf=0;if(EDD!==S)return;
@@ -14371,7 +14277,6 @@ function openExMore(id){
   XMCUR=id;
   document.getElementById('exMoreName').textContent=m.name;
   var I={how:HOWI,
-    pl:'<svg viewBox="0 0 20 20"><path d="M2 10h16"/><path d="M5 6.5v7M7.5 5v10M12.5 5v10M15 6.5v7"/></svg>',
     hist:'<svg viewBox="0 0 20 20"><path d="M3 15V9M7.3 15V5M11.6 15v-4M16 15V7"/></svg>',
     note:'<svg viewBox="0 0 20 20"><path d="M4 3.5h9l3 3v10h-12z"/><path d="M7 8.5h6M7 12h4"/></svg>',
     swap:'<svg viewBox="0 0 20 20"><path d="M3 7h11l-2.6-2.6M17 13H6l2.6 2.6"/></svg>',
@@ -14380,7 +14285,6 @@ function openExMore(id){
     return '<button class="xm-row" onclick="exMoreGo(\''+k+'\')">'+I[k]+'<span>'+label+'</span>'+(small?'<small>'+small+'</small>':'')+'</button>';
   }
   var h='';
-  if(m.pl>=0)h+=row('pl','Plate calculator',m.pl>0?fmtW(m.pl)+' '+wUnitName():'');
   if(m.hist)h+=row('hist','History');
   h+=row('note','Your note',m.note?'Saved':'');
   h+=row('swap','Swap this exercise');
@@ -14392,7 +14296,6 @@ function exMoreGo(k){
   var id=XMCUR,m=XMORE[id];if(!m)return;
   closeOvl('exMoreOvl');
   if(k==='how'){if(m.ins)openInstr(m.ins);else if(m.rl)window.open(m.rl,'_blank','noopener');}
-  else if(k==='pl')openPlates(m.ex,plRowW(id)||m.pl,id);
   else if(k==='hist')openExHist(m.ex);
   else if(k==='note')openExNote(m.ex);
   else if(k==='swap')openSwap(m.row);
@@ -19205,14 +19108,16 @@ function walkStrip(){
 // weighs anywhere from 15 to 25 lb and takes its own smaller plates. So it is offered,
 // with its own plate set, rather than pretending every bar is an Olympic 45.
 var PL_BARS=[
-  {k:'oly', n:'Olympic',       s:'The standard 2-inch bar', lb:45, kg:20},
-  {k:'sho', n:'Short Olympic', s:'2-inch, lighter and shorter', lb:35, kg:15},
-  {k:'std', n:'Standard',      s:'1-inch bar, smaller plates', lb:15, kg:7,  std:1},
-  {k:'ez',  n:'EZ curl',       s:'Olympic sleeves, wavy grip', lb:20, kg:9},
-  {k:'mac', n:'Machine',       s:'Two horns, one each side', lb:0,  kg:0},
+  {k:'oly', n:'Olympic bar',       s:'The standard 2-inch bar', lb:45, kg:20},
+  {k:'sho', n:'Short bar', s:'2-inch, lighter and shorter', lb:35, kg:15},
+  {k:'std', n:'1 inch bar',      s:'1-inch bar, smaller plates', lb:15, kg:7,  std:1},
+  {k:'ez',  n:'EZ curl bar',       s:'Olympic sleeves, wavy grip', lb:20, kg:9},
+  // A Smith bar is light, but it takes the same big plates as any other.
+  {k:'smi', n:'Smith machine', s:'A light bar on rails', lb:15, kg:7},
+  {k:'mac', n:'Machine, two pegs',       s:'Two horns, one each side', lb:0,  kg:0},
   // One peg, all the plates on it: a seated calf raise, some leg presses and shrug machines.
   // Nothing is doubled, so it shares the loose-plate arithmetic (owner caught the halving, 16 Sep).
-  {k:'mac1',n:'Machine, one horn', s:'All plates on one peg', lb:0,  kg:0, solo:1, horn:1},
+  {k:'mac1',n:'Machine, one peg', s:'All plates on one peg', lb:0,  kg:0, solo:1, horn:1},
   // No bar and no machine: the plates themselves, in your hands. A plate held on an
   // incline sit-up, one in each hand for shrugs or raises. Nothing is doubled here -
   // what you tap is what you are holding, which is the only honest sum for it.
@@ -19227,455 +19132,102 @@ var PL_COL={
   '45':'#2f6fd0','35':'#d8a41c','25':'#2e8b45','20':'#2f6fd0','15':'#d8a41c',
   '10':'#b7bec9','5':'#c0392b','2.5':'#7a828d','1.25':'#8c8f96'
 };
-// on[] is what is hanging on ONE end, in the order it was put there. The other end
-// mirrors it - that is the whole point of the picture.
-var PL={on:[],bar:'oly',name:'',mach:false};
 function plBarDef(k){for(var i=0;i<PL_BARS.length;i++)if(PL_BARS[i].k===k)return PL_BARS[i];return PL_BARS[0];}
 function plBarW(k){var b=plBarDef(k);return UNIT_KG?b.kg:b.lb;}
 function plPlates(k){var b=plBarDef(k);var s=b.std?PL_SET_STD:PL_SET;return UNIT_KG?s.kg:s.lb;}
 function plNum(v){return String(Math.round(v*100)/100).replace(/\.00$/,'');}
-// A plate, face on. Stroked only, so the hole is the sheet showing through and the ring reads
-// as a plate rather than a filled counter whatever the theme is doing behind it.
-function plDonut(p,r){
-  var k=plNum(p),c=PL_COL[k]||'#7a828d',sw=Math.max(3.2,r*0.30),d=r*2+4;
-  return '<svg width="'+d.toFixed(0)+'" height="'+d.toFixed(0)+'" viewBox="0 0 '+d.toFixed(0)+' '+d.toFixed(0)+'" aria-hidden="true">'+
-    '<circle cx="'+(d/2).toFixed(1)+'" cy="'+(d/2).toFixed(1)+'" r="'+(r-sw/2).toFixed(1)+
-      '" fill="none" stroke="'+c+'" stroke-width="'+sw.toFixed(1)+'"/>'+
-    '<text x="'+(d/2).toFixed(1)+'" y="'+(d/2+4).toFixed(1)+'" text-anchor="middle" fill="'+c+
-      '" font-size="'+(r>20?12:10)+'">'+k+'</text></svg>';
+// ---- the plates, on the weight wheel (v5.397, owner picked A of three working demos) ----
+// There is no plate calculator any more. The old sheet said the same weight in four places, gave
+// four ways to change it and sat behind the three dots. Every other workout app starts from the
+// weight and answers with the plates, so now the sheet that sets the weight shows them: one end of
+// the bar, what goes on each side in words, and the bar itself on one row.
+// The weight never moves when the bar changes. Only the plates do.
+function plLoad(v,k){
+  var b=plBarDef(k),left=b.solo?v:(v-plBarW(k))/2,on=[];
+  if(left<0)return {on:on,short:0,light:1};
+  plPlates(k).forEach(function(p){while(left>=p-0.0001){on.push(p);left=Math.round((left-p)*1000)/1000;}});
+  return {on:on,short:Math.round(left*(b.solo?1:2)*100)/100};
 }
-function plSolo(){return !!plBarDef(PL.bar).solo;}
-function plPerSide(){var t=0;PL.on.forEach(function(p){t+=p;});return Math.round(t*100)/100;}
-// A bar and a machine are both loaded on BOTH ends, so what you tap counts twice. Loose
-// plates are just themselves - doubling a plate you are holding would invent weight.
-function plTotal(){
-  var per=plPerSide();
-  return Math.round((plSolo()?per:plBarW(PL.bar)+per*2)*100)/100;
-}
-// Seed the bar from a weight the app already knows - the lift's own target - so the
-// calculator opens on the answer and is adjusted from there rather than built every time.
-// Greedy is exact here: every plate set is super-increasing.
-function plLoadFor(total){
-  var per=plSolo()?total:(total-plBarW(PL.bar))/2;
-  var set=plPlates(PL.bar),out=[],rem=per,i;
-  if(per<=0)return [];
-  for(i=0;i<set.length;i++)while(rem>=set[i]-0.0001){out.push(set[i]);rem=Math.round((rem-set[i])*1000)/1000;}
-  return out;
-}
-// ---- the drawing ----
-// Both ends, always, plus a bar whose SHAPE is the bar you picked: an Olympic bar has
-// thick sleeves, a standard bar is thin end to end, an EZ bar bends in the middle, and a
-// machine has no bar at all - just the horns the plates hang on.
-function plArt(){
-  var W=320,H=150,cx=W/2,mid=64,lab=mid+52;
-  var b=plBarDef(PL.bar),thin=!!b.std,solo=!!b.solo,horn=!!b.horn,mach=PL.bar==='mac',none=mach||solo;
-  var span=PL.bar==='sho'?128:(PL.bar==='ez'?120:150);   // half-length of the whole bar
-  var shaftH=thin?4:6,sleeveH=thin?5:10;
-  var gap=PL.bar==='ez'?46:40;                            // clear space in the middle
-  var set=plPlates(PL.bar),big=set[0],maxH=76;
-  // biggest plate sits innermost, exactly as it loads
-  var order=PL.on.slice().sort(function(a,b){return b-a;});
-  function pwOf(p){return p>=(UNIT_KG?10:25)?15:(p>=(UNIT_KG?2.5:5)?11:8);}
-  // How far the stack actually reaches, worked out BEFORE anything is drawn, so a machine's
-  // horn can be cut to the length of what is hanging on it instead of guessing.
-  var start=gap+(none?6:2),reach=start,drew=0;
-  order.forEach(function(p){
-    var pw=pwOf(p);
-    if(reach+pw>span-6){drew++;return;}
-    reach+=pw+2.5;
+function edpArt(on,k){
+  var W=328,H=112,m=H/2,b=plBarDef(k),loose=b.solo&&!b.horn,peg=b.horn||k==='mac',thin=!!b.std;
+  var HT=UNIT_KG?{'25':1,'20':.93,'15':.84,'10':.72,'5':.56,'2.5':.46,'1.25':.4}
+                :{'45':1,'35':.86,'25':.73,'10':.58,'5':.48,'2.5':.42,'1.25':.36};
+  var wd=on.map(function(p){return p>=(UNIT_KG?15:25)?30:(p>=5?24:20);});
+  var sum=wd.reduce(function(a,x){return a+x+3;},0),f=Math.min(1,232/Math.max(1,sum));
+  var x=loose?Math.max(10,(W-sum*f)/2):53,sl=thin?8:16;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><defs>'+
+    '<linearGradient id="edpS" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d4d9e0"/><stop offset=".5" stop-color="#8a9099"/><stop offset="1" stop-color="#4c525a"/></linearGradient>'+
+    '<linearGradient id="edpH" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".34"/><stop offset=".2" stop-color="#fff" stop-opacity=".04"/><stop offset=".7" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient></defs>';
+  function r(a,y,w,h,rx,c){return '<rect x="'+a.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="'+rx+'" fill="'+c+'"/>';}
+  if(peg)s+=r(0,m-26,14,52,3,'url(#edpS)')+r(12,m-7,304,14,7,'url(#edpS)');
+  else if(!loose)s+=r(0,m-(thin?4:5),46,thin?8:10,0,'url(#edpS)')+r(40,m-sl/2,276,sl,3,'url(#edpS)')+r(38,m-17,11,34,3,'url(#edpS)');
+  on.forEach(function(p,i){
+    var n=plNum(p),h=(H-10)*(HT[n]||.5),w=wd[i]*f,c=PL_COL[n]||'#7a828d';
+    s+=r(x,m-h/2,w,h,5,c)+r(x,m-h/2,w,h,5,'url(#edpH)');
+    if(w>=13)s+='<text x="'+(x+w/2).toFixed(1)+'" y="'+(m+5)+'" text-anchor="middle" font-weight="600" font-size="'+(w<19?10:(n.length>2?11:15))+'" fill="'+(c==='#b7bec9'||c==='#d8a41c'?'#14100c':'#fff')+'">'+n+'</text>';
+    x+=w+3*f;
   });
-  var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(none?'the machine, loaded':'the bar, loaded both ends')+'">';
-  var soloX=cx-(reach-start)/2;   // centre the single stack instead of hanging it off nothing
-  function bar(){
-    if(horn){
-      // One horn, drawn like one side of the machine: the mounting boss at the left root, the peg
-      // running right under the whole stack and a little past it.
-      var hr=soloX-12,ht=Math.max(soloX+60,soloX+(reach-start)+14);
-      svg+='<rect x="'+hr.toFixed(1)+'" y="'+(mid-4.5)+'" width="'+(ht-hr).toFixed(1)+'" height="9" rx="4.5" fill="#8a9099"/>';
-      svg+='<rect x="'+(hr-9).toFixed(1)+'" y="'+(mid-11)+'" width="9" height="22" rx="3" fill="#5f666f"/>';
-      return;
-    }
-    if(solo){
-      // Nothing to draw but the plates - no bar, no horn, no frame. They sit in one stack
-      // because that is what you are holding, and nothing here is mirrored or doubled.
-      return;
-    }
-    if(mach){
-      // A plate-loaded machine, drawn as the only part that matters: a HORN out of each side.
-      // The heavy end is the ROOT, at the inside, where it bolts to a frame; the tip is plain
-      // and rounded. That way round they read as sticking OUT. Putting the collar on the outer
-      // tip instead - which is where it started - made each one look like it was bolted at the
-      // far end and pointing back inwards, the whole thing inside out.
-      var hl=Math.max(72,reach+12);
-      [-1,1].forEach(function(sd){
-        var root=cx+sd*(gap-14),tip=cx+sd*hl;
-        var lo=Math.min(root,tip),wd=Math.abs(tip-root);
-        svg+='<rect x="'+lo.toFixed(1)+'" y="'+(mid-4.5)+'" width="'+wd.toFixed(1)+'" height="9" rx="4.5" fill="#8a9099"/>';
-        // the mounting boss at the root - thick where it is held, thin where it is loaded
-        svg+='<rect x="'+(sd>0?root:root-9).toFixed(1)+'" y="'+(mid-11)+'" width="9" height="22" rx="3" fill="#5f666f"/>';
-      });
-      return;
-    }
-    // sleeves (where the plates ride), both ends
-    svg+='<rect x="'+(cx-span)+'" y="'+(mid-sleeveH/2)+'" width="'+(span-gap+4)+'" height="'+sleeveH+'" rx="2.5" fill="#8a9099"/>';
-    svg+='<rect x="'+(cx+gap-4)+'" y="'+(mid-sleeveH/2)+'" width="'+(span-gap+4)+'" height="'+sleeveH+'" rx="2.5" fill="#8a9099"/>';
-    if(PL.bar==='ez'){
-      // A real EZ curl bar is a W, not a wave: it runs straight off each sleeve, drops
-      // into an angled grip on each side, and rises over a hump in the middle. Straight
-      // segments with bent corners - a smooth sine read as a squiggle, not a bar.
-      var a=8,g=gap;
-      var p=[[-g,0],[-g*0.72,0],[-g*0.40,a],[-g*0.13,-a*0.62],
-             [g*0.13,-a*0.62],[g*0.40,a],[g*0.72,0],[g,0]];
-      svg+='<polyline points="'+p.map(function(q){return (cx+q[0]).toFixed(1)+','+(mid+q[1]).toFixed(1);}).join(' ')+
-           '" fill="none" stroke="#8a9099" stroke-width="'+(shaftH+1)+
-           '" stroke-linejoin="round" stroke-linecap="round"/>';
-    }else{
-      svg+='<rect x="'+(cx-gap)+'" y="'+(mid-shaftH/2)+'" width="'+(gap*2)+'" height="'+shaftH+'" rx="2" fill="#8a9099"/>';
-      // knurl marks, so a plain bar still reads as a bar
-      if(!thin)for(var g=-1;g<=1;g+=2)svg+='<rect x="'+(cx+g*(gap-9))+'" y="'+(mid-shaftH/2-2)+'" width="2" height="'+(shaftH+4)+'" rx="1" fill="#6a7078"/>';
-    }
-  }
-  bar();
-  // Loose plates are ONE stack, centred - there is no second end for them to mirror onto.
-  // A bar and a machine both load twice, so those draw both sides.
-  var sides=solo?[1]:[-1,1];
-  // How many of this weight have been drawn on this side already. Two 45s are interchangeable in
-  // the gym and indistinguishable on screen, but the animator has to tell them apart to know
-  // which one is new, so they are numbered in the order they hang (v5.255).
-  var seen={};
-  sides.forEach(function(side){
-    var x=solo?soloX:cx+side*start;
-    seen={};
-    order.forEach(function(p,i){
-      var ph=Math.max(26,maxH*Math.min(1,(p/big)*0.72+0.28));
-      var pw=pwOf(p);
-      if(!solo&&Math.abs(x-cx)+pw>span-6)return;
-      if(solo&&x+pw>W-10)return;
-      var px=(solo||side>0)?x:x-pw;
-      // The key the animator matches on across a redraw: side, weight, and which one of that
-      // weight it is counting outward.
-      var kk=plNum(p);seen[kk]=(seen[kk]||0)+1;
-      svg+='<g class="plg" data-pk="'+(side>0?'R':'L')+'|'+kk+'|'+seen[kk]+'">';
-      svg+='<rect x="'+px.toFixed(1)+'" y="'+(mid-ph/2).toFixed(1)+'" width="'+pw+'" height="'+ph.toFixed(1)+
-           '" rx="3" fill="'+(PL_COL[plNum(p)]||'#7a828d')+'" stroke="rgba(0,0,0,.4)"/>';
-      // Tap the plate itself to take it off. A drawn plate is 8 to 15 units wide, which is a
-      // cruel target for a thumb, so an invisible pad sits over it - wider than the plate and
-      // at least a fingertip tall. Small plates are drawn last and so land ON TOP of their
-      // neighbours' pads, which is the right bias: they are the hardest ones to hit.
-      var hw=Math.max(pw+3,18),hh=Math.max(ph,46);
-      svg+='<rect x="'+(px+pw/2-hw/2).toFixed(1)+'" y="'+(mid-hh/2).toFixed(1)+'" width="'+hw.toFixed(1)+
-           '" height="'+hh.toFixed(1)+'" fill="transparent" style="cursor:pointer" onclick="plSub('+p+')">'+
-           '<title>Take off a '+plNum(p)+'</title></rect>';
-      // labels zig-zag between two rows: thin plates sit shoulder to shoulder, and on one row
-      // 10 next to 2.5 read as 102.5 (owner catch, mid-workout). Alternating rows keeps every
-      // number in its own air.
-      // Each number wears its plate's colour (v5.255). The code was already there and the
-      // numbers were grey, which is the whole point of colouring the plates thrown away.
-      if(solo||side>0)svg+='<text x="'+(px+pw/2).toFixed(1)+'" y="'+(lab+(i%2?12:0))+'" text-anchor="middle" fill="'+(PL_COL[plNum(p)]||'#8e959e')+'" font-size="10" font-family="system-ui">'+plNum(p)+'</text>';
-      svg+='</g>';
-      x+=solo?(pw+2.5):side*(pw+2.5);
-    });
-    if(order.length&&!none){   // outer collar holding the stack on
-      var colX=side>0?x:x-6;
-      svg+='<rect x="'+colX.toFixed(1)+'" y="'+(mid-8)+'" width="6" height="16" rx="2" fill="#6a7078"/>';
-    }
-  });
-  if(drew&&!solo)svg+='<text x="'+(W-5)+'" y="15" text-anchor="end" fill="#8e959e" font-size="10" font-family="system-ui">+'+drew+' more each end</text>';
-  // The caption is gone for the ordinary bar (v5.255, owner): "both ends shown, this is the whole
-  // bar" describes the picture you are already looking at. The other three stay, because each one
-  // says something the drawing genuinely cannot: that a horn counts its plates ONCE, that loose
-  // plates are not doubled, and that a machine wants the same load on its other peg.
-  if(horn||solo||mach)
-    svg+='<text x="'+cx+'" y="'+(H-6)+'" text-anchor="middle" fill="#6e747c" font-size="10" font-family="system-ui">'+
-       (horn?'one horn &middot; every plate counts once':solo?'just the plates &middot; nothing is doubled':
-             'both pegs shown &middot; load the same on each')+'</text>';
-  return svg+'</svg>';
+  if(on.length&&!peg&&!loose)s+=r(x,m-15,10,30,3,'url(#edpS)');
+  return s+'</svg>';
 }
-// ---------------------------------------------------------------------------------------------
-// Loading the bar (v5.255). A plate cannot go on in the middle of a stack: everything lighter
-// than it has to come off first, then it hangs, then they go back. That is the sequence, and it
-// is the whole reason this is worth animating rather than redrawing.
-//
-// ONE rAF loop for every plate at once. Each gets a list of keyframes in ms and the loop reads
-// the clock; nothing cancels anything, so a second tap mid flight simply measures where the
-// plates ARE and builds fresh keyframes from there.
-var PL_OUT=78;        // how far off the end a plate is carried while it waits, in viewport units
-var PL_RAF=null;
-function plTx(g){
-  var t=g&&g.getAttribute('transform');if(!t)return 0;
-  var m=/translate\(\s*(-?[0-9.]+)/.exec(t);return m?parseFloat(m[1]):0;
+function edpWords(v,k){
+  var b=plBarDef(k),q=plLoad(v,k),bw=plBarW(k),u=wUnitName(),c=[];
+  if(q.light)return 'Lighter than the bar, which is '+plNum(bw)+' '+u+'.';
+  q.on.forEach(function(p){var l=c[c.length-1];if(l&&l[0]===p)l[1]++;else c.push([p,1]);});
+  var s=c.length?'<b>'+c.map(function(a){return (a[1]>1?a[1]+' &times; ':'')+plNum(a[0]);}).join(' + ')+'</b> '+
+      (b.horn?'on the peg':b.solo?'to hold':'on each side')
+    :(bw?'Just the bar':'No plates');
+  if(q.short>0.01)s+='<em>These plates make '+plNum(v-q.short)+', '+plNum(q.short)+' '+u+' short.</em>';
+  return s;
 }
-// Where every plate is RIGHT NOW, mid flight included, plus enough of it to rebuild one that is
-// about to be taken off the bar.
-function plSnap(){
-  var m={},host=document.getElementById('plArt');
-  if(!host)return m;
-  // :not([data-ghost]) matters. A ghost is a CLONE of a plate, same class and same key, so a
-  // snapshot taken while one is still in the air read the ghost's position as the real plate's
-  // and the next move started from the wrong place.
-  host.querySelectorAll('g.plg:not([data-ghost])').forEach(function(g){
-    try{m[g.getAttribute('data-pk')]={x:g.getBBox().x+plTx(g),html:g.outerHTML};}catch(e){}
-  });
-  return m;
+// Which lifts show plates without being asked: the ones that plainly ride a bar or a plate loaded
+// machine, or any lift somebody has picked a bar for. Anything else with a weight gets one quiet
+// row that turns them on, because no name can say whether a gym's hack squat takes plates or pins.
+// Dumbbells, cables, kettlebells, bands and assisted machines never take plates and say nothing.
+function edpBar(id,name){
+  var s=DB&&DB.exBar&&DB.exBar[id];
+  if(s)return s;
+  return (plMachine(id,name)||plateEx(id,name)||/\bsmith\b/i.test(name||''))?barGuess(id,name):'none';
 }
-function plEaseOut(u){return 1-Math.pow(1-u,3);}
-function plEaseSeat(u){            // slides in and settles against the collar rather than stopping dead
-  var c=1.9;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2);
+function edpFor(id,name){
+  if(DB&&DB.exBar&&DB.exBar[id]&&DB.exBar[id]!=='none')return true;
+  var e=null;try{e=R(id);}catch(x){}
+  if((e&&(e.inv||e.cardio))||isDb(id,name))return false;
+  return !/\bcable\b|\bkettlebell\b|\bband\b|\bpushdown\b|\bassisted\b/i.test(name||'');
 }
-function plRun(items){
-  if(PL_RAF)cancelAnimationFrame(PL_RAF);
-  var t0=0;
-  function frame(now){
-    if(!t0)t0=now;
-    var e=now-t0,busy=false;
-    items.forEach(function(it){
-      var k=it.kf,n=k.length,x=k[n-1].x,o=k[n-1].o;
-      if(e<k[n-1].t){
-        busy=true;
-        for(var i=0;i<n-1;i++){
-          if(e<=k[i+1].t){
-            var a=k[i],b=k[i+1],sp=Math.max(1,b.t-a.t),u=Math.max(0,Math.min(1,(e-a.t)/sp));
-            var f=(b.ease||plEaseOut)(u);
-            x=a.x+(b.x-a.x)*f;o=a.o+(b.o-a.o)*f;break;
-          }
-        }
-      }
-      if(Math.abs(x)>0.01)it.g.setAttribute('transform','translate('+x.toFixed(2)+',0)');
-      else it.g.removeAttribute('transform');
-      if(o<0.999)it.g.setAttribute('opacity',o.toFixed(3));else it.g.removeAttribute('opacity');
-    });
-    if(busy)PL_RAF=requestAnimationFrame(frame);
-    else{
-      PL_RAF=null;
-      items.forEach(function(it){
-        it.g.removeAttribute('transform');it.g.removeAttribute('opacity');
-        if(it.gone&&it.g.parentNode)it.g.parentNode.removeChild(it.g);
-      });
-    }
-  }
-  PL_RAF=requestAnimationFrame(frame);
+function edpRow(){
+  var k=edCtx.bar,b=plBarDef(k),u=wUnitName(),open=!!edCtx.pick;
+  var CH='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg>';
+  document.querySelector('#editOvl .edsheet').classList.toggle('edp-pick',open);
+  var h='<button type="button" class="edp-row" aria-expanded="'+open+'" onclick="edpPick()"><span>'+(k==='none'?'Show the plates':b.n)+'</span>'+
+    (k!=='none'&&plBarW(k)?'<i>'+plNum(plBarW(k))+' '+u+'</i>':'')+CH+'</button>';
+  if(open)h+='<div class="edp-list">'+PL_BARS.concat([{k:'none',n:'No plates'}]).map(function(x){
+    var w=x.k==='none'?0:plBarW(x.k);
+    return '<button type="button" class="'+(x.k===k?'on':'')+'" onclick="edpSet(\''+x.k+'\')"><span>'+x.n+'</span>'+(w?'<i>'+plNum(w)+' '+u+'</i>':'')+'</button>';
+  }).join('')+'</div>';
+  document.getElementById('edpBar').innerHTML=h;
 }
-// before: the map from plSnap() taken just before the redraw. mode: 'add', 'sub' or anything else
-// for a plain settle (changing bar, typing a weight).
-function plFly(before,mode){
-  var host=document.getElementById('plArt');
-  if(!host||MOTION==='off')return;
-  // ONLY a plate going on or coming off is worth animating, and only that is safe to animate.
-  // The first draw has no previous state, so every plate counted as new, every plate started at
-  // opacity 0 waiting to fly in, and anything that stopped the frame loop before it ran left a
-  // bar with no plates on it at all. Opening the sheet, typing a weight and changing the bar all
-  // just draw.
-  if(mode!=='add'&&mode!=='sub')return;
-  var svg=host.querySelector('svg');if(!svg)return;
-  // Any ghost still hanging about belongs to a run that was interrupted, and its own clean-up
-  // died with that run's rAF. Clear them here, where we know a new run is starting.
-  host.querySelectorAll('[data-ghost]').forEach(function(g){g.remove();});
-  var items=[],now={},cx=160,movers=[],fresh=[];
-  host.querySelectorAll('g.plg:not([data-ghost])').forEach(function(g){
-    var k=g.getAttribute('data-pk');now[k]=1;
-    var bb;try{bb=g.getBBox();}catch(e){return;}
-    var out=(bb.x+bb.width/2<cx)?-PL_OUT:PL_OUT;
-    var had=before[k];
-    if(!had){fresh.push({g:g,out:out});return;}
-    var dx=had.x-bb.x;
-    if(Math.abs(dx)<0.4)return;
-    movers.push({g:g,dx:dx,out:out});
-  });
-  // Anything that has to shift is a plate in the way, whether a plate is going ON or coming OFF:
-  // you cannot thread one into the middle of a stack and you cannot pull one out from under the
-  // others. Off the end, wait, back on. Nothing in the way means nothing waits.
-  var hold=movers.length?360:0,lead=movers.length?200:0;
-  movers.forEach(function(m){
-    items.push({g:m.g,kf:[{t:0,x:m.dx,o:1},{t:lead,x:m.dx+m.out,o:1},
-                          {t:hold,x:m.dx+m.out,o:1},{t:hold+260,x:0,o:1}]});
-  });
-  fresh.forEach(function(f){
-    items.push({g:f.g,kf:[{t:0,x:f.out*1.25,o:0},{t:lead,x:f.out*1.18,o:0.3},
-                          {t:lead+280,x:0,o:1,ease:plEaseSeat}]});
-  });
-  // anything that was on the bar and is not any more leaves as a ghost, so a plate coming OFF is
-  // a plate coming off rather than a plate blinking out
-  for(var k in before){
-    if(now[k])continue;
-    var tmp=document.createElementNS('http://www.w3.org/2000/svg','g');
-    tmp.innerHTML=before[k].html;
-    var gh=tmp.firstChild;if(!gh)continue;
-    gh.setAttribute('data-ghost','1');
-    gh.querySelectorAll('[onclick]').forEach(function(e){e.removeAttribute('onclick');});
-    svg.appendChild(gh);
-    var bb2;try{bb2=gh.getBBox();}catch(e){continue;}
-    var out2=(bb2.x+bb2.width/2<cx)?-PL_OUT:PL_OUT;
-    // It leaves once the plates outside it have cleared, not through them.
-    items.push({g:gh,gone:true,kf:[{t:0,x:0,o:1},{t:lead,x:0,o:1},{t:lead+240,x:out2*1.2,o:0}]});
-  }
-  if(items.length)plRun(items);
+function edpPick(){if(!edCtx)return;edCtx.pick=!edCtx.pick;edpRow();}
+// Picked, not yet kept: Done writes it against the lift, Cancel leaves the lift's bar alone.
+function edpSet(k){
+  if(!edCtx)return;
+  edCtx.bar=k;edCtx.pick=0;edpRow();edPlates();
+  try{sfxTick&&sfxTick();}catch(e){}
 }
-function plDraw(){
-  var u=wUnitName(),bw=plBarW(PL.bar),per=plPerSide(),tot=plTotal();
-  // Where everything is before the redraw, so the new drawing can be flown into place from it.
-  var was=plSnap(),mode=PL.anim;PL.anim=null;
-  document.getElementById('plArt').innerHTML=plArt();
-  plFly(was,mode);
-  document.getElementById('plTotal').innerHTML=plNum(tot)+'<small>'+u+'</small>';
-  var r,solo=plSolo(),horn=!!plBarDef(PL.bar).horn;
-  if(!PL.on.length){
-    r=horn?'Nothing on the horn yet.':solo?'No plates yet.'
-      :bw?'Just the '+plNum(bw)+' '+u+' bar.'
-         :'Nothing loaded yet.';
-  }else{
-    var c={},order=[];
-    PL.on.slice().sort(function(a,b){return b-a;}).forEach(function(p){
-      var k=plNum(p);if(!c[k]){c[k]=0;order.push(k);}c[k]++;
-    });
-    // What is on, in the plates' own colours, and nothing else. The total is already the
-    // biggest thing on the sheet; saying "= 205 lb" under it was the third time of asking
-    // (v5.256). No "on each end" either: the picture shows both ends.
-    r=order.map(function(k){
-        return '<b style="color:'+(PL_COL[k]||'var(--txt)')+'">'+(c[k]>1?c[k]+'&times;':'')+k+'</b>';
-      }).join('<i>+</i>')
-      +(bw&&!solo?'<em>'+plNum(bw)+' '+u+' bar</em>':'');
-  }
-  // Own up when what is on hand cannot make the number that was typed.
-  if(PL.want!=null&&Math.abs(PL.want-tot)>0.001){
-    r+='<br><span class="pl-warn">'+(PL.want>tot?'Closest under ':'Nearest to ')+plNum(PL.want)+' '+u+
-       (horn?' this horn can make':solo?' these plates can make':' this bar can make')+
-       (PL.want>tot?', '+plNum(PL.want-tot)+' '+u+' short':'')+'.</span>';
-  }
-  document.getElementById('plRead').innerHTML=r;
-  document.getElementById('plTypeUnit').textContent=u;
-  // The box says what the bar says (v5.327): after a plate is tapped it used to keep the old number.
-  var tbx=document.getElementById('plType');
-  if(tbx&&PL.want==null&&document.activeElement!==tbx)tbx.value=PL.on.length?plNum(tot):'';
-  // Silent for an ordinary bar: a row of plates under a drawing of a bar explains itself. It
-  // speaks only where the arrangement would otherwise mislead.
-  var tl=document.getElementById('plTapLbl');
-  if(tl){
-    tl.textContent=horn?'ALL ON THE ONE HORN':solo?'WHAT YOU ARE HOLDING':'';
-    tl.style.display=tl.textContent?'':'none';
-  }
-  // the plate buttons, each showing how many of it are already on
-  var cnt={};PL.on.forEach(function(p){var k=plNum(p);cnt[k]=(cnt[k]||0)+1;});
-  var set=plPlates(PL.bar);
-  document.getElementById('plGrid').innerHTML=set.map(function(p,i){
-    var k=plNum(p),n=cnt[k]||0;
-    // Sized against the others in THIS set, not against a hard coded 45: a kilo bar and a
-    // standard bar carry different plates and the big one should still look like the big one.
-    var rr=24-(i*(11/Math.max(1,set.length-1)));   // the whole set has to fit a phone without scrolling
-    return '<button class="pl-dnt" onclick="plAdd('+p+')" aria-label="add a '+k+'">'+
-      plDonut(p,rr)+
-      '<span class="pl-badge up" aria-hidden="true">+</span>'+
-      (per>=p-0.001?'<span class="pl-badge dn" onclick="event.stopPropagation();plSub('+p+')" aria-label="take off a '+k+'">&minus;</span>':'')+
-    '</button>';
-  }).join('');
-  plBarBtns();   // the list is on the sheet permanently, so it redraws with everything else
+function edPlates(v){
+  var box=document.getElementById('edPlates'),on=!!(edCtx&&edCtx.bar&&edCtx.bar!=='none');
+  box.hidden=!on;
+  document.querySelector('#editOvl .edsheet').classList.toggle('edp-on',on);
+  if(!on)return;
+  if(v===undefined)v=edCtx.lb!==undefined?dspW(edCtx.lb):edRead();
+  document.getElementById('edpArt').innerHTML=edpArt(plLoad(v,edCtx.bar).on,edCtx.bar);
+  document.getElementById('edpSay').innerHTML=edpWords(v,edCtx.bar);
 }
-function plBarBtns(){
-  document.getElementById('plBars').innerHTML=PL_BARS.map(function(b){
-    var bw=UNIT_KG?b.kg:b.lb;
-    return '<button class="pl-bar'+(b.k===PL.bar?' on':'')+'" title="'+esc(b.s)+'" onclick="plPickBar(\''+b.k+'\')">'+
-      esc(b.n)+(bw?' '+bw+wUnitName():'')+'</button>';
-  }).join('');
-}
-// Changing the bar carries the WEIGHT across (owner, 16 Sep): the number you wanted is the
-// point, the medium is how you make it. So the same total is reloaded on the new bar, machine
-// or loose plates, and the typed box shows it; if the new bar cannot make it exactly, the
-// readout owns up the way it always does. It used to strip the bar instead, which threw away a
-// number you had just worked out.
-function plPickBar(k){
-  var tot=PL.on.length?plTotal():(PL.want||0);
-  PL.bar=k;
-  // Chosen, not yet committed: SAVE writes it against the lift, CANCEL walks away and the
-  // lift keeps whatever bar it had. Nothing on this sheet touches stored data before then.
-  if(tot>0){PL.want=tot;PL.on=plLoadFor(tot);var tb=document.getElementById('plType');if(tb)tb.value=plNum(tot);}
-  else{PL.want=null;PL.on=[];}
-  plDraw();try{sfxTick&&sfxTick();}catch(e){}
-}
-// Name a weight, get a loaded bar. PL.want is remembered ONLY so the readout can own up
-// when the bar cannot make that exact number - no 1.25s means 138 is not reachable, and
-// silently loading 137.5 while the box says 138 would be the app lying by omission.
-function plTypeLoad(v){
-  var n=parseFloat(v);
-  if(v===''||isNaN(n)||n<0){PL.want=null;PL.on=[];plDraw();return;}
-  if(n>2000){n=2000;var tb0=document.getElementById('plType');if(tb0)tb0.value='2000';}
-  PL.want=n;
-  PL.on=plLoadFor(n);
-  plDraw();
-}
-function plAdd(p){PL.want=null;PL.on.push(p);PL.anim='add';plDraw();try{sfxTick&&sfxTick();}catch(e){}}
-// MINUS means that much LIGHTER on each end, whether or not that plate is on (v5.291, owner).
-// It used to exist only under a plate that was loaded, so 135 on a bar is one 45 a side and
-// there was no way to ask for five less: you had to work out 35 and 5 in your head, which is
-// the one sum this sheet exists to do. A plate that is on still just comes off. One that is
-// not is taken out of the load, and the bar is made again from what is left.
-function plSub(p){
-  PL.want=null;
-  var hit=-1;
-  for(var i=PL.on.length-1;i>=0;i--)if(Math.abs(PL.on[i]-p)<0.001){hit=i;break;}
-  if(hit>=0)PL.on.splice(hit,1);
-  else{
-    var left=Math.round((plPerSide()-p)*1000)/1000;
-    if(left<-0.001)return;
-    PL.on=plLoadFor(plSolo()?left:plBarW(PL.bar)+left*2);
-  }
-  PL.anim='sub';plDraw();try{sfxTick&&sfxTick();}catch(e){}
-}
-// What is on the bar right now, per lift, for as long as the app is open. Deliberately NOT
-// stored on disk: a saved stack would go stale the moment a level-up moved the target, and
-// then the calculator would open lying about what is loaded. Within a session though, it is
-// the truth - you loaded the bar, it is still loaded, and reopening should show that rather
-// than resetting to a target you have already worked past.
-var PLKEEP={};
-function plSave(){
-  barRemember(PL.id,PL.bar);          // this lift uses this bar from now on
-  PLKEEP[PL.id]=PL.on.slice();
-  // What you loaded is what you are about to lift (v5.121): the total lands in the next
-  // unlogged set of the row this opened from. The plan's target is untouched; sets already
-  // logged are untouched. An empty bar writes nothing.
-  try{plLand();}catch(e){}
-  closeOvl('plateOvl');
-  try{sfxLog();}catch(e){}
-}
-// The universal undo. Nothing was committed on the way in, so walking away IS the undo -
-// the lift keeps the bar it had and whatever was on it before this sheet opened.
-function plLand(){
-  if(!PL.row||!PL.on.length)return;
-  var lb=inW(plTotal());if(!(lb>0))return;
-  for(var i=0;i<60;i++){
-    var sr=document.getElementById('sr-'+PL.row+'-'+i),w=document.getElementById('w-'+PL.row+'-'+i);
-    if(!sr||!w)return;
-    if(sr.classList.contains('done')||w.type==='hidden')continue;
-    w.dataset.lb=lb;inpOwn(w,fmtW(lb));
-    try{var pa=DB.active[CUR];if(pa){var pk=CUR;draftSet(PL.row,i,'w',lb);saveDB();}}catch(e){}
-    w.classList.add('pl-landed');setTimeout(function(){w.classList.remove('pl-landed');},900);
-    return;
-  }
-}
-// The weight the next unlogged set of a row is showing, in pounds (v5.327): the calculator opens
-// on what he is about to lift, which he may have changed from the plan.
-function plRowW(row){
-  try{for(var i=0;i<60;i++){
-    var sr=document.getElementById('sr-'+row+'-'+i),w=document.getElementById('w-'+row+'-'+i);
-    if(!sr||!w)return 0;
-    if(sr.classList.contains('done')||w.type==='hidden')continue;
-    var lb=parseFloat(w.dataset.lb);if(!(lb>0))lb=inW(w.value);
-    return lb>0?lb:0;
-  }}catch(e){}
-  return 0;
-}
-function plCancel(){backCloses('plateOvl');}
-function plClear(){PL.want=null;PL.on=[];plDraw();try{sfxTick&&sfxTick();}catch(e){}}
-// Who gets the plate calculator: ANY lift measured in weight. Not a list of lifts I
-// picked, and not a switch the user has to find and set - both were versions of the app
-// deciding something only the gym knows. A hack squat is plate-loaded in one gym and a pin
-// stack in another, and no exercise NAME can settle that. So the offer is simply made
-// wherever there is a weight to load, and ignored where it is not wanted: one quiet link
-// beside Instructions, costing a glance, never a wrong answer.
-// A bodyweight lift, a timed hold and a cardio row have no weight at all, so they are the
-// only things left out - and that is structure, not opinion.
-// ---------- warm-ups ----------
-function plateRow(row,tg){
-  if(!row||row.bw)return false;
-  return !!(tg&&tg[0]&&tg[0].type==='wr');
+function edpOpen(){
+  var b=document.getElementById('edpBar'),s=document.querySelector('#editOvl .edsheet');
+  s.classList.remove('edp-pick');b.innerHTML='';
+  if(edCtx.which==='w'&&edpFor(edCtx.ex,edCtx.nm)){edCtx.bar=edCtx.bar0=edpBar(edCtx.ex,edCtx.nm);edpRow();}
+  edPlates();
 }
 // The word list survives, demoted to a much smaller job: which bar to OPEN on. Getting it
 // wrong now costs one tap on CHANGE BAR, and the choice is remembered against that lift
@@ -19690,35 +19242,6 @@ function plateEx(id,name){
   return PL_RX.test(n);
 }
 function plMachine(id,name){return !!PL_MACH[id]||/\b(leg press|hack)\b/i.test(name||'');}
-function openPlates(id,lb,row){
-  var ex=null;try{ex=R(id);}catch(e){}
-  var name=(ex&&ex.name)||(EX[id]&&EX[id].name)||'';
-  PL.name=name;
-  PL.id=id||'';
-  PL.row=row||'';                     // the session row this was opened from, so SAVE has somewhere to land
-  // This lift’s own bar - the one it was last given, or a sensible guess from its name if
-  // it has never been asked. Set OUTRIGHT, never inherited from whichever sheet was open
-  // last, which is how a NO BAR chosen on the leg press used to follow you to the bench.
-  PL.bar=barFor(id,name);
-  // Opened from a lift, it arrives already loaded to that lift's target - the answer is
-  // on screen before anything is tapped. The typed box shows the same number, so it is
-  // obvious where the plates came from and it can be edited straight away.
-  var kept=PLKEEP[PL.id];
-  var want=lb?dspW(lb):null;
-  if(kept&&kept.length){
-    // already loaded this lift's bar earlier in the session - show what is on it
-    PL.on=kept.slice();PL.want=null;
-    document.getElementById('plType').value='';
-  }else{
-    PL.want=want;
-    PL.on=want?plLoadFor(want):[];
-    document.getElementById('plType').value=want?plNum(want):'';
-  }
-  document.getElementById('plTitle').textContent=name||'';
-  PL.open0={bar:PL.bar,on:PL.on.slice()};   // what the sheet opened with, so back can tell a change from a look
-  plDraw();
-  document.getElementById('plateOvl').classList.add('on');
-}
 // ---- do the alerts actually reach you ----
 // Two switches stand between a finished rest and a buzz, and neither can be flipped from a
 // web page. Android's per-app notification toggle has a real deep link, so that one lands
@@ -19792,7 +19315,8 @@ function barGuess(id,name){
   var n=String(name||'');
   if(plMachine(id,n))return 'mac';
   if(/\bez\b|\bez[- ]?curl\b/i.test(n))return 'ez';
-  if(/\bsmith\b/i.test(n))return 'std';
+  if(/\bsmith\b/i.test(n))return 'smi';
+  if(/\bt-?bar\b/i.test(n))return 'mac1';
   // Only lifts that plainly ARE barbell work open on a bar. Now that every weighted lift
   // offers the calculator, defaulting everything to an Olympic would have a cable pushdown
   // opening on a 45 lb bar it does not have - so anything not clearly a barbell starts bare,
@@ -20536,8 +20060,7 @@ function askNow(msg,onYes,title,yesLabel,onNo,alt,noLabel,info,crest,danger){
 // Only the sheets with a real SAVE or ADD are listed; the rest close as before. SAVE runs the
 // sheet's own save, which closes it; DISCARD closes it with nothing written.
 var UNSAVED={
-  editOvl:{dirty:function(){return !!edCtx&&edRead()!==edCtx.open;},save:function(){saveEdit();}},
-  plateOvl:{dirty:function(){return !!PL.open0&&(PL.bar!==PL.open0.bar||PL.on.join()!==PL.open0.on.join());},save:function(){plSave();}},
+  editOvl:{dirty:function(){return !!edCtx&&(edRead()!==edCtx.open||edCtx.bar!==edCtx.bar0);},save:function(){saveEdit();}},
   bwOvl:{dirty:function(){return !!document.getElementById('bwW').value;},save:function(){bwSave();}},
   walkAddOvl:{dirty:function(){return !!document.getElementById('waMin').value;},save:function(){walkAddSave();}},
   mkCexOvl:{dirty:function(){return !!document.getElementById('mkCexName').value.trim();},save:function(){mkSaveCex();}}
@@ -26015,7 +25538,7 @@ function sbEnd(){
   if(!SANDBOX)return;
   SANDBOX=false;
   document.body.classList.remove('sbx');
-  ['editOvl','exportOvl','askOvl','swapOvl','lvlOvl','exEditOvl','exNoteOvl','exAddOvl','settingsOvl','histOvl','progOvl','bwOvl','plateOvl'].forEach(function(id){
+  ['editOvl','exportOvl','askOvl','swapOvl','lvlOvl','exEditOvl','exNoteOvl','exAddOvl','settingsOvl','histOvl','progOvl','bwOvl'].forEach(function(id){
     if(document.getElementById(id))closeOvl(id);
   });
   document.getElementById('session').classList.remove('on');

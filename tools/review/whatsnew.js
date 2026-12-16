@@ -17,7 +17,6 @@
     instrOvl:['The heading says "How to do it", with the lift named underneath. It used to say only the lift’s name.'],
     exHistOvl:['The heading says "History", with the lift named underneath.'],
     exNoteOvl:['The heading says "Your note", with the lift named underneath.','Closing with the X or the bar saves the note and updates the card.'],
-    plateOvl:['The X sits clear of the bar picker below it.'],
     lvlOvl:['LEVEL UP is in the title font, not a stand in.','RAISE ALL is the same height and shape as other main buttons.','It can be closed with the X or the bar as well as Not this time.'],
     pumpOvl:['The X no longer sits on top of the bin.','The bin is calm, not red.'],
     timerOvl:['The CLOSE button is gone, so START has the full width.'],
@@ -43,7 +42,7 @@
   document.head.appendChild(st);
   var btn=document.createElement('div');btn.id='wnBtn';btn.innerHTML='i<u></u>';document.body.appendChild(btn);
   var card=document.createElement('div');card.id='wnCard';document.body.appendChild(card);
-  var NAMES={welcome:'The first run',ez:'The wizard',home:'The week board',session:'A workout',make:'The workout builder',settingsOvl:'Settings',dayOvl:'The day sheet',savedOvl:'Saved workouts',histOvl:'Workouts finished',editOvl:'The number sheet',exMoreOvl:'The lift menu',instrOvl:'How to do it',exHistOvl:'History',exNoteOvl:'Your note',plateOvl:'Plate calculator',lvlOvl:'Level up',pumpOvl:'Pump Day',timerOvl:'Quick timer',mkCexOvl:'Add your own exercise',askOvl:'A question',exportOvl:'The finish screen'};
+  var NAMES={welcome:'The first run',ez:'The wizard',home:'The week board',session:'A workout',make:'The workout builder',settingsOvl:'Settings',dayOvl:'The day sheet',savedOvl:'Saved workouts',histOvl:'Workouts finished',editOvl:'The number sheet',exMoreOvl:'The lift menu',instrOvl:'How to do it',exHistOvl:'History',exNoteOvl:'Your note',lvlOvl:'Level up',pumpOvl:'Pump Day',timerOvl:'Quick timer',mkCexOvl:'Add your own exercise',askOvl:'A question',exportOvl:'The finish screen'};
   function on(id){var e=document.getElementById(id);return !!(e&&e.classList.contains('on'));}
   function ctx(){
     var best=null;[].forEach.call(document.querySelectorAll('.ovl.on'),function(o){if(!best||(o._openSeq||0)>=(best._openSeq||0))best=o;});
