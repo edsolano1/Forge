@@ -189,7 +189,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .wk-emb.lit{border-color:var(--gold);color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,transparent);
   box-shadow:0 0 14px -4px rgba(255,138,31,.7);}
 .wk-big{display:flex;align-items:flex-end;gap:9px;}
-.wk-big i{font-style:normal;font-family:'Marcellus',serif;font-size:38px;line-height:1;color:var(--gold);}
+.wk-big i{font-style:normal;font-family:'Marcellus',serif;font-size:40px;line-height:1;color:var(--gold);}
 .wk-big u{text-decoration:none;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--txt3);padding-bottom:5px;}
 .wk-met{height:4px;border-radius:3px;background:#241510;overflow:hidden;margin:10px 0 5px;}
 .wk-met i{display:block;height:100%;background:linear-gradient(90deg,var(--go),var(--gold));}
@@ -529,7 +529,7 @@ body.light .daybox.today > .dayglow::after{animation-duration:4.8s;opacity:.45;}
 .sv-acts{display:flex;gap:8px;align-items:center;}
 /* What a hold does in here, said once and quietly, because the gesture has no other home now
    that the shelf is not sitting next to the days it drops onto. */
-.sv-tip{margin-top:13px;text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--txt3);}
+.sv-tip{margin-top:13px;text-align:center;font-size:13px;line-height:1.4;color:var(--txt2);}
 .sv-btn{height:32px;min-width:32px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--txt2);display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font:inherit;font-size:11px;letter-spacing:.06em;text-transform:uppercase;transition:.15s;}
 .sv-btn:hover{color:var(--txt);border-color:#33373d;}
 .sv-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;}
@@ -922,14 +922,13 @@ body.forge:has(#make.on) .daybox.today .dayhead{animation-play-state:paused;}
 .sheet p{font-size:13px;color:var(--txt3);margin-bottom:16px;line-height:1.55;}
 .sheet textarea{width:100%;min-height:230px;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--txt2);font-family:var(--mono);font-size:13px;padding:13px;line-height:1.65;resize:vertical;}
 .sheet-btns{display:flex;gap:8px;margin-top:16px;}
-.last-no{margin-top:8px;padding:12px 4px 2px;text-align:center;font-size:14px;color:var(--txt3);cursor:pointer;}
 /* Centred both ways. The row stretches every button to match the tallest, so as soon as one of
    them wrapped to two lines - JUST TODAY, ADD PERMANENTLY - the single-line CANCEL beside it kept its
    text up at the top of a box that had grown underneath it. */
 .sheet-btns .btn{flex:1;text-align:center;padding:13px;display:flex;align-items:center;justify-content:center;}
 .swaplist{max-height:calc(var(--usablevh) * .58);overflow-y:auto;}
 .swaphead{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--go);margin:16px 0 8px;}
-.swapitem{padding:13px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:7px;font-size:15px;color:var(--txt);cursor:pointer;transition:.15s;}
+.swapitem{padding:13px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;font-size:15px;color:var(--txt);cursor:pointer;transition:.15s;}
 .swapitem:hover{border-color:#3d434a;background:var(--surface2);}
 .swapitem small{display:block;color:var(--txt3);font-family:var(--mono);font-size:11px;margin-top:4px;}
 
@@ -1173,7 +1172,7 @@ body.light .dayact.del{--bad:#b1332c;}
 .pl-stick{position:sticky;top:2px;z-index:3;background:var(--surface);margin:0 -22px;padding:0 22px 8px;}
 .pl-wrap{background:var(--card2,rgba(255,255,255,.03));border:1px solid var(--line);border-radius:12px;padding:14px 8px 10px;margin:4px 0 10px;overflow-x:auto;}
 .pl-wrap svg{display:block;margin:0 auto;max-width:100%;height:auto;}
-.pl-total{text-align:center;font-size:32px;font-weight:700;line-height:1.1;margin:2px 0 2px;color:var(--txt);font-variant-numeric:tabular-nums;}
+.pl-total{text-align:center;font-size:40px;font-weight:700;line-height:1.1;margin:2px 0 2px;color:var(--txt);font-variant-numeric:tabular-nums;}
 .pl-total small{font-size:15px;font-weight:600;color:var(--txt3);margin-left:3px;}
 .pl-read{text-align:center;font-size:13px;color:var(--txt2);margin:0 2px 6px;line-height:1.5;}
 .pl-read b{color:var(--txt);font-weight:600;}
@@ -2290,12 +2289,14 @@ body.forge .hrow-mk svg{width:20px;height:20px;}
 body.forge .hseal .hrow-d{color:var(--gold);letter-spacing:.18em;font-size:10px;}
 body.forge .hseal .hrow-n{font-size:16px;margin:2px 60px 0 0;white-space:normal;line-height:1.2;}
 body.forge .hrow-hero{display:flex;align-items:baseline;gap:8px;margin-top:9px;}
-body.forge .hrow-hero b{font-family:var(--mono);font-weight:700;font-size:30px;color:#fff6e6;line-height:1;letter-spacing:-.02em;}
+body.forge .hrow-hero b{font-family:var(--mono);font-weight:700;font-size:24px;color:#fff6e6;line-height:1;letter-spacing:-.02em;}
 body.forge .hrow-hero span{font-family:var(--mono);font-weight:500;font-size:13px;color:var(--txt2);}
 body.forge .hrow-rec{margin-left:auto;font-style:normal;font-family:var(--mono);font-weight:700;font-size:11px;color:#1b0f06;background:#ffd08a;border-radius:6px;padding:3px 8px;box-shadow:0 0 10px rgba(255,208,138,.5);}
 body.forge .hseal .hrow-m{margin-top:8px;}
-body.forge .hrow.hwalk.hadd{border:1px dashed #3a2214;color:var(--txt3);border-radius:10px;}
-body.forge .hrow.hwalk.hadd:hover{color:var(--gold);border-color:#6a3f26;}
+/* every button that adds something: the week's green plus and plain words (v5.395, owner) */
+body.forge .ax-mk,body.forge .mk-new,body.forge .mk-add,body.forge .hrow.hwalk.hadd{display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;min-height:48px;padding:0 14px;
+  border:1px solid #6a3f26;border-radius:14px;background:#130c09;color:#fff6e6;font-family:var(--sans);font-size:15px;font-weight:400;letter-spacing:0;text-transform:none;}
+body.forge .mk-new svg,body.forge .ax-mk svg,body.forge .mk-add svg,body.forge .hadd svg{width:18px;height:18px;flex:none;fill:none;stroke:#3ecf8e;stroke-width:2.2;stroke-linecap:round;}
 
 /* ---- The session screen, v5.157: the ledger (owner picked AB, with icon buttons top left). ----
    Each lift is a compact blackened table: a header band with the name and the swap, a row of icon
@@ -2405,7 +2406,6 @@ body.forge .mk-foot .mk-link{height:36px;padding:0 14px;border-radius:999px;bord
 body.forge .mk-grp{border:0;border-left:3px solid var(--match);border-radius:0;background:transparent;padding:0 0 0 8px;}
 body.forge .mk-grp-h span:first-child{color:var(--match);}
 body.forge .mk-unlink{border-radius:999px;border-color:#4a3a6a;color:var(--match);font-size:10px;letter-spacing:.12em;}
-body.forge .mk-add{border:1px dashed #4a2c1c;border-radius:999px;padding:11px;font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--txt3);}
 
 /* ---- Every other sheet, v5.170: the seal, carried through. ----
    The instructions sheet got the warm stamped plate in v5.168; this hands the same plate to every sheet
@@ -2499,8 +2499,8 @@ body.forge .timer-pill.ring2 .tskip{background:rgba(27,15,6,.3);border-color:rgb
 body.forge .timer-pill.ring2 .ttime{color:#1b0f06;text-shadow:none;}
 /* S4: the wizard's cards get the plate and its rail. The drawings are untouched. */
 body.forge .ez-card{position:relative;overflow:hidden;background:#130c09;border:1px solid #4a2c1c;border-top-color:#6a3f26;border-radius:14px;
-  padding-left:17px;box-shadow:inset 0 1px 0 rgba(255,215,170,.1),0 10px 22px -12px rgba(0,0,0,.95);}
-body.forge .ez-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#ffb35c,#ff7a1a 50%,#8a3f10);}
+  box-shadow:inset 0 1px 0 rgba(255,215,170,.1),0 10px 22px -12px rgba(0,0,0,.95);}
+/* no bright edge here: that is a workout and nothing else (v5.395, owner) */
 body.forge .ez-card.picked{border-color:var(--gold);}
 body.forge .ez-card b{font-family:'Marcellus',serif;font-weight:400;font-size:16px;color:#fff6e6;}
 /* the wizard's question shares the sheet-heading face; the rule that owns .ez-t lives with the wizard motion. */
@@ -2509,6 +2509,13 @@ body.forge #ez .ez-t{font-family:'Marcellus',serif;font-weight:400;color:#fff6e6
 body.forge .iconbtn{border-radius:12px;border:1px solid #4a2c1c;border-top-color:#6a3f26;background:#130c09;color:var(--txt2);
   box-shadow:inset 0 1px 0 rgba(255,215,170,.1);}
 body.forge .iconbtn:hover{color:var(--gold);border-color:#6a3f26;}
+/* one Back everywhere, top left, the same size as the X (v5.395, owner) */
+body.forge .bkb,body.forge #axOvl.inl .ax-bk{width:38px;height:38px;flex:none;border-radius:999px;border:1px solid #6a3f26;background:#130c09;color:#fff6e6;}
+body.forge .bkb svg,body.forge .ax-bk svg{width:18px;height:18px;stroke-width:1.8;}
+#histBk{display:none;padding:0;}
+.hh.sub #histBk{display:flex;}.hh.sub .hseg{display:none;}
+body.forge .sheet.has-x>.hh.sub{flex-wrap:nowrap;align-items:center;min-height:38px;margin-top:-8px;}
+body.forge .sheet.has-x>.hh.sub h3{flex:1;min-width:0;}
 /* S6: the history's chips and sub-rows. */
 body.forge .hset{font-family:var(--mono);border-radius:10px;border:1px solid #3a2214;background:#0e0806;color:var(--txt2);}
 body.forge .hset.pr{border-color:#6a3f26;color:var(--gold);background:rgba(255,138,31,.08);}
@@ -2623,7 +2630,7 @@ body.forge .inp::placeholder{color:#7a5c46;}
 .qt-col{position:relative;width:78px;height:220px;border-radius:999px;border:1px solid #3a2214;background:#0e0806;overflow:hidden;touch-action:none;cursor:grab;flex:none;}
 .qt-col i{position:absolute;left:0;right:0;bottom:0;box-shadow:0 -1px 0 #ffd9a0;background:linear-gradient(0deg,#5a2408,var(--gold) 75%,#ffd9a0);}
 .qt-side{min-width:110px;text-align:left;}
-.qt-time{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:46px;line-height:1.1;letter-spacing:-.03em;color:var(--txt);}
+.qt-time{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:40px;line-height:1.1;letter-spacing:-.03em;color:var(--txt);}
 .qt-sub{font-size:13px;color:var(--txt3);margin-top:4px;}
 /* All three kinds on the locked card (v5.308, owner: naming only the nearest read as if Upper
    were the only one to earn). */
@@ -2698,7 +2705,7 @@ body.forge .ax-sh{box-sizing:border-box;height:min(84dvh,780px,calc(100dvh - 54p
 @keyframes axIn{from{opacity:0;transform:translateX(14px);}to{opacity:1;transform:none;}}
 .ax-it>div{flex:1;min-width:0;font-family:'Marcellus',serif;font-size:16px;color:var(--txt);}
 .ax-it small{display:block;font-family:var(--mono);font-size:11px;color:var(--txt3);margin-top:2px;}
-.ax-it small i{font-style:normal;color:#ffcf6a;}
+.ax-it small i{font-style:normal;color:var(--gold);}
 .ax-it u{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--line);text-decoration:none;display:flex;align-items:center;justify-content:center;flex:none;transition:background .15s,transform .15s;}
 .ax-it u svg{width:16px;height:16px;fill:none;stroke:#1a0c05;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0;}
 .ax-it.sel u{background:var(--gold);border-color:var(--gold);transform:scale(1.1);}
@@ -2709,7 +2716,7 @@ body.forge .ax-sh{box-sizing:border-box;height:min(84dvh,780px,calc(100dvh - 54p
 .ax-it .ax-ed svg{width:16px;height:16px;fill:none;stroke:var(--txt2);stroke-width:1.6;stroke-linejoin:round;}
 .ax-go{flex:none;text-align:center;padding:15px;border-radius:999px;border:0;font-family:var(--mono);font-size:13px;letter-spacing:.14em;
   background:linear-gradient(#ffa54a,#e0761c);color:#1a0c05;cursor:pointer;transition:opacity .2s;}
-.ax-go.off{opacity:.4;}
+.ax-go.off{background:#130c09;box-shadow:inset 0 0 0 1px #4a2c1c;color:var(--txt3);cursor:default;}   /* quiet until you can press it */
 #session .exc.ax-new{animation:axPop .7s cubic-bezier(.2,1.4,.4,1);border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 22px rgba(255,138,31,.35);}
 @keyframes axPop{from{opacity:0;transform:translateY(18px) scale(.95);}to{opacity:1;transform:none;}}
 html.mo-off .ax-it,html.mo-off #session .exc.ax-new{animation:none;}
@@ -2856,18 +2863,18 @@ html.mo-off .lvl-row{opacity:1;transform:none;transition:none;}
 .lu-gain{font-family:var(--mono);font-size:13px;color:#7fe0a8;white-space:nowrap;opacity:0;transition:opacity .3s;}
 .lu-gain.on{opacity:1;}
 .lu-nums{font-family:var(--mono);display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 7px;}
-.lu-old{color:#8a7766;font-size:14px;}
-.lu-new{font-size:22px;color:#fff6e6;}
+.lu-old{color:var(--txt3);font-size:14px;}
+.lu-new{font-size:24px;color:#fff6e6;}
 .lu-new small{font-size:11px;color:var(--txt3);margin-left:3px;}
 .lu-row.y .lu-new{color:var(--gold);text-shadow:0 0 14px rgba(255,200,120,.85);}
-.lu-row.n .lu-new{color:#8a7766;}
+.lu-row.n .lu-new{color:var(--txt3);}
 .lu-did{font-size:13px;color:var(--txt3);line-height:1.35;overflow-wrap:anywhere;}
 .lu-act{grid-column:2;grid-row:1 / span 3;display:flex;flex-direction:column;gap:6px;width:112px;}
 #lvlOvl .lu-b{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;min-height:36px;border-radius:999px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;white-space:nowrap;}
 #lvlOvl .lu-b.l{background:rgba(79,214,138,.1);border:1.5px solid #4fd68a;color:#4fd68a;min-height:34px;font-size:11px;}
 #lvlOvl .lu-b.l svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;}
 #lvlOvl .lu-b.n{background:#1a100b;border:1px solid #6a4430;color:var(--txt2);}
-#lvlOvl .lu-b.u{min-height:30px;font-size:10px;color:#8a7766;border:1px dashed #4a2c1c;}
+#lvlOvl .lu-b.u{min-height:30px;font-size:10px;color:var(--txt3);border:1px dashed #4a2c1c;}
 .lu-stamp{font-family:var(--mono);font-size:11px;letter-spacing:.12em;border-radius:999px;min-height:30px;display:flex;align-items:center;justify-content:center;}
 .lu-stamp.y{color:#06210f;background:#4fd68a;}
 .lu-stamp.n{color:var(--txt3);border:1px solid #4a2c1c;}
@@ -2917,12 +2924,11 @@ body.light #wcover{background:linear-gradient(180deg,#04322f 0%,#021c1b 42%,#010
    is: each control gets an unseen area around it that takes the touch, 40px tall or more. The
    tabs lose the frame's clipping to do it, so the end tabs carry the rounded corners instead. */
 .hseg{overflow:visible;}
-.hsegb,.hnav,.hback{position:relative;}
+.hsegb,.hnav{position:relative;}
 .hsegb:first-child{border-radius:8px 0 0 8px;}
 .hsegb:last-child{border-radius:0 8px 8px 0;}
 .hsegb::after{content:'';position:absolute;left:0;right:0;top:-7px;bottom:-7px;}
 .hnav::after{content:'';position:absolute;inset:-5px;}
-.hback::after{content:'';position:absolute;left:-10px;right:-14px;top:-9px;bottom:-19px;}
 .hsegb.on{background:color-mix(in srgb,var(--go) 16%,transparent);color:var(--go);}
 .hscroll{max-height:calc(var(--usablevh) * .56);overflow-y:auto;}
 /* Achievements, the hallmark shelf (v5.377). Four tabs now, so the tabs sit a little tighter. */
@@ -2936,7 +2942,7 @@ body.light #wcover{background:linear-gradient(180deg,#04322f 0%,#021c1b 42%,#010
 .achm small{font-size:10px;line-height:1.25;color:var(--txt3);}
 .achm.off svg path{stroke:var(--line);}.achm.off svg text{fill:var(--txt3);}
 .achm.off b{color:var(--txt3);}
-.hrow{display:flex;align-items:center;gap:11px;padding:12px 13px;border:1px solid var(--line);border-radius:12px;margin-bottom:6px;background:var(--surface);cursor:pointer;transition:.15s;}
+.hrow{display:flex;align-items:center;gap:11px;padding:12px 13px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--surface);cursor:pointer;transition:.15s;}
 .hrow:hover{border-color:color-mix(in srgb,var(--hc) 45%,var(--line));background:var(--surface2);}
 .hrow-b{flex:1;min-width:0;}
 .hrow-d{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--hc);}
@@ -2985,8 +2991,6 @@ body.light #wcover{background:linear-gradient(180deg,#04322f 0%,#021c1b 42%,#010
 .hcell.has::after{content:'';position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--hc);
   box-shadow:0 0 8px color-mix(in srgb,var(--hc) 80%,transparent);}
 .hcell.now{border-color:var(--txt3);color:var(--txt);}
-.hback{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);cursor:pointer;margin-bottom:14px;}
-.hback:hover{color:var(--go);}
 .hdet-n{font-family:'Marcellus',serif;font-size:16px;color:var(--txt);letter-spacing:.02em;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px;}
 .hex{padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);}
 .hex-n{font-size:13px;color:var(--txt2);margin-bottom:6px;}
@@ -3025,13 +3029,12 @@ body.light .fbtn:hover{box-shadow:0 4px 14px -6px rgba(16,20,24,.18);}
 /* Forge footer: three plates set into the bench, not three soft cards. Corners come off
    almost square, the sheen turns from cold blue-white to firelight, and the top edge
    catches a hot line the way stock does lying near the coals. */
-body.forge .footbar{gap:5px;}
+body.forge .footbar{gap:8px;}
 /* v5.179 (S1a, owner's pick): the same plate as a workout on the week, rail and all. */
-body.forge .fbtn{position:relative;overflow:hidden;border-radius:12px;padding:14px 8px 13px 12px;
+body.forge .fbtn{position:relative;overflow:hidden;border-radius:12px;padding:14px 8px 13px;
   background:#130c09;border-color:#4a2c1c;border-top-color:#6a3f26;
   box-shadow:inset 0 1px 0 rgba(255,215,170,.1),0 10px 22px -12px rgba(0,0,0,.95);
   font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.16em;line-height:1.35;}
-body.forge .fbtn::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#ffb35c,#ff7a1a 50%,#8a3f10);}
 body.forge .fbtn svg{stroke:var(--gold);}
 body.forge .fbtn svg{stroke-width:1.6;}
 body.forge .fbtn:hover{border-color:color-mix(in srgb,var(--gold) 55%,#4a2c1c);
@@ -3410,7 +3413,7 @@ body.forge .ez-t{letter-spacing:.01em;text-transform:none;font-size:20px;}   /* 
 .ez-s{font-size:13px;color:var(--txt2);margin:0 2px 18px;line-height:1.5;}
 .ez-card{display:flex;align-items:center;gap:15px;width:100%;text-align:left;cursor:pointer;
   background:var(--surface);border:1px solid var(--line);border-radius:14px;
-  padding:15px 16px;margin-bottom:11px;transition:border-color .15s,transform .12s;color:var(--txt);}
+  padding:15px 16px;margin-bottom:8px;transition:border-color .15s,transform .12s;color:var(--txt);}
 .ez-card:active{transform:scale(.985);}
 /* Wizard motion (v5.127): cards rise in with a stagger, every icon shares one slow breathe offset
    card to card, and the tapped icon answers once before the screen moves on. Each screen replaces
@@ -3545,8 +3548,9 @@ body.wcon{overflow:hidden;}
 .wc-t{font-family:'Big Shoulders Display','Barlow Condensed',var(--sans);font-weight:800;
   font-size:32px;line-height:1.15;letter-spacing:.13em;text-transform:uppercase;color:var(--txt);}
 .wc-s{margin-top:11px;font-size:13px;line-height:1.5;color:var(--txt2);}
-.wc-picks{display:flex;flex-direction:column;gap:11px;width:100%;margin-top:27px;}
-.wc-picks .ez-card{margin-bottom:0;}
+.wc-picks{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:27px;}
+.wc-picks .ez-card,#dfPicks .ez-card{margin-bottom:0;}
+#dfPicks{display:grid;gap:8px;margin-top:12px;}
 /* Two answers, weighted the same. Neither is the recommended one - somebody walking into a gym
    either has a plan or wants one handed to them, and the app has no business guessing which. */
 .wc-pick{display:block;width:100%;text-align:left;cursor:pointer;
@@ -3568,7 +3572,8 @@ body.wcon{overflow:hidden;}
 .wc-yn-b:hover{border-color:color-mix(in srgb,var(--gold) 45%,var(--line));}
 .wc-yn-b.on{background:var(--gold);border-color:var(--gold);color:#1b1409;}
 .wc-go{margin-top:6px;text-align:center;}
-.wc-go:disabled{opacity:.42;cursor:default;pointer-events:none;}
+.wc-go:disabled{cursor:default;pointer-events:none;}
+body.forge .wc-go:disabled{background:#130c09;}body.forge .wc-go:disabled b,body.forge .wc-go:disabled small{color:var(--txt3);}
 .wc-go:not(:disabled){border-color:var(--gold);}
 .wc-note{width:100%;text-align:center;font-size:13px;color:var(--txt3);margin-top:2px;}
 @media(max-width:360px){.wc-t{font-size:28px;}.wc-in{max-width:300px;}}
@@ -3668,7 +3673,7 @@ body.forge .exc .srow{grid-template-columns:18px 1fr 1fr 48px;padding:6px 4px;}
 /* The weight drum (v5.359). Ported from the mockup the owner picked (pick A, weightwheel). */
 .ed-drumwrap{display:flex;flex-direction:column;align-items:center;gap:8px;margin:10px 0 4px;}
 .ed-ctx{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:22px;}
-.ed-ctx span{font-family:var(--mono);font-size:11px;letter-spacing:1px;border:1px solid #4a2c1c;border-radius:999px;padding:3px 9px;color:#cdb59b;}
+.ed-ctx span{font-family:var(--mono);font-size:11px;letter-spacing:1px;border:1px solid #4a2c1c;border-radius:999px;padding:3px 9px;color:var(--txt2);}
 .ed-ctx span.t{border-color:#7a4a2a;color:#ffb070;}
 .ed-stage{position:relative;height:236px;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;outline:none;}
 .ed-stage:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:18px;}
@@ -3683,8 +3688,8 @@ body.forge .exc .srow{grid-template-columns:18px 1fr 1fr 48px;padding:6px 4px;}
 .ed-drum .it .mk.last{color:#9fb0c2;}.ed-drum .it .mk.up{color:#8fd486;}.ed-drum .it .mk.plan{color:#ffb070;}
 .ed-flap{position:absolute;right:-16px;top:50%;width:26px;height:20px;margin-top:-10px;z-index:4;transform-origin:100% 50%;pointer-events:none;}
 .ed-flap svg{display:block;}
-.ed-dhint{font-family:var(--mono);font-size:11px;color:#8a7766;letter-spacing:1px;}
-.ed-type{all:unset;box-sizing:border-box;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:2px;color:#9fb0c2;border:1px solid #3a434d;border-radius:999px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;}
+.ed-dhint{font-size:13px;line-height:1.4;color:var(--txt2);}
+.ed-type{all:unset;box-sizing:border-box;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--txt2);border:1px solid #4a2c1c;border-radius:999px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;}
 .ed-type:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 @media (prefers-reduced-motion:reduce){.ed-flap{transition:none;}}
 body.forge .exc .srow:has(.inp.wide){grid-template-columns:18px 1fr 1fr 48px;}
@@ -3721,7 +3726,7 @@ body.forge .exc{position:relative;}
 .bk-w small{font-size:10px;color:var(--txt2);}
 .rf-why{position:relative;margin:24px 0 10px;text-align:center;font-size:15px;color:var(--txt2);}
 .rf-nums{position:relative;display:flex;justify-content:center;align-items:baseline;gap:12px;font-family:var(--mono);white-space:nowrap;}
-.rf-nums s{font-size:22px;color:var(--txt3);}
+.rf-nums s{font-size:24px;color:var(--txt3);}
 .rf-nums i{font-style:normal;font-size:18px;color:#8fa6bd;}
 .rf-nums b{font-size:40px;font-weight:400;color:#dfe9f3;}
 .rf-nums small{font-size:13px;color:var(--txt2);}
@@ -3943,7 +3948,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 
 <div id="session">
   <div class="s-head">
-    <div class="iconbtn" id="sBack"><svg viewBox="0 0 20 20"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></div>
+    <div class="iconbtn bkb" id="sBack" aria-label="Back"><svg viewBox="0 0 20 20"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></div>
     <div class="s-tb">
       <div class="s-title" id="sTitle"></div>
       <div class="s-sub" id="sSub"></div>
@@ -3962,7 +3967,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 
 <div id="make">
   <div class="s-head">
-    <div class="iconbtn" onclick="mkBack()"><svg viewBox="0 0 20 20"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></div>
+    <div class="iconbtn bkb" onclick="mkBack()" aria-label="Back"><svg viewBox="0 0 20 20"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></div>
     <div class="s-tb">
       <div class="s-title" id="mkTitle">New workout</div>
       <div class="s-sub" id="mkSub"></div>
@@ -4047,7 +4052,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
         <div class="ed-dw"><div class="ed-drum" id="edDrum"><div class="rim l"></div><div class="rim"></div><div class="win"></div></div>
         <div class="ed-flap" id="edFlap"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M2 10 L22 3 Q26 10 22 17 Z" fill="#ff8a1f" stroke="#ffcf7a" stroke-width="1"/><circle cx="21" cy="10" r="2.4" fill="#1a0d05"/></svg></div></div>
       </div>
-      <div class="ed-dhint">FLICK UP OR DOWN &middot; IT COASTS AND CLICKS INTO PLACE</div>
+      <div class="ed-dhint">Flick up or down.</div>
       <button class="ed-type" type="button" onclick="edTypeIt()">TYPE IT</button>
     </div>
     <div class="ed-pm"><button aria-label="Less" onclick="edStep(-1)">&minus;</button><button aria-label="More" onclick="edStep(1)">+</button></div>
@@ -4228,7 +4233,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
          it: edit, duplicate, send, delete. The gesture that really carries a workout to the
          board is a hold on the GRIP and then a drag, which is what the grip hint teaches, so
          the tip now says the same thing in the same words (v5.280). -->
-    <div class="sv-tip">HOLD THE LINES ON ONE, THEN DRAG IT TO A DAY</div>
+    <div class="sv-tip">Hold the lines on one, then drag it to a day.</div>
   </div>
 </div>
 
@@ -4244,7 +4249,9 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
       <div class="btn" onclick="lastDo('note')">ADD A NOTE</div>
       <div class="btn" onclick="lastDo('add')">ADD ONE MORE EXERCISE</div>
     </div>
-    <div class="last-no" onclick="lastDo()">Not yet</div>
+    <div class="sheet-btns" style="margin-top:8px">
+      <div class="btn" onclick="lastDo()">NOT YET</div>
+    </div>
   </div>
 </div>
 
@@ -4433,7 +4440,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 <div id="ez" aria-hidden="true">
   <div class="ez-in">
     <div class="ez-top">
-      <div class="iconbtn" onclick="ezBack()"><svg viewBox="0 0 20 20"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></div>
+      <div class="iconbtn bkb" onclick="ezBack()" aria-label="Back"><svg viewBox="0 0 20 20"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></div>
       <div class="ez-dots" id="ezDots"></div>
     </div>
     <div id="ezBody"></div>
@@ -4839,13 +4846,14 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
   <div class="sheet" style="max-width:420px">
     <div class="sheet-head"><h3 id="dfTtl">This day</h3><button class="sheet-x" onclick="closeOvl('dfOvl')" aria-label="Close">&times;</button></div>
     <p id="dfSub">What goes on it?</p>
-    <div id="dfPicks" style="display:grid;gap:10px;margin-top:6px"></div>
+    <div id="dfPicks"></div>
   </div>
 </div>
 
 <div class="ovl" id="histOvl">
   <div class="sheet">
     <div class="hh">
+      <button class="iconbtn bkb" id="histBk" onclick="histUp()" aria-label="Back"><svg viewBox="0 0 20 20"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
       <h3 id="histTitle">Workouts finished</h3>
       <div class="hseg" id="histSeg">
         <div class="hsegb on" id="hsegWeek" onclick="histMode('week')">Week</div>
@@ -8924,7 +8932,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.394';
+var APPV='v5.395';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -9070,8 +9078,8 @@ function openExHist(exId){
 }
 // 25 SEP, in the mono the rest of the numbers use.
 function shortDay(iso){
-  var d=new Date(iso+'T12:00:00'),M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-  return String(d.getDate()).padStart(2,'0')+' '+M[d.getMonth()];
+  var d=new Date(iso+'T12:00:00'),M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return M[d.getMonth()]+' '+d.getDate();
 }
 function openExNote(exId){
   exNoteFor=exId;
@@ -13709,13 +13717,13 @@ function renderSession(){
     if(sec.ss)html+='</div>';
     html+='</div>';
   });
-  html+='<div class="mk-new" onclick="exEdAdd()" style="margin-top:22px">'+PLUS+'ADD AN EXERCISE</div>';
+  html+='<div class="mk-new" onclick="exEdAdd()" style="margin-top:22px">'+PLUS+'Add an exercise</div>';
   // The empty note box collapses to a quiet ADD A NOTE bar (Aug 23) - the same dashed
   // language as ADD AN EXERCISE above it. Tapped once, the day's box stays open for the
   // visit, and a day already carrying words arrives open.
   html+=(A.note&&A.note.trim())||NOTEO===wk
     ?'<div class="notebox"><div class="sect-t">Session notes</div><textarea id="noteBox" >'+esc(A.note||'')+'</textarea></div>'
-    :'<div class="mk-new" style="margin-top:14px" onclick="noteShow()">'+PLUS+'ADD A NOTE</div>';
+    :'<div class="mk-new" style="margin-top:14px" onclick="noteShow()">'+PLUS+'Add a note</div>';
   // The foot used to carry three sentences of reassurance and a RESET button. Both gone
   // (Aug 22): the tour teaches autosave, holds and safe leaving - and the app proves all
   // three the first time you walk away and come back - while Reset was bulk-undo for
@@ -16419,7 +16427,7 @@ function mkRender(){
        mkSetsUI(r,i)+'</div>';
     if(tail)h+='</div>';
   });
-  h+='<div class="mk-add" onclick="mkPick()">+ Exercise</div></div>';
+  h+='<div class="mk-add" onclick="mkPick()">'+PLUS+'Add an exercise</div></div>';
   // Not "save" any more. The day has been written continuously since it was created, so a button
   // promising to save it is telling you the work is at risk until you press it - which is exactly
   // backwards, and the reason people press save twice and still worry. It closes; that is all it
@@ -20219,8 +20227,8 @@ function histWeekHtml(){
     (function(){var pm=prevWeekMins(wk0);return pm?' &middot; the week before <b>'+fmtMins(pm)+'</b>':'';})()+'</div>';
   var sessions=items.filter(function(it){return it.log!==undefined;});
   h+='<div class="hscroll">'+(sessions.length?sessions.map(histRowHtml).join(''):'<div class="hnone">'+(off===0?'Nothing finished yet this week.':'Nothing finished this week.')+'</div>')+
-    ((DB.walks||[]).length?'<div class="hrow hwalk hadd" onclick="histMode(\'walks\')">WALKS'+(walks?' &middot; '+walks:'')+' &rsaquo;</div>':
-      '<div class="hrow hwalk hadd" onclick="openWalkAdd()">+ ADD A WALK</div>')+
+    ((DB.walks||[]).length?'<div class="hrow hwalk hadd" onclick="histMode(\'walks\')">Walks'+(walks?' &middot; '+walks:'')+' &rsaquo;</div>':
+      '<div class="hrow hwalk hadd" onclick="openWalkAdd()">'+PLUS+'Add a walk</div>')+
     '</div>';
   return h;
 }
@@ -20232,8 +20240,7 @@ function walksHtml(){
   var mins=0,longest=0;
   wl.forEach(function(it){var m=it.walk.min||0;mins+=m;if(m>longest)longest=m;});
   var tgt=WALK_TGT*7,pct=all?0:Math.max(0,Math.min(100,Math.round(mins/tgt*100)));
-  var h='<div class="hback" onclick="histMode(\'week\')">&larr; '+histWeekName(wk0)+'</div>'+
-    '<div class="hscroll">'+
+  var h='<div class="hscroll">'+
     '<div class="wk-h"><b>Walks</b>'+emberPill()+
       '<button class="wk-add" onclick="openWalkAdd()" title="Add a walk" aria-label="Add a walk"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></button></div>'+
     '<div class="wk-big"><i>'+((all&&mins>=90)?Math.round(mins/60):mins)+'</i><u>'+(all?(mins>=90?'HOURS, ALL TIME':'MIN, ALL TIME'):'MIN')+'</u></div>'+
@@ -20257,7 +20264,7 @@ function walkRowHtml(it){
   if(w.bpm)meta.push(Math.round(w.bpm)+' bpm');
   return '<div class="wk-rule"></div><div class="wk-row" onclick="walkRm('+it.wi+')">'+
     '<span class="wk-mk">'+WALKI+'</span>'+
-    '<span class="wk-b"><span class="d">'+shortDay(w.date).toUpperCase()+'</span>'+
+    '<span class="wk-b"><span class="d">'+shortDay(w.date)+'</span>'+
     '<span class="n">'+(w.min||0)+' minute'+((w.min||0)===1?'':'s')+'</span>'+
     (meta.length?'<span class="m">'+meta.join(' \u00b7 ')+'</span>':'')+'</span></div>';
 }
@@ -20328,6 +20335,7 @@ function deleteLog(i){
     renderHist();renderHome();
   },'Delete '+(w?w.name.replace('Optional: ',''):(L.name||'A deleted workout'))+'?','DELETE');
 }
+function histUp(){if(HIST.sel!==null)histBack();else histMode('week');}
 function histBack(){HIST.sel=null;HIST.ed=null;renderHist();}
 // Session length (v5.177). Kept on the log in whole minutes, shown on the seal row and added up
 // in the week line, and correctable from the session's page: a start-to-finish clock is wrong
@@ -20372,7 +20380,7 @@ function renderHist(){
   if(!body)return;
   if(HIST.sel!==null&&DB.logs[HIST.sel]){
     var L=DB.logs[HIST.sel],w=W[L.day];
-    seg.style.visibility='hidden';
+    seg.parentNode.classList.add('sub');
     ttl.textContent=pretty(L.date);
     var rows='';
     for(var id in L.entries){
@@ -20396,16 +20404,15 @@ function renderHist(){
           return '<span class="hset'+((s.pr||isTop(s.g))?' pr':(s.g==='match'?' mt':''))+'" onclick="histEditSet(\''+id+'\','+si+')" title="Tap to correct this set">'+v+'</span>';
         }).join('')+'</div></div>';
     }
-    body.innerHTML='<div class="hback" onclick="histBack()">&larr; All finished workouts</div>'+
-      '<div class="hdet-n">'+esc(w?w.name.replace('Optional: ',''):(L.name||'A deleted workout'))+'</div>'+
+    body.innerHTML='<div class="hdet-n">'+esc(w?w.name.replace('Optional: ',''):(L.name||'A deleted workout'))+'</div>'+
       (L.extra?'<div class="hrow-m" style="margin:2px 0 8px">Extra sets</div>':'')+
       (L.marked?'':'<button class="hdet-t" onclick="histMinsEdit()">'+MK_GLASS+'<span>'+(L.mins?fmtMins(L.mins):'Add the time')+'</span></button>')+
       '<div class="hscroll">'+rows+(L.note?'<div class="hnote">'+esc(L.note)+'</div>':'')+'</div>'+
       '<div class="hdel" onclick="deleteLog('+HIST.sel+')"><svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4.5h4V6M6.5 6l.7 10h5.6l.7-10M9 9v4M11 9v4"/></svg>Delete workout</div>';
     return;
   }
-  seg.style.visibility='';
-  ttl.textContent='Workouts finished';
+  seg.parentNode.classList.toggle('sub',HIST.mode==='walks');
+  ttl.textContent=HIST.mode!=='walks'?'Workouts finished':HIST.wkAll?'All time':histWeekName(HIST.wk0||weekStartTs());
   document.getElementById('hsegWeek').className='hsegb'+(HIST.mode==='week'||HIST.mode==='walks'?' on':'');
   document.getElementById('hsegList').className='hsegb'+(HIST.mode==='list'?' on':'');
   document.getElementById('hsegCal').className='hsegb'+(HIST.mode==='cal'?' on':'');
@@ -23053,7 +23060,7 @@ function walkRm(i){
 var HCSYNCOK=false;
 function hcSyncRow(){
   if(!HCSYNCOK)return '';
-  return '<div class="hrow hwalk hadd" id="hcSyncBtn" onclick="hcSyncNow()">&#8635; SYNC WALKS NOW</div>';
+  return '<div class="hrow hwalk hadd" id="hcSyncBtn" onclick="hcSyncNow()">&#8635; Sync walks now</div>';
 }
 // Cheap and cached: renderHist runs on every keystroke of history navigation, and asking
 // Android about permissions on each pass would be silly. The answer only changes when the
@@ -24629,7 +24636,7 @@ function axOpen(ctx){
     return '<div class="ax-tl" onclick="axMus(\''+m.k+'\')">'+axFig(m.k)+'<b>'+m.n+'</b><small>'+n+(n===1?' lift':' lifts')+'</small></div>';
   }).join('');
   document.getElementById('axFoot').innerHTML='<div class="ax-all" onclick="axMus(null)">ALL '+all.length+' LIFTS</div>'+
-    (ctx==='built'?'':'<div class="ax-mk" onclick="axNew()">+ NEW EXERCISE OF YOUR OWN</div>');
+    (ctx==='built'?'':'<div class="ax-mk" onclick="axNew()">'+PLUS+'New exercise of your own</div>');
   document.getElementById('axP1').scrollTop=0;
   axDraw();
   o.classList.add('on');
@@ -24689,7 +24696,7 @@ function axDraw(keep){
   var h=(mine.length?'<div class="ax-h">YOUR RECENT LIFTS</div>'+mine.map(it).join(''):'')+
         (rest.length?'<div class="ax-h">'+(mine.length?'EVERYTHING ELSE \u00b7 A TO Z':'A TO Z')+'</div>'+rest.map(it).join(''):'');
   if(!h)h='<div class="ax-h">NOTHING MATCHES</div>';
-  if(AX.ctx!=='built')h+='<div class="ax-mk" onclick="axNew()">+ NEW EXERCISE OF YOUR OWN</div>';
+  if(AX.ctx!=='built')h+='<div class="ax-mk" onclick="axNew()">'+PLUS+'New exercise of your own</div>';
   var p=document.getElementById('axP2'),st=p.scrollTop;
   el.innerHTML=h;
   if(keep)p.scrollTop=st;
