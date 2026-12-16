@@ -205,7 +205,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .wk-b .n{font-family:'Marcellus',serif;font-size:16px;color:var(--txt);margin:2px 0 3px;}
 .wk-b .m{font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--txt3);overflow-wrap:anywhere;}
 .wk-every{display:block;width:100%;text-align:center;margin-top:6px;padding:14px 0;border:0;border-top:1px solid var(--line);
-  background:none;color:var(--txt3);font-family:var(--mono);font-size:10px;letter-spacing:.12em;cursor:pointer;}
+  background:none;color:var(--txt2);font-family:var(--sans);font-size:15px;cursor:pointer;}
 @media (hover:hover){.wk-every:hover,.wk-add:hover{color:var(--gold);}}
 .wk-none{color:var(--txt3);font-size:13px;text-align:center;padding:18px 0;}
 /* The history of one lift (v5.238): every session you have logged it in, newest first, with the
@@ -530,7 +530,7 @@ body.light .daybox.today > .dayglow::after{animation-duration:4.8s;opacity:.45;}
 /* What a hold does in here, said once and quietly, because the gesture has no other home now
    that the shelf is not sitting next to the days it drops onto. */
 .sv-tip{margin-top:13px;text-align:center;font-size:13px;line-height:1.4;color:var(--txt2);}
-.sv-btn{height:32px;min-width:32px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--txt2);display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font:inherit;font-size:11px;letter-spacing:.06em;text-transform:uppercase;transition:.15s;}
+.sv-btn{height:32px;min-width:32px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--txt2);display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font:inherit;transition:.15s;font-family:var(--sans);letter-spacing:0;text-transform:none;font-size:13px;}
 .sv-btn:hover{color:var(--txt);border-color:#33373d;}
 .sv-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;}
 #extraCards[hidden],#extraHint[hidden],#extraForge[hidden]{display:none;}
@@ -541,7 +541,7 @@ body.light .daybox.today > .dayglow::after{animation-duration:4.8s;opacity:.45;}
 #extraHint{margin-top:0;}
 .sec-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 0 12px;}
 .sec-row .sec-label{margin:0;}
-.wk-flip{display:flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2);border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 10px;cursor:pointer;white-space:nowrap;transition:.15s;}
+.wk-flip{display:flex;align-items:center;gap:6px;color:var(--txt2);border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 10px;cursor:pointer;white-space:nowrap;transition:.15s;font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:13px;}
 .wk-flip:hover{color:var(--txt);border-color:#33373d;}
 .wk-flip[hidden]{display:none;}
 .wk-flip svg{width:15px;height:15px;stroke-width:1.6;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;}
@@ -806,7 +806,7 @@ body.arriving .foot{animation-delay:.72s;}
 #undoNote{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);width:min(420px,calc(100% - 32px));box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:4px 6px 4px 16px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;color:var(--txt);box-shadow:0 10px 34px rgba(0,0,0,.55);z-index:310;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;overflow:hidden;}
 #undoNote.on{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
 #undoNote span{flex:1;min-width:0;font-size:15px;color:var(--txt2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-#undoNote button{all:unset;cursor:pointer;min-height:44px;padding:0 12px;display:flex;align-items:center;font-family:var(--mono,ui-monospace,monospace);font-size:13px;letter-spacing:.16em;color:var(--gold);}
+#undoNote button{all:unset;cursor:pointer;min-height:44px;padding:0 12px;display:flex;align-items:center;color:var(--gold);font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:600;font-size:15px;}
 #undoNote button:focus-visible{outline:2px solid var(--gold);outline-offset:-4px;border-radius:10px;}
 #undoNote i{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold);transform-origin:left;}
 #undoNote.on i{animation:undoRun 5s linear forwards;}
@@ -1284,7 +1284,7 @@ body.light .dayact.del{--bad:#b1332c;}
 /* the three sound rows sit as one group, not three headings - the 20px heading gap between
    them read as three separate settings sections and made the sheet twice the height it needed */
 #sfxKeys .sfx-lbl{margin:8px 0 0;}
-.sfx-tog{font-family:var(--mono);font-size:10px;letter-spacing:.06em;border:1px solid var(--line);border-radius:6px;padding:4px 9px;cursor:pointer;color:var(--txt2);background:var(--surface2);}
+.sfx-tog{border:1px solid var(--line);border-radius:6px;padding:4px 9px;cursor:pointer;color:var(--txt2);background:var(--surface2);font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:13px;}
 .sfx-tog:hover{border-color:var(--go);color:var(--go);}
 /* A lit toggle - the on state for the switches in Settings. */
 .sfx-tog.on{border-color:var(--go);color:var(--go);}
@@ -2372,40 +2372,40 @@ body.forge .ins-c li:last-child{margin-bottom:0;}
 body.forge .ins-c li::before{content:'';position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--txt3);}
 body.forge .ins-m{border:0;border-top:1px solid #2c1b11;border-radius:0;padding:10px 0;font-size:15px;line-height:1.5;margin-bottom:4px;}
 body.forge .ins-m em{font-style:normal;color:var(--txt);}
-body.forge #instrOvl .sheet-btns .btn{border-radius:999px;height:40px;padding:0;border:1px solid #4a2c1c;background:#130c09;color:var(--txt2);font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;}
+body.forge #instrOvl .sheet-btns .btn{border-radius:999px;padding:0;border:1px solid #4a2c1c;background:#130c09;color:var(--txt2);font-family:var(--sans);letter-spacing:0;text-transform:none;height:48px;font-weight:600;font-size:16px;}
 /* the builder cards */
 body.forge .mk-row{background:linear-gradient(180deg,#1a100b,#100907);border:1px solid #6a3f26;border-top-color:#8a5433;border-left:1px solid #6a3f26;border-radius:14px;padding:12px 14px 12px;gap:10px;
   box-shadow:inset 0 1px 0 rgba(255,215,170,.14),0 12px 24px -12px rgba(0,0,0,.95);}
 body.forge .mk-row.ing{border-left-color:#4a3a6a;}
 body.forge .mk-rn{font-family:'Marcellus',serif;font-weight:400;font-size:16px;color:#fff6e6;white-space:normal;line-height:1.2;}
-body.forge .mk-row .mk-ic{width:38px;height:38px;border-radius:12px;border:1px solid #4a2c1c;border-top-color:#6a3f26;background:#130c09;color:var(--txt2);}
+body.forge .mk-row .mk-ic{border-radius:12px;border:1px solid #4a2c1c;border-top-color:#6a3f26;background:#130c09;color:var(--txt2);width:40px;height:40px;}
 /* One drag handle for the whole app (v5.307, owner): three lines, bare, the mark the board and
    the workout screen already use. The builder had six dots in a ring, which read as a button. */
 body.forge .mk-grip{width:26px;height:32px;border:0;background:transparent;color:var(--txt3);margin-left:-5px;}
 body.forge .mk-grip svg{width:18px;height:18px;stroke-width:1.8;stroke-linecap:round;}
 body.forge .mk-meas{display:flex;align-items:center;gap:8px;}
 body.forge .mk-meas > span:first-child{font-family:var(--mono);font-weight:600;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--txt3);}
-body.forge .mk-row .mk-sel{border-radius:999px;background:#0e0806;border:1px solid #3a2214;color:var(--txt2);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;}
+body.forge .mk-row .mk-sel{border-radius:999px;background:#0e0806;border:1px solid #3a2214;color:var(--txt2);font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:13px;min-height:40px;padding:0 14px;}
 /* and the quiet one keeps the type but loses the pill (v5.246): it is a line about the
    exercise, not a control to aim at. */
 body.forge .mk-row .mk-meas.quiet .mk-sel{border-color:transparent;background:transparent;padding:4px 0;}
 body.forge .mk-ps-list{gap:6px;align-items:stretch;}
-body.forge .mk-ps-row{flex-wrap:nowrap;border:1px solid #3a2214;border-radius:999px;background:#0e0806;padding:4px 5px 4px 12px;gap:4px;}
+body.forge .mk-ps-row{flex-wrap:nowrap;border:1px solid #3a2214;border-radius:999px;background:#0e0806;gap:4px;min-height:48px;padding:3px 4px 3px 12px;box-sizing:border-box;}
 body.forge .mk-ps-n{font-family:var(--mono);font-weight:600;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--txt3);min-width:44px;}
-body.forge .mk-ps-row .mk-num{width:54px;flex:0 0 54px;background:transparent;border:0;border-radius:8px;padding:7px 2px;font-family:var(--mono);font-weight:600;font-size:15px;color:#fff6e6;}
+body.forge .mk-ps-row .mk-num{background:transparent;font-family:var(--mono);font-weight:600;color:#fff6e6;width:60px;flex:0 1 60px;height:40px;min-width:0;box-sizing:border-box;border:1px solid #4a2c1c;border-radius:10px;font-size:18px;padding:0 2px;}
 body.forge .mk-ps-row .mk-num:focus{background:#1a100b;box-shadow:0 0 0 1px #a0521c;}
-body.forge .mk-grp .mk-ps-row .mk-num{width:50px;flex:0 0 50px;}
-body.forge .mk-ps-row .mk-num.sm{width:38px;flex:0 0 38px;}
+body.forge .mk-grp .mk-ps-row .mk-num{width:54px;flex:0 1 54px;}
+body.forge .mk-ps-row .mk-num.sm{width:46px;flex:0 1 46px;}
 body.forge .mk-ps-x,body.forge .mk-ps-u{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--txt3);}
-body.forge .mk-ps-row .mk-sr{margin-left:auto;height:28px;padding:0 10px;border-radius:14px;border:1px solid #3a2214;background:transparent;color:var(--txt3);font-size:10px;}
+body.forge .mk-ps-row .mk-sr{margin-left:auto;padding:0 10px;border:1px solid #3a2214;background:transparent;color:var(--txt3);height:40px;border-radius:20px;font-size:11px;}
 body.forge .mk-ps-row .mk-sr.open{padding:0 6px;}
-body.forge .mk-setadj{border:1px solid #4a2c1c;border-radius:999px;background:#130c09;height:36px;padding:0 6px;}
+body.forge .mk-setadj{border:1px solid #4a2c1c;border-radius:999px;background:#130c09;height:48px;padding:0 3px;box-sizing:border-box;gap:8px;min-width:0}
 body.forge .mk-setadj > span{color:var(--txt2);font-size:11px;}
-body.forge .mk-adj{width:28px;height:28px;border-radius:50%;border-color:#4a2c1c;color:#fff6e6;}
-body.forge .mk-foot .mk-link{height:36px;padding:0 14px;border-radius:999px;border:1px solid #4a3a6a;color:var(--match);font-weight:600;font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:rgba(143,111,190,.06);}
+body.forge .mk-adj{border-radius:50%;border-color:#4a2c1c;color:#fff6e6;width:40px;height:40px;font-size:20px;}
+body.forge .mk-foot .mk-link{padding:0 12px;border-radius:999px;border:1px solid #4a3a6a;color:var(--match);background:rgba(143,111,190,.06);font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;height:48px;}
 body.forge .mk-grp{border:0;border-left:3px solid var(--match);border-radius:0;background:transparent;padding:0 0 0 8px;}
 body.forge .mk-grp-h span:first-child{color:var(--match);}
-body.forge .mk-unlink{border-radius:999px;border-color:#4a3a6a;color:var(--match);font-size:10px;letter-spacing:.12em;}
+body.forge .mk-unlink{border-radius:999px;border-color:#4a3a6a;color:var(--match);font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:13px;min-height:40px;display:inline-flex;align-items:center;}
 
 /* ---- Every other sheet, v5.170: the seal, carried through. ----
    The instructions sheet got the warm stamped plate in v5.168; this hands the same plate to every sheet
@@ -2419,9 +2419,10 @@ body.forge .sheet h3{color:#fff6e6;}
 body.forge .sheet p{color:var(--txt2);}
 body.forge .sheet .footnote{color:var(--txt3);}
 /* buttons: pills in mono. The primary one is the ember bar, a "go" one is outlined in ember. */
-body.forge .sheet-btns .btn,body.forge .mk-acts .btn{border-radius:999px;min-height:40px;padding:0 14px;border:1px solid #4a2c1c;background:#130c09;color:var(--txt2);
-  display:flex;align-items:center;justify-content:center;text-align:center;
-  font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;}
+body.forge .sheet-btns .btn,body.forge .mk-acts .btn{border-radius:999px;min-height:48px;padding:0 14px;border:1px solid #4a2c1c;background:#130c09;color:var(--txt2);
+  display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;
+  font-family:var(--sans);font-weight:600;font-size:16px;letter-spacing:0;text-transform:none;}
+/* every button says its words plainly, first letter big and the rest small (v5.396, owner). Capitals are for the small labels that are not buttons. */
 /* the main button is filled on every sheet (v5.393, owner's pick): one bright button, everything else quiet */
 body.forge .sheet-btns .btn-go,body.forge .mk-acts .btn-go{background:linear-gradient(180deg,#ffb35c,#ff7a1a 62%,#c85a14);color:#1b0f06;border-color:#ff7a1a;box-shadow:inset 0 1px 0 rgba(255,240,210,.5);}
 body.forge .sheet-btns .btn.btn-danger{box-shadow:none;border-color:#b3402f;color:#ff7a66;background:rgba(226,91,74,.12);}
@@ -2431,8 +2432,8 @@ body.forge .mk-in{background:#0e0806;border:1px solid #3a2214;border-radius:12px
 body.forge .mk-in:focus{outline:none;border-color:#a0521c;}
 body.forge .mk-in::placeholder{color:var(--txt3);}
 /* the two-way and three-way choices (Lifting or Cardio, On or Off, Pounds or Kilograms...) */
-body.forge .preset{border-radius:999px;border:1px solid #4a2c1c;background:#130c09;color:var(--txt3);font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;}
-body.forge .preset.sm{font-family:var(--mono);font-size:11px;letter-spacing:.12em;}
+body.forge .preset{border-radius:999px;border:1px solid #4a2c1c;background:#130c09;color:var(--txt3);font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;}
+body.forge .preset.sm{font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;}
 /* a picked option is a glowing outline, never filled (v5.392): filled orange is a button you press */
 body.forge .preset.on{background:#1f1109;color:#ffd9b5;border-color:#ff8a1f;box-shadow:0 0 12px rgba(255,138,31,.18);}
 body.forge .mfilt .preset{min-height:38px;}
@@ -2450,11 +2451,11 @@ body.forge .mk-slot{background:#0e0806;border:1px solid #3a2214;border-radius:12
 body.forge .mk-slot b{font-family:var(--mono);letter-spacing:.12em;}
 body.forge .mk-slot.sel{border-color:var(--gold);background:rgba(255,138,31,.08);}
 body.forge .mk-slot.sel b{color:var(--gold);}
-body.forge .dayact{border-radius:999px;border:1px solid #4a2c1c;background:#130c09;color:var(--txt2);font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+body.forge .dayact{border-radius:999px;border:1px solid #4a2c1c;background:#130c09;color:var(--txt2);font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;min-height:40px;}
 body.forge .dayact.on{border-color:#a0521c;color:var(--gold);background:rgba(255,138,31,.08);}
-body.forge .mk-head-b{border-radius:999px;border:1px solid #4a2c1c;background:#130c09;color:var(--txt2);padding:7px 11px;}
+body.forge .mk-head-b{border-radius:999px;border:1px solid #4a2c1c;background:#130c09;color:var(--txt2);font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:13px;min-height:40px;padding:0 14px;}
 body.forge .mk-lbl{font-family:var(--mono);font-weight:600;letter-spacing:.16em;color:var(--txt3);}
-body.forge .finishbtn{background:linear-gradient(180deg,#ffb35c,#ff7a1a 62%,#c85a14);color:#1b0f06;border-radius:14px;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.16em;
+body.forge .finishbtn{background:linear-gradient(180deg,#ffb35c,#ff7a1a 62%,#c85a14);color:#1b0f06;border-radius:14px;font-family:var(--sans);font-weight:600;font-size:16px;letter-spacing:0;text-transform:none;
   box-shadow:inset 0 1px 0 rgba(255,240,210,.5),0 0 28px -10px rgba(255,122,26,.8);}
 body.forge .mk-adv{color:var(--txt2);}
 /* Settings: the sections as dark plates, the headings in the sheet's own voice */
@@ -2482,8 +2483,7 @@ body.forge .pl-bar small{color:var(--txt3);}
 body.forge .timer-pill{background:linear-gradient(180deg,#1f130c,#120b08);border:1px solid #6a3f26;border-top-color:#8a5433;border-radius:14px;
   box-shadow:inset 0 1px 0 rgba(255,215,170,.16),0 14px 26px -14px rgba(0,0,0,.9);}
 body.forge .timer-pill .ttime{font-size:22px;color:#fff6e6;text-shadow:0 0 14px rgba(255,200,120,.4);}
-body.forge .timer-pill .tbtn{border-radius:999px;border:1px solid #4a2c1c;background:#130c09;color:var(--txt2);
-  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:0 13px;min-height:40px;}
+body.forge .timer-pill .tbtn{border-radius:999px;border:1px solid #4a2c1c;background:#130c09;color:var(--txt2);padding:0 13px;min-height:40px;font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;}
 /* The rest bar's buttons were 28 tall, the smallest in the app and the most pressed, with tired
    hands (v5.316). They are 40 now and the bar grew to hold them. */
 body.forge .timer-pill .tskip{border-color:#6a3f26;color:var(--gold);}
@@ -2564,8 +2564,7 @@ body.forge.wkpast #weekLabel{color:#d8e4ee;}
 .pw-dots i.on{background:var(--gold);transform:scale(1.25);}
 body.wkpast .pw-dots i.on{background:#9fb0c2;}
 .pw-sum{font-size:13px;color:#9fb0c2;margin:-6px 2px 12px;}
-.pw-back{display:block;margin:6px auto 4px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#ffb070;
-  background:transparent;border:1px solid #7a4a2a;border-radius:999px;padding:11px 20px;min-height:42px;cursor:pointer;}
+.pw-back{display:block;margin:6px auto 4px;color:#ffb070;background:transparent;border:1px solid #7a4a2a;border-radius:999px;padding:11px 20px;min-height:42px;cursor:pointer;font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;}
 .pw-back[hidden]{display:none;}
 .pwc{cursor:pointer;}
 .pwc.pwmiss{cursor:default;opacity:.8;}
@@ -2640,7 +2639,7 @@ body.forge .inp::placeholder{color:#7a5c46;}
 .pk-kind.on{border-color:var(--gold);background:#1f1109;box-shadow:0 0 14px -5px rgba(255,138,31,.8),inset 0 1px 0 rgba(255,190,130,.2);color:#ffd9b5;}
 .pk-lbl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3);text-align:center;margin:14px 0 8px;}
 .pk-kits{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;}
-.pk-kit{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--txt3);background:#0e0806;border:1px solid #2a1810;border-radius:999px;padding:7px 13px;cursor:pointer;}
+.pk-kit{color:var(--txt3);background:#0e0806;border:1px solid #2a1810;border-radius:999px;padding:7px 13px;cursor:pointer;font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:13px;min-height:40px;}
 .pk-kit.on{background:#1f1109;color:#ffd9b5;border-color:#ff8a1f;box-shadow:0 0 12px rgba(255,138,31,.18);}
 
 /* Finish screen E (v5.372). The stage sits above the card in the dark; the card keeps every fact it had. */
@@ -2691,7 +2690,7 @@ body.forge .ax-sh{box-sizing:border-box;height:min(84dvh,780px,calc(100dvh - 54p
 .ax-tl svg{width:100%;height:92px;display:block;}
 .ax-tl b{display:block;font:400 16px 'Marcellus',serif;color:var(--txt);}
 .ax-tl small{font-family:var(--mono);font-size:11px;color:var(--txt3);}
-.ax-all{margin:10px 0 4px;padding:14px;text-align:center;border:1px solid var(--line);border-radius:999px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--txt2);cursor:pointer;}
+.ax-all{margin:10px 0 4px;padding:14px;text-align:center;border:1px solid var(--line);border-radius:999px;font-size:15px;font-weight:500;color:var(--txt2);cursor:pointer;}
 .ax-mk{margin:8px 0 4px;padding:14px;text-align:center;border:1px dashed color-mix(in srgb,var(--go) 40%,var(--line));border-radius:999px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--go);cursor:pointer;}
 .ax-sub{display:flex;gap:7px;overflow-x:auto;padding:0 0 8px;scrollbar-width:none;align-items:stretch;}
 .ax-sub::-webkit-scrollbar{display:none;}
@@ -2714,8 +2713,7 @@ body.forge .ax-sh{box-sizing:border-box;height:min(84dvh,780px,calc(100dvh - 54p
 .ax-it.inw u svg{opacity:1;stroke:var(--txt3);}
 .ax-it .ax-ed{width:36px;height:36px;border-radius:999px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;}
 .ax-it .ax-ed svg{width:16px;height:16px;fill:none;stroke:var(--txt2);stroke-width:1.6;stroke-linejoin:round;}
-.ax-go{flex:none;text-align:center;padding:15px;border-radius:999px;border:0;font-family:var(--mono);font-size:13px;letter-spacing:.14em;
-  background:linear-gradient(#ffa54a,#e0761c);color:#1a0c05;cursor:pointer;transition:opacity .2s;}
+.ax-go{flex:none;text-align:center;padding:15px;border-radius:999px;border:0;background:linear-gradient(#ffa54a,#e0761c);color:#1a0c05;cursor:pointer;transition:opacity .2s;font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:600;font-size:16px;}
 .ax-go.off{background:#130c09;box-shadow:inset 0 0 0 1px #4a2c1c;color:var(--txt3);cursor:default;}   /* quiet until you can press it */
 #session .exc.ax-new{animation:axPop .7s cubic-bezier(.2,1.4,.4,1);border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 22px rgba(255,138,31,.35);}
 @keyframes axPop{from{opacity:0;transform:translateY(18px) scale(.95);}to{opacity:1;transform:none;}}
@@ -2816,14 +2814,14 @@ html.mo-off .fin-lvl::after{animation:none;display:none;}
   background:linear-gradient(180deg,#ffb35c,#e0842f 60%,#b85d20);color:#1b0f06;border-color:transparent;
   box-shadow:inset 0 1px 0 rgba(255,245,220,.7),0 0 24px -4px rgba(255,150,50,.7);}
 .lvl-hint{margin-top:10px;text-align:center;font-size:13px;color:var(--txt3);line-height:1.4;}
-.lvl-skip{margin-top:10px;text-align:center;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--txt2);cursor:pointer;padding:11px;border:1px solid #4a2c1c;border-radius:12px;}
+.lvl-skip{margin-top:10px;text-align:center;color:var(--txt2);cursor:pointer;padding:11px;border:1px solid #4a2c1c;border-radius:12px;font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;}
 .lvl-skip:hover{color:var(--txt);border-color:#8a5433;}
 /* Level ups you can judge: the count line, then one card per exercise with its evidence. */
 .lvl-ask{position:relative;margin:26px 2px 0;text-align:center;}
 .lvl-ask b{display:block;font-family:'Marcellus',serif;font-weight:400;font-size:20px;color:#fff6e6;line-height:1.2;}
 .lvl-ask span{display:block;margin-top:7px;font-size:13px;color:var(--txt2);line-height:1.4;}
 .lvl-card{border:1px solid #4a2c1c;border-radius:12px;padding:11px 12px 12px;background:#130c09;margin-bottom:9px;}
-#lvlList{max-height:calc(var(--usablevh) * .56);}
+#lvlList{max-height:calc(var(--usablevh) * .46);}   /* both foot buttons stay in view on a long list (v5.396) */
 .lvl-card:last-child{margin-bottom:0;}
 .lvl-card .lvl-n{display:block;font-size:16px;margin-bottom:4px;overflow-wrap:anywhere;}
 .lvl-ev{font-size:13px;color:var(--txt2);line-height:1.45;overflow-wrap:anywhere;}
@@ -2870,19 +2868,18 @@ html.mo-off .lvl-row{opacity:1;transform:none;transition:none;}
 .lu-row.n .lu-new{color:var(--txt3);}
 .lu-did{font-size:13px;color:var(--txt3);line-height:1.35;overflow-wrap:anywhere;}
 .lu-act{grid-column:2;grid-row:1 / span 3;display:flex;flex-direction:column;gap:6px;width:112px;}
-#lvlOvl .lu-b{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;min-height:36px;border-radius:999px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;white-space:nowrap;}
-#lvlOvl .lu-b.l{background:rgba(79,214,138,.1);border:1.5px solid #4fd68a;color:#4fd68a;min-height:34px;font-size:11px;}
+#lvlOvl .lu-b{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:999px;white-space:nowrap;font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;min-height:40px;}
+#lvlOvl .lu-b.l{background:rgba(79,214,138,.1);border:1.5px solid #4fd68a;color:#4fd68a;min-height:40px;font-size:15px;}
 #lvlOvl .lu-b.l svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;}
 #lvlOvl .lu-b.n{background:#1a100b;border:1px solid #6a4430;color:var(--txt2);}
-#lvlOvl .lu-b.u{min-height:30px;font-size:10px;color:var(--txt3);border:1px dashed #4a2c1c;}
+#lvlOvl .lu-b.u{color:var(--txt3);border:1px dashed #4a2c1c;min-height:36px;font-size:13px;}
 .lu-stamp{font-family:var(--mono);font-size:11px;letter-spacing:.12em;border-radius:999px;min-height:30px;display:flex;align-items:center;justify-content:center;}
 .lu-stamp.y{color:#06210f;background:#4fd68a;}
 .lu-stamp.n{color:var(--txt3);border:1px solid #4a2c1c;}
 .lu-foot{position:relative;display:flex;flex-direction:column;gap:8px;margin-top:14px;}
 .lu-foot:empty{display:none;}
-#lvlOvl .lu-go{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:46px;border-radius:999px;padding:12px;font-family:var(--mono);letter-spacing:.14em;font-size:13px;
-  background:linear-gradient(180deg,#ffb35c,#e0842f 60%,#b85d20);color:#1b0f06;box-shadow:inset 0 1px 0 rgba(255,245,220,.7),0 0 24px -4px rgba(255,150,50,.7);}
-#lvlOvl .lu-later{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:42px;border-radius:999px;padding:10px;font-family:var(--mono);letter-spacing:.14em;font-size:11px;background:#1a100b;border:1px solid #6a4430;color:var(--txt2);}
+#lvlOvl .lu-go{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;border-radius:999px;padding:12px;background:linear-gradient(180deg,#ffb35c,#e0842f 60%,#b85d20);color:#1b0f06;box-shadow:inset 0 1px 0 rgba(255,245,220,.7),0 0 24px -4px rgba(255,150,50,.7);font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:600;font-size:16px;min-height:48px;}
+#lvlOvl .lu-later{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;border-radius:999px;padding:10px;background:#1a100b;border:1px solid #6a4430;color:var(--txt2);font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;min-height:48px;display:flex;align-items:center;justify-content:center;}
 .lu-chk{display:flex;align-items:center;justify-content:center;gap:9px;min-height:36px;cursor:pointer;font-size:14px;color:var(--txt2);}
 .lu-chk input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border:1.5px solid #7a4a2a;border-radius:5px;background:#140c08;display:grid;place-content:center;margin:0;cursor:pointer;}
 .lu-chk input:checked{background:var(--gold);border-color:var(--gold);}
@@ -2918,12 +2915,12 @@ body.light #wcover{background:linear-gradient(180deg,#04322f 0%,#021c1b 42%,#010
 .hh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px;}
 .hh h3{margin-bottom:0;}
 .hseg{display:flex;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-shrink:0;}
-.hsegb{padding:7px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);cursor:pointer;background:transparent;transition:.15s;}
+.hsegb{color:var(--txt3);cursor:pointer;background:transparent;transition:.15s;font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:13px;min-height:40px;box-sizing:border-box;flex:1 0 auto;display:flex;align-items:center;justify-content:center;padding:0 8px;}
 .hsegb:hover{color:var(--txt2);}
 /* Touch sizes on Workouts finished. Nothing here changes what is drawn or how tall anything
    is: each control gets an unseen area around it that takes the touch, 40px tall or more. The
    tabs lose the frame's clipping to do it, so the end tabs carry the rounded corners instead. */
-.hseg{overflow:visible;}
+.hseg{overflow:visible;flex:1 1 auto;}
 .hsegb,.hnav{position:relative;}
 .hsegb:first-child{border-radius:8px 0 0 8px;}
 .hsegb:last-child{border-radius:0 8px 8px 0;}
@@ -2932,7 +2929,6 @@ body.light #wcover{background:linear-gradient(180deg,#04322f 0%,#021c1b 42%,#010
 .hsegb.on{background:color-mix(in srgb,var(--go) 16%,transparent);color:var(--go);}
 .hscroll{max-height:calc(var(--usablevh) * .56);overflow-y:auto;}
 /* Achievements, the hallmark shelf (v5.377). Four tabs now, so the tabs sit a little tighter. */
-.hsegb{padding:7px 9px;}
 .ach-sum{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3);text-align:center;margin:4px 0 10px;}
 .ach-shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 6px;padding:16px 8px;border:1px solid var(--line);border-radius:16px;background:rgba(0,0,0,.25);}
 .achm{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;min-width:0;}
@@ -2957,7 +2953,7 @@ body.light #wcover{background:linear-gradient(180deg,#04322f 0%,#021c1b 42%,#010
 .hrow.hadd:hover{color:var(--gold);}
 .hcal-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}
 .hcal-t{font-family:'Marcellus',serif;font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt);}
-.hnav{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--txt2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;}
+.hnav{border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--txt2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;width:40px;height:40px;}
 .hnav:hover{color:var(--txt);border-color:color-mix(in srgb,var(--go) 40%,var(--line));}
 .hgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
 /* the week strip: seven days, lit where something happened, gold where a record fell */
@@ -3004,8 +3000,7 @@ body.light #wcover{background:linear-gradient(180deg,#04322f 0%,#021c1b 42%,#010
 .hset.hed .mk-num.sm{font-size:13px;}
 .hnote{margin-top:14px;font-size:13px;color:var(--txt3);line-height:1.6;font-style:italic;}
 /* Delete is one button everywhere (v5.392, owner's pick): the red bin with words, at the bottom. */
-.hdel{display:flex;align-items:center;justify-content:center;gap:9px;box-sizing:border-box;width:100%;min-height:40px;margin-top:12px;padding:0 14px;border-radius:999px;cursor:pointer;
-  border:1px solid #4a2c1c;background:#130c09;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--txt2);}
+.hdel{display:flex;align-items:center;justify-content:center;gap:9px;box-sizing:border-box;width:100%;margin-top:12px;padding:0 14px;border-radius:999px;cursor:pointer;border:1px solid #4a2c1c;background:#130c09;color:var(--txt2);font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;min-height:48px;}
 .hdel svg{width:18px;height:18px;fill:none;stroke:#ff5d6c;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
 .hdel:active{transform:scale(.99);}
 
@@ -3066,7 +3061,7 @@ body.forge .side{border-radius:5px;
 body:has(.timer-pill.on) #hintBar{bottom:calc(114px + env(safe-area-inset-bottom,0px));}
 #hintBar span{flex:1;min-width:0;}
 #hintBar button{flex:none;border-radius:999px;border:1px solid #6a3f26;background:#130c09;
-  font-family:var(--mono);font-size:10px;letter-spacing:.12em;padding:7px 11px;cursor:pointer;color:var(--gold);}
+  font-family:var(--sans);font-size:13px;font-weight:500;min-height:40px;padding:0 14px;cursor:pointer;color:var(--gold);}
 #hintBar .hint-no{color:var(--txt3);border-color:#3a2214;}
 #hintBar .hint-no[hidden]{display:none;}
 html.mo-off #hintBar{transition:none;}
@@ -3104,8 +3099,7 @@ body.sbx #sbxBar{display:flex;}
   box-shadow:0 0 8px var(--gold);animation:sbxpulse 2.2s ease-in-out infinite;}
 @keyframes sbxpulse{0%,100%{opacity:.45;}50%{opacity:1;}}
 .sbx-txt{flex:1 1 auto;}
-.sbx-out{flex:0 0 auto;padding:3px 10px;border-radius:6px;cursor:pointer;
-  border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);}
+.sbx-out{flex:0 0 auto;padding:3px 10px;border-radius:6px;cursor:pointer;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);letter-spacing:0;}
 /* The bar is fixed, so the board has to be pushed out from under it - and the sheets sit above
    it at z-index 200, which is right: inside a sheet the bar is not the thing you are reading. */
 body.sbx #home{padding-top:calc(52px + env(safe-area-inset-top,0px));}
@@ -3689,7 +3683,7 @@ body.forge .exc .srow{grid-template-columns:18px 1fr 1fr 48px;padding:6px 4px;}
 .ed-flap{position:absolute;right:-16px;top:50%;width:26px;height:20px;margin-top:-10px;z-index:4;transform-origin:100% 50%;pointer-events:none;}
 .ed-flap svg{display:block;}
 .ed-dhint{font-size:13px;line-height:1.4;color:var(--txt2);}
-.ed-type{all:unset;box-sizing:border-box;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--txt2);border:1px solid #4a2c1c;border-radius:999px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;}
+.ed-type{all:unset;box-sizing:border-box;cursor:pointer;color:var(--txt2);border:1px solid #4a2c1c;border-radius:999px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;}
 .ed-type:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 @media (prefers-reduced-motion:reduce){.ed-flap{transition:none;}}
 body.forge .exc .srow:has(.inp.wide){grid-template-columns:18px 1fr 1fr 48px;}
@@ -3733,9 +3727,9 @@ body.forge .exc{position:relative;}
 #backOvl .bk-note,#rfOvl .bk-note{margin:16px 0 0;text-align:center;font-size:13px;color:var(--txt2);}
 #backOvl .bk-foot,#rfOvl .bk-foot{position:relative;margin-top:18px;}
 /* same font and shape as every other button; only the steel is its own (v5.392) */
-#backOvl .bk-go,#rfOvl .bk-go,#backOvl .lvl-skip,#rfOvl .lvl-skip{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;}
-#backOvl .lvl-skip,#rfOvl .lvl-skip{border-radius:999px;min-height:40px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 14px;background:#130c09;}
-#backOvl .bk-go,#rfOvl .bk-go{width:100%;box-sizing:border-box;padding:0 14px;min-height:40px;border-radius:999px;display:flex;align-items:center;text-align:center;justify-content:center;font-weight:800;letter-spacing:.16em;font-size:11px;
+#backOvl .bk-go,#rfOvl .bk-go,#backOvl .lvl-skip,#rfOvl .lvl-skip{font-family:var(--sans);font-weight:600;font-size:16px;letter-spacing:0;text-transform:none;min-height:48px;}
+#backOvl .lvl-skip,#rfOvl .lvl-skip{border-radius:999px;min-height:48px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 14px;background:#130c09;}
+#backOvl .bk-go,#rfOvl .bk-go{width:100%;box-sizing:border-box;padding:0 14px;border-radius:999px;display:flex;align-items:center;text-align:center;justify-content:center;
   background:linear-gradient(180deg,#c9d8e6,#8fa6bd 60%,#6c8298);color:#0d141b;border-color:transparent;box-shadow:inset 0 1px 0 rgba(240,248,255,.7);}
 body.forge .exc .srow.next .inp{border-color:#6a3f26;}
 body.forge .ex-rest,body.forge .ex-pr{font-size:13px;}
@@ -3837,13 +3831,12 @@ html.mo-off body.forge #settingsOvl .set-sec::after{transition:none;}
    were a different shape and font from every button after them (v5.322, found by the audit;
    built while the owner was away). They are the app's pills now, and a chosen answer is lit the
    way a chosen setting is. */
-body.forge .wc-yn-b{border-radius:999px;min-height:40px;padding:0 14px;border:1px solid #4a2c1c;background:#130c09;color:var(--txt2);
-  font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;}
+body.forge .wc-yn-b{border-radius:999px;padding:0 14px;border:1px solid #4a2c1c;background:#130c09;color:var(--txt2);font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;min-height:48px;}
 body.forge .wc-yn-b.on{background:#1f1109;border-color:#ff8a1f;color:#ffd9b5;box-shadow:0 0 12px rgba(255,138,31,.18);}
 body.forge .wc-go{border-radius:999px;padding:12px 18px;text-align:center;background:rgba(255,138,31,.08);border:1px solid #4a2c1c;}
 body.forge .wc-go:not(:disabled){background:linear-gradient(180deg,#ffb35c,#ff7a1a 62%,#c85a14);border-color:#ff7a1a;box-shadow:inset 0 1px 0 rgba(255,240,210,.5);}
 body.forge .wc-go:not(:disabled) b,body.forge .wc-go:not(:disabled) small{color:#1b0f06;}
-body.forge .wc-go b{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);}
+body.forge .wc-go b{color:var(--gold);font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:600;font-size:16px;}
 body.forge .wc-go small{margin-top:2px;}
 
 /* ===== What three reviewers found in the polish pass, v5.323 =====
@@ -3915,13 +3908,13 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 <div id="hintSpot"></div>
 <div id="hintBar">
   <span class="hint-w"><i class="hint-tip">TIP</i><span id="hintTxt"></span></span>
-  <button class="hint-no" id="hintNo" onclick="hintsStop()" hidden>NO HINTS</button>
-  <button class="hint-ok" onclick="hintGot()">GOT IT</button>
+  <button class="hint-no" id="hintNo" onclick="hintsStop()" hidden>No hints</button>
+  <button class="hint-ok" onclick="hintGot()">Got it</button>
 </div>
 <div id="sbxBar">
   <span class="sbx-dot"></span>
   <span class="sbx-txt">SANDBOX &middot; nothing here is saved</span>
-  <span class="sbx-out" onclick="sbEnd()">LEAVE</span>
+  <span class="sbx-out" onclick="sbEnd()">Leave</span>
 </div>
 <div id="home">
   <div class="brand">
@@ -3972,7 +3965,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
       <div class="s-title" id="mkTitle">New workout</div>
       <div class="s-sub" id="mkSub"></div>
     </div>
-    <button class="mk-head-b" id="mkSet" onclick="mkShell(true)" hidden>WORKOUT SETTINGS</button>
+    <button class="mk-head-b" id="mkSet" onclick="mkShell(true)" hidden>Workout settings</button>
   </div>
   <div class="s-body" id="mkBody"></div>
 </div>
@@ -3999,7 +3992,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
   <button class="tbtn" onclick="adjustTimer(-15)">&minus;15</button>
   <span class="ttime" id="tTime">0:00</span>
   <button class="tbtn" onclick="adjustTimer(15)">+15</button>
-  <button class="tbtn tskip" onclick="stopTimer()">SKIP</button>
+  <button class="tbtn tskip" onclick="stopTimer()">Skip</button>
   <span class="tnext" id="tNext"></span>
 </div>
 
@@ -4029,7 +4022,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
       <div class="fin-miss" id="finMiss" hidden><b id="finMissT"></b><small id="finMissN"></small></div>
     </div>
     <p class="fin-note" id="sumNote" hidden></p>
-    <div class="sheet-btns"><div class="btn btn-go fin-done" onclick="closeOvl('exportOvl');offerReopen();pumpHello()">DONE</div></div>
+    <div class="sheet-btns"><div class="btn btn-go fin-done" onclick="closeOvl('exportOvl');offerReopen();pumpHello()">Done</div></div>
   </div>
 </div>
 
@@ -4053,13 +4046,13 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
         <div class="ed-flap" id="edFlap"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M2 10 L22 3 Q26 10 22 17 Z" fill="#ff8a1f" stroke="#ffcf7a" stroke-width="1"/><circle cx="21" cy="10" r="2.4" fill="#1a0d05"/></svg></div></div>
       </div>
       <div class="ed-dhint">Flick up or down.</div>
-      <button class="ed-type" type="button" onclick="edTypeIt()">TYPE IT</button>
+      <button class="ed-type" type="button" onclick="edTypeIt()">Type it</button>
     </div>
     <div class="ed-pm"><button aria-label="Less" onclick="edStep(-1)">&minus;</button><button aria-label="More" onclick="edStep(1)">+</button></div>
     <div class="ed-hint" id="edHint"></div>
     <div class="sheet-btns">
-      <div class="btn" onclick="closeOvl('editOvl')">CANCEL</div>
-      <div class="btn btn-go" onclick="saveEdit()">DONE</div>
+      <div class="btn" onclick="closeOvl('editOvl')">Cancel</div>
+      <div class="btn btn-go" onclick="saveEdit()">Done</div>
     </div>
   </div>
 </div>
@@ -4109,8 +4102,8 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div id="bringPasteV" style="display:none">
       <textarea id="bringBox" placeholder="Hold here and paste" style="min-height:150px"></textarea>
       <div class="sheet-btns">
-        <div class="btn btn-go" onclick="bringPaste()">BRING IT IN</div>
-        <div class="btn" onclick="bringView('list')">CANCEL</div>
+        <div class="btn btn-go" onclick="bringPaste()">Bring it in</div>
+        <div class="btn" onclick="bringView('list')">Cancel</div>
       </div>
     </div>
   </div>
@@ -4138,7 +4131,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
       <button class="dayact" title="What this means" aria-label="What assisted machine means" onclick="exInvInfo()"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 9v4.5M10 6.6v.3"/></svg>Info</button>
     </div>
     <div class="sheet-btns">
-      <div class="btn btn-go" onclick="saveExNote()">DONE</div>
+      <div class="btn btn-go" onclick="saveExNote()">Done</div>
     </div>
   </div>
 </div>
@@ -4171,9 +4164,9 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
          routine's protection is the entire reason the today-only path exists. -->
     <div class="exed-q">Keep this change?</div>
     <div class="sheet-btns">
-      <div class="btn" onclick="closeOvl('exEditOvl')">CANCEL</div>
-      <div class="btn btn-go" onclick="exEdSave(false)">JUST TODAY</div>
-      <div class="btn" onclick="exEdSave(true)">SAVE PERMANENTLY</div>
+      <div class="btn" onclick="closeOvl('exEditOvl')">Cancel</div>
+      <div class="btn btn-go" onclick="exEdSave(false)">Just today</div>
+      <div class="btn" onclick="exEdSave(true)">Save permanently</div>
     </div>
   </div>
 </div>
@@ -4186,8 +4179,8 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <p>They run back to back, sharing one rest at the end. Pick as many as go round before you are back at the start.</p>
     <div class="swaplist" id="mkSSList" style="margin-top:12px"></div>
     <div class="sheet-btns">
-      <div class="btn" onclick="closeOvl('mkSSOvl')">CANCEL</div>
-      <div class="btn btn-go" id="mkSSDone" onclick="mkJoinDone()" style="display:none">SUPERSET THEM</div>
+      <div class="btn" onclick="closeOvl('mkSSOvl')">Cancel</div>
+      <div class="btn btn-go" id="mkSSDone" onclick="mkJoinDone()" style="display:none">Superset them</div>
     </div>
   </div>
 </div>
@@ -4243,14 +4236,14 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
   <div class="sheet" style="max-width:400px">
     <h3>That was your last set</h3>
     <div class="sheet-btns">
-      <div class="btn btn-prime" onclick="lastDo('fin')">FINISH WORKOUT</div>
+      <div class="btn btn-prime" onclick="lastDo('fin')">Finish workout</div>
     </div>
     <div class="sheet-btns" style="margin-top:8px">
-      <div class="btn" onclick="lastDo('note')">ADD A NOTE</div>
-      <div class="btn" onclick="lastDo('add')">ADD ONE MORE EXERCISE</div>
+      <div class="btn" onclick="lastDo('note')">Add a note</div>
+      <div class="btn" onclick="lastDo('add')">Add one more exercise</div>
     </div>
     <div class="sheet-btns" style="margin-top:8px">
-      <div class="btn" onclick="lastDo()">NOT YET</div>
+      <div class="btn" onclick="lastDo()">Not yet</div>
     </div>
   </div>
 </div>
@@ -4274,16 +4267,16 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
          EVERY WEEK shared its row with CANCEL and came out at half. 354px against 173, with the
          big one being the answer nobody asked about. Structure, not a property. -->
     <div class="sheet-btns">
-      <div class="btn btn-go" id="askYes">CONFIRM</div>
+      <div class="btn btn-go" id="askYes">Confirm</div>
     </div>
     <div class="sheet-btns">
-      <div class="btn" id="askNo" onclick="closeOvl('askOvl')">CANCEL</div>
+      <div class="btn" id="askNo" onclick="closeOvl('askOvl')">Cancel</div>
       <div class="btn" id="askAlt" style="display:none"></div>
     </div>
   </div>
 </div>
 
-<div id="undoNote" role="status" aria-live="polite"><span id="undoMsg"></span><button type="button" onclick="undoNow()">UNDO</button><i></i></div>
+<div id="undoNote" role="status" aria-live="polite"><span id="undoMsg"></span><button type="button" onclick="undoNow()">Undo</button><i></i></div>
 <!-- The SVG parts the Level up and Reforge crests share (v5.363, owner picked them from the
      Forge crests mockup, 8 Dec): a thick sword, its steel and bronze, the heat that climbs a
      blade from the tip, and a coal. Prefixed fx so nothing else in the page can collide. -->
@@ -4333,7 +4326,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div id="bkList" class="bk-list"></div>
     <p class="bk-note">Just for getting going again. Level ups bring you back.</p>
     <div class="bk-foot">
-      <div class="btn btn-go bk-go" id="bkGo" onclick="backGo()">EASE ALL</div>
+      <div class="btn btn-go bk-go" id="bkGo" onclick="backGo()">Ease all</div>
       <div class="lvl-skip" onclick="backKeep()">Keep my weights</div>
     </div>
   </div>
@@ -4362,7 +4355,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
       <div class="rf-nums"><s id="rfFrom"></s><i>&rarr;</i><b id="rfTo"></b><small id="rfU"></small></div>
       <p class="bk-note">Level ups bring it back up, one small step at a time.</p>
       <div class="bk-foot">
-        <div class="btn btn-go bk-go" id="rfGoB" onclick="rfGo()">LOWER IT</div>
+        <div class="btn btn-go bk-go" id="rfGoB" onclick="rfGo()">Lower it</div>
         <div class="lvl-skip" id="rfKeepB" onclick="rfKeep()">Keep it</div>
       </div>
     </div>
@@ -4385,7 +4378,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
       <div class="btn btn-go" id="easeUse" onclick="easeUse()"></div>
       <div class="btn" id="easeKeep" onclick="easeSkip()"></div>
     </div>
-    <div class="sheet-btns"><div class="btn" onclick="easeLeave()">STOP FOR NOW</div></div>
+    <div class="sheet-btns"><div class="btn" onclick="easeLeave()">Stop for now</div></div>
   </div>
 </div>
 
@@ -4400,7 +4393,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
       <div class="qt-side"><div class="qt-time" id="qtTime">0:15</div><div class="qt-sub">Drag up for more</div></div>
     </div>
     <div class="sheet-btns">
-      <div class="btn btn-go" id="qtGo" onclick="qtStart()">START</div>
+      <div class="btn btn-go" id="qtGo" onclick="qtStart()">Start</div>
     </div>
   </div>
 </div>
@@ -4499,7 +4492,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div class="footnote" style="margin:6px 2px 0">Two weeks take turns by the calendar, and you flip to the other one with the button at the top of the week.</div>
     <div id="pumpBackSec" hidden>
     <div class="sfx-lbl" style="margin-top:14px"><span>Pump Day</span></div>
-    <div class="presets" style="grid-template-columns:1fr"><button class="preset sm" onclick="pumpBack()">PUT IT BACK IN SAVED WORKOUTS</button></div>
+    <div class="presets" style="grid-template-columns:1fr"><button class="preset sm" onclick="pumpBack()">Put it back in saved workouts</button></div>
     </div>
     </div>
     <!-- Walks flow in from Health Connect, the phone's own health vault - Samsung Health and
@@ -4523,7 +4516,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div class="ydstat" id="ydAuto" onclick="ydTile(event,this)" hidden>
       <svg viewBox="0 0 20 20"><path d="M16 10a6 6 0 1 1-2.2-4.6"/><path d="M16.2 3.6v3h-3"/></svg>
       <span class="ydw"><b>Automatic backup</b><span id="ydAutoSt"></span></span>
-      <button class="sfx-tog" id="ydAutoTog" onclick="autoBkToggle()">ON</button>
+      <button class="sfx-tog" id="ydAutoTog" onclick="autoBkToggle()">On</button>
     </div>
     <!-- The app's own history (v5.285). Always here, on the web as well as the phone, because it
          writes to the app's own storage and needs nothing from the device. No switch: it is the
@@ -4531,7 +4524,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div class="ydstat" id="ydVault" onclick="ydTile(event,this)">
       <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.6"/><path d="M10 6.1v3.9l2.7 1.7"/></svg>
       <span class="ydw"><b>Its own history</b><span id="ydVaultSt"></span></span>
-      <button class="sfx-tog" onclick="openVault()">OPEN</button>
+      <button class="sfx-tog" onclick="openVault()">Open</button>
     </div>
     <!-- The copy that is NOT on this phone (v5.286). Hidden entirely until a Google client id
          exists and the platform can actually sign in, because a switch that cannot work is
@@ -4539,7 +4532,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div class="ydstat" id="ydDrive" onclick="ydTile(event,this)" hidden>
       <img class="ydlogo" alt="Google Drive" width="24" height="24" src="data:image/png;base64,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">
       <span class="ydw"><b>A backup in your Drive</b><span id="ydDriveSt"></span></span>
-      <button class="sfx-tog" id="ydDriveTog" onclick="driveToggle()">OFF</button>
+      <button class="sfx-tog" id="ydDriveTog" onclick="driveToggle()">Off</button>
     </div>
     <div class="ydlbl">A BACKUP YOU KEEP</div>
     <div class="ydg">
@@ -4583,7 +4576,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
          generated week - in a copy where nothing is saved, and leaving throws it all away. -->
     <div class="sfx-lbl"><span>Practice run</span></div>
     <div class="presets" style="grid-template-columns:1fr">
-      <button class="preset sm" onclick="sbStart()">REPLAY THE FIRST RUN &middot; <small>nothing is saved</small></button>
+      <button class="preset sm" onclick="sbStart()">Replay the first run &middot; <small>nothing is saved</small></button>
     </div>
     </div>
     
@@ -4662,7 +4655,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
       <div class="ax-pane" id="axP1"><div class="ax-tiles" id="axTiles"></div><div id="axFoot"></div></div>
       <div class="ax-pane" id="axP2"><div class="ax-sub" id="axSub"></div><div id="axList"></div></div>
     </div></div>
-    <div class="ax-go off" id="axGo" onclick="axAdd()">TAP LIFTS TO ADD</div>
+    <div class="ax-go off" id="axGo" onclick="axAdd()">Tap lifts to add</div>
   </div>
 </div>
 
@@ -4673,7 +4666,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div class="mfilt" id="mkFilt"></div>
     <div class="swaplist" id="mkList" style="margin-top:12px"></div>
     <div class="sheet-btns">
-      <div class="btn btn-go" onclick="mkNewEx()">NEW EXERCISE</div>
+      <div class="btn btn-go" onclick="mkNewEx()">New exercise</div>
     </div>
   </div>
 </div>
@@ -4711,8 +4704,8 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
       <div class="footnote" style="margin:8px 2px 0">Tag it and it shows up under that muscle in the picker, and the app knows whether you can do it with what you own. Leave it blank and it simply shows everywhere.</div>
     </div>
     <div class="sheet-btns">
-      <div class="btn" onclick="closeOvl('mkCexOvl')">CANCEL</div>
-      <div class="btn btn-go" onclick="mkSaveCex()">ADD</div>
+      <div class="btn" onclick="closeOvl('mkCexOvl')">Cancel</div>
+      <div class="btn btn-go" onclick="mkSaveCex()">Add</div>
     </div>
   </div>
 </div>
@@ -4764,8 +4757,8 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <input class="mk-in" id="waMin" type="number" inputmode="numeric" placeholder="Minutes" style="margin-top:9px">
     <input class="mk-in" id="waSteps" type="number" inputmode="numeric" placeholder="Steps (optional)" style="margin-top:9px">
     <div class="sheet-btns">
-      <div class="btn" onclick="closeOvl('walkAddOvl')">CANCEL</div>
-      <div class="btn btn-go" onclick="walkAddSave()">ADD</div>
+      <div class="btn" onclick="closeOvl('walkAddOvl')">Cancel</div>
+      <div class="btn btn-go" onclick="walkAddSave()">Add</div>
     </div>
   </div>
 </div>
@@ -4807,8 +4800,8 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <!-- Nothing here is written until SAVE, which is what lets CANCEL be a plain undo
          of the whole visit rather than one step of it. -->
     <div class="sheet-btns">
-      <div class="btn" onclick="plClear()">STRIP</div>
-      <div class="btn btn-prime" onclick="plSave()">CONFIRM</div>
+      <div class="btn" onclick="plClear()">Strip</div>
+      <div class="btn btn-prime" onclick="plSave()">Confirm</div>
     </div>
   </div>
 </div>
@@ -4822,8 +4815,8 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <p>Minutes from the first set to the finish. Save it empty or as 0 to remove it.</p>
     <input class="mk-in" id="minsIn" type="number" inputmode="numeric" min="0" max="600" placeholder="Minutes">
     <div class="sheet-btns">
-      <div class="btn" onclick="closeOvl('minsOvl')">CANCEL</div>
-      <div class="btn btn-go" onclick="histMinsSave()">SAVE</div>
+      <div class="btn" onclick="closeOvl('minsOvl')">Cancel</div>
+      <div class="btn btn-go" onclick="histMinsSave()">Save</div>
     </div>
   </div>
 </div>
@@ -4835,8 +4828,8 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <input class="mk-in" id="bwDate" type="date">
     <input class="mk-in" id="bwW" type="number" inputmode="decimal" placeholder="Weight" style="margin-top:9px">
     <div class="sheet-btns">
-      <div class="btn" onclick="closeOvl('bwOvl')">CANCEL</div>
-      <div class="btn btn-go" onclick="bwSave()">SAVE</div>
+      <div class="btn" onclick="closeOvl('bwOvl')">Cancel</div>
+      <div class="btn btn-go" onclick="bwSave()">Save</div>
     </div>
   </div>
 </div>
@@ -4867,8 +4860,8 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
          phone's share sheet. It used to unfold two more buttons, which read as a button that did
          nothing (owner, 17 Sep). Saving a file and copying live in Backup &amp; restore. -->
     <div class="sheet-btns">
-      <div class="btn" onclick="histShare()" id="histShareBtn">SHARE</div>
-      <div class="btn btn-go" onclick="closeOvl('histOvl')">DONE</div>
+      <div class="btn" onclick="histShare()" id="histShareBtn">Share</div>
+      <div class="btn btn-go" onclick="closeOvl('histOvl')">Done</div>
     </div>
   </div>
 </div>
@@ -5606,12 +5599,12 @@ var GEN_TXT={
   unsealBtn: 'Unlock the week',
   unsealMsg: 'Every locked day opens again so you can run it again. Nothing is deleted. All of it stays in your history.',
   unsealTtl: 'Unlock the week?',
-  unsealYes: 'GO ROUND AGAIN',
+  unsealYes: 'Go round again',
   sealTtl1:  'Close out the open session?',
   sealTtlN:  'Close out the open sessions?',
-  sealYes:   'CLOSE OUT & CONTINUE',
+  sealYes:   'Close out and continue',
   sealLine:  ' Opening this one will close out your current session',
-  sealAlt:   'BACK TO SESSION',
+  sealAlt:   'Back to session',
   sealMore:  ' Or go back to it and pick up where you left off.',
   restingTtl:'Resting',
   restingBody:'Next set at',
@@ -5632,12 +5625,12 @@ function TXT(k){
     unsealBtn: 'Return the week',
     unsealMsg: 'Every kept day opens again so you can walk it a second time. Nothing is deleted. All of it stays in your history.',
     unsealTtl: 'Return the week?',
-    unsealYes: 'RETURN',
+    unsealYes: 'Return',
     sealTtl1:  'Keep the open session?',
     sealTtlN:  'Keep the open sessions?',
-    sealYes:   'KEEP & CONTINUE',
+    sealYes:   'Keep and continue',
     sealLine:  ' Opening this one will keep your current session',
-    sealAlt:   'BACK TO SESSION',
+    sealAlt:   'Back to session',
     sealMore:  ' Or go back to it and pick up where you left off.',
     restingTtl:'Still',
     restingBody:'Next set at',
@@ -5655,12 +5648,12 @@ function TXT(k){
     unsealBtn: 'Retrace the week',
     unsealMsg: 'Every marked day opens again so you can walk it a second time. Nothing is deleted. All of it stays in your history.',
     unsealTtl: 'Retrace the week?',
-    unsealYes: 'RETRACE',
+    unsealYes: 'Retrace',
     sealTtl1:  'Mark the open session?',
     sealTtlN:  'Mark the open sessions?',
-    sealYes:   'MARK & CONTINUE',
+    sealYes:   'Mark and continue',
     sealLine:  ' Opening this one will mark your current session',
-    sealAlt:   'BACK TO SESSION',
+    sealAlt:   'Back to session',
     sealMore:  ' Or go back to it and pick up where you left off.',
     restingTtl:'Resting',
     restingBody:'Next set at',
@@ -5679,12 +5672,12 @@ function TXT(k){
     unsealMsg: f?'Every forged day goes back in the fire so you can work it again. Nothing is lost. All of it stays in your history.'
                 :'Every sealed day opens again so you can run it a second time. Nothing is deleted. All of it stays in your history.',
     unsealTtl: f?'Back to the fire?':'Unseal the week?',
-    unsealYes: f?'REHEAT':'UNSEAL',
+    unsealYes: f?'Reheat':'Unseal',
     sealTtl1:  f?'Set the open piece aside?':'Close out the open session?',
     sealTtlN:  f?'Quench the open pieces?':'Seal the open sessions?',
-    sealYes:   f?'SET ASIDE & CONTINUE':'CLOSE OUT & CONTINUE',
+    sealYes:   f?'Set aside and continue':'Close out and continue',
     sealLine:  f?' Opening this one will set your current piece aside':' Opening this one will close out your current session',
-    sealAlt:   'BACK TO SESSION',
+    sealAlt:   'Back to session',
     sealMore:  ' Or go back to it and pick up where you left off.',
     restingTtl:f?'Cooling':'Resting',
     restingBody:f?'Back on the anvil at':'Next set at',
@@ -8932,7 +8925,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.395';
+var APPV='v5.396';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -9343,7 +9336,7 @@ EXINSTR.p_dip=EXINSTR.bdip;
 // The Assisted machine box, explained on demand (v5.171). It used to read Lower number is better,
 // which the owner found did not read well; the box now names the thing and the i says what it does.
 function exInvInfo(){
-  ask("On an assisted machine, like an assisted pull-up or dip, the number you write is how much help the machine gives you. A lower number means you did more of the work.\u000a\u000aTick Assisted machine and Forge grades it backwards: gold when the number drops, and level-ups that take help away instead of adding weight.",function(){},"Assisted machine","GOT IT",false);
+  ask("On an assisted machine, like an assisted pull-up or dip, the number you write is how much help the machine gives you. A lower number means you did more of the work.\u000a\u000aTick Assisted machine and Forge grades it backwards: gold when the number drops, and level-ups that take help away instead of adding weight.",function(){},"Assisted machine","Got it",false);
 }
 function exInstrFor(id){
   return EXINSTR[id]||EXINSTR[String(id).replace(/^p_/,"")]||null;
@@ -9592,7 +9585,7 @@ function backAsk(wk){
   plan.forEach(function(p){if(p.gap<mn)mn=p.gap;if(Math.floor(p.gap/7)!==Math.floor(plan[0].gap/7))mixed=true;});
   var n=plan.length,wks=Math.floor(mn/7);
   document.getElementById('bkTitle').textContent=(n===1?'1 exercise has':n+' exercises have')+' waited '+wks+' weeks'+(mixed?' or more':'');
-  document.getElementById('bkGo').textContent=n===1?'EASE IT':'EASE ALL '+n;
+  document.getElementById('bkGo').textContent=n===1?'Ease it':'Ease all '+n;
   document.getElementById('bkList').innerHTML=plan.map(function(p){
     var inv=!!invEx(p.id);
     return '<div class="bk-row"><span class="lvl-n">'+esc(p.name)+'</span><span class="bk-w"><s>'+fmtW(backTop(p.from,inv))+'</s><i>'+(inv?'▲':'▼')+'</i><b>'+fmtW(backTop(p.to,inv))+'</b><small>'+wUnitName()+'</small></span></div>';
@@ -9691,7 +9684,7 @@ function rfAsk(p){
   document.getElementById('rfFrom').textContent=a;
   document.getElementById('rfTo').textContent=b;
   document.getElementById('rfU').textContent=wUnitName();
-  document.getElementById('rfGoB').textContent=(p.inv?'CHANGE TO ':'LOWER TO ')+b;
+  document.getElementById('rfGoB').textContent=(p.inv?'Change to ':'Lower to ')+b;
   document.getElementById('rfKeepB').textContent='Keep '+a;
   document.getElementById('rfOvl').classList.add('on');
   rfPlay();
@@ -10406,10 +10399,10 @@ function lvlNums(p){
 function lvlRowHTML(p,pi,pre){
   var n=p.nums,s=pre?'':p.pick,act='';
   if(!pre){
-    if(s==='up')act='<span class="lu-stamp y">\u2713 '+(n?lvlN(n.b)+' '+esc(n.u):'LEVELED UP')+'</span><button type="button" class="lu-b u" onclick="lvlPick('+pi+',\'\')">UNDO</button>';
-    else if(s==='no')act='<span class="lu-stamp n">NOT YET</span><button type="button" class="lu-b u" onclick="lvlPick('+pi+',\'\')">UNDO</button>';
-    else act='<button type="button" class="lu-b l" onclick="lvlPick('+pi+',\'up\')">'+LVARROW+'LEVEL UP</button>'+
-             '<button type="button" class="lu-b n" onclick="lvlPick('+pi+',\'no\')">NOT YET</button>';
+    if(s==='up')act='<span class="lu-stamp y">\u2713 '+(n?lvlN(n.b)+' '+esc(n.u):'LEVELED UP')+'</span><button type="button" class="lu-b u" onclick="lvlPick('+pi+',\'\')">Undo</button>';
+    else if(s==='no')act='<span class="lu-stamp n">NOT YET</span><button type="button" class="lu-b u" onclick="lvlPick('+pi+',\'\')">Undo</button>';
+    else act='<button type="button" class="lu-b l" onclick="lvlPick('+pi+',\'up\')">'+LVARROW+'Level up</button>'+
+             '<button type="button" class="lu-b n" onclick="lvlPick('+pi+',\'no\')">Not yet</button>';
   }
   var nums,gain='';
   if(n){
@@ -10437,9 +10430,9 @@ function lvlFoot(){
   var open=plan.filter(function(p){return !p.pick;}).length;
   if(LVLMODE==='land'){foot.innerHTML='';return;}
   if(!plan.length)h='<button type="button" class="lu-go" onclick="closeOvl(\'lvlOvl\')">OK</button>';
-  else if(open)h='<button type="button" class="lu-go" onclick="lvlAllUp()">LEVEL UP ALL'+(open<plan.length?' '+open+' LEFT':'')+'</button>'+
-                 '<button type="button" class="lu-later" onclick="lvlRemind()">REMIND ME LATER</button>';
-  else h='<button type="button" class="lu-go" onclick="applyLevel()">DONE</button>';
+  else if(open)h='<button type="button" class="lu-go" onclick="lvlAllUp()">'+(open===1&&plan.length>1?'Level up the last one':open<plan.length?'Level up the other '+open:'Level up all')+'</button>'+
+                 '<button type="button" class="lu-later" onclick="lvlRemind()">Remind me later</button>';
+  else h='<button type="button" class="lu-go" onclick="applyLevel()">Done</button>';
   foot.innerHTML=h;
 }
 // A row's answer only marks it, and UNDO takes it back, until DONE. LEVEL UP plays the light
@@ -10601,8 +10594,8 @@ function easeRender(){
   document.getElementById('easeWhere').textContent=
     list.length>2?('in '+list.length+' of your workouts'):
     list.length>1?('in '+list.join(' and ')):('in '+(list[0]||''));
-  document.getElementById('easeUse').textContent='USE '+fmtW(q.best);
-  document.getElementById('easeKeep').textContent='KEEP '+fmtW(q.ask);
+  document.getElementById('easeUse').textContent='Use '+fmtW(q.best);
+  document.getElementById('easeKeep').textContent='Keep '+fmtW(q.ask);
 }
 // Accepting writes every row this lift stands in, each through its own workout.
 function easeUse(){
@@ -10700,8 +10693,8 @@ function easeNotice(){
                           :' They can go to the nearest real weight, one at a time, keeping the same reps.')),
             function(){openEase(null);},
             (mixed?'Targets worth a look'
-                  :(hn===1?'A weight the machine does not have':'Weights the machines do not have')),'SHOW ME',
-            function(){easeNoteDone();},{label:'LATER',fn:function(){}},'LEAVE THEM');
+                  :(hn===1?'A weight the machine does not have':'Weights the machines do not have')),'Show me',
+            function(){easeNoteDone();},{label:'Later',fn:function(){}},'Leave them');
         return;
       }
       // Named, with its two numbers, the same way the import question does it: a person checks
@@ -10717,8 +10710,8 @@ function easeNotice(){
           // end, so stopping halfway really does bring the rest back, which is what the import
           // path only claims to do.
           function(){openEase(null);},
-          (hn===1?'A raise that has not stuck':'Raises that have not stuck'),'SHOW ME',
-          function(){easeNoteDone();},{label:'LATER',fn:function(){}},'LEAVE THEM');
+          (hn===1?'A raise that has not stuck':'Raises that have not stuck'),'Show me',
+          function(){easeNoteDone();},{label:'Later',fn:function(){}},'Leave them');
       return;
     }
     // Counted by LIFT, not by row: the same leg press standing in three saved copies is one
@@ -10743,8 +10736,8 @@ function easeNotice(){
              :n+' exercises that came in with the file ask for more weight than has ever been logged here.')+eg+
         ' They can be set to the best in your history, one at a time, keeping the same reps.',
         function(){openEase(null);},
-        'Worth a look after the import','SHOW ME',
-        function(){easeNoteDone();},{label:'LATER',fn:function(){}},'LEAVE AS IMPORTED');
+        'Worth a look after the import','Show me',
+        function(){easeNoteDone();},{label:'Later',fn:function(){}},'Leave as imported');
   }catch(e){}
 }
 function totalSets(wk){
@@ -11059,7 +11052,7 @@ function twoToggle(){
         DAYS.forEach(function(d){DB.two.other[d.k]=[];});
         saveDB();renderHome();
         setTimeout(twoFlip,350);            // land on the empty Week 2 so it is obvious where to build
-      },'Two week program','SWITCH TO TWO WEEKS');
+      },'Two week program','Switch to two weeks');
     return;
   }
   var otherIds=[];DAYS.forEach(function(d){((twoOff()?DB.days:DB.two.other)[d.k]||[]).forEach(function(id){if(id!=='rest'&&otherIds.indexOf(id)<0)otherIds.push(id);});});
@@ -11075,7 +11068,7 @@ function twoToggle(){
       moving.forEach(function(id){if(DB.extra.indexOf(id)<0)DB.extra.push(id);});
       delete DB.two;
       saveDB();renderHome();
-    },'One week program','SWITCH TO ONE WEEK');
+    },'One week program','Switch to one week');
 }
 function wkDefault(id){var e=null;WEEK.forEach(function(x){if(x.wk===id)e=x;});return e;}
 // The one you are on if a session is open, otherwise the first one not yet finished this week.
@@ -11524,7 +11517,7 @@ function carryTap(id){
   if(a&&a.wk==='lw'&&loggedCount(id)>0){openW(id,'lw');return;}
   var w=W[id];if(!w)return;
   askCrest('FROM LAST WEEK');
-  ask('You did not get to it last week.',function(){openW(id,'lw');},w.name.replace('Optional: ',''),'START IT',function(){carryLetGo(id);},null,'LET IT GO');
+  ask('You did not get to it last week.',function(){openW(id,'lw');},w.name.replace('Optional: ',''),'Start it',function(){carryLetGo(id);},null,'Let it go');
 }
 // Only the extra copy goes. The workout's own day this week, the plan and every log stay as they are.
 // UNDO (v5.350) puts the same entry back where it was, same day and same place in the list, so
@@ -11689,7 +11682,7 @@ function doUnseal(){
 function unsealOne(id){
   var nm=(W[id]&&W[id].name.replace('Optional: ',''))||'this workout';
   closeOvl('mkActOvl');
-  ask('Start '+nm+' fresh again this week? Everything you logged stays in your history.',function(){againNow(id);},'Do workout again','DO WORKOUT AGAIN');
+  ask('Start '+nm+' fresh again this week? Everything you logged stays in your history.',function(){againNow(id);},'Do workout again','Do workout again');
 }
 function againNow(id){
   {
@@ -11714,8 +11707,8 @@ function doneTap(wk,dk,li){
   var n=0;try{Object.keys(l.entries||{}).forEach(function(k){(l.entries[k]||[]).forEach(function(x){if(x)n++;});});}catch(e){}
   var tot=0;try{tot=totalSets(wk);}catch(e){}
   var when=l.date===today()?'today':reDayName(l.date);
-  ask('Finished '+when+(tot?', '+n+' of '+tot+' sets':'')+'.',function(){reopenW(wk,dk,li);},nm,'VIEW WORKOUT',null,
-    {label:'DO WORKOUT AGAIN',fn:function(){againNow(wk);openW(wk,dk);}});
+  ask('Finished '+when+(tot?', '+n+' of '+tot+' sets':'')+'.',function(){reopenW(wk,dk,li);},nm,'View workout',null,
+    {label:'Do workout again',fn:function(){againNow(wk);openW(wk,dk);}});
 }
 // Done without a set in it. Marking and skipping are the same act as far as the week is
 // concerned - both say "this one is behind me" - so there is one action rather than two words
@@ -11848,7 +11841,7 @@ function weekHello(){
     // next workout left behind is asked about the next time the app is opened.
     todo.slice(0,1).forEach(function(p){
       askCrest('NEW WEEK');
-      ask('',function(){carryAdd(p[0]);done(p[0]);},'You did not get to '+p[1]+' last week','DO IT TODAY',function(){done(p[0]);},null,'LET IT GO');
+      ask('',function(){carryAdd(p[0]);done(p[0]);},'You did not get to '+p[1]+' last week','Do it today',function(){done(p[0]);},null,'Let it go');
     });
     return;
   }
@@ -14050,7 +14043,7 @@ function toggleSet(id,i,rest,unit){
     ask(msg,function(){
       others.forEach(sealAway);saveDB();
       toggleSet(id,i,rest,unit);
-    },TXT('sealTtl1'),'CLOSE OUT & LOG HERE',null,
+    },TXT('sealTtl1'),'Close out and log here',null,
     {label:TXT('sealAlt'),fn:function(){pageTurn(false,function(){openWNow(others[0]);});}});
     return;
   }
@@ -14071,7 +14064,7 @@ function toggleSet(id,i,rest,unit){
         var A2=DB.active[CUR];if(!A2||!A2.re)return;
         A2.re.ok=1;A2.date=today();
         toggleSet(id,i,rest,unit);
-      },'This workout is complete','LOG IT TODAY');
+      },'This workout is complete','Log it today');
       return;
     }
   }
@@ -14744,12 +14737,12 @@ function MKTXT(){
   // workout are exercises. Calling the workout a "day" made the weekday and the thing standing
   // on it the same word, which is why "add a new day" read as nonsense next to a week that
   // already had all its days.
-  if(GENERIC)return {t:'New workout',save:'SAVE THIS WORKOUT',hint:'Hold a workout to edit it',
-    act:'Edit this workout',mk:'NEW WORKOUT',xl:'Saved workouts',xa:'Take it off the week',xc:'SAVED'};
-  if(LT())return {t:'Stake a workout',save:'STAKE THIS WORKOUT',hint:'Hold a workout to stake your own',act:'Stake this workout again',mk:'STAKE A NEW WORKOUT',xl:'Cached days',xa:'Cache it off the plan',xc:'CACHED'};
-  if(MW())return {t:'Draw a workout',save:'DRAW THIS WORKOUT',hint:'Hold a workout to draw it anew',act:'Draw this workout again',mk:'DRAW A NEW WORKOUT',xl:'Kept days',xa:'Keep it off the plan',xc:'KEPT'};
-  if(FG())return {t:'Forge a workout',save:'FORGE THIS WORKOUT',hint:'Hold a workout to work it',act:'Work this workout again',mk:'FORGE A NEW WORKOUT',xl:'On the rack',xa:'Rack it off the plan',xc:'RACKED'};
-  return {t:'Inscribe a workout',save:'INSCRIBE THIS WORKOUT',hint:'Hold a workout to inscribe your own',act:'Inscribe this workout again',mk:'INSCRIBE A NEW WORKOUT',xl:'Kept days',xa:'Keep it off the plan',xc:'KEPT'};
+  if(GENERIC)return {t:'New workout',save:'Save this workout',hint:'Hold a workout to edit it',
+    act:'Edit this workout',mk:'New workout',xl:'Saved workouts',xa:'Take it off the week',xc:'SAVED'};
+  if(LT())return {t:'Stake a workout',save:'Stake this workout',hint:'Hold a workout to stake your own',act:'Stake this workout again',mk:'Stake a new workout',xl:'Cached days',xa:'Cache it off the plan',xc:'CACHED'};
+  if(MW())return {t:'Draw a workout',save:'Draw this workout',hint:'Hold a workout to draw it anew',act:'Draw this workout again',mk:'Draw a new workout',xl:'Kept days',xa:'Keep it off the plan',xc:'KEPT'};
+  if(FG())return {t:'Forge a workout',save:'Forge this workout',hint:'Hold a workout to work it',act:'Work this workout again',mk:'Forge a new workout',xl:'On the rack',xa:'Rack it off the plan',xc:'RACKED'};
+  return {t:'Inscribe a workout',save:'Inscribe this workout',hint:'Hold a workout to inscribe your own',act:'Inscribe this workout again',mk:'Inscribe a new workout',xl:'Kept days',xa:'Keep it off the plan',xc:'KEPT'};
 }
 function effWk(wk){return (DB.slots&&DB.slots[wk])||wk;}
 var WSTOCK=null;
@@ -16063,7 +16056,7 @@ function scrapBurn(i){
       T.splice(Math.min(i,T.length),0,e);
       saveDB();scrapDraw();renderHome();try{scrapApply();}catch(x){}
     });
-  },'Gone for good','DELETE');
+  },'Gone for good','Delete');
 }
 // What a workout delete takes, kept so UNDO can put all of it back: the workout, where it stood,
 // its open shell and its variation, and the scrap heap as it was (a full heap drops its oldest).
@@ -16096,7 +16089,7 @@ function mkDeleteX(id){
     if(DB.custom)delete DB.custom[id];
     saveDB();mergeCustom();renderHome();
     undoOffer(nm+' deleted.',back);
-  },'Delete this workout','DELETE');
+  },'Delete this workout','Delete');
 }
 function mkRestore(id){
   if(openHere(id)){closeOvl('mkActOvl');mkNote(MOVE_BUSY);return;}
@@ -16144,7 +16137,7 @@ function mkDelete(id){
       try{closeMake();}catch(e){}            // deleted from inside the editor - do not leave it open
       renderHome();
       undoOffer(nm+' deleted.',back);
-    },'Delete this workout','DELETE');
+    },'Delete this workout','Delete');
 }
 // Reshaping a day starts from the day that is already there. Building from nothing is still
 // available, but it is the rarer thing and no longer the default.
@@ -16273,7 +16266,7 @@ function mkBack(){
   if(MK&&MK.id&&MK.shellOpen){mkShell(false);return;}
   if(MK&&!MK.id&&(MK.name||'').trim()){
     ask('This workout has not been created yet. Leave, and the name goes with it.',
-      function(){closeMake();},'Leave without creating?','LEAVE');
+      function(){closeMake();},'Leave without creating?','Leave');
     return;
   }
   closeMake();
@@ -16373,12 +16366,12 @@ function mkRender(){
   // Making a day stops here: four questions and a button. The work comes next, on a day that by
   // then exists, so nothing typed into it is riding on remembering to save.
   if(making){
-    h+='<button class="finishbtn" style="margin-top:20px" onclick="mkCreate()">CREATE THIS WORKOUT</button>';
+    h+='<button class="finishbtn" style="margin-top:20px" onclick="mkCreate()">Create this workout</button>';
     document.getElementById('mkBody').innerHTML=h;
     return;
   }
   if(shell){
-    h+='<button class="finishbtn" style="margin-top:20px" onclick="mkShell(false)">DONE</button>'+
+    h+='<button class="finishbtn" style="margin-top:20px" onclick="mkShell(false)">Done</button>'+
       (MK.open&&DB.custom&&DB.custom[MK.open]?'<button class="hdel" onclick="mkDelete(\''+MK.open+'\')"><svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4.5h4V6M6.5 6l.7 10h5.6l.7-10M9 9v4M11 9v4"/></svg>Delete workout</button>':'');
     document.getElementById('mkBody').innerHTML=h;
     return;
@@ -16401,7 +16394,7 @@ function mkRender(){
       var n=mkGroupRows(g).length;
       h+='<div class="mk-grp" data-k="'+mkKey(r)+'">'+
          '<div class="mk-grp-h">'+mkGripSvg()+'<span>'+(n>2?'Circuit':'Superset')+' &middot; '+n+'</span>'+
-         '<span class="mk-unlink" onclick="mkUnlink(\''+g+'\')">UNLINK</span></div>';
+         '<span class="mk-unlink" onclick="mkUnlink(\''+g+'\')">Unlink</span></div>';
     }
     var nm=EX[r.id]?EX[r.id].name:r.id;
     // A workout item, laid out to be read: the handle and the name on the top line with the two
@@ -16432,7 +16425,7 @@ function mkRender(){
   // promising to save it is telling you the work is at risk until you press it - which is exactly
   // backwards, and the reason people press save twice and still worry. It closes; that is all it
   // has done since the fold, and now it says so.
-  h+='<button class="finishbtn" style="margin-top:20px" onclick="mkSave()">'+(MK.id?'DONE':T.save)+'</button>';
+  h+='<button class="finishbtn" style="margin-top:20px" onclick="mkSave()">'+(MK.id?'Done':T.save)+'</button>';
   // Everything the hold menu used to carry lives down here now, with the rest of the day's
   // settings, where you can see what you are changing. Only for a day that already exists - there
   // is nothing to mark optional or delete about one you have not saved yet.
@@ -16653,7 +16646,7 @@ function mkSetsUI(r,i){
      '</div>'+
      (r.g?'':'<button class="mk-link" onclick="mkJoin('+i+')" title="Run this with another exercise">'+
        '<svg viewBox="0 0 20 20"><path d="M8.2 11.8a3 3 0 0 1 0-4.2l2.1-2.1a3 3 0 1 1 4.2 4.2l-1 1M11.8 8.2a3 3 0 0 1 0 4.2l-2.1 2.1a3 3 0 1 1-4.2-4.2l1-1"/></svg>'+
-       '<span>SUPERSET</span></button>')+
+       '<span>Superset</span></button>')+
      '</div>';
   return h+'</div></div>';
 }
@@ -16815,7 +16808,7 @@ function mkDelRow(i){
   }
   var b=r.base,typed=!!r.typed||!!(b&&(r.w!==b.w||r.r!==b.r));
   if(typed||mkRowLogged(r)){
-    ask('Its sets go with it.',go,'Remove '+(EX[r.id]?EX[r.id].name:r.id)+'?','REMOVE',null,null,'KEEP');
+    ask('Its sets go with it.',go,'Remove '+(EX[r.id]?EX[r.id].name:r.id)+'?','Remove',null,null,'Keep');
     return;
   }
   go();
@@ -16853,7 +16846,7 @@ function mkJoinList(){
   document.getElementById('mkSSList').innerHTML=h;
   var n=1+Object.keys(mkJoinSel).length;
   document.getElementById('mkSSTtl').textContent='Run '+(EX[a.id]?EX[a.id].name:a.id)+' with';
-  document.getElementById('mkSSDone').textContent=n>2?('MAKE A CIRCUIT OF '+n):'SUPERSET THEM';
+  document.getElementById('mkSSDone').textContent=n>2?('Make a circuit of '+n):'Superset them';
   document.getElementById('mkSSDone').style.display=Object.keys(mkJoinSel).length?'':'none';
 }
 function mkJoinToggle(j){
@@ -17473,7 +17466,7 @@ function finishSession(){
   var left=totalSets(wk)-loggedCount(wk);
   if(left>0){
     ask(left+' set'+(left===1?' is':'s are')+' still unlogged. You can open this workout again later to do the rest.',
-      finishGate,'Finish with '+left+' left?','FINISH');
+      finishGate,'Finish with '+left+' left?','Finish');
     return;
   }
   finishGate();
@@ -17488,8 +17481,8 @@ function finishGate(){
     var snap=SESSEDIT.snap;
     ask('You changed this workout during the session. Today counts either way.',
       function(){SESSEDIT=null;finishNow();},
-      'Keep the changes?','SAVE PERMANENTLY',null,
-      {label:'JUST TODAY',fn:function(){
+      'Keep the changes?','Save permanently',null,
+      {label:'Just today',fn:function(){
         DB.custom[wk]=JSON.parse(snap);mergeCustom();saveDB();
         SESSEDIT=null;finishNow();
       }});
@@ -18031,7 +18024,7 @@ function doRestore(input){
         // A full boot is the only way to be sure every screen is rebuilt from the restored data
         // rather than half of it still showing what was there before.
         setTimeout(function(){location.reload();},400);
-      },'Restore '+inN+' session'+(inN===1?'':'s')+'?','RESTORE');
+      },'Restore '+inN+' session'+(inN===1?'':'s')+'?','Restore');
   };
   rd.readAsText(f);
 }
@@ -18117,8 +18110,8 @@ function shareOne(id){
   var name='forge-workout-'+today()+'.json';
   ask('Send '+nm+', or keep a copy on this phone? It carries the workout only. No logged sessions, no records, nothing personal.',
     function(){saveToPhone(txt,name,false);},
-    'Share this workout','SAVE TO PHONE',null,
-    {label:'SEND',fn:function(){sendOut(txt,name,false);}});
+    'Share this workout','Save to phone',null,
+    {label:'Send',fn:function(){sendOut(txt,name,false);}});
 }
 // The same week in words, for when a file is more ceremony than the thing deserves.
 function routineText(){
@@ -18157,8 +18150,8 @@ function shareWeek(kind){
   var name=isText?('forge-week-'+today()+'.txt'):routineName();
   ask('Send your week, or keep a copy on this phone? It carries the workouts only. No logged sessions, no records, nothing personal.',
     function(){saveToPhone(txt,name,isText);},
-    'Share your week','SAVE TO PHONE',null,
-    {label:'SEND',fn:function(){sendOut(txt,name,isText);}});
+    'Share your week','Save to phone',null,
+    {label:'Send',fn:function(){sendOut(txt,name,isText);}});
 }
 function pickWeek(){var i=document.getElementById('weekFile');if(i){i.value='';i.click();}}
 // Importing ADDS. Every workout is minted a fresh id and lands on the shelf; the week you
@@ -18187,7 +18180,7 @@ function weekConsider(d){
   ask(cnt+' workout'+(cnt===1?'':'s')+': '+names.join(', ')+(cnt>names.length?' and more':'')+
       (cnt===1?'. It goes':'. They go')+' to Saved workouts, ready to place on any day you like. Nothing you already have is changed or replaced.',
     function(){weekAdd(d);},
-    'Add '+cnt+' workout'+(cnt===1?'':'s')+'?','ADD THEM');
+    'Add '+cnt+' workout'+(cnt===1?'':'s')+'?','Add them');
 }
 // v5.182: a week file from someone else is data, never markup. Everything is copied field by field:
 // strings only, sets and rest only in the shapes the builder itself writes, links only http(s),
@@ -18267,7 +18260,7 @@ function histShare(){
   }
   clipCopy(txt);
   var b=document.getElementById('histShareBtn');
-  if(b){var o=b.textContent;b.textContent='COPIED';setTimeout(function(){b.textContent=o;},1400);}
+  if(b){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o;},1400);}
 }
 // Bring a workout in (v5.237). One obvious way and two fallbacks, which is the shape of every
 // import screen worth using. The obvious one is a tap on the file itself, so it only shows when
@@ -18302,8 +18295,8 @@ function bringPaste(){
 function sendWeekAsk(){
   ask('A file they open in Forge, and it adds your workouts to theirs? Or the same week written out, to read or paste into a message?',
     function(){shareWeek('file');},
-    'Send your week','AS A FILE',null,
-    {label:'AS TEXT',fn:function(){shareWeek('text');}});
+    'Send your week','As a file',null,
+    {label:'As text',fn:function(){shareWeek('text');}});
 }
 // ---------- the automatic safety copy ----------
 // Opt-in, because nothing is written without being asked (user note, Aug 23) - the toggle
@@ -18321,7 +18314,7 @@ function autoBkDraw(){
   if(!box)return;
   box.hidden=!autoBkAvail();
   var on=autoBkOn(),tg=document.getElementById('ydAutoTog'),st=document.getElementById('ydAutoSt');
-  if(tg){tg.textContent=on?'ON':'OFF';tg.style.color=on?'var(--go)':'';tg.style.borderColor=on?'var(--go)':'';}
+  if(tg){tg.textContent=on?'On':'Off';tg.style.color=on?'var(--go)':'';tg.style.borderColor=on?'var(--go)':'';}
   if(st){
     var okT=0,failT=0;try{okT=+localStorage.getItem('arc_autobk_ok')||0;failT=+localStorage.getItem('arc_autobk_fail')||0;}catch(e){}
     st.textContent=!on?'Off. Nothing is being written.':
@@ -18685,7 +18678,7 @@ function driveToggle(){
     // Off is a question since v5.333 (owner): PAUSE keeps Google's permission so ON is one tap
     // again, DISCONNECT also withdraws it. Neither touches the file already in the Drive.
     ask('Pause stops sending. Disconnect also withdraws Forge’s permission with Google. Either way your backup stays in your Drive until you delete it there.',
-      function(){driveOffNow(false);},'Turn Drive backup off?','PAUSE',null,{label:'DISCONNECT',fn:function(){driveOffNow(true);}});
+      function(){driveOffNow(false);},'Turn Drive backup off?','Pause',null,{label:'Disconnect',fn:function(){driveOffNow(true);}});
     return;
   }
   driveStart();
@@ -18746,7 +18739,7 @@ function driveDraw(){
   box.hidden=!driveAvail();
   if(!driveAvail())return;
   var on=driveOn(),tg=document.getElementById('ydDriveTog'),st=document.getElementById('ydDriveSt');
-  if(tg){tg.textContent=on?'ON':'OFF';tg.style.color=on?'var(--go)':'';tg.style.borderColor=on?'var(--go)':'';}
+  if(tg){tg.textContent=on?'On':'Off';tg.style.color=on?'var(--go)':'';tg.style.borderColor=on?'var(--go)':'';}
   if(!st)return;
   var w=driveWhen();
   st.textContent=!on?'Off. Nothing is sent anywhere.':
@@ -18771,7 +18764,7 @@ function driveAsk(){
           'your Drive stays its own business. You can turn it off again in Settings, under Your data.');
   ask('Keep a backup of your training in your Google Drive? It refreshes itself after every workout, so there is nothing to remember.',
     function(){driveStart();},
-    'Back it up for you?','BACK ME UP',null,null,'KEEP ME OFFLINE');
+    'Back it up for you?','Back me up',null,null,'Keep me offline');
 }
 
 // ---------- the vault: what the app keeps for itself (v5.285) ----------
@@ -19076,7 +19069,7 @@ function vaultGo(t){
       if(DB.walkRun===undefined)DB.walkRun=null;
       mergeCustom();persistNow();
       setTimeout(function(){location.reload();},400);
-    },'Go back to '+pretty(String(e.d))+'?','GO BACK');
+    },'Go back to '+pretty(String(e.d))+'?','Go back');
 }
 // One nudge, once ever: real history, no backup of any kind, and this phone the only place
 // it exists. Whatever is answered, it never comes back - Settings holds the door open.
@@ -19091,7 +19084,7 @@ function bkNudge(){
   if(autoBkAvail()){
     ask('Everything you have logged lives only on this phone. A backup file can refresh itself after every finished workout.',
       function(){try{localStorage.setItem('arc_autobk','1');}catch(e){}autoBk(true);},
-      'Guard your history?','TURN IT ON');
+      'Guard your history?','Turn it on');
   }else{
     ask('Everything you have logged lives only on this phone. A backup that leaves the phone is the safe kind. Your data, in Settings, makes one.',null,'Guard your history?');
   }
@@ -19103,7 +19096,7 @@ function bkNudge(){
 function restoreAsk(){
   ask('Restoring replaces everything in the app with a saved backup file (the forge-backup file ending in .json). Your phone’s file browser opens to pick it, and nothing changes until you confirm.',
     function(){pickRestore();},
-    'Restore a backup?','CHOOSE A FILE');
+    'Restore a backup?','Choose a file');
 }
 // The destination is a choice, never a side effect: nothing lands on the phone unless
 // SAVE TO PHONE was tapped, and SEND writes nothing outside the app.
@@ -19111,8 +19104,8 @@ function exportDest(kind){
   if(kind==='text'&&!DB.logs.length){ask('Finish a session first.',null,'Nothing to export');return;}
   ask('Save it on this phone, in Documents under a Forge folder, or send it off the phone? Google Drive or an email to yourself makes the safest backup.',
     function(){exportGo(kind,'save');},
-    'Where should it go?','SAVE TO PHONE',null,
-    {label:'SEND',fn:function(){exportGo(kind,'send');}});
+    'Where should it go?','Save to phone',null,
+    {label:'Send',fn:function(){exportGo(kind,'send');}});
 }
 function exportGo(kind,dest){
   var isText=kind==='text';
@@ -19784,7 +19777,7 @@ function ntNudge(){
     if(s.phone)return;
     try{localStorage.setItem('arc_ntnudge','1');}catch(e){}
     ask('Your rest is counting down, but Android is holding Forge\u2019s notifications back, so when it ends with the screen off, nothing will sound. Open that setting now?',
-      function(){ntFix();},'Let the rest alert reach you?','OPEN THE SETTING');
+      function(){ntFix();},'Let the rest alert reach you?','Open the setting');
   }).catch(function(){});
 }
 // ---- which bar THIS lift uses ----
@@ -20251,7 +20244,7 @@ function walksHtml(){
   h+=wl.length?wl.map(walkRowHtml).join('')
     :'<div class="wk-none">'+(all?'No walks logged yet.':'No walks '+(histWeekName(wk0)==='This week'?'yet this week':'that week')+'.')+'</div>';
   if((DB.walks||[]).length)
-    h+='<button class="wk-every" onclick="walkAllTog()">'+(all?histWeekName(wk0).toUpperCase()+' ONLY':'EVERY WALK')+'</button>';
+    h+='<button class="wk-every" onclick="walkAllTog()">'+(all?histWeekName(wk0)+' only':'Every walk')+'</button>';
   return h+'</div>';
 }
 // One walk. The minutes are the name: "Walk" three times down a screen of walks said nothing.
@@ -20333,7 +20326,7 @@ function deleteLog(i){
     });
     if(!DB.logs.length){closeOvl('histOvl');renderHome();return;}
     renderHist();renderHome();
-  },'Delete '+(w?w.name.replace('Optional: ',''):(L.name||'A deleted workout'))+'?','DELETE');
+  },'Delete '+(w?w.name.replace('Optional: ',''):(L.name||'A deleted workout'))+'?','Delete');
 }
 function histUp(){if(HIST.sel!==null)histBack();else histMode('week');}
 function histBack(){HIST.sel=null;HIST.ed=null;renderHist();}
@@ -20527,11 +20520,11 @@ function askNow(msg,onYes,title,yesLabel,onNo,alt,noLabel,info,crest,danger){
   }
   y.classList.add('btn-go');
   // the main button is filled orange since v5.393, so an answer that removes or overwrites is always the red outline
-  y.classList.toggle('btn-danger',!!danger||(!!onYes&&/^(DELETE|REMOVE|RESTORE)/.test(yesLabel||'')));
+  y.classList.toggle('btn-danger',!!danger||(!!onYes&&/^(DELETE|REMOVE|RESTORE)/i.test(yesLabel||'')));
   n.onclick=function(){closeOvl('askOvl');if(onNo)onNo();};
-  n.textContent=noLabel||'CANCEL';
+  n.textContent=noLabel||'Cancel';
   if(onYes){
-    y.textContent=yesLabel||'CONFIRM';n.style.display=(onNo===false)?'none':'';
+    y.textContent=yesLabel||'Confirm';n.style.display=(onNo===false)?'none':'';
     y.onclick=function(){closeOvl('askOvl');onYes();};
   }else{
     y.textContent='OK';n.style.display='none';
@@ -20553,7 +20546,7 @@ function backCloses(id){
   var u=UNSAVED[id],d=false;
   try{d=!!(u&&u.dirty());}catch(e){}
   if(!d){closeOvl(id);return;}
-  ask('You changed something on this sheet and have not saved it.',function(){u.save();},'Keep the change?','SAVE',function(){closeOvl(id);},null,'DISCARD');
+  ask('You changed something on this sheet and have not saved it.',function(){u.save();},'Keep the change?','Save',function(){closeOvl(id);},null,'Discard');
 }
 function closeOvl(id){
   if(id==='instrOvl')insAnimStop();
@@ -20792,7 +20785,7 @@ function onBackButton(){
     var A=capApp();
     if(A&&A.exitApp){try{A.exitApp();return;}catch(e){}}
     try{history.go(-2);}catch(e){}
-  },TXT('closeTtl'),'CLOSE');
+  },TXT('closeTtl'),'Close');
 }
 // What back would do, screen by screen, without pressing it: the audit tool asks this.
 function backWould(){
@@ -22692,7 +22685,7 @@ function widgetState(){
   var D=DAYS[new Date().getDay()],lab='TODAY \u00b7 '+String(D.n).toUpperCase(),run=null;
   var nm=function(id){var w=W[id]||(DB.custom||{})[id];return w?String(w.name||'').replace('Optional: ',''):'';};
   try{run=wearRun();}catch(e){}
-  if(run&&loggedCount(run)>0&&nm(run))return {id:run,label:'STILL OPEN',title:nm(run),sub:loggedCount(run)+' of '+totalSets(run)+' sets logged',btn:'RESUME'};
+  if(run&&loggedCount(run)>0&&nm(run))return {id:run,label:'STILL OPEN',title:nm(run),sub:loggedCount(run)+' of '+totalSets(run)+' sets logged',btn:'Resume'};
   var ids=((liveDays()||{})[D.k]||[]).filter(function(id){return id!=='rest'&&nm(id);}),done=loggedThisWeek()||{};
   if(!ids.length)return {id:null,label:lab,title:'Rest day',sub:'Nothing planned today',btn:''};
   var todo=ids.filter(function(id){return !done[id];});
@@ -22700,7 +22693,7 @@ function widgetState(){
   var id=todo[0],n=0,est='';
   try{n=totalSets(id);}catch(e){}
   try{est=estLabel(id,0,n)||'';}catch(e){}
-  return {id:id,label:lab,title:nm(id),sub:n+(n===1?' set':' sets')+(est?' \u00b7 about '+est:''),btn:'START'};
+  return {id:id,label:lab,title:nm(id),sub:n+(n===1?' set':' sets')+(est?' \u00b7 about '+est:''),btn:'Start'};
 }
 function widgetPush(){
   try{
@@ -23051,7 +23044,7 @@ function walkRm(i){
       DB.walks.splice(Math.min(i,DB.walks.length),0,w);
       saveDB();renderHist();renderHome();
     });
-  },'Remove this walk?','REMOVE');
+  },'Remove this walk?','Remove');
 }
 // SYNC WALKS NOW, where the walks are. In Settings it was a button that described a
 // result on another screen; here the list it fills in is directly underneath, so pressing
@@ -23084,7 +23077,7 @@ function hcSyncNow(){
     renderHist();
     var after=(DB.walks||[]).length;
     var nb=document.getElementById('hcSyncBtn');
-    if(nb&&after===before)nb.textContent='\u21bb SYNC WALKS NOW';
+    if(nb&&after===before)nb.textContent='\u21bb Sync walks now';
   },2500);
 }
 function hcSync(manual){
@@ -23978,7 +23971,7 @@ function pumpHello(seedOnly){
   var names=fresh.map(function(k){return PUMP_LBL[k].toLowerCase();}).join(' and ');
   askCrest('Unlocked');
   ask('Pump Day, '+names+', is in Saved workouts. It is built from the exercises you have been doing.',
-    function(){try{renderHome();savedShow();}catch(e){}},'You earned a Pump Day','SHOW ME',null,null,'LATER');
+    function(){try{renderHome();savedShow();}catch(e){}},'You earned a Pump Day','Show me',null,null,'Later');
   // the melt rides on the question only when it is the one on screen now; a queued one is plain
   try{if(document.getElementById('askTitle').textContent==='You earned a Pump Day'&&document.getElementById('askOvl').classList.contains('on'))pumpMelt(fresh);}catch(e){}
 }
@@ -24043,7 +24036,7 @@ function pumpHideAsk(){
   ask('It leaves Saved workouts. Settings can put it back, and nothing you logged is lost.',function(){
     DB.pumpHide=1;saveDB();closeOvl('pumpOvl');renderHome();pumpBackDraw();
     undoOffer('Pump Day deleted.',function(){if(!DB.pumpHide)return;delete DB.pumpHide;saveDB();renderHome();pumpBackDraw();});
-  },'Delete Pump Day?','DELETE');
+  },'Delete Pump Day?','Delete');
 }
 function pumpBack(){
   delete DB.pumpHide;saveDB();renderHome();pumpBackDraw();
@@ -24180,7 +24173,7 @@ function qtSet(x){
   x=Math.max(15,Math.min(300,Math.round(x/15)*15));
   var ch=x!==QT;QT=x;
   var f=document.getElementById('qtFill'),t=document.getElementById('qtTime'),g=document.getElementById('qtGo');
-  if(f)f.style.height=(x/3)+'%';if(t)t.textContent=qtFmt(x);if(g)g.textContent='START '+qtFmt(x);
+  if(f)f.style.height=(x/3)+'%';if(t)t.textContent=qtFmt(x);if(g)g.textContent='Start '+qtFmt(x);
   return ch;
 }
 function qtBind(){
@@ -24357,7 +24350,7 @@ function drawExEdit(){
   if(b.blk&&b.blk.ids.length>1){
     var N=b.blk.ids.length;
     gh+='<div class="exed-run-h"><span>'+(N>2?'Circuit':'Superset')+' &middot; '+N+'</span>'+
-        '<span class="mk-unlink" onclick="exEdBreak()">UNLINK</span></div>';
+        '<span class="mk-unlink" onclick="exEdBreak()">Unlink</span></div>';
     b.blk.ids.forEach(function(id,ix){
       var nm=rowFor(DB.active[e.wk].swaps,exRef(e.wk,id)||id,e.wk).data.name;
       gh+='<div class="exed-run-row'+(id===e.id?' me':'')+'">'+
@@ -24367,7 +24360,7 @@ function drawExEdit(){
             '<svg viewBox="0 0 20 20"><path d="M10 15.5v-11M5.5 9L10 4.5 14.5 9"/></svg></button>'+
           '<button class="mk-ic"'+(ix===N-1?' disabled':' onclick="exEdMemberMove(\''+id+'\',1)"')+' title="Later in the run">'+
             '<svg viewBox="0 0 20 20"><path d="M10 4.5v11M5.5 11l4.5 4.5 4.5-4.5"/></svg></button>'+
-          (N>2?'<button class="mk-unlink exed-out" onclick="exEdMemberOut(\''+id+'\')" title="Out of the run, the rest stay linked">OUT</button>':'')+
+          (N>2?'<button class="mk-unlink exed-out" onclick="exEdMemberOut(\''+id+'\')" title="Out of the run, the rest stay linked">Out</button>':'')+
           '</div>';
     });
   }else if(b.blocks.length>1){
@@ -24375,7 +24368,7 @@ function drawExEdit(){
     // already in a run, exactly like the builder's.
     gh+='<button class="mk-link" style="align-self:flex-end" onclick="exEdJoinPick()" title="Run this with another exercise">'+
       '<svg viewBox="0 0 20 20"><path d="M8.2 11.8a3 3 0 0 1 0-4.2l2.1-2.1a3 3 0 1 1 4.2 4.2l-1 1M11.8 8.2a3 3 0 0 1 0 4.2l-2.1 2.1a3 3 0 1 1-4.2-4.2l1-1"/></svg>'+
-      '<span>SUPERSET</span></button>';
+      '<span>Superset</span></button>';
   }
   grp.innerHTML=gh;
   var logged=exLogged(e.wk,e.id),rm=document.getElementById('exEdRm');
@@ -24450,8 +24443,8 @@ function exEdRemove(){
   }
   ask('It comes off this workout. Nothing already in your history is touched.',
     function(){gone(true);},
-    'Remove '+n+'?','REMOVE PERMANENTLY',null,
-    {label:'JUST TODAY',fn:function(){gone(false);}});
+    'Remove '+n+'?','Remove permanently',null,
+    {label:'Just today',fn:function(){gone(false);}});
 }
 // A block that stops being a superset must lose the superset's heading too, or a lone
 // exercise is left sitting under a title that no longer describes it.
@@ -24635,7 +24628,7 @@ function axOpen(ctx){
     var n=all.filter(function(k){return axMusHit(k,m.k);}).length;
     return '<div class="ax-tl" onclick="axMus(\''+m.k+'\')">'+axFig(m.k)+'<b>'+m.n+'</b><small>'+n+(n===1?' lift':' lifts')+'</small></div>';
   }).join('');
-  document.getElementById('axFoot').innerHTML='<div class="ax-all" onclick="axMus(null)">ALL '+all.length+' LIFTS</div>'+
+  document.getElementById('axFoot').innerHTML='<div class="ax-all" onclick="axMus(null)">All '+all.length+' lifts</div>'+
     (ctx==='built'?'':'<div class="ax-mk" onclick="axNew()">'+PLUS+'New exercise of your own</div>');
   document.getElementById('axP1').scrollTop=0;
   axDraw();
@@ -24706,7 +24699,7 @@ function axDraw(keep){
     return '<div class="ax-ch'+(AX.sub===d[0]?' on':'')+'" onclick="axSubSet(\''+d[0]+'\')">'+axFig(d[0])+d[0]+'</div>';}).join(''):'';
   sb.scrollLeft=sl;
   var c=AX.sel.length,go=document.getElementById('axGo');
-  go.textContent=c?('ADD '+c):'TAP LIFTS TO ADD';
+  go.textContent=c?('Add '+c):'Tap lifts to add';
   go.classList.toggle('off',!c);
 }
 function axNew(){
@@ -24726,8 +24719,8 @@ function axAdd(){
   else{
     var one=ids.length===1;
     ask((one?EX[ids[0]].name+' goes':'These '+ids.length+' go')+' to the end of this workout with '+(one?'its':'their')+' usual targets.',
-      function(){ids.forEach(function(id){exAddWrite(id,true);});axShow(ids);},one?'Add it permanently?':'Add them permanently?','ADD PERMANENTLY',null,
-      {label:'JUST TODAY',fn:function(){ids.forEach(function(id){exAddWrite(id,false);});axShow(ids);}});
+      function(){ids.forEach(function(id){exAddWrite(id,true);});axShow(ids);},one?'Add it permanently?':'Add them permanently?','Add permanently',null,
+      {label:'Just today',fn:function(){ids.forEach(function(id){exAddWrite(id,false);});axShow(ids);}});
   }
 }
 // A workout of his own, mid session. The builder does the writing so the rows are shaped exactly
@@ -24782,8 +24775,8 @@ function exAddList(){
 }
 function exAddPick(id){
   ask(EX[id].name+' goes to the end of this workout with its usual targets.',
-    function(){exAddWrite(id,true);},'Add it permanently?','ADD PERMANENTLY',null,
-    {label:'JUST TODAY',fn:function(){exAddWrite(id,false);}});
+    function(){exAddWrite(id,true);},'Add it permanently?','Add permanently',null,
+    {label:'Just today',fn:function(){exAddWrite(id,false);}});
 }
 function exAddWrite(id,keep){
   var wk=CUR,tgt=keep?edKept(wk):edToday(wk);
@@ -25959,7 +25952,7 @@ function ezForge(){
   if(EZ_WHY[goal]){
     setTimeout(function(){
       // No CANCEL: the week is already written, so a cancel promised an undo that did not exist.
-      ask(lead+(EZ.xp1===0?'The weights are a starting guess. If one feels too heavy, tap it and lower it. Do any workout on any day.':EZ_WHY[goal])+(wid?' Your walk is in Saved workouts.':''),function(){},'Your week is forged','SHOW ME THE WEEK',false);
+      ask(lead+(EZ.xp1===0?'The weights are a starting guess. If one feels too heavy, tap it and lower it. Do any workout on any day.':EZ_WHY[goal])+(wid?' Your walk is in Saved workouts.':''),function(){},'Your week is forged','Show me the week',false);
     },900);
   }
 }
