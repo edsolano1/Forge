@@ -8911,7 +8911,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.402';
+var APPV='v5.403';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -14949,6 +14949,7 @@ var IDLE_TTL='Forge',IDLE_MSG='Still there? Your workout is open.';
 function idleNativeOff(){
   var ln=LN();
   if(ln)try{ln.cancel({notifications:[{id:NATIVE_IDLE_ID}]});}catch(e){}
+  nativeClear(NATIVE_IDLE_ID);
   // The sound player holds one alarm. Only take it back when it is ours, not a running rest's.
   if(IDLE&&IDLE.snd){IDLE.snd=0;if(!timerInt)nativeSoundCancel();}
 }
@@ -15012,7 +15013,9 @@ function idleAlert(msg){
   vib(REST_VIB);
 }
 // Opening the app is being there: a notice still waiting in Android from before is taken back.
-try{(function(){var ln=LN();if(ln)ln.cancel({notifications:[{id:NATIVE_IDLE_ID}]});})();}catch(e){}
+try{(function(){var ln=LN();if(ln)ln.cancel({notifications:[{id:NATIVE_IDLE_ID}]});
+  // Nothing is resting while the app is only just opening, so neither notice is true any more.
+  setTimeout(function(){nativeClear(NATIVE_IDLE_ID);if(!timerInt)nativeClear(NATIVE_REST_ID);},0);})();}catch(e){}
 function updateProg(){
   try{sfApply();}catch(e){}
   var tot=totalSets(CUR),done=loggedCount(CUR),pct=tot?done/tot:0;
@@ -23360,6 +23363,14 @@ function nativeSchedule(secs){
 function nativeCancel(){
   var ln=LN();if(!ln)return;
   try{ln.cancel({notifications:[{id:NATIVE_REST_ID}]});}catch(e){}
+  nativeClear(NATIVE_REST_ID);
+}
+// cancel() only drops an alert that has not gone off. One already showing stays in the shade, and
+// on the home screen, until it is taken down by name (v5.403, owner: the workout was finished and
+// the app closed, and it still said his last rest was over).
+function nativeClear(id){
+  var ln=LN();if(!ln)return;
+  try{var p=ln.removeDeliveredNotifications({notifications:[{id:id,tag:null}]});if(p&&p.catch)p.catch(function(){});}catch(e){}
 }
 function pushNotif(title,body,extra){
   if(!NOTIF_ON)return;
