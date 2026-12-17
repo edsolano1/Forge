@@ -3730,6 +3730,8 @@ body.forge .exc{position:relative;}
 .rf-nums i{font-style:normal;font-size:18px;color:#8fa6bd;}
 .rf-nums b{font-size:40px;font-weight:400;color:#dfe9f3;}
 .rf-nums small{font-size:13px;color:var(--txt2);}
+#rfOvl .bk-list{margin:4px 2px 0;max-height:calc(var(--usablevh) * .3);}
+@media (max-height:700px){#rfOvl .rf-many .bk-note{display:none;}}
 #backOvl .bk-note,#rfOvl .bk-note{margin:16px 0 0;text-align:center;font-size:13px;color:var(--txt2);}
 #backOvl .bk-foot,#rfOvl .bk-foot{position:relative;margin-top:18px;}
 /* same font and shape as every other button; only the steel is its own (v5.392) */
@@ -4363,6 +4365,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div class="rf-ask" id="rfAskBox">
       <p class="rf-why" id="rfWhy"></p>
       <div class="rf-nums"><s id="rfFrom"></s><i>&rarr;</i><b id="rfTo"></b><small id="rfU"></small></div>
+      <div class="bk-list" id="rfList"></div>
       <p class="bk-note">Level ups bring it back up, one small step at a time.</p>
       <div class="bk-foot">
         <div class="btn btn-go bk-go" id="rfGoB" onclick="rfGo()">Lower it</div>
@@ -8908,7 +8911,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.398';
+var APPV='v5.399';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -9538,11 +9541,14 @@ function backPlan(wk){
     // A target already lighter than what he last lifted needs no easing: he is under it as it is.
     var inv=!!invEx(id),top=null;
     lastFor(id).sets.forEach(function(e){if(e&&typeof e.w==='number'&&(top===null||(inv?e.w<top:e.w>top)))top=e.w;});
+    // Eased from what he last LIFTED when that was under the target (v5.399): 120 on the page and
+    // 90 in the log is eased from 90, never to 117.5. Every line moves together, as Reforge does.
+    var tT=backTop(lines,inv),off=(top>0&&tT!==null&&(inv?top>tT:top<tT))?tT-top:0;
     var to=lines.map(function(s){
       var t=parseTarget(s);
       if(t.type!=='wr'||!(t.w>0))return s;
       if(top!==null&&(inv?t.w>top:t.w<top))return s;
-      var nw=backDown(id,rf.data.name,t.w,n);
+      var fr=Math.round((t.w-off)*100)/100,nw=backDown(id,rf.data.name,fr>0?fr:t.w,n);
       if(nw===t.w)return s;
       ch=true;return nw+'x'+t.r;
     });
@@ -9654,10 +9660,66 @@ function rfPlan(wk,slot,i,exId,e){
   if(!ch)return null;
   return {wk:wk,id:exId,name:rf.data.name,from:lines,to:to,slot:rf.id,baseId:rf.baseId,swapped:!!rf.swapId,sk:sk,sig:sig,at:t.w,w:e.w,inv:inv};
 }
-function rfAsk(p){
+// BEFORE the first set (v5.399, owner after Lat Pulldown: the right call, but proactive, not
+// reactive). As the workout opens, every lift whose last session came up well short is asked about
+// at once, so the target is right before he loads the machine. Well short is RF_SHORT under the
+// target, or under it two sessions running; one slightly light day is still left to rfSoon above,
+// which waits for today's first set. Keep is the same DB.rfKeep, so a declined lift stays quiet in
+// both places. A break just answered by Ease in is not asked about a second time.
+var RF_SHORT=0.10;
+function rfPlans(wk){
+  var out=[];
+  if(!W[wk]||wk==='pump')return out;
+  var A=DB.active[wk];
+  edAllRows(wk).forEach(function(row){
+    var rf=rowFor(A&&A.swaps,row,wk),id=rf.exId,EXD=EX[id]||{};
+    if(EXD.cardio||EXD.bw||rf.data.bw)return;
+    var lines=String(rf.data.sets||'').split('\n'),inv=!!invEx(id),tTop=backTop(lines,inv);
+    if(!(tTop>0))return;
+    var last=rfTops(id,rf.id,inv);if(!last.length)return;
+    var i=-1;lines.forEach(function(s,n){var t=parseTarget(s);if(i<0&&t.type==='wr'&&t.w===tTop)i=n;});
+    var w=last[0].w;
+    if(!(w>0))return;
+    var short=inv?(w-tTop)/tTop:(tTop-w)/tTop;
+    var twice=last.length>1&&(inv?gradeW(last[1].w)>gradeW(tTop):gradeW(last[1].w)<gradeW(tTop));
+    if(short<RF_SHORT-1e-9&&!twice)return;
+    var p=rfPlan(wk,rf.id,i,id,{w:w});if(!p)return;
+    var bd=(DB.backDone||{})[wk+'|'+p.sk];
+    if(bd&&bd.slice(1)===last[0].date)return;
+    out.push(p);
+  });
+  return out;
+}
+// The top weight of this row's last two sessions, newest first. Same slot rule as lastForSlot.
+function rfTops(exId,slot,inv){
+  var s=String(slot||''),rep=s.indexOf('~')>=0,out=[];
+  for(var i=DB.logs.length-1;i>=0&&out.length<2;i--){
+    var L=DB.logs[i],top=null;if(!L.entries||L.extra)continue;
+    for(var k in L.entries){
+      if(rep?(k!==s):(k.indexOf('~')>=0))continue;
+      if(exOfKey(L,k)!==exId)continue;
+      L.entries[k].forEach(function(x){if(x&&typeof x.w==='number'&&(top===null||(inv?x.w<top:x.w>top)))top=x.w;});
+    }
+    if(top!==null)out.push({w:top,date:L.date});
+  }
+  return out;
+}
+function rfStart(wk){
+  var A=DB.active[wk];
+  if(SANDBOX||CUR!==wk||!A||(A.re&&A.re.late)||Object.keys(A.entries||{}).length)return false;
+  var pl=rfPlans(wk);
+  return pl.length?rfAsk(pl,true):false;
+}
+function rfAsk(p,start){
+  var all=Array.isArray(p)?p:[p];p=all[0];
   if(SANDBOX||CUR!==p.wk||!DB.active[p.wk])return false;
   if(document.querySelector('.ovl.on'))return false;   // never over another question
-  RFPLAN=p;
+  RFPLAN=all;
+  var many=all.length>1;
+  document.querySelector('#rfOvl .rf-nums').style.display=many?'none':'';document.getElementById('rfAskBox').classList.toggle('rf-many',many);
+  document.getElementById('rfList').innerHTML=!many?'':all.map(function(q){
+    return '<div class="bk-row"><span class="lvl-n">'+esc(q.name)+'</span><span class="bk-w"><s>'+fmtW(q.at)+'</s><i>'+(q.inv?'▲':'▼')+'</i><b>'+fmtW(q.w)+'</b><small>'+wUnitName()+'</small></span></div>';
+  }).join('');
   // The set's own line, so the numbers say what the sentence says; a pyramid moves as a whole.
   var a=fmtW(p.at),b=fmtW(p.w),at=a;
   document.getElementById('rfName').textContent=p.name;
@@ -9669,6 +9731,15 @@ function rfAsk(p){
   document.getElementById('rfU').textContent=wUnitName();
   document.getElementById('rfGoB').textContent=(p.inv?'Change to ':'Lower to ')+b;
   document.getElementById('rfKeepB').textContent='Keep '+a;
+  if(start&&!many)document.getElementById('rfWhy').textContent=p.inv?
+    'You used '+b+' of help last time. Start there today?':
+    'You lifted '+b+' last time. Start there today?';
+  if(many){
+    document.getElementById('rfName').textContent=all.length+' exercises';
+    document.getElementById('rfWhy').textContent='Start at what you lifted last time?';
+    document.getElementById('rfGoB').textContent=all.length===2?'Change both':'Change all '+all.length;
+    document.getElementById('rfKeepB').textContent='Keep my weights';
+  }
   document.getElementById('rfOvl').classList.add('on');
   rfPlay();
   return true;
@@ -9721,15 +9792,17 @@ function rfEnd(){
 }
 function rfGo(){
   var p=RFPLAN;if(!p){closeOvl('rfOvl');return;}
-  var keep=LVLWK;LVLWK=p.wk;lvlWrite([p]);LVLWK=keep;
+  var keep=LVLWK;LVLWK=p[0].wk;lvlWrite(p);LVLWK=keep;
   // lvlWrite files what it writes as a raise; this is the opposite of one (as backGo).
-  if(DB.upSet)delete DB.upSet[p.sk];
-  if(DB.rfKeep)delete DB.rfKeep[p.wk+'|'+p.sk];
+  p.forEach(function(q){
+    if(DB.upSet)delete DB.upSet[q.sk];
+    if(DB.rfKeep)delete DB.rfKeep[q.wk+'|'+q.sk];
+  });
   rfEnd();
 }
 function rfKeep(){
   var p=RFPLAN;
-  if(p){DB.rfKeep=DB.rfKeep||{};DB.rfKeep[p.wk+'|'+p.sk]={w:p.w,t:p.sig};}
+  if(p){DB.rfKeep=DB.rfKeep||{};p.forEach(function(q){DB.rfKeep[q.wk+'|'+q.sk]={w:q.w,t:q.sig};});}
   rfEnd();
 }
 // An eased lift is not offered a raise off the heavier session from before the break: that
@@ -13696,7 +13769,8 @@ function openWNow(wk,dk){
   sv.classList.add('on');sv.scrollTop=0;
   syncPumpBtn();
   // Back after a break: asked once the screen has settled, and only before the first set.
-  setTimeout(function(){try{backAsk(wk);}catch(e){}},650);
+  // Then Reforge (v5.399), for lifts that came up well short last time. One question, never both.
+  setTimeout(function(){try{if(!backAsk(wk))rfStart(wk);}catch(e){}},650);
 }
 function rowFor(swaps,row,wk){
   var base=typeof row==='string'?row:row[0];
