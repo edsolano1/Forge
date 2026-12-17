@@ -5949,7 +5949,7 @@ function buildParts(J,V){
     function limb(name,a,b,rs,ts,front,bulge,joint,jr,order){
       var bl=rs.map(function(r,i){var c=mix(a,b,ts[i]);if(bulge&&bulge[i])c=add(c,mul(front,bulge[i]));return sph(c,r);});
       var P=part(name,bl,joint,jr,far,order);
-      P.a=a;P.b=b;P.dir=norm(sub(b,a));P.L=len(sub(b,a));P.front=front;P.s=s;
+      P.a=a;P.b=b;P.ts=ts;P.dir=norm(sub(b,a));P.L=len(sub(b,a));P.front=front;P.s=s;
       return P;
     }
     function lm(P,key,t,hl,r,face,always){
@@ -5997,8 +5997,116 @@ function buildParts(J,V){
   return parts;
 }
 
+// Real muscle shapes. Each is an outline drawn ON the body's own surface: [how far along the part, angle round it].
+// 0 degrees is the front, + is outward, 180 is the back. The far side of an outline is held at the body's edge, so a
+// muscle wraps out of sight as the lifter turns and never shows through.
+var MX='fiber';                        // fiber: what the app draws. map: no strands. plain: only the working muscles
+var ANAT={
+ torso:[
+  ['chest',[[.91,5],[.94,30],[.92,58],[.85,80],[.77,74],[.68,54],[.645,26],[.67,6],[.78,3]],[[[.87,74],[.87,40],[.86,6]],[[.85,74],[.80,42],[.77,5]],[[.82,74],[.73,44],[.70,9]]]],
+  ['abs',[[.595,3],[.61,16],[.585,29],[.50,27],[.49,14],[.50,3]]],['abs',[[.475,3],[.478,15],[.47,28],[.395,27],[.385,14],[.39,3]]],
+  ['abs',[[.37,3],[.372,14],[.365,26],[.285,25],[.275,13],[.28,3]]],['abs',[[.26,3],[.262,13],[.25,24],[.12,19],[.0,9],[-.04,2]]],
+  ['obl',[[.60,40],[.58,66],[.47,86],[.30,98],[.14,88],[.10,58],[.17,36],[.36,34],[.50,35]],[[[.56,62],[.40,50],[.25,36]],[[.46,82],[.30,66],[.16,48]]]],
+  ['traps',[[1.13,178],[1.07,140],[1.0,112],[.93,122],[.86,142],[.74,160],[.60,172],[.48,178]],[[[1.04,174],[1.0,146],[.98,120]],[[.88,176],[.91,150],[.94,126]],[[.68,177],[.80,160],[.88,142]]]],
+  ['uptrap',[[1.14,178],[1.09,120],[1.02,96],[1.0,112],[.94,136],[.95,178]],[[[1.10,170],[1.04,135],[1.01,108]]]],
+  ['uptrap',[[1.13,30],[1.09,66],[1.02,92],[1.03,60]]],
+  ['lats',[[.80,104],[.74,92],[.62,92],[.46,104],[.32,126],[.23,146],[.30,160],[.47,174],[.58,166],[.70,146],[.77,126]],[[[.76,104],[.55,128],[.36,156]],[[.66,97],[.48,114],[.28,144]],[[.77,114],[.62,146],[.50,168]]]],
+  ['lowback',[[.42,177],[.38,168],[.22,155],[.12,158],[.04,172],[.05,177]],[[[.40,172],[.22,166],[.08,172]]]],
+  ['glute',[[.17,170],[.18,142],[.10,112],[-.04,106],[-.13,134],[-.14,172],[.02,177]],[[[.12,168],[.04,140],[-.06,116]],[[.03,172],[-.05,146],[-.11,128]]]]],
+ uarm:[
+  ['delt',[[-.18,62],[-.04,50],[.16,66],[.40,90],[.16,114],[-.04,130],[-.18,118]],[[[-.12,74],[.1,82],[.32,90]],[[-.12,106],[.1,100],[.32,91]]]],
+  ['delt',[[-.18,48],[-.14,-20],[-.02,-48],[.14,-26],[.40,74],[.16,58],[-.04,42]],[[[-.08,22],[.1,34],[.28,66]]]],
+  ['delt',[[-.18,132],[-.14,200],[-.02,228],[.14,206],[.40,106],[.16,122],[-.04,138]],[[[-.08,158],[.1,146],[.28,114]]]],
+  ['biceps',[[.20,4],[.28,56],[.48,90],[.68,80],[.86,36],[.98,2],[.86,-28],[.68,-64],[.48,-74],[.28,-44]],[[[.28,8],[.55,20],[.88,5]],[[.28,-8],[.55,-20],[.88,-5]]]],
+  ['triceps',[[.14,172],[.24,134],[.44,106],[.64,106],[.80,134],[.68,158],[.60,174]],[[[.22,164],[.44,140],[.66,142]]]],
+  ['triceps',[[.10,186],[.20,232],[.42,264],[.66,258],[.82,222],[.70,198],[.60,184]],[[[.22,198],[.46,218],[.68,214]]]]],
+ farm:[
+  ['forearm',[[-.02,30],[.04,72],[.18,98],[.36,94],[.56,70],[.74,50],[.52,34],[.22,22]],[[[.08,50],[.30,64],[.60,52]]]],
+  ['forearm',[[.02,8],[.18,10],[.42,18],[.72,24],[.60,-14],[.36,-50],[.14,-54]],[[[.12,-18],[.36,-12],[.62,10]]]],
+  ['forearm',[[.0,176],[.06,120],[.22,114],[.44,118],[.70,140],[.60,176],[.34,206],[.12,210]],[[[.1,160],[.34,154],[.60,156]],[[.1,186],[.3,182],[.52,172]]]]],
+ thigh:[
+  ['quad',[[.05,14],[.14,30],[.38,32],[.62,22],[.80,8],[.82,-4],[.62,-18],[.38,-22],[.14,-6]],[[[.12,14],[.45,8],[.76,2]],[[.16,24],[.42,22],[.64,14]],[[.18,0],[.42,-10],[.64,-10]]]],
+  ['quad',[[.10,46],[.18,78],[.40,86],[.64,78],[.82,54],[.86,28],[.76,18],[.60,32],[.36,42]],[[[.2,60],[.46,66],[.76,38]],[[.3,86],[.54,78],[.78,48]]]],
+  ['quad',[[.40,-32],[.52,-62],[.70,-76],[.86,-58],[.92,-28],[.84,-12],[.66,-24]],[[[.50,-44],[.68,-50],[.85,-30]]]],
+  ['ham',[[.10,168],[.22,120],[.46,102],[.70,104],[.94,124],[.96,146],[.80,156],[.56,172],[.30,177]],[[[.18,158],[.5,144],[.86,142]]]],
+  ['ham',[[.10,192],[.22,236],[.46,256],[.70,254],[.94,234],[.96,214],[.80,202],[.56,186],[.30,183]],[[[.18,202],[.5,216],[.86,218]]]],
+  ['glute',[[-.17,96],[-.14,150],[.02,192],[.18,180],[.24,140],[.12,92],[-.04,80]],[[[-.08,160],[.06,130],[.18,112]]]],
+  ['rest',[[.06,-40],[.18,-30],[.36,-44],[.44,-84],[.30,-112],[.10,-100]]]],
+ shin:[
+  ['calf',[[.0,172],[.04,140],[.16,112],[.32,108],[.44,130],[.49,158],[.46,175]],[[[.06,154],[.24,138],[.42,154]]]],
+  ['calf',[[.0,188],[.04,220],[.16,250],[.34,256],[.50,232],[.55,204],[.50,185]],[[[.06,206],[.26,224],[.48,206]]]],
+  ['calf',[[.50,122],[.40,96],[.56,92],[.76,120],[.84,160],[.70,172],[.54,164]]],['calf',[[.58,238],[.44,266],[.60,266],[.78,236],[.84,200],[.70,188],[.58,200]]],
+  ['rest',[[.06,24],[.16,48],[.42,52],[.74,24],[.84,8],[.50,12],[.2,12]]]]
+};
+function lerpA(T,t){if(t<=T[0][0])return T[0];for(var i=1;i<T.length;i++)if(t<=T[i][0]){var a=T[i-1],b=T[i],w=(t-a[0])/(b[0]-a[0]);return a.map(function(v,j){return v+(b[j]-v)*w;});}return T[T.length-1];}
+// a closed smooth outline through the points (or an open one)
+function smoothPts(P,open){var o=[],n=P.length,S=6;function g(i){return open?P[Math.max(0,Math.min(n-1,i))]:P[(i+n)%n];}
+  for(var i=0;i<(open?n-1:n);i++){var a=g(i-1),b=g(i),c=g(i+1),d=g(i+2);
+    for(var s=0;s<S;s++){var t=s/S,t2=t*t,t3=t2*t;o.push([0,1].map(function(j){return .5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t2+(3*b[j]-a[j]-3*c[j]+d[j])*t3);}));}}
+  if(open)o.push(P[n-1]);return o;}
+for(var _k in ANAT)ANAT[_k].forEach(function(m){m[1]=smoothPts(m[1]);m[2]=(m[2]||[]).map(function(f){return smoothPts(f,true);});});
+function surfTorso(J,V){
+  function fr(f){var w=Math.max(0,Math.min(1,(f-.25)/.5));w=w*w*(3-2*w);return {X:norm(mix(J.X,J.Xs,w)),n:norm(mix(J.n,J.ns,w))};}
+  // seen from the side the front of the trunk is only its edge, so its muscles come round to meet the eye
+  var sw=Math.max(0,Math.min(1,(Math.abs(dot3(V.v,J.X))-.45)/.5));sw=sw*sw*(3-2*sw);
+  // looking down the body's length the chest is a rim: its lower edge is drawn inside its upper one
+  var en=Math.max(0,Math.min(1,(Math.abs(dot3(V.v,J.us||J.u))-.6)/.3));en=en*en*(3-2*en);
+  return function(t,deg){if(deg>-90&&deg<90)deg+=sw*24*Math.sin(Math.PI*deg/90);
+    var F=fr(t),q=lerpA(TOR,t),W=q[1],D=(q[2]+q[3])/2,c=add(add(J.H,mul(J.u,t*B.trunk+riseAt(t))),mul(F.n,(q[2]-q[3])/2));
+    if(WM==='chest'&&en>0){var sh=1-en*.5*Math.max(0,Math.min(1,(.92-t)/.27)),a=deg*Math.PI/180,pe=V.p(add(c,add(mul(F.X,W*sh*Math.sin(a)),mul(F.n,D*sh*Math.cos(a)))));if(en>.5){pe.hid=false;return pe;}}
+    return wrap(V,c,F.X,F.n,W,D,deg);};
+}
+function surfLimb(P,V,side,fr){
+  side=side||mul(norm(cross(P.dir,P.front)),-P.s);fr=fr||P.front;
+  return function(t,deg){var e=t<0?0:t>1?1:t,i=1;while(i<P.ts.length-1&&P.ts[i]<e)i++;
+    var w=(e-P.ts[i-1])/(P.ts[i]-P.ts[i-1]),A=P.blobs[i-1],Z=P.blobs[i],r=A.ax[0][0]+(Z.ax[0][0]-A.ax[0][0])*w,c=mix(A.c,Z.c,w);
+    if(t<0){var o=t*P.L;c=add(c,mul(P.dir,Math.max(o,-r*.96)));r=Math.sqrt(Math.max(.5,r*r-Math.min(o*o,r*r*.92)));}
+    return wrap(V,c,side,fr,r,r,deg);};
+}
+// the point on an ellipse at this angle, held at the edge of what this view can see
+var WM='';       // which muscle is being drawn
+var WC=0;        // the middle of the muscle being drawn: the side it goes out of sight on is the muscle's, not each point's
+function wrap(V,c,X,n,W,D,deg){
+  var a=deg*Math.PI/180, vx=dot3(X,V.v)/W, vn=dot3(n,V.v)/D, m=Math.atan2(vx,vn), w=WC*Math.PI/180, d=w-m;
+  while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;d+=a-w;
+  var hid=Math.abs(d)>Math.PI/2;if(hid)a=m+(d>0?1:-1)*Math.PI/2;
+  var p=V.p(add(c,add(mul(X,W*Math.sin(a)),mul(n,D*Math.cos(a)))));p.hid=hid;p.face=Math.hypot(vx,vn)*Math.min(W,D);return p;
+}
+function drawAnat(x,V,P,lit,J){
+  var L=ANAT[P.name];if(!L||P.far)return;
+  var S=P.name==='torso'?surfTorso(J,V):surfLimb(P,V), SD=null;
+  // the shoulder cap belongs to the shoulder, not to the elbow: it faces out and up whichever way the arm is turned
+  if(P.name==='uarm'){var lt=add(mul(J.Xs,P.s),mul(J.u,.75));lt=sub(lt,mul(P.dir,dot3(lt,P.dir)));
+    if(len(lt)>.15){lt=norm(lt);var fw=norm(cross(P.dir,lt));if(dot3(fw,J.ns)<0)fw=mul(fw,-1);SD=surfLimb(P,V,lt,fw);}}
+  var sides=P.name==='torso'?[1,-1]:[1];
+  // lit ones last, so a resting neighbour never bites into a working one
+  var jobs=[];
+  L.forEach(function(m){sides.forEach(function(sg){
+    var sd=P.name==='torso'?(sg>0?'L':'R'):(P.s>0?'L':'R'), lv=lit&&(lit[m[0]]||lit[m[0]+sd])||0;
+    if(m[0]==='uptrap'&&!lv)return;if(!lv&&MX==='plain')return;jobs.push({m:m,sg:sg,lv:lv});});});
+  jobs.sort(function(a,b){return a.lv-b.lv;});
+  jobs.forEach(function(q){
+    var T=q.m[0]==='delt'&&SD?SD:S;
+    WM=q.m[0];WC=0;q.m[1].forEach(function(e){WC+=e[1]*q.sg/q.m[1].length;});
+    var pts=q.m[1].map(function(e){return T(e[0],e[1]*q.sg);}), vis=0;pts.forEach(function(p){if(!p.hid)vis++;});
+    if(vis<3)return;
+    var ar=0,i,n=pts.length,cx=0,cy=0;for(i=0;i<n;i++){var a=pts[i],b=pts[(i+1)%n];ar+=a[0]*b[1]-b[0]*a[1];cx+=a[0]/n;cy+=a[1]/n;}ar=Math.abs(ar/2);if(ar<4)return;
+    var k=Math.min(1,(ar-4)/18);
+    if(q.lv===2&&SQ>0){var g=1+.07*SQ*SQ*(3-2*SQ);pts=pts.map(function(p){return [cx+(p[0]-cx)*g,cy+(p[1]-cy)*g];});}
+    x.globalAlpha=k;x.beginPath();pts.forEach(function(p,i){if(i)x.lineTo(p[0],p[1]);else x.moveTo(p[0],p[1]);});x.closePath();
+    if(q.lv===2&&MX==='fiber'){var R=0;pts.forEach(function(p){R=Math.max(R,Math.hypot(p[0]-cx,p[1]-cy));});
+      var gr=x.createRadialGradient(cx,cy,0,cx,cy,R);gr.addColorStop(0,'#ff9a3c');gr.addColorStop(.55,'#f4701a');gr.addColorStop(1,'#c9480c');x.fillStyle=gr;}
+    else x.fillStyle=q.lv===2?SK.hot:q.lv===1?(MX==='fiber'?'#f0b184':'#f3b88c'):'rgba(88,58,36,.20)';
+    x.fill();
+    // a thin line of body between neighbours: the cut that makes it read as muscle
+    x.lineJoin='round';x.lineWidth=q.lv?(q.m[0]==='abs'?.9:1.5):1;x.strokeStyle=q.lv?SK.ink:'rgba(232,222,210,.9)';x.stroke();
+    if(MX==='fiber'){x.lineCap='round';x.lineWidth=q.lv===2?1.1:.9;x.strokeStyle=q.lv===2?'rgba(110,32,0,.50)':q.lv===1?'rgba(130,60,20,.35)':'rgba(88,58,36,.16)';
+      q.m[2].forEach(function(f){x.beginPath();var on=0;f.forEach(function(e){var p=T(e[0],e[1]*q.sg);if(p.hid){on=0;return;}if(on)x.lineTo(p[0],p[1]);else x.moveTo(p[0],p[1]);on=1;});x.stroke();});}
+  });
+  x.globalAlpha=1;
+}
 // ---- drawing ----
-function drawPart(x,V,P,lit){
+function drawPart(x,V,P,lit,J){
   var path=chainPath(V,P.blobs);
   // a thin gap round the part so one limb reads against another, but not at its own joint
   function jclip(){
@@ -6018,9 +6126,10 @@ function drawPart(x,V,P,lit){
     x.globalCompositeOperation='destination-out';x.globalAlpha=nb.f;x.lineWidth=5;x.lineJoin='round';x.stroke(path);
     x.restore();});
   x.fillStyle=P.far?SK.far:SK.ink;x.fill(path);
-  if(P.far||!P.mus.length)return;
+  if(P.far)return;
   x.save();x.clip(path);
-  P.mus.forEach(function(m){
+  drawAnat(x,V,P,lit,J);
+  P.mus.forEach(function(m){if(m.key!=='palm'&&m.key!=='face')return;
     var dt=dot3(norm(m.N),V.v);if(dt<-.5)return;
     var fd=Math.max(0,Math.min(1,(dt+.5)/.4));fd=fd*fd*(3-2*fd);     // turning away it fades, it never blinks off
     var sd=m.sd!=null?m.sd:(P.s?(P.s<0?'R':'L'):'');          // lit:{quad:2} lights both sides, lit:{quadR:2} the right only
@@ -6132,7 +6241,7 @@ function draw(x,kind,pose,gear,lit,cx,ground,zoom){
     items.push({d:tied?handD[g.c[0]<0?-1:1]+.03:gearDepth(V,g),o:g.t==='bar'?99:(tied?98:0),g:g});
   });
   items.sort(function(a,b){return a.d-b.d||a.o-b.o;});
-  items.forEach(function(it){if(it.P)drawPart(x,V,it.P,lit);else drawGear(x,V,it.g);});
+  items.forEach(function(it){if(it.P)drawPart(x,V,it.P,lit,J);else drawGear(x,V,it.g);});
   x.setTransform(1,0,0,1,0,0);
   return J;
 }
@@ -6143,7 +6252,7 @@ function zoomOf(L,kind){
   if(!z._at){var at=z.on;if(at==='hands'||!at){var J=solve(L.pose(.5).p),a=J.side[-1].hand,b=J.side[1].hand;at=[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2];}z._at=at;}
   return {s:z.s||2,at:z._at};
 }
-return {skin:skin,zoomOf:zoomOf,draw:draw,solve:solve,B:B,lerp:lerp,add:add,sub:sub,mul:mul,dot:dot3,len:len,norm:norm,cross:cross,mix:mix,hull:hull,poly:poly,ringPts:ringPts,ik:ik,
+return {look:function(m){MX=m;},skin:skin,zoomOf:zoomOf,draw:draw,solve:solve,B:B,lerp:lerp,add:add,sub:sub,mul:mul,dot:dot3,len:len,norm:norm,cross:cross,mix:mix,hull:hull,poly:poly,ringPts:ringPts,ik:ik,
         view:view,parts:buildParts,blobPts:blobPts,gearDepth:gearDepth,TOR:TOR,gear:GX,col:{INK:INK,FAR:FAR,GO:GO,LINE:LINE,PAD:"#2f2a26"}};
 })();
 
@@ -7958,7 +8067,7 @@ bwcalf:{name:'Standing Calf Raise',views:['side','back'],cx:[196,240],ground:[70
 
 stcalf:{name:'Standing Calf Raise Machine',views:['side','back'],cx:[190,240],ground:[70,400],up:1,
   lit:{calf:2},
-  says:'The calf does all of it. The pads press down on the shoulders and the heels do the traveling.',
+  says:'The calf does all of it. The pads press down on the shoulders and the heels do the travelling.',
   pose:function(k){
     var BH=16, c=bfoot([-20,BH,30],lerp(-14,36,k)), TZ=122, PY=296;
     var dz=22-c.ank[2], hip=[0,c.ank[1]+Math.sqrt(176.6*176.6-dz*dz),22], lean=2, S=S_of(hip,lean);
@@ -8204,7 +8313,7 @@ rtwist:{name:'Russian Twist',views:['side','top'],labels:['Side','From above'],c
 // ---- SIDE PLANK. On the right forearm, chest to the camera, feet stacked. The bottom shoulder stands on its upper
 // arm (73 up, as the plank) and the bottom ankle rests on the floor (9 up); that sets the lean.
 sideplank:{name:'Side Plank',views:['side','top'],labels:['From the front','From above'],cx:[213,213],ground:[40,440],up:1,hold:1,
-  lit:{oblR:2,abs:1,deltR:1,glute:1},
+  lit:{oblR:2,oblL:1,abs:1,deltR:1,glute:1},
   says:'The side of the stomach nearest the floor holds the hips up. The shoulder and backside help.',
   pose:function(k){
     var me=this, L0, lo=-89, hi=-45, i, c, s;
@@ -8923,7 +9032,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.405';
+var APPV='v5.406';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;

@@ -1774,7 +1774,7 @@ rtwist:{name:'Russian Twist',views:['side','top'],labels:['Side','From above'],c
 // ---- SIDE PLANK. On the right forearm, chest to the camera, feet stacked. The bottom shoulder stands on its upper
 // arm (73 up, as the plank) and the bottom ankle rests on the floor (9 up); that sets the lean.
 sideplank:{name:'Side Plank',views:['side','top'],labels:['From the front','From above'],cx:[213,213],ground:[40,440],up:1,hold:1,
-  lit:{oblR:2,abs:1,deltR:1,glute:1},
+  lit:{oblR:2,oblL:1,abs:1,deltR:1,glute:1},
   says:'The side of the stomach nearest the floor holds the hips up. The shoulder and backside help.',
   pose:function(k){
     var me=this, L0, lo=-89, hi=-45, i, c, s;
