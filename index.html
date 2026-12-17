@@ -8911,7 +8911,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.400';
+var APPV='v5.401';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -9584,6 +9584,8 @@ function backAsk(wk){
 }
 function backEnd(mark){
   var plan=BKPLAN||[],wk=BKWK;
+  // A target far too light was not on that sheet, so it still gets its question (v5.401).
+  setTimeout(function(){try{rfStart(wk);}catch(e){}},600);
   DB.backDone=DB.backDone||{};
   plan.forEach(function(p){DB.backDone[wk+'|'+p.sk]=mark+p.last;});
   BKPLAN=null;
@@ -9667,6 +9669,23 @@ function rfPlan(wk,slot,i,exId,e){
 // which waits for today's first set. Keep is the same DB.rfKeep, so a declined lift stays quiet in
 // both places. A break just answered by Ease in is not asked about a second time.
 var RF_SHORT=0.10;
+// The other way round (v5.401, owner: a preacher curl saved at 15 when he lifts 105). A target far
+// UNDER what he last worked with is a stale number, not a plan: an old workout, or one built before
+// the forge read his log. RF_LOW is a quarter under, wide enough that an ordinary light day or a
+// level up not taken never trips it. Returns the lines moved up together, or null. After a break
+// the weight is eased first (backDown), because Ease in leaves targets this light alone.
+var RF_LOW=0.25;
+function rfLow(id,name,lines,slot,ease){
+  var inv=!!invEx(id),tTop=backTop(lines,inv),lw=forgeLastW(id,slot);
+  if(!(tTop>0)||!(lw>0))return null;
+  if((inv?(tTop-lw)/tTop:(lw-tTop)/lw)<RF_LOW-1e-9)return null;
+  var g=ease?backGap(id):0,w=g>=BACK_DAYS?backDown(id,name,lw,backSteps(g)):lw;
+  if(inv?w>=tTop:w<=tTop)return null;
+  var d=w-tTop;
+  return {w:w,lw:lw,at:tTop,gap:w!==lw?g:0,inv:inv,to:lines.map(function(s){
+    var x=parseTarget(s);if(!x||x.type!=='wr'||!(x.w>0))return s;
+    var nw=Math.round((x.w+d)*100)/100;return nw>0?nw+'x'+x.r:s;})};
+}
 function rfPlans(wk){
   var out=[];
   if(!W[wk]||wk==='pump')return out;
@@ -9677,6 +9696,13 @@ function rfPlans(wk){
     var lines=String(rf.data.sets||'').split('\n'),inv=!!invEx(id),tTop=backTop(lines,inv);
     if(!(tTop>0))return;
     var last=rfTops(id,rf.id,inv);if(!last.length)return;
+    var sk0=(String(rf.id).indexOf('~')>=0)?rf.id:id,sig0=lines.join('\n'),bd0=(DB.backDone||{})[wk+'|'+sk0],kp0=(DB.rfKeep||{})[wk+'|'+sk0];
+    var lo=rfLow(id,rf.data.name,lines,rf.id,true);
+    if(lo){
+      if((kp0&&kp0.t===sig0)||(bd0&&bd0.slice(1)===last[0].date))return;
+      out.push({wk:wk,id:id,name:rf.data.name,from:lines,to:lo.to,slot:rf.id,baseId:rf.baseId,swapped:!!rf.swapId,sk:sk0,sig:sig0,at:lo.at,w:lo.w,lw:lo.lw,gap:lo.gap,inv:inv,up:true});
+      return;
+    }
     var i=-1;lines.forEach(function(s,n){var t=parseTarget(s);if(i<0&&t.type==='wr'&&t.w===tTop)i=n;});
     var w=last[0].w;
     if(!(w>0))return;
@@ -9718,7 +9744,7 @@ function rfAsk(p,start){
   var many=all.length>1;
   document.querySelector('#rfOvl .rf-nums').style.display=many?'none':'';document.getElementById('rfAskBox').classList.toggle('rf-many',many);
   document.getElementById('rfList').innerHTML=!many?'':all.map(function(q){
-    return '<div class="bk-row"><span class="lvl-n">'+esc(q.name)+'</span><span class="bk-w"><s>'+fmtW(q.at)+'</s><i>'+(q.inv?'▲':'▼')+'</i><b>'+fmtW(q.w)+'</b><small>'+wUnitName()+'</small></span></div>';
+    return '<div class="bk-row"><span class="lvl-n">'+esc(q.name)+'</span><span class="bk-w"><s>'+fmtW(q.at)+'</s><i>'+(!!q.inv!==!!q.up?'▲':'▼')+'</i><b>'+fmtW(q.w)+'</b><small>'+wUnitName()+'</small></span></div>';
   }).join('');
   // The set's own line, so the numbers say what the sentence says; a pyramid moves as a whole.
   var a=fmtW(p.at),b=fmtW(p.w),at=a;
@@ -9734,9 +9760,16 @@ function rfAsk(p,start){
   if(start&&!many)document.getElementById('rfWhy').textContent=p.inv?
     'You used '+b+' of help last time. Start there today?':
     'You lifted '+b+' last time. Start there today?';
+  var ups=all.filter(function(q){return q.up;}).length;
+  document.querySelector('#rfOvl .bk-note').hidden=ups===all.length;
+  if(p.up&&!many){
+    document.getElementById('rfWhy').textContent=(p.inv?'You used '+fmtW(p.lw)+' of help last time. ':'You lifted '+fmtW(p.lw)+' last time. ')+
+      (p.gap?'It has been '+Math.floor(p.gap/7)+' weeks, so start a little easier?':'Start there today?');
+    document.getElementById('rfGoB').textContent='Change to '+b;
+  }
   if(many){
     document.getElementById('rfName').textContent=all.length+' exercises';
-    document.getElementById('rfWhy').textContent='Start at what you lifted last time?';
+    document.getElementById('rfWhy').textContent=all.some(function(q){return q.gap;})?'Start near what you lifted last time?':'Start at what you lifted last time?';
     document.getElementById('rfGoB').textContent=all.length===2?'Change both':'Change all '+all.length;
     document.getElementById('rfKeepB').textContent='Keep my weights';
   }
@@ -15628,8 +15661,8 @@ function forgeDay(k,kit,focus,film){
 // level question). Only lifts with no history keep the starting numbers, which stay light for a
 // beginner. The weight is the one most of that session's sets used (the lighter on a tie, so a
 // pyramid starts at its working weight, not its top set). Reps, sets and rest are the forge's.
-function forgeLastW(id){
-  var L=null;try{L=lastFor(id);}catch(e){}
+function forgeLastW(id,slot){
+  var L=null;try{L=slot?lastForSlot(id,slot):lastFor(id);}catch(e){}
   if(!L||!L.sets)return 0;
   var n={};
   L.sets.forEach(function(x){var w=x&&typeof x.w==='number'?x.w:parseFloat(x&&x.w);if(w>0)n[w]=(n[w]||0)+1;});
@@ -17404,7 +17437,9 @@ function exUsual(id){
       if(slotBase(r[0])!==base||!r[1]||!r[1].sets)return false;
       hit={sets:String(r[1].sets),rest:r[1].rest||''};return true;});});
   });
-  if(hit)return hit;
+  // A saved workout can hold a number from long ago (v5.401: preacher curl at 15, lifting 105).
+  // Its sets, reps and rest are still his; a weight far under his last session is not.
+  if(hit){try{var lo=rfLow(id,EX[id].name,hit.sets.split('\n'));if(lo)hit.sets=lo.to.join('\n');}catch(e){}return hit;}
   var sets=String(EX[id].sets||''),lw=0;
   try{lw=forgeLastW(id);}catch(e){}
   if(lw>0)sets=sets.split('\n').map(function(line){var t=parseTarget(line);
