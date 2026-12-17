@@ -3621,6 +3621,53 @@ body.forge .exc .srow{grid-template-columns:18px 1fr 1fr 48px;padding:6px 4px;}
 .ed-drum .it .mk.last{color:#9fb0c2;}.ed-drum .it .mk.up{color:#8fd486;}.ed-drum .it .mk.plan{color:#ffb070;}
 .ed-flap{position:absolute;right:-16px;top:50%;width:26px;height:20px;margin-top:-10px;z-index:4;transform-origin:100% 50%;pointer-events:none;}
 .ed-flap svg{display:block;}
+/* The calendar (v5.398): Week and Month over the board, the month, the day under it. */
+.calm,.cals{display:flex;border:1px solid #4a2c1c;border-radius:999px;overflow:hidden;}
+.calm{margin-top:22px;}.calm+.storenote+.sec-row,.calm+.sec-row{margin-top:18px;}
+.calm button,.cals button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--sans);font-size:15px;color:var(--txt2);}
+.calm .on,.cals .on{background:#3a1d0c;color:#ffd9b5;}
+body:not(.calon) #monthBox{display:none;}
+body.calon #home>.sec-row,body.calon #pwSum,body.calon #weekHint,body.calon #weekCards,body.calon #pwBack{display:none!important;}
+.calh{display:flex;align-items:center;justify-content:space-between;margin:14px 0 8px;}
+.calh b{font-family:var(--display,Marcellus),Marcellus,serif;font-weight:400;font-size:20px;color:var(--txt);}
+.caln{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;border-radius:50%;border:1px solid #4a2c1c;background:#130c09;display:grid;place-items:center;}
+.caln svg{width:20px;fill:none;stroke:var(--txt);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}.caln:disabled{opacity:.3;cursor:default;}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;touch-action:pan-y;}
+.calg .cw{font-family:var(--mono);font-size:11px;color:var(--txt3);text-align:center;padding-bottom:2px;}
+.calg .cc{all:unset;box-sizing:border-box;min-width:0;height:52px;border:1px solid transparent;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:5px;padding-top:8px;font-family:var(--mono);font-size:15px;line-height:1;color:var(--txt3);overflow:hidden;}
+.calg button.cc{cursor:pointer;}
+.calg .cc small{font-family:var(--sans);font-size:11px;font-weight:500;line-height:1.1;white-space:nowrap;color:var(--txt2);}
+.calg .p{border-color:#4a2c1c;background:#130c09;color:var(--txt);}.calg .p small{color:#ffb070;}
+.calg .f{border-color:#2a1810;background:#1d1411;color:var(--txt2);}
+.calg .s{background:#3a1d0c;border-color:#8a5433;color:var(--txt);}
+.calg .t{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);color:var(--txt);}
+.calg .no{opacity:.3;cursor:default;}
+.calg .n{animation:calPop .22s ease-out;}@keyframes calPop{from{transform:scale(.82);opacity:.4;}}
+.cald{margin-top:14px;border-top:1px solid #2a1810;padding-top:14px;min-height:150px;}
+.calw{font-family:var(--sans);font-size:15px;font-weight:500;color:var(--txt2);margin-bottom:10px;}
+.calc{display:flex;align-items:center;gap:8px;min-height:60px;box-sizing:border-box;padding:8px 10px 8px 0;border:1px solid #6a3f26;border-radius:12px;background:#130c09;overflow:hidden;margin-bottom:8px;cursor:pointer;}
+.calc:before{content:'';align-self:stretch;width:6px;margin:-8px 8px -8px 0;background:linear-gradient(#ffb35c,#e8701c);flex:none;}
+.calc.q{border-color:#2a1810;}.calc.q:before{background:#3a2a22;}
+.calc div{flex:1;min-width:0;}.calc div b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:16px;line-height:1.25;color:var(--txt);overflow-wrap:anywhere;}
+.calc.q div b{color:var(--txt2);}.calc div small{display:block;margin-top:2px;font-size:13px;line-height:1.3;color:var(--txt2);}
+.calgo,.calb{all:unset;box-sizing:border-box;cursor:pointer;flex:none;height:40px;padding:0 14px;border-radius:999px;display:flex;align-items:center;font-family:var(--sans);font-size:15px;}
+.calgo{font-weight:600;color:#1b0f06;background:linear-gradient(180deg,#ffb35c,#ff7a1a 62%,#c85a14);}.calb{color:var(--txt2);border:1px solid #4a2c1c;}
+.cala{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:48px;border:1px solid #4a2c1c;border-radius:12px;background:#130c09;display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--sans);font-size:15px;color:var(--txt);}
+.cala svg{width:18px;fill:none;stroke:#3fcf8e;stroke-width:2;stroke-linecap:round;}
+.caln0{margin:0 0 12px;font-size:15px;color:var(--txt2);}
+.calq{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:4px 0 12px;}
+.calq button{all:unset;box-sizing:border-box;cursor:pointer;height:46px;border:1px solid #4a2c1c;border-radius:10px;background:#130c09;display:grid;place-items:center;font-family:var(--sans);font-size:15px;color:var(--txt2);}
+.calq .on{border-color:var(--gold);background:#1f1109;color:var(--txt);box-shadow:0 0 10px -2px rgba(255,138,31,.45);}
+.calpv{margin-top:12px;border:1px solid #2a1810;border-radius:12px;background:#0b0604;padding:10px;}.calpv .calw{text-align:center;margin-bottom:6px;}
+.calpv .calg{gap:3px;}.calpv .cc i{width:5px;height:5px;border-radius:50%;background:#8a5433;margin-top:3px;}.calpv .cc.p:not(.n){background:none;border-color:transparent;color:var(--txt2);}.calpv .cc.f{background:none;border-color:transparent;}.calpv .cc.n{border-color:var(--gold);background:#2a1409;}.calpv .cc{height:40px;padding-top:5px;gap:3px;}
+.calsay{margin:12px 0 0!important;min-height:60px;text-align:center;font-size:15px;line-height:1.35;color:var(--txt2);}.calsay b{font-weight:600;color:var(--txt);}
+#calRepGo.off{opacity:.4;pointer-events:none;}#calPickBody .xm-list{max-height:calc(var(--usablevh) * .5);overflow-y:auto;}
+#calRepOvl .sheet,#calPickOvl .sheet{max-width:440px;}
+.calm button:focus-visible,.cals button:focus-visible,.calg button:focus-visible,.caln:focus-visible,.calq button:focus-visible,.cala:focus-visible,.calb:focus-visible,.calgo:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;}
+@media (max-width:350px){.calg{gap:2px;}.calgo,.calb{padding:0 11px;}.calg .cc small{font-size:10px;}}
+.cals button{padding:0 4px;}.calpv .cc small{font-size:10px;}
+@media (max-height:700px){#calRepOvl .sheet>p{display:none;}.calq{margin-bottom:8px;}.calq button{height:42px;}.cals button{min-height:40px;font-size:14px;}.calpv{margin-top:8px;padding:6px 8px;}.calpv .calw{margin-bottom:2px;}.calpv .calg{gap:2px;}.calpv .cc{height:28px;padding-top:2px;gap:1px;font-size:13px;}.calpv .cc.n{padding-top:7px;}.calpv .cc.n small{display:none;}.calsay{margin-top:6px!important;min-height:54px;font-size:13px;}}
+@media (prefers-reduced-motion:reduce){.calg .n{animation:none;}}
 /* The plates on the wheel (v5.397): one end of the bar over the wheel, its words, the bar on a row. */
 .edp-art{border:1px solid #3a2214;border-radius:12px;background:#0b0604;padding:8px 0;}
 .edp-art svg{display:block;width:100%;height:auto;}.edp-art text{font-family:var(--sans);}
@@ -3889,6 +3936,8 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
   </div>
   <div class="storenote" id="storeNote"></div>
 
+  <div class="calm" role="group" aria-label="Show"><button id="cmWeek" class="on" onclick="calMode(0)">Week</button><button id="cmMonth" onclick="calMode(1)">Month</button></div>
+  <div id="monthBox"></div>
   <div class="sec-row"><div class="sec-label" id="weekLabel">Your Week</div><div class="wk-flip" id="weekFlip" onclick="twoFlip()" hidden></div><div class="pw-dots" id="pwDots"></div></div>
   <div class="pw-sum" id="pwSum" hidden></div>
   <div class="mk-hint" id="weekHint"></div>
@@ -4590,6 +4639,23 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
       <button class="dsb dsx" onclick="closeOvl('dayOvl')" title="Close"><svg viewBox="0 0 20 20"><path d="M6 6l8 8M14 6l-8 8"/></svg></button>
     </div>
     <div id="dsBody"></div>
+  </div>
+</div>
+
+<!-- The calendar's two sheets (v5.398): which workout, then all its days at once. -->
+<div class="ovl" id="calPickOvl">
+  <div class="sheet">
+    <div class="sheet-head"><h3>Add a workout</h3><button class="sheet-x" onclick="closeOvl('calPickOvl')" aria-label="Close">&times;</button></div>
+    <p id="calPickSub"></p>
+    <div id="calPickBody"></div>
+  </div>
+</div>
+<div class="ovl" id="calRepOvl">
+  <div class="sheet">
+    <div class="sheet-head"><h3 id="calRepTtl">Workout</h3><button class="sheet-x" onclick="closeOvl('calRepOvl')" aria-label="Close">&times;</button></div>
+    <p>Which days?</p>
+    <div id="calRepBody"></div>
+    <div class="sheet-btns"><div class="btn" onclick="closeOvl('calRepOvl')">Cancel</div><div class="btn btn-go" id="calRepGo" onclick="calRepSave()">Save</div></div>
   </div>
 </div>
 
@@ -8842,7 +8908,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.397';
+var APPV='v5.398';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -10907,7 +10973,7 @@ function waitingCount(){
   var lw=loggedThisWeek(),today=new Date().getDay(),n=0;
   DAYS.forEach(function(d){
     if(d.js>=today)return;
-    (DB.days[d.k]||[]).forEach(function(id){
+    boardIds(d.k).forEach(function(id){
       if(!W[id]||wkVar(id))return;
       if(loggedCount(id)>0||lwOn(lw,id,d.k))return;
       if(!wasThere(id,d.k,d.js))return;   // it landed after the day had gone by (v5.215)
@@ -10931,7 +10997,8 @@ function waitingCount(){
 function twoOn(){return !!(DB.two&&DB.two.on);}
 function twoParity(){if(!twoOn())return 0;var wk=7*86400000;return Math.abs(Math.round((weekStartTs()-DB.two.anchor)/wk))%2;}
 function twoOff(){return twoOn()&&DB.two.view!==DB.two.live;}   // looking at the week that is not this one
-function liveDays(){return twoOff()?(DB.two.other||{}):DB.days;}
+function liveRaw(){return twoOff()?(DB.two.other||{}):DB.days;}
+function liveDays(){return calLive(liveRaw());}
 function twoSwapBoards(){var t=DB.days;DB.days=DB.two.other||{};DB.two.other=t;DAYS.forEach(function(d){DB.days[d.k]=DB.days[d.k]||[];});}
 // Called from dayMap on every pass: the calendar decides which board is live.
 function twoSync(){
@@ -10973,7 +11040,7 @@ function twoToggle(){
     return;
   }
   var otherIds=[];DAYS.forEach(function(d){((twoOff()?DB.days:DB.two.other)[d.k]||[]).forEach(function(id){if(id!=='rest'&&otherIds.indexOf(id)<0)otherIds.push(id);});});
-  var liveIds=[];DAYS.forEach(function(d){(liveDays()[d.k]||[]).forEach(function(id){liveIds.push(id);});});
+  var liveIds=[];DAYS.forEach(function(d){(liveRaw()[d.k]||[]).forEach(function(id){liveIds.push(id);});});
   var moving=otherIds.filter(function(id){return liveIds.indexOf(id)<0&&W[id];});
   ask('You are switching to a one week program. This week\'s board stays as your week.'+
       (moving.length?' The '+(moving.length===1?'workout':moving.length+' workouts')+' on the other week ('+moving.map(function(id){return W[id].name.replace('Optional: ','');}).join(', ')+') '+(moving.length===1?'moves':'move')+' to Saved workouts.':''),
@@ -11063,12 +11130,13 @@ function planCard(id,i,nx,dk){
 // draws its header and a place to drop into rather than vanishing.
 function dayBox(d,nx,n0){
   var offw=twoOff();
-  var ids=(DB.days[d.k]||[]),isToday=!offw&&(new Date().getDay()===d.js);
+  var ids=boardIds(d.k),isToday=!offw&&(new Date().getDay()===d.js);
   // Every piece off this day's fire is finished: the whole bench cools, header and all.
   var ltw=loggedThisWeek();
   var quenched=!offw&&ids.length&&ids.every(function(id){return loggedCount(id)===0&&lwOn(ltw,id,d.k);});
-  var bon=bonusOn(d.k),car=carryOn(d.k);
-  var h='<div class="daybox'+(isToday?' today':'')+((ids.length||bon.length||car.length)?'':' empty')+(quenched?' quenched':'')+'" data-day="'+d.k+'">'+(isToday?'<i class="dayglow"></i>':'');
+  var bon=bonusOn(d.k),car=carryOn(d.k),cad=calAdds(isoOf(calAdd(weekStartTs(),d.js+(offw?7:0))));
+  bon=bon.filter(function(id){return cad.indexOf(id)<0;});
+  var h='<div class="daybox'+(isToday?' today':'')+((ids.length||bon.length||car.length||cad.length)?'':' empty')+(quenched?' quenched':'')+'" data-day="'+d.k+'">'+(isToday?'<i class="dayglow"></i>':'');
   // No count. How many a day can hold is not something to be reminded of on every day you own -
   // it only matters at the moment you try to exceed it, and it says so then.
   // The add for a day that already holds something rides IN the header now, not on a dashed
@@ -11091,17 +11159,431 @@ function dayBox(d,nx,n0){
   // The bonus card goes FIRST on a day that holds nothing else, because it is what happened there;
   // the plus follows it, still offering to put a real workout on the day (v5.230).
   car.forEach(function(id){h+=carryCard(id);});
+  cad.forEach(function(id){h+=calCard(id,d.k);});
   if(bon.length&&!ids.length)bon.forEach(function(id){h+=bonusCard(id,d.k);});
   if(!ids.length){var bare0=!DAYS.some(function(x){return (DB.days[x.k]||[]).length;});
     // REST belongs to a day with nothing on it at all. A day that already carries a bonus is not a
     // rest day, so it keeps the plus and loses the label.
     h+='<div class="dayempty dayadd'+(bare0?'':' quiet')+'" onclick="openNewDay(\''+d.k+'\')" title="Add or forge a workout">'+PLUS+(bare0?'Add a workout':'')+
-       ((bon.length||car.length)?'':'<button class="dayrest" onclick="event.stopPropagation();markRest(\''+d.k+'\')" title="This is a rest day">REST</button>')+'</div>';}
+       ((bon.length||car.length||cad.length)?'':'<button class="dayrest" onclick="event.stopPropagation();markRest(\''+d.k+'\')" title="This is a rest day">REST</button>')+'</div>';}
   else{
     ids.forEach(function(id,n){h+=planCard(id,n0+n,nx,d.k);});
     bon.forEach(function(id){h+=bonusCard(id,d.k);});
   }
   return h+'</div>';
+}
+// ============================================================
+// THE CALENDAR (v5.398, owner's picks: a month with the day under it, all its days at once)
+// ============================================================
+// It is not a second schedule. The months ahead are drawn from the week board (both boards on a
+// two week program), the days behind from DB.logs. The only thing it stores is DB.calx, the one
+// time changes: {'2026-12-17':{off:[ids],add:[ids]}}. off is a planned workout that does not
+// happen on that date; add is one put there for that date alone. liveDays() and boardIds() leave
+// out what is off this week, so the board, the watch, the widget and every count agree. An added
+// one draws its own card on the board (calCard) and its session is stamped 'lw', the same as a
+// workout carried over, so the workout's own day stays owed.
+var CAL={on:false,m:null,sel:null,mv:null,rep:null,hid:0};
+function calISO(ts){return isoOf(ts);}
+function calTs(iso){var p=iso.split('-');return new Date(+p[0],+p[1]-1,+p[2]).getTime();}
+function calAdd(ts,n){var d=new Date(ts);return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n).getTime();}
+function calWs(ts){return calAdd(ts,-new Date(ts).getDay());}
+function calToday(){return calTs(isoOf(Date.now()));}
+function calKey(ts){return DAYS[new Date(ts).getDay()].k;}
+function calNm(id){return W[id]?String(W[id].name||'').replace('Optional: ',''):'Workout';}
+function calOK(id){return !!W[id]&&(String(id).indexOf('cus')!==0||!!(DB.custom&&DB.custom[id]));}
+function calX(iso){return (DB.calx||{})[iso]||{};}
+function calIsOff(iso,id){return (calX(iso).off||[]).indexOf(id)>=0;}
+function calAdds(iso){return (calX(iso).add||[]).filter(calOK);}
+function calPut(iso,kind,id){
+  DB.calx=DB.calx||{};var e=DB.calx[iso]=DB.calx[iso]||{};e[kind]=e[kind]||[];
+  if(e[kind].indexOf(id)<0)e[kind].push(id);
+}
+function calPull(iso,kind,id){
+  var e=(DB.calx||{})[iso];if(!e||!e[kind])return;
+  e[kind]=e[kind].filter(function(x){return x!==id;});
+  if(!e[kind].length)delete e[kind];
+  if(!e.off&&!e.add)delete DB.calx[iso];
+}
+function calPrune(){
+  var lo=isoOf(calAdd(calToday(),-21));
+  Object.keys(DB.calx||{}).forEach(function(k){if(k<lo)delete DB.calx[k];});
+}
+// The weekday's workouts on the board being shown, without what is off on that date.
+function boardIds(dk){
+  var a=DB.days[dk]||[];if(!DB.calx)return a;
+  var js=0;DAYS.forEach(function(d){if(d.k===dk)js=d.js;});
+  var iso=isoOf(calAdd(weekStartTs(),js+(twoOff()?7:0)));
+  return a.filter(function(id){return !calIsOff(iso,id);});
+}
+// A board with this week's one time removals taken out. The board itself when there are none.
+function calLive(b){
+  if(!DB.calx)return b;
+  var ws=weekStartTs(),out=null;
+  DAYS.forEach(function(d){
+    var iso=isoOf(calAdd(ws,d.js));if(!calX(iso).off)return;
+    out=out||Object.assign({},b);out[d.k]=(b[d.k]||[]).filter(function(id){return !calIsOff(iso,id);});
+  });
+  return out||b;
+}
+// The same with what was added for this week, for the watch and the widget.
+function weekPlan(){
+  var b=Object.assign({},liveDays()),ws=weekStartTs();
+  DAYS.forEach(function(d){var a=calAdds(isoOf(calAdd(ws,d.js)));if(a.length)b[d.k]=(b[d.k]||[]).concat(a);});
+  return b;
+}
+function calWeekHas(id,ws){
+  for(var i=0;i<7;i++)if(calAdds(isoOf(calAdd(ws,i))).indexOf(id)>=0)return true;
+  return false;
+}
+// Taken off that week and not put anywhere else in it: not a workout he missed.
+function calDropped(id,dk,ws){
+  var js=0;DAYS.forEach(function(d){if(d.k===dk)js=d.js;});
+  return calIsOff(isoOf(calAdd(ws,js)),id)&&!calWeekHas(id,ws);
+}
+function calPlanned(id){var b=liveDays();return DAYS.some(function(d){return (b[d.k]||[]).indexOf(id)>=0;});}
+function calDone(id){
+  var ws=weekStartTs(),own=calPlanned(id);
+  return (DB.logs||[]).some(function(L){
+    if(!L||L.day!==id||!L.sealed||L.unsealed)return false;
+    if(own&&L.wk!=='lw')return false;
+    var t=new Date(L.date+'T12:00:00').getTime();return !isNaN(t)&&t>=ws&&t<ws+7*864e5;
+  });
+}
+function calCard(id,dk){
+  var done=!twoOff()&&calDone(id),live=!done&&loggedCount(id)>0;
+  return '<div class="card carry'+(done?' sealed':'')+'" style="--c:'+dayC(id)+'" onclick="calTap(\''+id+'\',\''+dk+'\')">'+
+    '<div class="card-top"><span class="card-name">'+esc(calNm(id))+'</span><span class="card-r">'+
+    (done?'<span class="pill pill-done">'+TXT('done')+'</span>':live?'<span class="pill pill-live">Resume '+loggedCount(id)+'/'+totalSets(id)+'</span>':'<span class="pill pill-bonus">This week only</span>')+
+    '<span class="cardgap"></span></span></div></div>';
+}
+function calTap(id,dk){
+  if(twoOff()){mkNote('This one is planned for next week.');return;}
+  if(calDone(id)){showHistory();return;}
+  openW(id,'lw');
+}
+// ---- what is planned on a date ----
+// st lets the repeat sheet draw a plan that has not been saved yet.
+function calBoard(ws,st){
+  st=st||DB;if(!(st.two&&st.two.on))return st.days||{};
+  return calPar(ws,st)===st.two.view?(st.days||{}):(st.two.other||{});
+}
+function calPar(ws,st){return Math.abs(Math.round((ws-st.two.anchor)/(7*864e5)))%2;}
+function calPlan(ts,st){
+  var iso=isoOf(ts),out=[],skip=st&&st.reset;
+  (calBoard(calWs(ts),st)[calKey(ts)]||[]).forEach(function(id){
+    if(id==='rest'||!calOK(id)||wkVar(id)==='rest')return;
+    if(id!==skip&&calIsOff(iso,id))return;
+    out.push({id:id});
+  });
+  calAdds(iso).forEach(function(id){if(id!==skip)out.push({id:id,one:1});});
+  return out;
+}
+// Today and ahead: the plan, less anything already finished this week.
+function calAhead(ts,st){
+  var a=calPlan(ts,st);if(calWs(ts)!==weekStartTs())return a;
+  var lw=loggedThisWeek(),dk=calKey(ts);
+  return a.filter(function(x){return x.one?!calDone(x.id):!lwOn(lw,x.id,dk);});
+}
+function calLogs(iso){
+  var out=[];(DB.logs||[]).forEach(function(L,i){if(L&&L.date===iso&&(L.sealed||Object.keys(L.entries||{}).length))out.push(i);});
+  return out;
+}
+// One short word for a square 46 wide: "Full body day 2" reads Full 2, "Upper A" stays whole.
+function calShort(n){
+  n=String(n||'').trim();if(n.length<=7)return n;
+  var w=n.split(/[\s,+&]+/).filter(Boolean),l=w[w.length-1];
+  var s=w[0].slice(0,6),one=/^([A-Z]|\d)$/;
+  if(w.length>1&&one.test(w[1]))l=w[1];
+  return w.length>1&&one.test(l)?s.slice(0,5)+' '+l:s;
+}
+function calGrid(y,m,st,fresh){
+  var t0=calToday(),first=new Date(y,m,1).getTime(),lead=new Date(first).getDay(),n=new Date(y,m+1,0).getDate();
+  var h='SMTWTFS'.split('').map(function(x){return '<span class="cw">'+x+'</span>';}).join('');
+  for(var i=0;i<lead;i++)h+='<span></span>';
+  for(var d=1;d<=n;d++){
+    var ts=new Date(y,m,d).getTime(),iso=isoOf(ts),names=[],done=false,nw=false;
+    if(ts<=t0){var lg=calLogs(iso);if(lg.length){done=true;names=lg.map(function(i){var L=DB.logs[i];return W[L.day]?calNm(L.day):(L.name||'Workout');});}}
+    if(!done&&ts>=t0){var pl=calAhead(ts,st);names=pl.map(function(x){return calNm(x.id);});nw=!!fresh&&pl.some(function(x){return x.id===fresh;});if(nw)names=[calNm(fresh)].concat(names.slice(1));}
+    var cls='cc'+(names.length?(done?' f':' p'):'')+(ts===t0?' t':'')+(!st&&CAL.sel===iso?' s':'')+(nw?' n':'')+(!st&&CAL.mv&&ts<t0?' no':'');
+    var lab=DAYS[new Date(ts).getDay()].n+', '+MOF[m]+' '+d+(names.length?', '+names.join(' and ')+(done?', done':''):', nothing planned');
+    // The preview names only the workout being placed; everything else on it is a dot.
+    var sh=names.length?calShort(names[0]):'';
+    if(sh.length>5&&(done||st||names.length>1))sh=sh.split(' ')[0].slice(0,5);
+    var inner=d+(!names.length?'':st&&!nw?'<i></i>':'<small>'+(done?'&#10003; ':'')+esc(sh)+(names.length>1?'+':'')+'</small>');
+    h+=st?'<span class="'+cls+'">'+inner+'</span>':'<button class="'+cls+'" onclick="calPick(\''+iso+'\')" aria-label="'+esc(lab)+'"'+(CAL.mv&&ts<t0?' disabled':'')+'>'+inner+'</button>';
+  }
+  return '<div class="calg">'+h+'</div>';
+}
+var MOF=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function calWhen(ts){var d=new Date(ts);return DAYS[d.getDay()].n+', '+MOF[d.getMonth()].slice(0,3)+' '+d.getDate();}
+function calLow(){var lo=calToday();(DB.logs||[]).forEach(function(L){var t=new Date(L.date+'T12:00:00').getTime();if(t<lo)lo=t;});var d=new Date(lo);return d.getFullYear()*12+d.getMonth();}
+function calHigh(){var d=new Date();return d.getFullYear()*12+d.getMonth()+12;}
+function calMode(on){
+  if(CAL.on===!!on)return;
+  CAL.on=!!on;CAL.mv=null;
+  if(on){CAL.sel=isoOf(Date.now());CAL.m=null;if(PW.off)PW.off=0;}
+  renderHome();window.scrollTo({top:0,behavior:'instant'});
+  try{sfxTick&&sfxTick();}catch(e){}
+}
+function calMon(n){
+  var k=CAL.m+n;if(k<calLow()||k>calHigh())return;
+  CAL.m=k;
+  if(!CAL.mv){var d=new Date();CAL.sel=k===d.getFullYear()*12+d.getMonth()?isoOf(Date.now()):isoOf(new Date(Math.floor(k/12),k%12,1).getTime());}
+  calDraw();try{sfxTick&&sfxTick();}catch(e){}
+}
+function calPick(iso){
+  if(CAL.mv){calMoveTo(iso);return;}
+  CAL.sel=iso;calDraw();try{sfxTick&&sfxTick();}catch(e){}
+}
+function calApply(){
+  document.body.classList.toggle('calon',CAL.on);
+  var a=document.getElementById('cmWeek'),b=document.getElementById('cmMonth');
+  if(a){a.classList.toggle('on',!CAL.on);a.setAttribute('aria-pressed',String(!CAL.on));b.classList.toggle('on',CAL.on);b.setAttribute('aria-pressed',String(CAL.on));}
+  if(CAL.on){document.body.classList.remove('wkother','wkpast');calDraw();calBind();}
+}
+function calDraw(){
+  var box=document.getElementById('monthBox');if(!box||!CAL.on)return;
+  if(CAL.m===null){var d0=new Date();CAL.m=d0.getFullYear()*12+d0.getMonth();}
+  var y=Math.floor(CAL.m/12),m=CAL.m%12;
+  box.innerHTML='<div class="calh"><button class="caln" onclick="calMon(-1)" aria-label="Month before"'+(CAL.m<=calLow()?' disabled':'')+'><svg viewBox="0 0 20 20"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button><b aria-live="polite">'+MOF[m]+' '+y+'</b>'+
+    '<button class="caln" onclick="calMon(1)" aria-label="Next month"'+(CAL.m>=calHigh()?' disabled':'')+'><svg viewBox="0 0 20 20"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></button></div>'+
+    calGrid(y,m)+'<div class="cald">'+(CAL.mv?calMvPanel():calPanel())+'</div>';
+}
+function calRow(nm,sub,btn,call,quiet){
+  return '<div class="calc'+(quiet?' q':'')+'"'+(call?' onclick="'+call+'"':'')+'><div><b>'+esc(nm)+'</b><small>'+sub+'</small></div>'+(btn||'')+'</div>';
+}
+function calPanel(){
+  var iso=CAL.sel,ts=calTs(iso),t0=calToday(),dk=calKey(ts),h='<div class="calw">'+calWhen(ts)+(ts===t0?' &middot; Today':'')+'</div>',any=false;
+  if(ts<=t0)calLogs(iso).forEach(function(i){
+    var L=DB.logs[i],st=histSetsOf(L);any=true;
+    h+=calRow(W[L.day]?calNm(L.day):(L.name||'A deleted workout'),L.marked?'Marked done':st.n+' set'+(st.n===1?'':'s')+(L.mins?' &middot; '+fmtMins(L.mins):'')+(st.pr?' &middot; '+st.pr+' record'+(st.pr>1?'s':''):''),'<span class="pill pill-done">'+TXT('done')+'</span>','calOpenLog('+i+')',1);
+  });
+  var thisWk=calWs(ts)===weekStartTs();
+  if(ts>=t0||thisWk){
+    calAhead(ts).forEach(function(x){
+      any=true;var live=thisWk&&loggedCount(x.id)>0,sub='';
+      try{sub='About '+fmtMins(estMins(estSecs(x.id)*estRatio()));}catch(e){}
+      if(x.one)sub+=' &middot; this day only';
+      if(ts<t0)sub='Not done yet. Do it any day this week';
+      var ask="calAct('"+x.id+"',"+(x.one?1:0)+')';
+      h+=calRow(calNm(x.id),sub,
+        (ts<=t0?'<button class="calgo" onclick="event.stopPropagation();'+(x.one?"openW('"+x.id+"','lw')":"LP.fired=false;mkTap('"+x.id+"','"+dk+"')")+'">'+(live?'Resume':'Start')+'</button>':'')+
+        (ts>=t0?'<button class="calb" onclick="event.stopPropagation();'+ask+'">Change</button>':''),ts>=t0?ask:'');
+    });
+  }else{
+    // what that week's board had and nobody did, for the weeks whose plan was kept
+    ((((DB.wplan||{})[calWs(ts)])||{})[dk]||[]).forEach(function(p){
+      if(p[2]>=calAdd(ts,1))return;
+      var a=isoOf(calWs(ts)),b=isoOf(calAdd(calWs(ts),6));
+      if((DB.logs||[]).some(function(L){return L.date>=a&&L.date<=b&&L.day===p[0];}))return;
+      any=true;h+=calRow(p[1],'Missed','','',1);
+    });
+  }
+  if(!any)h+='<p class="caln0">'+(ts<t0?'Nothing that day.':'Nothing planned.')+'</p>';
+  if(ts>=t0)h+='<button class="cala" onclick="calAddOpen()"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg>Add a workout</button>';
+  return h;
+}
+function calOpenLog(i){
+  if(!DB.logs[i])return;
+  var t=new Date(DB.logs[i].date+'T12:00:00').getTime();
+  HIST.mode='week';HIST.wk0=calWs(t);HIST.day=DB.logs[i].date;HIST.mon=null;HIST.wkAll=false;HIST.ed=null;HIST.sel=i;
+  renderHist();document.getElementById('histOvl').classList.add('on');
+}
+// ---- one change, with a way back ----
+function calChange(msg,fn){
+  var snap=JSON.stringify({days:DB.days,two:DB.two||null,calx:DB.calx||null,extra:DB.extra||[]}),had=Object.keys(DB.custom||{});
+  var ws=isoOf(weekStartTs()),wk=(DB.logs||[]).filter(function(L){return L.date>=ws;}).map(function(L){return [L,L.wk];});
+  fn();
+  calPrune();saveDB();mergeCustom();renderHome();
+  try{wearPush();}catch(e){}
+  try{sfxLog();}catch(e){}
+  undoOffer(msg,function(){
+    var s=JSON.parse(snap);
+    DB.days=s.days;DB.extra=s.extra;
+    if(s.two)DB.two=s.two;else delete DB.two;
+    if(s.calx)DB.calx=s.calx;else delete DB.calx;
+    wk.forEach(function(p){if(p[1]===undefined)delete p[0].wk;else p[0].wk=p[1];});
+    Object.keys(DB.custom||{}).forEach(function(k){if(had.indexOf(k)<0&&!loggedCount(k))delete DB.custom[k];});
+    saveDB();mergeCustom();renderHome();
+    try{wearPush();}catch(e){}
+  });
+}
+function calForget(id){
+  var t=isoOf(Date.now());
+  Object.keys(DB.calx||{}).forEach(function(k){if(k>=t){calPull(k,'off',id);calPull(k,'add',id);}});
+}
+// ---- a planned workout: move it, set its days, take it off ----
+function calAct(id,one){
+  if(openHere(id)){mkNote(MOVE_BUSY);return;}
+  document.getElementById('mkActTtl').textContent=calNm(id);
+  document.getElementById('mkActSub').textContent=calWhen(calTs(CAL.sel));
+  document.getElementById('mkActBody').innerHTML=dsRows(
+    dsRow('again','Move to another day','closeOvl(\'mkActOvl\');calMove(\''+id+'\','+one+')')+
+    (one?'':dsRow('edit','Set its days','closeOvl(\'mkActOvl\');calRep(\''+id+'\')'))+
+    dsRow('bin','Take it off','closeOvl(\'mkActOvl\');calOff(\''+id+'\','+one+')'));
+  document.getElementById('mkActOvl').classList.add('on');
+}
+function calOff(id,one){
+  var iso=CAL.sel,ts=calTs(iso),nm=calNm(id),dk=calKey(ts);
+  if(one){calChange(nm+' taken off.',function(){calPull(iso,'add',id);});return;}
+  ask('',function(){calChange(nm+' taken off '+calWhen(ts)+'.',function(){calPut(iso,'off',id);});},
+    'Take '+nm+' off '+calWhen(ts)+'?','Just this one',null,
+    {label:'Every '+DAYS[new Date(ts).getDay()].n,fn:function(){
+      if((DB.extra||[]).length>=BANK_MAX&&calSpots(id)===calSpots(id,dk)){mkNote('Saved workouts is full at '+BANK_MAX+'. Delete one first.');return;}
+      calChange(nm+' taken off every '+DAYS[new Date(ts).getDay()].n+'.',function(){
+        calBoards().forEach(function(b){b[dk]=(b[dk]||[]).filter(function(x){return x!==id;});});
+        calForget(id);
+        if(!calSpots(id))shelve(id);
+      });
+    }});
+}
+function calBoards(){return twoOn()?[DB.days,DB.two.other]:[DB.days];}
+// How many days hold it, on either board; or how many of those are one weekday.
+function calSpots(id,dk){
+  var n=0;calBoards().forEach(function(b){DAYS.forEach(function(d){if((!dk||d.k===dk)&&(b[d.k]||[]).indexOf(id)>=0)n++;});});
+  return n;
+}
+function calMove(id,one){CAL.mv={id:id,one:one,from:CAL.sel};calDraw();}
+function calMvPanel(){
+  return '<div class="calw">Moving '+esc(calNm(CAL.mv.id))+'</div><p class="caln0">Tap the day it should be on.</p><button class="cala" onclick="CAL.mv=null;calDraw()">Cancel</button>';
+}
+function calMoveTo(iso){
+  var v=CAL.mv,id=v.id,from=v.from,ts=calTs(iso),f=calTs(from),nm=calNm(id);
+  if(iso===from){CAL.mv=null;calDraw();return;}
+  var there=calPlan(ts);
+  if(there.some(function(x){return x.id===id;})){mkNote(nm+' is already on that day.');return;}
+  if(there.length>=DAY_MAX){mkNote('That day already has '+DAY_MAX+' workouts. Move one off first.');return;}
+  var one=function(){
+    // its own day again: the change is simply undone
+    var home=(calBoard(calWs(ts))[calKey(ts)]||[]).indexOf(id)>=0;
+    var same=v.one&&calWs(ts)===calWs(f);
+    if(!home&&!same&&calWeekHas(id,calWs(ts))){mkNote(nm+' was already moved into that week once.');return;}
+    CAL.mv=null;CAL.sel=iso;
+    calChange(nm+' moved to '+calWhen(ts)+'.',function(){
+      if(v.one)calPull(from,'add',id);else calPut(from,'off',id);
+      if(home)calPull(iso,'off',id);else calPut(iso,'add',id);
+    });
+  };
+  if(v.one){one();return;}
+  var a=calKey(f),b=calKey(ts),A=DAYS[new Date(f).getDay()].n,B=DAYS[new Date(ts).getDay()].n;
+  if(a===b){one();return;}
+  ask('',one,'Move '+nm+' to '+calWhen(ts)+'?','Just this one',null,{label:'Every '+A,fn:function(){
+    var full=calBoards().some(function(x){return (x[a]||[]).indexOf(id)>=0&&(x[b]||[]).indexOf(id)<0&&(x[b]||[]).filter(function(q){return q!=='rest';}).length>=DAY_MAX;});
+    if(full){mkNote('One of those days already has '+DAY_MAX+' workouts. Move one off first.');return;}
+    CAL.mv=null;CAL.sel=iso;
+    calChange(nm+' is on '+B+' now.',function(){
+      calBoards().forEach(function(x){
+        if((x[a]||[]).indexOf(id)<0)return;
+        x[a]=x[a].filter(function(q){return q!==id;});
+        x[b]=(x[b]||[]).filter(function(q){return q!=='rest';});
+        if(x[b].indexOf(id)<0)x[b].push(id);
+      });
+      moveWeekLogs(id,a,b);calForget(id);
+    });
+  }});
+}
+// ---- add a workout: pick it, then pick all its days at once ----
+function calAddOpen(){
+  var ts=calTs(CAL.sel),seen={},h='';
+  if(calPlan(ts).length>=DAY_MAX){mkNote('That day already has '+DAY_MAX+' workouts. Move one off first.');return;}
+  var row=function(id,sub){if(seen[id]||id==='rest'||!calOK(id)||wkVar(id)==='rest')return;seen[id]=1;
+    h+='<button class="xm-row" onclick="closeOvl(\'calPickOvl\');calRep(\''+id+'\')"><span>'+esc(calNm(id))+'</span><small>'+sub+'</small></button>';};
+  DAYS.forEach(function(d){calBoards().forEach(function(b){(b[d.k]||[]).forEach(function(id){row(id,d.n);});});});
+  extraIds().forEach(function(id){row(id,'Saved');});
+  document.getElementById('calPickBody').innerHTML=(h?dsRows(h):'')+'<button class="cala" onclick="closeOvl(\'calPickOvl\');calNew()"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg>Make a new one</button>';
+  document.getElementById('calPickSub').textContent=calWhen(ts);
+  document.getElementById('calPickOvl').classList.add('on');
+}
+// A new workout goes onto the board that runs on that date.
+function calNew(){
+  var ts=calTs(CAL.sel);
+  if(twoOn()&&calPar(calWs(ts),DB)!==DB.two.view){twoSwapBoards();DB.two.view=1-DB.two.view;saveDB();}
+  openNewDay(calKey(ts));
+}
+function calRep(id){
+  if(openHere(id)){mkNote(MOVE_BUSY);return;}
+  var ts=calTs(CAL.sel),b=calBoard(calWs(ts)),dk=calKey(ts),days=[];
+  DAYS.forEach(function(d){if((b[d.k]||[]).indexOf(id)>=0||d.k===dk)days.push(d.k);});
+  var ev=1;
+  if(twoOn()){var o=b===DB.days?DB.two.other:DB.days;if(DAYS.some(function(d){return (b[d.k]||[]).indexOf(id)>=0;})&&!DAYS.some(function(d){return (o[d.k]||[]).indexOf(id)>=0;}))ev=2;}
+  CAL.rep={id:id,ts:ts,days:days,ev:ev};
+  calRepDraw();document.getElementById('calRepOvl').classList.add('on');
+}
+// Puts id on exactly these weekdays, every week or on the weeks like ts. Used twice: on a copy of
+// the plan for the preview, and on the real one when he saves.
+function calSpread(st,id,days,ev,ts,real){
+  if(ev===2&&!(st.two&&st.two.on)){
+    st.two={on:1,anchor:weekStartTs(),live:0,view:0,other:JSON.parse(JSON.stringify(st.days))};
+  }
+  var two=!!(st.two&&st.two.on),main=calBoard(calWs(ts),st),other=two?(main===st.days?st.two.other:st.days):null;
+  var was=function(b){return DAYS.filter(function(d){return (b[d.k]||[]).indexOf(id)>=0;}).map(function(d){return d.k;});};
+  var set=function(b,want){
+    var had=was(b),keep=had.filter(function(k){return want.indexOf(k)>=0;})[0]||want[0];
+    DAYS.forEach(function(d){
+      var k=d.k,a=b[k]=(b[k]||[]),i=a.indexOf(id);
+      if(want.indexOf(k)<0){if(i>=0)a.splice(i,1);return;}
+      if(i>=0)return;
+      a=b[k]=a.filter(function(q){return q!=='rest';});if(a.length>=DAY_MAX)return;
+      // One week program: a workout stands on one day, so each further day takes its own copy.
+      a.push(real&&!two&&k!==keep?(wkCopy(id)||id):id);
+    });
+    if(real&&!two&&had.length&&had.indexOf(keep)<0)moveWeekLogs(id,had[0],keep);
+  };
+  var every=other&&was(other).join()===was(main).join()&&was(main).length;
+  set(main,days);
+  if(other){if(ev===1)set(other,days);else if(every||!was(main).length)set(other,[]);}
+}
+function calFull(k){
+  var r=CAL.rep,b=calBoard(calWs(r.ts)),bs=[b];
+  if(twoOn()&&r.ev===1)bs=calBoards();
+  return bs.some(function(x){var a=(x[k]||[]).filter(function(q){return q!=='rest';});return a.indexOf(r.id)<0&&a.length>=DAY_MAX;});
+}
+function calRepDay(k){
+  var a=CAL.rep.days,i=a.indexOf(k);
+  if(i>=0)a.splice(i,1);else{if(calFull(k)){mkNote('That day already has '+DAY_MAX+' workouts. Move one off first.');return;}a.push(k);}
+  calRepDraw('crd-'+k);try{sfxTick&&sfxTick();}catch(e){}
+}
+function calRepEv(n){CAL.rep.ev=n;calRepDraw('cre-'+n);try{sfxTick&&sfxTick();}catch(e){}}
+function calRepDraw(foc){
+  var r=CAL.rep,d=new Date(r.ts),st=JSON.parse(JSON.stringify({days:DB.days,two:DB.two||null}));st.reset=r.id;
+  calSpread(st,r.id,r.days,r.ev,r.ts,false);
+  document.getElementById('calRepTtl').textContent=calNm(r.id);
+  var nm=DAYS.filter(function(x){return r.days.indexOf(x.k)>=0;}).map(function(x){return x.n;});
+  var ws=nm.length>1?nm.slice(0,-1).join(', ')+' and '+nm[nm.length-1]:nm[0];
+  var say=nm.length?'<b>'+ws+'</b>, '+(r.ev===1?'every week':'every other week'):'Pick at least one day.';
+  if(nm.length){
+    if(r.ev===2&&!twoOn())say+='<br>This gives you two weeks that take turns. They start out the same.';
+    else if(!twoOn()&&nm.length>1)say+='<br>Each day keeps its own weights.';
+  }
+  document.getElementById('calRepBody').innerHTML=
+    '<div class="calq">'+DAYS.map(function(x){var on=r.days.indexOf(x.k)>=0;return '<button id="crd-'+x.k+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'" aria-label="'+x.n+'" onclick="calRepDay(\''+x.k+'\')">'+x.n.slice(0,(x.js===0||x.js===6||x.js===2||x.js===4)?2:1)+'</button>';}).join('')+'</div>'+
+    '<div class="cals"><button id="cre-1" class="'+(r.ev===1?'on':'')+'" aria-pressed="'+(r.ev===1)+'" onclick="calRepEv(1)">Every week</button><button id="cre-2" class="'+(r.ev===2?'on':'')+'" aria-pressed="'+(r.ev===2)+'" onclick="calRepEv(2)">Every other week</button></div>'+
+    '<div class="calpv"><div class="calw">'+MOF[d.getMonth()]+'</div>'+calGrid(d.getFullYear(),d.getMonth(),st,r.id)+'</div>'+
+    '<p class="calsay" aria-live="polite">'+say+'</p>';
+  var go=document.getElementById('calRepGo');go.classList.toggle('off',!nm.length);
+  if(foc){var f=document.getElementById(foc);if(f)f.focus({preventScroll:true});}
+}
+function calRepSave(){
+  var r=CAL.rep;if(!r||!r.days.length)return;
+  closeOvl('calRepOvl');
+  calChange(calNm(r.id)+' is on your calendar.',function(){
+    calForget(r.id);calSpread(DB,r.id,r.days,r.ev,r.ts,true);
+    DB.extra=(DB.extra||[]).filter(function(x){return x!==r.id;});
+  });
+}
+// A sideways swipe on the month turns it. Away ten minutes or more, the app comes back on the week.
+function calBind(){
+  var el=document.getElementById('monthBox');if(!el||el._cb)return;el._cb=1;
+  var s=null;
+  el.addEventListener('touchstart',function(e){s=e.touches.length===1&&e.target.closest('.calg')?[e.touches[0].clientX,e.touches[0].clientY]:null;},{passive:true});
+  el.addEventListener('touchend',function(e){
+    if(!s)return;var t=e.changedTouches[0],dx=t.clientX-s[0],dy=t.clientY-s[1];s=null;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4){e.preventDefault();calMon(dx<0?1:-1);}
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){CAL.hid=Date.now();return;}
+    if(CAL.on&&CAL.hid&&Date.now()-CAL.hid>600000&&!document.querySelector('.ovl.on')&&!sessionOpen()&&!onScr('make')){CAL.on=false;CAL.mv=null;try{renderHome();}catch(x){}}
+  });
 }
 // ---------- past weeks on the board (v5.353) ----------
 // Owner's idea (6 Dec 2026): the week turned over, he had missed a day, and he wanted last week back
@@ -11119,7 +11601,7 @@ function wplanSnap(){
   var ws=weekStartTs(),o={};
   DAYS.forEach(function(d){
     var a=[];
-    (DB.days[d.k]||[]).forEach(function(id){
+    boardIds(d.k).forEach(function(id){
       var wk=W[id];if(!wk||id==='rest')return;
       var v='';try{v=wkVar(id);}catch(e){}
       if(v==='rest'||v==='opt')return;
@@ -11474,7 +11956,7 @@ function carryCard(id){
 }
 function bonusOn(dk){
   if(twoOff())return [];                       // the other week's board is a plan, not a record
-  var ws=weekStartTs(),ids=(DB.days[dk]||[]),out=[],seen={};
+  var ws=weekStartTs(),ids=boardIds(dk),out=[],seen={};
   (DB.logs||[]).forEach(function(L){
     if(!L||!L.sealed||L.unsealed||L.marked)return;
     var t=new Date(L.date+'T12:00:00').getTime();
@@ -11588,7 +12070,7 @@ function dayGuess(wk){
     if(first===null)first=d.k;
     if(free===null&&!lwOn(lw,wk,d.k))free=d.k;
   });
-  return free||first;
+  return free||first||(calWeekHas(wk,weekStartTs())?'lw':null);
 }
 function doUnseal(){
   DB.logs.forEach(function(l){l.unsealed=1;});
@@ -11674,7 +12156,8 @@ function weekAllDone(){
                                              // OPTIONAL day skipped is not a week left open
     any=true;
     if(!lwOn(lw,id,d.k))ok=false;            // every PLACEMENT must be done, not every workout
-  });});
+  });
+    calAdds(isoOf(calAdd(weekStartTs(),d.js))).forEach(function(id){any=true;if(!calDone(id))ok=false;});});
   return any&&ok;
 }
 // A new week greets you unlocked (user note, Aug 23): the locks expire silently at the
@@ -11736,7 +12219,7 @@ function weekHello(){
     var LD=twoOn()?(DB.two.view===DB.two.live?(DB.two.other||{}):DB.days):DB.days;
     if(!twoOn())LD=DB.days;
     DAYS.forEach(function(d){(LD[d.k]||[]).forEach(function(id){
-      if(wkVar(id)||!W[id])return;
+      if(wkVar(id)||!W[id]||calDropped(id,d.k,prev))return;
       var hit=(DB.logs||[]).some(function(l){
         if(l.day!==id||!l.sealed||l.unsealed)return false;
         var t=new Date(l.date+'T12:00:00').getTime();return t>=prev&&t<+ws;
@@ -12899,6 +13382,7 @@ function renderHome(){
   }).join('');
   try{wplanSnap();}catch(e){}
   try{pwApply();pwBind();}catch(e){}
+  try{calApply();}catch(e){}
   // The wide new-workout bar is gone (Aug 22): every day carries its own + and so does
   // Saved workouts, and two pluses stacked at the foot of the page read as a mistake.
   // Multi-day placement lives on in Workout Settings, where the day grid still is.
@@ -12956,7 +13440,7 @@ function renderHome(){
     // board he wants rearranged, and #make is a full screen rather than a sheet, so the sheet
     // gate above does not cover it: placing a workout from the builder re-renders home and the
     // bar slid up over it telling him to use the gesture he had just avoided (v5.280).
-    if(!bare&&(DB.logs||[]).length&&!onScr('make')&&!(ss&&ss.classList.contains('on')))showHint('grip','home');}catch(e){}
+    if(!bare&&!CAL.on&&(DB.logs||[]).length&&!onScr('make')&&!(ss&&ss.classList.contains('on')))showHint('grip','home');}catch(e){}
   var fg=FG();
   // The footer's icons stay with the world; its WORDS go through the generic gate like every
   // other string. These were the last place still saying "Pieces finished" and "Work measured"
@@ -15779,7 +16263,7 @@ function openDay(k){
   document.getElementById('dsDow').textContent=d.n.slice(0,3).toUpperCase();
   document.getElementById('dsNum').textContent=num;
   document.getElementById('dsName').textContent=d.n;
-  var ids=(DB.days[k]||[]),h='';
+  var ids=boardIds(k),h='';
   ids.forEach(function(id){if(W[id]){h+=dsCard(id,k);h+=dsActions(id,k);}});
   bonusOn(k).forEach(function(id){h+=bonusCard(id,k);});
   if(!ids.length){
@@ -19738,7 +20222,7 @@ function histWeekHtml(){
     if(L.sealed){sess++;doneIds[L.day]=1;}sets+=s.n;recs+=s.pr;mins+=(L.mins||0);
   });
   var planned=0,done=0;
-  DAYS.forEach(function(d){(DB.days[d.k]||[]).forEach(function(id){if(wkVar(id)||!W[id])return;planned++;if(doneIds[id])done++;});});
+  DAYS.forEach(function(d){boardIds(d.k).forEach(function(id){if(wkVar(id)||!W[id])return;planned++;if(doneIds[id])done++;});});
   var walks=items.filter(function(it){return it.walk;}).length;
   h+='<div class="hline"><b>'+(planned?done+'</b> of '+planned+' workouts':sess+'</b> '+(sess===1?'workout':'workouts'))+' &middot; <b>'+sets+'</b> '+(sets===1?'set':'sets')+(recs?' &middot; <em>'+recs+' record'+(recs===1?'':'s')+'</em>':'')+(mins?' &middot; <b>'+fmtMins(mins)+'</b>':'')+
     (function(){var pm=prevWeekMins(wk0);return pm?' &middot; the week before <b>'+fmtMins(pm)+'</b>':'';})()+'</div>';
@@ -20271,7 +20755,9 @@ var BACK_RULES=[
   {n:'the lift list',when:function(){return tops('axOvl')&&document.getElementById('axOvl').classList.contains('inl');},act:function(){axBack();}},
   {n:'the sheet on top',when:function(){return !!topOvl();},                            act:function(){backCloses(topOvl().id);}},
   {n:'a session',    when:function(){return sessionOpen();},                            act:function(){leaveSession();}},
-  {n:'the builder',  when:function(){return onScr('make');},                            act:function(){mkBack();}}
+  {n:'the builder',  when:function(){return onScr('make');},                            act:function(){mkBack();}},
+  {n:'a move on the calendar',when:function(){return CAL.on&&!!CAL.mv;},                act:function(){CAL.mv=null;calDraw();}},
+  {n:'the month',    when:function(){return CAL.on;},                                   act:function(){calMode(0);}}
   // The saved fold had its own rule here, because it was neither a screen nor a sheet and back
   // used to ask whether to quit while half the board was covered. It is a real sheet now
   // (v5.260), so 'the sheet on top' above answers for it and the rule is gone.
@@ -22064,7 +22550,7 @@ function wearTargetText(t){
 // it quick is to never send it work it cannot use. A dozen short strings, once, when nothing
 // is running. The set screen already carries everything needed once a day is open.
 function wearWeek(){
-  var out=[],done=loggedThisWeek(),LD=liveDays();
+  var out=[],done=loggedThisWeek(),LD=weekPlan();
   DAYS.forEach(function(D){
     (LD[D.k]||[]).forEach(function(id){
       if(id==='rest')return;
@@ -22086,7 +22572,7 @@ function wearWeek(){
 // made the watch able to show only the plan and never the improvisation.
 // Same shape and same restraint as the week - names and set counts, nothing more.
 function wearSaved(){
-  var onDay={},out=[],LD=liveDays();
+  var onDay={},out=[],LD=weekPlan();
   DAYS.forEach(function(D){(LD[D.k]||[]).forEach(function(id){onDay[id]=1;});});
   (DB.extra||[]).forEach(function(id){
     if(onDay[id])return;                  // it is on the week; it belongs up there instead
@@ -22209,7 +22695,7 @@ function widgetState(){
   var nm=function(id){var w=W[id]||(DB.custom||{})[id];return w?String(w.name||'').replace('Optional: ',''):'';};
   try{run=wearRun();}catch(e){}
   if(run&&loggedCount(run)>0&&nm(run))return {id:run,label:'STILL OPEN',title:nm(run),sub:loggedCount(run)+' of '+totalSets(run)+' sets logged',btn:'Resume'};
-  var ids=((liveDays()||{})[D.k]||[]).filter(function(id){return id!=='rest'&&nm(id);}),done=loggedThisWeek()||{};
+  var ids=((weekPlan()||{})[D.k]||[]).filter(function(id){return id!=='rest'&&nm(id);}),done=loggedThisWeek()||{};
   if(!ids.length)return {id:null,label:lab,title:'Rest day',sub:'Nothing planned today',btn:''};
   var todo=ids.filter(function(id){return !done[id];});
   if(!todo.length)return {id:null,label:lab,title:nm(ids[0]),sub:'Done for today',btn:''};
