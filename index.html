@@ -2097,6 +2097,11 @@ body.forge .card .card-name{font-size:16px;white-space:normal;overflow:hidden;te
 body.forge .card-r .pill{font-size:10px;letter-spacing:.04em;padding:3px 6px;}
 body.forge .card-r{gap:6px;}
 body.forge .card-r .lvl{width:22px;height:22px;border-radius:8px;}
+/* Same small marks, a full thumb of room (v5.405): a near miss on the arrow started the workout,
+   and one on REST opened Add a workout. */
+.lvl{position:relative;}
+.lvl::before{content:'';position:absolute;inset:-10px;}
+body.forge button.dayrest::before{content:'';position:absolute;inset:-10px -5px;}
 body.forge .card-r .lvl svg{width:12px;height:12px;}
 /* One drag handle for the whole app (v5.316): 18px in the warm tan. This one was 12px at half
    strength, which is why the hint about it once lit a card with nothing visibly on it. */
@@ -2349,7 +2354,14 @@ body.forge .mk-grp .mk-ps-row .mk-num{width:54px;flex:0 1 54px;}
 body.forge .mk-ps-row .mk-num.sm{width:46px;flex:0 1 46px;}
 body.forge .mk-ps-x,body.forge .mk-ps-u{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--txt3);}
 body.forge .mk-ps-row .mk-sr{margin-left:auto;padding:0 10px;border:1px solid #3a2214;background:transparent;color:var(--txt3);height:40px;border-radius:20px;font-size:11px;}
-body.forge .mk-ps-row .mk-sr.open{padding:0 6px;}
+/* The open rest editor takes a line of its own (v5.405). Beside the weight and reps it squeezed
+   them to 19px on the cover screen, and 110 read as 11. */
+body.forge .mk-ps-row.resting{flex-wrap:wrap;border-radius:24px;padding-bottom:6px;row-gap:6px;}
+body.forge .mk-ps-row .mk-sr.open{flex:1 0 100%;margin:0 8px 0 -8px;padding:6px 0 0 8px;height:auto;border:0;border-top:1px solid #3a2214;border-radius:0;box-sizing:border-box;gap:6px;width:100%;}
+body.forge .mk-sr.open em{font-size:12px;}
+body.forge .mk-sr.open .mk-rl{font-family:var(--sans);font-size:13px;letter-spacing:0;color:var(--txt2);min-width:44px;text-align:left;}
+body.forge .mk-sr.open .mk-num.sm{width:54px;flex:0 0 54px;}
+body.forge .mk-sr.open .mk-rest-ok{margin-left:auto;min-width:56px;height:40px;border-radius:20px;font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:0;}
 body.forge .mk-setadj{border:1px solid #4a2c1c;border-radius:999px;background:#130c09;height:48px;padding:0 3px;box-sizing:border-box;gap:8px;min-width:0}
 body.forge .mk-setadj > span{color:var(--txt2);font-size:11px;}
 body.forge .mk-adj{border-radius:50%;border-color:#4a2c1c;color:#fff6e6;width:40px;height:40px;font-size:20px;}
@@ -8911,7 +8923,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.404';
+var APPV='v5.405';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -11162,7 +11174,7 @@ function twoToggle(){
       function(){
         DB.two={on:1,anchor:weekStartTs(),live:0,view:0,other:{}};
         DAYS.forEach(function(d){DB.two.other[d.k]=[];});
-        saveDB();renderHome();
+        closeOvl('settingsOvl');saveDB();renderHome();
         setTimeout(twoFlip,350);            // land on the empty Week 2 so it is obvious where to build
       },'Two week program','Switch to two weeks');
     return;
@@ -11179,7 +11191,7 @@ function twoToggle(){
       // Saved either: still stored, and unreachable from anywhere in the app (v5.290).
       moving.forEach(function(id){if(DB.extra.indexOf(id)<0)DB.extra.push(id);});
       delete DB.two;
-      saveDB();renderHome();
+      closeOvl('settingsOvl');saveDB();renderHome();
     },'One week program','Switch to one week');
 }
 function wkDefault(id){var e=null;WEEK.forEach(function(x){if(x.wk===id)e=x;});return e;}
@@ -15026,7 +15038,10 @@ function updateProg(){
   var tm=estLabel(CUR,done,tot);
   var reA=DB.active[CUR];reA=(reA&&reA.re)?reA.re:null;
   if(reA)tm='';
-  document.getElementById('sSub').innerHTML=(reA?'Finished '+(reA.date===today()?'today':reDayName(reA.date))+' &middot; ':'')+'<b>'+done+'</b> of '+tot+(tot===1?' set':' sets')+
+  // One line before the first set and after it (v5.405). "1 of 19 sets, 55 min left" wrapped, so the
+  // first set pushed every card down and the next ring moved under the thumb. The ring beside it
+  // already says 1/19, so once the workout is running this line is the time left.
+  document.getElementById('sSub').innerHTML=(!reA&&done&&done<tot&&tm)?tm:(reA?'Finished '+(reA.date===today()?'today':reDayName(reA.date))+' &middot; ':'')+'<b>'+done+'</b> of '+tot+(tot===1?' set':' sets')+
     (tm?' &middot; '+tm:'');
   var C=106.8;
   document.getElementById('ringBar').setAttribute('stroke-dashoffset',C-C*pct);
@@ -16371,7 +16386,8 @@ function dsActions(id,dk){
   if(mine)h+=dsRow('bin','Delete','dsDelete(\''+id+'\')');
   return dsRows(h);
 }
-function dsDelete(id){closeOvl('dayOvl');mkDelete(id);}
+// The day sheet stays up behind the question, so Cancel lands back on it (v5.405).
+function dsDelete(id){mkDelete(id);}
 // Says so only when it really landed in Saved workouts: not when it was refused, and not when
 // it still sits on another day.
 function dsMoved(id){if(!onPlan(id)&&(DB.extra||[]).indexOf(id)>=0)mkNote('Moved to Saved workouts.','Moved');}
@@ -16654,6 +16670,7 @@ function mkDelete(id){
       if(DB.vOvr)delete DB.vOvr[id];
       saveDB();mergeCustom();
       try{closeMake();}catch(e){}            // deleted from inside the editor - do not leave it open
+      closeOvl('dayOvl');
       renderHome();
       undoOffer(nm+' deleted.',back);
     },'Delete this workout','Delete');
@@ -17127,7 +17144,7 @@ function mkSetsUI(r,i){
     var wIn=open?('mkSetLine('+i+','+k+',&#39;w&#39;,this.value)'):('mkSet('+i+',&#39;w&#39;,this.value)');
     var rIn=open?('mkSetLine('+i+','+k+',&#39;r&#39;,this.value)'):('mkSet('+i+',&#39;r&#39;,this.value)');
     var rest=RS[k]||'',editing=(r.restEdit===k+1);
-    h+='<div class="mk-ps-row">'+
+    h+='<div class="mk-ps-row'+(editing?' resting':'')+'">'+
        // The word, not a bare digit. There is a reps column an inch away, so a lone 3 at the
        // start of the line is a number among numbers - it has to say which kind it is.
        '<span class="mk-ps-n">'+(open?'Set '+(k+1):'All '+(r.n||1))+'</span>'+
@@ -17142,7 +17159,7 @@ function mkSetsUI(r,i){
        (u==='wr'?'':'<span class="mk-ps-u">'+unitTxt+'</span>')+
        // and this set's own rest, on the line it belongs to
        (editing
-         ? '<span class="mk-sr open">'+
+         ? '<span class="mk-sr open"><span class="mk-rl">Rest</span>'+
              '<input class="mk-num sm" type="number" inputmode="numeric" min="0" max="30" value="'+Math.floor(parseRest(rest)/60)+'" oninput="mkSetRest('+i+','+k+',&#39;m&#39;,this.value)">'+
              '<em>m</em>'+
              '<input class="mk-num sm" type="number" inputmode="numeric" min="0" max="59" value="'+(parseRest(rest)%60)+'" oninput="mkSetRest('+i+','+k+',&#39;s&#39;,this.value)">'+
@@ -21236,7 +21253,7 @@ function drawTwoRow(){
   e.innerHTML='<button class="preset sm'+(on?'':' on')+'" onclick="twoPick(false)">One week</button><button class="preset sm'+(on?' on':'')+'" onclick="twoPick(true)">Two weeks</button>';
 }
 // The switch still asks before it acts (twoToggle); the row just redraws once the answer lands.
-function twoPick(want){if(!!want===twoOn())return;closeOvl('settingsOvl');twoToggle();}
+function twoPick(want){if(!!want===twoOn())return;twoToggle();}   // Settings closes on the yes, so Cancel stays in it (v5.405)
 // The hints row says what it will DO, not what state it is in, because the state is only ever
 // one of two things and the button already implies it (v5.273).
 function drawHintRow(){
