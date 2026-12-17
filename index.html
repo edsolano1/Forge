@@ -8911,7 +8911,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.403';
+var APPV='v5.404';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -9746,33 +9746,37 @@ function rfAsk(p,start){
   document.getElementById('rfList').innerHTML=!many?'':all.map(function(q){
     return '<div class="bk-row"><span class="lvl-n">'+esc(q.name)+'</span><span class="bk-w"><s>'+fmtW(q.at)+'</s><i>'+(!!q.inv!==!!q.up?'▲':'▼')+'</i><b>'+fmtW(q.w)+'</b><small>'+wUnitName()+'</small></span></div>';
   }).join('');
-  // The set's own line, so the numbers say what the sentence says; a pyramid moves as a whole.
-  var a=fmtW(p.at),b=fmtW(p.w),at=a;
-  document.getElementById('rfName').textContent=p.name;
-  document.getElementById('rfWhy').textContent=p.inv?
-    'You used more help than '+at+' last time and again today.':
-    'You went lighter than '+at+' last time and again today.';
+  // Said as what was noticed, then the choice (v5.404, owner: asking to start where he started last
+  // time and then suggesting a lower weight does not add up. Say the pattern was noticed, then ask
+  // drop or stay). The buttons name both weights, so neither answer needs working out.
+  var a=fmtW(p.at),b=fmtW(p.w),u=' '+wUnitName(),why,go,keep;
+  var ups=all.filter(function(q){return q.up;}).length;
+  function did(w){return p.inv?'used '+fmtW(w)+u+' of help':'lifted '+fmtW(w)+u;}
+  if(many){
+    go=all.length===2?'both':'all '+all.length;
+    why=!ups?'We noticed you lifted less than planned on these last time. Drop to the new weights, or stay where you are?':
+      ups===all.length?'We noticed these are set well under what you lifted last time. Move up to the new weights, or stay where you are?':
+      'We noticed these don\u2019t match what you lifted last time. Change to the new weights, or stay where you are?';
+    go=(!ups&&!all.some(function(q){return q.inv;})?'Drop ':ups===all.length?'Move up ':'Change ')+go;
+    keep='Stay where I am';
+  }else if(p.up){
+    why='We noticed you '+did(p.lw)+' last time, but this is set to '+a+'. '+
+      (p.gap?'It has been '+Math.floor(p.gap/7)+' weeks, so start a little easier at '+b+', or stay at '+a+'?':'Move to '+b+', or stay at '+a+'?');
+    go='Move to '+b;keep='Stay at '+a;
+  }else{
+    why=(start?'We noticed you '+did(p.w)+' last time, not '+a+'. ':
+      p.inv?'We noticed you used more help than '+a+' last time and again today. ':'We noticed you went lighter than '+a+' last time and again today. ')+
+      (p.inv?'Change to ':'Drop to ')+b+', or stay at '+a+'?';
+    go=(p.inv?'Change to ':'Drop to ')+b;keep='Stay at '+a;
+  }
+  document.getElementById('rfName').textContent=many?all.length+' exercises':p.name;
+  document.getElementById('rfWhy').textContent=why;
   document.getElementById('rfFrom').textContent=a;
   document.getElementById('rfTo').textContent=b;
   document.getElementById('rfU').textContent=wUnitName();
-  document.getElementById('rfGoB').textContent=(p.inv?'Change to ':'Lower to ')+b;
-  document.getElementById('rfKeepB').textContent='Keep '+a;
-  if(start&&!many)document.getElementById('rfWhy').textContent=p.inv?
-    'You used '+b+' of help last time. Start there today?':
-    'You lifted '+b+' last time. Start there today?';
-  var ups=all.filter(function(q){return q.up;}).length;
+  document.getElementById('rfGoB').textContent=go;
+  document.getElementById('rfKeepB').textContent=keep;
   document.querySelector('#rfOvl .bk-note').hidden=ups===all.length;
-  if(p.up&&!many){
-    document.getElementById('rfWhy').textContent=(p.inv?'You used '+fmtW(p.lw)+' of help last time. ':'You lifted '+fmtW(p.lw)+' last time. ')+
-      (p.gap?'It has been '+Math.floor(p.gap/7)+' weeks, so start a little easier?':'Start there today?');
-    document.getElementById('rfGoB').textContent='Change to '+b;
-  }
-  if(many){
-    document.getElementById('rfName').textContent=all.length+' exercises';
-    document.getElementById('rfWhy').textContent=all.some(function(q){return q.gap;})?'Start near what you lifted last time?':'Start at what you lifted last time?';
-    document.getElementById('rfGoB').textContent=all.length===2?'Change both':'Change all '+all.length;
-    document.getElementById('rfKeepB').textContent='Keep my weights';
-  }
   document.getElementById('rfOvl').classList.add('on');
   rfPlay();
   return true;
@@ -14620,7 +14624,7 @@ function toggleSet(id,i,rest,unit){
     if(gr==='pr')e.pr=1;
     // Save and mark done FIRST. Nothing decorative may stand between a tapped set
     // and it being logged - a throw in the flare/sound path used to eat the whole set.
-    A.entries[id][i]=e;
+    A.entries[id][i]=e;LASTROW=id;
     var wL=document.getElementById('w-'+key);
     if(wL&&wL.type!=='hidden')inpOwn(wL,fmtW(e.w));
     inpOwn(rEl,e.r);
@@ -22464,15 +22468,97 @@ function nativeSound(secs){
 function nativeSoundCancel(){var ra=RA();if(ra)try{ra.cancel();}catch(e){}}
 // The rest, live in the shade. Android draws the countdown itself from the target time, so this
 // is posted once per rest rather than ticking - and re-posted only when you move the clock.
-// The line under the clock is the lift you are resting FROM, not the day it sits on. "Chest,
-// Triceps and Core" was the same words on every rest of the session and told you nothing you did
-// not already know; the exercise is the thing you have to remember when you pick the phone back
-// up. Falls back to the day for the quick timer, which belongs to no exercise.
+// It leads with what is COMING (v5.404, owner picked A): the exercise, then the numbers and the
+// set. It used to name the lift you had just finished, which is the one thing you already know.
+// The quick timer belongs to no exercise and just says it is resting.
 function nativeTimer(secs){
   var ra=RA();if(!ra)return;
-  var sub=restExName||((CUR&&W[CUR])?W[CUR].name.replace('Optional: ',''):'');
-  try{ra.showTimer({seconds:secs,title:TXT('restingTtl'),body:sub});}catch(e){}
+  var ttl=TXT('restingTtl'),sub='';
+  try{
+    var nx=restExName?wearNext():null;
+    if(nx&&nx.t){ttl=nx.name;sub=(nextFresh(nx)?'Next exercise':'Next set')+' \u00b7 '+wearTargetText(nx.t).replace('\u00d7',' \u00d7 ')+', set '+(nx.i+1)+' of '+nx.n;}
+  }catch(e){}
+  try{var p=ra.showTimer({seconds:secs,title:ttl,body:sub});if(p&&p.catch)p.catch(function(){});}catch(e){}
 }
+// Is the set that is coming a different lift from the one just logged? Decides what the watch's
+// rest screen makes big and which words the notification uses. LASTROW is the row last logged.
+var LASTROW=null;
+function nextFresh(nx){return LASTROW?nx.id!==LASTROW:nx.i===0;}
+// ---------- logging from the notification (v5.404, phone app 1.12, owner picked plus and minus) ----------
+// The page says what the next set is; the phone app draws it with plus, minus and LOG SET, and
+// keeps every press in a list of its own until the page takes it. So a press made while Android
+// has the app asleep, or closed, is still there the next time Forge opens. It lands through
+// wearDoLog, the same road a press on the watch takes. An older phone app has none of these calls:
+// the promise is refused and nothing else happens.
+var SHADE={last:'',bound:false,tries:0};
+function shadeThen(nx){
+  var bl=wearRows(),flat=[],at=-1;
+  function owed(m){return m.id!==nx.id&&m.tg.some(function(_,j){return !m.ent[j];});}
+  var mate=null;
+  bl.forEach(function(b){
+    var here=b.mem.some(function(m){return m.id===nx.id;});
+    b.mem.forEach(function(m){if(here&&b.ss&&!mate&&owed(m))mate=m;if(m.id===nx.id)at=flat.length;flat.push(m);});
+  });
+  var nxt=mate||flat.slice(at+1).filter(owed)[0]||flat.slice(0,Math.max(0,at)).filter(owed)[0];
+  return nxt?(nxt.rf.data.name||''):'';
+}
+function shadeState(){
+  var A=CUR&&DB.active[CUR];
+  if(!NOTIF_ON||!A||(A.re&&A.re.late)||loggedCount(CUR)===0)return {};
+  var nx=wearNext();if(!nx||nx.redo||!nx.t)return {};
+  var t=nx.t,wr=t.type==='wr'&&!nx.bw,w=dspW(wr?(t.w||0):0);
+  return {wk:CUR,id:nx.id,i:nx.i,n:nx.n,name:nx.name,then:shadeThen(nx),wr:wr,w:w,r:t.r||0,
+    unit:wUnitName(),runit:t.unit||'reps',step:UNIT_KG?2.5:(w>=40?5:2.5),rstep:t.unit==='sec'?5:1};
+}
+function shadePush(){
+  var ra=RA();if(!ra||SANDBOX)return;
+  var js=JSON.stringify(shadeState());if(js===SHADE.last)return;
+  SHADE.last=js;
+  try{var p=ra.panel({json:js});if(p&&p.catch)p.catch(function(){});}catch(e){}
+}
+function shadeTake(){
+  var ra=RA();if(!ra||SANDBOX)return;
+  try{
+    var p=ra.takeShade();if(!p||!p.then)return;
+    p.then(function(r){
+      var q=[];try{q=JSON.parse((r&&r.json)||'[]');}catch(e){}
+      if(!q.length)return;
+      q.forEach(function(x){try{shadeDo(x);}catch(e){}});
+      SHADE.last='';wearPush();
+    }).catch(function(){});
+  }catch(e){}
+}
+function shadeDo(x){
+  var old=Date.now()-(x.t||0);
+  if(x.a==='skip'){if(old<15000)wearSkipRest();return;}
+  if(x.a==='adj'){if(old<15000)adjustTimer(x.d||0);return;}
+  wearHome();
+  if(!CUR||CUR!==x.wk||!DB.active[CUR])return;
+  var had=(DB.active[CUR].entries[x.id]||[])[x.i];
+  if(x.a==='undo'){
+    if(!had)return;
+    if(!document.getElementById('sr-'+x.id+'-'+x.i))renderSession();
+    var c=document.querySelector('#sr-'+x.id+'-'+x.i+' .chk');if(c)c.click();
+    return;
+  }
+  if(x.a!=='log'||had)return;                  // already logged here: never written twice
+  var nx=wearNext();
+  WEARREDO=null;
+  if(!nx||nx.id!==x.id||nx.i!==x.i){WEARFOCUS=x.id;WEARSET=x.i;}
+  wearDoLog(x.id,x.i,x.wr?x.w:undefined,x.r);
+  // Pressed while the app was closed: that rest is long over, so none is started for it now.
+  if(old>60000)stopTimer();
+}
+function shadeBind(){
+  if(SHADE.bound)return;
+  var ra=RA();
+  if(!ra||!ra.addListener){if(SHADE.tries++<60)setTimeout(shadeBind,500);return;}
+  try{var p=ra.addListener('shade',shadeTake);if(p&&p.catch)p.catch(function(){});SHADE.bound=true;}catch(e){return;}
+  shadeTake();
+  try{wearPush();}catch(e){}
+}
+window.addEventListener('load',function(){setTimeout(shadeBind,600);});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){shadeBind();shadeTake();}});
 function nativeTimerHide(){var ra=RA();if(ra)try{ra.hideTimer();}catch(e){}}
 // ---------- the watch ----------
 // The wrist is a REMOTE CONTROL, never a second copy of the workout. It is told one thing -
@@ -22870,6 +22956,7 @@ function wearPush(detailId){
   var keep=CUR,run=null;
   try{run=wearRun();}catch(e){}
   if(run&&run!==CUR)CUR=run;
+  try{shadePush();}catch(e){}
   try{wearPushNow(detailId);}finally{CUR=keep;}
 }
 function wearPushNow(detailId){
@@ -22889,7 +22976,7 @@ function wearPushNow(detailId){
     // one to know whether the overview it is looking at is the live one, the other to log.
     st={open:true,wk:CUR,week:wearWeek(),saved:wearSaved(),id:nx.id,ex:nx.name,setIdx:nx.i,setsTotal:nx.n,
         target:wearTargetText(t),restEnd:wearRestEnd(),restLen:wearRestLen(),
-        editable:true,kind:(t.type==='wr'&&!nx.bw)?'wr':(t.unit==='sec'?'sec':'reps'),rstep:(t.unit==='sec'?5:1),runit:(t.unit==='sec'?'sec':'reps'),redo:!!nx.redo,
+        editable:true,kind:(t.type==='wr'&&!nx.bw)?'wr':(t.unit==='sec'?'sec':'reps'),rstep:(t.unit==='sec'?5:1),runit:(t.unit==='sec'?'sec':'reps'),redo:!!nx.redo,nf:nextFresh(nx),
         w:dspW(wLb),r:(t.r||0),unit:wUnitName(),
         // The smallest honest jump IN THE DISPLAY UNIT. Differencing plateNext against the
         // current weight looked cleverer and produced 4 kg - a number no gym owns - because
