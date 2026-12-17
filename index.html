@@ -8911,7 +8911,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.399';
+var APPV='v5.400';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -14375,11 +14375,11 @@ function edStep(dir){
 // walked out of notchW, the same step the plus and minus use, so a dumbbell lift only offers
 // dumbbells that exist and a kilogram lifter gets the kilogram lattice. LAST marks what was
 // lifted on this set last time and UP the planned level up, so how far you are moving shows.
-// Swiping UP raises the number (owner, v5.361: "as I scroll up the numbers increase"), and since
-// v5.383 the bigger numbers sit BELOW, so the wheel moves WITH the finger the way every scrolling
-// list does (owner, 11 Dec: with bigger numbers above, swiping up dragged the wheel the opposite
-// way). A swipe up pulls the next bigger number up into the window. Mouse wheel and arrow keys
-// still raise on up.
+// Bigger numbers sit ABOVE (v5.400, owner, 16 Dec: higher on the wheel should be a higher
+// number), and the wheel still moves WITH the finger, which he called perfect. Those two
+// together mean pulling DOWN brings the next bigger number into the window. v5.361 and v5.383
+// had a swipe up raise it; with bigger above, that would run the wheel against the finger.
+// Mouse wheel and arrow keys raise on up, which is where the bigger numbers are.
 // Whatever it lands on is written to the typed field and kept as exact pounds in edCtx.lb, so
 // DONE saves it the way the plus and minus always have. TYPE IT puts the keypad back.
 var EDD=null;
@@ -14442,7 +14442,7 @@ function edDrumOpen(curEl){
   function paint(){
     var base=Math.round(S.pos);
     POOL.forEach(function(d,k){
-      var i=base+k-6,a=(S.pos-i)*ANG;   // v5.383: bigger numbers BELOW, so the wheel follows the finger
+      var i=base+k-6,a=(i-S.pos)*ANG;   // v5.400: bigger numbers ABOVE; the drag below still follows the finger
       if(i<0||i>N||Math.abs(a)>76){d.style.opacity=0;return;}
       var v=vals[i];
       if(d.dataset.v!==String(v)){d.dataset.v=v;d.innerHTML=F(v)+'<small>'+unitTxt+'</small>'+tag(v);}
@@ -14478,7 +14478,7 @@ function edDrumOpen(curEl){
   function kick(){if(!S.raf)S.raf=requestAnimationFrame(loop);}
   stage.onpointerdown=function(e){initAudio();S.drag={p:e.clientY,hist:[]};S.vel=0;try{stage.setPointerCapture(e.pointerId);}catch(x){}kick();};
   stage.onpointermove=function(e){
-    if(!S.drag)return;var now=performance.now(),d=-(e.clientY-S.drag.p)/40;
+    if(!S.drag)return;var now=performance.now(),d=(e.clientY-S.drag.p)/40;
     S.pos+=d;clamp();S.drag.hist.push({d:d,t:now});S.drag.hist=S.drag.hist.filter(function(h){return now-h.t<90;});S.drag.p=e.clientY;kick();
   };
   function end(){
