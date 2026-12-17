@@ -8911,7 +8911,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.401';
+var APPV='v5.402';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -9585,7 +9585,7 @@ function backAsk(wk){
 function backEnd(mark){
   var plan=BKPLAN||[],wk=BKWK;
   // A target far too light was not on that sheet, so it still gets its question (v5.401).
-  setTimeout(function(){try{rfStart(wk);}catch(e){}},600);
+  setTimeout(function(){try{if(!rfStart(wk))lvlStart(wk,plan);}catch(e){}},600);
   DB.backDone=DB.backDone||{};
   plan.forEach(function(p){DB.backDone[wk+'|'+p.sk]=mark+p.last;});
   BKPLAN=null;
@@ -9818,6 +9818,8 @@ function rfSkip(e){
   if(!document.getElementById('rfAskBox').classList.contains('show'))rfShow();
 }
 function rfEnd(){
+  var pl=RFPLAN||[];
+  if(pl.length)setTimeout(function(){try{lvlStart(pl[0].wk,pl);}catch(e){}},600);
   RFPLAN=null;
   saveDB();closeOvl('rfOvl');renderHome();
   if(sessionOpen())renderSession();
@@ -10353,9 +10355,25 @@ function lvlHidden(wk){try{return levelPlan(wk,true).length>levelPlan(wk).length
 // LVLAUTO is true when the finish screen opened it by itself, the only time Don't ask again shows.
 var LVLPLAN=null,LVLMODE='',LVLAUTO=false,LVLNOASK=false,LVLT=[],LVLFX=null;
 var LVARROW='<svg viewBox="0 0 24 24"><path d="M12 19V6M6 11l6-6 6 6"/></svg>';
-function openLevel(wk,showAll,auto){
-  LVLWK=wk;LVLALL=!!showAll;LVLAUTO=!!auto;LVLNOASK=!!DB.lvlNoAuto;
-  LVLPLAN=levelPlan(wk,LVLALL);
+// Level ups still waiting are asked about before the first set (v5.402, owner: he skipped one at the
+// finish, trained the same workout at the old weight, and only saw it again at the end). Last in
+// line after Ease in and Reforge, and never about a lift one of those just asked about. Once a day
+// for a workout, so leaving and coming back does not repeat it. A Not yet is an answer and stays
+// quiet until the lift is logged again; the Settings switch that stops the finish sheet stops this.
+var LVLST=false;
+function lvlStart(wk,not){
+  var A=DB.active[wk];
+  if(SANDBOX||DB.lvlNoAuto||CUR!==wk||!sessionOpen()||!A||(A.re&&A.re.late)||Object.keys(A.entries||{}).length)return false;
+  if(A.lvAsk===today()||document.querySelector('.ovl.on'))return false;
+  var skip={};(not||[]).forEach(function(p){skip[p.slot]=1;});
+  if(!levelPlan(wk).some(function(p){return !skip[p.slot];}))return false;
+  A.lvAsk=today();saveDB();
+  openLevel(wk,false,false,skip);
+  return true;
+}
+function openLevel(wk,showAll,auto,skip){
+  LVLWK=wk;LVLALL=!!showAll;LVLAUTO=!!auto;LVLNOASK=!!DB.lvlNoAuto;LVLST=!!skip;
+  LVLPLAN=levelPlan(wk,LVLALL).filter(function(p){return !skip||!skip[p.slot];});
   var plan=LVLPLAN,W1=W[wk];
   plan.forEach(function(p){p.done=false;p.pick='';p.nums=lvlNums(p);});
   document.getElementById('lvlTitle').textContent=plan.length?
@@ -10520,7 +10538,7 @@ function lvlFoot(){
   if(LVLMODE==='land'){foot.innerHTML='';return;}
   if(!plan.length)h='<button type="button" class="lu-go" onclick="closeOvl(\'lvlOvl\')">OK</button>';
   else if(open)h='<button type="button" class="lu-go" onclick="lvlAllUp()">'+(open===1&&plan.length>1?'Level up the last one':open<plan.length?'Level up the other '+open:'Level up all')+'</button>'+
-                 '<button type="button" class="lu-later" onclick="lvlRemind()">Remind me later</button>';
+                 '<button type="button" class="lu-later" onclick="lvlRemind()">'+(LVLST?'Not today':'Remind me later')+'</button>';
   else h='<button type="button" class="lu-go" onclick="applyLevel()">Done</button>';
   foot.innerHTML=h;
 }
@@ -13803,7 +13821,7 @@ function openWNow(wk,dk){
   syncPumpBtn();
   // Back after a break: asked once the screen has settled, and only before the first set.
   // Then Reforge (v5.399), for lifts that came up well short last time. One question, never both.
-  setTimeout(function(){try{if(!backAsk(wk))rfStart(wk);}catch(e){}},650);
+  setTimeout(function(){try{if(!backAsk(wk)&&!rfStart(wk))lvlStart(wk);}catch(e){}},650);
 }
 function rowFor(swaps,row,wk){
   var base=typeof row==='string'?row:row[0];
