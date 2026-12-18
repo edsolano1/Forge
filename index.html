@@ -3409,6 +3409,17 @@ body.forge .ez-t{letter-spacing:.01em;text-transform:none;font-size:20px;}   /* 
 .pyro .py-fk{transform-origin:50% 100%;animation:pySway 1.3s ease-in-out infinite;}
 .pyro .py-fk.b{animation-duration:.9s;animation-direction:reverse;}
 .pyro .py-ey{transform-origin:50% 50%;animation:pyBlink 4.2s infinite;}
+.pyro .py-h{transform-box:fill-box;transform-origin:50% 50%;animation:pyHand 2.1s ease-in-out infinite;}
+.pyro .py-hr{animation-delay:-1.05s;}
+@keyframes pyHand{0%,100%{transform:translateY(0) rotate(-6deg);}50%{transform:translateY(-4px) rotate(6deg);}}
+/* pointing: on a tip, the hand nearest the lit thing reaches for it and pokes */
+#hintFly:not(.pl) .pyro .py-hr{animation:pyPoint 1.1s ease-in-out infinite;}
+#hintFly.pl .pyro .py-hl{animation:pyPointL 1.1s ease-in-out infinite;}
+@keyframes pyPointL{0%,100%{transform:translate(-6px,10px) rotate(-125deg) scale(1.15);}50%{transform:translate(-13px,16px) rotate(-125deg) scale(1.15);}}
+html.mo-calm #hintFly:not(.pl) .pyro .py-hr,html.mo-off #hintFly:not(.pl) .pyro .py-hr{animation:none;transform:translate(9px,13px) rotate(125deg) scale(1.15);}
+html.mo-calm #hintFly.pl .pyro .py-hl,html.mo-off #hintFly.pl .pyro .py-hl{animation:none;transform:translate(-9px,13px) rotate(-125deg) scale(1.15);}
+@keyframes pyPoint{0%,100%{transform:translate(6px,10px) rotate(125deg) scale(1.15);}50%{transform:translate(13px,16px) rotate(125deg) scale(1.15);}}
+html.mo-calm .pyro .py-h{animation:none;}
 @keyframes pyBob{50%{transform:translateY(-2.5px);}}
 @keyframes pySway{0%,100%{transform:scale(1) skewX(0);}35%{transform:scale(.97,1.04) skewX(-3deg);}70%{transform:scale(1.02,.98) skewX(2.5deg);}}
 @keyframes pyBlink{0%,93%,100%{transform:scaleY(1);}96%{transform:scaleY(.1);}}
@@ -9094,7 +9105,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.411';
+var APPV='v5.412';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -14213,6 +14224,8 @@ function hintFly(r){
     f.classList.add('on');e.classList.add('fly');void f.offsetWidth;f.style.transition='';
   }
   f.style.transform='translate('+x+'px,'+y+'px)';
+  // the hand on the side of the lit thing does the pointing
+  f.classList.toggle('pl',(r.left+r.width/2)<(x+22));
 }
 function hintFlyOff(){
   var f=document.getElementById('hintFly'),e=document.getElementById('hintBar');
@@ -25834,12 +25847,14 @@ var PYRO_SMILE='<path d="M45.5 79.5Q50 83 54.5 79.5" fill="none" stroke="#1a0b04
 var PYRO_OPEN='<ellipse cx="50" cy="80" rx="2.6" ry="3.2" fill="#1a0b04"/><ellipse cx="50" cy="81.5" rx="1.5" ry="1.2" fill="#e8607a"/>';
 function pyroSvg(){
   function lay(by,sc,c,cls){return '<g transform="translate(50 '+by+') scale('+sc+') translate(-50 '+(-by)+')"><g class="py-fk'+cls+'"><path d="'+PYRO_W+'" fill="'+c+'"/></g></g>';}
+  function hand(x,y,c){var d='M0 -11C3 -6 8 -3 8 3C8 8 4 10 0 10C-4 10 -8 8 -8 3C-8 0 -5 -2 -4 -6C-2 -4 -1 -6 0 -11Z';
+    return '<g transform="translate('+x+' '+y+')"><g class="py-h py-h'+c+'"><path d="'+d+'" fill="none" stroke="#fff6e6" stroke-width="6.5" stroke-linejoin="round"/><path d="'+d+'" fill="#f0761c" stroke="#1a0b04" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="0" cy="4" rx="3.2" ry="3.6" fill="#ffc94d"/></g></g>';}
   function eye(x){return '<circle cx="'+x+'" cy="71" r="3.4" fill="#1a0b04"/><circle cx="'+(x+1.1)+'" cy="69.8" r="1.15" fill="#fff6e6"/>';}
   return '<svg class="pyro" viewBox="0 0 100 104" aria-hidden="true"><g class="py-all">'+
     '<path d="'+PYRO_W+'" fill="none" stroke="#fff6e6" stroke-width="8" stroke-linejoin="round"/>'+
     '<path d="'+PYRO_W+'" fill="#d8421c" stroke="#1a0b04" stroke-width="3.2" stroke-linejoin="round"/>'+
     lay(90,.72,'#f0761c','')+lay(88,.44,'#ffc94d',' b')+
-    '<g class="py-ey">'+eye(42)+eye(58)+'</g><g class="py-mo">'+PYRO_SMILE+'</g></g></svg>';
+    '<g class="py-ey">'+eye(42)+eye(58)+'</g><g class="py-mo">'+PYRO_SMILE+'</g></g>'+hand(7,70,'l')+hand(93,70,'r')+'</svg>';
 }
 function pyroRow(tip){
   if(!tip)return '';
