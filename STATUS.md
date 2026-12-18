@@ -166,6 +166,8 @@ questions (splash overlap, rest chips wrapping in the builder) that only the pho
 
 ## What's still left to do
 
+**Mascot and release (owner, 18 Dec):** the order is mascot first, then the last finishing touches for the Play Store release. The mascot is down to a final four (Kindle, Cinder, Mote, Char) on the "Forge mascot ideas" mockup page; the owner picks one there. **Backlog, not to be built yet:** the avatar extras the owner liked: a flame that grows with the streak, smith ranks shown as a ring (iron, bronze, silver, gold), and earned gear from milestones.
+
 In order of when we plan to touch it:
 
 1. **Tutorial rewrite** — *parked until the very end, on purpose.* The tour's script must teach the app as it now is: per-day completion, superset rest pacing, the Units setting, the one-editor flow. Writing it earlier would have meant rewriting it after every change above. *(Started v4.159: the sample week itself was rebuilt light — three workouts instead of a filled board, one of them cardio, and the demo lift is now a dumbbell bench at 20 lb raised to 25, so the example excludes nobody. The script pass is still to come.)*
