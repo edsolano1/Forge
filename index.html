@@ -3039,6 +3039,16 @@ html.mo-off #hintSpot::after{animation:none;}
 #hintBar{border-color:var(--gold);font-size:15px;flex-wrap:wrap;justify-content:flex-end;padding:13px 13px 12px 15px;}
 #hintBar .hint-w{flex:1 0 100%;min-width:0;}
 #hintBar .hint-tip{display:block;font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--gold);margin-bottom:3px;}
+/* Pyro is the one who gives the tips (v5.409): he stands at the left of the bar, the words beside him. */
+#hintBar .hint-w{display:flex;align-items:center;gap:10px;}
+#hintBar .hint-py{flex:0 0 42px;}
+#hintBar .hint-py .pyro{display:block;width:42px;height:44px;overflow:visible;}
+#hintBar .hint-wt{flex:1;min-width:0;}
+/* and he reads out the finish: one line under the crest once the film is over */
+#exportOvl .fin-py{width:min(100%,340px);margin:6px auto 0;opacity:0;transition:opacity .35s;}
+#exportOvl .fin-py.on{opacity:1;}
+#exportOvl .fin-py[hidden]{display:none;}
+html.mo-off #exportOvl .fin-py{transition:none;}
 #hintBar .hint-ok{background:var(--gold);border-color:var(--gold);color:#1a0d05;font-weight:500;}
 #sbxBar{display:none;position:fixed;left:0;right:0;top:0;z-index:215;
   align-items:center;gap:9px;padding:calc(7px + env(safe-area-inset-top,0px)) 14px 7px;
@@ -3947,7 +3957,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
      the whole difference between this and the tour it replaces. -->
 <div id="hintSpot"></div>
 <div id="hintBar">
-  <span class="hint-w"><i class="hint-tip">TIP</i><span id="hintTxt"></span></span>
+  <span class="hint-w"><span class="hint-py" id="hintPy"></span><span class="hint-wt"><i class="hint-tip">PYRO</i><span id="hintTxt"></span></span></span>
   <button class="hint-no" id="hintNo" onclick="hintsStop()" hidden>No hints</button>
   <button class="hint-ok" onclick="hintGot()">Got it</button>
 </div>
@@ -4048,6 +4058,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
   <div class="fin-stage" id="finStage" hidden onclick="finESkip()"><svg id="finSvg" viewBox="0 0 300 420" aria-hidden="true"></svg><canvas id="finFx"></canvas>
     <button type="button" class="fq-pill" id="finPR" hidden onclick="event.stopPropagation();finRecOpen()"></button>
     <button type="button" class="fq-pill" id="finPL" hidden onclick="event.stopPropagation();finRaise()"></button></div>
+  <div class="fin-py" id="finPy" hidden></div>
   <div class="sheet fin">
     <div class="fin-plate">
       <div class="fin-seal"><svg id="finMark" viewBox="0 0 100 100"></svg></div>
@@ -9052,7 +9063,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.408';
+var APPV='v5.409';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -14215,6 +14226,7 @@ function showHint(k,scr){
   // the board three times used to retire a hint inside a minute
   if(!HINTONCE[k]){HINTONCE[k]=1;hintSaw(k);}
   document.getElementById('hintTxt').textContent=HINTS[k];
+  var hp=document.getElementById('hintPy');if(hp&&!hp.firstChild)hp.innerHTML=pyroSvg();
   var no=document.getElementById('hintNo');if(no)no.hidden=(k!=='log');
   e.classList.add('on');
   if(HINTIV)clearInterval(HINTIV);
@@ -18104,6 +18116,21 @@ function finLvlDraw(){
   else if(FINLV0){pl.hidden=false;pl.classList.add('dn');pl.innerHTML=BICEP+'<span>Level ups done</span>';}
   else pl.hidden=true;
 }
+// Pyro reads out the finish (v5.409): what got done, any records, and what is ready to go up. He
+// waits for the film to end, so he never talks over it.
+var PYFIN_T=0;
+function pyroFin(s,name){
+  var e=document.getElementById('finPy');if(!e)return;
+  var n=0,pr=(s&&s.prs)||0;try{n=FINWK?levelPlan(FINWK).length:0;}catch(x){}
+  var t=(name?name+' is done. ':'Workout done. ');
+  if(pr)t+=(pr===1?'One new record. ':pr+' new records. ');
+  if(n)t+=(n===1?'One lift is':n+' lifts are')+' ready to go up. Tap the pill to raise '+(n===1?'it.':'them.');
+  else if(!pr)t+='Every set counted. Good work.';
+  e.classList.remove('on');e.innerHTML=pyroRow(t.trim());e.hidden=false;
+  var wait=0;try{wait=finELeft()||0;}catch(x){}
+  clearTimeout(PYFIN_T);
+  PYFIN_T=setTimeout(function(){e.classList.add('on');pyroSpeak(e);},wait+250);
+}
 // The level up sheet opens over the finish screen and the finish stays under it (v5.386).
 function finRaise(){if(FINWK)openLevel(FINWK);}
 function finRecOpen(){var o=document.getElementById('finRecOvl');if(o)o.classList.add('on');}
@@ -18194,7 +18221,8 @@ function finishNow(){
   try{wearPush();}catch(e){}   // the wrist finds out the day is done
   // The finish film is the quench now (v5.386), so Forge does not quench the anvil first and then
   // the crest. The level up no longer opens by itself: it is the button on the crest.
-  var show=function(){document.getElementById('exportOvl').classList.add('on');try{finEPlay();}catch(e){}};
+  var pyName=(W[wk]||{}).name||'';
+  var show=function(){document.getElementById('exportOvl').classList.add('on');try{finEPlay();}catch(e){}try{pyroFin(sum,pyName);}catch(e){}};
   if(finEOn()&&!finEStill())show();else sessionSeal(show);
 }
 // Forge's finish. The piece comes out white-hot, then goes under: the colour walks
