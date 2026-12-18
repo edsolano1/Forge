@@ -3044,6 +3044,19 @@ html.mo-off #hintSpot::after{animation:none;}
 #hintBar .hint-py{flex:0 0 42px;}
 #hintBar .hint-py .pyro{display:block;width:42px;height:44px;overflow:visible;}
 #hintBar .hint-wt{flex:1;min-width:0;}
+/* He floats (v5.410, owner: "make him float around during the tutorial to add attention to the notes").
+   While a tip has something lit, Pyro leaves the bar and drifts over to perch on the lit thing, so
+   the eye follows him there. hintAim moves him; the glide is this transition. Nothing lit, he is
+   back in the bar. He never takes a touch. */
+#hintFly{display:none;position:fixed;left:0;top:0;z-index:141;width:44px;height:46px;pointer-events:none;
+  transition:transform .7s cubic-bezier(.3,.9,.3,1);will-change:transform;}
+#hintFly.on{display:block;}
+#hintFly .pyro{display:block;width:44px;height:46px;overflow:visible;animation:pyFloat 2.2s ease-in-out infinite;}
+@keyframes pyFloat{0%,100%{transform:translateY(0) rotate(-4deg);}50%{transform:translateY(-6px) rotate(4deg);}}
+#hintBar.fly .hint-py{visibility:hidden;}
+html.mo-off #hintFly{transition:none;}
+html.mo-off #hintFly .pyro,html.mo-calm #hintFly .pyro{animation:none;}
+@media (prefers-reduced-motion:reduce){#hintFly{transition:none;}#hintFly .pyro{animation:none;}}
 /* and he reads out the finish: one line under the crest once the film is over */
 #exportOvl .fin-py{width:min(100%,340px);margin:6px auto 0;opacity:0;transition:opacity .35s;}
 #exportOvl .fin-py.on{opacity:1;}
@@ -3956,6 +3969,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
      It is not a sheet and it does not block: you can ignore it entirely and carry on, which is
      the whole difference between this and the tour it replaces. -->
 <div id="hintSpot"></div>
+<div id="hintFly" aria-hidden="true"></div>
 <div id="hintBar">
   <span class="hint-w"><span class="hint-py" id="hintPy"></span><span class="hint-wt"><i class="hint-tip">PYRO</i><span id="hintTxt"></span></span></span>
   <button class="hint-no" id="hintNo" onclick="hintsStop()" hidden>No hints</button>
@@ -9063,7 +9077,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.409';
+var APPV='v5.410';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -14133,6 +14147,7 @@ function hintSpotOff(){
   var sp=document.getElementById('hintSpot'),e=document.getElementById('hintBar');
   if(sp)sp.classList.remove('on','dark');
   if(e){e.style.top='';e.style.bottom='';e.classList.remove('away');}
+  try{hintFlyOff();}catch(x){}
 }
 // The dark goes and does not come back for this showing (v5.318). What is left is the ring.
 function hintRelax(){
@@ -14153,7 +14168,7 @@ function hintAim(){
   e.style.top='';e.style.bottom='';
   if(!r||!r.width||!r.height||r.top<40||r.bottom>vh-40||document.querySelector('.ovl.on')){
     // out of view, or under a sheet: the ring simply is not drawn, and the dark is spent
-    sp.classList.remove('on');hintRelax();
+    sp.classList.remove('on');hintRelax();hintFlyOff();
     e.classList.toggle('away',!!(t&&r&&r.width));   // its subject is off screen: the tip steps aside too
     return;
   }
@@ -14163,6 +14178,25 @@ function hintAim(){
   sp.style.width=(r.width+pad*2)+'px';sp.style.height=(r.height+pad*2)+'px';
   sp.style.borderRadius=HINTNOW==='exhold'?'10px':HINTNOW==='grip'?'9px':'999px';
   sp.classList.add('on');sp.classList.toggle('dark',HINTDARK);
+  hintFly(r);
+}
+// Pyro's flight. He starts where he stands in the bar and glides to the top left corner of the lit
+// thing, kept inside the screen. Called on every aim, so he follows a scroll like the ring does.
+function hintFly(r){
+  var f=document.getElementById('hintFly'),e=document.getElementById('hintBar'),hp=document.getElementById('hintPy');
+  if(!f||!e||!hp)return;
+  var x=Math.max(4,Math.min(window.innerWidth-48,r.left-30)),y=Math.max(4,r.top-38);
+  if(!f.classList.contains('on')){
+    if(!f.firstChild)f.innerHTML=pyroSvg();
+    var b=hp.getBoundingClientRect();
+    f.style.transition='none';f.style.transform='translate('+b.left+'px,'+b.top+'px)';
+    f.classList.add('on');e.classList.add('fly');void f.offsetWidth;f.style.transition='';
+  }
+  f.style.transform='translate('+x+'px,'+y+'px)';
+}
+function hintFlyOff(){
+  var f=document.getElementById('hintFly'),e=document.getElementById('hintBar');
+  if(f)f.classList.remove('on');if(e)e.classList.remove('fly');
 }
 // The ring keeps up with a scroll instead of trailing it: the 150ms tick is only the backstop
 // for a card that folds or opens under it.
