@@ -166,7 +166,7 @@ questions (splash overlap, rest chips wrapping in the builder) that only the pho
 
 ## What's still left to do
 
-**Mascot and release (owner, 18 Dec):** the order is mascot first, then the last finishing touches for the Play Store release. The mascot is down to a final four (Kindle, Cinder, Mote, Char) on the "Forge mascot ideas" mockup page; the owner picks one there. **Backlog, not to be built yet:** the avatar extras the owner liked: a flame that grows with the streak, smith ranks shown as a ring (iron, bronze, silver, gold), and earned gear from milestones.
+**Mascot and release (owner, 18 Dec):** the order is mascot first, then the last finishing touches for the Play Store release. The mascot is chosen: a plain three layer flame with a face and no arms, named Pyro (owner, 18 Dec). The owner still has to pick how he greets new users (intro A, B or C) on the "Pyro, the Forge mascot" mockup page. **Backlog, not to be built yet:** the avatar extras the owner liked: a flame that grows with the streak, smith ranks shown as a ring (iron, bronze, silver, gold), and earned gear from milestones.
 
 In order of when we plan to touch it:
 
