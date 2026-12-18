@@ -3356,6 +3356,26 @@ html.light .sp-mark .cut,body.light .sp-mark .cut{fill:#e9eef5;}
 .ez-t{font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--txt);margin:14px 2px 4px;}
 body.forge .ez-t{letter-spacing:.01em;text-transform:none;font-size:20px;}   /* v5.178: the question reads as written */
 .ez-s{font-size:13px;color:var(--txt2);margin:0 2px 18px;line-height:1.5;}
+/* ===== PYRO (v5.408) ===== the mascot: a small three layer flame who rides along on setup with one
+   short tip per screen (owner picked intro B, 18 Dec). Sticker look: dark outline, cream keyline,
+   flat color. He bobs, his inner flames sway and he blinks; Low motion keeps him still but lets him
+   blink, Off keeps nothing. The setup cards themselves are untouched: he is one row above them. */
+.pyro-row{display:flex;align-items:flex-end;gap:8px;margin:0 2px 14px;text-align:left;width:100%;}
+.pyro-row .pyro{flex:0 0 46px;width:46px;height:48px;overflow:visible;}
+.pyro-say{flex:1;min-width:0;border:1px solid var(--line);border-radius:14px 14px 14px 4px;background:var(--surface);
+  padding:8px 12px;font-size:13px;line-height:1.45;color:var(--txt);}
+.pyro-say .py-rest{visibility:hidden;}
+.pyro .py-all,.pyro .py-fk,.pyro .py-ey{transform-box:fill-box;}
+.pyro .py-all{transform-origin:50% 100%;animation:pyBob 2.6s ease-in-out infinite;}
+.pyro .py-fk{transform-origin:50% 100%;animation:pySway 1.3s ease-in-out infinite;}
+.pyro .py-fk.b{animation-duration:.9s;animation-direction:reverse;}
+.pyro .py-ey{transform-origin:50% 50%;animation:pyBlink 4.2s infinite;}
+@keyframes pyBob{50%{transform:translateY(-2.5px);}}
+@keyframes pySway{0%,100%{transform:scale(1) skewX(0);}35%{transform:scale(.97,1.04) skewX(-3deg);}70%{transform:scale(1.02,.98) skewX(2.5deg);}}
+@keyframes pyBlink{0%,93%,100%{transform:scaleY(1);}96%{transform:scaleY(.1);}}
+html.mo-calm .pyro .py-all,html.mo-calm .pyro .py-fk{animation:none;}
+html.mo-off .pyro *{animation:none;}
+@media (prefers-reduced-motion:reduce){.pyro *{animation:none;}}
 .ez-card{display:flex;align-items:center;gap:15px;width:100%;text-align:left;cursor:pointer;
   background:var(--surface);border:1px solid var(--line);border-radius:14px;
   padding:15px 16px;margin-bottom:8px;transition:border-color .15s,transform .12s;color:var(--txt);}
@@ -9032,7 +9052,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.407';
+var APPV='v5.408';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -25686,6 +25706,7 @@ function wcAsk(){
   // and the ritual behind it read as one thing. The hammer over the anvil is the wizard's own
   // 6-months-to-2-years picture, reused on purpose: it is the moment the forging starts.
   wcStage('Where do you want to start?',
+    pyroRow('I’m Pyro. I keep the fire going while you train. Where do we start?')+
     '<button class="ez-card" style="--i:0" onclick="wcPick(0)"><span class="ez-art">'+WZ.wc[0]+'</span><span><b>I know what I\'m building</b>'+
     '<small>Start with an empty week</small></span></button>'+
     '<button class="ez-card" style="--i:1" onclick="wcPick(1)"><span class="ez-art">'+WZ.xp1[2]+'</span><span><b>Build one for me</b>'+
@@ -25695,6 +25716,7 @@ function wcAsk(){
     // everything. Owner picked the card (A) over a quiet button underneath.
     '<button class="ez-card" style="--i:2" onclick="wcPick(2)"><span class="ez-art">'+WZ.wc[1]+'</span><span><b>I have a backup</b>'+
     '<small>Bring your history back from a Forge file</small></span></button>');
+  pyroSpeak(document.getElementById('wcPicks'));
 }
 // 0 = their own week, 1 = one laid out for them. Both land on the same screen afterwards, and
 // both hand over to the tour offer - whichever they picked, this is still a first launch.
@@ -25719,6 +25741,49 @@ function ownChosen(){try{localStorage.setItem(OWNKEY,'1');}catch(e){}}
 // Three questions, each a single screen of drawn choices, then a generated week. The
 // answers never leave this object; what leaves is ordinary DB.custom workouts placed on
 // ordinary days, indistinguishable from hand-built ones to everything downstream.
+// ---------- Pyro, the mascot (v5.408) ----------
+// One drawing, three flat layers of the same flame scaled toward its foot, and a face. pyroRow is
+// the row he lives in: himself and a speech bubble. pyroSpeak types the bubble's words out with a
+// small blip every few letters while his mouth moves. The whole line is in the bubble from the
+// start, the part not yet said hidden, so the screen never shifts as he talks. Motion Off says
+// the line at once and stays quiet.
+var PYRO_W='M50 92C32 92 20 82 20 68C20 60 23 55 17 45C25 47 29 52 31 58C30 44 36 36 44 28C48 22 48 14 45 5C56 12 62 22 62 34C62 40 61 44 64 48C67 44 68 40 67 33C76 42 80 54 80 68C80 82 68 92 50 92Z';
+var PYRO_SMILE='<path d="M45.5 79.5Q50 83 54.5 79.5" fill="none" stroke="#1a0b04" stroke-width="1.9" stroke-linecap="round"/>';
+var PYRO_OPEN='<ellipse cx="50" cy="80" rx="2.6" ry="3.2" fill="#1a0b04"/><ellipse cx="50" cy="81.5" rx="1.5" ry="1.2" fill="#e8607a"/>';
+function pyroSvg(){
+  function lay(by,sc,c,cls){return '<g transform="translate(50 '+by+') scale('+sc+') translate(-50 '+(-by)+')"><g class="py-fk'+cls+'"><path d="'+PYRO_W+'" fill="'+c+'"/></g></g>';}
+  function eye(x){return '<circle cx="'+x+'" cy="71" r="3.4" fill="#1a0b04"/><circle cx="'+(x+1.1)+'" cy="69.8" r="1.15" fill="#fff6e6"/>';}
+  return '<svg class="pyro" viewBox="0 0 100 104" aria-hidden="true"><g class="py-all">'+
+    '<path d="'+PYRO_W+'" fill="none" stroke="#fff6e6" stroke-width="8" stroke-linejoin="round"/>'+
+    '<path d="'+PYRO_W+'" fill="#d8421c" stroke="#1a0b04" stroke-width="3.2" stroke-linejoin="round"/>'+
+    lay(90,.72,'#f0761c','')+lay(88,.44,'#ffc94d',' b')+
+    '<g class="py-ey">'+eye(42)+eye(58)+'</g><g class="py-mo">'+PYRO_SMILE+'</g></g></svg>';
+}
+function pyroRow(tip){
+  if(!tip)return '';
+  return '<div class="pyro-row">'+pyroSvg()+'<div class="pyro-say" data-tip="'+esc(tip)+'" aria-label="Pyro says: '+esc(tip)+'"><span class="py-said"></span><span class="py-rest"></span></div></div>';
+}
+var PYRO_T=0;
+function sfxPyro(){sfx(function(t){
+  var o=actx.createOscillator(),g=actx.createGain();
+  o.type='square';o.frequency.value=520+Math.random()*260;
+  g.gain.setValueAtTime(0.022,t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.06);
+  o.connect(g);g.connect(BUS||mbus);o.start(t);o.stop(t+0.07);
+});}
+function pyroSpeak(root){
+  clearInterval(PYRO_T);
+  var say=root&&root.querySelector('.pyro-say');if(!say)return;
+  var tip=say.getAttribute('data-tip')||'',a=say.querySelector('.py-said'),b=say.querySelector('.py-rest'),mo=root.querySelector('.py-mo');
+  if(MOTION==='off'){a.textContent=tip;b.textContent='';return;}
+  var i=0,open=false;
+  a.textContent='';b.textContent=tip;
+  PYRO_T=setInterval(function(){
+    if(!say.isConnected){clearInterval(PYRO_T);return;}
+    i++;a.textContent=tip.slice(0,i);b.textContent=tip.slice(i);
+    if(i%3===0&&tip.charAt(i-1)!==' '){try{sfxPyro();}catch(e){}open=!open;if(mo)mo.innerHTML=open?PYRO_OPEN:PYRO_SMILE;}
+    if(i>=tip.length){clearInterval(PYRO_T);if(mo)mo.innerHTML=PYRO_SMILE;}
+  },30);
+}
 var EZ={step:0,level:null,days:null,goal:null,kit:null};
 // The art: raw ore, a worked ingot, a finished blade - how far along the metal is, which
 // is what "beginner / intermediate / advanced" actually means in this world.
@@ -25869,6 +25934,7 @@ function ezDays(){
 // working weights are, and what alternating weeks means. An empty s draws nothing.
 var EZ_STEPS=[
   {t:'Have you followed a training plan before?',s:'',
+   p:'No wrong answers here. I just need to know where you’re starting from.',
    k:'xp1',opts:function(){return [
     // Three choices (v5.312, owner): past six months the other two questions say more about a
     // lifter than whether it has been eighteen months or three years. The score now tops out at
@@ -25879,25 +25945,30 @@ var EZ_STEPS=[
     [1,'Less than 6 months','Started one, life happened',WZ.xp1[2]],
     [2,'More than 6 months','Programs are how I train',WZ.xp1[3]]];}},
   {t:'Do you know the weights you normally use?',s:'Roughly what you use on your main exercises, without checking anywhere.',
+   p:'A rough guess is fine. I’ll start you light and we go up from there.',
    k:'xp2',opts:function(){return [
     [0,'No, I don’t track','The weights and I are strangers',WZ.xp2[0]],
     [1,'For a couple of lifts','The big ones, roughly',WZ.xp2[1]],
     [2,'Yes, for most','Burned into memory',WZ.xp2[2]]];}},
   {t:'The last three months, honestly?',s:'',
+   p:'Be honest with me. A slow start is still a start.',
    k:'xp3',opts:function(){return [
     [0,'Not training right now','Starting fresh, or coming back',WZ.xp3[0]],
     [1,'On and off','Some weeks yes, some weeks no',WZ.xp3[1]],
     [2,'Twice a week or more','Nearly every week, showing up',WZ.xp3[2]]];}},
   {t:'How many days a week?',s:'',
+   p:'Pick what you can keep up on a bad week, not on your best one.',
    k:'days',opts:function(){return ezDays().map(function(d){return [d[0],d[1],d[2],d[3]];});}},
   // Still a constraint, not a preference: how the person's weeks RUN. Most repeat; the classic
   // beginner barbell programs alternate two workouts across three days, A B A then B A B,
   // which one board cannot say (v5.114).
   {t:'One week, or two that alternate?',s:'Most plans repeat the same week. Some swap two workouts back and forth, so one week is A B A and the next is B A B.',
+   p:'Not sure? One week is the simple choice.',
    k:'weeks',skip:function(){return !ezVet();},opts:function(){return [
     [1,'One week','The same days every week',WZ.weeks[0]],
     [2,'Two weeks','They take turns. You get a second board to flip to',WZ.weeks[1]]];}},
   {t:'How long is a session?',s:'',
+   p:'Count the time you really have. A short day you finish beats a long one you skip.',
    k:'len',opts:function(){return [
     [30,'30 minutes','The big lifts only. Nothing extra',WZ.len[0]],
     [45,'45 minutes','The big lifts plus a few smaller ones',WZ.len[1]],
@@ -25906,6 +25977,7 @@ var EZ_STEPS=[
   // fills a slot; it never changes which muscles the week trains. Asking "what do you want to
   // work" would; asking "what have you got" does not.
   {t:'What do you train with?',s:'',
+   p:'This only changes which exercises I pick. Every muscle still gets trained.',
    k:'kit',opts:function(){return [
     ['gym','A gym','Machines, bars, cables: the full room',WZ.kit[0]],
     ['home','A barbell at home','Bar, plates, a rack and a bench',WZ.kit[1]],
@@ -25913,6 +25985,7 @@ var EZ_STEPS=[
     ['dbo','Just dumbbells','No bench, no bar',WZ.kit[3]],
     ['none','Nothing but a floor','Bodyweight only, anywhere',WZ.kit[4]]];}},
   {t:'What is it for?',s:'',
+   p:'Last one. Tap it and I’ll forge your week.',
    k:'goal',opts:function(){return [
     ['strong','Get strong','Heavy weight, five reps at a time, long rests',WZ.goal[0]],
     ['muscle','Build muscle','Medium weight, 8 to 15 reps, steady pace',WZ.goal[1]],
@@ -25967,6 +26040,7 @@ function ezRender(){
     return '<i'+(i<=EZ.step?' class="on"':'')+'></i>';}).join('');
   var sub=(typeof st.s==='function'?st.s():st.s)||'';
   var h='<div class="ez-t">'+st.t+'</div>'+(sub?'<div class="ez-s">'+sub+'</div>':'<div class="ez-s" style="margin:0;height:14px"></div>');
+  h+=pyroRow(st.p);
   st.opts().forEach(function(o,n){
     h+='<button class="ez-card" style="--i:'+n+'" onclick="ezPick(\''+st.k+'\','+(typeof o[0]==='string'?'\''+o[0]+'\'':o[0])+',this)">'+
        '<span class="ez-art">'+o[3]+'</span><span><b>'+o[1]+'</b><small>'+o[2]+'</small></span></button>';
@@ -25975,6 +26049,7 @@ function ezRender(){
   body.innerHTML=h;
   body.classList.remove('slide-in');void body.offsetWidth;body.classList.add('slide-in');
   document.getElementById('ez').scrollTop=0;
+  pyroSpeak(body);
 }
 // ---------- the generator ----------
 // A program engine, not a template stamp. Three independent axes:
