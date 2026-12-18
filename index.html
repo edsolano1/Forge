@@ -3057,6 +3057,22 @@ html.mo-off #hintSpot::after{animation:none;}
 html.mo-off #hintFly{transition:none;}
 html.mo-off #hintFly .pyro,html.mo-calm #hintFly .pyro{animation:none;}
 @media (prefers-reduced-motion:reduce){#hintFly{transition:none;}#hintFly .pyro{animation:none;}}
+/* Pyro on the level up sheet (v5.411): no words, he acts out what is happening. pyroAct sets one of
+   these for a moment and then he goes back to standing. Each is a one shot on the svg itself; his
+   own bob and sway carry on inside it. */
+#lvlOvl .lvl-py{position:absolute;left:14px;top:12px;z-index:3;width:50px;height:52px;pointer-events:none;}
+.lvl-py .pyro{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 100%;}
+.lvl-py.jolt .pyro{animation:pyJolt .55s cubic-bezier(.3,1.6,.4,1) 1;}
+.lvl-py.hop .pyro{animation:pyHop .42s ease-out 1;}
+.lvl-py.cheer .pyro{animation:pyCheer .95s ease-in-out 1;filter:drop-shadow(0 0 8px rgba(255,170,60,.9));}
+.lvl-py.nod .pyro{animation:pyNod .7s ease-in-out 1;}
+.lvl-py.party .pyro{animation:pyParty 1.25s cubic-bezier(.3,.8,.3,1) 1;filter:drop-shadow(0 0 12px rgba(255,190,80,1));}
+@keyframes pyJolt{0%{transform:scale(1);}35%{transform:scale(1.18,1.45);}60%{transform:scale(.95,.9);}100%{transform:scale(1);}}
+@keyframes pyHop{0%,100%{transform:translateY(0) scale(1);}40%{transform:translateY(-12px) scale(.96,1.06);}80%{transform:translateY(0) scale(1.05,.94);}}
+@keyframes pyCheer{0%,100%{transform:translateY(0) scale(1);}20%{transform:translateY(-14px) scale(.94,1.28);}45%{transform:translateY(0) scale(1.06,.92);}65%{transform:translateY(-10px) scale(.95,1.2);}85%{transform:translateY(0) scale(1.04,.95);}}
+@keyframes pyNod{0%,100%{transform:rotate(0) scale(1);}30%{transform:rotate(9deg) scale(1,.9);}60%{transform:rotate(-4deg) scale(1,.96);}}
+@keyframes pyParty{0%,100%{transform:translateY(0) scale(1);}18%{transform:translateY(-18px) scale(.92,1.4);}36%{transform:translateY(0) scale(1.1,.88);}54%{transform:translateY(-22px) scale(.9,1.5);}72%{transform:translateY(0) scale(1.08,.9);}86%{transform:translateY(-8px) scale(.97,1.15);}}
+html.mo-off .lvl-py .pyro{animation:none!important;}
 /* and he reads out the finish: one line under the crest once the film is over */
 #exportOvl .fin-py{width:min(100%,340px);margin:6px auto 0;opacity:0;transition:opacity .35s;}
 #exportOvl .fin-py.on{opacity:1;}
@@ -4377,6 +4393,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
          Don't ask again was ticked (DB.lvlNoAuto), which Settings turns back on. Back and
          tapping outside record nothing. A tap on the sheet skips the landing. -->
     <i class="lvl-glow"></i>
+    <div class="lvl-py" id="lvlPy" aria-hidden="true"></div>
     <svg class="lu-crest" viewBox="0 0 320 260" aria-hidden="true" focusable="false">
       <g class="lu-swp"><g class="lu-sl"><g transform="translate(160,110) rotate(-36)"><use href="#fxSw"/></g></g>
       <g class="lu-sr"><g transform="translate(160,110) rotate(36)"><use href="#fxSw"/></g></g></g>
@@ -9077,7 +9094,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.410';
+var APPV='v5.411';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -10568,6 +10585,7 @@ function lvlPlay(){
   var ov=document.getElementById('lvlOvl'),sh=ov.querySelector('.sheet'),list=document.getElementById('lvlList');
   var plan=LVLPLAN||[],calm=lvlCalm();
   lvlStop();
+  pyroAct('lvlPy','');
   ov.classList.remove('lv-play');void ov.offsetWidth;
   if(!calm)ov.classList.add('lv-play');
   LVLFX=LVLFX||fxLayer(document.getElementById('lvlFx'));
@@ -10579,6 +10597,7 @@ function lvlPlay(){
   lvlLater(function(){
     var c=fxAt(svg,sh,160,110);LVLFX.burst(c[0],c[1],34,{min:80,max:260,lift:70,life:.8});
     sfx(function(t){luNoise(t,.03,'highpass',4000,1,.12);});
+    pyroAct('lvlPy','jolt',600);
   },550);
   lvlLater(function(){var c=fxAt(svg,sh,160,110);LVLFX.burst(c[0],c[1],8,{min:20,max:70,lift:40,g:-30,life:1.2});},900);
   var rows=list.querySelectorAll('.lu-row');
@@ -10586,6 +10605,7 @@ function lvlPlay(){
     var at=1000+Math.min(i,7)*520;
     lvlLater(function(){
       r.classList.add('land');
+      pyroAct('lvlPy','hop',450);
       if(i<8)sfx(function(t){luRack(t,i);});
       var n=plan[i].nums,el=r.querySelector('.lu-new');
       if(n&&el)lvlCount(el,n.a,n.b,520);
@@ -10717,12 +10737,12 @@ function lvlFoot(){
 function lvlPick(pi,v){
   var p=LVLPLAN&&LVLPLAN[pi];if(!p)return;
   p.pick=v;
-  if(v==='up')sfx(luQuench);else if(v==='no')sfx(luThud);
+  if(v==='up'){sfx(luQuench);pyroAct('lvlPy','cheer',1000);}else if(v==='no'){sfx(luThud);pyroAct('lvlPy','nod',750);}
   lvlDraw();
 }
 function lvlAllUp(){
   (LVLPLAN||[]).forEach(function(p){if(!p.pick)p.pick='up';});
-  sfx(luQuench);lvlDraw();
+  sfx(luQuench);pyroAct('lvlPy','party',1300);lvlDraw();
 }
 // Don't ask again is only offered on a sheet that opened by itself. Returns true when this
 // answer has just switched the opening off, so the sheet can say where to turn it back on.
@@ -25824,6 +25844,21 @@ function pyroSvg(){
 function pyroRow(tip){
   if(!tip)return '';
   return '<div class="pyro-row">'+pyroSvg()+'<div class="pyro-say" data-tip="'+esc(tip)+'" aria-label="Pyro says: '+esc(tip)+'"><span class="py-said"></span><span class="py-rest"></span></div></div>';
+}
+var PYRO_GRIN='<path d="M45.8 77H54.2Q54.2 82.5 50 82.5Q45.8 82.5 45.8 77Z" fill="#1a0b04" stroke="#1a0b04" stroke-width="1.2" stroke-linejoin="round"/><ellipse cx="50" cy="81" rx="2.1" ry="1.2" fill="#e8607a"/>';
+// One short act for the Pyro inside `id`: jolt (startled), hop, cheer, nod or party. The face goes
+// with it, and he is back to his ordinary self when it is over.
+var PYACT_T={};
+function pyroAct(id,act,ms){
+  var e=document.getElementById(id);if(!e)return;
+  if(!e.firstChild)e.innerHTML=pyroSvg();
+  var mo=e.querySelector('.py-mo');
+  clearTimeout(PYACT_T[id]);
+  e.classList.remove('jolt','hop','cheer','nod','party');void e.offsetWidth;
+  if(!act){if(mo)mo.innerHTML=PYRO_SMILE;return;}
+  e.classList.add(act);
+  if(mo)mo.innerHTML=(act==='cheer'||act==='party')?PYRO_GRIN:act==='jolt'?PYRO_OPEN:PYRO_SMILE;
+  PYACT_T[id]=setTimeout(function(){e.classList.remove(act);if(mo)mo.innerHTML=PYRO_SMILE;},ms||900);
 }
 var PYRO_T=0;
 function sfxPyro(){sfx(function(t){
