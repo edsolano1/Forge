@@ -11,6 +11,10 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 19 Dec 2026, computer chat: armor finish round 6, plain head (lead)
+
+- Owner: "just do a normal human head. no face, just the shape of a head." No helmet. Built: one plain human head outline with ears, in the same dark iron as the untrained armor, drawn from the front head size so front and back match. Helmet picks removed from the mockup. https://claude.ai/artifact/4VUckd2T8FSSfomuiFZXsY (picks/film5 for the tub and film). Nothing built in the app.
+
 ### 19 Dec 2026, computer chat: armor finish round 5, six heads and a new tub (lead)
 
 - He did not like the great helm and asked for a fresh look at the head with several versions, without spending long on it. He also said the tub looked wrong: the water sat on top like it was overflowing, an oval on a trapezoid.
