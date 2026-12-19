@@ -11,6 +11,17 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 19 Dec 2026, computer chat: armor finish rounds 2 and 3, scope, the watch idle alert (lead)
+
+- **Scope (owner):** the armor finish is needed for release 1, "mostly cosmetic", because the old steam and quench finish was never finished and the finish screen was part of the initial plan. His words: "we have to stick to the release scope." Building armor up over a week is earned gear and stays in the backlog. Also in STATUS.md.
+- **Owner rule, both chats:** when he suggests something, weigh it against the STATUS.md scope and tell him if it is needed for release 1 or a nice to have.
+- **Owner rule, both chats:** build every mockup phone first. One column, each option with its own Play, Pick and an always visible comment box under it; animations play on tap or once when scrolled into view, never only on page load.
+- **Round 2, his idea:** one armored figure, front and back, the same every time; only the plates over what was trained light up. No separate pieces at the bottom. His water bath idea: the trained plates are quenched in the tub, steam, then fly onto the figure. Lead call on the overlap (a breastplate covering chest and abs): one plate per muscle with dark seams, drawn from the Add an exercise body outlines (AX_BM); front and back views keep biceps and triceps apart.
+- **His notes on round 2:** B (quench, then fly into place) is the one, "this is exactly what I mean", but too busy: each plate flew on its own like a puzzle (core was 16 pieces). Each SECTION must be one moving piece, its plates held together. Dark iron for untrained plates (picked). Helmet: no red, a plain readable helmet; there are no head workouts. The most trained section stays brighter (picked). Cardio: a heart on the middle of the breastplate, and cardio also lights the muscles it works ("if I go for a run... technically it still works").
+- **Round 3 mockup** built to those notes: one piece per section and view on one dark backing, plain iron helmet with a T visor, the top section in a hotter gold, an ember heart for cardio, a cardio to muscle table. Open: heart alone or with the minutes, and the cardio table. https://claude.ai/artifact/4VUckd2T8FSSfomuiFZXsY (picks/film3, picks/heart, picks/cmap). Nothing built in the app.
+- **Watch idle alert (his question):** the Still there? notice (v5.338) is a LocalNotifications notice, not marked phone only, and the watch app does not turn mirroring off, so Android should mirror it to the watch with a buzz. Not seen on the real watch; added to RELEASE-CHECKLIST for the phone test run.
+- **Note for both chats:** TEAM-LOG.md has Windows line endings. A script that matches on a plain newline silently adds nothing; this entry replaces two that were reported as logged and never landed.
+
 ### 19 Dec 2026, computer chat: his review of the before and after page, v5.416 (lead)
 
 - Owner reviewed the v5.414 before and after page by voice. Anything he did not mention is approved.
