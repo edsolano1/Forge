@@ -41,6 +41,9 @@ main constraint on how to work in it. See **Traps** below before editing.
   Owner's words (8 Sep 2026): *there are times where we are just adding bells and whistles for no
   reason... If there is nothing to improve, simply state it so we don't over engineer.*
 - **The user is not a coder.** Short answers by default; they will ask for detail.
+- **Two chats, one notebook.** A computer chat and a cloud chat both work here and cannot see
+  each other's conversations. Read `TEAM-LOG.md` and pull before any work, and add an entry when a
+  block of work ends, including every decision the owner states.
 - **Solve it, do not just report it.** Owner's words (19 Dec 2026): *if you run into a problem,
   please try to find a solution, dont just give up or tell me, it's not working. Dont be a lazy
   employee.* When something fails or looks blocked, try the other ways through first: read the
