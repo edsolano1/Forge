@@ -11,6 +11,14 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 19 Dec 2026, computer chat: v5.415, builder drag glides (lead)
+
+- Owner: the builder drag looked jerky, not buttery. Agent D had found that dragging up never ended or saved and that there was no edge scroll (fixed in v5.414); the jerkiness itself was not on any agent list.
+- v5.415 (commit 7c0018b, live): the held card follows the finger, the others slide aside, nothing moves in the page until release. Tested headless: rows up and down, a superset block with edge scroll, a tap, Motion Off. Not felt on the phone.
+- Option B (cards fold to their names while dragging, MK_FOLDDRAG) is built and OFF, waiting on his pick.
+- Before and after page for every v5.414 fix plus three drag videos: https://claude.ai/artifact/9n3FJsLac7NvZZL68aE88h . His drag pick saves to its db at picks/drag.
+- Still open: his Fix picks on the release checklist page; the phone 1.12 and watch 1.47 installs he has not answered about.
+
 ### 19 Dec 2026, computer chat: v5.414, the checklist fixes (lead)
 - **Owner, his words:** "You're the leader on this project." So the computer chat settles open questions itself. Its calls:
   - **Progress screen stays hidden for release 1.** The app is feature frozen and he shelved it on Aug 23.
