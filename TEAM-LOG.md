@@ -11,6 +11,19 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 19 Dec 2026, cloud chat: handoff to the computer chat
+- **Owner decision, his words:** "Send off anything that needs to be worked on to the Forge offline chat. Well, not offline, but either way, computer chat. You are in case of emergencies." So the computer chat is the lead and does the work. The cloud chat is the backup for when the computer is off or he is away.
+- Also his: where a chat runs barely changes usage; he wants Opus for routine work, Fable only when needed, and fresh chats when one gets long.
+- **Done by the cloud chat:** the checklist page (artifact "Forge release checklist", slug 5403d3d2-ea32-4c53-97c2-8adeadf1de4a) now shows the five agents' results per line, with filters and the agent's picture for every line that did not pass. His OK and Fix marks save in that artifact's database under `check/<screen key>` as `{s:{lineId:'ok'|'fix'}, n:{lineId:note}}`. Passed lines count as done unless he marks Fix.
+- **Not done, handed over:**
+  1. Flow map. Built in the cloud but never uploaded. Rebuild it on the computer from the full size shots in `checklist/shots/`. `tools/checklist/flow.py` is my generator (strips per screen group, orange line = what was tapped, white line = what the picture shows); paths inside point at my scratch folder and need changing.
+  2. Read his Fix marks from the checklist page and work through them.
+  3. Triage the 68 fails. Many start "LIST WRONG" (the list was out of date, the app is fine): correct RELEASE-CHECKLIST.md for those. Real faults reported: a card dropped on a full day lands on another day silently; the weight wheel offers impossible weights; dragging a builder row up never ends or saves; Back on "One thing before you start" goes forward; cardio "Up next" says "0 reps" and its box opens a Reps wheel; finish card hidden under fin-q; the Undo note covers the bottom menu row.
+  4. On the "hold the exercise name" tip Pyro sits on the left half of the blue info button. Move him clear.
+  5. Build and install v5.413 on the phone and the watch when he asks.
+- **Waiting on the owner:** does the Progress screen come back or get cut; Play developer account type (a personal account made after November 2023 needs a 14 day closed test with 12 testers).
+- `tools/checklist/` holds the page generators (`gen.py`, `res.py`, `checkshell.html`, `inv/`) so the checklist page can be rebuilt from the computer.
+
 ### 19 Dec 2026, computer chat (checklist results)
 - All five checklist agents finished on v5.413: 715 of 715 lines checked. pass 534, fail 68, eyes 51, phone 23, unreachable 39. No page errors; two console errors in A (headless audio device, a touchend cancel warning on the month swipe).
 - Committed `checklist/results-A..E.json` and `checklist/shots/A..E/` (600 shots).

@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Forge release checklist</title>
+<style>
+:root{--bg:#120c08;--card:#1c130d;--edge:#4a3120;--ink:#f6ead8;--dim:#b89c80;--gold:#ff9a2e;--ok:#3ecf7a;--fix:#ff6b4a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding-bottom:70px}
+main{max-width:720px;margin:0 auto;padding:18px 14px}h1{font-size:26px;margin:6px 0}h2{font-size:19px;margin:28px 0 4px}p{color:var(--dim);margin:6px 0}
+.bar{height:10px;border-radius:6px;background:#2a1c12;overflow:hidden;display:flex;margin:8px 0}.bar i{display:block;height:100%}.bar .o{background:var(--ok)}.bar .f{background:var(--fix)}
+.rules{border:1px solid var(--edge);border-radius:14px;background:var(--card);padding:12px 14px;margin:12px 0}.rules li{margin:4px 0;color:var(--dim)}.rules ol{margin:6px 0;padding-left:20px}
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.flt button,.b{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--edge);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.flt button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a0b04;font-weight:600}
+details{border:1px solid var(--edge);border-radius:14px;background:var(--card);margin:8px 0}summary{padding:12px 14px;cursor:pointer;display:flex;gap:10px;align-items:center;list-style:none}summary::-webkit-details-marker{display:none}
+summary b{flex:1;font-weight:600}summary span{color:var(--dim);font-size:14px;white-space:nowrap}details.done{border-color:var(--ok)}details.done summary span{color:var(--ok)}details.hasfix summary span{color:var(--fix)}
+.how{padding:0 14px 8px;font-size:14px;color:var(--dim)}.all{margin:0 14px 8px}
+.it{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 14px;border-top:1px solid #2c1d13;align-items:start}.it p{margin:0;color:var(--ink);font-size:15px}
+.it .bt{display:flex;gap:6px}.it button{font:inherit;font-size:14px;min-width:48px;min-height:40px;border-radius:10px;border:1px solid var(--edge);background:transparent;color:var(--dim);cursor:pointer}
+.it button.ok[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#06210f;font-weight:700}.it button.fx[aria-pressed=true]{background:var(--fix);border-color:var(--fix);color:#2a0a02;font-weight:700}
+.it textarea{grid-column:1/-1;width:100%;min-height:60px;background:#120c08;color:var(--ink);border:1px solid var(--fix);border-radius:10px;padding:8px;font:inherit;font-size:15px}
+.it.s-ok p{color:var(--dim)}.old{font-size:12px;border:1px solid var(--edge);border-radius:6px;padding:1px 6px;color:var(--dim)}
+#st{position:fixed;left:0;right:0;bottom:0;background:#0c0805;border-top:1px solid var(--edge);padding:10px 14px;text-align:center;color:var(--dim);font-size:14px;min-height:42px}
+button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.tag{font-size:12px;border-radius:6px;padding:1px 7px;font-weight:600;white-space:nowrap}.t-pass{background:#123a22;color:#7be0a4}.t-fail{background:#4a1a10;color:#ff9c84}.t-eyes{background:#4a3a10;color:#ffd27a}.t-phone{background:#1c2c4a;color:#9cc0ff}.t-unreachable{background:#2c2c2c;color:#c8c8c8}
+.it .nt{grid-column:1/-1;font-size:14px;color:var(--dim);margin:0;border-left:3px solid var(--edge);padding-left:8px}.it .pic{grid-column:1/-1}.it .pic img{display:block;width:100%;max-width:300px;height:auto;border:1px solid var(--edge);border-radius:14px;margin-top:6px}
+.lk{font:inherit;font-size:14px;color:var(--gold);background:none;border:0;padding:6px 0;min-height:36px;cursor:pointer;text-decoration:underline;grid-column:1/-1;text-align:left}
+.sum{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}.sum div{border:1px solid var(--edge);border-radius:10px;background:var(--card);padding:8px 4px;text-align:center;font-size:12px;color:var(--dim)}.sum b{display:block;font-size:20px;color:var(--ink)}
+</style></head><body><main>
+<h1>Forge release checklist</h1>
+<p>Five checking agents went through all NITEMS lines on v5.413. Lines they passed are already counted as done. What is left below is what needs you.</p>
+<div class="sum" id="sum"></div>
+<div class="bar" id="tb" role="img" aria-label="Overall progress"></div><p id="tt"></p>
+<div class="rules"><b>How to use it</b><ol>
+<li><b>Failed</b>: the agent saw something different from the line. Read its note. Many start with LIST WRONG, which means the app is fine and my list was out of date.</li>
+<li><b>Your eyes</b>: it works, but the agent could not judge the look or the purpose.</li>
+<li><b>Phone only</b>: sound, buzzes, notifications and the watch. Check these on your phone.</li>
+<li><b>Could not reach</b>: the agent found no way to get there. Usually something retired.</li>
+<li>Tap <b>OK</b> to accept a line as it is, or <b>Fix</b> and say what you want changed. I read every Fix.</li>
+</ol></div>
+<div class="flt" role="group" aria-label="Show" id="flt"></div>
+<div id="list"></div>
+<h2>Found in the app but not on the list</h2><p>Things the agents noticed that no line covered.</p><div id="ex"></div>
+</main><div id="st" role="status">Loading</div>
+<script>
+const D=/*DATA*/;const X=/*EXTRAS*/;const S={};let adb=null,flt='need';const $=s=>document.querySelector(s);const say=t=>{$('#st').textContent=t;};
+const LB={pass:'Passed',fail:'Failed',eyes:'Your eyes',phone:'Phone only',unreachable:'Could not reach'};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const st=(k)=>S[k]||(S[k]={s:{},n:{}});
+const done=(x,i)=>x.s[i[0]]==='ok'||(i[2]==='pass'&&x.s[i[0]]!=='fix');
+function show(x,i){const v=x.s[i[0]]||'';if(flt==='all')return true;if(flt==='need')return !done(x,i);if(flt==='fix')return v==='fix';return i[2]===flt;}
+function draw(){let h='',O=0,F=0,T=0;const open={};document.querySelectorAll('details[open]').forEach(d=>open[d.dataset.k]=1);const C={pass:0,fail:0,eyes:0,phone:0,unreachable:0};
+ D.forEach(g=>{let go=0,gt=0,b='';g.s.forEach(sc=>{const x=st(sc.k);let o=0,f=0,rows='';
+  sc.it.forEach(i=>{const v=x.s[i[0]]||'';C[i[2]]=(C[i[2]]||0)+1;if(done(x,i))o++;if(v==='fix')f++;if(!show(x,i))return;
+   rows+='<div class="it s-'+v+'" data-i="'+i[0]+'"><p><span class="tag t-'+i[2]+'">'+(LB[i[2]]||'Not checked')+'</span> '+esc(i[1])+'</p><div class="bt"><button class="ok" aria-pressed="'+(v==='ok')+'">OK</button><button class="fx" aria-pressed="'+(v==='fix')+'">Fix</button></div>'+(i[3]?'<p class="nt">'+esc(i[3])+'</p>':'')+(i[4]&&i[2]!=='pass'?'<button class="lk" data-pic="'+esc(i[4])+'">See the picture</button>':'')+(v==='fix'?'<textarea aria-label="What should change" placeholder="What should change?">'+esc(x.n[i[0]]||'')+'</textarea>':'')+'</div>';});
+  go+=o;gt+=sc.it.length;F+=f;if(!rows)return;
+  b+='<details data-k="'+sc.k+'" class="'+(o===sc.it.length?'done':'')+(f?' hasfix':'')+'"'+(open[sc.k]?' open':'')+'><summary><b>'+esc(sc.n)+'</b><span>'+(f?f+' to fix · ':'')+o+' of '+sc.it.length+'</span></summary>'+(sc.how?'<div class="how">How to get there: '+esc(sc.how)+'</div>':'')+rows+'</details>';});
+  O+=go;T+=gt;h+='<h2>'+esc(g.tag)+': '+esc(g.t)+'</h2><p>'+go+' of '+gt+' done</p>'+(b||'<p>Nothing here in this view.</p>');});
+ $('#list').innerHTML=h;$('#tb').innerHTML='<i class="o" style="width:'+(100*O/T)+'%"></i><i class="f" style="width:'+(100*F/T)+'%"></i>';
+ $('#tt').textContent=O+' of '+T+' done. '+(T-O)+' still need you. '+F+' marked Fix.';
+ $('#sum').innerHTML=['pass','fail','eyes','phone','unreachable'].map(k=>'<div><b>'+(C[k]||0)+'</b>'+LB[k]+'</div>').join('');
+ $('#flt').innerHTML=[['need','Needs me'],['fail','Failed'],['eyes','Your eyes'],['phone','Phone only'],['unreachable','Could not reach'],['fix','Marked Fix'],['pass','Passed'],['all','Everything']].map(f=>'<button data-f="'+f[0]+'" aria-pressed="'+(flt===f[0])+'">'+f[1]+'</button>').join('');}
+$('#ex').innerHTML=X.map(x=>'<details><summary><b>'+esc(x.sc)+'</b></summary><div class="it"><p>'+esc(x.w)+'</p>'+(x.sh?'<button class="lk" data-pic="'+esc(x.sh)+'">See the picture</button>':'')+'</div></details>').join('');
+const pend={};let busy=false;
+async function flush(){if(!adb||busy)return;const ks=Object.keys(pend);if(!ks.length)return;busy=true;say('Saving');
+ try{for(const k of ks){delete pend[k];await adb.doc('check/'+k).set({s:S[k].s,n:S[k].n,at:Date.now()});}say('Saved');}catch(e){ks.forEach(k=>pend[k]=1);say('That did not save. Tap again.');}
+ busy=false;if(Object.keys(pend).length)flush();}
+function keep(k){pend[k]=1;if(!adb){say('Not saved in this view.');return;}flush();}
+document.addEventListener('click',e=>{const fb=e.target.closest('[data-f]');if(fb){flt=fb.dataset.f;draw();return;}
+ const pb=e.target.closest('[data-pic]');if(pb){const d=document.createElement('div');d.className='pic';d.innerHTML='<img alt="Screenshot the agent took for this line" src="s/'+pb.dataset.pic+'">';pb.replaceWith(d);return;}
+ const d=e.target.closest('details[data-k]');if(!d)return;const k=d.dataset.k,x=st(k);
+ const b=e.target.closest('.it .bt button');if(!b)return;const id=b.closest('.it').dataset.i,v=b.classList.contains('ok')?'ok':'fix';
+ if(x.s[id]===v)delete x.s[id];else x.s[id]=v;draw();keep(k);if(v==='fix'&&x.s[id]){const t=document.querySelector('details[data-k="'+k+'"] .it[data-i="'+id+'"] textarea');if(t)t.focus();}});
+document.addEventListener('change',e=>{if(e.target.tagName!=='TEXTAREA')return;const d=e.target.closest('details'),id=e.target.closest('.it').dataset.i,x=st(d.dataset.k);x.n[id]=e.target.value.trim();keep(d.dataset.k);});
+draw();
+(async()=>{try{adb=window.claude?await claude.use('db'):null;}catch(e){}
+ if(!adb){say('Checks cannot be saved in this view.');return;}
+ try{for(const g of D)await Promise.all(g.s.map(async sc=>{try{const d=await adb.doc('check/'+sc.k).get(),x=d&&d.exists!==false&&d.data?d.data():null;if(x&&!pend[sc.k]){S[sc.k]={s:x.s||{},n:x.n||{}};}}catch(e){}}));draw();say('Your checks are saved as you go.');}catch(e){say('Could not load saved checks.');}
+ flush();})();
+</script></body></html>
