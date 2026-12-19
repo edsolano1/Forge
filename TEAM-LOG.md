@@ -11,6 +11,11 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 19 Dec 2026, computer chat: armor finish round 5, six heads and a new tub (lead)
+
+- He did not like the great helm and asked for a fresh look at the head with several versions, without spending long on it. He also said the tub looked wrong: the water sat on top like it was overflowing, an oval on a trapezoid.
+- Round 5: six heads, each drawn once and sized from the FRONT head so both views match: A Greek Corinthian (lead pick, matches the Greek breastplate icon and setup art), B Greek with a dark iron crest fanned across the top, C Roman open face, D Italian barbute, E knight sallet, F a plain iron head. The tub is redrawn as a round wooden tub seen from above: rim all round, water inside below the rim, staves, two iron bands. Picks: picks/helm-A to F, picks/film5. https://claude.ai/artifact/4VUckd2T8FSSfomuiFZXsY . Nothing built in the app.
+
 ### 19 Dec 2026, computer chat: armor finish round 4 (lead)
 
 - His picks on round 3: heart plain (no minutes). Cardio table: "you know better than I do, we will say that the heart is the main muscle and the others are secondary." So cardio: the heart is the primary, the muscles it works light as secondary gold, never the hottest.
