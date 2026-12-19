@@ -697,18 +697,20 @@ How to get there: "Move to another day" in the calendar workout menu.
 
 ## Workout finished film (exportOvl)
 How to get there: finish a workout (Finish button, then confirm questions if sets are unlogged or the plan was edited). On Forge look it plays the film; on other looks or Animation Off it shows the plate with a short seal animation first.
-- The film shows a bronze crest with the workout name across the top, dips into a quench tub, steams, and settles. Tapping the crest skips the film to its end.
-- With Animation Off or phone reduce motion on, the film is skipped and the crest appears finished at once.
+- The film shows the lifter in dark iron armor, front and back, with the workout name in a gold ribbon above. Each muscle section you trained dips into a wooden quench tub, steams, and flies onto the figure as one gold piece; the section with the most sets glows hottest. Cardio puts a heart on the chest and lights the muscles that machine works in plain gold. The head is a plain iron head with no face. Tapping the film skips to its end.
+- With Animation Off or phone reduce motion on, the film is skipped and the armored figure appears finished at once.
 - A quench sound plays during the dunk (respects volume and mute).
-- On the Forge look no "Session logged" heading shows; under the crest only its pills, Pyro and Done appear, Animation Off included.
-- On the Forge look the workout name shows only on the crest ribbon (for example FULL BODY A), not as a large line below.
-- On the Forge look no date or session length line shows under the crest, Animation Off included.
-- On the Forge look no big sets done number (for example "10 of 10 sets") shows under the crest, Animation Off included.
-- On the Forge look no records row shows under the crest; new records are reached only through the records pill.
+- On the Forge look no "Session logged" heading shows; under the figure only the trained line, its pills, Pyro and Done appear, Animation Off included.
+- Under the figure one line lists each trained section with its sets, most first (for example Chest 9 · Shoulders 5 · Triceps 4 sets), then Cardio N min when cardio was done.
+- On the Forge look the workout name shows only on the gold ribbon over the figure (for example FULL BODY A), not as a large line below.
+- On the Forge look no date or session length line shows under the figure, Animation Off included.
+- On the Forge look no big sets done number (for example "10 of 10 sets") shows under the figure, Animation Off included.
+- On the Forge look no records row shows under the figure; new records are reached only through the records pill.
 - On the Forge look there is no records list to unfold; the records pill opens the Records list sheet, which lists each new best.
-- Records pill on the crest (trophy and "N records" or "1 record") fades in after the film. Tapping it opens the Records list sheet. Hidden if no records.
-- Level up pill on the crest (flexing arm and "N level ups" or "1 level up") fades in after the film. Tapping it opens the Level up sheet. When every one is answered it changes to a "Level ups done" look. Hidden if nothing to raise.
-- On the Forge look no "Level up x N" row shows under the crest; the level up pill is the only way into the Level up sheet.
+- Records pill under the figure (trophy and "N records" or "1 record") fades in after the film. Tapping it opens the Records list sheet. Hidden if no records.
+- Level up pill under the figure (flexing arm and "N level ups" or "1 level up") fades in after the film. Tapping it opens the Level up sheet. When every one is answered it changes to a "Level ups done" look. Hidden if nothing to raise.
+- With both a records pill and a level up pill, they sit side by side under the figure.
+- On the Forge look no "Level up x N" row shows under the figure; the level up pill is the only way into the Level up sheet.
 - On the Forge look no "You did not get to" box shows, even when lifts were skipped.
 - Pyro (the mascot) speaks a line after the film ends: "[Name] is done.", "One new record." or "N new records.", "One lift is ready to go up. Tap the pill to raise it." or "Every set counted. Good work." if nothing else.
 - The Done button closes the sheet, then may raise the "whole week complete" question (if every workout this week is done) and the Pump Day earned question.
@@ -717,7 +719,7 @@ How to get there: finish a workout (Finish button, then confirm questions if set
 - Level up used to open by itself here; that auto open is no longer used (may be retired).
 
 ## Records list (finRecOvl)
-How to get there: tap the records pill on the finish film crest.
+How to get there: tap the records pill under the finish film figure.
 - Slides up from the bottom with a trophy, then "N records" or "1 record".
 - Each row shows exercise name, the new best, and "was" the old best.
 - The X in the corner closes it.
