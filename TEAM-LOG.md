@@ -11,6 +11,12 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 19 Dec 2026, computer chat: armor finish round 4 (lead)
+
+- His picks on round 3: heart plain (no minutes). Cardio table: "you know better than I do, we will say that the heart is the main muscle and the others are secondary." So cardio: the heart is the primary, the muscles it works light as secondary gold, never the hottest.
+- He said the back helmet looked horrendous and squished; front and back bodies must be the same height. Cause: the back view in AX_BM draws the head as a short skull cap (72 tall vs 128 in front) with the neck below it; the bodies themselves already match. Fix: one great helm (flat top, eye slits, breathing holes, a center strip; the back has a rivet row; no cross) drawn from the FRONT head size on both views.
+- Round 4 mockup: the film card only, answered questions removed. https://claude.ai/artifact/4VUckd2T8FSSfomuiFZXsY (picks/film3). Nothing built in the app.
+
 ### 19 Dec 2026, computer chat: armor finish rounds 2 and 3, scope, the watch idle alert (lead)
 
 - **Scope (owner):** the armor finish is needed for release 1, "mostly cosmetic", because the old steam and quench finish was never finished and the finish screen was part of the initial plan. His words: "we have to stick to the release scope." Building armor up over a week is earned gear and stays in the backlog. Also in STATUS.md.
