@@ -1127,8 +1127,15 @@ body.light .dayact.del{--bad:#b1332c;}
 .mk-grip:active{cursor:grabbing;}
 .mk-grip svg{width:18px;height:18px;fill:none;stroke:currentColor;}
 .mk-grp-h .mk-grip{margin-left:-4px;}
-.mk-drag{opacity:.9;box-shadow:0 14px 34px -12px rgba(0,0,0,.6);transform:scale(1.012);
-  position:relative;z-index:5;}
+.mk-drag{box-shadow:0 22px 44px -14px rgba(0,0,0,.75);position:relative;z-index:5;}
+/* v5.415: the others slide aside under the held row; the held row itself follows the finger with no lag. */
+.mk-dragging{user-select:none;-webkit-user-select:none;}
+.mk-dragging > [data-k]{transition:transform .22s cubic-bezier(.2,.8,.2,1);}
+.mk-dragging > [data-k].mk-drag{transition:none;}
+html.mo-off .mk-dragging > [data-k]{transition:none;}
+/* Option B, behind MK_FOLDDRAG: while sorting every card is only its name line. */
+.mk-sorting .mk-row > :not(.mk-rt),.mk-sorting .mk-grp > .mk-row > :not(.mk-rt){display:none;}
+.mk-sorting .mk-row{padding-top:10px;padding-bottom:10px;}
 /* Delete looks like delete. An x is the glyph for "close this", which is why it makes people
    hesitate over a control that actually throws work away. */
 .mk-x{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;
@@ -9116,7 +9123,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.414';
+var APPV='v5.415';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -17533,23 +17540,40 @@ function mkGripSvg(){
   return '<span class="mk-grip" onpointerdown="mkDragStart(event,this)" title="Drag to reorder">'+
          '<svg viewBox="0 0 20 20"><path d="M4 6h12M4 10h12M4 14h12"/></svg></span>';
 }
-var MKDRAG=null;
+// Reordering glides (v5.415, owner: the movement looked very jerky). The row in your hand follows
+// the finger the whole way, and the others slide aside under it; nothing is moved in the page
+// until you let go. The old drag moved rows in the page as you went, so every swap was a jump of
+// a whole card and the one you held never tracked the finger at all.
+// The geometry is measured ONCE at the grab, in content coordinates (rect plus scrollTop), so the
+// edge scroll and the slides never disturb what "halfway past the next row" means.
+// MK_FOLDDRAG folds every card to its name line while sorting: option B, waiting on his pick.
+var MKDRAG=null,MK_FOLDDRAG=0,MKSETTLE=0;
 function mkDragStart(ev,el){
   var box=el.closest('.mk-grp')||el.closest('.mk-row');
-  if(!box)return;
+  if(!box||MKDRAG||Date.now()<MKSETTLE)return;
   ev.preventDefault();
   var list=box.parentNode;
-  MKDRAG={box:box,list:list,y:ev.clientY,moved:false,el:el};
-  box.classList.add('mk-drag');
-  // Listen on the document, not the grip (v5.414). Moving a row UP moves the row itself in the
-  // page, which drops the grip's pointer capture, so the release never reached the grip: the
-  // drag never ended and the new order was never saved. Moving down moves the neighbour instead,
-  // which is why only up was broken.
+  var scr=mkScroller(list)||document.scrollingElement||document.documentElement;
+  if(MK_FOLDDRAG){
+    list.classList.add('mk-sorting');
+    var br=box.getBoundingClientRect();scr.scrollTop+=(br.top+br.height/2)-ev.clientY;
+  }
+  var items=[].filter.call(list.children,function(n){return n.hasAttribute('data-k');});
+  var st=scr.scrollTop;
+  var geo=items.map(function(n){var r=n.getBoundingClientRect();return {n:n,top:r.top+st,h:r.height};});
+  var f=items.indexOf(box);if(f<0){list.classList.remove('mk-sorting');return;}
+  var me=geo[f],gap=0;
+  if(f<geo.length-1)gap=geo[f+1].top-me.top-me.h;
+  else if(f>0)gap=me.top-geo[f-1].top-geo[f-1].h;
+  MKDRAG={box:box,list:list,el:el,scr:scr,geo:geo,from:f,to:f,gap:Math.max(0,gap),y:ev.clientY,y0:ev.clientY+st,moved:false};
+  list.classList.add('mk-dragging');box.classList.add('mk-drag');
+  box.style.transform='translateY(0) scale(1.015)';
+  // Listen on the document, not the grip (v5.414): a moved row loses the grip's pointer capture.
   document.addEventListener('pointermove',mkDragMove);
   document.addEventListener('pointerup',mkDragUp);
   document.addEventListener('pointercancel',mkDragUp);
-  MKDRAG.scr=mkScroller(list);
   MKDRAG.tick=setInterval(mkDragEdge,16);
+  try{if(navigator.vibrate)navigator.vibrate(8);}catch(e){}
 }
 function mkDragUp(e){if(MKDRAG)mkDragEnd(e,MKDRAG.el);}
 // The nearest thing that scrolls, so a block can be carried past what is on screen.
@@ -17560,7 +17584,7 @@ function mkScroller(n){
   }
   return document.scrollingElement||document.documentElement;
 }
-// Near the top or bottom edge the list scrolls under the finger, faster the closer it gets.
+// Near the top or bottom edge the list scrolls under the held row, faster the closer it is.
 function mkDragEdge(){
   var d=MKDRAG;if(!d||!d.scr)return;
   var top=0,bot=window.innerHeight,y=d.y,band=70,v=0;
@@ -17574,48 +17598,68 @@ function mkDragEdge(){
   if(d.scr.scrollTop!==was)mkDragMove({clientY:y});
 }
 function mkDragMove(ev){
-  if(!MKDRAG)return;
-  var b=MKDRAG.box,y=ev.clientY;
-  // Compare against the NEIGHBOUR's midpoint rather than accumulating a delta: the neighbour has
-  // just moved, so its live rect is the only honest answer to "am I past it yet".
-  var prev=b.previousElementSibling,next=b.nextElementSibling;
-  var mine=b.getBoundingClientRect();
-  if(next&&next.hasAttribute('data-k')){
-    var nr=next.getBoundingClientRect();
-    if(y>nr.top+nr.height/2){MKDRAG.list.insertBefore(next,b);MKDRAG.moved=true;}
-  }
-  if(prev&&prev.hasAttribute('data-k')){
-    var pr=prev.getBoundingClientRect();
-    if(y<pr.top+pr.height/2){MKDRAG.list.insertBefore(b,prev);MKDRAG.moved=true;}
-  }
-  MKDRAG.y=y;
+  var d=MKDRAG;if(!d)return;
+  var y=ev.clientY;d.y=y;
+  var G=d.geo,f=d.from,me=G[f],dy=y+d.scr.scrollTop-d.y0,c=me.top+me.h/2+dy,to=f,k;
+  for(k=f+1;k<G.length;k++)if(c>G[k].top+G[k].h/2)to=k;
+  for(k=f-1;k>=0;k--)if(c<G[k].top+G[k].h/2)to=k;
+  d.box.style.transform='translateY('+dy+'px) scale(1.015)';
+  if(to===d.to)return;
+  d.to=to;d.moved=(to!==f);
+  var S=me.h+d.gap;
+  G.forEach(function(g,i){
+    if(i===f)return;
+    var s=(i>f&&i<=to)?-S:(i<f&&i>=to)?S:0;
+    g.n.style.transform=s?'translateY('+s+'px)':'';
+  });
 }
 function mkDragEnd(ev,el){
-  if(!MKDRAG)return;
-  var moved=MKDRAG.moved;
-  MKDRAG.box.classList.remove('mk-drag');
+  var d=MKDRAG;if(!d)return;
   document.removeEventListener('pointermove',mkDragMove);
   document.removeEventListener('pointerup',mkDragUp);
   document.removeEventListener('pointercancel',mkDragUp);
-  clearInterval(MKDRAG.tick);
+  clearInterval(d.tick);
   MKDRAG=null;
-  if(!moved){mkRender();return;}
-  // Rebuild from what is on screen. Each block yields its rows in their own order, so a run
-  // stays whole and stays internally ordered without any of that being tracked separately.
-  var seen=[],by={};
-  MK.rows.forEach(function(r){ (by[r.g||('_'+mkKey(r))]=by[r.g||('_'+mkKey(r))]||[]).push(r); });
-  [].forEach.call(document.querySelectorAll('#mkBody [data-k]'),function(node){
-    var k=node.getAttribute('data-k');
-    for(var key in by){
-      if(by[key].length&&mkKey(by[key][0])===k&&seen.indexOf(key)<0){seen.push(key);break;}
-    }
-  });
-  var out=[];
-  seen.forEach(function(key){out=out.concat(by[key]);});
-  // Anything the DOM did not account for keeps its place at the end rather than vanishing.
-  MK.rows.forEach(function(r){if(out.indexOf(r)<0)out.push(r);});
-  MK.rows=out;
-  mkTouch();mkRender();
+  var G=d.geo,f=d.from,to=d.to,off=0,k;
+  if(to>f)for(k=f+1;k<=to;k++)off+=G[k].h+d.gap;
+  else for(k=to;k<f;k++)off-=G[k].h+d.gap;
+  var key=d.box.getAttribute('data-k');
+  var fin=function(){
+    G.forEach(function(g){g.n.style.transition='none';g.n.style.transform='';});
+    d.box.classList.remove('mk-drag');d.list.classList.remove('mk-dragging');
+    var folded=d.list.classList.contains('mk-sorting');d.list.classList.remove('mk-sorting');
+    if(!d.moved){mkRender();if(folded)mkDragAnchor(key,d.y);return;}
+    d.list.insertBefore(d.box,to>f?G[to].n.nextSibling:G[to].n);
+    // Rebuild from what is on screen. Each block yields its rows in their own order, so a run
+    // stays whole and stays internally ordered without any of that being tracked separately.
+    var seen=[],by={};
+    MK.rows.forEach(function(r){ (by[r.g||('_'+mkKey(r))]=by[r.g||('_'+mkKey(r))]||[]).push(r); });
+    [].forEach.call(document.querySelectorAll('#mkBody [data-k]'),function(node){
+      var k2=node.getAttribute('data-k');
+      for(var bk in by){
+        if(by[bk].length&&mkKey(by[bk][0])===k2&&seen.indexOf(bk)<0){seen.push(bk);break;}
+      }
+    });
+    var out=[];
+    seen.forEach(function(bk){out=out.concat(by[bk]);});
+    // Anything the DOM did not account for keeps its place at the end rather than vanishing.
+    MK.rows.forEach(function(r){if(out.indexOf(r)<0)out.push(r);});
+    MK.rows=out;
+    mkTouch();mkRender();
+    if(folded)mkDragAnchor(key,d.y);
+  };
+  // The held row settles into its slot rather than snapping there.
+  if(MOTION==='off'){fin();return;}
+  MKSETTLE=Date.now()+200;
+  d.box.style.transition='transform .18s cubic-bezier(.2,.8,.2,1)';
+  d.box.style.transform='translateY('+off+'px)';
+  setTimeout(fin,190);
+}
+// After a folded sort the cards open again; keep the one just moved where the finger left it.
+function mkDragAnchor(key,y){
+  var n=document.querySelector('#mkBody [data-k="'+key+'"]');if(!n)return;
+  var scr=mkScroller(n.parentNode);if(!scr)return;
+  scr.scrollTop+=n.getBoundingClientRect().top-Math.max(60,y-30);
 }
 function mkTidyGroups(){
   var seen={};
