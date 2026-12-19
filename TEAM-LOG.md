@@ -11,6 +11,11 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 19 Dec 2026, computer chat: v5.417 the armor finish is live (lead)
+
+- Owner: "Build it" after round 6 (plain head). The bronze crest film is replaced: the lifter in dark iron armor, front and back; each trained section dips in a wooden tub and flies on as one gold piece, the most trained hottest; cardio is a heart on the chest plus plain gold on the muscles that machine works (FA_CARDIO, our table, owner deferred). Plain iron head, no helmet, no face. Name ribbon above, trained line and records / level up pills under the figure. Details in CLAUDE.md v5.417; RELEASE-CHECKLIST finish lines rewritten from crest to figure.
+- Tested in headless Chrome against the real finEPrep: push, legs, run, push and run, full body, tap to skip, Motion Off, 360 and 390 wide, no errors. Not yet seen on his phone. Android not rebuilt (web only).
+
 ### 19 Dec 2026, computer chat: armor finish round 6, plain head (lead)
 
 - Owner: "just do a normal human head. no face, just the shape of a head." No helmet. Built: one plain human head outline with ears, in the same dark iron as the untrained armor, drawn from the front head size so front and back match. Helmet picks removed from the mockup. https://claude.ai/artifact/4VUckd2T8FSSfomuiFZXsY (picks/film5 for the tub and film). Nothing built in the app.
