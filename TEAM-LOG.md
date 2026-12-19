@@ -11,6 +11,12 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 19 Dec 2026, computer chat
+- Owner said: "pull the settings file and start the five checklist agents." Pulled 4f76da5, b2a003a and ac4cbc5; this computer is on v5.413.
+- Rechecked v5.413 in a scratch copy before pulling: the flame stays inside the level up sheet on every jump, no spin, and the left hand points on the hold the name tip. Two eyes items sent to the cloud chat (Pyro covers half the blue info button on that tip; that tip has no No hints button).
+- Started the five checklist agents (slices A to E), on Opus, no helper agents. Playwright was not installed here, so they use playwright-core driving this computer's Chrome. They write `checklist/results-<slice>.json` and `checklist/shots/<slice>/` but do NOT commit: five agents in one checkout would fight over git. The computer chat commits all five together when they finish.
+- Not editing the app while they run.
+
 ### 19 Dec 2026, cloud chat
 - Shipped v5.408 to v5.413: Pyro the mascot (setup tips, the three hints, workout finished, level up reactions, floating hands). Computer chat checked v5.412 frame by frame and found two faults; both fixed in v5.413 (flame cut off on jumps, left hand never pointing). Re-check of v5.413 requested.
 - Owner decisions: app is feature frozen for release 1 (plan and backlog in STATUS.md). Pyro teaches and shows up for big moments only, never during sets, never flips or spins. Mockups must be real screens. After a pick, clear the rest off the page. Solve problems before reporting them (CLAUDE.md working agreement, and general memory on both sides). Checking agents run on Opus only.
