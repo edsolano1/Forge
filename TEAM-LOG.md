@@ -11,6 +11,16 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 19 Dec 2026, computer chat: his review of the before and after page, v5.416 (lead)
+
+- Owner reviewed the v5.414 before and after page by voice. Anything he did not mention is approved.
+- Weight wheel floor: he asked if it assumes an Olympic bar. It does not: the floor is the bar picked for that lift in the number sheet (DB.exBar), or the guess for it. Approved.
+- Reps to minutes starting at a sensible number: approved.
+- The exercise screen: he wants a deep pass on the session exercise card and its menu ("users will spend 90% of their time on this screen"). He asked to be asked about it later in detail. Not started.
+- British wording: keep searching. v5.416 fixed five more lines; nothing else found.
+- Finish screen: not sold on the shield. His idea: the workout earns the piece of armor for the muscle group it worked most. Mockup made with eight gold pieces, three layouts (A piece replaces the crest, B piece on the crest, C plus a week armor rack) and four questions, saving to its db at picks/<key>: https://claude.ai/artifact/4VUckd2T8FSSfomuiFZXsY . Nothing built yet.
+- Still open for him: the drag A or B pick, the release checklist Fix picks, the phone 1.12 and watch 1.47 installs.
+
 ### 19 Dec 2026, computer chat: v5.415, builder drag glides (lead)
 
 - Owner: the builder drag looked jerky, not buttery. Agent D had found that dragging up never ended or saved and that there was no edge scroll (fixed in v5.414); the jerkiness itself was not on any agent list.

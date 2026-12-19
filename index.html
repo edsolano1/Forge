@@ -4290,7 +4290,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 <div class="ovl" id="mkSSOvl">
   <div class="sheet">
     <h3 id="mkSSTtl">Run it with</h3>
-    <p>They run back to back, sharing one rest at the end. Pick as many as go round before you are back at the start.</p>
+    <p>They run back to back, sharing one rest at the end. Pick as many as you want in one round.</p>
     <div class="swaplist" id="mkSSList" style="margin-top:12px"></div>
     <div class="sheet-btns">
       <div class="btn" onclick="closeOvl('mkSSOvl')">Cancel</div>
@@ -5688,7 +5688,7 @@ var GEN_TXT={
   unsealBtn: 'Unlock the week',
   unsealMsg: 'Every locked day opens again so you can run it again. Nothing is deleted. All of it stays in your history.',
   unsealTtl: 'Unlock the week?',
-  unsealYes: 'Go round again',
+  unsealYes: 'Go around again',
   sealTtl1:  'Close out the open session?',
   sealTtlN:  'Close out the open sessions?',
   sealYes:   'Close out and continue',
@@ -8734,7 +8734,7 @@ stairs:{name:'Stairmaster',cycle:1,period:1600,views:['side','rear'],labels:['Si
   }},
 cbike:{name:'Stationary Bike',cycle:1,period:1385,views:['side','quarter'],labels:['Side','From the front, off to one side'],cx:[232,226],ground:[70,410],up:1,
   lit:{quad:2,glute:1,ham:1,calf:1},
-  says:'The front of the thighs pushes the pedals round. The backside, the back of the thighs and the calves help.',
+  says:'The front of the thighs pushes the pedals around. The backside, the back of the thighs and the calves help.',
   pose:function(k){
     var th=TAU*k, hub=[58,0], r=rider(th,{hub:hub,L:161,lean:30}), p=r.p, g=r.gear;
     p.hand=[-30,246,80];p.elbPole=[-.5,-1,-.3];p.layer=BL;
@@ -9123,7 +9123,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.415';
+var APPV='v5.416';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -9477,7 +9477,7 @@ hamstr:{s:"Seated on the floor, one leg long, the other folded in.",c:["Fold at 
 stairs:{s:"Step on and pick a pace you can hold. Hands off the rails if you can.",c:["Whole foot on the step, stand tall","One step at a time, steady rhythm","Build time before building the level"],m:"Draping your weight on the rails. That subtracts the exercise."},
 treadrun:{s:"Flat or a touch of incline, a pace you could hold a broken conversation at.",c:["Quick, quiet feet. Land under the body","Elbows bent, shoulders easy","Build time before building speed"],m:"Holding the front rail. If you need it, slow down."},
 treadwalk:{s:"Speed low, incline high, and no holding the rails.",c:["Stand tall and lean into the hill from the ankles","Long steps, arms swinging, like a real hill","Have to grab the rail? Lower the incline a notch"],m:"Hanging off the console. The incline only counts if you carry yourself up it."},
-cbike:{s:"Seat height so the knee keeps a slight bend at the bottom of the pedal turn.",c:["Resistance high enough that the legs work, not the spin","Smooth circles: push down AND pull up all the way round","A steady pace you can breathe with"],m:"Spinning fast against nothing. Fast pedals with no resistance is a fan, not a workout."},
+cbike:{s:"Seat height so the knee keeps a slight bend at the bottom of the pedal turn.",c:["Resistance high enough that the legs work, not the spin","Smooth circles: push down AND pull up all the way around","A steady pace you can breathe with"],m:"Spinning fast against nothing. Fast pedals with no resistance is a fan, not a workout."},
 ellip:{s:"Feet centered on the pedals, hands on the moving handles.",c:["Push AND pull the handles. Whole-body or nothing","Stay tall, no slumping onto the arms","Heels down to keep the glutes in it"],m:"Letting the arms just ride along. Drive them."},
 rower:{s:"Feet strapped in, handle in both hands, sitting tall. At the start the shins are upright.",c:["Push with the legs first, then swing the back, then pull the arms","Reverse it coming forward: arms, back, then knees","Lean forward only a little at the start, never folded over the knees","Push hard going back; the slide forward is rest"],m:"Pulling with the arms first. The order is legs, back, arms, every stroke."},
 jumprope:{s:"Rope sized so the handles reach the armpits when you stand on its middle.",c:["Small hops, an inch off the floor","The wrists turn the rope. The arms barely move","Land soft on the balls of the feet"],m:"Jumping high and tucking. Keep the hops small."},
@@ -12612,7 +12612,7 @@ function offerReopen(){
   try{seen=localStorage.getItem(REOPENKEY)||'';}catch(e){}
   if(seen===wk)return;
   try{localStorage.setItem(REOPENKEY,wk);}catch(e){}
-  ask('Start every workout fresh to go round again, or leave it and the week starts fresh when it turns over.',
+  ask('Start every workout fresh to go around again, or leave it and the week starts fresh when it turns over.',
       function(){sfxUnseal();runWipe(doUnseal);},
       'The whole week, complete',TXT('unsealYes'));
 }
@@ -26261,7 +26261,7 @@ var EZ_STEPS=[
     ['strong','Get strong','Heavy weight, five reps at a time, long rests',WZ.goal[0]],
     ['muscle','Build muscle','Medium weight, 8 to 15 reps, steady pace',WZ.goal[1]],
     ['lean','Lose weight','Exercises paired up to keep you moving, cardio to finish, and a daily walk',WZ.goal[2]],
-    ['move','Just get moving','Lighter all round, shorter days, plus the daily walk',WZ.goal[3]]];}}
+    ['move','Just get moving','Lighter overall, shorter days, plus the daily walk',WZ.goal[3]]];}}
 ];
 // into: 'days' places the week on the calendar (a first run has an empty one waiting);
 // 'saved' parks it in Saved workouts instead, because an existing user already HAS a week
