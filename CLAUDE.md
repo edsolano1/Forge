@@ -41,6 +41,14 @@ main constraint on how to work in it. See **Traps** below before editing.
   Owner's words (8 Sep 2026): *there are times where we are just adding bells and whistles for no
   reason... If there is nothing to improve, simply state it so we don't over engineer.*
 - **The user is not a coder.** Short answers by default; they will ask for detail.
+- **Solve it, do not just report it.** Owner's words (19 Dec 2026): *if you run into a problem,
+  please try to find a solution, dont just give up or tell me, it's not working. Dont be a lazy
+  employee.* When something fails or looks blocked, try the other ways through first: read the
+  actual error text for the remedy it names, look for another tool or route, and only then come
+  back, with what was tried and the one thing needed from him. What prompted it: a cloud chat
+  reported "the bridge to the desktop is blocked" for several turns when the refusal itself named
+  the fix (an approval card it could have shown him at once). This does not loosen the rules on
+  risky or irreversible actions; those still get asked first.
 - **Only the Forge theme is in scope** until the themes get their own v5.x pass. Obsidian,
   Frost and Moonwell stay frozen (`THEMES_ON=0`) — check whether a selector is theme-scoped
   before changing it.
