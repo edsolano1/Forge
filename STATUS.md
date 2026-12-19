@@ -168,6 +168,19 @@ questions (splash overlap, rest chips wrapping in the builder) that only the pho
 
 **Mascot and release (owner, 18 Dec):** the order is mascot first, then the last finishing touches for the Play Store release. The mascot is chosen: a plain three layer flame with a face and no arms, named Pyro (owner, 18 Dec). He rides along on the setup screens with one tip each (intro B, built in v5.408). **Backlog, not to be built yet:** the avatar extras the owner liked: a flame that grows with the streak, smith ranks shown as a ring (iron, bronze, silver, gold), and earned gear from milestones.
 
+**Release plan and scope freeze (owner, 19 Dec):** the app is feature frozen for release 1. From here only three kinds of work go in: fixing something broken, a store requirement, and wording. Every new idea goes in the backlog below and waits for the next round. Pyro has his floating hands (v5.412) and is done for release 1.
+
+Good enough to release means all of these are true:
+1. A brand new person can go from install to a finished first workout with nothing breaking (welcome, setup, week, log sets, finish, level up).
+2. The owner's own data survives the update, and backup and restore work.
+3. The phone app and the watch are built from the frozen version and both run it.
+4. A full test run on the real phone turns up no blocker. Blips and Pyro's motions get heard and seen there for the first time.
+5. The store page is complete: name, short and long description, icon, feature picture, phone screenshots, privacy policy link, data safety form, content rating, and a signed release build uploaded.
+
+Order of work: (a) freeze and install on phone and watch from the owner's computer, (b) the real phone test run, fix only blockers, (c) store page materials, (d) upload to a closed test, (e) public release. If the developer account is a personal one made after November 2023, Google requires a closed test with at least 12 testers for 14 days before public release, so (d) should start as early as possible.
+
+**Backlog for the next round, not release 1:** Pyro scene animations (holding a sword up at a level up, hammering a sword on a small anvil at a reforge), the flame that grows with the streak, smith ranks, earned gear, the other themes, Health Connect sync, kettlebell drawings on more lifts, the tutorial rewrite beyond the three tips.
+
 In order of when we plan to touch it:
 
 1. **Tutorial rewrite** — *parked until the very end, on purpose.* The tour's script must teach the app as it now is: per-day completion, superset rest pacing, the Units setting, the one-editor flow. Writing it earlier would have meant rewriting it after every change above. *(Started v4.159: the sample week itself was rebuilt light — three workouts instead of a filled board, one of them cardio, and the demo lift is now a dumbbell bench at 20 lb raised to 25, so the example excludes nobody. The script pass is still to come.)*
