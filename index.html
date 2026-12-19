@@ -782,6 +782,10 @@ body.arriving .foot{animation-delay:.72s;}
 @keyframes arrive{from{opacity:0;transform:translateY(9px);}to{opacity:1;transform:none;}}
 @media(prefers-reduced-motion:reduce){
   body.arriving #home > *,body.arriving #weekCards > *{animation-duration:.01s;}}
+/* v5.414: Motion Off is decoration off, so the board is simply there, and the hearth holds still.
+   The id is needed: #bg > .bg-light below sets the animation at id strength. */
+html.mo-off body.arriving #home > *,html.mo-off body.arriving #weekCards > *{animation:none;opacity:1;}
+html.mo-off body.forge #bg > .bg-light{animation:none;opacity:.7;}
 
 /* Four worlds is too many to tell apart by name alone, so each one says what it is. */
 .thcard{display:flex;align-items:flex-start;gap:12px;padding:14px;border:1px solid var(--line);
@@ -811,6 +815,9 @@ body.arriving .foot{animation-delay:.72s;}
 #undoNote.on i{animation:undoRun 5s linear forwards;}
 @keyframes undoRun{from{transform:scaleX(1);}to{transform:scaleX(0);}}
 body:has(.timer-pill.on) #undoNote{bottom:calc(84px + env(safe-area-inset-bottom,0px));}
+/* v5.414: with a sheet up the note moves to the top, so it never covers the sheet's bottom row ("Take it off"). */
+body:has(.ovl.on) #undoNote{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-14px);}
+body:has(.ovl.on) #undoNote.on{transform:translate(-50%,0);}
 .ttime{font-family:var(--mono);font-size:20px;font-weight:500;min-width:58px;text-align:center;letter-spacing:-.03em;}
 .tbtn{font-size:13px;font-weight:500;padding:10px 11px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--txt2);cursor:pointer;}
 .tbtn:hover{color:var(--txt);}
@@ -2366,6 +2373,8 @@ body.forge .mk-setadj{border:1px solid #4a2c1c;border-radius:999px;background:#1
 body.forge .mk-setadj > span{color:var(--txt2);font-size:11px;}
 body.forge .mk-adj{border-radius:50%;border-color:#4a2c1c;color:#fff6e6;width:40px;height:40px;font-size:20px;}
 body.forge .mk-foot .mk-link{padding:0 12px;border-radius:999px;border:1px solid #4a3a6a;color:var(--match);background:rgba(143,111,190,.06);font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;height:48px;}
+body.forge #exEditOvl .mk-link{padding:0 14px;border-radius:999px;border:1px solid #4a3a6a;color:var(--match);background:rgba(143,111,190,.06);font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;height:44px;}   /* v5.414: was a 23px white pill */
+body.forge #exEditOvl .mk-link svg{width:16px;height:16px;}
 body.forge .mk-grp{border:0;border-left:3px solid var(--match);border-radius:0;background:transparent;padding:0 0 0 8px;}
 body.forge .mk-grp-h span:first-child{color:var(--match);}
 body.forge .mk-unlink{border-radius:999px;border-color:#4a3a6a;color:var(--match);font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:13px;min-height:40px;display:inline-flex;align-items:center;}
@@ -2508,12 +2517,14 @@ body.forge.wkpast #weekCards{filter:hue-rotate(168deg) saturate(.62) brightness(
 body.forge.wkpast #bg{filter:hue-rotate(168deg) saturate(.5);}
 body.forge.wkpast #weekLabel{color:#d8e4ee;}
 #weekCards{touch-action:pan-y;}
-.pw-dots{display:flex;align-items:center;gap:7px;margin-left:auto;}
+.pw-dots{display:flex;align-items:center;gap:0;margin-left:auto;margin-right:-8px;}
 .pw-dots:empty{display:none;}
-.pw-dots i{width:7px;height:7px;border-radius:50%;background:#4a2c1c;cursor:pointer;transition:background .2s,transform .2s;position:relative;}
-.pw-dots i::after{content:'';position:absolute;inset:-9px;}
-.pw-dots i.on{background:var(--gold);transform:scale(1.25);}
-body.wkpast .pw-dots i.on{background:#9fb0c2;}
+/* v5.414: each dot is its own 24 by 40 tap box side by side, the dot drawn in its middle. The old
+   boxes were 25px around 7px dots set 7px apart, so they overlapped and This week took Last week's taps. */
+.pw-dots i{width:24px;height:40px;margin:-12px 0;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.pw-dots i::before{content:'';width:7px;height:7px;border-radius:50%;background:#4a2c1c;transition:background .2s,transform .2s;}
+.pw-dots i.on::before{background:var(--gold);transform:scale(1.25);}
+body.wkpast .pw-dots i.on::before{background:#9fb0c2;}
 .pw-sum{font-size:13px;color:#9fb0c2;margin:-6px 2px 12px;}
 .pw-back{display:block;margin:6px auto 4px;color:#ffb070;background:transparent;border:1px solid #7a4a2a;border-radius:999px;padding:11px 20px;min-height:42px;cursor:pointer;font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;}
 .pw-back[hidden]{display:none;}
@@ -3950,7 +3961,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 <svg id="artDefs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><linearGradient id="afg2a1206" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#c4541c"/><stop offset=".5" stop-color="#2a1206"/><stop offset="1" stop-color="#1a0b04"/></linearGradient><linearGradient id="afg2e8b45" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#68cd81"/><stop offset=".5" stop-color="#2e8b45"/><stop offset="1" stop-color="#1d562b"/></linearGradient><linearGradient id="afg2f6fd0" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#7ea6e2"/><stop offset=".5" stop-color="#2f6fd0"/><stop offset="1" stop-color="#1d4581"/></linearGradient><linearGradient id="afg4f6078" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#8b9bb2"/><stop offset=".5" stop-color="#4f6078"/><stop offset="1" stop-color="#313c4a"/></linearGradient><linearGradient id="afg4f8dff" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#92b8ff"/><stop offset=".5" stop-color="#4f8dff"/><stop offset="1" stop-color="#0049cf"/></linearGradient><linearGradient id="afg4fae68" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#91cda1"/><stop offset=".5" stop-color="#4fae68"/><stop offset="1" stop-color="#316c40"/></linearGradient><linearGradient id="afg5a94e6" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#99bdf0"/><stop offset=".5" stop-color="#5a94e6"/><stop offset="1" stop-color="#1a57ac"/></linearGradient><linearGradient id="afg6a5acd" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#a399e0"/><stop offset=".5" stop-color="#6a5acd"/><stop offset="1" stop-color="#382b8c"/></linearGradient><linearGradient id="afg6f8299" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#a6b2c0"/><stop offset=".5" stop-color="#6f8299"/><stop offset="1" stop-color="#445160"/></linearGradient><linearGradient id="afg6f9fd8" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#a6c3e7"/><stop offset=".5" stop-color="#6f9fd8"/><stop offset="1" stop-color="#2b60a0"/></linearGradient><linearGradient id="afg7a4a26" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#cb8a5a"/><stop offset=".5" stop-color="#7a4a26"/><stop offset="1" stop-color="#4c2e18"/></linearGradient><linearGradient id="afg8f7a5e" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#bcad99"/><stop offset=".5" stop-color="#8f7a5e"/><stop offset="1" stop-color="#594c3a"/></linearGradient><linearGradient id="afg8fa3b8" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#bac6d3"/><stop offset=".5" stop-color="#8fa3b8"/><stop offset="1" stop-color="#4f657c"/></linearGradient><linearGradient id="afg8fc0ff" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#bad8ff"/><stop offset=".5" stop-color="#8fc0ff"/><stop offset="1" stop-color="#006cf7"/></linearGradient><linearGradient id="afga08a6c" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#c4b6a4"/><stop offset=".5" stop-color="#a08a6c"/><stop offset="1" stop-color="#655641"/></linearGradient><linearGradient id="afga8703e" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#d0a680"/><stop offset=".5" stop-color="#a8703e"/><stop offset="1" stop-color="#684526"/></linearGradient><linearGradient id="afgb7bec9" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#d2d7de"/><stop offset=".5" stop-color="#b7bec9"/><stop offset="1" stop-color="#667388"/></linearGradient><linearGradient id="afgb9a889" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#d4c9b6"/><stop offset=".5" stop-color="#b9a889"/><stop offset="1" stop-color="#7d6b4a"/></linearGradient><linearGradient id="afgc94f12" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#f08c59"/><stop offset=".5" stop-color="#c94f12"/><stop offset="1" stop-color="#7d310b"/></linearGradient><linearGradient id="afgc9b89a" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#ded3c0"/><stop offset=".5" stop-color="#c9b89a"/><stop offset="1" stop-color="#8f774d"/></linearGradient><linearGradient id="afgd8a41c" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#ecc96d"/><stop offset=".5" stop-color="#d8a41c"/><stop offset="1" stop-color="#866611"/></linearGradient><linearGradient id="afge08a12" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#f3b865"/><stop offset=".5" stop-color="#e08a12"/><stop offset="1" stop-color="#8b560b"/></linearGradient><linearGradient id="afge0a03c" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#ecc486"/><stop offset=".5" stop-color="#e0a03c"/><stop offset="1" stop-color="#986618"/></linearGradient><linearGradient id="afgf0761c" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#f6aa72"/><stop offset=".5" stop-color="#f0761c"/><stop offset="1" stop-color="#9c480a"/></linearGradient><linearGradient id="afgf3e6d0" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#f8f0e2"/><stop offset=".5" stop-color="#f3e6d0"/><stop offset="1" stop-color="#d09d47"/></linearGradient><linearGradient id="afgffb648" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#ffd28e"/><stop offset=".5" stop-color="#ffb648"/><stop offset="1" stop-color="#cb7a00"/></linearGradient><linearGradient id="afgffc53d" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#ffdb87"/><stop offset=".5" stop-color="#ffc53d"/><stop offset="1" stop-color="#c48900"/></linearGradient><linearGradient id="afgffc56e" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#ffdba5"/><stop offset=".5" stop-color="#ffc56e"/><stop offset="1" stop-color="#e28800"/></linearGradient><linearGradient id="afu1d3f73" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="75" y2="100"><stop offset="0" stop-color="#4a7fd1"/><stop offset=".5" stop-color="#1d3f73"/><stop offset="1" stop-color="#122747"/></linearGradient><linearGradient id="afu4f8dff" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="75" y2="100"><stop offset="0" stop-color="#92b8ff"/><stop offset=".5" stop-color="#4f8dff"/><stop offset="1" stop-color="#0049cf"/></linearGradient><linearGradient id="afu6a5acd" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="75" y2="100"><stop offset="0" stop-color="#a399e0"/><stop offset=".5" stop-color="#6a5acd"/><stop offset="1" stop-color="#382b8c"/></linearGradient><linearGradient id="afu8fa3b8" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="75" y2="100"><stop offset="0" stop-color="#bac6d3"/><stop offset=".5" stop-color="#8fa3b8"/><stop offset="1" stop-color="#4f657c"/></linearGradient><linearGradient id="afua99bff" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="75" y2="100"><stop offset="0" stop-color="#cac1ff"/><stop offset=".5" stop-color="#a99bff"/><stop offset="1" stop-color="#2400fe"/></linearGradient><linearGradient id="afub9a889" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="75" y2="100"><stop offset="0" stop-color="#d4c9b6"/><stop offset=".5" stop-color="#b9a889"/><stop offset="1" stop-color="#7d6b4a"/></linearGradient><linearGradient id="afuf0761c" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="75" y2="100"><stop offset="0" stop-color="#f6aa72"/><stop offset=".5" stop-color="#f0761c"/><stop offset="1" stop-color="#9c480a"/></linearGradient><linearGradient id="afuf3e6d0" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="75" y2="100"><stop offset="0" stop-color="#f8f0e2"/><stop offset=".5" stop-color="#f3e6d0"/><stop offset="1" stop-color="#d09d47"/></linearGradient><linearGradient id="afuffc53d" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="75" y2="100"><stop offset="0" stop-color="#ffdb87"/><stop offset=".5" stop-color="#ffc53d"/><stop offset="1" stop-color="#c48900"/></linearGradient><linearGradient id="afuffc56e" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="75" y2="100"><stop offset="0" stop-color="#ffdba5"/><stop offset=".5" stop-color="#ffc56e"/><stop offset="1" stop-color="#e28800"/></linearGradient><filter id="afShadow" x="-10%" y="-10%" width="125%" height="130%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.8" flood-color="#000" flood-opacity=".55"/></filter></defs></svg>
 <div id="turn"><div class="tpage"></div><div class="tspine"></div></div>
 <div id="wipe"><div id="wcover"></div><canvas id="wipecv"></canvas></div>
-<div id="splash" onclick="dismissSplash()">
+<div id="splash" onclick="splashTap()">
   <div class="sp-moon" hidden></div>
   <div class="sp-leaf l3" hidden></div>
   <div class="sp-leaf l2" hidden></div>
@@ -4215,7 +4226,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 <div class="ovl" id="exNoteOvl">
   <div class="sheet" style="max-width:420px">
     <h3 id="exNoteName" data-ttl="Your note">Note</h3>
-    <div class="footnote" style="margin:0 2px 8px">Yours, not the app's. It stays on this exercise every time it comes round.</div>
+    <div class="footnote" style="margin:0 2px 8px">Yours, not the app's. It stays on this exercise every time it comes around.</div>
     <textarea id="exNoteBox" rows="5" placeholder="Seat 4, back pad 2. Keep elbows tucked." oninput="exNoteAuto()"></textarea>
     <!-- The one fact about an exercise the app cannot work out for itself, now settable on
          EVERY exercise rather than only at custom creation: on an assisted machine the
@@ -4394,7 +4405,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <clipPath id="fxHeatClip"><rect id="fxHeatRect" x="-20" y="-142" width="40" height="0"/></clipPath>
   </defs>
 </svg>
-<div class="ovl" id="lvlOvl">
+<div class="ovl" id="lvlOvl" onclick="if(event.target===this)backCloses(this.id)">
   <div class="sheet lvl-s" style="max-width:440px" onclick="lvlSkip(event)">
     <!-- Level up (v5.363, owner picked version A of the stat sheet, 8 Dec). Two swords slide in
          and clash with sparks behind the banner, then each lift lands with a clank on the rack,
@@ -4719,7 +4730,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 </div>
 
 <!-- The day sheet (v5.234). Opened by the day column, or by holding a card on it. -->
-<div class="ovl" id="dayOvl">
+<div class="ovl" id="dayOvl" onclick="if(event.target===this)backCloses(this.id)">
   <div class="sheet" style="max-width:440px">
     <div class="dsh">
       <span class="dsd"><b id="dsDow"></b><i id="dsNum"></i></span>
@@ -9105,7 +9116,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.413';
+var APPV='v5.414';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -10862,6 +10873,8 @@ function lvlFinish(ups,nos,stay){
   if(sessionOpen())renderSession();
   try{wearPush();}catch(e){}   // v5.385: a raise taken mid workout reaches the wrist at once
   try{finLvlDraw();}catch(e){}
+  // Pyro on the finish screen stops asking for raises that were just answered (v5.414).
+  try{var fo=document.getElementById('exportOvl');if(fo&&fo.classList.contains('on')&&PYFIN_A)pyroFin(PYFIN_A[0],PYFIN_A[1]);}catch(e){}
 }
 // The hard no. Pinned to this session and these targets, so logging the lift again brings it back
 // on its own, and the hold menu brings it back before that.
@@ -12322,7 +12335,7 @@ function bonusActions(id,dk){
   openHeld('mkActOvl');
 }
 function bonusKeep(id){
-  shelve(id);saveDB();closeOvl('mkActOvl');savedOpen();renderHome();
+  shelve(id);saveDB();closeOvl('mkActOvl');renderHome();savedShow();   // opens the shelf, as the menu says (v5.414)
   try{sfxLog();}catch(e){}
 }
 function bonusTap(id,dk){
@@ -12707,6 +12720,13 @@ document.documentElement.style.background=                 // no pale gutter if 
 // body.booting. The 0 path did not, and that is what held the whole ground at opacity 0 for
 // three builds. See the comment in dismissSplash.
 var SPLASH_ON=1;
+// A tap skips the film to its last frame, holds it half a second so the word is seen, and hands
+// over (v5.414). It used to call dismissSplash, which waits for the film to end, so a tap did nothing.
+function splashTap(){
+  var sp=document.getElementById('splash');
+  try{if(sp&&sp.__skipFilm)sp.__skipFilm();}catch(e){}
+  dismissSplash();
+}
 function dismissSplash(){
   if(splashGone)return;
   // The word, the line and the tagline land after the blow, and since v5.229 the blow waits for
@@ -13380,6 +13400,11 @@ function frame(now){
  F.draw(d,Math.min(t,REST));
  if(t<REST)requestAnimationFrame(frame);
 }
+sp.__skipFilm=function(){
+ if(!started||splashGone||sp.__skipped)return;sp.__skipped=1;
+ t0=performance.now()-REST;blown=3;F.draw(d,REST);strike();
+ sp.__struckAt=Date.now()-820;sp.__filmEnd=Date.now()+500;
+};
 function go(){if(started)return;started=true;
  if(off||!window.requestAnimationFrame){F.draw(d,REST);strike();sp.__filmEnd=Date.now()+900;return;}
  t0=performance.now();sp.__filmEnd=Date.now()+HOLD;requestAnimationFrame(frame);
@@ -14217,7 +14242,10 @@ function hintFly(r){
   var f=document.getElementById('hintFly'),e=document.getElementById('hintBar'),hp=document.getElementById('hintPy');
   if(!f||!e||!hp)return;
   var lf=(r.left+r.width/2)<window.innerWidth/2&&r.width>90;
-  var x=Math.max(4,Math.min(window.innerWidth-48,lf?r.right-14:r.left-30)),y=Math.max(4,r.top-38);
+  // On the name the How to i sits right after it, so he stays on the name's own right end
+  // instead of hanging past it over the i (v5.414).
+  var rx=lf?(HINTNOW==='exhold'?r.right-58:r.right-14):r.left-30;
+  var x=Math.max(4,Math.min(window.innerWidth-48,rx)),y=Math.max(4,r.top-38);
   if(!f.classList.contains('on')){
     if(!f.firstChild)f.innerHTML=pyroSvg();
     var b=hp.getBoundingClientRect();
@@ -14252,7 +14280,11 @@ document.addEventListener('pointerdown',function(ev){
 // The session screen owes two hints. Never both in one sitting: the anvil on the first visit,
 // and the hold only once a session has actually been finished, so a first timer is taught the
 // one thing they cannot do without and nothing else.
+// No hint lands on a screen still sliding in (v5.414): it waits for the slide to settle.
+var SLIDE_UNTIL=0,HSWT=0;
 function hintSession(){
+  var wait=SLIDE_UNTIL-Date.now();
+  if(wait>0){clearTimeout(HSWT);HSWT=setTimeout(function(){var ss=document.getElementById('session');if(ss&&ss.classList.contains('on'))hintSession();},wait+80);return;}
   if(!hintSeen('log')){showHint('log','session');return;}
   if((DB.logs||[]).length)showHint('exhold','session');
 }
@@ -14505,13 +14537,15 @@ function openEdit(id,i,which,quiet){
   var curEl=document.getElementById((which==='w'?'w-':'r-')+id+'-'+i);
   var cur=parseFloat(curEl.value)||parseFloat(curEl.placeholder)||0;
   var isSec=(r.sets.split('\n')[i]||'').indexOf('sec')>-1;
-  edCtx={id:id,i:i,which:which,val:cur,open:cur,isSec:isSec,ex:rex,nm:r.name};
-  document.getElementById('edEx').textContent=which==='w'?'Weight':(isSec?'Seconds':'Reps');
+  // A cardio box counts minutes or calories, never reps (v5.414): it used to open as a Reps wheel.
+  var ln0=(r.sets.split('\n')[i]||''),cu=/\bmin\b/.test(ln0)?'min':/\bcal\b/.test(ln0)?'cal':null;
+  edCtx={id:id,i:i,which:which,val:cur,open:cur,isSec:isSec,ex:rex,nm:r.name,cu:cu};
+  document.getElementById('edEx').textContent=which==='w'?'Weight':(isSec?'Seconds':cu==='min'?'Minutes':cu==='cal'?'Calories':'Reps');
   document.getElementById('edSet').textContent=r.name+' \u00b7 Set '+(i+1);
   // wUnitName itself, so this label cannot drift from the unit beside every number (v5.266).
   // It used to spell the weight out because the other two branches are whole words; short won,
   // and the symbol won over kgs, which is not a unit.
-  document.getElementById('edUnit').textContent=which==='w'?wUnitName():(isSec?'seconds':'reps');
+  document.getElementById('edUnit').textContent=which==='w'?wUnitName():(isSec?'seconds':cu==='min'?'minutes':cu==='cal'?'calories':'reps');
   edPad();
   edCtx.plan=(r.sets.split('\n')[i]||'').trim();   // the plan's own line, in pounds, for the drum
   var tgt=fmtLine((r.sets.split('\n')[i]||'').trim());
@@ -14670,6 +14704,16 @@ function edTypeIt(){
   edDrumClose();
   var b=document.getElementById('edBig');if(b){try{b.focus();b.select();}catch(e){}}
 }
+function edRange(id,name){
+  var e=EX[id]||EX[slotBase(id||'')]||null;
+  if(e&&e.inv)return {lo:0,hi:2000};   // assisted: 0 is no help at all, a real choice
+  var n=String(name||''),kb=/\bkettlebell\b/i.test(n)||/^kb/.test(slotBase(id||''));
+  if(kb)return {lo:UNIT_KG?4/0.45359237:5,hi:UNIT_KG?48/0.45359237:110};
+  if(isDb(id,name))return {lo:2.5,hi:200};
+  var lo=2.5;
+  try{if(edpFor(id,name)){var bk=edpBar(id,name);PL_BARS.forEach(function(b){if(b.k===bk&&b.lb>0)lo=UNIT_KG?b.kg/0.45359237:b.lb;});}}catch(x){}
+  return {lo:lo,hi:2000};
+}
 function edDrumOpen(curEl){
   var ctx=edCtx;if(!ctx)return;
   // Reps ride the same drum (v5.377, owner picked it from the backlog mockup): whole numbers
@@ -14688,6 +14732,12 @@ function edDrumOpen(curEl){
     while(x>0&&g++<400){var n=notchW(ctx.ex,ctx.nm,x,true);if(!(n<x))break;down.push(n);x=n;}
     y=cur;g=0;
     while(g++<400){var m=notchW(ctx.ex,ctx.nm,y,false);if(!(m>y)||m>2000)break;up.push(m);y=m;}
+    // Only weights the lift can really be (v5.414): nothing under the bar it is loaded on, no
+    // empty dumbbell or kettlebell, and no rack past what gyms carry. An assisted lift keeps 0,
+    // which is no help at all. The number already in the box is always kept.
+    var rg=edRange(ctx.ex,ctx.nm);
+    down=down.filter(function(v){return v>=rg.lo-0.01;});
+    up=up.filter(function(v){return v<=rg.hi+0.01;});
   }
   var vals=down.reverse().concat([cur],up);
   // what this set was last time, and the plan's weight for it
@@ -14710,8 +14760,8 @@ function edDrumOpen(curEl){
   var pm=document.querySelector('#editOvl .ed-pm');if(pm)pm.style.display='none';
   if(EDD&&EDD.raf)cancelAnimationFrame(EDD.raf);
   var S=EDD={vals:vals,pos:down.length,vel:0,drag:null,raf:0,lastTick:down.length};
-  var ANG=22,R=115,N=vals.length-1,unitTxt=isR?'reps':wUnitName();
-  stage.setAttribute('aria-label',(isR?'Reps':'Weight')+' wheel. Arrow keys move one step.');
+  var ANG=22,R=115,N=vals.length-1,unitTxt=isR?(ctx.cu||'reps'):wUnitName();
+  stage.setAttribute('aria-label',(isR?(ctx.cu==='min'?'Minutes':ctx.cu==='cal'?'Calories':'Reps'):'Weight')+' wheel. Arrow keys move one step.');
   // UP only when the plan really is a raise on last time; otherwise it is just the plan.
   var isUp=!isR&&upW!=null&&last&&upW>last.w+0.6;
   function tag(v){return near(v,last&&last.w)?'<span class="mk last">LAST</span>':(upW!=null&&near(v,upW)?(isUp?'<span class="mk up">UP</span>':'<span class="mk plan">PLAN</span>'):'');}
@@ -16988,6 +17038,14 @@ function mkSlotTog(k){
   if(MK.id&&DB.custom[MK.id]){mkPlace(MK.id);saveDB();renderHome();}
   mkRender();
 }
+// SAVED takes it off every day and onto the shelf at once, like a day tile does (v5.414). It
+// only cleared the tiles on screen, so leaving by the back arrow kept it on its days.
+function mkSlotClear(){
+  if(MK.id&&openHere(MK.id)){mkNote(MOVE_BUSY);return;}
+  MK.slots=[];
+  if(MK.id&&DB.custom[MK.id]){mkPlace(MK.id);saveDB();renderHome();}
+  mkRender();
+}
 // Off every day first, then onto every chosen one. Days that filled while the sheet was open
 // are skipped rather than overstuffed; if nothing lands anywhere, the shelf catches it.
 function mkPlace(id){
@@ -17099,7 +17157,7 @@ function mkRender(){
        'onclick="'+(full?'mkNote(\'That day is full. Move something off it first.\')':'mkSlotTog(\''+d.k+'\')')+'">'+
        '<b>'+d.n.slice(0,3).toUpperCase()+'</b><small>'+(full?'Full':(n?n+' on it':'Free'))+'</small></div>';
   });
-  h+='<div class="mk-slot'+(MK.slots.length?'':' sel')+'" onclick="MK.slots=[];mkRender()"><b>SAVED</b><small>'+T.xl+'</small></div>';
+  h+='<div class="mk-slot'+(MK.slots.length?'':' sel')+'" onclick="mkSlotClear()"><b>SAVED</b><small>'+T.xl+'</small></div>';
   h+='</div>';
   }
   }
@@ -17271,7 +17329,11 @@ function mkMeasureUI(r,i){
 }
 function mkSetUnit(i,v,quiet){
   var r=MK.rows[i];if(!r)return;
+  var was=mkUnitOf(r),repsBoth=(was==='wr'||was==='reps')&&(v==='wr'||v==='reps');
   r.unit=v;r.hold=(v==='sec'||v==='min'||v==='cal');
+  // A real change of unit always starts the new one fresh (v5.414): 100 cal used to become
+  // 100 min. Weight and reps to reps only keeps the reps, which mean the same thing in both.
+  if(was!==v&&!repsBoth)r.r=0;
   // Changing what a set is measured in makes the old numbers meaningless - 145x8 is not 145
   // seconds - so the row resets to a sensible starting value for the new unit rather than
   // carrying a figure that means something else now.
@@ -17329,8 +17391,11 @@ function mkSetRest(i,k,part,v){
 function mkSetRestOpen(i,k){
   var r=MK.rows[i];if(!r)return;
   var A=mkRestsFor(r);
-  if(!parseRest(A[k])){A[k]='90 sec';mkRestWrite(r,A);}
-  r.restEdit=(r.restEdit===k+1)?0:k+1;
+  // Only OPENING the clock offers 90 seconds to start from. Closing it with OK used to pass
+  // through here too, so a rest set to 0:00 came back as 1:30 and none could never be said (v5.414).
+  var opening=(r.restEdit!==k+1);
+  if(opening&&!parseRest(A[k])){A[k]='90 sec';mkRestWrite(r,A);}
+  r.restEdit=opening?k+1:0;
   mkRender();
 }
 function mkSetsUI(r,i){
@@ -17474,11 +17539,39 @@ function mkDragStart(ev,el){
   if(!box)return;
   ev.preventDefault();
   var list=box.parentNode;
-  MKDRAG={box:box,list:list,y:ev.clientY,moved:false};
+  MKDRAG={box:box,list:list,y:ev.clientY,moved:false,el:el};
   box.classList.add('mk-drag');
-  try{el.setPointerCapture(ev.pointerId);}catch(e){}
-  el.onpointermove=mkDragMove;
-  el.onpointerup=el.onpointercancel=function(e){mkDragEnd(e,el);};
+  // Listen on the document, not the grip (v5.414). Moving a row UP moves the row itself in the
+  // page, which drops the grip's pointer capture, so the release never reached the grip: the
+  // drag never ended and the new order was never saved. Moving down moves the neighbour instead,
+  // which is why only up was broken.
+  document.addEventListener('pointermove',mkDragMove);
+  document.addEventListener('pointerup',mkDragUp);
+  document.addEventListener('pointercancel',mkDragUp);
+  MKDRAG.scr=mkScroller(list);
+  MKDRAG.tick=setInterval(mkDragEdge,16);
+}
+function mkDragUp(e){if(MKDRAG)mkDragEnd(e,MKDRAG.el);}
+// The nearest thing that scrolls, so a block can be carried past what is on screen.
+function mkScroller(n){
+  for(;n&&n!==document.body;n=n.parentElement){
+    var cs=getComputedStyle(n);
+    if(/auto|scroll/.test(cs.overflowY)&&n.scrollHeight>n.clientHeight+1)return n;
+  }
+  return document.scrollingElement||document.documentElement;
+}
+// Near the top or bottom edge the list scrolls under the finger, faster the closer it gets.
+function mkDragEdge(){
+  var d=MKDRAG;if(!d||!d.scr)return;
+  var top=0,bot=window.innerHeight,y=d.y,band=70,v=0;
+  if(d.scr!==document.scrollingElement&&d.scr!==document.documentElement){
+    var r=d.scr.getBoundingClientRect();top=Math.max(0,r.top);bot=Math.min(bot,r.bottom);
+  }
+  if(y<top+band)v=-Math.ceil((top+band-y)/6);
+  else if(y>bot-band)v=Math.ceil((y-(bot-band))/6);
+  if(!v)return;
+  var was=d.scr.scrollTop;d.scr.scrollTop=was+v;
+  if(d.scr.scrollTop!==was)mkDragMove({clientY:y});
 }
 function mkDragMove(ev){
   if(!MKDRAG)return;
@@ -17501,7 +17594,10 @@ function mkDragEnd(ev,el){
   if(!MKDRAG)return;
   var moved=MKDRAG.moved;
   MKDRAG.box.classList.remove('mk-drag');
-  el.onpointermove=el.onpointerup=el.onpointercancel=null;
+  document.removeEventListener('pointermove',mkDragMove);
+  document.removeEventListener('pointerup',mkDragUp);
+  document.removeEventListener('pointercancel',mkDragUp);
+  clearInterval(MKDRAG.tick);
   MKDRAG=null;
   if(!moved){mkRender();return;}
   // Rebuild from what is on screen. Each block yields its rows in their own order, so a run
@@ -17988,6 +18084,9 @@ function summarize(wk,A){
     });
   }
   var mins=sessMins(A);
+  // A record is one per LIFT, however many of its sets beat the old best (v5.414): three lifts
+  // beaten on every set used to read 10 records over a list of three.
+  prs=prList.length;
   return {sets:sets,vol:Math.round(vol),prs:prs,reps:reps,held:held,mins:mins,prNames:prNames,prList:prList,
           miss:missedLifts(wk,A),planned:totalSets(wk),name:(W[wk]||{}).name||'',date:A.date,wk:wk};
 }
@@ -18187,13 +18286,16 @@ function finLvlDraw(){
 // Pyro reads out the finish (v5.409): what got done, any records, and what is ready to go up. He
 // waits for the film to end, so he never talks over it.
 var PYFIN_T=0;
+var PYFIN_A=null;
 function pyroFin(s,name){
   var e=document.getElementById('finPy');if(!e)return;
+  PYFIN_A=[s,name];
   var n=0,pr=(s&&s.prs)||0;try{n=FINWK?levelPlan(FINWK).length:0;}catch(x){}
   var t=(name?name+' is done. ':'Workout done. ');
   if(pr)t+=(pr===1?'One new record. ':pr+' new records. ');
   if(n)t+=(n===1?'One lift is':n+' lifts are')+' ready to go up. Tap the pill to raise '+(n===1?'it.':'them.');
-  else if(!pr)t+='Every set counted. Good work.';
+  // He only says every set counted when every set did (v5.414).
+  else if(!pr)t+=(s&&s.planned&&s.sets<s.planned)?'Good work today.':'Every set counted. Good work.';
   e.classList.remove('on');e.innerHTML=pyroRow(t.trim());e.hidden=false;
   var wait=0;try{wait=finELeft()||0;}catch(x){}
   clearTimeout(PYFIN_T);
@@ -18943,7 +19045,7 @@ function weekConsider(d){
   ask(cnt+' workout'+(cnt===1?'':'s')+': '+names.join(', ')+(cnt>names.length?' and more':'')+
       (cnt===1?'. It goes':'. They go')+' to Saved workouts, ready to place on any day you like. Nothing you already have is changed or replaced.',
     function(){weekAdd(d);},
-    'Add '+cnt+' workout'+(cnt===1?'':'s')+'?','Add them');
+    'Add '+cnt+' workout'+(cnt===1?'':'s')+'?',(cnt===1?'Add it':'Add them'));
 }
 // v5.182: a week file from someone else is data, never markup. Everything is copied field by field:
 // strings only, sets and rest only in the shapes the builder itself writes, links only http(s),
@@ -21124,12 +21226,12 @@ function leaveSession(){
 // add it to; a new screen now means one line here, and backAudit() below walks this same list and
 // says out loud what is unreachable. Order is the stack: the thing on top answers first.
 var BACK_RULES=[
-  {n:'splash',       when:function(){return !splashGone;},                              act:function(){dismissSplash();}},
+  {n:'splash',       when:function(){return !splashGone;},                              act:function(){splashTap();}},
   {n:'the ritual',   when:function(){return onScr('ez');},                              act:function(){ezBack();}},
   {n:'the welcome',  when:function(){return onScr('welcome')&&!topOvl();},                         act:function(){wcBack();}},
   {n:'a night in the history',when:function(){return tops('histOvl')&&HIST.sel!==null;},act:function(){histBack();}},
   {n:'the lift list',when:function(){return tops('axOvl')&&document.getElementById('axOvl').classList.contains('inl');},act:function(){axBack();}},
-  {n:'the sheet on top',when:function(){return !!topOvl();},                            act:function(){backCloses(topOvl().id);}},
+  {n:'the sheet on top',when:function(){return !!topOvl();},                            act:function(){var id=topOvl().id;if(SHEET_LEAVE[id])sheetLeave(id);else backCloses(id);}},   // the note sheet redraws its card on back too (v5.414)
   {n:'a session',    when:function(){return sessionOpen();},                            act:function(){leaveSession();}},
   {n:'the builder',  when:function(){return onScr('make');},                            act:function(){mkBack();}},
   {n:'a move on the calendar',when:function(){return CAL.on&&!!CAL.mv;},                act:function(){CAL.mv=null;calDraw();}},
@@ -21153,7 +21255,9 @@ function wcBack(){
     wcSafetyDraw();wcSafeSet('q1',WC_SAFE.q1);
     return;
   }
-  if(wc.querySelector('.wc-pick[onclick^="wcAsk"]')){wcAsk();return;}
+  // One thing before you start: back returns to the questions it came from (v5.414). It used to
+  // call wcAsk, which is UNDERSTOOD, so back went forward.
+  if(wc.querySelector('.wc-pick[onclick^="wcAsk"]')){wcSafetyDraw();wcSafeSet('q1',WC_SAFE.q1);return;}
   if(wc.querySelector('.wc-pick'))wcPick(0);
 }
 function onBackButton(){
@@ -23783,7 +23887,7 @@ try{
 function restNextLine(){
   try{
     var nx=wearNext();if(!nx||!nx.t)return '';
-    var t=nx.t,num=t.type==='wr'?(fmtW(t.w)+' '+wUnitName()+' × '+t.r):(t.unit==='sec'?t.r+' sec':t.r+' reps');
+    var t=nx.t,num=t.type==='wr'?(fmtW(t.w)+' '+wUnitName()+' × '+t.r):(t.unit==='sec'||t.unit==='min'||t.unit==='cal'?t.r+' '+t.unit:t.r+' reps');   // cardio reads in its own unit (v5.414)
     return 'Up next: '+nx.name+' · set '+(nx.i+1)+' of '+nx.n+' · '+num;
   }catch(e){return '';}
 }
@@ -24212,6 +24316,7 @@ function pageTurn(back,cb){
   if(reduce){if(cb)cb();return;}
   sfxPage();
   if(!back){
+    SLIDE_UNTIL=Date.now()+360;
     if(cb)cb();   // the callback builds and shows the screen; the class animates its arrival
     var sc=document.querySelector('#session.on, #make.on');
     if(sc){
@@ -25120,12 +25225,12 @@ function axOpen(ctx){
 function axClose(){closeOvl('axOvl');}
 function axBack(){
   var o=document.getElementById('axOvl');
-  o.classList.remove('inl');AX.q='';AX.mus=null;AX.sub=null;
+  o.classList.remove('inl');AX.q='';AX.mus=null;AX.sub=null;AX.bySearch=false;
   document.getElementById('axQ').value='';
   document.getElementById('axTtl').textContent='Add an exercise';
 }
 function axMus(m){
-  AX.mus=m;AX.sub=null;
+  AX.mus=m;AX.sub=null;AX.bySearch=false;
   var x=m?mkFiltOf(m):null;
   document.getElementById('axTtl').textContent=x?x.n:(AX.q?'Search':'All lifts');
   axDraw();
@@ -25137,7 +25242,9 @@ function axSubSet(s){AX.sub=s||null;axDraw();document.getElementById('axP2').scr
 function axSearch(){
   AX.q=document.getElementById('axQ').value||'';
   var o=document.getElementById('axOvl');
-  if(AX.q&&!o.classList.contains('inl')){AX.mus=null;AX.sub=null;document.getElementById('axTtl').textContent='Search';o.classList.add('inl');}
+  if(AX.q&&!o.classList.contains('inl')){AX.mus=null;AX.sub=null;AX.bySearch=true;document.getElementById('axTtl').textContent='Search';o.classList.add('inl');}
+  // A search that opened the list closes it again when the box is cleared, back to the tiles (v5.414).
+  if(!AX.q&&AX.bySearch&&o.classList.contains('inl')){axBack();return;}
   axDraw();
   document.getElementById('axP2').scrollTop=0;
 }
@@ -25414,7 +25521,7 @@ function cardApply(){
   }
   var z=zoneAt(d.cy);
   if(d.zone&&(!z||z.el!==d.zone.el))d.zone.el.classList.remove('dropok','dropfull');
-  d.zone=z;
+  d.zone=z;d.overFull=null;
   if(!z)return;
   // Same day means no new occupant, so the cap does not apply to reordering within one.
   if(d.carry&&z.bank){d.zone=null;return;}
@@ -25423,7 +25530,9 @@ function cardApply(){
   var full=!d.carry&&!here&&(z.bank?count>=BANK_MAX:count>=DAY_MAX);
   z.el.classList.toggle('dropfull',full);
   z.el.classList.toggle('dropok',!full);
-  if(full)return;
+  // Let go over a full day and the card goes back where it came from, with a word. The slot
+  // stays on the last day that had room, so without this the drop landed there silently (v5.414).
+  if(full){d.overFull=z.bank?'bank':z.key;return;}
   // Where within the zone: above the midpoint of a card means before it.
   var cards=dragCards(z.el),before=null;
   for(var i=0;i<cards.length;i++){
@@ -25511,6 +25620,11 @@ function cardEnd(){
       (DB.carry.items||[]).forEach(function(x){if(x.id===d.id)x.dk=key;});
       saveDB();try{sfxLog();}catch(e){}
     }
+    renderHome();return;
+  }
+  if(d.mv&&d.overFull){
+    mkNote(d.overFull==='bank'?'Saved workouts is full at '+BANK_MAX+'. Delete one first.':daysName(d.overFull)+' already holds '+DAY_MAX+' workouts.');
+    if(!d.from&&!bank)savedShow();
     renderHome();return;
   }
   if(d.mv&&(key||bank)){
@@ -26138,7 +26252,9 @@ function ezBack(){
 // released in a finally is already down again by the time a second tap 120ms later lands. It
 // stays down until ezOpen starts a new run, which is the only moment another week is wanted.
 function ezPick(k,v,el){
-  if(EZ.done||EZ.picking)return;
+  // A question just drawn takes no answer for a quarter second (v5.414): with Motion Off the next
+  // question used to land under a finger still double tapping, and took the second tap.
+  if(EZ.done||EZ.picking||Date.now()<(EZ.calm||0))return;
   EZ[k]=v;
   var go=function(){EZ.picking=false;if(EZ.step<EZ_STEPS.length-1){EZ.step++;while(EZ.step<EZ_STEPS.length-1&&ezSkip(EZ.step)){EZ[EZ_STEPS[EZ.step].k]=1;EZ.step++;}ezRender();return;}EZ.done=true;ezForge();};
   // The tapped card lights and its icon answers once before the screen moves on (v5.127).
@@ -26159,7 +26275,7 @@ function ezRender(){
        '<span class="ez-art">'+o[3]+'</span><span><b>'+o[1]+'</b><small>'+o[2]+'</small></span></button>';
   });
   var body=document.getElementById('ezBody');
-  body.innerHTML=h;
+  body.innerHTML=h;EZ.calm=Date.now()+250;
   body.classList.remove('slide-in');void body.offsetWidth;body.classList.add('slide-in');
   document.getElementById('ez').scrollTop=0;
   pyroSpeak(body);
@@ -26497,7 +26613,7 @@ function ezForge(){
     strong:'Progress here is more weight on the bar. Some weeks it will feel easy. That is on purpose: strength is a skill you practice, not a beating you take.',
     muscle:'Every set here is chosen for how it changes your shape. You will get stronger as a side effect, and the long rests on the big lifts are where the growth is earned.',
     lean:'The lifting stays heavy on purpose. It keeps your muscle while the weight comes off.',
-    move:'This week will not maximise any one thing. It makes almost everything better at once, and it is the easiest plan to keep for years, which is the whole trick.'};
+    move:'This week will not maximize any one thing. It makes almost everything better at once, and it is the easiest plan to keep for years, which is the whole trick.'};
   var saved=(EZ.into==='saved');
   var lead=saved?'It is waiting in Saved workouts. Hold the lines on one, then drag it to a day. ':'';
   if(two&&!saved)lead+='Week 2 is behind this one. Flip to it with the button at the top of the week. ';

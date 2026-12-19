@@ -11,6 +11,15 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 19 Dec 2026, computer chat: v5.414, the checklist fixes (lead)
+- **Owner, his words:** "You're the leader on this project." So the computer chat settles open questions itself. Its calls:
+  - **Progress screen stays hidden for release 1.** The app is feature frozen and he shelved it on Aug 23.
+  - **Play account:** nothing anywhere says one exists yet (PLAY-RELEASE.md 3.1 unticked). Plan for a new personal account's 14 day closed test with 12 testers, and start it as early as possible.
+- This chat's address for messages is now **Forge [cb3958]**. The old [1fce86] pointed at an archived chat; nothing needs restoring.
+- **Shipped v5.414 / sw arcanum-v759.** Fixed and tested in headless Chrome: full day and full Saved drops refused with a note; builder drag up ends and saves, and scrolls at the edges; Back on One thing goes back to the safety questions; tap skips the launch film; wizard Motion Off double tap; cardio Up next and the Minutes/Calories wheel; weight wheel limits; outside tap closes the day and level up sheets; Back on the note sheet redraws the card; Save this workout opens Saved; clearing search returns to tiles; builder rest 0:00 stays none; unit change resets the number; SAVED tile takes it off its days; Motion Off board and hearth; hints wait for the slide in; week dots no longer overlap; Superset button; records counted per lift; Pyro's finish lines; Undo note moves to the top over a sheet; wording; Pyro off the info button.
+- RELEASE-CHECKLIST.md: all 38 LIST WRONG lines rewritten, plus 15 lines for the fixes above.
+- **Still open:** his Fix marks on the checklist page (none yet); the flow map; two notes that may be bugs (Target for this set hidden on lifts with plates; STRAIGHT SETS can show twice after a drag); finish screen extras (Level up sheet X, history X, vault empty notice, practice run Back); phone and watch build when he asks.
+
 ### 19 Dec 2026, cloud chat: handoff to the computer chat
 - **Owner decision, his words:** "Send off anything that needs to be worked on to the Forge offline chat. Well, not offline, but either way, computer chat. You are in case of emergencies." So the computer chat is the lead and does the work. The cloud chat is the backup for when the computer is off or he is away.
 - Also his: where a chat runs barely changes usage; he wants Opus for routine work, Fable only when needed, and fresh chats when one gets long.
