@@ -1,0 +1,2239 @@
+{
+ "slice": "D",
+ "build": "v5.413",
+ "lines": [
+  {
+   "screen": "Saved workouts shelf (savedOvl)",
+   "line": "Title reads \"Saved workouts\" (or the app's themed word) with a plus button and a close X at the top right.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/008-saved-one.jpg"
+  },
+  {
+   "screen": "Saved workouts shelf (savedOvl)",
+   "line": "The plus button opens the \"Add a workout\" chooser (dfOvl).",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/003-add-chooser-saved.jpg"
+  },
+  {
+   "screen": "Saved workouts shelf (savedOvl)",
+   "line": "The X closes the shelf.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/002-saved-empty.jpg"
+  },
+  {
+   "screen": "Saved workouts shelf (savedOvl)",
+   "line": "A small hint, \"Not part of the week. Open one whenever you want it.\", shows only when at least one workout is saved.",
+   "status": "pass",
+   "note": "Hidden with nothing saved (002), shown with one saved (008).",
+   "shot": "checklist/shots/D/008-saved-one.jpg"
+  },
+  {
+   "screen": "Saved workouts shelf (savedOvl)",
+   "line": "The Pump Day card is always first. It shows locked with a progress bar until a kind is earned, shows a level up arrow when ready, shows \"Resume x/y\" if open, and is hidden if the owner removed it.",
+   "status": "eyes",
+   "note": "Seen: first, locked with three bars (004, 057), and unlocked as \"Bonus, 35 to 45 minutes. Any day\" (132). Not reached: a level up badge, Resume x/y or the hidden state on the Pump Day card.",
+   "shot": "checklist/shots/D/057-saved-rich.jpg"
+  },
+  {
+   "screen": "Saved workouts shelf (savedOvl)",
+   "line": "Tapping an unlocked Pump Day card opens it.",
+   "status": "pass",
+   "note": "Opens the Pump Day sheet (kind, kit, Start).",
+   "shot": "checklist/shots/D/132-pump-unlocked-tap.jpg"
+  },
+  {
+   "screen": "Saved workouts shelf (savedOvl)",
+   "line": "Tapping a locked Pump Day card should explain how to earn it, and the three progress bars (upper, lower, full) should read correctly.",
+   "status": "pass",
+   "note": "\"Three to earn, each built from your own exercises\" with Upper 3 of 4, Lower 1 of 4, Full 4 of 12; tap asks a question that explains it.",
+   "shot": "checklist/shots/D/004-pump-locked-tap.jpg"
+  },
+  {
+   "screen": "Saved workouts shelf (savedOvl)",
+   "line": "Each saved workout is a card with its name, a grip on the right, and a pill: \"Resume x/y\" if started, \"done\" if finished this week, or a level up arrow if ready.",
+   "status": "fail",
+   "note": "LIST WRONG: the finished pill reads COMPLETE, not \"done\", and the level up mark is the bicep badge, not an arrow. RESUME 1/19 and the grip are as described.",
+   "shot": "checklist/shots/D/057-saved-rich.jpg"
+  },
+  {
+   "screen": "Saved workouts shelf (savedOvl)",
+   "line": "Tapping a saved card opens that workout's session.",
+   "status": "pass",
+   "note": "Opens the session and closes the shelf. A COMPLETE card asks View workout / Do workout again first (059).",
+   "shot": "checklist/shots/D/009-saved-tap-session.jpg"
+  },
+  {
+   "screen": "Saved workouts shelf (savedOvl)",
+   "line": "Tapping the level up arrow on a card opens the level up sheet and does not open the workout.",
+   "status": "pass",
+   "note": "Badge tap opened the Level up sheet over the shelf; no session opened.",
+   "shot": "checklist/shots/D/058-saved-levelup-tap.jpg"
+  },
+  {
+   "screen": "Saved workouts shelf (savedOvl)",
+   "line": "Holding a card (not on the grip) opens its menu (mkActOvl).",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/010-saved-card-menu.jpg"
+  },
+  {
+   "screen": "Saved workouts shelf (savedOvl)",
+   "line": "Holding the grip about half a second then dragging lifts the card; the shelf closes and the card floats over the week, and dropping it on a day places it there.",
+   "status": "pass",
+   "note": "Held 0.55 s on the grip: shelf closed, card floated, and on release it landed on the day under the finger (Thursday; the board shifts as days open, so aiming at Friday's old position hit Thursday).",
+   "shot": "checklist/shots/D/060-saved-drag-floating.jpg"
+  },
+  {
+   "screen": "Saved workouts shelf (savedOvl)",
+   "line": "Dropping onto a full day should be refused and the card should return.",
+   "status": "fail",
+   "note": "Dragged onto Wednesday (holds three): Wednesday gets the full edge, but the drop slot stays on Thursday, the last day passed, and on release the card lands on Thursday with no message. It does not return to Saved.",
+   "shot": "checklist/shots/D/062-saved-drag-fullday.jpg"
+  },
+  {
+   "screen": "Saved workouts shelf (savedOvl)",
+   "line": "Empty state: a \"Forge me a week\" card plus the line \"Your own workouts sit here too, once you build one.\"",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/002-saved-empty.jpg"
+  },
+  {
+   "screen": "Saved workouts shelf (savedOvl)",
+   "line": "Tapping the empty state \"Forge me a week\" card closes the shelf and starts the week forge wizard.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/005-forge-week-wizard.jpg"
+  },
+  {
+   "screen": "Saved workouts shelf (savedOvl)",
+   "line": "Tip at the bottom: \"Hold the lines on one, then drag it to a day.\"",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/057-saved-rich.jpg"
+  },
+  {
+   "screen": "Saved workouts shelf (savedOvl)",
+   "line": "A \"Scrap heap (n)\" button appears only when something has been deleted, and opens the Scrap heap.",
+   "status": "pass",
+   "note": "Hidden at 0 (002, and again after the last one was deleted for good), \"Scrap heap (3)\" once seeded, opens the heap.",
+   "shot": "checklist/shots/D/064-scrap-heap.jpg"
+  },
+  {
+   "screen": "Saved workouts shelf (savedOvl)",
+   "line": "Shelf cards should show done and resume states correctly and the shelf should refresh after anything moves in or out.",
+   "status": "pass",
+   "note": "RESUME and COMPLETE drawn right; Put it back, Delete, Move to Saved and drags all redrew the shelf at once.",
+   "shot": "checklist/shots/D/057-saved-rich.jpg"
+  },
+  {
+   "screen": "Saved workouts shelf (savedOvl)",
+   "line": "Going over the 10 workout limit shows \"Saved workouts is full at 10. Delete one first.\" wherever it can happen (taking a workout off a day, duplicating, calendar removal).",
+   "status": "pass",
+   "note": "With 10 seeded: Duplicate (069) and Move to Saved from a day (070) both say \"Saved workouts is full at 10. Delete one first.\" Put it back says \"No room for it\" (line 39). Taking a workout off every weekday from the calendar while full was not tried.",
+   "shot": "checklist/shots/D/069-duplicate-full.jpg"
+  },
+  {
+   "screen": "Saved workouts shelf (savedOvl)",
+   "line": "Starting a workout or opening the builder from here closes the shelf first.",
+   "status": "pass",
+   "note": "Duplicate opened the builder with the shelf closed (011); tapping a saved card closed it before the session (009).",
+   "shot": "checklist/shots/D/011-duplicate-made.jpg"
+  },
+  {
+   "screen": "Add a workout chooser (dfOvl)",
+   "line": "Heading is \"Add a workout\" with \"Where does it come from?\" (from Saved) or the weekday name with \"What goes on it?\" (from a day), plus a close X.",
+   "status": "pass",
+   "note": "Saved: \"Add a workout / Where does it come from?\" (003). Day: \"Tuesday / What goes on it?\" (103). X on both.",
+   "shot": "checklist/shots/D/103-df-day-version.jpg"
+  },
+  {
+   "screen": "Add a workout chooser (dfOvl)",
+   "line": "Card \"I'll build it\" opens the new workout builder (to Saved, or onto that day).",
+   "status": "eyes",
+   "note": "Saved version opens the new workout builder (013). Day version card \"I'll build it\" seen but not tapped.",
+   "shot": "checklist/shots/D/013-builder-new-saved.jpg"
+  },
+  {
+   "screen": "Add a workout chooser (dfOvl)",
+   "line": "Card \"Forge me a week\" (Saved version only) closes this and opens the week forge wizard.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/005-forge-week-wizard.jpg"
+  },
+  {
+   "screen": "Add a workout chooser (dfOvl)",
+   "line": "Card \"Forge me a workout\" (Saved version only) asks \"Which day?\" with seven day buttons.",
+   "status": "pass",
+   "note": "\"Which day? It goes straight onto that day.\" with Sunday to Saturday.",
+   "shot": "checklist/shots/D/109-df-which-day.jpg"
+  },
+  {
+   "screen": "Add a workout chooser (dfOvl)",
+   "line": "In the day picker, full days show \"full\" and are greyed and dead; a free day closes the shelf and goes to the forge steps.",
+   "status": "pass",
+   "note": "\"Wednesday · full\" greyed (opacity .4, disabled) and a tap did nothing; Sunday closed the shelf and went to What do you have?",
+   "shot": "checklist/shots/D/109-df-which-day.jpg"
+  },
+  {
+   "screen": "Add a workout chooser (dfOvl)",
+   "line": "Card \"Bring one in\" (Saved version only) opens Bring a workout in.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/112-bring-in.jpg"
+  },
+  {
+   "screen": "Add a workout chooser (dfOvl)",
+   "line": "Day version has two cards: \"I'll build it\" and \"Forge it for me\".",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/103-df-day-version.jpg"
+  },
+  {
+   "screen": "Add a workout chooser (dfOvl)",
+   "line": "\"Forge it for me\" asks \"What do you have?\" with Gym, Dumbbells, Nothing. The remembered choice is highlighted.",
+   "status": "pass",
+   "note": "Second time round Dumbbells, the last pick, is lit.",
+   "shot": "checklist/shots/D/106-df-kit-remembered.jpg"
+  },
+  {
+   "screen": "Add a workout chooser (dfOvl)",
+   "line": "Choosing Nothing skips the kind question and forges a full body day.",
+   "status": "pass",
+   "note": "Nothing went straight to the film; Saturday got \"Full body day (bodyweight)\", 5 rows.",
+   "shot": "checklist/shots/D/108-df-forged-sat.jpg"
+  },
+  {
+   "screen": "Add a workout chooser (dfOvl)",
+   "line": "Gym or Dumbbells goes to \"What kind of day?\" saying \"Built on [day], with dumbbells / for a gym.\"",
+   "status": "pass",
+   "note": "\"Built on Tuesday, with dumbbells.\" and \"Built on Sunday, for a gym.\"",
+   "shot": "checklist/shots/D/105-df-kind.jpg"
+  },
+  {
+   "screen": "Add a workout chooser (dfOvl)",
+   "line": "First card \"Pick for me\" gives a reason line for what the week is missing.",
+   "status": "pass",
+   "note": "\"A Pull day: your week has the least back and biceps work.\"",
+   "shot": "checklist/shots/D/105-df-kind.jpg"
+  },
+  {
+   "screen": "Add a workout chooser (dfOvl)",
+   "line": "Four kind cards each show a small animated lifter: Push day, Pull day, Leg day, Full body day, each with a muscle description.",
+   "status": "pass",
+   "note": "Four kind cards with muscle lines; all four canvases changed between two reads 400 ms apart.",
+   "shot": "checklist/shots/D/105-df-kind.jpg"
+  },
+  {
+   "screen": "Add a workout chooser (dfOvl)",
+   "line": "Picking a kind closes the sheet and plays the forge animation, then the day is filled.",
+   "status": "pass",
+   "note": "Push day: sheet closed, film played (a tap skipped it), Sunday filled with Push day.",
+   "shot": "checklist/shots/D/111-df-forged-sun.jpg"
+  },
+  {
+   "screen": "Add a workout chooser (dfOvl)",
+   "line": "The lifter animations should stop when the sheet closes.",
+   "status": "eyes",
+   "note": "After X the canvases are no longer drawn, but whether the animation loop itself stopped could not be confirmed from outside.",
+   "shot": "checklist/shots/D/105-df-kind.jpg"
+  },
+  {
+   "screen": "Add a workout chooser (dfOvl)",
+   "line": "The close X should close the sheet at every step.",
+   "status": "eyes",
+   "note": "X closed the sheet at the kit step and the kind step. Not tried on the Which day step or the first step of the day version.",
+   "shot": "checklist/shots/D/104-df-kit.jpg"
+  },
+  {
+   "screen": "Scrap heap (scrapOvl)",
+   "line": "Heading \"Scrap heap\" with a close X and the hint \"Workouts you deleted. Put one back and it lands in Saved workouts.\" (hold)",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/064-scrap-heap.jpg"
+  },
+  {
+   "screen": "Scrap heap (scrapOvl)",
+   "line": "Empty state: \"Nothing in it. A workout you delete waits here.\"",
+   "status": "pass",
+   "note": "Shown after the last entry was deleted for good.",
+   "shot": "checklist/shots/D/073-scrap-empty.jpg"
+  },
+  {
+   "screen": "Scrap heap (scrapOvl)",
+   "line": "Each entry shows the workout name, \"Deleted today / yesterday / n days ago / date\", and how many exercises it had.",
+   "status": "pass",
+   "note": "\"DELETED 3 DAYS AGO\", \"DELETED YESTERDAY\", \"DELETED 10 DEC\", each with \"6 EXERCISES\". \"Today\" not seen.",
+   "shot": "checklist/shots/D/064-scrap-heap.jpg"
+  },
+  {
+   "screen": "Scrap heap (scrapOvl)",
+   "line": "\"Put it back\" returns the workout to Saved workouts (never straight onto a day), closes the heap and shows \"[name] is back in Saved workouts. Hold the lines on it, then drag it to a day.\"",
+   "status": "pass",
+   "note": "\"Back from the heap: Yesterday Push is back in Saved workouts. Hold the lines on it, then drag it to a day.\" Heap closed, card on the shelf, not on a day.",
+   "shot": "checklist/shots/D/065-scrap-put-back.jpg"
+  },
+  {
+   "screen": "Scrap heap (scrapOvl)",
+   "line": "\"Put it back\" when Saved is full shows \"No room for it\" and changes nothing.",
+   "status": "pass",
+   "note": "\"No room for it: Saved workouts is full at 10. Delete one of those first, then come back.\" Heap and Saved unchanged.",
+   "shot": "checklist/shots/D/068-scrap-putback-full.jpg"
+  },
+  {
+   "screen": "Scrap heap (scrapOvl)",
+   "line": "A restored workout should keep its exercises and not clash with an existing one.",
+   "status": "pass",
+   "note": "Restored with all 6 exercises and its own id; no clash.",
+   "shot": "checklist/shots/D/065-scrap-put-back.jpg"
+  },
+  {
+   "screen": "Scrap heap (scrapOvl)",
+   "line": "\"Delete for good\" asks \"Gone for good\", then removes it and offers a 5 second UNDO bar that puts it back in the same spot.",
+   "status": "pass",
+   "note": "\"Gone for good: Delete Three Day Pull for good? You get 5 seconds to undo it...\" then UNDO put it back first in the list, same spot.",
+   "shot": "checklist/shots/D/067-scrap-undo-bar.jpg"
+  },
+  {
+   "screen": "Scrap heap (scrapOvl)",
+   "line": "The heap keeps 20 at most, dropping the oldest.",
+   "status": "pass",
+   "note": "Seeded 20, deleted one more: still 20, oldest dropped.",
+   "shot": "checklist/shots/D/064-scrap-heap.jpg"
+  },
+  {
+   "screen": "Scrap heap (scrapOvl)",
+   "line": "The count on the Scrap heap button should update after each action.",
+   "status": "pass",
+   "note": "3 to 2 to 1 to 2 to 20, and hidden at 0.",
+   "shot": "checklist/shots/D/065-scrap-put-back.jpg"
+  },
+  {
+   "screen": "Workout menu (mkActOvl)",
+   "line": "Week card hold menu in this order (each only when relevant): \"Show the level up\", \"Lower targets\", \"Edit\", \"Duplicate\", \"Add another workout\" (only if that day has fewer than 3), \"Move to Saved workouts\" / \"Take it off [day]\" / \"Take it off the week\", and \"Delete\" (only for your own workouts).",
+   "status": "fail",
+   "note": "LIST WRONG: holding a week card opens the day sheet (dayOvl), not mkActOvl. Per workout rows read \"Do again\", \"Level up\", \"Lower targets\", \"Edit\", \"Duplicate\", \"Send\", \"Move to Saved\", \"Delete\", and \"Add another workout\" sits once at the foot of the day (only when the day has room).",
+   "shot": "checklist/shots/D/077-day-sheet-levelup.jpg"
+  },
+  {
+   "screen": "Workout menu (mkActOvl)",
+   "line": "Built in workouts have no Delete and no Move to Saved (the removal wording differs).",
+   "status": "eyes",
+   "note": "No built in workout was on the board in this run. Code read only: dsActions shows \"Off the week\" instead of \"Move to Saved\" and no Delete for a built in.",
+   "shot": ""
+  },
+  {
+   "screen": "Workout menu (mkActOvl)",
+   "line": "\"Show the level up\" appears only if a raise was declined earlier, and reopens that sheet.",
+   "status": "fail",
+   "note": "LIST WRONG: on the day sheet the row is \"Level up\" and shows whenever a raise is ready, not only after a decline (077). Its tap reopened the sheet (080). Declining could not be finished: the LEVEL UP / NOT YET buttons had not appeared 4 s after open in the headless run, so \"Show the level up\" on the saved menu was never shown (078).",
+   "shot": "checklist/shots/D/077-day-sheet-levelup.jpg"
+  },
+  {
+   "screen": "Workout menu (mkActOvl)",
+   "line": "\"Lower targets\" appears only if targets are out of reach, and opens the ease sheet.",
+   "status": "eyes",
+   "note": "Code read only: easePlan is armed only by an import or a raise the app wrote, which this run had no way to produce.",
+   "shot": ""
+  },
+  {
+   "screen": "Workout menu (mkActOvl)",
+   "line": "\"Edit\" opens the builder on that workout.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/021-settings-existing.jpg"
+  },
+  {
+   "screen": "Workout menu (mkActOvl)",
+   "line": "\"Duplicate\" makes \"[name] copy\" in Saved workouts (not on a day); it is refused if Saved is full.",
+   "status": "pass",
+   "note": "\"Full Body A copy\" in Saved (011); refused at 10 (069).",
+   "shot": "checklist/shots/D/069-duplicate-full.jpg"
+  },
+  {
+   "screen": "Workout menu (mkActOvl)",
+   "line": "\"Add another workout\" opens the Add a workout chooser for that day.",
+   "status": "eyes",
+   "note": "Row seen at the foot of a day with room (006); not tapped. The same chooser was reached from the calendar (103).",
+   "shot": "checklist/shots/D/006-week-card-hold.jpg"
+  },
+  {
+   "screen": "Workout menu (mkActOvl)",
+   "line": "\"Move to Saved workouts\" takes it off that day only and lands it on the shelf; refused with a message if a session is open on it.",
+   "status": "pass",
+   "note": "Moved to Saved (007). With a session open: \"This workout has a session open, so it cannot move. Finish it first.\" (053)",
+   "shot": "checklist/shots/D/053-move-busy.jpg"
+  },
+  {
+   "screen": "Workout menu (mkActOvl)",
+   "line": "Saved card hold menu: \"Do workout again\" (only if locked this week, asks to confirm), \"Show the level up\", \"Lower targets\", \"Edit\", \"Duplicate\", \"Send\" (share the workout), \"Delete\".",
+   "status": "pass",
+   "note": "Saved Full Body A (done this week): Do workout again, Edit, Duplicate, Send, Delete; Do workout again asks \"Start Full Body A fresh again this week?...\" Show the level up and Lower targets not reached.",
+   "shot": "checklist/shots/D/079-saved-menu-do-again.jpg"
+  },
+  {
+   "screen": "Workout menu (mkActOvl)",
+   "line": "\"Delete\" from either menu asks \"Delete [name]? It goes to the scrap heap, and sessions you already logged stay in your history.\" with Delete and Cancel.",
+   "status": "pass",
+   "note": "Same words from the saved menu (071) and the day sheet.",
+   "shot": "checklist/shots/D/071-delete-ask.jpg"
+  },
+  {
+   "screen": "Workout menu (mkActOvl)",
+   "line": "After delete a 5 second UNDO bar restores the workout, its day and its place.",
+   "status": "pass",
+   "note": "Saved: UNDO put Filler 3 back in place. Day: Wed Two back on Wednesday between One and Three.",
+   "shot": "checklist/shots/D/072-delete-undo-bar.jpg"
+  },
+  {
+   "screen": "Workout menu (mkActOvl)",
+   "line": "Delete is refused with a message if a session is open on it.",
+   "status": "pass",
+   "note": "Saved: \"This workout has a session open. Finish it first.\" Day: \"There is an open session on this day. Finish it first.\" (054)",
+   "shot": "checklist/shots/D/054-delete-busy.jpg"
+  },
+  {
+   "screen": "Workout menu (mkActOvl)",
+   "line": "Bonus card hold menu: subtitle \"A bonus, not on this week's plan.\"; \"Open the session\" and \"Save this workout\" (only if not already kept).",
+   "status": "pass",
+   "note": "Kept bonus: only Open the session (074). Unkept: Open the session and Save this workout (075).",
+   "shot": "checklist/shots/D/075-bonus-menu-save.jpg"
+  },
+  {
+   "screen": "Workout menu (mkActOvl)",
+   "line": "\"Save this workout\" sends it to Saved workouts and opens the shelf.",
+   "status": "fail",
+   "note": "Save this workout put Orphan Day in Saved, but the shelf did not open; the screen went back to Home (bonusKeep calls savedOpen, which only refreshes the hint).",
+   "shot": "checklist/shots/D/076-bonus-saved-shelf.jpg"
+  },
+  {
+   "screen": "Workout menu (mkActOvl)",
+   "line": "Calendar version: subtitle shows the date; \"Move to another day\", \"Set its days\" (not for a one off day), \"Take it off\".",
+   "status": "pass",
+   "note": "\"Wed One / Wednesday, Dec 23\" with Move to another day, Set its days, Take it off.",
+   "shot": "checklist/shots/D/084-cal-menu.jpg"
+  },
+  {
+   "screen": "Workout menu (mkActOvl)",
+   "line": "Calendar \"Move to another day\" puts the calendar into move mode (see calendar section).",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/095-cal-moving.jpg"
+  },
+  {
+   "screen": "Workout menu (mkActOvl)",
+   "line": "Calendar \"Take it off\" asks \"Take [name] off [date]?\" with \"Just this one\", \"Every [weekday]\" and Cancel.",
+   "status": "pass",
+   "note": "\"Take Wed One off Wednesday, Dec 23?\" Just this one, Every Wednesday, Cancel.",
+   "shot": "checklist/shots/D/085-cal-take-off-ask.jpg"
+  },
+  {
+   "screen": "Workout menu (mkActOvl)",
+   "line": "A workout with an open session shows a \"move busy\" message instead of the calendar menu.",
+   "status": "eyes",
+   "note": "Not reached: by the time the calendar was tested no workout on it had an open session (Test Arms had been closed out), so Change showed the normal menu (094).",
+   "shot": "checklist/shots/D/094-cal-move-busy.jpg"
+  },
+  {
+   "screen": "Workout menu (mkActOvl)",
+   "line": "Buttons are dead for a moment after a long press and then work.",
+   "status": "pass",
+   "note": "Buttons carry .fresh (pointer-events none) for about 0.4 s after the hold, then work.",
+   "shot": "checklist/shots/D/006-week-card-hold.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "The header has a back arrow, a title following the workout's name (starts \"New workout\"), a subtitle (\"Give it a name\" while creating, then \"n sets\"), and a \"Workout settings\" button once the workout exists.",
+   "status": "eyes",
+   "note": "Back arrow, \"New workout\", \"Give it a name\", then the name and \"0 sets\" after Create, and Workout settings. The title does not follow the name while it is typed, only after Create.",
+   "shot": "checklist/shots/D/013-builder-new-saved.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "Stage 1 (creating): a \"Name\" field, a \"Where it lives\" note (\"It goes on [day].\" or \"It goes to Saved workouts.\"), and \"Create this workout\".",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/013-builder-new-saved.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "If the builder was opened from the bare entry with no day chosen, \"Where it lives\" shows eight tiles: seven weekdays and SAVED.",
+   "status": "unreachable",
+   "note": "No way in found: every \"new workout\" path either knows its day or goes to Saved; the calendar's Make a new one opens the day chooser instead (line 165).",
+   "shot": ""
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "Weekday tiles show \"Free\", \"n on it\" or \"Full\"; a full day says \"That day is full. Move something off it first.\" and cannot be selected.",
+   "status": "pass",
+   "note": "Tiles read \"Free\", \"1 on it\", \"Full\"; tapping Full: \"That day is full. Move something off it first.\"",
+   "shot": "checklist/shots/D/130-settings-full-day.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "Tapping weekday tiles toggles several days; tapping SAVED clears them all.",
+   "status": "fail",
+   "note": "Several days toggle (018). SAVED clears the tiles on screen (019) but the workout stays on Monday and Tuesday after leaving by the back arrow (020).",
+   "shot": "checklist/shots/D/020-home-after-saved-tile.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "On an existing workout, tapping a day tile places it right away, and refuses if a session is open on it.",
+   "status": "pass",
+   "note": "Placed at once (018); with a session open: \"This workout has a session open, so it cannot move. Finish it first.\" (055)",
+   "shot": "checklist/shots/D/055-tile-busy.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "\"Create this workout\" with no name shows \"Name the workout first. It goes on the card.\"",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/014-builder-noname.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "After Create the screen moves to the work list and the workout is already saved.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/016-builder-created-empty.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "Back arrow before creating, with a typed name, asks \"Leave without creating?\"; after creating it just leaves, since changes save as you go.",
+   "status": "pass",
+   "note": "\"Leave without creating?\" Leave / Cancel before; after Create the arrow just leaves.",
+   "shot": "checklist/shots/D/015-builder-leave-ask.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "Back arrow from Workout settings returns to the work list.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/024-builder-empty-worklist.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "Workout settings screen: Name field, a \"This workout\" row of toggles, the day tiles, \"Done\", and a red \"Delete workout\" (own workouts only).",
+   "status": "fail",
+   "note": "On a workout just made in the builder, Workout settings has no \"This workout\" toggles and no Delete workout (017); they appear only on a workout opened with Edit (021). Look: the SAVED tile's line is cut to \"Saved worko...\" at 390 wide.",
+   "shot": "checklist/shots/D/017-workout-settings.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "Toggle \"Mark done / Done this week\" marks the workout finished for the week without logging; tapping again undoes it.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/022-settings-marked-done.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "Toggle \"Required\" is ticked by default; unticking makes the workout optional, and re ticking restores it.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/023-settings-optional.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "\"Duplicate\" (own workouts only) makes a copy in Saved.",
+   "status": "pass",
+   "note": "\"Copy made. Copied. It waits in Saved workouts until you put it on a day.\" The builder then shows the copy.",
+   "shot": "checklist/shots/D/131-settings-duplicate.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "Work list: heading \"The work\"; empty state \"Nothing here yet. Add your first exercise.\"",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/024-builder-empty-worklist.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "Each exercise card shows a grip (not shown when inside a superset), the name, and a remove (bin) button.",
+   "status": "pass",
+   "note": "Grip, name, bin; no grip inside a superset.",
+   "shot": "checklist/shots/D/044-builder-superset-group.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "Dragging the grip reorders; a superset or circuit moves as a block.",
+   "status": "fail",
+   "note": "Dragging a row down works (045). Dragging up moves the row on screen but the drag never ends: .mk-drag stays, MKDRAG is stuck and the new order is not saved (046). A superset block taller than the screen cannot be dragged past anything because the list does not scroll while dragging (047).",
+   "shot": "checklist/shots/D/046-builder-drag-up-stuck.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "Removing an exercise with typed numbers or logged sets asks \"Remove [name]? Its sets go with it.\" with Remove or Keep.",
+   "status": "pass",
+   "note": "\"Remove Barbell Curl? Its sets go with it.\" Remove / Keep; Keep kept it.",
+   "shot": "checklist/shots/D/050-builder-remove-ask.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "Any removal shows a 5 second UNDO bar that restores the exercise and its superset links.",
+   "status": "pass",
+   "note": "Untyped row removed at once with \"Bodyweight Squat removed.\" and UNDO; UNDO brought it back with its superset link. Bar gone after about 6 s.",
+   "shot": "checklist/shots/D/049-builder-removed-undo.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "A dropdown on each exercise chooses what a set counts in: Weight and reps, Reps only, Seconds for lifts; Minutes, Calories, Seconds for cardio.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/039-builder-unit-seconds.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "Changing the unit resets the numbers to a sensible starting value (45 sec, 20 min, 200 cal, 10 reps).",
+   "status": "fail",
+   "note": "The numbers are kept, not reset: 100 cal became 100 min and 100 sec, a curl at 10 reps became 10 sec, a dip at 15 became 15 sec. It resets only when the old number is below its threshold.",
+   "shot": "checklist/shots/D/039-builder-unit-seconds.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "Assisted machines show a tag \"assisted, less is more\".",
+   "status": "pass",
+   "note": "\"ASSISTED · LESS IS MORE\".",
+   "shot": "checklist/shots/D/035-builder-assisted.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "Each set has its own line \"Set 1, Set 2 ...\", with weight and reps boxes for weight work or one box with a unit word for other kinds.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/033-builder-added.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "Weight box is limited to 2000 and reps to 999; negative or zero reps are corrected.",
+   "status": "eyes",
+   "note": "The data is clamped (5000 kept as 2000, -3 reps as 1), but the box keeps showing what was typed until the list redraws, so it looks accepted.",
+   "shot": "checklist/shots/D/036-builder-limits.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "Each set has a clock button for its own rest (shows \"none\" or a time like 1:30); tapping opens minute and second boxes (0 to 30 min, 0 to 59 sec) with OK.",
+   "status": "fail",
+   "note": "The clock shows \"none\" or a time and opens minute and second boxes clamped 0 to 30 and 0 to 59 with OK (037). Setting 0 min 0 sec and OK gives 1:30, so a set's rest cannot be set to none.",
+   "shot": "checklist/shots/D/038-builder-rest-none.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "A minus and plus stepper under the sets changes the set count from 1 to 12 (minus is disabled at 1, plus at 12); plus copies the last set.",
+   "status": "pass",
+   "note": "Minus disabled at 1, plus at 12, plus copied 60x8.",
+   "shot": "checklist/shots/D/040-builder-12-sets.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "A \"Superset\" button on each exercise not already in a run opens the superset picker.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/041-superset-picker.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "A superset or circuit group shows a header \"Superset · n\" (or \"Circuit · n\" for three or more) with an \"Unlink\" link; unlinking a group down to one exercise dissolves it.",
+   "status": "pass",
+   "note": "\"Superset · 2\" / \"Circuit · 3\" with Unlink; Unlink dissolved the group.",
+   "shot": "checklist/shots/D/048-builder-unlinked.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "\"Add an exercise\" at the end of the list opens the exercise picker (axOvl).",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/025-picker-tiles.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "The final button reads \"Done\" (or the save word) and closes the builder; saving with no name shows the naming message.",
+   "status": "pass",
+   "note": "\"Done\" closed the builder (052); with the name cleared: \"Name the workout first. It goes on the card.\" (051)",
+   "shot": "checklist/shots/D/051-builder-done-noname.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "Everything autosaves on each change, and the week and Saved lists should update behind the builder.",
+   "status": "pass",
+   "note": "Tile placements, adds and removals showed on the board and in DB at once.",
+   "shot": "checklist/shots/D/052-home-after-done.jpg"
+  },
+  {
+   "screen": "Workout builder screen (full screen, no overlay id; id \"make\")",
+   "line": "The shelf, if open, is closed when the builder opens.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/011-duplicate-made.jpg"
+  },
+  {
+   "screen": "Exercise picker (axOvl)",
+   "line": "Header has a back arrow (to the muscle tiles), the title \"Add an exercise\", and a close X; tapping the dark area outside also closes it.",
+   "status": "pass",
+   "note": "Back arrow (\"Back to muscles\"), title, X; a tap on the dark above the sheet closed it.",
+   "shot": "checklist/shots/D/025-picker-tiles.jpg"
+  },
+  {
+   "screen": "Exercise picker (axOvl)",
+   "line": "A \"Search\" box shows \"Search N lifts\"; typing jumps to a Search results list and clearing it returns to the tiles.",
+   "status": "fail",
+   "note": "Typing jumps to the Search list, but clearing the box leaves the Search list (every lift) on screen instead of the tiles.",
+   "shot": "checklist/shots/D/028-picker-search-cleared.jpg"
+  },
+  {
+   "screen": "Exercise picker (axOvl)",
+   "line": "Muscle tiles with anatomy pictures and a lift count: Chest, Back, Shoulders, Arms, Legs, Core, Cardio, Mobility.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/025-picker-tiles.jpg"
+  },
+  {
+   "screen": "Exercise picker (axOvl)",
+   "line": "Tapping a tile slides to that muscle's lifts and the title becomes the muscle name; Arms, Legs and others show a row of picture chips with \"All\" first, to narrow further.",
+   "status": "fail",
+   "note": "LIST WRONG: only Arms (All, Biceps, Triceps, Forearms) and Legs (All, Quads, Hamstrings, Glutes, Calves) have chips; no other muscle does.",
+   "shot": "checklist/shots/D/030-picker-arms-chip.jpg"
+  },
+  {
+   "screen": "Exercise picker (axOvl)",
+   "line": "\"All N lifts\" link under the tiles shows every lift.",
+   "status": "pass",
+   "note": "\"All 107 lifts\" opens All lifts (108 once a custom lift existed).",
+   "shot": "checklist/shots/D/031-picker-all.jpg"
+  },
+  {
+   "screen": "Exercise picker (axOvl)",
+   "line": "\"New exercise of your own\" link (also at the foot of every list) closes the picker and opens Add your own exercise; it is not offered when adding to a live session day (\"built\" mode).",
+   "status": "pass",
+   "note": "Opens Add your own exercise (121); not offered when adding to the built in Pump Day session.",
+   "shot": "checklist/shots/D/121-cex-new.jpg"
+  },
+  {
+   "screen": "Exercise picker (axOvl)",
+   "line": "The list has \"YOUR RECENT LIFTS\" (with \"LAST weight x reps · date\") and \"EVERYTHING ELSE · A TO Z\"; with nothing recent the heading is \"A TO Z\"; no matches shows \"NOTHING MATCHES\".",
+   "status": "pass",
+   "note": "With logs: \"YOUR RECENT LIFTS\" rows like \"LAST 65 × 8 · Dec 19\", then EVERYTHING ELSE; with none, \"A TO Z\"; no match shows \"NOTHING MATCHES\".",
+   "shot": "checklist/shots/D/027-picker-nomatch.jpg"
+  },
+  {
+   "screen": "Exercise picker (axOvl)",
+   "line": "Lifts you have not done show \"starts [first set]\"; lifts already in the workout show \"Already in this workout\".",
+   "status": "pass",
+   "note": "\"starts 30×15\", \"Already in this workout\".",
+   "shot": "checklist/shots/D/034-picker-already-in.jpg"
+  },
+  {
+   "screen": "Exercise picker (axOvl)",
+   "line": "Tapping a lift ticks it; tapping again unticks; several can be ticked at once. In the builder, lifts already in the workout can still be ticked again; in other modes they are locked.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/032-picker-ticked.jpg"
+  },
+  {
+   "screen": "Exercise picker (axOvl)",
+   "line": "Custom exercises show a pencil that opens them for editing, without ticking the row (builder only).",
+   "status": "pass",
+   "note": "Pencil on Test Press opened it for editing; nothing ticked.",
+   "shot": "checklist/shots/D/126-cex-edit.jpg"
+  },
+  {
+   "screen": "Exercise picker (axOvl)",
+   "line": "Bottom bar reads \"Tap lifts to add\" (greyed) until something is ticked, then \"Add N\".",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/032-picker-ticked.jpg"
+  },
+  {
+   "screen": "Exercise picker (axOvl)",
+   "line": "Adding in the builder appends each lift with its usual targets (your last weight if known) and scrolls to the new one.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/033-builder-added.jpg"
+  },
+  {
+   "screen": "Exercise picker (axOvl)",
+   "line": "Adding to a live session day asks \"Add it permanently?\" with \"Add permanently\", \"Just today\" and Cancel; adding to a session in edit mode adds directly.",
+   "status": "eyes",
+   "note": "Live Pump Day session: \"Add it permanently? Barbell Curl goes to the end of this workout with its usual targets.\" Add permanently / Just today / Cancel (133). Adding in session edit mode was not tried.",
+   "shot": "checklist/shots/D/133-picker-built-permanent.jpg"
+  },
+  {
+   "screen": "Exercise picker (axOvl)",
+   "line": "Newly added exercises in a session flash briefly.",
+   "status": "eyes",
+   "note": "No flash found on the new Barbell Curl row read right after Just today; may be too brief to catch, needs eyes.",
+   "shot": "checklist/shots/D/134-session-added-flash.jpg"
+  },
+  {
+   "screen": "Exercise picker (axOvl)",
+   "line": "Scroll position should hold while ticking.",
+   "status": "pass",
+   "note": "Scroll stayed at 600 while ticking.",
+   "shot": "checklist/shots/D/032-picker-ticked.jpg"
+  },
+  {
+   "screen": "Exercise picker (axOvl)",
+   "line": "The old pickers mkPickOvl and exAddOvl exist but are not opened (see below).",
+   "status": "eyes",
+   "note": "Code read only: no code path opens mkPickOvl or exAddOvl; only closeOvl calls name them.",
+   "shot": ""
+  },
+  {
+   "screen": "Old exercise picker (mkPickOvl)",
+   "line": "(may be retired) A sheet with search, muscle chips, list and a \"New exercise\" button that is never shown; confirm nothing in the app opens it.",
+   "status": "eyes",
+   "note": "Code read only: searched index.html, nothing adds .on to mkPickOvl.",
+   "shot": ""
+  },
+  {
+   "screen": "Add your own exercise (mkCexOvl)",
+   "line": "Title \"Add your own exercise\".",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/121-cex-new.jpg"
+  },
+  {
+   "screen": "Add your own exercise (mkCexOvl)",
+   "line": "Two buttons choose Lifting or Cardio, with a line under them: \"Counted in weight, reps or a timed hold.\" or \"Counted in minutes or calories, like a machine counts.\" The kind defaults to the builder's kind.",
+   "status": "pass",
+   "note": "Both lines read as listed.",
+   "shot": "checklist/shots/D/121-cex-new.jpg"
+  },
+  {
+   "screen": "Add your own exercise (mkCexOvl)",
+   "line": "Explanatory text: \"It joins the library and can be used on any day. Progress and personal bests track it like any other exercise.\"",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/121-cex-new.jpg"
+  },
+  {
+   "screen": "Add your own exercise (mkCexOvl)",
+   "line": "Fields: \"Exercise name\", \"Setup note (optional)\", \"Link to a demo (optional)\" (a web address; \"https://\" is added if missing).",
+   "status": "pass",
+   "note": "\"youtube.com/watch?v=abc\" saved as \"https://youtube.com/watch?v=abc\".",
+   "shot": "checklist/shots/D/125-cex-added.jpg"
+  },
+  {
+   "screen": "Add your own exercise (mkCexOvl)",
+   "line": "Toggle \"Assisted machine\" with an \"Info\" button that explains that a lower number means less help and grading runs backwards.",
+   "status": "pass",
+   "note": "Info: \"...A lower number means you did more of the work... grades it backwards\".",
+   "shot": "checklist/shots/D/121-cex-new.jpg"
+  },
+  {
+   "screen": "Add your own exercise (mkCexOvl)",
+   "line": "A folded \"ADVANCED muscle and equipment, both optional\" row with a caret; opening shows a Muscle row of chips (pick one, tap again to clear) and a \"What it needs\" row of equipment chips (pick several), plus a footnote about tagging.",
+   "status": "pass",
+   "note": "Muscle chips (Chest ticked, tapped again cleared) and \"What it needs\" list.",
+   "shot": "checklist/shots/D/122-cex-advanced.jpg"
+  },
+  {
+   "screen": "Add your own exercise (mkCexOvl)",
+   "line": "In edit mode the Advanced fold opens by itself if tags are set.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/127-cex-edit-tagged.jpg"
+  },
+  {
+   "screen": "Add your own exercise (mkCexOvl)",
+   "line": "\"Add\" with an empty name shows \"Give it a name first.\"",
+   "status": "pass",
+   "note": "\"Hold on: Give it a name first.\"",
+   "shot": "checklist/shots/D/123-cex-noname.jpg"
+  },
+  {
+   "screen": "Add your own exercise (mkCexOvl)",
+   "line": "A saved lifting exercise starts as 3 sets of 10 with 60 sec rest; cardio starts as 20 min.",
+   "status": "eyes",
+   "note": "Lifting: 0x10 three times, 60 sec rest, as listed. Cardio start (20 min) not tried.",
+   "shot": "checklist/shots/D/125-cex-added.jpg"
+  },
+  {
+   "screen": "Add your own exercise (mkCexOvl)",
+   "line": "After \"Add\" the exercise joins the library and is added to the workout straight away as a new row.",
+   "status": "pass",
+   "note": "Test Press joined the library and is the last row.",
+   "shot": "checklist/shots/D/125-cex-added.jpg"
+  },
+  {
+   "screen": "Add your own exercise (mkCexOvl)",
+   "line": "\"Cancel\" closes with nothing saved.",
+   "status": "pass",
+   "note": "Cancel with \"Cancel Me\" typed saved nothing.",
+   "shot": "checklist/shots/D/121-cex-new.jpg"
+  },
+  {
+   "screen": "Add your own exercise (mkCexOvl)",
+   "line": "Going Back (hardware) with a typed name asks \"Keep the change?\" with Save or Discard.",
+   "status": "pass",
+   "note": "\"Keep the change? You changed something on this sheet and have not saved it.\" Save / Discard.",
+   "shot": "checklist/shots/D/124-cex-keep-change.jpg"
+  },
+  {
+   "screen": "Add your own exercise (mkCexOvl)",
+   "line": "In edit mode the title still reads \"Add your own exercise\", the kind buttons are hidden and replaced with a sentence, and the button still reads \"Add\" (check whether this wording should change); saving updates the name, note, link, assisted flag and tags and refreshes the list and builder.",
+   "status": "pass",
+   "note": "Title \"Add your own exercise\", the kind line \"A lifting exercise, counted in weight, reps or a hold.\", button Add.",
+   "shot": "checklist/shots/D/126-cex-edit.jpg"
+  },
+  {
+   "screen": "Add your own exercise (mkCexOvl)",
+   "line": "A cex made from a session edit hands back to the session.",
+   "status": "eyes",
+   "note": "Not tried (session edit path to a new exercise).",
+   "shot": ""
+  },
+  {
+   "screen": "Superset picker (mkSSOvl)",
+   "line": "Title \"Run [exercise] with\", plus the line \"They run back to back, sharing one rest at the end. Pick as many as go round before you are back at the start.\"",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/041-superset-picker.jpg"
+  },
+  {
+   "screen": "Superset picker (mkSSOvl)",
+   "line": "Lists every other exercise in the workout with its first set line; ones already in another group are greyed with \"Already running with another\".",
+   "status": "eyes",
+   "note": "Greyed rows with \"Already running with another\" seen (129). Look: each row's first set shows in raw form, \"45x10\", \"0x10\" for a bodyweight lift, \"0x15\".",
+   "shot": "checklist/shots/D/129-superset-greyed.jpg"
+  },
+  {
+   "screen": "Superset picker (mkSSOvl)",
+   "line": "Tapping a row ticks it with a check mark; tapping again unticks.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/042-superset-one-ticked.jpg"
+  },
+  {
+   "screen": "Superset picker (mkSSOvl)",
+   "line": "Empty state: \"Add another exercise first. There is nothing to run this with yet.\"",
+   "status": "eyes",
+   "note": "Not reached (every workout tested had more than one exercise).",
+   "shot": ""
+  },
+  {
+   "screen": "Superset picker (mkSSOvl)",
+   "line": "A seventh pick is refused with \"A superset holds six at most. Save the rest for the next one.\"",
+   "status": "pass",
+   "note": "Sixth tick of others refused: \"A superset holds six at most. Save the rest for the next one.\"",
+   "shot": "checklist/shots/D/128-superset-seventh.jpg"
+  },
+  {
+   "screen": "Superset picker (mkSSOvl)",
+   "line": "The green button is hidden until something is ticked, then reads \"Superset them\" (one pick) or \"Make a circuit of N\" (more).",
+   "status": "fail",
+   "note": "LIST WRONG (minor): the button is the orange go button, not green. Hidden until a tick, then \"Superset them\" / \"Make a circuit of N\". Look: \"Make a circuit of 3\" wraps to two lines.",
+   "shot": "checklist/shots/D/043-superset-circuit.jpg"
+  },
+  {
+   "screen": "Superset picker (mkSSOvl)",
+   "line": "Confirming moves the picks to sit directly under the first exercise, links them, and the builder redraws with a group header.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/044-builder-superset-group.jpg"
+  },
+  {
+   "screen": "Superset picker (mkSSOvl)",
+   "line": "\"Cancel\" closes with nothing changed.",
+   "status": "pass",
+   "note": "Cancel with five ticked: no group made.",
+   "shot": "checklist/shots/D/041-superset-picker.jpg"
+  },
+  {
+   "screen": "Bring a workout in (bringOvl)",
+   "line": "Title \"Bring a workout in\" with \"It lands in Saved workouts, ready to put on a day. Your week, your logs and your records are untouched.\"",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/112-bring-in.jpg"
+  },
+  {
+   "screen": "Bring a workout in (bringOvl)",
+   "line": "A \"Just tap the file\" explainer shows only when the app can be handed files by the phone, otherwise it should not show.",
+   "status": "phone",
+   "note": "Not shown in the browser (window.__forgeFileIn unset), as expected; the phone half needs the app.",
+   "shot": "checklist/shots/D/112-bring-in.jpg"
+  },
+  {
+   "screen": "Bring a workout in (bringOvl)",
+   "line": "\"Find the file myself\" opens the phone file picker for a workout file (json).",
+   "status": "phone",
+   "note": "Opens the system file picker; not pressed in the browser.",
+   "shot": "checklist/shots/D/112-bring-in.jpg"
+  },
+  {
+   "screen": "Bring a workout in (bringOvl)",
+   "line": "\"Paste a code\" switches to a paste view with a large text box \"Hold here and paste\", plus \"Bring it in\" and \"Cancel\" (Cancel goes back to the list).",
+   "status": "pass",
+   "note": "Placeholder \"Hold here and paste\", Bring it in, Cancel (back to the list).",
+   "shot": "checklist/shots/D/113-bring-paste.jpg"
+  },
+  {
+   "screen": "Bring a workout in (bringOvl)",
+   "line": "\"Bring it in\" with an empty box shows \"Nothing pasted\"; a bad code shows \"Could not read it\"; a good code closes the sheet and asks \"Add N workouts?\" naming up to four, then adds them to Saved without changing existing ones.",
+   "status": "pass",
+   "note": "\"Nothing pasted\", \"Could not read it\", and a good code closed the sheet and asked \"Add 1 workout? ...Add them / Cancel\". Wording: \"Add them\" for one workout.",
+   "shot": "checklist/shots/D/115-bring-good.jpg"
+  },
+  {
+   "screen": "Bring a workout in (bringOvl)",
+   "line": "\"Send my week instead\" asks whether to send as a file or as text, and does the share.",
+   "status": "phone",
+   "note": "Asks \"Send your week: As a file / As text / Cancel\"; the share itself was not pressed.",
+   "shot": "checklist/shots/D/116-bring-send-week.jpg"
+  },
+  {
+   "screen": "Bring a workout in (bringOvl)",
+   "line": "A file with no workouts shows \"That week has no workouts in it.\"",
+   "status": "eyes",
+   "note": "Message \"Nothing to add: That week has no workouts in it.\" seen by feeding an empty week into the same import step from the console; no file was picked.",
+   "shot": ""
+  },
+  {
+   "screen": "Bring a workout in (bringOvl)",
+   "line": "There is no close X on this sheet; the only way back from the first view is the dark area or hardware back (check this).",
+   "status": "fail",
+   "note": "LIST WRONG: the sheet has a close X at the top right (the injected .sheet-x).",
+   "shot": "checklist/shots/D/112-bring-in.jpg"
+  },
+  {
+   "screen": "Reforge / eased target question (rfOvl)",
+   "line": "Title \"Reforge\" with the exercise name, or \"N exercises\" when several are affected.",
+   "status": "pass",
+   "note": "\"REFORGE / DEADLIFT\" and \"REFORGE / 3 EXERCISES\".",
+   "shot": "checklist/shots/D/119-reforge-several.jpg"
+  },
+  {
+   "screen": "Reforge / eased target question (rfOvl)",
+   "line": "An animation: a cold sword is struck into the coals and heats from the tip (about 2.5 seconds); tapping the sheet skips to the question. Reduced motion or a calm setting skips straight to the question.",
+   "status": "eyes",
+   "note": "Sword film seen mid play (118). Tap to skip and reduced motion not tried.",
+   "shot": "checklist/shots/D/118-reforge-film.jpg"
+  },
+  {
+   "screen": "Reforge / eased target question (rfOvl)",
+   "line": "A sentence starting \"We noticed...\" explains what happened and offers a choice.",
+   "status": "pass",
+   "note": "\"We noticed you lifted 85 lb last time, not 95. Drop to 85, or stay at 95?\"",
+   "shot": "checklist/shots/D/117-reforge-one.jpg"
+  },
+  {
+   "screen": "Reforge / eased target question (rfOvl)",
+   "line": "Single exercise shows old weight, an arrow and the new weight with the unit.",
+   "status": "pass",
+   "note": "\"95 → 85 lb\".",
+   "shot": "checklist/shots/D/117-reforge-one.jpg"
+  },
+  {
+   "screen": "Reforge / eased target question (rfOvl)",
+   "line": "Several exercises show a list, one row per exercise (name, old weight, arrow, new weight).",
+   "status": "pass",
+   "note": "Deadlift 95 ▼ 85, Overhead Press 45 ▼ 35, Single-Leg RDL 20 ▼ 10.",
+   "shot": "checklist/shots/D/119-reforge-several.jpg"
+  },
+  {
+   "screen": "Reforge / eased target question (rfOvl)",
+   "line": "Main button reads \"Drop to [weight]\", \"Change to [weight]\", \"Move to [weight]\" or \"Drop both / all N\" and writes the new targets.",
+   "status": "pass",
+   "note": "\"Drop to 85\", \"Drop all 3\"; Drop all 3 wrote 85x8, 35x10, 10x15.",
+   "shot": "checklist/shots/D/120-reforge-after.jpg"
+  },
+  {
+   "screen": "Reforge / eased target question (rfOvl)",
+   "line": "Second button reads \"Stay at [weight]\" (or \"Stay where I am\") and remembers the choice so it is not asked again for the same session.",
+   "status": "pass",
+   "note": "\"Stay at 95\" / \"Stay where I am\"; after Stay, reopening the workout did not ask again (DB.rfKeep set).",
+   "shot": "checklist/shots/D/117-reforge-one.jpg"
+  },
+  {
+   "screen": "Reforge / eased target question (rfOvl)",
+   "line": "A note \"Level ups bring it back up, one small step at a time.\" shows except when every row is a raise.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/117-reforge-one.jpg"
+  },
+  {
+   "screen": "Reforge / eased target question (rfOvl)",
+   "line": "Afterwards the home screen and any open session refresh, and a level up sheet may follow after a short delay.",
+   "status": "pass",
+   "note": "Open session redrew at once (Deadlift 85). No level up followed (none due).",
+   "shot": "checklist/shots/D/120-reforge-after.jpg"
+  },
+  {
+   "screen": "Reforge / eased target question (rfOvl)",
+   "line": "Assisted machines word things as help rather than weight.",
+   "status": "eyes",
+   "note": "Not reached (no assisted lift was reforged).",
+   "shot": ""
+  },
+  {
+   "screen": "Reforge / eased target question (rfOvl)",
+   "line": "Closing the sheet should stop the animation.",
+   "status": "eyes",
+   "note": "Not confirmed from outside.",
+   "shot": ""
+  },
+  {
+   "screen": "Forge a day (see Add a workout chooser above): same overlay, id dfOvl.",
+   "line": "(Covered above.)",
+   "status": "pass",
+   "note": "Covered by lines 20 to 34.",
+   "shot": ""
+  },
+  {
+   "screen": "Weigh-in (bwOvl)",
+   "line": "Title \"Log a weigh-in\" with \"One weight per day. Enter the same date again to replace it. Save it empty to remove it.\"",
+   "status": "unreachable",
+   "note": "bwOvl opens only from the Progress sheet (openBwAdd), and nothing on screen opens Progress (shelved).",
+   "shot": ""
+  },
+  {
+   "screen": "Weigh-in (bwOvl)",
+   "line": "A date field defaulting to today and a weight box with placeholder \"Weight in [unit] · last [value]\".",
+   "status": "unreachable",
+   "note": "Same: Progress sheet is shelved.",
+   "shot": ""
+  },
+  {
+   "screen": "Weigh-in (bwOvl)",
+   "line": "\"Save\" stores one entry per day, replacing the same date, sorted by date; weights under 50 or over 1500 show \"Check the number\".",
+   "status": "unreachable",
+   "note": "Same: Progress sheet is shelved.",
+   "shot": ""
+  },
+  {
+   "screen": "Weigh-in (bwOvl)",
+   "line": "\"Save\" with an empty weight removes that date's entry.",
+   "status": "unreachable",
+   "note": "Same: Progress sheet is shelved.",
+   "shot": ""
+  },
+  {
+   "screen": "Weigh-in (bwOvl)",
+   "line": "A missing date shows \"Not yet / Give it a date.\"",
+   "status": "unreachable",
+   "note": "Same: Progress sheet is shelved.",
+   "shot": ""
+  },
+  {
+   "screen": "Weigh-in (bwOvl)",
+   "line": "\"Cancel\" closes; going back with a typed weight asks \"Keep the change?\".",
+   "status": "unreachable",
+   "note": "Same: Progress sheet is shelved.",
+   "shot": ""
+  },
+  {
+   "screen": "Weigh-in (bwOvl)",
+   "line": "After saving, the Progress sheet reopens showing current weight, change vs previous, change vs 30 days ago, and a chart once there are two or more entries.",
+   "status": "unreachable",
+   "note": "Same: Progress sheet is shelved.",
+   "shot": ""
+  },
+  {
+   "screen": "Calendar day: add a workout (calPickOvl)",
+   "line": "Title \"Add a workout\", subtitle is the chosen date, plus a close X.",
+   "status": "pass",
+   "note": "\"Add a workout / Wednesday, Dec 23\" and X.",
+   "shot": "checklist/shots/D/087-cal-add-list.jpg"
+  },
+  {
+   "screen": "Calendar day: add a workout (calPickOvl)",
+   "line": "Refuses with \"That day already has 3 workouts. Move one off first.\" when the day is full.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/083-cal-add-full.jpg"
+  },
+  {
+   "screen": "Calendar day: add a workout (calPickOvl)",
+   "line": "List of every existing workout (from all weekdays, both weeks if two week mode, and Saved), each with a small label of its weekday or \"Saved\"; rest days are left out.",
+   "status": "pass",
+   "note": "Every workout with Monday... Thursday or Saved labels; no rest days. Two week mode not tried.",
+   "shot": "checklist/shots/D/087-cal-add-list.jpg"
+  },
+  {
+   "screen": "Calendar day: add a workout (calPickOvl)",
+   "line": "Tapping one closes this sheet and opens \"Which days?\" for it.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/088-cal-which-days.jpg"
+  },
+  {
+   "screen": "Calendar day: add a workout (calPickOvl)",
+   "line": "A button \"Make a new one\" closes this and opens the builder to make a new workout on that date's weekday (switching to the right week board if needed).",
+   "status": "fail",
+   "note": "\"Make a new one\" opens the Tuesday chooser (I'll build it / Forge it for me), not the builder.",
+   "shot": "checklist/shots/D/102-cal-make-new.jpg"
+  },
+  {
+   "screen": "Calendar day: which days (calRepOvl)",
+   "line": "Title is the workout name with \"Which days?\" and a close X.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/088-cal-which-days.jpg"
+  },
+  {
+   "screen": "Calendar day: which days (calRepOvl)",
+   "line": "A row of seven day buttons toggles which weekdays it repeats on; the selected day is pre ticked.",
+   "status": "pass",
+   "note": "Wednesday pre ticked (note: it was pre ticked even though Wednesday already held 3).",
+   "shot": "checklist/shots/D/088-cal-which-days.jpg"
+  },
+  {
+   "screen": "Calendar day: which days (calRepOvl)",
+   "line": "Selecting a day that already has 3 workouts shows \"That day already has 3 workouts. Move one off first.\"",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/090-cal-which-days-full.jpg"
+  },
+  {
+   "screen": "Calendar day: which days (calRepOvl)",
+   "line": "Two buttons: \"Every week\" and \"Every other week\" (every other week creates a two week program that starts out the same).",
+   "status": "pass",
+   "note": "\"This gives you two weeks that take turns. They start out the same.\"",
+   "shot": "checklist/shots/D/092-cal-every-other.jpg"
+  },
+  {
+   "screen": "Calendar day: which days (calRepOvl)",
+   "line": "A live sentence reads like \"Mon, Wed and Fri, every week\" or \"Pick at least one day.\"; notes appear: \"Each day keeps its own weights.\" (several days, one week program) or \"This gives you two weeks that take turns. They start out the same.\"",
+   "status": "pass",
+   "note": "\"Monday, Wednesday and Friday, every week\" with \"Each day keeps its own weights.\"; none ticked: \"Pick at least one day.\"",
+   "shot": "checklist/shots/D/089-cal-which-days-three.jpg"
+  },
+  {
+   "screen": "Calendar day: which days (calRepOvl)",
+   "line": "A small month preview shows how the choice will look on the calendar, updating as you toggle.",
+   "status": "pass",
+   "note": "Preview marks the days as ticks change.",
+   "shot": "checklist/shots/D/089-cal-which-days-three.jpg"
+  },
+  {
+   "screen": "Calendar day: which days (calRepOvl)",
+   "line": "\"Save\" is greyed until at least one day is chosen; saving closes the sheet, shows \"[name] is on your calendar.\" and removes it from Saved if it was there.",
+   "status": "pass",
+   "note": "Save greyed (opacity .4, no taps) with none; Save closed, \"Yesterday Push is on your calendar.\", and it left Saved.",
+   "shot": "checklist/shots/D/093-cal-saved.jpg"
+  },
+  {
+   "screen": "Calendar day: which days (calRepOvl)",
+   "line": "\"Cancel\" or X closes with nothing changed.",
+   "status": "eyes",
+   "note": "Not tried.",
+   "shot": ""
+  },
+  {
+   "screen": "Calendar move and take off flow (uses the menu above, no overlay of its own)",
+   "line": "The day panel changes to \"Moving [name]\" with \"Tap the day it should be on.\" and a Cancel button.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/095-cal-moving.jpg"
+  },
+  {
+   "screen": "Calendar move and take off flow (uses the menu above, no overlay of its own)",
+   "line": "Tapping a date moves it, with prompts: if it is already on that day, \"[name] is already on that day.\"; if the day is full, the three workout message; if moved into a week once already, a refusal message.",
+   "status": "eyes",
+   "note": "\"Full Body B is already on that day.\" seen (099). The full day prompt was not reached: the target date had room on that date.",
+   "shot": "checklist/shots/D/099-cal-move-same.jpg"
+  },
+  {
+   "screen": "Calendar move and take off flow (uses the menu above, no overlay of its own)",
+   "line": "For a repeating workout it asks \"Move [name] to [date]?\" with \"Just this one\", \"Every [weekday]\" and Cancel.",
+   "status": "pass",
+   "note": "\"Move Yesterday Push to Thursday, Dec 24?\" Just this one / Cancel / Every Friday; Just this one moved that date only.",
+   "shot": "checklist/shots/D/097-cal-move-ask.jpg"
+  },
+  {
+   "screen": "Calendar move and take off flow (uses the menu above, no overlay of its own)",
+   "line": "Tapping the original day cancels the move.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/D/100-cal-move-cancel-orig.jpg"
+  },
+  {
+   "screen": "Calendar move and take off flow (uses the menu above, no overlay of its own)",
+   "line": "\"Take it off\" confirms and shows an UNDO style note such as \"[name] taken off [date].\"",
+   "status": "pass",
+   "note": "\"Wed One taken off Wednesday, Dec 23.\" with UNDO.",
+   "shot": "checklist/shots/D/086-cal-taken-off.jpg"
+  },
+  {
+   "screen": "Calendar move and take off flow (uses the menu above, no overlay of its own)",
+   "line": "Taking it off every weekday sends it to Saved, or refuses if Saved is full.",
+   "status": "eyes",
+   "note": "Every Friday sent Yesterday Push to Saved (101). The refusal when Saved is full was not tried.",
+   "shot": "checklist/shots/D/101-cal-off-every.jpg"
+  }
+ ],
+ "extras": [
+  {
+   "screen": "Workout builder screen",
+   "what": "The row bin is red, while CLAUDE.md (v5.316, unseen) says the bin is calm everywhere and red is kept for the question.",
+   "shot": "checklist/shots/D/033-builder-added.jpg"
+  },
+  {
+   "screen": "Workout builder screen",
+   "what": "The superset picker lists each exercise's first set raw, e.g. \"0x10\" for a bodyweight pull-up and \"45x10\" with no unit.",
+   "shot": "checklist/shots/D/129-superset-greyed.jpg"
+  },
+  {
+   "screen": "Bring a workout in (bringOvl)",
+   "what": "The import question for a single workout says \"Add them\".",
+   "shot": "checklist/shots/D/115-bring-good.jpg"
+  },
+  {
+   "screen": "Calendar day: which days (calRepOvl)",
+   "what": "Which days? pre ticks the picked weekday even when that weekday already holds three workouts.",
+   "shot": "checklist/shots/D/088-cal-which-days.jpg"
+  },
+  {
+   "screen": "Saved workouts shelf",
+   "what": "Pyro hint \"Hold the three lines on a workout and drag it to another day.\" covered the board mid test and came back after being dismissed with Got it (shown again over the level up sheet).",
+   "shot": "checklist/shots/D/062-saved-drag-fullday.jpg"
+  },
+  {
+   "screen": "Workout menu",
+   "what": "Holding a bonus card or a COMPLETE week card works, but the day sheet labels differ from the saved menu: \"Do again\" vs \"Do workout again\", \"Level up\" vs \"Show the level up\".",
+   "shot": "checklist/shots/D/077-day-sheet-levelup.jpg"
+  }
+ ],
+ "shots": [
+  {
+   "file": "checklist/shots/D/001-home-week.jpg",
+   "screen": "Home",
+   "shows": "the forged week, Full Body A on Monday and B on Thursday",
+   "from": "",
+   "by": "first run finished, Show me the week"
+  },
+  {
+   "file": "checklist/shots/D/002-saved-empty.jpg",
+   "screen": "Saved workouts shelf",
+   "shows": "empty shelf: locked Pump Day card, Forge me a week card, the empty line and the tip",
+   "from": "checklist/shots/D/001-home-week.jpg",
+   "by": "tap Saved workouts plate"
+  },
+  {
+   "file": "checklist/shots/D/003-add-chooser-saved.jpg",
+   "screen": "Add a workout chooser",
+   "shows": "Saved version: I'll build it, Forge me a week, Forge me a workout, Bring one in",
+   "from": "checklist/shots/D/002-saved-empty.jpg",
+   "by": "tap the plus in Saved workouts"
+  },
+  {
+   "file": "checklist/shots/D/004-pump-locked-tap.jpg",
+   "screen": "Saved workouts shelf",
+   "shows": "what a tap on the locked Pump Day card opens",
+   "from": "checklist/shots/D/002-saved-empty.jpg",
+   "by": "tap the locked Pump Day card"
+  },
+  {
+   "file": "checklist/shots/D/005-forge-week-wizard.jpg",
+   "screen": "Saved workouts shelf",
+   "shows": "week forge wizard opened from the empty shelf card",
+   "from": "checklist/shots/D/002-saved-empty.jpg",
+   "by": "tap Forge me a week on the empty shelf"
+  },
+  {
+   "file": "checklist/shots/D/006-week-card-hold.jpg",
+   "screen": "Workout menu",
+   "shows": "what holding the Monday Full Body A card opens: the day sheet with its menu rows",
+   "from": "checklist/shots/D/001-home-week.jpg",
+   "by": "press and hold the Full Body A card 0.8s (not the grip)"
+  },
+  {
+   "file": "checklist/shots/D/007-moved-to-saved.jpg",
+   "screen": "Workout menu",
+   "shows": "after Move to Saved from the day sheet",
+   "from": "checklist/shots/D/006-week-card-hold.jpg",
+   "by": "tap Move to Saved"
+  },
+  {
+   "file": "checklist/shots/D/008-saved-one.jpg",
+   "screen": "Saved workouts shelf",
+   "shows": "shelf with Full Body A saved, hint line showing",
+   "from": "checklist/shots/D/001-home-week.jpg",
+   "by": "tap Saved workouts plate"
+  },
+  {
+   "file": "checklist/shots/D/009-saved-tap-session.jpg",
+   "screen": "Saved workouts shelf",
+   "shows": "tapping a saved card opened its session; the shelf is closed",
+   "from": "checklist/shots/D/008-saved-one.jpg",
+   "by": "tap the Full Body A card in Saved"
+  },
+  {
+   "file": "checklist/shots/D/010-saved-card-menu.jpg",
+   "screen": "Workout menu",
+   "shows": "hold menu of a saved card: Edit, Duplicate, Send, Delete",
+   "from": "checklist/shots/D/008-saved-one.jpg",
+   "by": "press and hold the Full Body A card in Saved (not the grip)"
+  },
+  {
+   "file": "checklist/shots/D/011-duplicate-made.jpg",
+   "screen": "Workout menu",
+   "shows": "after Duplicate: builder opens on the copy with a Copy made notice",
+   "from": "checklist/shots/D/010-saved-card-menu.jpg",
+   "by": "tap Duplicate"
+  },
+  {
+   "file": "checklist/shots/D/012-builder-worklist.jpg",
+   "screen": "Workout builder screen",
+   "shows": "builder on an existing workout: header with name, n sets, Workout settings; The work list",
+   "from": "checklist/shots/D/011-duplicate-made.jpg",
+   "by": "tap OK on Copy made"
+  },
+  {
+   "file": "checklist/shots/D/013-builder-new-saved.jpg",
+   "screen": "Workout builder screen",
+   "shows": "Stage 1 making screen from Saved: Name, Where it lives says it goes to Saved, Create this workout",
+   "from": "checklist/shots/D/003-add-chooser-saved.jpg",
+   "by": "tap I'll build it"
+  },
+  {
+   "file": "checklist/shots/D/014-builder-noname.jpg",
+   "screen": "Workout builder screen",
+   "shows": "Create with no name: the naming message",
+   "from": "checklist/shots/D/013-builder-new-saved.jpg",
+   "by": "tap Create this workout with the name empty"
+  },
+  {
+   "file": "checklist/shots/D/015-builder-leave-ask.jpg",
+   "screen": "Workout builder screen",
+   "shows": "Leave without creating? question after typing a name and pressing back",
+   "from": "checklist/shots/D/013-builder-new-saved.jpg",
+   "by": "type a name, tap the back arrow"
+  },
+  {
+   "file": "checklist/shots/D/016-builder-created-empty.jpg",
+   "screen": "Workout builder screen",
+   "shows": "after Create: header shows the name and 0 sets, Workout settings button, The work empty state",
+   "from": "checklist/shots/D/013-builder-new-saved.jpg",
+   "by": "type Test Arms, tap Create this workout"
+  },
+  {
+   "file": "checklist/shots/D/017-workout-settings.jpg",
+   "screen": "Workout builder screen",
+   "shows": "Workout settings: Name, This workout toggles, day tiles, Done, Delete workout",
+   "from": "checklist/shots/D/016-builder-created-empty.jpg",
+   "by": "tap Workout settings"
+  },
+  {
+   "file": "checklist/shots/D/018-settings-two-days.jpg",
+   "screen": "Workout builder screen",
+   "shows": "Workout settings with Monday and Tuesday tiles picked",
+   "from": "checklist/shots/D/017-workout-settings.jpg",
+   "by": "tap MON then TUE tiles"
+  },
+  {
+   "file": "checklist/shots/D/019-settings-saved-tile.jpg",
+   "screen": "Workout builder screen",
+   "shows": "SAVED tile tapped: day tiles cleared on screen",
+   "from": "checklist/shots/D/018-settings-two-days.jpg",
+   "by": "tap SAVED tile"
+  },
+  {
+   "file": "checklist/shots/D/020-home-after-saved-tile.jpg",
+   "screen": "Workout builder screen",
+   "shows": "home after leaving by the back arrow: Test Arms still on Monday and Tuesday",
+   "from": "checklist/shots/D/019-settings-saved-tile.jpg",
+   "by": "back arrow twice"
+  },
+  {
+   "file": "checklist/shots/D/021-settings-existing.jpg",
+   "screen": "Workout builder screen",
+   "shows": "Workout settings on an existing own workout: Mark done, Required, Duplicate toggles, day tiles, Done, Delete workout",
+   "from": "checklist/shots/D/006-week-card-hold.jpg",
+   "by": "hold Monday card, tap Edit, tap Workout settings"
+  },
+  {
+   "file": "checklist/shots/D/022-settings-marked-done.jpg",
+   "screen": "Workout builder screen",
+   "shows": "after Mark done: toggle reads Done this week",
+   "from": "checklist/shots/D/021-settings-existing.jpg",
+   "by": "tap Mark done"
+  },
+  {
+   "file": "checklist/shots/D/023-settings-optional.jpg",
+   "screen": "Workout builder screen",
+   "shows": "Required unticked: workout is optional",
+   "from": "checklist/shots/D/021-settings-existing.jpg",
+   "by": "tap Required"
+  },
+  {
+   "file": "checklist/shots/D/024-builder-empty-worklist.jpg",
+   "screen": "Workout builder screen",
+   "shows": "work list empty state: Nothing here yet. Add your first exercise.",
+   "from": "checklist/shots/D/006-week-card-hold.jpg",
+   "by": "hold the Test Arms card, tap Edit"
+  },
+  {
+   "file": "checklist/shots/D/025-picker-tiles.jpg",
+   "screen": "Exercise picker",
+   "shows": "Add an exercise: search, eight muscle tiles with pictures and counts, All lifts, New exercise of your own, Tap lifts to add",
+   "from": "checklist/shots/D/024-builder-empty-worklist.jpg",
+   "by": "tap Add an exercise"
+  },
+  {
+   "file": "checklist/shots/D/026-picker-search.jpg",
+   "screen": "Exercise picker",
+   "shows": "search results for curl",
+   "from": "checklist/shots/D/025-picker-tiles.jpg",
+   "by": "type curl in Search"
+  },
+  {
+   "file": "checklist/shots/D/027-picker-nomatch.jpg",
+   "screen": "Exercise picker",
+   "shows": "NOTHING MATCHES",
+   "from": "checklist/shots/D/026-picker-search.jpg",
+   "by": "type zzzz"
+  },
+  {
+   "file": "checklist/shots/D/028-picker-search-cleared.jpg",
+   "screen": "Exercise picker",
+   "shows": "search box cleared: still on the Search list of every lift, not back on the tiles",
+   "from": "checklist/shots/D/027-picker-nomatch.jpg",
+   "by": "clear the search box"
+  },
+  {
+   "file": "checklist/shots/D/029-picker-arms.jpg",
+   "screen": "Exercise picker",
+   "shows": "Arms list with picture chips, All first",
+   "from": "checklist/shots/D/025-picker-tiles.jpg",
+   "by": "tap the Arms tile"
+  },
+  {
+   "file": "checklist/shots/D/030-picker-arms-chip.jpg",
+   "screen": "Exercise picker",
+   "shows": "Arms narrowed by a chip",
+   "from": "checklist/shots/D/029-picker-arms.jpg",
+   "by": "tap the second chip"
+  },
+  {
+   "file": "checklist/shots/D/031-picker-all.jpg",
+   "screen": "Exercise picker",
+   "shows": "All lifts list",
+   "from": "checklist/shots/D/025-picker-tiles.jpg",
+   "by": "tap All 107 lifts"
+  },
+  {
+   "file": "checklist/shots/D/032-picker-ticked.jpg",
+   "screen": "Exercise picker",
+   "shows": "two lifts ticked, bottom bar reads Add 2",
+   "from": "checklist/shots/D/031-picker-all.jpg",
+   "by": "tap two lifts"
+  },
+  {
+   "file": "checklist/shots/D/033-builder-added.jpg",
+   "screen": "Workout builder screen",
+   "shows": "two lifts added to the builder, scrolled to the newest",
+   "from": "checklist/shots/D/032-picker-ticked.jpg",
+   "by": "tap Add 2"
+  },
+  {
+   "file": "checklist/shots/D/034-picker-already-in.jpg",
+   "screen": "Exercise picker",
+   "shows": "Bench Dip marked Already in this workout yet tickable in the builder",
+   "from": "checklist/shots/D/033-builder-added.jpg",
+   "by": "tap Add an exercise, search bench dip, tap it"
+  },
+  {
+   "file": "checklist/shots/D/035-builder-assisted.jpg",
+   "screen": "Workout builder screen",
+   "shows": "Assisted Pull-Up row with the assisted, less is more tag",
+   "from": "checklist/shots/D/034-picker-already-in.jpg",
+   "by": "add Assisted Pull-Up and Barbell Curl"
+  },
+  {
+   "file": "checklist/shots/D/036-builder-limits.jpg",
+   "screen": "Workout builder screen",
+   "shows": "Barbell Curl after typing 5000 weight, -3 reps and 5000 reps",
+   "from": "checklist/shots/D/035-builder-assisted.jpg",
+   "by": "type into the set boxes"
+  },
+  {
+   "file": "checklist/shots/D/037-builder-rest-open.jpg",
+   "screen": "Workout builder screen",
+   "shows": "per set rest editor: minute and second boxes with OK",
+   "from": "checklist/shots/D/036-builder-limits.jpg",
+   "by": "tap the clock on Set 1"
+  },
+  {
+   "file": "checklist/shots/D/038-builder-rest-none.jpg",
+   "screen": "Workout builder screen",
+   "shows": "rest chips: one set reads none after zeroing it",
+   "from": "checklist/shots/D/037-builder-rest-open.jpg",
+   "by": "set rest to 0 and 0, OK"
+  },
+  {
+   "file": "checklist/shots/D/039-builder-unit-seconds.jpg",
+   "screen": "Workout builder screen",
+   "shows": "Barbell Curl switched to Seconds: one box per set with a unit word",
+   "from": "checklist/shots/D/038-builder-rest-none.jpg",
+   "by": "pick Seconds in the Barbell Curl dropdown"
+  },
+  {
+   "file": "checklist/shots/D/040-builder-12-sets.jpg",
+   "screen": "Workout builder screen",
+   "shows": "Assisted Pull-Up at 12 sets, plus greyed out",
+   "from": "checklist/shots/D/039-builder-unit-seconds.jpg",
+   "by": "tap plus until 12 sets"
+  },
+  {
+   "file": "checklist/shots/D/041-superset-picker.jpg",
+   "screen": "Superset picker",
+   "shows": "Run Bench Dip with: list of the other exercises, nothing ticked, no confirm button",
+   "from": "checklist/shots/D/040-builder-12-sets.jpg",
+   "by": "tap Superset on Bench Dip"
+  },
+  {
+   "file": "checklist/shots/D/042-superset-one-ticked.jpg",
+   "screen": "Superset picker",
+   "shows": "one pick ticked, button reads Superset them",
+   "from": "checklist/shots/D/041-superset-picker.jpg",
+   "by": "tap Bodyweight Squat"
+  },
+  {
+   "file": "checklist/shots/D/043-superset-circuit.jpg",
+   "screen": "Superset picker",
+   "shows": "two picks ticked, button reads Make a circuit of 3",
+   "from": "checklist/shots/D/042-superset-one-ticked.jpg",
+   "by": "tap a second exercise"
+  },
+  {
+   "file": "checklist/shots/D/044-builder-superset-group.jpg",
+   "screen": "Workout builder screen",
+   "shows": "group header Circuit · 3 with Unlink; rows inside have no grip of their own",
+   "from": "checklist/shots/D/043-superset-circuit.jpg",
+   "by": "confirm the picker"
+  },
+  {
+   "file": "checklist/shots/D/045-builder-drag-down.jpg",
+   "screen": "Workout builder screen",
+   "shows": "after dragging Assisted Pull-Up down below Air Bike",
+   "from": "checklist/shots/D/044-builder-superset-group.jpg",
+   "by": "hold the grip on Assisted Pull-Up and drag down"
+  },
+  {
+   "file": "checklist/shots/D/046-builder-drag-up-stuck.jpg",
+   "screen": "Workout builder screen",
+   "shows": "after dragging the last row up: the row moved on screen but stays lifted (shadow) and the order is not saved",
+   "from": "checklist/shots/D/045-builder-drag-down.jpg",
+   "by": "hold the grip on the last row and drag up"
+  },
+  {
+   "file": "checklist/shots/D/047-builder-group-moved.jpg",
+   "screen": "Workout builder screen",
+   "shows": "the superset of two moved down as one block below Barbell Curl",
+   "from": "checklist/shots/D/048-builder-unlinked.jpg",
+   "by": "superset two exercises, drag the group grip down"
+  },
+  {
+   "file": "checklist/shots/D/048-builder-unlinked.jpg",
+   "screen": "Workout builder screen",
+   "shows": "after Unlink: the three exercises are loose again, each with its own grip",
+   "from": "checklist/shots/D/044-builder-superset-group.jpg",
+   "by": "tap Unlink"
+  },
+  {
+   "file": "checklist/shots/D/049-builder-removed-undo.jpg",
+   "screen": "Workout builder screen",
+   "shows": "Bodyweight Squat removed at once, UNDO bar at the bottom, Bench Dip left out of the superset",
+   "from": "checklist/shots/D/047-builder-group-moved.jpg",
+   "by": "tap the bin on Bodyweight Squat"
+  },
+  {
+   "file": "checklist/shots/D/050-builder-remove-ask.jpg",
+   "screen": "Workout builder screen",
+   "shows": "Remove Barbell Curl? Its sets go with it. Remove or Keep",
+   "from": "checklist/shots/D/049-builder-removed-undo.jpg",
+   "by": "type a number into Barbell Curl, tap its bin"
+  },
+  {
+   "file": "checklist/shots/D/051-builder-done-noname.jpg",
+   "screen": "Workout builder screen",
+   "shows": "Done with the name cleared: the naming message",
+   "from": "checklist/shots/D/024-builder-empty-worklist.jpg",
+   "by": "clear the name in Workout settings, back, tap Done"
+  },
+  {
+   "file": "checklist/shots/D/052-home-after-done.jpg",
+   "screen": "Workout builder screen",
+   "shows": "home after Done: Test Arms on Monday",
+   "from": "checklist/shots/D/024-builder-empty-worklist.jpg",
+   "by": "tap Done"
+  },
+  {
+   "file": "checklist/shots/D/053-move-busy.jpg",
+   "screen": "Workout menu",
+   "shows": "Move to Saved refused while a session is open",
+   "from": "checklist/shots/D/006-week-card-hold.jpg",
+   "by": "log a set, back, hold the card, tap Move to Saved"
+  },
+  {
+   "file": "checklist/shots/D/054-delete-busy.jpg",
+   "screen": "Workout menu",
+   "shows": "Delete refused while a session is open",
+   "from": "checklist/shots/D/006-week-card-hold.jpg",
+   "by": "tap Delete"
+  },
+  {
+   "file": "checklist/shots/D/055-tile-busy.jpg",
+   "screen": "Workout builder screen",
+   "shows": "tapping a day tile while a session is open is refused",
+   "from": "checklist/shots/D/021-settings-existing.jpg",
+   "by": "tap WED in Workout settings"
+  },
+  {
+   "file": "checklist/shots/D/056-home-rich.jpg",
+   "screen": "Home",
+   "shows": "seeded week: Test Arms open on Monday, three workouts on Wednesday",
+   "from": "checklist/shots/D/001-home-week.jpg",
+   "by": "seeded data (localStorage) and reload"
+  },
+  {
+   "file": "checklist/shots/D/057-saved-rich.jpg",
+   "screen": "Saved workouts shelf",
+   "shows": "shelf with a COMPLETE card, a level up badge card, a Resume card, and Scrap heap (3)",
+   "from": "checklist/shots/D/056-home-rich.jpg",
+   "by": "tap Saved workouts plate"
+  },
+  {
+   "file": "checklist/shots/D/058-saved-levelup-tap.jpg",
+   "screen": "Saved workouts shelf",
+   "shows": "level up sheet opened from the badge on a saved card; the workout did not open",
+   "from": "checklist/shots/D/057-saved-rich.jpg",
+   "by": "tap the level up badge on Full Body A copy"
+  },
+  {
+   "file": "checklist/shots/D/059-saved-complete-tap.jpg",
+   "screen": "Saved workouts shelf",
+   "shows": "tap on a COMPLETE saved card asks View workout or Do workout again",
+   "from": "checklist/shots/D/057-saved-rich.jpg",
+   "by": "tap Full Body A (COMPLETE)"
+  },
+  {
+   "file": "checklist/shots/D/060-saved-drag-floating.jpg",
+   "screen": "Saved workouts shelf",
+   "shows": "card lifted out of Saved, shelf closed, card floating over Friday",
+   "from": "checklist/shots/D/057-saved-rich.jpg",
+   "by": "hold the grip about half a second and drag toward Friday"
+  },
+  {
+   "file": "checklist/shots/D/061-saved-dropped-friday.jpg",
+   "screen": "Saved workouts shelf",
+   "shows": "card landed on Thursday (the day under the finger after the board opened up), not Friday",
+   "from": "checklist/shots/D/060-saved-drag-floating.jpg",
+   "by": "let go over Friday"
+  },
+  {
+   "file": "checklist/shots/D/062-saved-drag-fullday.jpg",
+   "screen": "Saved workouts shelf",
+   "shows": "card held over full Wednesday: Wednesday edged as full, but the drop slot stays on the day passed on the way",
+   "from": "checklist/shots/D/057-saved-rich.jpg",
+   "by": "hold the grip and drag up onto Wednesday, which holds three"
+  },
+  {
+   "file": "checklist/shots/D/063-saved-drop-full-landed.jpg",
+   "screen": "Saved workouts shelf",
+   "shows": "after letting go over full Wednesday: no refusal, the card landed on the day it passed",
+   "from": "checklist/shots/D/062-saved-drag-fullday.jpg",
+   "by": "let go over Wednesday"
+  },
+  {
+   "file": "checklist/shots/D/064-scrap-heap.jpg",
+   "screen": "Scrap heap",
+   "shows": "three deleted workouts with when they were deleted, exercise counts, Put it back and Delete for good",
+   "from": "checklist/shots/D/057-saved-rich.jpg",
+   "by": "tap Scrap heap (3)"
+  },
+  {
+   "file": "checklist/shots/D/065-scrap-put-back.jpg",
+   "screen": "Scrap heap",
+   "shows": "Back from the heap: Yesterday Push is back in Saved workouts",
+   "from": "checklist/shots/D/064-scrap-heap.jpg",
+   "by": "tap Put it back"
+  },
+  {
+   "file": "checklist/shots/D/066-scrap-gone-for-good.jpg",
+   "screen": "Scrap heap",
+   "shows": "Gone for good question with Delete and Cancel",
+   "from": "checklist/shots/D/064-scrap-heap.jpg",
+   "by": "tap Delete for good"
+  },
+  {
+   "file": "checklist/shots/D/067-scrap-undo-bar.jpg",
+   "screen": "Scrap heap",
+   "shows": "Three Day Pull deleted for good with a 5 second UNDO bar",
+   "from": "checklist/shots/D/066-scrap-gone-for-good.jpg",
+   "by": "tap Delete"
+  },
+  {
+   "file": "checklist/shots/D/068-scrap-putback-full.jpg",
+   "screen": "Scrap heap",
+   "shows": "Put it back while Saved holds 10: No room for it",
+   "from": "checklist/shots/D/064-scrap-heap.jpg",
+   "by": "fill Saved to 10 (seeded), tap Put it back"
+  },
+  {
+   "file": "checklist/shots/D/069-duplicate-full.jpg",
+   "screen": "Workout menu",
+   "shows": "Duplicate refused: Saved workouts is full at 10",
+   "from": "checklist/shots/D/010-saved-card-menu.jpg",
+   "by": "hold a saved card, tap Duplicate with 10 saved"
+  },
+  {
+   "file": "checklist/shots/D/070-move-to-saved-full.jpg",
+   "screen": "Saved workouts shelf",
+   "shows": "Move to Saved refused when Saved holds 10",
+   "from": "checklist/shots/D/006-week-card-hold.jpg",
+   "by": "hold Wed One, tap Move to Saved"
+  },
+  {
+   "file": "checklist/shots/D/071-delete-ask.jpg",
+   "screen": "Workout menu",
+   "shows": "Delete Filler 3? It goes to the scrap heap... with Delete and Cancel",
+   "from": "checklist/shots/D/010-saved-card-menu.jpg",
+   "by": "hold Filler 3, tap Delete"
+  },
+  {
+   "file": "checklist/shots/D/072-delete-undo-bar.jpg",
+   "screen": "Workout menu",
+   "shows": "Filler 3 deleted, UNDO bar, Scrap heap (3)",
+   "from": "checklist/shots/D/071-delete-ask.jpg",
+   "by": "tap Delete"
+  },
+  {
+   "file": "checklist/shots/D/073-scrap-empty.jpg",
+   "screen": "Scrap heap",
+   "shows": "empty heap after the last one was deleted for good",
+   "from": "checklist/shots/D/064-scrap-heap.jpg",
+   "by": "tap Delete for good on the only entry, then Delete"
+  },
+  {
+   "file": "checklist/shots/D/074-bonus-menu.jpg",
+   "screen": "Workout menu",
+   "shows": "bonus card hold menu",
+   "from": "checklist/shots/D/056-home-rich.jpg",
+   "by": "hold the BONUS Full Body A card on Tuesday"
+  },
+  {
+   "file": "checklist/shots/D/075-bonus-menu-save.jpg",
+   "screen": "Workout menu",
+   "shows": "bonus card menu with Open the session and Save this workout",
+   "from": "checklist/shots/D/056-home-rich.jpg",
+   "by": "hold the BONUS Orphan Day card on Friday"
+  },
+  {
+   "file": "checklist/shots/D/076-bonus-saved-shelf.jpg",
+   "screen": "Workout menu",
+   "shows": "Orphan Day sent to Saved; shelf open",
+   "from": "checklist/shots/D/075-bonus-menu-save.jpg",
+   "by": "tap Save this workout"
+  },
+  {
+   "file": "checklist/shots/D/077-day-sheet-levelup.jpg",
+   "screen": "Workout menu",
+   "shows": "day sheet for Thursday: Full Body A copy carries a Level up row; Full Body A carries Do again",
+   "from": "checklist/shots/D/056-home-rich.jpg",
+   "by": "hold Full Body A copy on Thursday"
+  },
+  {
+   "file": "checklist/shots/D/078-saved-menu-show-levelup.jpg",
+   "screen": "Workout menu",
+   "shows": "saved card menu with Show the level up after a raise was declined",
+   "from": "checklist/shots/D/057-saved-rich.jpg",
+   "by": "NOT YET on every row, move to Saved, hold the card"
+  },
+  {
+   "file": "checklist/shots/D/079-saved-menu-do-again.jpg",
+   "screen": "Workout menu",
+   "shows": "saved card menu for a workout done this week: Do workout again first",
+   "from": "checklist/shots/D/057-saved-rich.jpg",
+   "by": "hold Full Body A (COMPLETE)"
+  },
+  {
+   "file": "checklist/shots/D/080-levelup-sheet.jpg",
+   "screen": "Workout menu",
+   "shows": "level up sheet opened from Level up on the day sheet",
+   "from": "checklist/shots/D/077-day-sheet-levelup.jpg",
+   "by": "tap Level up"
+  },
+  {
+   "file": "checklist/shots/D/081-month-view.jpg",
+   "screen": "Calendar day: add a workout (calPickOvl)",
+   "shows": "Month view",
+   "from": "checklist/shots/D/056-home-rich.jpg",
+   "by": "tap Month"
+  },
+  {
+   "file": "checklist/shots/D/082-month-day-panel.jpg",
+   "screen": "Calendar day: add a workout (calPickOvl)",
+   "shows": "Wednesday Dec 23 picked: day panel under the month",
+   "from": "checklist/shots/D/081-month-view.jpg",
+   "by": "tap 23"
+  },
+  {
+   "file": "checklist/shots/D/083-cal-add-full.jpg",
+   "screen": "Calendar day: add a workout (calPickOvl)",
+   "shows": "Add a workout on a full day (Wed 23) is refused",
+   "from": "checklist/shots/D/082-month-day-panel.jpg",
+   "by": "tap Add a workout"
+  },
+  {
+   "file": "checklist/shots/D/084-cal-menu.jpg",
+   "screen": "Workout menu",
+   "shows": "calendar menu for Wed One: date subtitle, Move to another day, Set its days, Take it off",
+   "from": "checklist/shots/D/082-month-day-panel.jpg",
+   "by": "tap Change on Wed One"
+  },
+  {
+   "file": "checklist/shots/D/085-cal-take-off-ask.jpg",
+   "screen": "Workout menu",
+   "shows": "Take Wed One off Wed Dec 23? Just this one / Every Wednesday / Cancel",
+   "from": "checklist/shots/D/084-cal-menu.jpg",
+   "by": "tap Take it off"
+  },
+  {
+   "file": "checklist/shots/D/086-cal-taken-off.jpg",
+   "screen": "Calendar move and take off",
+   "shows": "Wed One taken off Dec 23 with an UNDO note",
+   "from": "checklist/shots/D/085-cal-take-off-ask.jpg",
+   "by": "tap Just this one"
+  },
+  {
+   "file": "checklist/shots/D/087-cal-add-list.jpg",
+   "screen": "Calendar day: add a workout (calPickOvl)",
+   "shows": "Add a workout for Wed Dec 23: list of workouts with weekday or Saved labels, Make a new one",
+   "from": "checklist/shots/D/082-month-day-panel.jpg",
+   "by": "tap Add a workout (day now has two)"
+  },
+  {
+   "file": "checklist/shots/D/088-cal-which-days.jpg",
+   "screen": "Calendar day: which days (calRepOvl)",
+   "shows": "Yesterday Push, Which days?: Wed pre ticked, Every week / Every other week, sentence, month preview, Save",
+   "from": "checklist/shots/D/087-cal-add-list.jpg",
+   "by": "tap Yesterday Push"
+  },
+  {
+   "file": "checklist/shots/D/089-cal-which-days-three.jpg",
+   "screen": "Calendar day: which days (calRepOvl)",
+   "shows": "Mon, Wed and Fri ticked, sentence and preview updated",
+   "from": "checklist/shots/D/088-cal-which-days.jpg",
+   "by": "tap Mon and Fri"
+  },
+  {
+   "file": "checklist/shots/D/090-cal-which-days-full.jpg",
+   "screen": "Calendar day: which days (calRepOvl)",
+   "shows": "tapping W (Wednesday holds three) is refused with the three workout message",
+   "from": "checklist/shots/D/088-cal-which-days.jpg",
+   "by": "tap W"
+  },
+  {
+   "file": "checklist/shots/D/091-cal-which-days-none.jpg",
+   "screen": "Calendar day: which days (calRepOvl)",
+   "shows": "no day ticked: Pick at least one day, Save greyed",
+   "from": "checklist/shots/D/088-cal-which-days.jpg",
+   "by": "untick every day"
+  },
+  {
+   "file": "checklist/shots/D/092-cal-every-other.jpg",
+   "screen": "Calendar day: which days (calRepOvl)",
+   "shows": "Friday, Every other week: sentence and preview",
+   "from": "checklist/shots/D/091-cal-which-days-none.jpg",
+   "by": "tap F, tap Every other week"
+  },
+  {
+   "file": "checklist/shots/D/093-cal-saved.jpg",
+   "screen": "Calendar day: which days (calRepOvl)",
+   "shows": "after Save: Yesterday Push on Fridays, gone from Saved",
+   "from": "checklist/shots/D/092-cal-every-other.jpg",
+   "by": "tap Every week, Save"
+  },
+  {
+   "file": "checklist/shots/D/094-cal-move-busy.jpg",
+   "screen": "Workout menu",
+   "shows": "Change on Test Arms (its session was already closed out): the normal calendar menu, so the move busy message was not reached",
+   "from": "checklist/shots/D/082-month-day-panel.jpg",
+   "by": "tap 21, tap Change on Test Arms"
+  },
+  {
+   "file": "checklist/shots/D/095-cal-moving.jpg",
+   "screen": "Calendar move and take off",
+   "shows": "Moving Yesterday Push, Tap the day it should be on, Cancel",
+   "from": "checklist/shots/D/093-cal-saved.jpg",
+   "by": "tap 25, Change, Move to another day"
+  },
+  {
+   "file": "checklist/shots/D/096-cal-move-full.jpg",
+   "screen": "Calendar move and take off",
+   "shows": "moving onto Dec 23 (only two on that date after one was taken off) asks to move, no full message",
+   "from": "checklist/shots/D/095-cal-moving.jpg",
+   "by": "tap 23"
+  },
+  {
+   "file": "checklist/shots/D/097-cal-move-ask.jpg",
+   "screen": "Calendar move and take off",
+   "shows": "Move Yesterday Push to Thursday? Just this one / Every Thursday / Cancel",
+   "from": "checklist/shots/D/095-cal-moving.jpg",
+   "by": "tap 24"
+  },
+  {
+   "file": "checklist/shots/D/098-cal-moved.jpg",
+   "screen": "Calendar move and take off",
+   "shows": "Thursday Dec 24 now carries Yesterday Push",
+   "from": "checklist/shots/D/097-cal-move-ask.jpg",
+   "by": "tap Just this one, tap 24"
+  },
+  {
+   "file": "checklist/shots/D/099-cal-move-same.jpg",
+   "screen": "Calendar move and take off",
+   "shows": "moving Full Body B onto Dec 31, which already carries it",
+   "from": "checklist/shots/D/098-cal-moved.jpg",
+   "by": "Change on Full Body B, Move to another day, tap 31"
+  },
+  {
+   "file": "checklist/shots/D/100-cal-move-cancel-orig.jpg",
+   "screen": "Calendar move and take off",
+   "shows": "tapping the original day ends the move",
+   "from": "checklist/shots/D/095-cal-moving.jpg",
+   "by": "tap 24 while moving"
+  },
+  {
+   "file": "checklist/shots/D/101-cal-off-every.jpg",
+   "screen": "Calendar move and take off",
+   "shows": "Yesterday Push taken off every Friday: back in Saved",
+   "from": "checklist/shots/D/084-cal-menu.jpg",
+   "by": "Jan 1, Change, Take it off, Every Friday"
+  },
+  {
+   "file": "checklist/shots/D/102-cal-make-new.jpg",
+   "screen": "Calendar day: add a workout (calPickOvl)",
+   "shows": "Make a new one opens the Tuesday chooser, not the builder",
+   "from": "checklist/shots/D/087-cal-add-list.jpg",
+   "by": "tap 22, Add a workout, Make a new one"
+  },
+  {
+   "file": "checklist/shots/D/103-df-day-version.jpg",
+   "screen": "Add a workout chooser (dfOvl)",
+   "shows": "day version: Tuesday, What goes on it? I'll build it and Forge it for me",
+   "from": "checklist/shots/D/102-cal-make-new.jpg",
+   "by": "(same screen)"
+  },
+  {
+   "file": "checklist/shots/D/104-df-kit.jpg",
+   "screen": "Add a workout chooser (dfOvl)",
+   "shows": "What do you have? Gym, Dumbbells, Nothing",
+   "from": "checklist/shots/D/103-df-day-version.jpg",
+   "by": "tap Forge it for me"
+  },
+  {
+   "file": "checklist/shots/D/105-df-kind.jpg",
+   "screen": "Add a workout chooser (dfOvl)",
+   "shows": "What kind of day? Built on Tuesday with dumbbells; Pick for me with reason; Push, Pull, Leg, Full body with lifters",
+   "from": "checklist/shots/D/104-df-kit.jpg",
+   "by": "tap Dumbbells"
+  },
+  {
+   "file": "checklist/shots/D/106-df-kit-remembered.jpg",
+   "screen": "Add a workout chooser (dfOvl)",
+   "shows": "kit question again: Dumbbells, the last choice, is lit",
+   "from": "checklist/shots/D/056-home-rich.jpg",
+   "by": "tap Saturday, Forge it for me"
+  },
+  {
+   "file": "checklist/shots/D/107-df-forge-film.jpg",
+   "screen": "Add a workout chooser (dfOvl)",
+   "shows": "Nothing: kind question skipped, the forge film plays",
+   "from": "checklist/shots/D/106-df-kit-remembered.jpg",
+   "by": "tap Saturday, Forge it for me, Nothing"
+  },
+  {
+   "file": "checklist/shots/D/108-df-forged-sat.jpg",
+   "screen": "Add a workout chooser (dfOvl)",
+   "shows": "Saturday now holds the forged Full body day",
+   "from": "checklist/shots/D/107-df-forge-film.jpg",
+   "by": "wait for the film to end"
+  },
+  {
+   "file": "checklist/shots/D/109-df-which-day.jpg",
+   "screen": "Add a workout chooser (dfOvl)",
+   "shows": "Forge me a workout: Which day? seven day buttons, full Wednesday greyed",
+   "from": "checklist/shots/D/003-add-chooser-saved.jpg",
+   "by": "Saved plus, Forge me a workout"
+  },
+  {
+   "file": "checklist/shots/D/110-df-kind-gym.jpg",
+   "screen": "Add a workout chooser (dfOvl)",
+   "shows": "What kind of day? Built on Sunday, for a gym",
+   "from": "checklist/shots/D/109-df-which-day.jpg",
+   "by": "tap Sun, Gym"
+  },
+  {
+   "file": "checklist/shots/D/111-df-forged-sun.jpg",
+   "screen": "Add a workout chooser (dfOvl)",
+   "shows": "Sunday now holds Push day",
+   "from": "checklist/shots/D/110-df-kind-gym.jpg",
+   "by": "tap Push day, tap to skip the film"
+  },
+  {
+   "file": "checklist/shots/D/112-bring-in.jpg",
+   "screen": "Bring a workout in (bringOvl)",
+   "shows": "Bring a workout in: first view",
+   "from": "checklist/shots/D/003-add-chooser-saved.jpg",
+   "by": "Saved plus, Bring one in"
+  },
+  {
+   "file": "checklist/shots/D/113-bring-paste.jpg",
+   "screen": "Bring a workout in (bringOvl)",
+   "shows": "paste view: large box, Bring it in, Cancel",
+   "from": "checklist/shots/D/112-bring-in.jpg",
+   "by": "tap Paste a code"
+  },
+  {
+   "file": "checklist/shots/D/114-bring-bad.jpg",
+   "screen": "Bring a workout in (bringOvl)",
+   "shows": "a bad code: Could not read it",
+   "from": "checklist/shots/D/113-bring-paste.jpg",
+   "by": "paste text that is not a code, Bring it in"
+  },
+  {
+   "file": "checklist/shots/D/115-bring-good.jpg",
+   "screen": "Bring a workout in (bringOvl)",
+   "shows": "a good code: sheet closes and asks to add the workout",
+   "from": "checklist/shots/D/113-bring-paste.jpg",
+   "by": "paste a code from Send, Bring it in"
+  },
+  {
+   "file": "checklist/shots/D/116-bring-send-week.jpg",
+   "screen": "Bring a workout in (bringOvl)",
+   "shows": "Send your week: As a file or As text",
+   "from": "checklist/shots/D/112-bring-in.jpg",
+   "by": "tap Send my week instead"
+  },
+  {
+   "file": "checklist/shots/D/117-reforge-one.jpg",
+   "screen": "Reforge / eased target (rfOvl)",
+   "shows": "Reforge Deadlift: We noticed..., 95 → 85 lb, Drop to 85, Stay at 95, note",
+   "from": "checklist/shots/D/056-home-rich.jpg",
+   "by": "seed a light last session, open Full Body B"
+  },
+  {
+   "file": "checklist/shots/D/118-reforge-film.jpg",
+   "screen": "Reforge / eased target (rfOvl)",
+   "shows": "Reforge film mid play (sword into the coals)",
+   "from": "checklist/shots/D/056-home-rich.jpg",
+   "by": "open Wed Three with three light lifts last time"
+  },
+  {
+   "file": "checklist/shots/D/119-reforge-several.jpg",
+   "screen": "Reforge / eased target (rfOvl)",
+   "shows": "Reforge for 3 exercises: list of rows, Drop all 3",
+   "from": "checklist/shots/D/118-reforge-film.jpg",
+   "by": "wait"
+  },
+  {
+   "file": "checklist/shots/D/120-reforge-after.jpg",
+   "screen": "Reforge / eased target (rfOvl)",
+   "shows": "session after Drop all 3: Deadlift now 85",
+   "from": "checklist/shots/D/119-reforge-several.jpg",
+   "by": "tap Drop all 3"
+  },
+  {
+   "file": "checklist/shots/D/121-cex-new.jpg",
+   "screen": "Add your own exercise (mkCexOvl)",
+   "shows": "Add your own exercise: Lifting and Cardio, kind line, fields, Assisted machine, Advanced fold",
+   "from": "checklist/shots/D/031-picker-all.jpg",
+   "by": "Edit Yesterday Push, Add an exercise, New exercise of your own"
+  },
+  {
+   "file": "checklist/shots/D/122-cex-advanced.jpg",
+   "screen": "Add your own exercise (mkCexOvl)",
+   "shows": "Advanced fold open: Muscle chips and What it needs",
+   "from": "checklist/shots/D/121-cex-new.jpg",
+   "by": "tap ADVANCED"
+  },
+  {
+   "file": "checklist/shots/D/123-cex-noname.jpg",
+   "screen": "Add your own exercise (mkCexOvl)",
+   "shows": "Add with an empty name",
+   "from": "checklist/shots/D/121-cex-new.jpg",
+   "by": "tap Add with no name"
+  },
+  {
+   "file": "checklist/shots/D/124-cex-keep-change.jpg",
+   "screen": "Add your own exercise (mkCexOvl)",
+   "shows": "Back with a typed name: Keep the change? Save or Discard",
+   "from": "checklist/shots/D/121-cex-new.jpg",
+   "by": "type a name, hardware back"
+  },
+  {
+   "file": "checklist/shots/D/125-cex-added.jpg",
+   "screen": "Add your own exercise (mkCexOvl)",
+   "shows": "Test Press added to the workout as a new row",
+   "from": "checklist/shots/D/121-cex-new.jpg",
+   "by": "name, note, link, Add"
+  },
+  {
+   "file": "checklist/shots/D/126-cex-edit.jpg",
+   "screen": "Add your own exercise (mkCexOvl)",
+   "shows": "edit mode for Test Press opened from the pencil",
+   "from": "checklist/shots/D/121-cex-new.jpg",
+   "by": "search test press, tap pencil"
+  },
+  {
+   "file": "checklist/shots/D/127-cex-edit-tagged.jpg",
+   "screen": "Add your own exercise (mkCexOvl)",
+   "shows": "edit mode with a muscle tag: the Advanced fold opens by itself",
+   "from": "checklist/shots/D/126-cex-edit.jpg",
+   "by": "tag Chest, Add, reopen with the pencil"
+  },
+  {
+   "file": "checklist/shots/D/128-superset-seventh.jpg",
+   "screen": "Superset picker (mkSSOvl)",
+   "shows": "a seventh pick refused",
+   "from": "checklist/shots/D/041-superset-picker.jpg",
+   "by": "tick every other exercise"
+  },
+  {
+   "file": "checklist/shots/D/129-superset-greyed.jpg",
+   "screen": "Superset picker (mkSSOvl)",
+   "shows": "exercises already in a superset greyed with Already running with another",
+   "from": "checklist/shots/D/044-builder-superset-group.jpg",
+   "by": "link two, then open Superset on another"
+  },
+  {
+   "file": "checklist/shots/D/130-settings-full-day.jpg",
+   "screen": "Workout builder screen",
+   "shows": "WED tile reads Full; tapping it gives the full day message",
+   "from": "checklist/shots/D/021-settings-existing.jpg",
+   "by": "Workout settings on Yesterday Push, tap WED"
+  },
+  {
+   "file": "checklist/shots/D/131-settings-duplicate.jpg",
+   "screen": "Workout builder screen",
+   "shows": "Duplicate from Workout settings: copy made in Saved",
+   "from": "checklist/shots/D/021-settings-existing.jpg",
+   "by": "tap Duplicate"
+  },
+  {
+   "file": "checklist/shots/D/132-pump-unlocked-tap.jpg",
+   "screen": "Saved workouts shelf",
+   "shows": "tapping the unlocked Pump Day card",
+   "from": "checklist/shots/D/057-saved-rich.jpg",
+   "by": "tap Pump Day (unlocked)"
+  },
+  {
+   "file": "checklist/shots/D/133-picker-built-permanent.jpg",
+   "screen": "Exercise picker (axOvl)",
+   "shows": "adding to a live built in session (Pump Day) asks Add it permanently? with Add permanently, Just today, Cancel",
+   "from": "checklist/shots/D/031-picker-all.jpg",
+   "by": "start Pump Day, Add an exercise, tick Barbell Curl, Add 1"
+  },
+  {
+   "file": "checklist/shots/D/134-session-added-flash.jpg",
+   "screen": "Exercise picker (axOvl)",
+   "shows": "session right after Just today: the new lift",
+   "from": "checklist/shots/D/133-picker-built-permanent.jpg",
+   "by": "tap Just today"
+  }
+ ],
+ "errors": []
+}

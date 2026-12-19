@@ -11,6 +11,12 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 19 Dec 2026, computer chat (checklist results)
+- All five checklist agents finished on v5.413: 715 of 715 lines checked. pass 534, fail 68, eyes 51, phone 23, unreachable 39. No page errors; two console errors in A (headless audio device, a touchend cancel warning on the month swipe).
+- Committed `checklist/results-A..E.json` and `checklist/shots/A..E/` (600 shots).
+- Many fails start "LIST WRONG:" (the checklist is out of date, not the app). Real app faults seen by two agents: a card dropped on a full day lands on another day with no message (A and D).
+- Nothing fixed: the app is feature frozen and the owner picks what goes in. App edits are free again.
+
 ### 19 Dec 2026, computer chat
 - Owner said: "pull the settings file and start the five checklist agents." Pulled 4f76da5, b2a003a and ac4cbc5; this computer is on v5.413.
 - Rechecked v5.413 in a scratch copy before pulling: the flame stays inside the level up sheet on every jump, no spin, and the left hand points on the hold the name tip. Two eyes items sent to the cloud chat (Pyro covers half the blue info button on that tip; that tip has no No hints button).

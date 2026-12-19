@@ -1,0 +1,2026 @@
+{
+ "slice": "C",
+ "build": "v5.413",
+ "lines": [
+  {
+   "screen": "Day sheet (dayOvl)",
+   "line": "The header shows the three letter weekday, the date number and the full day name, with a close cross on the right.",
+   "status": "pass",
+   "note": "",
+   "shot": "001-day-sheet-mon.jpg"
+  },
+  {
+   "screen": "Day sheet (dayOvl)",
+   "line": "Tapping the close cross, swiping the sheet down or tapping outside closes it.",
+   "status": "fail",
+   "note": "The close cross and a swipe down on the grab bar both close it. Tapping the dimmed area above the sheet does nothing: the sheet stays open (no outside tap handler on this sheet).",
+   "shot": "002-day-sheet-outside-tap.jpg"
+  },
+  {
+   "screen": "Day sheet (dayOvl)",
+   "line": "Each workout planned for that day appears as a card with its name.",
+   "status": "pass",
+   "note": "",
+   "shot": "001-day-sheet-mon.jpg"
+  },
+  {
+   "screen": "Day sheet (dayOvl)",
+   "line": "A card shows a \"Resume x/y\" tag when sets are already logged for it today.",
+   "status": "pass",
+   "note": "",
+   "shot": "018-day-sheet-resume.jpg"
+  },
+  {
+   "screen": "Day sheet (dayOvl)",
+   "line": "A card shows a \"Done\" tag when it was finished this week and nothing is in progress.",
+   "status": "fail",
+   "note": "LIST WRONG: the tag on a workout finished this week reads COMPLETE, not Done.",
+   "shot": "020-day-sheet-done.jpg"
+  },
+  {
+   "screen": "Day sheet (dayOvl)",
+   "line": "Tapping a workout card closes the sheet and opens that workout (starts or resumes the session).",
+   "status": "pass",
+   "note": "",
+   "shot": "019-resume-session.jpg"
+  },
+  {
+   "screen": "Day sheet (dayOvl)",
+   "line": "Under each card is a list of actions that applies to that workout.",
+   "status": "pass",
+   "note": "",
+   "shot": "001-day-sheet-mon.jpg"
+  },
+  {
+   "screen": "Day sheet (dayOvl)",
+   "line": "\"Do again\" appears only on a finished workout and unlocks it so it can be done once more.",
+   "status": "pass",
+   "note": "It asks \"Start Full Body A fresh again this week?\" first; Do workout again removes the COMPLETE tag and the Do again row.",
+   "shot": "021-do-again-question.jpg"
+  },
+  {
+   "screen": "Day sheet (dayOvl)",
+   "line": "\"Level up\" appears only when the workout has lifts ready to go heavier (or a level up was postponed). It closes the sheet and opens the level up sheet.",
+   "status": "pass",
+   "note": "",
+   "shot": "017-levelup-from-day.jpg"
+  },
+  {
+   "screen": "Day sheet (dayOvl)",
+   "line": "\"Lower targets\" appears only when a target is heavier than anything lifted or the machine has. It closes the sheet and opens the lower targets sheet.",
+   "status": "pass",
+   "note": "Reached by seeding: the row only appears after an import (or a raise that did not stick). I flagged an import and set the squat target to 120 with a best of 75. The row showed and opened the lower targets sheet.",
+   "shot": "031-lower-targets-from-day.jpg"
+  },
+  {
+   "screen": "Day sheet (dayOvl)",
+   "line": "\"Edit\" closes the sheet and opens the workout in the builder.",
+   "status": "pass",
+   "note": "",
+   "shot": "009-edit-from-day.jpg"
+  },
+  {
+   "screen": "Day sheet (dayOvl)",
+   "line": "\"Duplicate\" closes the sheet and makes a copy of the workout.",
+   "status": "pass",
+   "note": "It also opens the builder on the copy and says \"Copied. It waits in Saved workouts until you put it on a day.\"",
+   "shot": "010-duplicate-from-day.jpg"
+  },
+  {
+   "screen": "Day sheet (dayOvl)",
+   "line": "\"Send\" closes the sheet and shares that one workout.",
+   "status": "phone",
+   "note": "The sheet closes and a \"Share this workout\" question opens with Save to phone, Send and Cancel. The share sheet itself cannot be judged in a browser.",
+   "shot": "011-send-from-day.jpg"
+  },
+  {
+   "screen": "Day sheet (dayOvl)",
+   "line": "\"Off the week\" (built in workout) or \"Move to Saved\" (your own workout) takes it off this day, opens Saved workouts and confirms with a \"Moved to Saved workouts\" note. The note shows only if it really landed in Saved.",
+   "status": "fail",
+   "note": "LIST WRONG: Saved workouts does NOT open. The workout comes off the day and only the \"Moved to Saved workouts.\" note shows (the code says the shelf is only refreshed). The note correctly does not show for Off the week on the built in Rest Day.",
+   "shot": "012-move-to-saved.jpg"
+  },
+  {
+   "screen": "Day sheet (dayOvl)",
+   "line": "\"Delete\" appears only on workouts you made yourself and asks before deleting, with Cancel returning to this sheet.",
+   "status": "pass",
+   "note": "",
+   "shot": "014-delete-cancelled.jpg"
+  },
+  {
+   "screen": "Day sheet (dayOvl)",
+   "line": "Any bonus workouts done that day are listed as cards tagged \"Bonus\"; tapping one opens its session.",
+   "status": "pass",
+   "note": "",
+   "shot": "026-day-sheet-bonus.jpg"
+  },
+  {
+   "screen": "Day sheet (dayOvl)",
+   "line": "Holding a bonus card on the board opens a different small menu (Open the session, Save this workout), not this sheet.",
+   "status": "pass",
+   "note": "Open the session is always there; Save this workout shows only when the workout is in neither the week nor Saved (reached by removing it from Saved in storage).",
+   "shot": "029-bonus-hold-menu-save.jpg"
+  },
+  {
+   "screen": "Day sheet (dayOvl)",
+   "line": "If the day has no workout, it says \"Nothing on this day yet.\" and offers three rows: \"Forge it for me\" (auto builds a day), \"I'll build it\" (opens the builder for that day) and \"This is a rest day\".",
+   "status": "pass",
+   "note": "",
+   "shot": "004-day-sheet-empty.jpg"
+  },
+  {
+   "screen": "Day sheet (dayOvl)",
+   "line": "If the day has fewer than the maximum number of workouts (and is not the rest day slot), an \"Add another workout\" row appears at the bottom and opens the new day flow.",
+   "status": "eyes",
+   "note": "Works on Monday. But a day holding the built in Rest Day still offers Add another workout, plus Edit, Duplicate and Send on the Rest Day itself, which reads oddly for a rest day.",
+   "shot": "023-day-sheet-rest-day.jpg"
+  },
+  {
+   "screen": "Day sheet (dayOvl)",
+   "line": "Choosing any action row closes the sheet first, then does its job.",
+   "status": "fail",
+   "note": "LIST WRONG: Delete and Do again keep the day sheet open behind their question (Cancel returns to it). Every other row closes the sheet first.",
+   "shot": "021-do-again-question.jpg"
+  },
+  {
+   "screen": "Set number editor (editOvl)",
+   "line": "The title says Weight, Reps or Seconds, with the exercise name and set number under it.",
+   "status": "pass",
+   "note": "",
+   "shot": "032-edit-weight-wheel.jpg"
+  },
+  {
+   "screen": "Set number editor (editOvl)",
+   "line": "A small line shows \"Target for this set\" with the planned numbers.",
+   "status": "fail",
+   "note": "LIST WRONG (or a bug): \"Target for this set: 55×10\" shows on a cable lift and on reps, but on any lift that shows plates (barbell squat and bench) the line is hidden by CSS (.edp-on .ed-hint{display:none}), so the target is not on the sheet at all.",
+   "shot": "032-edit-weight-wheel.jpg"
+  },
+  {
+   "screen": "Set number editor (editOvl)",
+   "line": "Weight and reps open on a flick wheel (a drum on its side with a flapper that clicks at each notch). Seconds open on a plain typed number field.",
+   "status": "pass",
+   "note": "",
+   "shot": "046-edit-seconds.jpg"
+  },
+  {
+   "screen": "Set number editor (editOvl)",
+   "line": "The wheel only offers weights that really exist for that lift (plate steps, dumbbell sizes, or kilogram steps).",
+   "status": "fail",
+   "note": "The barbell squat wheel runs in 2.5 lb steps from 0 up, so it offers 30 lb (lighter than the 45 lb bar, the sheet says so itself) and 87.5 lb (\"These plates make 85, 2.5 lb short\"). The dumbbell wheel offers 0 lb and runs past 2000 in fives; the kettlebell wheel runs 0, 2.5, 5, 7.5 and up. So it does not only offer weights that exist.",
+   "shot": "034-edit-lighter-than-bar.jpg"
+  },
+  {
+   "screen": "Set number editor (editOvl)",
+   "line": "Flicking or dragging the wheel coasts and settles on a real number, with a click and a short buzz at each notch.",
+   "status": "phone",
+   "note": "Coasting and settling seen: a fast flick coasted several notches and settled exactly on 67.5. The click and buzz at each notch cannot be judged in a browser (a sound call does fire on each notch).",
+   "shot": "033-edit-wheel-dragged-down.jpg"
+  },
+  {
+   "screen": "Set number editor (editOvl)",
+   "line": "Bigger numbers sit above, so pulling down brings the bigger number into the window.",
+   "status": "pass",
+   "note": "Dragging down moved 75 to 87.5; bigger numbers are drawn above.",
+   "shot": "033-edit-wheel-dragged-down.jpg"
+  },
+  {
+   "screen": "Set number editor (editOvl)",
+   "line": "Arrow keys and mouse wheel also move the wheel.",
+   "status": "pass",
+   "note": "Arrow Up went 67.5 to 70, Arrow Down twice to 65, mouse wheel up to 67.5.",
+   "shot": ""
+  },
+  {
+   "screen": "Set number editor (editOvl)",
+   "line": "A \"LAST TIME\" chip shows what that set was last time.",
+   "status": "pass",
+   "note": "",
+   "shot": "032-edit-weight-wheel.jpg"
+  },
+  {
+   "screen": "Set number editor (editOvl)",
+   "line": "A \"PLAN\" or \"LEVEL UP\" chip shows the planned number, and it is hidden when it equals last time.",
+   "status": "pass",
+   "note": "Squat (plan 75 = last 75) shows only LAST TIME; bench shows LEVEL UP 70 (plan seeded above last); row shows PLAN 55.",
+   "shot": "043-edit-levelup-chip.jpg"
+  },
+  {
+   "screen": "Set number editor (editOvl)",
+   "line": "Marks on the wheel read LAST, UP or PLAN beside the matching numbers.",
+   "status": "pass",
+   "note": "",
+   "shot": "044-edit-cable-plan-chip.jpg"
+  },
+  {
+   "screen": "Set number editor (editOvl)",
+   "line": "\"Type it\" swaps the wheel for a number keypad field, selects the number so typing replaces it, and shows the plus and minus buttons.",
+   "status": "pass",
+   "note": "Field focused with 75 selected, decimal keypad, plus and minus shown.",
+   "shot": "037-edit-type-it.jpg"
+  },
+  {
+   "screen": "Set number editor (editOvl)",
+   "line": "The plus and minus buttons step weight by one real step for that lift, reps by one and seconds by five. They play a tick, and weight will not step to zero.",
+   "status": "fail",
+   "note": "Steps are right: weight 75 to 77.5 and back, reps 8 to 9, seconds 35 to 40, and minus from 2.5 stays at 2.5. But no tick plays: in the Forge theme the tick sound is switched off (sfxTick returns early; measured zero sound calls on a plus press).",
+   "shot": "037-edit-type-it.jpg"
+  },
+  {
+   "screen": "Set number editor (editOvl)",
+   "line": "Typing accepts a decimal comma as a point, caps weight at 2000 and reps or seconds at 9999, and ignores empty or invalid input.",
+   "status": "pass",
+   "note": "\"77,5\" read as 77.5; 99999 capped to 2000; seconds 123456 capped to 9999; \"abc\" and empty left the number at 75.",
+   "shot": ""
+  },
+  {
+   "screen": "Set number editor (editOvl)",
+   "line": "Pressing Enter on a keyboard saves and closes.",
+   "status": "pass",
+   "note": "",
+   "shot": "039-edit-saved-carried.jpg"
+  },
+  {
+   "screen": "Set number editor (editOvl)",
+   "line": "For barbell and plate machine lifts, a plate picture and a sentence show what plates go on each side (or on the peg), update as the number changes, and warn when the plates fall short or the weight is lighter than the bar.",
+   "status": "pass",
+   "note": "Plate picture and sentence update with the wheel; \"These plates make 85, 2.5 lb short.\" and \"Lighter than the bar, which is 45 lb.\" both seen.",
+   "shot": "038-edit-plates-short.jpg"
+  },
+  {
+   "screen": "Set number editor (editOvl)",
+   "line": "A bar row (\"Show the plates\" or the bar name with its weight) opens a list of bars plus \"No plates\". Picking one redraws the plates and is remembered for that lift only after Done.",
+   "status": "pass",
+   "note": "Olympic bar row opens a list of bars plus No plates; EZ redraws the plates; Cancel did not keep it, Done did (the lift reopened on the EZ curl bar).",
+   "shot": "047-edit-bar-remembered.jpg"
+  },
+  {
+   "screen": "Set number editor (editOvl)",
+   "line": "Lifts with dumbbells, cables, kettlebells, bands, assisted machines and cardio show no plate row.",
+   "status": "pass",
+   "note": "Checked dumbbell, cable, kettlebell and assisted machine (both swapped in): no plate row. Cardio rows have no weight box at all. There is no band exercise in the library to check.",
+   "shot": "049-edit-kettlebell.jpg"
+  },
+  {
+   "screen": "Set number editor (editOvl)",
+   "line": "\"Done\" saves the number into the set box, and on a weight it also copies the new weight to the later unlogged sets of that lift. It never changes sets already logged.",
+   "status": "pass",
+   "note": "With sets 1 and 2 logged, set 1 changed to 70: logged set 2 kept 75, unlogged sets 3 and 4 took 70.",
+   "shot": "048-edit-logged-later-kept.jpg"
+  },
+  {
+   "screen": "Set number editor (editOvl)",
+   "line": "Done on a logged set updates the saved set and re-checks its grade, so a lowered number loses a record or gold mark.",
+   "status": "pass",
+   "note": "A logged 80 (gold) corrected to 60 lost its gold mark (grade went to under).",
+   "shot": "042-edit-logged-set-lowered.jpg"
+  },
+  {
+   "screen": "Set number editor (editOvl)",
+   "line": "\"Cancel\" closes with no change.",
+   "status": "pass",
+   "note": "",
+   "shot": ""
+  },
+  {
+   "screen": "Set number editor (editOvl)",
+   "line": "Closing with the back button or cross after changing the number asks \"Keep the change?\" with Save or Discard.",
+   "status": "pass",
+   "note": "Both the back button and the close cross ask \"Keep the change?\" with Save and Discard; Discard left the number as it was.",
+   "shot": "041-edit-keep-change.jpg"
+  },
+  {
+   "screen": "Set number editor (editOvl)",
+   "line": "Tapping a set already saved in a late added session says \"That set is already saved. It stays as it is.\" and does not open.",
+   "status": "pass",
+   "note": "Reached by seeding a session finished on Monday, then View workout on Saturday.",
+   "shot": "053-set-already-saved.jpg"
+  },
+  {
+   "screen": "Exercise history (exHistOvl)",
+   "line": "The title is the exercise name.",
+   "status": "fail",
+   "note": "LIST WRONG: the big title reads \"History\" and the exercise name sits under it in smaller type (the sheet names itself, by design since v5.317).",
+   "shot": "057-history-bench.jpg"
+  },
+  {
+   "screen": "Exercise history (exHistOvl)",
+   "line": "A best line shows your best set with the date.",
+   "status": "pass",
+   "note": "\"65×8 · your best, Thu Dec 10\" with a trophy.",
+   "shot": "057-history-bench.jpg"
+  },
+  {
+   "screen": "Exercise history (exHistOvl)",
+   "line": "Each past session is a row with a date, the sets done and a marker.",
+   "status": "pass",
+   "note": "",
+   "shot": "057-history-bench.jpg"
+  },
+  {
+   "screen": "Exercise history (exHistOvl)",
+   "line": "An up arrow marks a better session than the one before, a dash marks a tie, and the oldest row has no marker.",
+   "status": "pass",
+   "note": "Bench: up arrow on Dec 10 (65 after 60), dash on Dec 7 (60 again), nothing on Dec 2, the oldest.",
+   "shot": "057-history-bench.jpg"
+  },
+  {
+   "screen": "Exercise history (exHistOvl)",
+   "line": "If nothing is logged it says \"Nothing on this one yet\" (it may be unreachable since the link only shows with history).",
+   "status": "unreachable",
+   "note": "The History row only shows once a lift has been logged, so the empty state could not be reached by tapping. Also, the code wording is \"Nothing logged on this one yet.\", not \"Nothing on this one yet\".",
+   "shot": ""
+  },
+  {
+   "screen": "Exercise history (exHistOvl)",
+   "line": "A close cross or swipe down closes it.",
+   "status": "pass",
+   "note": "Both the cross and a swipe down on the grab bar closed it.",
+   "shot": "056-history-squat.jpg"
+  },
+  {
+   "screen": "Exercise More menu (exMoreOvl)",
+   "line": "The title is the exercise name.",
+   "status": "pass",
+   "note": "",
+   "shot": "055-more-menu.jpg"
+  },
+  {
+   "screen": "Exercise More menu (exMoreOvl)",
+   "line": "\"History\" appears only if the lift has been logged before and opens its history.",
+   "status": "pass",
+   "note": "Logged squat shows History; Full Body B deadlift, never logged, does not.",
+   "shot": "066-more-menu-no-history.jpg"
+  },
+  {
+   "screen": "Exercise More menu (exMoreOvl)",
+   "line": "\"Your note\" opens the note sheet and shows a small \"Saved\" tag when a note exists.",
+   "status": "pass",
+   "note": "",
+   "shot": "061-more-menu-note-saved.jpg"
+  },
+  {
+   "screen": "Exercise More menu (exMoreOvl)",
+   "line": "\"Swap this exercise\" opens the swap sheet for that exercise.",
+   "status": "pass",
+   "note": "",
+   "shot": "077-swap-sheet.jpg"
+  },
+  {
+   "screen": "Exercise More menu (exMoreOvl)",
+   "line": "\"Edit this workout\" opens the exercise changes sheet, or for your own workouts it leaves the session and opens the builder at that exercise.",
+   "status": "pass",
+   "note": "Own workout (Full Body A): the builder opened, scrolled to the bench card. Built in Pump Day: the Exercise changes sheet opened.",
+   "shot": "065-edit-this-workout-own.jpg"
+  },
+  {
+   "screen": "Exercise More menu (exMoreOvl)",
+   "line": "Choosing any row closes the menu first.",
+   "status": "pass",
+   "note": "After each row only the new sheet was open.",
+   "shot": ""
+  },
+  {
+   "screen": "Exercise More menu (exMoreOvl)",
+   "line": "A close cross or swipe down closes it.",
+   "status": "pass",
+   "note": "Both the cross and a swipe down closed it.",
+   "shot": "055-more-menu.jpg"
+  },
+  {
+   "screen": "Exercise More menu (exMoreOvl)",
+   "line": "Separate buttons beside the dots: the \"How to do it\" circle (shown only if instructions or a figure exist) opens the instructions, and a level up arrow can appear that opens level up.",
+   "status": "pass",
+   "note": "The i circle opens How to do it; the level up mark (now a flexed arm) opens Level up. Every library lift has words or a figure, so a lift with no i circle was not seen.",
+   "shot": "115-card-levelup-opens.jpg"
+  },
+  {
+   "screen": "Exercise note (exNoteOvl)",
+   "line": "The title is the exercise name.",
+   "status": "fail",
+   "note": "LIST WRONG: the big title reads \"Your note\" and the exercise name sits under it in smaller type.",
+   "shot": "058-note-empty.jpg"
+  },
+  {
+   "screen": "Exercise note (exNoteOvl)",
+   "line": "A line explains the note is yours and stays on that exercise every time it comes round.",
+   "status": "fail",
+   "note": "The line is there, but it reads \"It stays on this exercise every time it comes round.\" \"Comes round\" is British; plain American is \"comes around\".",
+   "shot": "058-note-empty.jpg"
+  },
+  {
+   "screen": "Exercise note (exNoteOvl)",
+   "line": "The text box holds your note, with an example in grey when empty.",
+   "status": "pass",
+   "note": "Grey example \"Seat 4, back pad 2. Keep elbows tucked.\"",
+   "shot": "058-note-empty.jpg"
+  },
+  {
+   "screen": "Exercise note (exNoteOvl)",
+   "line": "The note saves itself shortly after typing stops, so none is lost.",
+   "status": "pass",
+   "note": "The note was in storage about a second after typing, before Done.",
+   "shot": "059-note-typed.jpg"
+  },
+  {
+   "screen": "Exercise note (exNoteOvl)",
+   "line": "Clearing the box and leaving removes the note.",
+   "status": "pass",
+   "note": "Emptied the box and closed with the cross: the note was gone from storage and from the card.",
+   "shot": ""
+  },
+  {
+   "screen": "Exercise note (exNoteOvl)",
+   "line": "A saved note shows on the exercise card in the session and the Note link looks marked.",
+   "status": "fail",
+   "note": "LIST WRONG: the note shows on the card, but there is no Note link to mark in the Forge theme (that link row is hidden). The More menu row \"Your note\" carries a \"Saved\" tag instead.",
+   "shot": "060-note-on-card.jpg"
+  },
+  {
+   "screen": "Exercise note (exNoteOvl)",
+   "line": "The \"Assisted machine\" tick marks the lift as an assisted machine (lower number is stronger). It applies immediately and the box shows a check when on.",
+   "status": "pass",
+   "note": "Ticking showed a check and marked the lift assisted at once; unticking cleared it.",
+   "shot": "062-note-assisted-on.jpg"
+  },
+  {
+   "screen": "Exercise note (exNoteOvl)",
+   "line": "The \"Info\" button explains what assisted machine means.",
+   "status": "pass",
+   "note": "",
+   "shot": "063-note-assisted-info.jpg"
+  },
+  {
+   "screen": "Exercise note (exNoteOvl)",
+   "line": "\"Done\" closes the sheet and refreshes the session.",
+   "status": "pass",
+   "note": "",
+   "shot": "060-note-on-card.jpg"
+  },
+  {
+   "screen": "Exercise note (exNoteOvl)",
+   "line": "Leaving the sheet by back button or cross also saves the note.",
+   "status": "fail",
+   "note": "Both save the note, but after the Back button the bench card does not show the note (the card is not redrawn). After the cross it does show.",
+   "shot": "076-note-after-back.jpg"
+  },
+  {
+   "screen": "Exercise changes (exEditOvl)",
+   "line": "The title is the exercise name, with a small bin icon beside it.",
+   "status": "pass",
+   "note": "Seen on Pump Day, the built in workout.",
+   "shot": "090-exedit-sheet.jpg"
+  },
+  {
+   "screen": "Exercise changes (exEditOvl)",
+   "line": "The bin asks to remove the exercise with a choice of \"Remove permanently\" or \"Just today\", and shows an Undo after.",
+   "status": "pass",
+   "note": "The question also has Cancel. Just today removed it and showed \"Dumbbell Lateral Raise removed for today.\" with Undo; Undo brought it back.",
+   "shot": "093-exedit-remove-question.jpg"
+  },
+  {
+   "screen": "Exercise changes (exEditOvl)",
+   "line": "The bin is greyed out and cannot be used once sets are logged on that exercise today.",
+   "status": "pass",
+   "note": "After logging a pulldown set the bin is dimmed, cannot be pressed, and says \"Already logged today, cannot remove\".",
+   "shot": "095-exedit-bin-greyed.jpg"
+  },
+  {
+   "screen": "Exercise changes (exEditOvl)",
+   "line": "Rest chips offer the preset rests, plus a Custom chip.",
+   "status": "pass",
+   "note": "None, 30 s, 45 s, 60 s, 90 s, 2 min, 2.5 min, 3 min, Custom.",
+   "shot": "090-exedit-sheet.jpg"
+  },
+  {
+   "screen": "Exercise changes (exEditOvl)",
+   "line": "The Custom chip opens minute and second boxes with an OK button, and shows the custom time on the chip once set.",
+   "status": "pass",
+   "note": "Typed 1 and 15, OK: the chip reads 1:15 and is highlighted.",
+   "shot": "092-exedit-custom-set.jpg"
+  },
+  {
+   "screen": "Exercise changes (exEditOvl)",
+   "line": "The current rest chip is highlighted.",
+   "status": "pass",
+   "note": "",
+   "shot": "090-exedit-sheet.jpg"
+  },
+  {
+   "screen": "Exercise changes (exEditOvl)",
+   "line": "A sets counter has minus and plus buttons. Minus never goes below one set and plus adds a copy of the last set.",
+   "status": "pass",
+   "note": "Minus six times stopped at 1; plus made 2 with a copy of the last set.",
+   "shot": "092-exedit-custom-set.jpg"
+  },
+  {
+   "screen": "Exercise changes (exEditOvl)",
+   "line": "A line shows the target for each set and, if in a superset, says rest and rounds apply to all the exercises in it.",
+   "status": "eyes",
+   "note": "Works, but in a circuit of three the line still says \"Rest and rounds apply to all 3 exercises in this superset.\" while the list header says Circuit.",
+   "shot": "099-exedit-circuit-out.jpg"
+  },
+  {
+   "screen": "Exercise changes (exEditOvl)",
+   "line": "If the exercise sits in a superset or circuit, a list shows each member with its order number, an up and a down arrow to move it, and an \"Out\" button (circuits of three or more) to take it out while the rest stay linked.",
+   "status": "eyes",
+   "note": "Works: numbers, up and down arrows, and Out on a circuit of three (it left the other two linked). The Out buttons are near white pills, which stand out from the dark warm theme; a person should look.",
+   "shot": "099-exedit-circuit-out.jpg"
+  },
+  {
+   "screen": "Exercise changes (exEditOvl)",
+   "line": "An \"Unlink\" link on that list breaks the whole superset into separate exercises.",
+   "status": "pass",
+   "note": "Unlink broke the curl and pushdown superset into two.",
+   "shot": "096-exedit-superset-list.jpg"
+  },
+  {
+   "screen": "Exercise changes (exEditOvl)",
+   "line": "The sheet stays open while moving, ejecting or unlinking.",
+   "status": "pass",
+   "note": "Stayed open after a move, Unlink and Out.",
+   "shot": ""
+  },
+  {
+   "screen": "Exercise changes (exEditOvl)",
+   "line": "If the exercise is alone and other blocks exist, a \"Superset\" button opens the partner picker.",
+   "status": "fail",
+   "note": "It works (opens the partner picker), but the button is a small white pill about 23px tall, under the ~40px tap size and off the dark Forge look.",
+   "shot": "090-exedit-sheet.jpg"
+  },
+  {
+   "screen": "Exercise changes (exEditOvl)",
+   "line": "The question \"Keep this change?\" is followed by three buttons: \"Cancel\", \"Just today\" and \"Save permanently\".",
+   "status": "pass",
+   "note": "",
+   "shot": "090-exedit-sheet.jpg"
+  },
+  {
+   "screen": "Exercise changes (exEditOvl)",
+   "line": "\"Just today\" applies to this session only. \"Save permanently\" changes the workout for future weeks too.",
+   "status": "pass",
+   "note": "Just today wrote only to the open session; Save permanently wrote to the workout itself.",
+   "shot": ""
+  },
+  {
+   "screen": "Exercise changes (exEditOvl)",
+   "line": "Saving closes the sheet, refreshes the session and the home screen, and plays a click sound.",
+   "status": "pass",
+   "note": "Closed, the card showed the new sets and rest. The click sound call fires on each save; hearing it needs the phone.",
+   "shot": ""
+  },
+  {
+   "screen": "Exercise changes (exEditOvl)",
+   "line": "Taking out or adding exercises is not done here (see Add an exercise note below).",
+   "status": "fail",
+   "note": "LIST WRONG: the bin on this very sheet does take an exercise out (see the bin lines above). Adding is not here, which is right.",
+   "shot": "093-exedit-remove-question.jpg"
+  },
+  {
+   "screen": "Superset partner picker (exJoinOvl)",
+   "line": "The title is \"Superset it with\" with a close cross.",
+   "status": "pass",
+   "note": "",
+   "shot": "097-superset-picker.jpg"
+  },
+  {
+   "screen": "Superset partner picker (exJoinOvl)",
+   "line": "A line explains the two run back to back with one shared rest and that it lands right after the held exercise.",
+   "status": "pass",
+   "note": "",
+   "shot": "097-superset-picker.jpg"
+  },
+  {
+   "screen": "Superset partner picker (exJoinOvl)",
+   "line": "Every other exercise or existing superset in the workout is listed, with its name and a second line (the group title, or \"superset\" with the other names).",
+   "status": "pass",
+   "note": "Single lifts show \"Straight sets\"; Hammer Curl shows \"superset · Bench Dip\".",
+   "shot": "097-superset-picker.jpg"
+  },
+  {
+   "screen": "Superset partner picker (exJoinOvl)",
+   "line": "Tapping one joins them, closes this and the changes sheet, and refreshes the session.",
+   "status": "pass",
+   "note": "Picking the Hammer Curl superset made a run of three and closed both sheets.",
+   "shot": "098-superset-joined.jpg"
+  },
+  {
+   "screen": "Superset partner picker (exJoinOvl)",
+   "line": "Nothing is selectable if there are no other exercises.",
+   "status": "unreachable",
+   "note": "The Superset button only appears when other exercises exist, so the picker can never open empty.",
+   "shot": ""
+  },
+  {
+   "screen": "Add an exercise (older list) (exAddOvl)",
+   "line": "(may be retired) It would show a search box and a list of up to sixty library lifts not already in the workout.",
+   "status": "unreachable",
+   "note": "Confirmed retired: nothing in the app opens this sheet (only close calls name it). The live picker is the add an exercise sheet with muscle pictures.",
+   "shot": ""
+  },
+  {
+   "screen": "Add an exercise (older list) (exAddOvl)",
+   "line": "(may be retired) Tapping a lift would ask \"Add it permanently?\" with Add permanently or Just today.",
+   "status": "unreachable",
+   "note": "Confirmed retired, same reason.",
+   "shot": ""
+  },
+  {
+   "screen": "Add an exercise (older list) (exAddOvl)",
+   "line": "(may be retired) It would show \"Nothing matches that.\" for an empty search.",
+   "status": "unreachable",
+   "note": "Confirmed retired, same reason.",
+   "shot": ""
+  },
+  {
+   "screen": "How to do it (instrOvl)",
+   "line": "The title is the exercise name.",
+   "status": "fail",
+   "note": "LIST WRONG: the big title reads \"How to do it\" and the exercise name sits under it in smaller type.",
+   "shot": "064-howto-bench.jpg"
+  },
+  {
+   "screen": "How to do it (instrOvl)",
+   "line": "Two moving lifter figures (front and side views) play automatically when the exercise has a figure, and stop when the sheet closes.",
+   "status": "pass",
+   "note": "Both pictures changed between frames, and the drawing loop stopped when the sheet closed.",
+   "shot": "064-howto-bench.jpg"
+  },
+  {
+   "screen": "How to do it (instrOvl)",
+   "line": "The figures move regardless of the Animation setting.",
+   "status": "pass",
+   "note": "With Animation set to Off the figures still moved.",
+   "shot": ""
+  },
+  {
+   "screen": "How to do it (instrOvl)",
+   "line": "\"Set up\" shows one written sentence.",
+   "status": "pass",
+   "note": "",
+   "shot": "064-howto-bench.jpg"
+  },
+  {
+   "screen": "How to do it (instrOvl)",
+   "line": "\"Do\" shows a bulleted list of cues.",
+   "status": "pass",
+   "note": "Four cues as a bulleted list.",
+   "shot": "064-howto-bench.jpg"
+  },
+  {
+   "screen": "How to do it (instrOvl)",
+   "line": "\"Avoid\" shows the common mistake in italics.",
+   "status": "fail",
+   "note": "The mistake shows upright, not in italics (the text is in an italic tag but the style turns it upright).",
+   "shot": "064-howto-bench.jpg"
+  },
+  {
+   "screen": "How to do it (instrOvl)",
+   "line": "Exercises with only a figure show only the figures and hide the three written parts.",
+   "status": "unreachable",
+   "note": "No such lift: every library lift that has a figure also has written steps.",
+   "shot": ""
+  },
+  {
+   "screen": "How to do it (instrOvl)",
+   "line": "A custom exercise with only a link you typed opens that link in the browser instead of this sheet.",
+   "status": "eyes",
+   "note": "Code read only: with no steps or figure, the i button opens the typed link in a new browser tab. Not tried, because it needs a custom exercise with a link and opens an outside page.",
+   "shot": ""
+  },
+  {
+   "screen": "How to do it (instrOvl)",
+   "line": "A close cross or swipe down closes it.",
+   "status": "pass",
+   "note": "Cross and swipe down both closed it.",
+   "shot": ""
+  },
+  {
+   "screen": "Swap exercise (swapOvl)",
+   "line": "The title is \"Swap exercise\" with a close cross, and a line says \"This swap is for today only.\"",
+   "status": "pass",
+   "note": "",
+   "shot": "077-swap-sheet.jpg"
+  },
+  {
+   "screen": "Swap exercise (swapOvl)",
+   "line": "A search box filters the list by name as you type.",
+   "status": "pass",
+   "note": "\"dumb\" left only dumbbell lifts.",
+   "shot": "078-swap-search.jpg"
+  },
+  {
+   "screen": "Swap exercise (swapOvl)",
+   "line": "With no search, a top row \"Keep (exercise name)\" with \"remove any swap\" undoes an earlier swap.",
+   "status": "pass",
+   "note": "\"Keep Barbell Bench Press / remove any swap\"; tapping it after a swap removed the swap.",
+   "shot": "077-swap-sheet.jpg"
+  },
+  {
+   "screen": "Swap exercise (swapOvl)",
+   "line": "\"Comparable\" lists lifts for the same muscle group, alphabetically, each with name, planned sets and a moving lifter picture when one exists.",
+   "status": "pass",
+   "note": "Comparable · Chest press: 7 lifts A to Z, each with planned sets and a moving lifter.",
+   "shot": "077-swap-sheet.jpg"
+  },
+  {
+   "screen": "Swap exercise (swapOvl)",
+   "line": "\"Everything else\" lists the rest alphabetically.",
+   "status": "pass",
+   "note": "99 lifts, A to Z.",
+   "shot": ""
+  },
+  {
+   "screen": "Swap exercise (swapOvl)",
+   "line": "Pump Day exercises only swap with other Pump Day exercises, and ordinary workouts never offer Pump Day ones.",
+   "status": "eyes",
+   "note": "The bench list held no Pump Day lifts (seen). The other half, a Pump Day lift offered only Pump Day lifts, was checked in the code, not on screen.",
+   "shot": ""
+  },
+  {
+   "screen": "Swap exercise (swapOvl)",
+   "line": "Lifter pictures animate only for rows currently on screen while scrolling.",
+   "status": "pass",
+   "note": "The five rows on screen moved; rows further down stayed still.",
+   "shot": ""
+  },
+  {
+   "screen": "Swap exercise (swapOvl)",
+   "line": "If the search matches nothing it says \"Nothing matches that.\"",
+   "status": "pass",
+   "note": "",
+   "shot": "079-swap-nothing.jpg"
+  },
+  {
+   "screen": "Swap exercise (swapOvl)",
+   "line": "Tapping a lift replaces the exercise for today only and closes the sheet.",
+   "status": "pass",
+   "note": "Changed only the open session and closed the sheet.",
+   "shot": "080-swap-done.jpg"
+  },
+  {
+   "screen": "Swap exercise (swapOvl)",
+   "line": "A swapped exercise shows a gold \"SWAPPED\" tag on its card.",
+   "status": "eyes",
+   "note": "The SWAPPED tag shows, but in the orange accent (#ff8a1f), not gold. A person should say if that is right.",
+   "shot": "080-swap-done.jpg"
+  },
+  {
+   "screen": "Swap exercise (swapOvl)",
+   "line": "If sets were already logged, those sets stay with the original lift and the new lift appears right after with the remaining sets at its own suggested weight, with no question asked.",
+   "status": "pass",
+   "note": "Bench kept its 2 logged sets and reads Done; Dumbbell Bench Press came right after with the other 2 sets at 30 lb. Nothing was asked.",
+   "shot": "081-swap-split.jpg"
+  },
+  {
+   "screen": "Swap exercise (swapOvl)",
+   "line": "If nothing was logged, the swap simply replaces it.",
+   "status": "pass",
+   "note": "",
+   "shot": "080-swap-done.jpg"
+  },
+  {
+   "screen": "Quick timer (timerOvl)",
+   "line": "The title is \"Quick timer\" and a line says it starts a rest timer without logging a set.",
+   "status": "pass",
+   "note": "Seen. (How to get there is off: the home top bar has only the gear; the stopwatch is in the workout session header.)",
+   "shot": "082-quick-timer.jpg"
+  },
+  {
+   "screen": "Quick timer (timerOvl)",
+   "line": "A tall bar (the heat bar) is dragged up or down to choose the time, from 0:15 at the bottom to 5:00 at the top in 15 second steps, with a tick sound at each step.",
+   "status": "fail",
+   "note": "The drag works (0:15 at the bottom, 5:00 at the top, 15 second steps), but no tick plays: the tick is silent in the Forge theme and no sound call was made while dragging.",
+   "shot": "083-quick-timer-dragged.jpg"
+  },
+  {
+   "screen": "Quick timer (timerOvl)",
+   "line": "A big time number and the words \"Drag up for more\" sit beside the bar.",
+   "status": "pass",
+   "note": "",
+   "shot": "082-quick-timer.jpg"
+  },
+  {
+   "screen": "Quick timer (timerOvl)",
+   "line": "The bar fill rises as you drag.",
+   "status": "pass",
+   "note": "",
+   "shot": "083-quick-timer-dragged.jpg"
+  },
+  {
+   "screen": "Quick timer (timerOvl)",
+   "line": "The sheet always opens at 0:15.",
+   "status": "pass",
+   "note": "Reopened at 0:15 after starting a 2:00 timer.",
+   "shot": ""
+  },
+  {
+   "screen": "Quick timer (timerOvl)",
+   "line": "The Start button reads \"Start 0:15\" and updates to the chosen time.",
+   "status": "pass",
+   "note": "\"Start 0:15\", then \"Start 2:30\" after the drag.",
+   "shot": "083-quick-timer-dragged.jpg"
+  },
+  {
+   "screen": "Quick timer (timerOvl)",
+   "line": "Tapping Start closes the sheet and starts the rest timer pill with that time.",
+   "status": "pass",
+   "note": "",
+   "shot": "084-quick-timer-started.jpg"
+  },
+  {
+   "screen": "Quick timer (timerOvl)",
+   "line": "No way to type a time is offered.",
+   "status": "pass",
+   "note": "No input box on the sheet.",
+   "shot": ""
+  },
+  {
+   "screen": "Pump Day (pumpOvl)",
+   "line": "If nothing is unlocked yet, no sheet opens and a note says when Upper, Lower and Full body open.",
+   "status": "pass",
+   "note": "\"Three to earn\": Upper body after four mostly upper workouts, Lower body after four mostly legs, Full body after twelve.",
+   "shot": "068-pump-locked-note.jpg"
+  },
+  {
+   "screen": "Pump Day (pumpOvl)",
+   "line": "If a Pump Day is already in progress, tapping goes straight to it with no sheet.",
+   "status": "pass",
+   "note": "",
+   "shot": "089-pump-in-progress.jpg"
+  },
+  {
+   "screen": "Pump Day (pumpOvl)",
+   "line": "The title is \"Pump Day\" with a line saying it is high reps, light weight, short rests, and that its numbers stay separate.",
+   "status": "pass",
+   "note": "",
+   "shot": "070-pump-sheet.jpg"
+  },
+  {
+   "screen": "Pump Day (pumpOvl)",
+   "line": "Three kind buttons: Upper, Lower and Full body, each with a lifter picture.",
+   "status": "pass",
+   "note": "",
+   "shot": "070-pump-sheet.jpg"
+  },
+  {
+   "screen": "Pump Day (pumpOvl)",
+   "line": "The picked kind is highlighted and its lifter animates; the others show a still.",
+   "status": "pass",
+   "note": "The Upper picture changed between frames, the other two did not.",
+   "shot": "070-pump-sheet.jpg"
+  },
+  {
+   "screen": "Pump Day (pumpOvl)",
+   "line": "A locked kind is greyed and cannot be tapped, and shows a progress bar and \"x of y\".",
+   "status": "pass",
+   "note": "Lower \"0 of 4\" and Full body \"4 of 12\", dimmed with bars, and cannot be pressed.",
+   "shot": "070-pump-sheet.jpg"
+  },
+  {
+   "screen": "Pump Day (pumpOvl)",
+   "line": "The sheet opens on the last used kind, or the first unlocked one.",
+   "status": "pass",
+   "note": "Opened on Lower with Dumbbells when that was the last one used; with a locked kind stored it opened on Upper.",
+   "shot": "109-pump-last-used.jpg"
+  },
+  {
+   "screen": "Pump Day (pumpOvl)",
+   "line": "\"What do you have today?\" offers three choices: Gym, Dumbbells and Nothing. The picked one is highlighted and remembered.",
+   "status": "pass",
+   "note": "The pick is remembered once Start is pressed; picking one and pressing Not now does not keep it.",
+   "shot": "071-pump-kit-picked.jpg"
+  },
+  {
+   "screen": "Pump Day (pumpOvl)",
+   "line": "Tapping a kind or equipment choice plays a tick.",
+   "status": "fail",
+   "note": "No tick: no sound call was made on a kind or kit tap (the tick is silent in the Forge theme).",
+   "shot": ""
+  },
+  {
+   "screen": "Pump Day (pumpOvl)",
+   "line": "\"Delete Pump Day\" asks \"Delete Pump Day?\"; confirming removes it from Saved workouts, closes the sheet and offers an Undo. Settings has a way to put it back.",
+   "status": "pass",
+   "note": "Undo note shown. Settings has it under Preferences, whose summary reads \"Pump Day removed\".",
+   "shot": "073-pump-deleted-undo.jpg"
+  },
+  {
+   "screen": "Pump Day (pumpOvl)",
+   "line": "\"Not now\" closes the sheet.",
+   "status": "pass",
+   "note": "",
+   "shot": ""
+  },
+  {
+   "screen": "Pump Day (pumpOvl)",
+   "line": "\"Start\" saves the kind and equipment choice, closes the sheet and starts a Pump Day workout.",
+   "status": "pass",
+   "note": "Saved Upper and Gym, opened the Pump Day session.",
+   "shot": "075-pump-session.jpg"
+  },
+  {
+   "screen": "Pump Day (pumpOvl)",
+   "line": "A close cross or swipe down closes it.",
+   "status": "pass",
+   "note": "Cross and swipe down both closed it.",
+   "shot": ""
+  },
+  {
+   "screen": "Lower targets (easeOvl)",
+   "line": "It walks through one exercise at a time. The line under the title reads \"One exercise to look at.\" or \"Exercise 2 of 5.\"",
+   "status": "pass",
+   "note": "\"Exercise 1 of 2.\", \"Exercise 2 of 2.\"; \"One exercise to look at.\" when only one.",
+   "shot": "111-lower-targets-1of2.jpg"
+  },
+  {
+   "screen": "Lower targets (easeOvl)",
+   "line": "The title is \"Out of reach\" (heavier than your best) or \"Not on the machine\" (the weight does not exist on that machine).",
+   "status": "fail",
+   "note": "LIST WRONG: \"Out of reach\" shows. \"Not on the machine\" can no longer appear, because the check for weights the machine does not have was switched off in v5.354 (every step is 2.5 lb now).",
+   "shot": "111-lower-targets-1of2.jpg"
+  },
+  {
+   "screen": "Lower targets (easeOvl)",
+   "line": "The exercise name is shown with what it asks for and what your best is (or what the machine has).",
+   "status": "pass",
+   "note": "\"Barbell Back Squat, asks for 120, your best is 75\".",
+   "shot": "111-lower-targets-1of2.jpg"
+  },
+  {
+   "screen": "Lower targets (easeOvl)",
+   "line": "A line says where it stands, such as \"in Push Day and Pull Day\" or \"in 3 of your workouts\".",
+   "status": "pass",
+   "note": "\"in Full Body A\". Only the one workout case was seen.",
+   "shot": "111-lower-targets-1of2.jpg"
+  },
+  {
+   "screen": "Lower targets (easeOvl)",
+   "line": "\"Use (best weight)\" changes that lift everywhere it stands, keeping the same reps, plays a click and moves to the next exercise.",
+   "status": "pass",
+   "note": "Use 75 set every squat set to 75 keeping 8 reps and moved to the next lift. The click sound call fires; hearing it needs the phone.",
+   "shot": "112-lower-targets-2of2.jpg"
+  },
+  {
+   "screen": "Lower targets (easeOvl)",
+   "line": "\"Keep (asked weight)\" leaves it and moves to the next.",
+   "status": "pass",
+   "note": "Keep 100 left the bench at 100.",
+   "shot": ""
+  },
+  {
+   "screen": "Lower targets (easeOvl)",
+   "line": "\"Stop for now\" closes the sheet. Unviewed exercises come back at the next launch.",
+   "status": "pass",
+   "note": "Stop for now closed it, and the question came back at the next launch.",
+   "shot": ""
+  },
+  {
+   "screen": "Lower targets (easeOvl)",
+   "line": "After the last exercise the sheet closes by itself with a small buzz if any change was made, and the list stops coming back.",
+   "status": "pass",
+   "note": "Closed itself after the last lift, the buzz call fired (feeling it needs the phone), and the next launch asked nothing.",
+   "shot": "113-lower-targets-done.jpg"
+  },
+  {
+   "screen": "Lower targets (easeOvl)",
+   "line": "The sheet does not open when nothing needs attention.",
+   "status": "pass",
+   "note": "Asking it for Full Body B, with nothing too heavy, opened nothing.",
+   "shot": ""
+  },
+  {
+   "screen": "Walk entry (walkAddOvl)",
+   "line": "The title is \"Add a walk\" with a line \"For a walk the phone did not record.\"",
+   "status": "pass",
+   "note": "",
+   "shot": "105-walk-entry.jpg"
+  },
+  {
+   "screen": "Walk entry (walkAddOvl)",
+   "line": "A date field starts on today.",
+   "status": "pass",
+   "note": "Dec 19, today.",
+   "shot": "105-walk-entry.jpg"
+  },
+  {
+   "screen": "Walk entry (walkAddOvl)",
+   "line": "A minutes field starts empty.",
+   "status": "pass",
+   "note": "",
+   "shot": "105-walk-entry.jpg"
+  },
+  {
+   "screen": "Walk entry (walkAddOvl)",
+   "line": "A steps field is optional and starts empty.",
+   "status": "pass",
+   "note": "Placeholder \"Steps (optional)\".",
+   "shot": "105-walk-entry.jpg"
+  },
+  {
+   "screen": "Walk entry (walkAddOvl)",
+   "line": "\"Add\" saves the walk to history with a noon timestamp, sorts walks by date, closes the sheet and refreshes History.",
+   "status": "pass",
+   "note": "Stored at noon; a Dec 16 walk added after a Dec 18 one sorted ahead of it.",
+   "shot": "108-walk-added.jpg"
+  },
+  {
+   "screen": "Walk entry (walkAddOvl)",
+   "line": "Missing date or less than one minute shows \"Give it a date and at least one minute.\"",
+   "status": "pass",
+   "note": "",
+   "shot": "106-walk-entry-missing.jpg"
+  },
+  {
+   "screen": "Walk entry (walkAddOvl)",
+   "line": "\"Cancel\" closes with no change.",
+   "status": "pass",
+   "note": "",
+   "shot": ""
+  },
+  {
+   "screen": "Walk entry (walkAddOvl)",
+   "line": "Leaving the sheet after typing minutes asks \"Keep the change?\" with Save or Discard.",
+   "status": "pass",
+   "note": "",
+   "shot": "107-walk-entry-keep-change.jpg"
+  },
+  {
+   "screen": "Walk entry (walkAddOvl)",
+   "line": "It sits above the History sheet.",
+   "status": "pass",
+   "note": "It opened over Workouts finished.",
+   "shot": "105-walk-entry.jpg"
+  },
+  {
+   "screen": "Workout length (minsOvl)",
+   "line": "The title is \"Workout length\" and a line says \"Minutes from the first set to the finish. Save it empty or as 0 to remove it.\"",
+   "status": "pass",
+   "note": "",
+   "shot": "103-workout-length.jpg"
+  },
+  {
+   "screen": "Workout length (minsOvl)",
+   "line": "A number box (0 to 600) opens filled with the current minutes and focused with its text selected.",
+   "status": "pass",
+   "note": "Filled with 1, focused, text selected.",
+   "shot": "103-workout-length.jpg"
+  },
+  {
+   "screen": "Workout length (minsOvl)",
+   "line": "\"Save\" stores the minutes (capped at 600) and refreshes History.",
+   "status": "pass",
+   "note": "9999 was stored as 600 and the button read 10 H.",
+   "shot": ""
+  },
+  {
+   "screen": "Workout length (minsOvl)",
+   "line": "Saving empty or 0 removes the time.",
+   "status": "pass",
+   "note": "",
+   "shot": "104-workout-length-removed.jpg"
+  },
+  {
+   "screen": "Workout length (minsOvl)",
+   "line": "A negative or invalid entry closes the sheet and changes nothing.",
+   "status": "pass",
+   "note": "-5 closed the sheet and left the time as it was.",
+   "shot": ""
+  },
+  {
+   "screen": "Workout length (minsOvl)",
+   "line": "\"Cancel\" closes with no change.",
+   "status": "pass",
+   "note": "",
+   "shot": ""
+  },
+  {
+   "screen": "Workout length (minsOvl)",
+   "line": "It sits above the History sheet.",
+   "status": "pass",
+   "note": "It opened over Workouts finished. An entry marked as not a real session has no time button.",
+   "shot": "103-workout-length.jpg"
+  },
+  {
+   "screen": "Last set prompt (lastOvl)",
+   "line": "The title is \"That was your last set\".",
+   "status": "pass",
+   "note": "Came up about 1 second after the last set (not yet at 0.6 seconds).",
+   "shot": "085-last-set-prompt.jpg"
+  },
+  {
+   "screen": "Last set prompt (lastOvl)",
+   "line": "\"Finish workout\" closes the prompt and opens the finish flow.",
+   "status": "pass",
+   "note": "",
+   "shot": "088-last-set-finish.jpg"
+  },
+  {
+   "screen": "Last set prompt (lastOvl)",
+   "line": "\"Add a note\" closes the prompt, shows the workout note box and scrolls to it.",
+   "status": "pass",
+   "note": "",
+   "shot": "086-last-set-add-note.jpg"
+  },
+  {
+   "screen": "Last set prompt (lastOvl)",
+   "line": "\"Add one more exercise\" closes the prompt and opens the add an exercise picker.",
+   "status": "pass",
+   "note": "",
+   "shot": "087-last-set-add-exercise.jpg"
+  },
+  {
+   "screen": "Last set prompt (lastOvl)",
+   "line": "\"Not yet\" closes the prompt and leaves the workout open.",
+   "status": "pass",
+   "note": "",
+   "shot": ""
+  },
+  {
+   "screen": "Last set prompt (lastOvl)",
+   "line": "If a set is unticked and logged again later, the prompt shows again.",
+   "status": "pass",
+   "note": "Unticked the last set and logged it again: the prompt came back.",
+   "shot": ""
+  },
+  {
+   "screen": "Last set prompt (lastOvl)",
+   "line": "No rest timer starts after the last set.",
+   "status": "pass",
+   "note": "No rest timer pill after the last set.",
+   "shot": "085-last-set-prompt.jpg"
+  }
+ ],
+ "extras": [
+  {
+   "screen": "Day sheet (dayOvl)",
+   "what": "Tapping a COMPLETE card asks first: \"Finished Monday, 6 of 20 sets.\" with View workout, Do workout again and Cancel. Not on the list for the day sheet.",
+   "shot": "051-complete-card-question.jpg"
+  },
+  {
+   "screen": "Day sheet (dayOvl)",
+   "what": "Tapping a bonus card leaves the day sheet open underneath Workouts finished.",
+   "shot": "027-bonus-opens-history.jpg"
+  },
+  {
+   "screen": "Day sheet (dayOvl)",
+   "what": "The Do again row icon reads a little like a phone with a refresh arrow; a person may want to look.",
+   "shot": "020-day-sheet-done.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "what": "A Reforge sheet appeared by itself when the session opened with the bench target seeded above the last session. Expected by its own rules, noted because it covers the session at open.",
+   "shot": ""
+  },
+  {
+   "screen": "Set number editor (editOvl)",
+   "what": "The weight wheel shows the hint \"Flick up or down.\" under it.",
+   "shot": "032-edit-weight-wheel.jpg"
+  },
+  {
+   "screen": "Quick timer (timerOvl)",
+   "what": "How to get there in the list is wrong: the home screen top bar has only the gear. The stopwatch is in the workout session header.",
+   "shot": "082-quick-timer.jpg"
+  },
+  {
+   "screen": "Exercise More menu (exMoreOvl)",
+   "what": "The i circle on each exercise card is a bright blue colour icon, the only blue on the session screen; a person should say if that fits the Forge look.",
+   "shot": "076-note-after-back.jpg"
+  },
+  {
+   "screen": "Pump Day (pumpOvl)",
+   "what": "The \"You earned a Pump Day\" question comes after Done on the finish screen, not at launch. Its UNLOCKED banner runs past the sheet edges and shows dark stubs at the far left and right of the screen; a person should look.",
+   "shot": "100-pump-earned-question.jpg"
+  },
+  {
+   "screen": "Pump Day (pumpOvl)",
+   "what": "Show me on the earned question opens Saved workouts with Pump Day now open (Upper).",
+   "shot": "101-pump-earned-show-me.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "what": "Launch questions seen while testing: \"Back it up for you?\" (Google Drive, Back me up / Keep me offline) after the first finished workout, and \"Guard your history?\" after an import. Neither was answered with the Drive button.",
+   "shot": ""
+  },
+  {
+   "screen": "Exercise changes (exEditOvl)",
+   "what": "Rest chips on a lift inside a superset start on None, so rest for a superset shows None highlighted.",
+   "shot": "096-exedit-superset-list.jpg"
+  }
+ ],
+ "shots": [
+  {
+   "file": "000-home-week.jpg",
+   "screen": "Home",
+   "shows": "the forged week, Saturday 19 Dec (today) is a rest day",
+   "from": "",
+   "by": "first run done (Build one for me)"
+  },
+  {
+   "file": "001-day-sheet-mon.jpg",
+   "screen": "Day sheet",
+   "shows": "Monday day sheet: header, Full Body A card, action rows, Add another workout",
+   "from": "000-home-week.jpg",
+   "by": "tap the MON 14 day header"
+  },
+  {
+   "file": "002-day-sheet-outside-tap.jpg",
+   "screen": "Day sheet",
+   "shows": "still open after tapping the dark area above the sheet",
+   "from": "001-day-sheet-mon.jpg",
+   "by": "tap the dimmed area above the sheet"
+  },
+  {
+   "file": "003-day-sheet-from-hold.jpg",
+   "screen": "Day sheet",
+   "shows": "Wednesday day sheet opened by holding the Full Body B card",
+   "from": "000-home-week.jpg",
+   "by": "press and hold the Full Body B card for about a second"
+  },
+  {
+   "file": "004-day-sheet-empty.jpg",
+   "screen": "Day sheet",
+   "shows": "Sunday, nothing planned: Nothing on this day yet, three rows",
+   "from": "000-home-week.jpg",
+   "by": "tap the SUN 13 day header"
+  },
+  {
+   "file": "005-forge-kit-question.jpg",
+   "screen": "Day sheet",
+   "shows": "Forge it for me from an empty day: the day sheet closed and the kit question opened",
+   "from": "004-day-sheet-empty.jpg",
+   "by": "tap Forge it for me"
+  },
+  {
+   "file": "006-builder-from-day.jpg",
+   "screen": "Day sheet",
+   "shows": "I'll build it: the builder opens for Sunday",
+   "from": "004-day-sheet-empty.jpg",
+   "by": "tap I'll build it"
+  },
+  {
+   "file": "007-rest-day-marked.jpg",
+   "screen": "Day sheet",
+   "shows": "after This is a rest day on Tuesday",
+   "from": "004-day-sheet-empty.jpg",
+   "by": "tap This is a rest day (Tuesday)"
+  },
+  {
+   "file": "008-add-another-workout.jpg",
+   "screen": "Day sheet",
+   "shows": "Add another workout: the add a workout chooser for Monday",
+   "from": "001-day-sheet-mon.jpg",
+   "by": "tap Add another workout"
+  },
+  {
+   "file": "009-edit-from-day.jpg",
+   "screen": "Day sheet",
+   "shows": "Edit: Full Body A opens in the builder",
+   "from": "001-day-sheet-mon.jpg",
+   "by": "tap Edit"
+  },
+  {
+   "file": "010-duplicate-from-day.jpg",
+   "screen": "Day sheet",
+   "shows": "Duplicate: a copy is made, the builder opens on it, and a Copy made note",
+   "from": "001-day-sheet-mon.jpg",
+   "by": "tap Duplicate"
+  },
+  {
+   "file": "011-send-from-day.jpg",
+   "screen": "Day sheet",
+   "shows": "after Send: what the browser shows (no share sheet in a desktop browser)",
+   "from": "001-day-sheet-mon.jpg",
+   "by": "tap Send"
+  },
+  {
+   "file": "012-move-to-saved.jpg",
+   "screen": "Day sheet",
+   "shows": "Move to Saved: Saved workouts opens with a Moved note on top",
+   "from": "001-day-sheet-mon.jpg",
+   "by": "tap Move to Saved (Friday)"
+  },
+  {
+   "file": "013-delete-question.jpg",
+   "screen": "Day sheet",
+   "shows": "Delete asks first, the day sheet stays behind",
+   "from": "001-day-sheet-mon.jpg",
+   "by": "tap Delete (Wednesday)"
+  },
+  {
+   "file": "014-delete-cancelled.jpg",
+   "screen": "Day sheet",
+   "shows": "Cancel lands back on the day sheet",
+   "from": "013-delete-question.jpg",
+   "by": "tap Cancel"
+  },
+  {
+   "file": "015-deleted-undo.jpg",
+   "screen": "Day sheet",
+   "shows": "after confirming Delete: the workout is gone and an Undo note shows",
+   "from": "013-delete-question.jpg",
+   "by": "tap Delete on the question"
+  },
+  {
+   "file": "016-day-sheet-levelup-row.jpg",
+   "screen": "Day sheet",
+   "shows": "Monday with lifts ready to go heavier: Level up row at the top of the actions",
+   "from": "000-home-week.jpg",
+   "by": "tap MON 14 (after three earlier sessions at target)"
+  },
+  {
+   "file": "017-levelup-from-day.jpg",
+   "screen": "Day sheet",
+   "shows": "Level up row: the day sheet closed and the level up sheet opened",
+   "from": "016-day-sheet-levelup-row.jpg",
+   "by": "tap Level up"
+  },
+  {
+   "file": "018-day-sheet-resume.jpg",
+   "screen": "Day sheet",
+   "shows": "Monday card carries Resume 1/20 after one set logged today",
+   "from": "001-day-sheet-mon.jpg",
+   "by": "log one set, go back, tap MON 14"
+  },
+  {
+   "file": "019-resume-session.jpg",
+   "screen": "Day sheet",
+   "shows": "tapping the card in the sheet resumed the session with the logged set",
+   "from": "018-day-sheet-resume.jpg",
+   "by": "tap the Full Body A card in the day sheet"
+  },
+  {
+   "file": "020-day-sheet-done.jpg",
+   "screen": "Day sheet",
+   "shows": "Monday after finishing: Done tag and Do again row",
+   "from": "001-day-sheet-mon.jpg",
+   "by": "finish Full Body A, tap MON 14"
+  },
+  {
+   "file": "021-do-again-question.jpg",
+   "screen": "Day sheet",
+   "shows": "Do again asks first; the day sheet is still behind it",
+   "from": "020-day-sheet-done.jpg",
+   "by": "tap Do again"
+  },
+  {
+   "file": "022-day-sheet-after-do-again.jpg",
+   "screen": "Day sheet",
+   "shows": "after Do workout again: no Done tag, no Do again row",
+   "from": "021-do-again-question.jpg",
+   "by": "tap Do workout again, then MON 14"
+  },
+  {
+   "file": "023-day-sheet-rest-day.jpg",
+   "screen": "Day sheet",
+   "shows": "Tuesday holding the built in Rest Day: Off the week instead of Move to Saved, no Delete, Add another workout still offered",
+   "from": "004-day-sheet-empty.jpg",
+   "by": "This is a rest day, then tap TUE 15"
+  },
+  {
+   "file": "024-off-the-week.jpg",
+   "screen": "Day sheet",
+   "shows": "after Off the week on the Rest Day: taken off, no Moved note",
+   "from": "023-day-sheet-rest-day.jpg",
+   "by": "tap Off the week"
+  },
+  {
+   "file": "025-board-bonus.jpg",
+   "screen": "Day sheet",
+   "shows": "Saturday on the board now shows Full Body C with a Bonus tag",
+   "from": "000-home-week.jpg",
+   "by": "start Full Body C from Saved workouts, log a set, Finish"
+  },
+  {
+   "file": "026-day-sheet-bonus.jpg",
+   "screen": "Day sheet",
+   "shows": "Saturday day sheet lists the bonus workout tagged Bonus",
+   "from": "000-home-week.jpg",
+   "by": "tap SAT 19"
+  },
+  {
+   "file": "027-bonus-opens-history.jpg",
+   "screen": "Day sheet",
+   "shows": "tapping the bonus card opens that session in Workouts finished",
+   "from": "026-day-sheet-bonus.jpg",
+   "by": "tap the bonus card"
+  },
+  {
+   "file": "028-bonus-hold-menu.jpg",
+   "screen": "Day sheet",
+   "shows": "holding a bonus card opens a small menu, not the day sheet",
+   "from": "000-home-week.jpg",
+   "by": "press and hold the bonus card on the board"
+  },
+  {
+   "file": "029-bonus-hold-menu-save.jpg",
+   "screen": "Day sheet",
+   "shows": "bonus menu for a workout that is in neither the week nor Saved: Open the session and Save this workout",
+   "from": "000-home-week.jpg",
+   "by": "press and hold the bonus card (workout removed from Saved by seeding)"
+  },
+  {
+   "file": "030-day-sheet-lower-targets-row.jpg",
+   "screen": "Day sheet",
+   "shows": "Monday with a target heavier than anything lifted: Lower targets row",
+   "from": "000-home-week.jpg",
+   "by": "tap MON 14 (squat target seeded to 120 after an import flag)"
+  },
+  {
+   "file": "031-lower-targets-from-day.jpg",
+   "screen": "Day sheet",
+   "shows": "Lower targets row closed the day sheet and opened the lower targets sheet",
+   "from": "030-day-sheet-lower-targets-row.jpg",
+   "by": "tap Lower targets"
+  },
+  {
+   "file": "032-edit-weight-wheel.jpg",
+   "screen": "Set number editor",
+   "shows": "weight wheel for Barbell Back Squat set 1: title, chips, plates, bar row, target line",
+   "from": "019-resume-session.jpg",
+   "by": "tap the weight box on set 1"
+  },
+  {
+   "file": "033-edit-wheel-dragged-down.jpg",
+   "screen": "Set number editor",
+   "shows": "after pulling the wheel down: a bigger number settled in the window, plates updated",
+   "from": "032-edit-weight-wheel.jpg",
+   "by": "drag the wheel down"
+  },
+  {
+   "file": "034-edit-lighter-than-bar.jpg",
+   "screen": "Set number editor",
+   "shows": "a weight under the bar: the sentence says Lighter than the bar",
+   "from": "032-edit-weight-wheel.jpg",
+   "by": "move the wheel down to 30"
+  },
+  {
+   "file": "035-edit-bar-list.jpg",
+   "screen": "Set number editor",
+   "shows": "the bar row opened: list of bars plus No plates",
+   "from": "032-edit-weight-wheel.jpg",
+   "by": "tap the bar row"
+  },
+  {
+   "file": "036-edit-bar-picked.jpg",
+   "screen": "Set number editor",
+   "shows": "EZ bar picked: plates redrawn",
+   "from": "035-edit-bar-list.jpg",
+   "by": "tap the EZ bar"
+  },
+  {
+   "file": "037-edit-type-it.jpg",
+   "screen": "Set number editor",
+   "shows": "Type it: the typed field with plus and minus",
+   "from": "032-edit-weight-wheel.jpg",
+   "by": "tap Type it"
+  },
+  {
+   "file": "038-edit-plates-short.jpg",
+   "screen": "Set number editor",
+   "shows": "76 typed: the plate sentence warns the plates fall short",
+   "from": "037-edit-type-it.jpg",
+   "by": "type 76"
+  },
+  {
+   "file": "039-edit-saved-carried.jpg",
+   "screen": "Set number editor",
+   "shows": "after Enter: 80 in set 1 and carried to the later sets",
+   "from": "037-edit-type-it.jpg",
+   "by": "type 80 and press Enter"
+  },
+  {
+   "file": "040-edit-reps-wheel.jpg",
+   "screen": "Set number editor",
+   "shows": "reps wheel: LAST TIME chip, no PLAN chip because the plan equals last time",
+   "from": "019-resume-session.jpg",
+   "by": "tap the reps box on set 1"
+  },
+  {
+   "file": "041-edit-keep-change.jpg",
+   "screen": "Set number editor",
+   "shows": "back after a change: Keep the change? with Save and Discard",
+   "from": "032-edit-weight-wheel.jpg",
+   "by": "change the number, press back"
+  },
+  {
+   "file": "042-edit-logged-set-lowered.jpg",
+   "screen": "Set number editor",
+   "shows": "a logged set corrected from 80 to 60 with Done: the gold or match mark is re-checked",
+   "from": "032-edit-weight-wheel.jpg",
+   "by": "log set 1, tap its weight, type 60, Done"
+  },
+  {
+   "file": "043-edit-levelup-chip.jpg",
+   "screen": "Set number editor",
+   "shows": "bench plan 70 above last time 65: LEVEL UP chip and UP and LAST marks on the wheel",
+   "from": "019-resume-session.jpg",
+   "by": "open Barbell Bench Press, tap weight on set 1"
+  },
+  {
+   "file": "044-edit-cable-plan-chip.jpg",
+   "screen": "Set number editor",
+   "shows": "Cable Seated Row: no plate row, PLAN chip and PLAN mark (plan 55 under last 60)",
+   "from": "019-resume-session.jpg",
+   "by": "open Cable Seated Row, tap weight on set 1"
+  },
+  {
+   "file": "045-edit-dumbbell.jpg",
+   "screen": "Set number editor",
+   "shows": "Dumbbell Lateral Raise: wheel of rack sizes, no plate row",
+   "from": "019-resume-session.jpg",
+   "by": "open Dumbbell Lateral Raise, tap weight on set 1"
+  },
+  {
+   "file": "046-edit-seconds.jpg",
+   "screen": "Set number editor",
+   "shows": "Plank seconds: typed number field with plus and minus, no wheel",
+   "from": "019-resume-session.jpg",
+   "by": "open Plank, tap the seconds box"
+  },
+  {
+   "file": "047-edit-bar-remembered.jpg",
+   "screen": "Set number editor",
+   "shows": "reopened after picking the EZ bar and Done: the lift now opens on the EZ bar",
+   "from": "035-edit-bar-list.jpg",
+   "by": "pick EZ bar, Done, tap the weight again"
+  },
+  {
+   "file": "048-edit-logged-later-kept.jpg",
+   "screen": "Set number editor",
+   "shows": "set 1 changed to 70 after sets 1 and 2 were logged: logged set 2 keeps 75, unlogged sets 3 and 4 take 70",
+   "from": "032-edit-weight-wheel.jpg",
+   "by": "log two sets, tap set 1 weight, type 70, Done"
+  },
+  {
+   "file": "049-edit-kettlebell.jpg",
+   "screen": "Set number editor",
+   "shows": "a kettlebell lift (swapped in): no plate row",
+   "from": "032-edit-weight-wheel.jpg",
+   "by": "swap Dumbbell Lateral Raise for Kettlebell Goblet Squat, tap its weight"
+  },
+  {
+   "file": "050-edit-assisted.jpg",
+   "screen": "Set number editor",
+   "shows": "an assisted machine lift (swapped in): no plate row",
+   "from": "032-edit-weight-wheel.jpg",
+   "by": "swap Cable Seated Row for Assisted Pull-Up, tap its weight"
+  },
+  {
+   "file": "051-complete-card-question.jpg",
+   "screen": "Set number editor",
+   "shows": "tapping a COMPLETE card asks View workout or Do workout again",
+   "from": "000-home-week.jpg",
+   "by": "tap Full Body A finished on Monday"
+  },
+  {
+   "file": "052-view-workout-late.jpg",
+   "screen": "Set number editor",
+   "shows": "View workout: Monday's logged sets ticked, opened on Saturday",
+   "from": "051-complete-card-question.jpg",
+   "by": "tap View workout"
+  },
+  {
+   "file": "053-set-already-saved.jpg",
+   "screen": "Set number editor",
+   "shows": "tapping a set saved on an earlier day: That set is already saved. It stays as it is.",
+   "from": "052-view-workout-late.jpg",
+   "by": "tap the weight box of a set logged Monday"
+  },
+  {
+   "file": "054-session-open.jpg",
+   "screen": "Exercise More menu",
+   "shows": "Full Body A session, squat card open with the i circle and the three dots",
+   "from": "000-home-week.jpg",
+   "by": "tap Full Body A on the board"
+  },
+  {
+   "file": "055-more-menu.jpg",
+   "screen": "Exercise More menu",
+   "shows": "More menu for Barbell Back Squat: History, Your note, Swap this exercise, Edit this workout",
+   "from": "054-session-open.jpg",
+   "by": "tap the three dots on Barbell Back Squat"
+  },
+  {
+   "file": "056-history-squat.jpg",
+   "screen": "Exercise history",
+   "shows": "History for Barbell Back Squat: best line and three sessions",
+   "from": "055-more-menu.jpg",
+   "by": "tap History"
+  },
+  {
+   "file": "057-history-bench.jpg",
+   "screen": "Exercise history",
+   "shows": "History for Barbell Bench Press: up arrow on Dec 10, dash (tie) on Dec 7, nothing on the oldest",
+   "from": "055-more-menu.jpg",
+   "by": "open Barbell Bench Press, three dots, History"
+  },
+  {
+   "file": "058-note-empty.jpg",
+   "screen": "Exercise note",
+   "shows": "Your note for Barbell Bench Press, empty with the grey example",
+   "from": "055-more-menu.jpg",
+   "by": "tap Your note"
+  },
+  {
+   "file": "059-note-typed.jpg",
+   "screen": "Exercise note",
+   "shows": "a note typed; it saved itself a moment after typing stopped",
+   "from": "058-note-empty.jpg",
+   "by": "type a note"
+  },
+  {
+   "file": "060-note-on-card.jpg",
+   "screen": "Exercise note",
+   "shows": "Done: the note shows on the bench card",
+   "from": "058-note-empty.jpg",
+   "by": "tap Done"
+  },
+  {
+   "file": "061-more-menu-note-saved.jpg",
+   "screen": "Exercise More menu",
+   "shows": "Your note row carries a Saved tag once a note exists",
+   "from": "060-note-on-card.jpg",
+   "by": "tap the three dots on bench"
+  },
+  {
+   "file": "062-note-assisted-on.jpg",
+   "screen": "Exercise note",
+   "shows": "Assisted machine ticked: the box shows a check",
+   "from": "060-note-on-card.jpg",
+   "by": "tap Assisted machine"
+  },
+  {
+   "file": "063-note-assisted-info.jpg",
+   "screen": "Exercise note",
+   "shows": "Info: what assisted machine means",
+   "from": "060-note-on-card.jpg",
+   "by": "tap Info"
+  },
+  {
+   "file": "064-howto-bench.jpg",
+   "screen": "How to do it",
+   "shows": "How to do it for Barbell Bench Press: lifter figures, Set up, Do, Avoid",
+   "from": "054-session-open.jpg",
+   "by": "tap the i circle on bench"
+  },
+  {
+   "file": "065-edit-this-workout-own.jpg",
+   "screen": "Exercise More menu",
+   "shows": "Edit this workout on your own workout: the builder opens",
+   "from": "055-more-menu.jpg",
+   "by": "tap Edit this workout"
+  },
+  {
+   "file": "066-more-menu-no-history.jpg",
+   "screen": "Exercise More menu",
+   "shows": "a lift never logged: no History row",
+   "from": "000-home-week.jpg",
+   "by": "open Full Body B, tap the three dots on its first lift"
+  },
+  {
+   "file": "067-saved-pump-locked.jpg",
+   "screen": "Pump Day",
+   "shows": "Saved workouts with Pump Day locked: three kinds with bars",
+   "from": "000-home-week.jpg",
+   "by": "tap Saved workouts"
+  },
+  {
+   "file": "068-pump-locked-note.jpg",
+   "screen": "Pump Day",
+   "shows": "nothing unlocked: a note says when each kind opens, no sheet",
+   "from": "067-saved-pump-locked.jpg",
+   "by": "tap the Pump Day card"
+  },
+  {
+   "file": "069-pump-earned-question.jpg",
+   "screen": "Pump Day",
+   "shows": "home after relaunching with a fourth mostly upper session in the history (seeded): no question at launch. The earned question comes after a finish, see 100.",
+   "from": "000-home-week.jpg",
+   "by": "relaunch after seeding a fourth upper session"
+  },
+  {
+   "file": "070-pump-sheet.jpg",
+   "screen": "Pump Day",
+   "shows": "Pump Day sheet: Upper picked and moving, Lower and Full body locked with bars, What do you have today",
+   "from": "067-saved-pump-locked.jpg",
+   "by": "tap the Pump Day card once Upper is earned"
+  },
+  {
+   "file": "071-pump-kit-picked.jpg",
+   "screen": "Pump Day",
+   "shows": "Dumbbells picked: glowing outline",
+   "from": "070-pump-sheet.jpg",
+   "by": "tap Dumbbells"
+  },
+  {
+   "file": "072-pump-delete-question.jpg",
+   "screen": "Pump Day",
+   "shows": "Delete Pump Day? question",
+   "from": "070-pump-sheet.jpg",
+   "by": "tap Delete Pump Day"
+  },
+  {
+   "file": "073-pump-deleted-undo.jpg",
+   "screen": "Pump Day",
+   "shows": "Pump Day deleted: gone from Saved workouts, Undo note at the foot",
+   "from": "072-pump-delete-question.jpg",
+   "by": "tap Delete"
+  },
+  {
+   "file": "074-settings-put-pump-back.jpg",
+   "screen": "Pump Day",
+   "shows": "Settings offers the way to put Pump Day back",
+   "from": "072-pump-delete-question.jpg",
+   "by": "open Settings after deleting Pump Day"
+  },
+  {
+   "file": "075-pump-session.jpg",
+   "screen": "Pump Day",
+   "shows": "Start: the Pump Day session opens",
+   "from": "070-pump-sheet.jpg",
+   "by": "tap Start"
+  },
+  {
+   "file": "076-note-after-back.jpg",
+   "screen": "Exercise note",
+   "shows": "after leaving the note sheet with Back: the note is on the bench card",
+   "from": "058-note-empty.jpg",
+   "by": "type a note, press Back"
+  },
+  {
+   "file": "077-swap-sheet.jpg",
+   "screen": "Swap exercise",
+   "shows": "Swap exercise for Barbell Bench Press: Keep row, Comparable chest list with lifters",
+   "from": "055-more-menu.jpg",
+   "by": "tap Swap this exercise"
+  },
+  {
+   "file": "078-swap-search.jpg",
+   "screen": "Swap exercise",
+   "shows": "search \"dumb\" filters the list, no Keep row",
+   "from": "077-swap-sheet.jpg",
+   "by": "type dumb in the search box"
+  },
+  {
+   "file": "079-swap-nothing.jpg",
+   "screen": "Swap exercise",
+   "shows": "Nothing matches that.",
+   "from": "077-swap-sheet.jpg",
+   "by": "type zzzq"
+  },
+  {
+   "file": "080-swap-done.jpg",
+   "screen": "Swap exercise",
+   "shows": "bench swapped for Dumbbell Bench Press with a SWAPPED tag on the card",
+   "from": "077-swap-sheet.jpg",
+   "by": "tap Dumbbell Bench Press"
+  },
+  {
+   "file": "081-swap-split.jpg",
+   "screen": "Swap exercise",
+   "shows": "swap after two logged sets: bench keeps its 2 sets, Dumbbell Bench Press follows with the other 2",
+   "from": "068-swap-sheet.jpg",
+   "by": "log 2 bench sets, then swap to Dumbbell Bench Press"
+  },
+  {
+   "file": "082-quick-timer.jpg",
+   "screen": "Quick timer",
+   "shows": "Quick timer at 0:15: heat bar, big time, Drag up for more, Start 0:15",
+   "from": "054-session-open.jpg",
+   "by": "tap the stopwatch in the session header"
+  },
+  {
+   "file": "083-quick-timer-dragged.jpg",
+   "screen": "Quick timer",
+   "shows": "after dragging halfway up: about 2:30, fill risen, Start updated",
+   "from": "082-quick-timer.jpg",
+   "by": "drag the heat bar up to the middle"
+  },
+  {
+   "file": "084-quick-timer-started.jpg",
+   "screen": "Quick timer",
+   "shows": "Start: sheet closed, rest timer pill counting from the chosen time",
+   "from": "082-quick-timer.jpg",
+   "by": "tap Start"
+  },
+  {
+   "file": "085-last-set-prompt.jpg",
+   "screen": "Last set prompt",
+   "shows": "That was your last set: Finish workout, Add a note, Add one more exercise, Not yet",
+   "from": "000-home-week.jpg",
+   "by": "log every set of Full Body B (all but the last by script), then tap the last anvil"
+  },
+  {
+   "file": "086-last-set-add-note.jpg",
+   "screen": "Last set prompt",
+   "shows": "Add a note: the workout note box shown and scrolled into view",
+   "from": "085-last-set-prompt.jpg",
+   "by": "tap Add a note"
+  },
+  {
+   "file": "087-last-set-add-exercise.jpg",
+   "screen": "Last set prompt",
+   "shows": "Add one more exercise opens the add an exercise picker",
+   "from": "085-last-set-prompt.jpg",
+   "by": "tap Add one more exercise"
+  },
+  {
+   "file": "088-last-set-finish.jpg",
+   "screen": "Last set prompt",
+   "shows": "Finish workout opens the finish flow",
+   "from": "085-last-set-prompt.jpg",
+   "by": "tap Finish workout"
+  },
+  {
+   "file": "089-pump-in-progress.jpg",
+   "screen": "Pump Day",
+   "shows": "Pump Day already under way: tapping its card goes straight to the session, no sheet",
+   "from": "067-saved-pump-locked.jpg",
+   "by": "tap the Pump Day card in Saved workouts while a Pump Day is open"
+  },
+  {
+   "file": "090-exedit-sheet.jpg",
+   "screen": "Exercise changes",
+   "shows": "Exercise changes for the Pump Day lateral raise: name with bin, rest chips, sets counter, target line, Superset button, Keep this change? with three buttons",
+   "from": "pump-session",
+   "by": "three dots on the lift, Edit this workout"
+  },
+  {
+   "file": "091-exedit-custom-rest.jpg",
+   "screen": "Exercise changes",
+   "shows": "Custom opens minute and second boxes with OK",
+   "from": "090-exedit-sheet.jpg",
+   "by": "tap Custom"
+  },
+  {
+   "file": "092-exedit-custom-set.jpg",
+   "screen": "Exercise changes",
+   "shows": "custom rest 1:15 shown on its chip and highlighted; sets at 2 after minus to 1 and plus",
+   "from": "090-exedit-sheet.jpg",
+   "by": "type 1 and 15, OK, minus several times, plus once"
+  },
+  {
+   "file": "093-exedit-remove-question.jpg",
+   "screen": "Exercise changes",
+   "shows": "the bin asks Remove ...? with Remove permanently and Just today",
+   "from": "090-exedit-sheet.jpg",
+   "by": "tap the bin"
+  },
+  {
+   "file": "094-exedit-removed-undo.jpg",
+   "screen": "Exercise changes",
+   "shows": "removed for today with an Undo note",
+   "from": "093-exedit-remove-question.jpg",
+   "by": "tap Just today"
+  },
+  {
+   "file": "095-exedit-bin-greyed.jpg",
+   "screen": "Exercise changes",
+   "shows": "a lift with a set logged today: the bin is greyed out",
+   "from": "090-exedit-sheet.jpg",
+   "by": "log a set on the pulldown, then Edit this workout"
+  },
+  {
+   "file": "096-exedit-superset-list.jpg",
+   "screen": "Exercise changes",
+   "shows": "a lift in a superset: Superset · 2 with each member, order number, up and down arrows, Unlink",
+   "from": "090-exedit-sheet.jpg",
+   "by": "Edit this workout on the curl"
+  },
+  {
+   "file": "097-superset-picker.jpg",
+   "screen": "Superset partner picker",
+   "shows": "Superset it with: close cross, the explaining line, every other exercise or superset with a second line",
+   "from": "096-exedit-superset-list.jpg",
+   "by": "Unlink, then tap Superset"
+  },
+  {
+   "file": "098-superset-joined.jpg",
+   "screen": "Superset partner picker",
+   "shows": "after picking: both sheets closed and the session shows the new run",
+   "from": "097-superset-picker.jpg",
+   "by": "tap the hammer curl superset"
+  },
+  {
+   "file": "099-exedit-circuit-out.jpg",
+   "screen": "Exercise changes",
+   "shows": "a circuit of three: each member has an Out button",
+   "from": "096-exedit-superset-list.jpg",
+   "by": "Edit this workout on the curl after the join"
+  },
+  {
+   "file": "100-pump-earned-question.jpg",
+   "screen": "Pump Day",
+   "shows": "You earned a Pump Day, Unlocked crest, the three kinds with Upper just unlocked, Show me and Later",
+   "from": "000-home-week.jpg",
+   "by": "finish a fourth mostly upper body workout (Full Body A, sets logged by script), tap Done"
+  },
+  {
+   "file": "101-pump-earned-show-me.jpg",
+   "screen": "Pump Day",
+   "shows": "Show me opens Saved workouts with Pump Day now open",
+   "from": "100-pump-earned-question.jpg",
+   "by": "tap Show me"
+  },
+  {
+   "file": "102-history-today.jpg",
+   "screen": "Workout length",
+   "shows": "Workouts finished opened on today with the finished Full Body A",
+   "from": "000-home-week.jpg",
+   "by": "open Workouts finished"
+  },
+  {
+   "file": "103-workout-length.jpg",
+   "screen": "Workout length",
+   "shows": "Workout length sheet over Workouts finished, number box filled with the minutes",
+   "from": "102-history-today.jpg",
+   "by": "tap the time button"
+  },
+  {
+   "file": "104-workout-length-removed.jpg",
+   "screen": "Workout length",
+   "shows": "saved as 0: the time is removed and the button reads Add the time",
+   "from": "103-workout-length.jpg",
+   "by": "type 0, Save"
+  },
+  {
+   "file": "105-walk-entry.jpg",
+   "screen": "Walk entry",
+   "shows": "Add a walk over Workouts finished: date today, minutes and steps empty",
+   "from": "102-history-today.jpg",
+   "by": "tap Add a walk"
+  },
+  {
+   "file": "106-walk-entry-missing.jpg",
+   "screen": "Walk entry",
+   "shows": "Add with no minutes: Give it a date and at least one minute.",
+   "from": "105-walk-entry.jpg",
+   "by": "tap Add with minutes empty"
+  },
+  {
+   "file": "107-walk-entry-keep-change.jpg",
+   "screen": "Walk entry",
+   "shows": "Back after typing minutes: Keep the change? Save or Discard",
+   "from": "105-walk-entry.jpg",
+   "by": "type 25 minutes, press Back"
+  },
+  {
+   "file": "108-walk-added.jpg",
+   "screen": "Walk entry",
+   "shows": "walks list after adding two walks, in date order",
+   "from": "105-walk-entry.jpg",
+   "by": "Add a walk on Dec 18 (30 min, 3200 steps) and on Dec 16 (20 min)"
+  },
+  {
+   "file": "109-pump-last-used.jpg",
+   "screen": "Pump Day",
+   "shows": "opens on the last used kind (Lower) and kit (Dumbbells)",
+   "from": "067-saved-pump-locked.jpg",
+   "by": "Upper and Lower earned, last Pump Day was Lower with dumbbells (seeded), tap Pump Day"
+  },
+  {
+   "file": "110-lower-targets-launch-question.jpg",
+   "screen": "Lower targets",
+   "shows": "launch question about targets heavier than your best, with Show me",
+   "from": "000-home-week.jpg",
+   "by": "relaunch after an import flag with squat 120 and bench 100 targets (seeded)"
+  },
+  {
+   "file": "111-lower-targets-1of2.jpg",
+   "screen": "Lower targets",
+   "shows": "Out of reach, Exercise 1 of 2, asks for / your best is, where it stands, Use / Keep / Stop for now",
+   "from": "110-lower-targets-launch-question.jpg",
+   "by": "tap Show me"
+  },
+  {
+   "file": "112-lower-targets-2of2.jpg",
+   "screen": "Lower targets",
+   "shows": "after Use: moved on to Exercise 2 of 2",
+   "from": "111-lower-targets-1of2.jpg",
+   "by": "tap Use"
+  },
+  {
+   "file": "113-lower-targets-done.jpg",
+   "screen": "Lower targets",
+   "shows": "after walking the list to the end: no question at the next launch",
+   "from": "111-lower-targets-1of2.jpg",
+   "by": "tap Keep on the last lift, relaunch"
+  },
+  {
+   "file": "114-card-levelup-arrow.jpg",
+   "screen": "Exercise More menu",
+   "shows": "open squat card with the level up mark beside the i circle and the dots",
+   "from": "000-home-week.jpg",
+   "by": "open Full Body A with every lift ready, close the level up sheet that opened by itself"
+  },
+  {
+   "file": "115-card-levelup-opens.jpg",
+   "screen": "Exercise More menu",
+   "shows": "tapping the level up mark opens Level up",
+   "from": "114-card-levelup-arrow.jpg",
+   "by": "tap the level up mark on the squat card"
+  }
+ ],
+ "errors": []
+}

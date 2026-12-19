@@ -1,0 +1,1279 @@
+{
+ "slice": "B",
+ "build": "v5.413",
+ "lines": [
+  {
+   "screen": "Workout session screen (session)",
+   "line": "The screen slides in. The header has a Back arrow, the workout name, a status line under it, a progress ring, a quick timer button (stopwatch icon) and a gear (Settings).",
+   "status": "pass",
+   "note": "Session gets classes on slide-in. Header: Back (38x38), name, status line, ring (42x42), stopwatch button and gear, all 38px or more.",
+   "shot": "002-session-open-first-visit.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "The Back arrow leaves the session and returns to the board. Sets already logged stay saved. A workout opened and never touched leaves nothing behind. The rest timer keeps running on the board.",
+   "status": "pass",
+   "note": "Back returns to the board; logged sets kept (card reads RESUME); a workout opened and never touched leaves no open session. The rest keeps counting on the board but the pill is hidden there by CSS (body:not(:has(#session.on)) #timerPill), so it reappears when the session opens again. Small note: choosing Back to session from the second workout question left the untouched stub in DB.active until the next launch cleaned it. Seeded: a custom workout Mix Test was added to localStorage (straight sets, two supersets, a plank, a crunch and a cardio walk) on top of a week made through the real wizard.",
+   "shot": "024-board-after-back-arrow.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Phone back does the same.",
+   "status": "pass",
+   "note": "Tested with browser back (popstate, the same handler the Android back uses): leaves the session to the board with sets kept. The real hardware key still needs the phone.",
+   "shot": ""
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "The status line reads \"0 of 12 sets\" before starting, then \"N of M sets\" with an estimated time in minutes left once under way. A reopened finished workout reads \"Finished today\" or the weekday first.",
+   "status": "fail",
+   "note": "LIST WRONG: before the first set it reads \"0 of 14 sets · 40 min\". Once under way it shows only the time left (\"40 min left\", \"25 min left\"), with no \"N of M sets\"; the count lives in the ring. Reopened finished workouts read \"Finished today · 14 of 14 sets\" and \"Finished Friday · 13 of 14 sets\", which matches.",
+   "shot": "002-session-open-first-visit.jpg, 020-drag-reorder.jpg, 032-reopened-today.jpg, 033-reopened-earlier-day.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "The progress ring fills as sets log, shows \"3/12\" in the middle and turns full colour when all sets are done.",
+   "status": "pass",
+   "note": "Ring reads 1/14 up to 14/14 and gets class \"ring full\" when all sets are logged.",
+   "shot": "020-drag-reorder.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "The quick timer button opens the quick timer sheet (overlay).",
+   "status": "pass",
+   "note": "Stopwatch opens the Quick timer sheet (\"Start a rest timer on its own, without logging a set\", 0:15, drag up for more).",
+   "shot": "047-quick-timer.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "A reopened finished workout shows its previous sets ticked and locked if from an earlier day (tapping one says \"That set is already saved. It stays as it is.\" and the first new set asks where it will be saved).",
+   "status": "pass",
+   "note": "A workout finished Friday reopened Saturday shows its sets ticked. Tapping a logged set or its box: \"Already saved. That set is already saved. It stays as it is.\" The first new set asks \"This workout is complete. You finished it Friday. Anything you log now is saved under today, Saturday.\" with Log it today and Cancel.",
+   "shot": "034-set-already-saved.jpg, 035-log-it-today.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Exercises show as stacked cards but only one is open at a time. The others fold to a single line showing name and a summary (the plan like \"3 sets, 135 lb × 8\", then \"1 of 3\", then \"Done\").",
+   "status": "pass",
+   "note": "One open card; folded lines show the plan (\"2 sets · 30 lb × 12\"), then \"1 of 2\", then \"Done\". Separators are dots, not commas.",
+   "shot": "003-session-bottom.jpg, 020-drag-reorder.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Tapping a folded card opens it and folds the previous one, with a smooth fold. The wrist and notification follow the open lift.",
+   "status": "pass",
+   "note": "Tapping a folded card opens it and folds the previous one with animations on both. The rest notification Up next and WEARFOCUS followed the tapped lift (Rope Pushdown). The wrist itself needs the watch.",
+   "shot": "013-superset-b-open.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "When the last set of a lift is logged the card gets a stamped anvil seal with sparks and a small shake, then folds and the next unfinished lift opens and glows briefly, scrolling into view. If none are left ahead it goes back to a skipped one.",
+   "status": "pass",
+   "note": "Last set: anvil seal stamped about 350ms later, 18 sparks, card folds about 1.6s in, next unfinished lift opens with the sf-glow class. Walking past bench then finishing the rest went back to bench. Shake and scroll could not be measured (the next card was already in view).",
+   "shot": "008-lift-stamped.jpg, 009-next-lift-glow.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "An open card shows a drag handle, the exercise name, the plan summary, and small tools: a level up arrow when a raise is ready, a how to book icon when instructions exist, and a three dot More button.",
+   "status": "fail",
+   "note": "LIST WRONG: the open card shows the drag handle, the name, an \"i\" button (How to) and the three dot More button. The plan summary is not on the open card (.ex-mt is hidden there; it shows only on folded lines). The How to icon is an i in a circle, not a book. The level up icon (a bicep) does show when a raise is ready.",
+   "shot": "002-session-open-first-visit.jpg, 042-level-up-arrow-on-lift.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "The name shows a gold SWAPPED tag when the exercise was swapped.",
+   "status": "pass",
+   "note": "After Swap this exercise the name shows a gold SWAPPED tag; the swap sheet says \"This swap is for today only.\"",
+   "shot": "039-swapped-tag.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Under the name are small links: How to (instructions or an outside link), Note, and History (only once you have logged it before).",
+   "status": "fail",
+   "note": "LIST WRONG: no small links under the name. .ex-links is built but hidden by CSS in the Forge theme. How to is the i button beside the name; Note (Your note) and History are rows in the three dot menu.",
+   "shot": "002-session-open-first-visit.jpg, 018-more-menu.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "An exercise coaching line (if any) and the user's own note (if saved) show on the open card.",
+   "status": "pass",
+   "note": "Coaching line shows on the open card; a saved note (\"Elbows tucked\", typed in More, Your note) shows under it.",
+   "shot": "053-card-with-note.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "A \"Last\" line shows what you did last time.",
+   "status": "pass",
+   "note": "Shows \"Last 95×7, 95×8, 95×8\" (and \"Last 27 sec, 20 sec\" on a hold).",
+   "shot": "036-lift-with-history.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Column headers show weight unit (LB or KG) and REPS above the set rows.",
+   "status": "pass",
+   "note": "Header reads LB and REPS. KG mode was not switched on in this run.",
+   "shot": "002-session-open-first-visit.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Each set row shows the set number, a weight box, a times sign, a reps box, and a round anvil button at the end. Boxes show the plan as faint ghost numbers until set or logged.",
+   "status": "pass",
+   "note": "Row: number, weight box, ×, reps box, round anvil; boxes show the plan as faint ghost numbers until set.",
+   "shot": "002-session-open-first-visit.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Tapping the weight box or the reps box opens the number picker (wheel for weight and reps, typed field for seconds) as an overlay.",
+   "status": "pass",
+   "note": "Weight and reps open the wheel picker; a timed set opens a \"Seconds\" sheet with a typed numeric field and minus and plus. Extra: a cardio \"min\" box opens a wheel titled Reps with reps units (see extras).",
+   "shot": "004-number-picker-weight.jpg, 005-number-picker-reps.jpg, 054-seconds-picker.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Changing a weight carries it down to the later unlogged sets of that lift. Reps are not carried.",
+   "status": "pass",
+   "note": "Weight set to 95 on set 1 carried to sets 2 and 3; reps were not carried.",
+   "shot": ""
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "The anvil button on a set logs it: the row shows done, a sound and vibration play, the anvil flares, the rest timer starts, and the numbers lock to what was used.",
+   "status": "pass",
+   "note": "Row gets done class, sfxLog plus vibrate(35), anvil flare class, startTimer(90), numbers lock to 95 x 7. Sound and buzz themselves need the phone.",
+   "shot": "006-set-logged-rest-pill.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Tapping the anvil again takes the set back (numbers return to the plan or your edited draft, a sound plays and the rest stops).",
+   "status": "pass",
+   "note": "Second tap: draft values return, sfxUndo plays, stopTimer runs.",
+   "shot": ""
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "A set beating last time or a record flares gold with a different sound and longer buzz. A first ever set stays quiet in sound but reads gold.",
+   "status": "pass",
+   "note": "Beat set (100 after 95) graded pr: sfxPR and vibrate([40,60,40,60,140]). First ever set graded first: row gold (ispr), sfxLog only and vibrate(35).",
+   "shot": "038-gold-set.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "The next set's anvil is the bright one. In a superset it takes turns between the two exercises.",
+   "status": "pass",
+   "note": "Only .srow.next has the bright anvil; in Superset A it went Cable Crossover 1, Floor Crunch 1, Cable Crossover 2.",
+   "shot": "015-superset-turns.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Tapping the anvil on a set with nothing in it shows \"Nothing on this set yet. Tap the number, set what you did, then log it.\"",
+   "status": "pass",
+   "note": "Shows \"Nothing to log. Nothing on this set yet. Tap the number, set what you did, then log it.\" Odd case noted in extras: the first time a cardio box was set to 0 and logged, it logged the plan (10 min) instead.",
+   "shot": "017-nothing-on-this-set.jpg, 027-nothing-on-this-set.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Logging a first set in a workout while a different workout has sets open asks to close out the other one or go back to it.",
+   "status": "pass",
+   "note": "Asks \"Close out the open session? Mix Test is still open with 9 sets on it\" with Close out and log here, Cancel, Back to session.",
+   "shot": "025-other-workout-open.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Logging the last set of the whole day does not start a rest timer and stops any running one.",
+   "status": "pass",
+   "note": "Last set of the day: running rest stopped and no new rest started.",
+   "shot": "028-last-set-popup.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Timed exercises (planks, holds) show one wide box with the unit \"sec\" and a play button before the anvil.",
+   "status": "pass",
+   "note": "Plank row: one wide box, unit SEC, play button before the anvil.",
+   "shot": "010-plank-hold-row.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Tapping a hold's play button gives a 3, 2, 1 lead in with ticks, then counts up in the box with a buzz and sound when the target is reached. Tapping again pauses and keeps the time (button shows resume). Pressing play again continues, and the longest break is recorded. Logging the set stops the clock and keeps the time.",
+   "status": "pass",
+   "note": "Lead in 3, 2, 1 (sfxTick x3, vibrate 80); counts up; at target class beat, sfxHold, vibrate([60,50,60]); tap pauses (class resume, title \"Resume. Keeps your 22s\"); play again continues after another lead in and the break (8s) is recorded; logging stops the clock and keeps 27.",
+   "shot": "011-hold-target-reached.jpg, 012-hold-paused.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Tapping a hold's play button while another timer runs stops the rest timer.",
+   "status": "pass",
+   "note": "Starting a hold during a rest called stopTimer and the pill went away.",
+   "shot": ""
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Cardio rows (minutes or calories) show one wide box with \"min\" or \"cal\" and the anvil, no weight box and no play button.",
+   "status": "pass",
+   "note": "Power Walk: one wide box with MIN and the anvil, no weight box, no play button.",
+   "shot": "016-cardio-row.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Bodyweight exercises (like crunches) show reps only, with no weight box.",
+   "status": "pass",
+   "note": "Floor Crunch shows a reps box only.",
+   "shot": "014-superset-a-open.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "A foot line under the sets shows the rest (hourglass icon, for example \"Rest 90 sec\") on the left and \"Best 185×5\" with a cup icon on the right. The record only shows once you have one.",
+   "status": "fail",
+   "note": "LIST WRONG (small): the foot shows \"REST 90 SEC\" with a stopwatch icon, not an hourglass. \"Best 95×8\" with a trophy icon appears only once there is history.",
+   "shot": "036-lift-with-history.jpg, 044-rest-go.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Inside a superset the rest line reads \"Straight to the next. Rest comes after the round\" for all but the last exercise, and the last one shows the rest \"after the round\".",
+   "status": "pass",
+   "note": "Cable Crossover reads \"Straight to the next. Rest comes after the round\"; Floor Crunch shows the rest after the round.",
+   "shot": "014-superset-a-open.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "A superset shows a section title with a chain icon (lettered A, B when there are several) and its exercises grouped together. The rest timer starts only after the last exercise in the group.",
+   "status": "pass",
+   "note": "SUPERSET A and SUPERSET B titles with a chain icon, exercises grouped with a rail; rest started only after the crunch.",
+   "shot": "014-superset-a-open.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Section titles like \"Straight sets\" appear once above their exercises.",
+   "status": "fail",
+   "note": "LIST WRONG: by default no \"Straight sets\" title is drawn (secTitle returns nothing for non superset sections). After a drag reorder the saved plan gains explicit sections and \"STRAIGHT SETS\" shows above Plank AND again above Power Walk, so it is not once.",
+   "shot": "044-rest-go.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Pressing and holding an exercise card body (not a button or box) for half a second vibrates and opens the exercise edit sheet (sets and rest, changed for today only or for good).",
+   "status": "fail",
+   "note": "LIST WRONG: holding the card body 0.7s on the user's own workout gives vibrate(14) and opens the full workout builder (#make), not a sets and rest sheet. The small edit sheet (exEditOvl) is only for built in days like Pump Day. Seeded: a custom workout Mix Test was added to localStorage (straight sets, two supersets, a plank, a crunch and a cardio walk) on top of a week made through the real wizard.",
+   "shot": "019-hold-exercise-opens-builder.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Pressing and holding the three line handle for half a second then dragging reorders exercises. The list collapses so the picked block can be moved, a line shows where it lands, and the list auto scrolls near the top and bottom edges. Letting go saves the order.",
+   "status": "eyes",
+   "note": "Hold 0.6s on the handle: vibrate(12), list collapses (rearrange class), a gap opens where the block will land (a gap, not a line; the dragged card covers the SUPERSET A label), letting go saved the new order. Auto scroll near the edges was not tested; feel needs a human.",
+   "shot": "020-drag-reorder.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "The three dot More button opens a menu: History (only if there is one), Your note, Swap this exercise, Edit this workout.",
+   "status": "pass",
+   "note": "Menu: History (only after the lift has history), Your note, Swap this exercise, Edit this workout.",
+   "shot": "018-more-menu.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "The level up arrow on an exercise opens the level up sheet.",
+   "status": "pass",
+   "note": "Bicep level up button on the card opens the Level up sheet (LEVEL UP MIX TEST · 5 LIFTS).",
+   "shot": "042-level-up-arrow-on-lift.jpg, 043-level-up-sheet.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "At the end of the list is a dashed \"Add an exercise\" bar that opens the exercise picker.",
+   "status": "pass",
+   "note": "Dashed Add an exercise bar opens the exercise picker with muscle tiles.",
+   "shot": "021-add-exercise-picker.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Next is a dashed \"Add a note\" bar. Tapping it turns it into a \"Session notes\" box that stays open and saves as you type. A day that already has a note opens it already showing.",
+   "status": "pass",
+   "note": "Add a note becomes a Session notes box, saves as you type (\"Felt strong today\"), and shows on reopening the day.",
+   "shot": "022-session-notes.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "At the bottom is the big \"Finish workout\" button.",
+   "status": "pass",
+   "note": "Big Finish workout button at the bottom.",
+   "shot": "003-session-bottom.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Finish with nothing logged says \"Nothing logged yet. Log a set first.\"",
+   "status": "pass",
+   "note": "\"Nothing logged yet. Log a set first.\" with OK only.",
+   "shot": "026-finish-nothing-logged.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Finish with sets left asks \"Finish with N left?\" explaining you can open it again later, with Finish and cancel.",
+   "status": "pass",
+   "note": "\"Finish with 7 left? 7 sets are still unlogged. You can open this workout again later to do the rest.\" Finish and Cancel.",
+   "shot": "023-finish-with-sets-left.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "If the workout was edited during the session it asks \"Keep the changes?\" with \"Save permanently\" or \"Just today\" before finishing.",
+   "status": "pass",
+   "note": "After adding Barbell Curl mid session: \"Keep the changes? You changed this workout during the session. Today counts either way.\" Save permanently, Cancel, Just today; Just today restored the plan.",
+   "shot": "040-keep-the-changes.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Finish then plays a quench or seal film and opens the finish screen (an overlay, covered by others), and returns the board with the day marked Done.",
+   "status": "pass",
+   "note": "sfxQuench, the quench crest film, the finish screen, then the board. The card reads COMPLETE, not Done.",
+   "shot": "029-finish-film.jpg, 030-finish-screen.jpg, 031-board-done.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Finishing a reopened workout with nothing added just closes with nothing changed.",
+   "status": "pass",
+   "note": "Reopened with View workout, Finish with nothing new: closes, logs unchanged.",
+   "shot": ""
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "When the last set is logged a \"That was your last set\" popup appears after a moment with options to finish, add an exercise or add a note.",
+   "status": "pass",
+   "note": "\"That was your last set\" sheet about 1 to 1.5s after: Finish workout, Add a note, Add one more exercise, Not yet, and an X.",
+   "shot": "028-last-set-popup.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "If nothing is logged for five minutes after the rest ends, a \"Still there? Your workout is open.\" alert sounds and buzzes and a notification is posted.",
+   "status": "pass",
+   "note": "After 5 min idle (page clock): idleAlert, pushNotif \"Still there? Your workout is open.\", sfxRest and the rest vibration pattern. The Android notification itself needs the phone.",
+   "shot": ""
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "After a break away from training, a \"Back after a break\" ease in question appears about half a second after opening. A Reforge question appears if lifts came up well short last time. A level up question appears if raises are ready. Only one appears.",
+   "status": "fail",
+   "note": "LIST WRONG: \"Only one appears\" is not what happens. Ease in (EASE IN, 3 exercises have waited 2 weeks, Ease all 3 / Keep my weights) appeared about 750ms after opening a workout not done for 20 days. Answering it then opens the Level up sheet (Full Body B) or the Reforge sheet (Full Body C, \"We noticed you lifted 70 lb last time, not 90\") straight after, by design in backEnd. So one at a time, but two in a row. Level up on its own opened by itself on Do workout again. Seeded: old logs 20 and 3 days back.",
+   "shot": "048-ease-in-question.jpg, 049-second-question-after-ease.jpg, 051-reforge-question.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Opening a session never shows a hint over the new workout until it has settled.",
+   "status": "fail",
+   "note": "The anvil hint ring and dim (hintSpot on dark) appear about 120ms after tapping the card, while the session still has its slide-in class; Pyro was still flying in at 400ms.",
+   "shot": "002-session-open-first-visit.jpg, 055-hint-log-dark.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "A session auto closed after four hours or after midnight and left idle files its sets into history.",
+   "status": "fail",
+   "note": "LIST WRONG: it needs both, not either. Seeded open sessions: one dated yesterday, idle 20h, was filed into history at launch; one from today idle 5h stayed open (RESUME 1/13). reconcileActive requires the date to have passed AND 4h idle.",
+   "shot": "046-board-after-stale.jpg"
+  },
+  {
+   "screen": "Workout session screen (session)",
+   "line": "Screen scroll resets to the top when a fresh workout opens.",
+   "status": "pass",
+   "note": "Full Body B scrolled to 174, then opening Mix Test started at 0.",
+   "shot": ""
+  },
+  {
+   "screen": "Rest timer pill (timerPill)",
+   "line": "A flame animates in the pill and burns down as the rest runs out.",
+   "status": "eyes",
+   "note": "A flame canvas runs in the pill; whether it burns down convincingly needs a human.",
+   "shot": "006-set-logged-rest-pill.jpg"
+  },
+  {
+   "screen": "Rest timer pill (timerPill)",
+   "line": "The pill shows a countdown like 1:30, a minus 15 button, a plus 15 button and a Skip button.",
+   "status": "pass",
+   "note": "Countdown 1:30, -15, +15, Skip; buttons at least 40px tall.",
+   "shot": "007-rest-pill-close.jpg"
+  },
+  {
+   "screen": "Rest timer pill (timerPill)",
+   "line": "A line shows \"Up next: Exercise, set 2 of 3, 135 lb × 8\".",
+   "status": "fail",
+   "note": "Weight sets match (\"Up next: Barbell Bench Press · set 2 of 3 · 95 lb × 8\", dots not commas). Before the cardio walk it reads in reps (\"0 reps\") instead of minutes.",
+   "shot": "006-set-logged-rest-pill.jpg"
+  },
+  {
+   "screen": "Rest timer pill (timerPill)",
+   "line": "Minus 15 and plus 15 move the clock (minimum one second left) and also move the Android alarm and notification, and the watch. Plus 15 flares the flame and plays a higher tick.",
+   "status": "pass",
+   "note": "-15 and +15 move timerEnd by 15000ms; the floor is 0:01; +15 adds flFlare and sfxTick(true), -15 sfxTick(false); the notification is re-posted. Android alarm and watch need the phone.",
+   "shot": "007-rest-pill-close.jpg"
+  },
+  {
+   "screen": "Rest timer pill (timerPill)",
+   "line": "Skip ends the rest at once and cancels the alarm, notification and watch chip. Logging the next set also ends the rest.",
+   "status": "pass",
+   "note": "Skip hides the pill and runs stopTimer; logging the next set ends the rest. Alarm, notification and watch chip cancelling need the phone.",
+   "shot": ""
+  },
+  {
+   "screen": "Rest timer pill (timerPill)",
+   "line": "When the rest ends the pill shows GO, rings, plays the rest bell and vibrates, then repeats once shortly after. Backgrounded, a notification and a train of buzzes alert instead.",
+   "status": "pass",
+   "note": "GO with ring2 class, restAlert, sfxRest, vibrate pattern, repeated once about 2.5s later. Hidden page (simulated): notification and a train of buzz calls, no sound. Real sound and buzz need the phone.",
+   "shot": "044-rest-go.jpg"
+  },
+  {
+   "screen": "Rest timer pill (timerPill)",
+   "line": "GO hides about four seconds after the app is in view, and at once if the app was away more than a couple of seconds, or ten minutes later.",
+   "status": "pass",
+   "note": "GO hidden by 4.5s when in view; after more than 2.5s away it hides at once on return.",
+   "shot": ""
+  },
+  {
+   "screen": "Rest timer pill (timerPill)",
+   "line": "Returning to the app after a rest already ended just removes the pill quietly.",
+   "status": "pass",
+   "note": "Rest ended while hidden; on return the pill was removed with no sound.",
+   "shot": ""
+  },
+  {
+   "screen": "Rest timer pill (timerPill)",
+   "line": "First rest ever may ask for notification permission once (system prompt).",
+   "status": "phone",
+   "note": "System notification permission prompt; cannot be shown in headless Chrome.",
+   "shot": ""
+  },
+  {
+   "screen": "Rest timer pill (timerPill)",
+   "line": "The rest notification shows a live countdown and has plus 30 and Skip buttons that act on the timer.",
+   "status": "phone",
+   "note": "Android rest notification with live countdown and buttons; phone only.",
+   "shot": ""
+  },
+  {
+   "screen": "Rest timer pill (timerPill)",
+   "line": "Starting a hold timer or leaving for Settings should not leave a stale pill.",
+   "status": "pass",
+   "note": "Starting a hold hides the pill. Opening Settings over a rest keeps the pill live and counting, and it is still correct after closing; nothing stale.",
+   "shot": "045-settings-over-rest.jpg"
+  },
+  {
+   "screen": "Rest timer pill (timerPill)",
+   "line": "Tapping a set's anvil during GO stops the alarm.",
+   "status": "pass",
+   "note": "Tapping an anvil during GO ran stopRestAlert; no repeat sound after 3s.",
+   "shot": ""
+  },
+  {
+   "screen": "Hint tips (hintBar, hintSpot, hintFly)",
+   "line": "A bar at the bottom shows Pyro, the label PYRO, one sentence, and a \"Got it\" button.",
+   "status": "pass",
+   "note": "Bar shows Pyro, PYRO label, one sentence and Got it (40px).",
+   "shot": "002-session-open-first-visit.jpg"
+  },
+  {
+   "screen": "Hint tips (hintBar, hintSpot, hintFly)",
+   "line": "Hint \"Tap the anvil to log a set.\" appears on the session screen on a first visit. It also has a \"No hints\" button (only on this hint) that turns all hints off and says briefly \"They are in Settings if you change your mind.\"",
+   "status": "pass",
+   "note": "\"Tap the anvil to log a set.\" on the first session; it alone carries No hints; No hints turns hints off (arc_hints 0) and the bar says \"They are in Settings if you change your mind.\" then goes.",
+   "shot": "055-hint-log-dark.jpg, 058-hint-no-hints.jpg"
+  },
+  {
+   "screen": "Hint tips (hintBar, hintSpot, hintFly)",
+   "line": "Hint \"Hold the three lines on a workout and drag it to another day.\" appears on the board after at least one workout has been finished, not on an empty board or the month view, and not during the first ten minutes after finishing a workout.",
+   "status": "pass",
+   "note": "Not on a board with nothing finished, not on the month view, not 1 minute after a finish, shown at 11 minutes. Note: at launch the Google Drive \"Back it up for you?\" question was up, and after it closed the grip hint did not appear until the board was redrawn (Month and back).",
+   "shot": "060-hint-grip.jpg"
+  },
+  {
+   "screen": "Hint tips (hintBar, hintSpot, hintFly)",
+   "line": "Hint \"Press and hold an exercise's name to change its sets or rest.\" appears on the session screen once at least one workout is finished and the anvil hint is done.",
+   "status": "pass",
+   "note": "\"Press and hold an exercise's name to change its sets or rest.\" shown on a session after a finished workout, with the anvil hint already done, ring around the name.",
+   "shot": "037-exhold-hint.jpg"
+  },
+  {
+   "screen": "Hint tips (hintBar, hintSpot, hintFly)",
+   "line": "Each hint shows a glowing ring around the thing it points at (next anvil, exercise name or workout card) and dims the screen once per launch then relaxes. Pyro flies from the bar to the lit item and points with a hand.",
+   "status": "pass",
+   "note": "Ring around the next anvil, the name or the first card; dim on first showing (class dark) relaxes after about 1.7s or the first touch; Pyro flies from the bar to the lit item. Whether the hand reads as pointing needs a human.",
+   "shot": "055-hint-log-dark.jpg, 056-hint-log-relaxed.jpg, 060-hint-grip.jpg, 061-hint-grip-relaxed.jpg"
+  },
+  {
+   "screen": "Hint tips (hintBar, hintSpot, hintFly)",
+   "line": "Doing the thing, or tapping Got it, retires the hint for good. Ignoring it retires it after it has been seen three times.",
+   "status": "pass",
+   "note": "Logging a set retired \"log\" (arc_hintseen); Got it retired \"grip\" and it did not come back after reload; an ignored grip hint showed on 3 launches and not on the 4th.",
+   "shot": ""
+  },
+  {
+   "screen": "Hint tips (hintBar, hintSpot, hintFly)",
+   "line": "Touching elsewhere (scrolling) removes the dim but leaves the ring and tip.",
+   "status": "pass",
+   "note": "A touch in the first half second removed the dim and kept the ring and tip; a slow finger scroll kept the ring, tip and Pyro on the target. (A fast fling that carries the target off screen hides the ring and tip until it is back, which matches the off screen rule.)",
+   "shot": "065-hint-fly-after-scroll.jpg, 066-hint-after-touch-scroll.jpg"
+  },
+  {
+   "screen": "Hint tips (hintBar, hintSpot, hintFly)",
+   "line": "Hints do not appear over the launch, welcome, wizard, builder, a popup, the sandbox, or off screen targets. They hide when you leave their screen.",
+   "status": "pass",
+   "note": "No hint during the launch, the welcome, the wizard, the sandbox or the builder; under the Saved workouts sheet the bar takes class away (display none); with the target scrolled out of view the tip steps aside; the hint is not carried to other screens.",
+   "shot": "057-hint-target-scrolled-away.jpg, 062-hint-under-sheet.jpg, 063-sandbox-banner.jpg"
+  },
+  {
+   "screen": "Hint tips (hintBar, hintSpot, hintFly)",
+   "line": "Hints can be turned back on in Settings.",
+   "status": "pass",
+   "note": "Settings, Learn part: Show them again gives \"Hints on. Hints are back. They appear as you go, one at a time.\"",
+   "shot": "059-settings-hints-row.jpg"
+  },
+  {
+   "screen": "Pyro the mascot (outside popups)",
+   "line": "Pyro is a flame character with two eyes, a smile and two small hands at his sides.",
+   "status": "pass",
+   "note": "Flame with two eyes, a smile and two small flame hands at his sides.",
+   "shot": "069-pyro-welcome.jpg"
+  },
+  {
+   "screen": "Pyro the mascot (outside popups)",
+   "line": "In speech rows his mouth opens as the typed words appear and blips play. With Motion Off the whole line appears at once and no blips.",
+   "status": "pass",
+   "note": "Welcome start question: text typed in, mouth swapped 17 times, sfxPyro called 19 times. With Motion Off the whole line was there at once and no blips. Sound itself needs the phone.",
+   "shot": "069-pyro-welcome.jpg"
+  },
+  {
+   "screen": "Pyro the mascot (outside popups)",
+   "line": "The speech bubble text matches the aria label for accessibility.",
+   "status": "pass",
+   "note": "aria-label is \"Pyro says: \" followed by the same text as data-tip and the shown text.",
+   "shot": ""
+  },
+  {
+   "screen": "Pyro the mascot (outside popups)",
+   "line": "The hands should not overlap the face or get clipped at the edges of the bar or the flying hint.",
+   "status": "eyes",
+   "note": "Zoomed Pyro on the welcome row and the flying Pyro: hands clear of the face and not clipped. On a card with a level up, the flying Pyro covers part of the bicep button (shot 044); needs a human eye.",
+   "shot": "069-pyro-welcome.jpg, 044-rest-go.jpg"
+  },
+  {
+   "screen": "Pyro the mascot (outside popups)",
+   "line": "The flying Pyro keeps up with scrolling and the hand on the lit item side points.",
+   "status": "pass",
+   "note": "Scrolling the list 60px moved the ring and Pyro with the target (same offset); a slow finger scroll too. The pointing hand needs a human eye.",
+   "shot": "065-hint-fly-after-scroll.jpg"
+  },
+  {
+   "screen": "Pyro the mascot (outside popups)",
+   "line": "Pyro also appears inside the finish screen and level up sheets (overlays, covered by others).",
+   "status": "pass",
+   "note": "Level up sheet has its Pyro (lvlPy); the finish screen has Pyro (pyroFin, seen in the finish run).",
+   "shot": "067-level-up-sheet.jpg"
+  },
+  {
+   "screen": "Toasts, banners and notices",
+   "line": "Undo toast: a small bar with a message and an Undo button that lasts about five seconds with a shrinking line. Used after calendar changes, letting go a last week workout and similar. A new one replaces the old one. Tapping Undo reverts.",
+   "status": "pass",
+   "note": "Calendar move: bar \"Full Body A moved to Tuesday, Dec 22.\" with Undo (44px), line runs 5s (undoRun 5s); a second change replaced the message; Undo reverted that change; gone at 5.2s. Let go of a last week workout not tried.",
+   "shot": "074-undo-toast.jpg, 075-undo-toast-shrinking.jpg"
+  },
+  {
+   "screen": "Toasts, banners and notices",
+   "line": "Sandbox banner: when the sandbox is open a bar at the top says \"SANDBOX · nothing here is saved\" with a Leave button. Leave throws away the sandbox and restores the real week and library, and closes any open welcome or wizard.",
+   "status": "pass",
+   "note": "Settings, Replay the first run: top bar \"SANDBOX · nothing here is saved\" with Leave. Leave from inside the wizard closed the wizard and welcome and brought back the real week, days and history.",
+   "shot": "063-sandbox-banner.jpg, 064-after-sandbox-leave.jpg"
+  },
+  {
+   "screen": "Toasts, banners and notices",
+   "line": "Most notes (\"That day is full\", \"Saved workouts is full at N\", \"This workout has a session open with sets in it. Finish it first.\") use a small popup with an OK button (overlay, covered by others).",
+   "status": "pass",
+   "note": "OK popups seen: \"Hold on. There is an open session on this day. Finish it first.\" and \"This workout has a session open, so it cannot move. Finish it first.\" with OK only (48px). The quoted texts \"That day is full\", \"Saved workouts is full at N\" and \"has a session open with sets in it\" exist in code (mkNote) but were not reached in the app.",
+   "shot": "077-ok-popup-session-open.jpg"
+  },
+  {
+   "screen": "Toasts, banners and notices",
+   "line": "No in app \"update available\" prompt was found in the page code. The Health Connect note in Settings says the Health Connect app needs an update. Updates come from the install source.",
+   "status": "eyes",
+   "note": "Code read only: no update prompt in index.html; the Health Connect line \"The Health Connect app on this phone needs an update first.\" exists.",
+   "shot": ""
+  },
+  {
+   "screen": "Phone back button, overall",
+   "line": "Back closes things in order: launch screen, wizard, welcome stage, a night in history, the lift list, the top sheet, an open session, the builder, a calendar move, the month.",
+   "status": "pass",
+   "note": "Checked with browser back: wizard to welcome, start cards to safety questions, a night in history to the list, the lift list to the tiles, the top sheet, the session, the builder, a calendar move, then the month. Back on the launch screen does not cut it short; it ends when the anvil film ends (dismissSplash waits for it).",
+   "shot": "072-cal-move.jpg"
+  },
+  {
+   "screen": "Phone back button, overall",
+   "line": "Back on the plain week board asks \"close the app?\" with Close.",
+   "status": "pass",
+   "note": "\"Close Forge? Forge closes. Your session stays exactly where it is. Nothing is lost.\" Close and Cancel.",
+   "shot": "071-back-close-app.jpg"
+  },
+  {
+   "screen": "Phone back button, overall",
+   "line": "Back on the welcome safety questions does nothing.",
+   "status": "pass",
+   "note": "Back on the safety questions left them on screen.",
+   "shot": "068-back-on-safety.jpg"
+  },
+  {
+   "screen": "Retired or hidden (may be retired)",
+   "line": "The \"sides\" bar with a Pump Day chip under the week board is retired. It draws nothing (may be retired).",
+   "status": "unreachable",
+   "note": "Confirmed retired: #sides exists but is empty and hidden; no Pump Day chip under the board.",
+   "shot": "070-board-plain.jpg"
+  },
+  {
+   "screen": "Retired or hidden (may be retired)",
+   "line": "The quick timer button on the home header is gone. It lives only in the session header.",
+   "status": "pass",
+   "note": "No timer button on the home header; the stopwatch is in the session header.",
+   "shot": "070-board-plain.jpg, 047-quick-timer.jpg"
+  },
+  {
+   "screen": "Retired or hidden (may be retired)",
+   "line": "The week guide line \"hold a workout to edit it\" (weekHint) is hidden (may be retired).",
+   "status": "unreachable",
+   "note": "Confirmed retired: #weekHint is in the markup and set to display none.",
+   "shot": "070-board-plain.jpg"
+  },
+  {
+   "screen": "Retired or hidden (may be retired)",
+   "line": "The Progress button on the footer is shelved (may be retired).",
+   "status": "unreachable",
+   "note": "Confirmed shelved: the footer has only Saved workouts and Workouts finished.",
+   "shot": "070-board-plain.jpg"
+  },
+  {
+   "screen": "Retired or hidden (may be retired)",
+   "line": "The whole week UNLOCK button is removed from the footer. Reopening one workout lives in the hold menu.",
+   "status": "pass",
+   "note": "No Unlock on the footer; the day sheet of a COMPLETE workout offers \"Do again\".",
+   "shot": "078-hold-menu-finished.jpg"
+  },
+  {
+   "screen": "Retired or hidden (may be retired)",
+   "line": "The walk clock and walk chip are retired. Walks are now cardio rows (may be retired).",
+   "status": "unreachable",
+   "note": "Confirmed retired: no walk chip or walk clock elements; walks are cardio rows (Power Walk).",
+   "shot": "016-cardio-row.jpg"
+  },
+  {
+   "screen": "Retired or hidden (may be retired)",
+   "line": "The tour has been replaced by the three hints. The first run tour offer no longer exists.",
+   "status": "pass",
+   "note": "No tour code or offer (tutOffer and friends gone); three hints exist (log, grip, exhold).",
+   "shot": ""
+  },
+  {
+   "screen": "Retired or hidden (may be retired)",
+   "line": "Theme picker and the other three themes (Arcanum, Moon, light) are off and only the Forge look runs (may be retired).",
+   "status": "unreachable",
+   "note": "Confirmed: THEMES_ON=0, ONE_THEME forge, html has class forge; no theme picker.",
+   "shot": ""
+  },
+  {
+   "screen": "Retired or hidden (may be retired)",
+   "line": "The old first run path without the wizard is dead code (may be retired).",
+   "status": "unreachable",
+   "note": "Correction: it is not dead code, it was deleted (comment in index.html says showFirstRun and friends were cleared in v5.270). A new user always gets the welcome and wizard.",
+   "shot": ""
+  }
+ ],
+ "extras": [
+  {
+   "screen": "Workout session screen",
+   "what": "A cardio \"min\" box opens a wheel titled Reps with reps units instead of minutes.",
+   "shot": ""
+  },
+  {
+   "screen": "Rest timer pill",
+   "what": "The Up next line before a cardio walk says reps (\"0 reps\") instead of minutes.",
+   "shot": ""
+  },
+  {
+   "screen": "Workout session screen",
+   "what": "Setting a cardio box to 0 and logging the first time logged the plan value (10 min) instead of warning; after a redraw the warning appeared.",
+   "shot": ""
+  },
+  {
+   "screen": "Workout session screen",
+   "what": "After a drag reorder, a STRAIGHT SETS title appears twice (above Plank and above Power Walk).",
+   "shot": "044-rest-go.jpg"
+  },
+  {
+   "screen": "Hint tips",
+   "what": "The flying Pyro of the exhold hint sits over part of the level up bicep button on the open card.",
+   "shot": "044-rest-go.jpg"
+  },
+  {
+   "screen": "Hint tips",
+   "what": "The exhold hint says hold the name to change sets or rest, but on the user's own workouts the hold opens the whole builder.",
+   "shot": "019-hold-exercise-opens-builder.jpg"
+  },
+  {
+   "screen": "Hint tips",
+   "what": "If the Back it up for you? question is up at launch, the grip hint does not show after it closes until the board is redrawn.",
+   "shot": ""
+  },
+  {
+   "screen": "Workout session screen",
+   "what": "Level up sheet rows read oddly mid count, for example \"Plank 20 sec → 32, 25 sec\" and \"30 → 30lb\".",
+   "shot": "043-level-up-sheet.jpg"
+  },
+  {
+   "screen": "Workout session screen",
+   "what": "Choosing Back to session on the second workout question leaves the untouched workout as an open session in DB.active until the next launch.",
+   "shot": "025-other-workout-open.jpg"
+  },
+  {
+   "screen": "Week board",
+   "what": "On the second launch the Google Drive question \"Back it up for you?\" (Back me up, Keep me offline) appears about 3s in. Not pressed; closed with back.",
+   "shot": ""
+  }
+ ],
+ "shots": [
+  {
+   "file": "001-board-before-session.jpg",
+   "screen": "Week board",
+   "shows": "Board with Mix Test on today (Sat)",
+   "from": "app launch",
+   "by": "app launch with a seeded week"
+  },
+  {
+   "file": "002-session-open-first-visit.jpg",
+   "screen": "Workout session screen",
+   "shows": "Mix Test session just opened: header, first lift open, anvil hint lit",
+   "from": "previous state: 001-board-before-session.jpg",
+   "by": "tap Mix Test card"
+  },
+  {
+   "file": "003-session-bottom.jpg",
+   "screen": "Workout session screen",
+   "shows": "Foot of the session: folded lifts, supersets, Add an exercise, Add a note, Finish workout",
+   "from": "002-session-open-first-visit.jpg",
+   "by": "scroll down"
+  },
+  {
+   "file": "004-number-picker-weight.jpg",
+   "screen": "Workout session screen",
+   "shows": "Number picker (weight wheel) for bench set 1",
+   "from": "003-session-bottom.jpg",
+   "by": "tap weight box on set 1"
+  },
+  {
+   "file": "005-number-picker-reps.jpg",
+   "screen": "Workout session screen",
+   "shows": "Number picker (reps wheel) for bench set 1",
+   "from": "004-number-picker-weight.jpg",
+   "by": "tap reps box on set 1"
+  },
+  {
+   "file": "006-set-logged-rest-pill.jpg",
+   "screen": "Rest timer pill",
+   "shows": "Set 1 logged, rest pill running at the bottom with Up next line",
+   "from": "previous state: 005-number-picker-reps.jpg",
+   "by": "tap anvil on set 1"
+  },
+  {
+   "file": "007-rest-pill-close.jpg",
+   "screen": "Rest timer pill",
+   "shows": "Rest pill after using minus and plus",
+   "from": "006-set-logged-rest-pill.jpg",
+   "by": "tap -15 several times then +15 twice"
+  },
+  {
+   "file": "008-lift-stamped.jpg",
+   "screen": "Workout session screen",
+   "shows": "Last bench set logged: anvil seal stamped on the card with sparks",
+   "from": "previous state: 007-rest-pill-close.jpg",
+   "by": "tap anvil on the last bench set"
+  },
+  {
+   "file": "009-next-lift-glow.jpg",
+   "screen": "Workout session screen",
+   "shows": "Bench folded, Plank opened with its glow",
+   "from": "008-lift-stamped.jpg",
+   "by": "automatic after the stamp"
+  },
+  {
+   "file": "010-plank-hold-row.jpg",
+   "screen": "Workout session screen",
+   "shows": "Plank open: one wide sec box with a play button before the anvil",
+   "from": "009-next-lift-glow.jpg",
+   "by": "automatic move to next lift"
+  },
+  {
+   "file": "011-hold-target-reached.jpg",
+   "screen": "Workout session screen",
+   "shows": "Plank hold counting past its 20 second target",
+   "from": "010-plank-hold-row.jpg",
+   "by": "tap play on plank set 1, wait"
+  },
+  {
+   "file": "012-hold-paused.jpg",
+   "screen": "Workout session screen",
+   "shows": "Plank hold paused, play shows resume",
+   "from": "011-hold-target-reached.jpg",
+   "by": "tap the hold button again"
+  },
+  {
+   "file": "013-superset-b-open.jpg",
+   "screen": "Workout session screen",
+   "shows": "Superset B opened by tapping its folded line; plank folded to Done",
+   "from": "012-hold-paused.jpg",
+   "by": "tap folded Rope Pushdown"
+  },
+  {
+   "file": "014-superset-a-open.jpg",
+   "screen": "Workout session screen",
+   "shows": "Superset A open: Cable Crossover and Floor Crunch (reps only), rest lines",
+   "from": "013-superset-b-open.jpg",
+   "by": "tap folded Cable Crossover"
+  },
+  {
+   "file": "015-superset-turns.jpg",
+   "screen": "Workout session screen",
+   "shows": "After one round of the superset: rest running, bright anvil back on Cable Crossover set 2",
+   "from": "014-superset-a-open.jpg",
+   "by": "log crossover set 1 then crunch set 1"
+  },
+  {
+   "file": "016-cardio-row.jpg",
+   "screen": "Workout session screen",
+   "shows": "Power Walk open: one wide min box and the anvil, no weight box, no play button",
+   "from": "015-superset-turns.jpg",
+   "by": "tap folded Power Walk"
+  },
+  {
+   "file": "017-nothing-on-this-set.jpg",
+   "screen": "Workout session screen",
+   "shows": "Popup: Nothing on this set yet",
+   "from": "016-cardio-row.jpg",
+   "by": "set the walk minutes to 0 and tap the anvil"
+  },
+  {
+   "file": "018-more-menu.jpg",
+   "screen": "Workout session screen",
+   "shows": "Three dot More menu for the open lift",
+   "from": "017-nothing-on-this-set.jpg",
+   "by": "tap the three dot button"
+  },
+  {
+   "file": "019-hold-exercise-opens-builder.jpg",
+   "screen": "Workout session screen",
+   "shows": "What a press and hold on the bench card opens",
+   "from": "018-more-menu.jpg",
+   "by": "press and hold the bench card body 0.7 s"
+  },
+  {
+   "file": "020-drag-reorder.jpg",
+   "screen": "Workout session screen",
+   "shows": "Dragging the bench block: list collapsed, line shows where it lands",
+   "from": "019-hold-exercise-opens-builder.jpg",
+   "by": "hold the three line handle 0.6 s and drag down"
+  },
+  {
+   "file": "021-add-exercise-picker.jpg",
+   "screen": "Workout session screen",
+   "shows": "Exercise picker opened from the Add an exercise bar",
+   "from": "020-drag-reorder.jpg",
+   "by": "tap Add an exercise"
+  },
+  {
+   "file": "022-session-notes.jpg",
+   "screen": "Workout session screen",
+   "shows": "Session notes box open with typed text",
+   "from": "021-add-exercise-picker.jpg",
+   "by": "tap Add a note and type"
+  },
+  {
+   "file": "023-finish-with-sets-left.jpg",
+   "screen": "Workout session screen",
+   "shows": "Finish with N left? question",
+   "from": "022-session-notes.jpg",
+   "by": "tap Finish workout with sets unlogged"
+  },
+  {
+   "file": "024-board-after-back-arrow.jpg",
+   "screen": "Workout session screen",
+   "shows": "Board after the Back arrow with a rest still running",
+   "from": "023-finish-with-sets-left.jpg",
+   "by": "tap Back arrow in the session header"
+  },
+  {
+   "file": "025-other-workout-open.jpg",
+   "screen": "Workout session screen",
+   "shows": "Question when logging into a second workout while Mix Test has sets",
+   "from": "024-board-after-back-arrow.jpg",
+   "by": "open Full Body A and tap an anvil"
+  },
+  {
+   "file": "026-finish-nothing-logged.jpg",
+   "screen": "Workout session screen",
+   "shows": "Nothing logged yet popup",
+   "from": "025-other-workout-open.jpg",
+   "by": "tap Finish workout with no sets logged"
+  },
+  {
+   "file": "027-nothing-on-this-set.jpg",
+   "screen": "Workout session screen",
+   "shows": "Popup: Nothing on this set yet",
+   "from": "026-finish-nothing-logged.jpg",
+   "by": "tap the anvil on a set whose box was set to 0"
+  },
+  {
+   "file": "028-last-set-popup.jpg",
+   "screen": "Workout session screen",
+   "shows": "That was your last set popup with Finish, Add an exercise, Add a note",
+   "from": "027-nothing-on-this-set.jpg",
+   "by": "log the final set of the day, wait a second"
+  },
+  {
+   "file": "029-finish-film.jpg",
+   "screen": "Workout session screen",
+   "shows": "Finish film playing (quench crest)",
+   "from": "028-last-set-popup.jpg",
+   "by": "tap Finish on the last set popup"
+  },
+  {
+   "file": "030-finish-screen.jpg",
+   "screen": "Workout session screen",
+   "shows": "Finish screen after the film",
+   "from": "029-finish-film.jpg",
+   "by": "film ends"
+  },
+  {
+   "file": "031-board-done.jpg",
+   "screen": "Workout session screen",
+   "shows": "Board after finishing: Mix Test marked done",
+   "from": "030-finish-screen.jpg",
+   "by": "tap Done on the finish screen"
+  },
+  {
+   "file": "032-reopened-today.jpg",
+   "screen": "Workout session screen",
+   "shows": "Finished workout reopened with View workout: status says Finished today",
+   "from": "031-board-done.jpg",
+   "by": "tap the done card, View workout"
+  },
+  {
+   "file": "033-reopened-earlier-day.jpg",
+   "screen": "Workout session screen",
+   "shows": "Workout finished Friday reopened: status names Friday",
+   "from": "032-reopened-today.jpg",
+   "by": "tap the done card, View workout"
+  },
+  {
+   "file": "034-set-already-saved.jpg",
+   "screen": "Workout session screen",
+   "shows": "That set is already saved popup",
+   "from": "033-reopened-earlier-day.jpg",
+   "by": "tap a logged set from an earlier day"
+  },
+  {
+   "file": "035-log-it-today.jpg",
+   "screen": "Workout session screen",
+   "shows": "This workout is complete: where the new set will be saved",
+   "from": "034-set-already-saved.jpg",
+   "by": "tap the anvil on the unlogged walk set"
+  },
+  {
+   "file": "036-lift-with-history.jpg",
+   "screen": "Workout session screen",
+   "shows": "Bench card with a Last line and Best at the foot",
+   "from": "035-log-it-today.jpg",
+   "by": "open Full Body C after a session with bench"
+  },
+  {
+   "file": "037-exhold-hint.jpg",
+   "screen": "Hint tips",
+   "shows": "Second session hint on the exercise name",
+   "from": "previous state: 036-lift-with-history.jpg",
+   "by": "open a workout after one is finished"
+  },
+  {
+   "file": "038-gold-set.jpg",
+   "screen": "Workout session screen",
+   "shows": "Bench set beating last time flares gold",
+   "from": "previous state: 037-exhold-hint.jpg",
+   "by": "log bench at 100 after 95 last time"
+  },
+  {
+   "file": "039-swapped-tag.jpg",
+   "screen": "Workout session screen",
+   "shows": "Swapped lift shows the gold SWAPPED tag",
+   "from": "038-gold-set.jpg",
+   "by": "Swap this exercise, pick a lift"
+  },
+  {
+   "file": "040-keep-the-changes.jpg",
+   "screen": "Workout session screen",
+   "shows": "Keep the changes? with Save permanently and Just today",
+   "from": "039-swapped-tag.jpg",
+   "by": "Finish after adding an exercise during the session"
+  },
+  {
+   "file": "041-level-up-question-on-open.jpg",
+   "screen": "Workout session screen",
+   "shows": "Level up sheet raised by itself on opening a workout with raises ready",
+   "from": "040-keep-the-changes.jpg",
+   "by": "Do workout again on Mix Test"
+  },
+  {
+   "file": "042-level-up-arrow-on-lift.jpg",
+   "screen": "Workout session screen",
+   "shows": "Open lift with the level up arrow in its tools",
+   "from": "041-level-up-question-on-open.jpg",
+   "by": "open a lift with a raise ready"
+  },
+  {
+   "file": "043-level-up-sheet.jpg",
+   "screen": "Workout session screen",
+   "shows": "Level up sheet opened from the arrow on the lift",
+   "from": "042-level-up-arrow-on-lift.jpg",
+   "by": "tap the level up arrow"
+  },
+  {
+   "file": "044-rest-go.jpg",
+   "screen": "Rest timer pill",
+   "shows": "Rest over: pill shows GO",
+   "from": "previous state: 043-level-up-sheet.jpg",
+   "by": "rest runs out"
+  },
+  {
+   "file": "045-settings-over-rest.jpg",
+   "screen": "Rest timer pill",
+   "shows": "Settings opened from the session while a rest runs",
+   "from": "044-rest-go.jpg",
+   "by": "tap the gear during a rest"
+  },
+  {
+   "file": "046-board-after-stale.jpg",
+   "screen": "Workout session screen",
+   "shows": "Board after launch with a session left open since yesterday (filed) and one from five hours ago today",
+   "from": "previous state: 045-settings-over-rest.jpg",
+   "by": "launch with seeded old open sessions"
+  },
+  {
+   "file": "047-quick-timer.jpg",
+   "screen": "Workout session screen",
+   "shows": "Quick timer sheet from the stopwatch button",
+   "from": "046-board-after-stale.jpg",
+   "by": "tap the stopwatch in the session header"
+  },
+  {
+   "file": "048-ease-in-question.jpg",
+   "screen": "Workout session screen",
+   "shows": "Back after a break (ease in) question on opening a workout not done for 20 days",
+   "from": "047-quick-timer.jpg",
+   "by": "open Full Body B"
+  },
+  {
+   "file": "049-second-question-after-ease.jpg",
+   "screen": "Workout session screen",
+   "shows": "Level up sheet that follows the ease in answer",
+   "from": "048-ease-in-question.jpg",
+   "by": "tap Keep my weights"
+  },
+  {
+   "file": "050-done-card-question.jpg",
+   "screen": "Workout session screen",
+   "shows": "Question on tapping Full Body C, counted done this week by the seeded session: View workout, Cancel, Do workout again",
+   "from": "049-second-question-after-ease.jpg",
+   "by": "tap Full Body C"
+  },
+  {
+   "file": "051-reforge-question.jpg",
+   "screen": "Workout session screen",
+   "shows": "Reforge question that follows the ease in answer on Full Body C",
+   "from": "050-done-card-question.jpg",
+   "by": "tap Keep my weights"
+  },
+  {
+   "file": "052-your-note-sheet.jpg",
+   "screen": "Workout session screen",
+   "shows": "Your note sheet with a note typed",
+   "from": "051-reforge-question.jpg",
+   "by": "More, Your note, type"
+  },
+  {
+   "file": "053-card-with-note.jpg",
+   "screen": "Workout session screen",
+   "shows": "Open card showing the coaching line and the saved note",
+   "from": "052-your-note-sheet.jpg",
+   "by": "save the note"
+  },
+  {
+   "file": "054-seconds-picker.jpg",
+   "screen": "Workout session screen",
+   "shows": "Picker for a timed set (seconds)",
+   "from": "053-card-with-note.jpg",
+   "by": "tap the seconds box on Plank"
+  },
+  {
+   "file": "055-hint-log-dark.jpg",
+   "screen": "Hint tips",
+   "shows": "Anvil hint: screen dimmed, ring on the next anvil, Pyro flown to it",
+   "from": "previous state: 054-seconds-picker.jpg",
+   "by": "open a workout for the first time"
+  },
+  {
+   "file": "056-hint-log-relaxed.jpg",
+   "screen": "Hint tips",
+   "shows": "Anvil hint after the dim relaxes: ring and tip remain",
+   "from": "055-hint-log-dark.jpg",
+   "by": "wait about two seconds"
+  },
+  {
+   "file": "057-hint-target-scrolled-away.jpg",
+   "screen": "Hint tips",
+   "shows": "Hint after scrolling its anvil out of view",
+   "from": "056-hint-log-relaxed.jpg",
+   "by": "scroll the session down"
+  },
+  {
+   "file": "058-hint-no-hints.jpg",
+   "screen": "Hint tips",
+   "shows": "After No hints: the bar says They are in Settings if you change your mind",
+   "from": "057-hint-target-scrolled-away.jpg",
+   "by": "tap No hints"
+  },
+  {
+   "file": "059-settings-hints-row.jpg",
+   "screen": "Hint tips",
+   "shows": "Settings row for hints (Show them again)",
+   "from": "058-hint-no-hints.jpg",
+   "by": "open Settings and its part with hints"
+  },
+  {
+   "file": "060-hint-grip.jpg",
+   "screen": "Hint tips",
+   "shows": "Grip hint on the board, ring around the first workout card",
+   "from": "059-settings-hints-row.jpg",
+   "by": "switch to Month and back to Week after a workout was finished"
+  },
+  {
+   "file": "061-hint-grip-relaxed.jpg",
+   "screen": "Hint tips",
+   "shows": "Grip hint after the dim relaxes",
+   "from": "060-hint-grip.jpg",
+   "by": "wait two seconds"
+  },
+  {
+   "file": "062-hint-under-sheet.jpg",
+   "screen": "Hint tips",
+   "shows": "Grip hint while the Saved workouts sheet is open",
+   "from": "061-hint-grip-relaxed.jpg",
+   "by": "tap Saved workouts"
+  },
+  {
+   "file": "063-sandbox-banner.jpg",
+   "screen": "Toasts, banners and notices",
+   "shows": "Sandbox banner across the top over the replayed welcome",
+   "from": "previous state: 062-hint-under-sheet.jpg",
+   "by": "Settings, Replay the first run"
+  },
+  {
+   "file": "064-after-sandbox-leave.jpg",
+   "screen": "Toasts, banners and notices",
+   "shows": "Board after leaving the sandbox: real week back",
+   "from": "063-sandbox-banner.jpg",
+   "by": "tap Leave on the sandbox banner"
+  },
+  {
+   "file": "065-hint-fly-after-scroll.jpg",
+   "screen": "Pyro the mascot (outside popups)",
+   "shows": "Flying Pyro and ring after the list scrolls 60 px",
+   "from": "previous state: 064-after-sandbox-leave.jpg",
+   "by": "scroll the session a little"
+  },
+  {
+   "file": "066-hint-after-touch-scroll.jpg",
+   "screen": "Hint tips",
+   "shows": "Anvil hint after a slow finger scroll of about 40 px",
+   "from": "previous state: 065-hint-fly-after-scroll.jpg",
+   "by": "drag the list a little with a finger"
+  },
+  {
+   "file": "067-level-up-sheet.jpg",
+   "screen": "Pyro the mascot (outside popups)",
+   "shows": "Level up sheet with Pyro",
+   "from": "previous state: 066-hint-after-touch-scroll.jpg",
+   "by": "open the level up sheet"
+  },
+  {
+   "file": "068-back-on-safety.jpg",
+   "screen": "Phone back button, overall",
+   "shows": "Safety questions still up after pressing back",
+   "from": "previous state: 067-level-up-sheet.jpg",
+   "by": "press back on the welcome safety questions"
+  },
+  {
+   "file": "069-pyro-welcome.jpg",
+   "screen": "Pyro the mascot (outside popups)",
+   "shows": "Pyro speech row on the welcome start question after typing finished",
+   "from": "previous state: 068-back-on-safety.jpg",
+   "by": "answer No, No and tap Continue"
+  },
+  {
+   "file": "070-board-plain.jpg",
+   "screen": "Retired or hidden (may be retired)",
+   "shows": "Plain week board: no sides bar, no week guide line, no timer in the header, footer has two buttons",
+   "from": "previous state: 069-pyro-welcome.jpg",
+   "by": "launch"
+  },
+  {
+   "file": "071-back-close-app.jpg",
+   "screen": "Phone back button, overall",
+   "shows": "Close the app question on the plain board",
+   "from": "previous state: 070-board-plain.jpg",
+   "by": "press back on the week board"
+  },
+  {
+   "file": "072-cal-move.jpg",
+   "screen": "Phone back button, overall",
+   "shows": "Month view in the middle of a move",
+   "from": "071-back-close-app.jpg",
+   "by": "Month, pick Monday 21, Change, Move to another day"
+  },
+  {
+   "file": "073-cal-move-ask.jpg",
+   "screen": "Toasts, banners and notices",
+   "shows": "Question asked when moving a workout on the calendar",
+   "from": "previous state: 072-cal-move.jpg",
+   "by": "tap Tuesday 22 while moving"
+  },
+  {
+   "file": "074-undo-toast.jpg",
+   "screen": "Toasts, banners and notices",
+   "shows": "Undo toast after moving a workout on the calendar",
+   "from": "073-cal-move-ask.jpg",
+   "by": "tap Tuesday 22 while moving"
+  },
+  {
+   "file": "075-undo-toast-shrinking.jpg",
+   "screen": "Toasts, banners and notices",
+   "shows": "Undo toast line shrunk about halfway",
+   "from": "074-undo-toast.jpg",
+   "by": "wait two and a half seconds"
+  },
+  {
+   "file": "076-hold-menu.jpg",
+   "screen": "Toasts, banners and notices",
+   "shows": "Hold menu on a workout with an open session",
+   "from": "075-undo-toast-shrinking.jpg",
+   "by": "press and hold Full Body A"
+  },
+  {
+   "file": "077-ok-popup-session-open.jpg",
+   "screen": "Toasts, banners and notices",
+   "shows": "Small popup with OK: the workout has a session open",
+   "from": "076-hold-menu.jpg",
+   "by": "tap Delete in the day sheet of a workout with sets logged"
+  },
+  {
+   "file": "078-hold-menu-finished.jpg",
+   "screen": "Retired or hidden (may be retired)",
+   "shows": "Day sheet of a finished workout with Do again",
+   "from": "previous state: 077-ok-popup-session-open.jpg",
+   "by": "press and hold the COMPLETE Mix Test card"
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,1593 @@
+{
+ "slice": "A",
+ "build": "v5.413",
+ "lines": [
+  {
+   "screen": "Launch screen (splash)",
+   "line": "The anvil film plays: a sword strikes in the coals, then the word Forge, a short rule and one random tagline appear.",
+   "status": "fail",
+   "note": "LIST WRONG: there is no sword and no coals. The film is a hot ingot on an anvil struck three times by a cross peen hammer, shaped into a bronze breastplate that rises; then FORGE and the tagline fade in at about 3.3 to 4.1 s. No short rule between the word and the tagline was seen.",
+   "shot": "checklist/shots/A/001-launch-250ms.jpg"
+  },
+  {
+   "screen": "Launch screen (splash)",
+   "line": "Tapping anywhere on the launch screen skips ahead, but it still waits for the hammer strike to land before handing over.",
+   "status": "fail",
+   "note": "Tapping the launch screen at 0.9 s and at 2.6 s did not shorten it: the splash was gone at about 4.7 s either way, the same as an untouched launch (4.73 s).",
+   "shot": "checklist/shots/A/003-launch-1700ms.jpg"
+  },
+  {
+   "screen": "Launch screen (splash)",
+   "line": "The launch screen ends by fading out, then the week board arrives with a short staggered entrance.",
+   "status": "pass",
+   "note": "Splash fades (380 ms), then every board row plays the arrive animation with stepped delays (.14 s to .56 s).",
+   "shot": "checklist/shots/A/032-week-board-beginner.jpg"
+  },
+  {
+   "screen": "Launch screen (splash)",
+   "line": "Nothing speaks over the film. Any automatic question (new week, finished week, backup nudge, Drive offer, lower targets offer, level ups left for later) waits until the launch has been gone for about a second.",
+   "status": "pass",
+   "note": "Seeded a new week with a missed workout: the question opened 991 ms after the splash was gone, never over the film.",
+   "shot": "checklist/shots/A/074-new-week-question.jpg"
+  },
+  {
+   "screen": "Launch screen (splash)",
+   "line": "Only one automatic question appears per app opening, and none appears while a sheet is open or a workout is running.",
+   "status": "pass",
+   "note": "Only one automatic question per opening seen. With Settings opened 250 ms after launch the new week question did not appear, and it did not come back after Settings closed. With a workout opened right after launch no question appeared during it or after leaving it (so it is skipped for that opening, not delayed).",
+   "shot": ""
+  },
+  {
+   "screen": "Launch screen (splash)",
+   "line": "With Motion set to Off the film and entrance animations should be skipped or shortened (check).",
+   "status": "fail",
+   "note": "The film is skipped with Motion Off (splash gone at 2.2 s, last frame drawn at once), but the board entrance is not skipped or shortened: every row still plays the full 500 ms staggered arrive animation.",
+   "shot": "checklist/shots/A/009-launch-motion-off.jpg"
+  },
+  {
+   "screen": "Launch screen (splash)",
+   "line": "A second tagline copy sits under the FORGE word on the home screen and should match the one said on the launch screen.",
+   "status": "pass",
+   "note": "Launch tagline and the home tagline matched on every launch checked.",
+   "shot": "checklist/shots/A/048-home-header.jpg"
+  },
+  {
+   "screen": "First run welcome (welcome)",
+   "line": "Screen one shows the logo mark, the title \"Welcome to Forge\", and \"Glad you are here. Two quick questions first\".",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/008-welcome-questions.jpg"
+  },
+  {
+   "screen": "First run welcome (welcome)",
+   "line": "Question one: \"Any injury, pain, or medical condition that currently limits how you move or exercise?\" with No and Yes buttons.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/008-welcome-questions.jpg"
+  },
+  {
+   "screen": "First run welcome (welcome)",
+   "line": "Question two: \"Has a doctor ever told you to avoid or limit exercise?\" with No and Yes buttons.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/008-welcome-questions.jpg"
+  },
+  {
+   "screen": "First run welcome (welcome)",
+   "line": "Tapping No or Yes lights that answer in place without replaying the screen entrance. Tapping the other one switches it.",
+   "status": "pass",
+   "note": "Same screen, only the answer lights; tapping the other switches it.",
+   "shot": "checklist/shots/A/010-welcome-q1-no.jpg"
+  },
+  {
+   "screen": "First run welcome (welcome)",
+   "line": "The Continue button starts disabled and says \"Answer both to go on\". Once both are answered it enables and says \"Both answered\".",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/011-welcome-both-answered.jpg"
+  },
+  {
+   "screen": "First run welcome (welcome)",
+   "line": "The small print says Forge is not medical advice and has working Terms of use and Privacy policy links that open in a new tab.",
+   "status": "eyes",
+   "note": "Both links open in a new tab (terms.html \"Forge: Terms of use\", privacy.html \"Forge: Privacy\"). The link tap targets are small: \"terms of use\" measures 70x16 px and \"privacy policy\" 185x32 px, under the ~40 px rule.",
+   "shot": "checklist/shots/A/012-terms-page.jpg"
+  },
+  {
+   "screen": "First run welcome (welcome)",
+   "line": "Continue records the answers and the date. The phone back button does nothing on this screen.",
+   "status": "pass",
+   "note": "Saved DB.safety {q1,q2,ack,at:\"2026-12-19\"}. Back was tested with history.back(), which runs the same handler as the phone back button; nothing happened.",
+   "shot": "checklist/shots/A/011-welcome-both-answered.jpg"
+  },
+  {
+   "screen": "First run welcome (welcome)",
+   "line": "If either answer was Yes, a second screen \"One thing before you start\" appears advising to show the plan to a doctor or trainer, with an Understood button (\"Take me to the start\"). Back from it returns to the question screen.",
+   "status": "fail",
+   "note": "The \"One thing before you start\" screen appears with Understood and Take me to the start, but Back from it goes FORWARD to \"Where do you want to start?\" instead of returning to the question screen.",
+   "shot": "checklist/shots/A/020-welcome-one-thing-back.jpg"
+  },
+  {
+   "screen": "First run welcome (welcome)",
+   "line": "If both answers were No, Continue goes straight to the start question.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/014-welcome-start-question.jpg"
+  },
+  {
+   "screen": "First run welcome (welcome)",
+   "line": "The start question \"Where do you want to start?\" shows Pyro with a speech bubble: \"I'm Pyro. I keep the fire going while you train. Where do we start?\" The words type out letter by letter with little blips and his mouth moving.",
+   "status": "pass",
+   "note": "Text matches and types out over about 1.5 s with the mouth moving. The blips are sound and were not heard (phone).",
+   "shot": "checklist/shots/A/014-welcome-start-question.jpg"
+  },
+  {
+   "screen": "First run welcome (welcome)",
+   "line": "Choice one \"I know what I'm building / Start with an empty week\" closes the welcome and lands on an empty week board.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/018-empty-week.jpg"
+  },
+  {
+   "screen": "First run welcome (welcome)",
+   "line": "Choice two \"Build one for me / Answer a few questions, get a week\" opens the setup wizard.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/021-wizard-q1.jpg"
+  },
+  {
+   "screen": "First run welcome (welcome)",
+   "line": "Choice three \"I have a backup / Bring your history back from a Forge file\" opens the restore file picker. Cancelling it leaves the welcome standing.",
+   "status": "fail",
+   "note": "LIST WRONG: the card first opens a \"Restore a backup?\" question (Choose a file / Cancel); only Choose a file opens the file picker. After the picker was dismissed the welcome stayed. The picker itself is a phone check.",
+   "shot": "checklist/shots/A/016-welcome-backup-question.jpg"
+  },
+  {
+   "screen": "First run welcome (welcome)",
+   "line": "Phone back from the start question returns to the two safety questions with the answers still lit.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/015-welcome-back-to-safety.jpg"
+  },
+  {
+   "screen": "First run welcome (welcome)",
+   "line": "Each card shows its own drawn picture and presses visibly.",
+   "status": "eyes",
+   "note": "Each card has its own picture (calendar, anvil and hammer, file). The press style is only scale(.985), so whether it \"presses visibly\" needs a person.",
+   "shot": "checklist/shots/A/014-welcome-start-question.jpg"
+  },
+  {
+   "screen": "Setup wizard, \"Build one for me\" (ez)",
+   "line": "A back arrow sits top left and a row of progress dots fills as you move through the questions.",
+   "status": "pass",
+   "note": "Back arrow is 38x38 px, a little under 40.",
+   "shot": "checklist/shots/A/021-wizard-q1.jpg"
+  },
+  {
+   "screen": "Setup wizard, \"Build one for me\" (ez)",
+   "line": "Back arrow on the first question returns to the welcome, or, if opened from Saved workouts, simply closes to the board.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/022-wizard-back-to-welcome.jpg"
+  },
+  {
+   "screen": "Setup wizard, \"Build one for me\" (ez)",
+   "line": "Back arrow on later questions steps back one question, skipping any question that was skipped going forward.",
+   "status": "pass",
+   "note": "Beginner: back from session length skips the unasked weeks question; veteran: back from length goes to it.",
+   "shot": "checklist/shots/A/027-wizard-q6.jpg"
+  },
+  {
+   "screen": "Setup wizard, \"Build one for me\" (ez)",
+   "line": "Every question shows its title, an optional grey line, Pyro with a typed out speech bubble, then big picture cards with a bold name and a small description.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/024-wizard-q2.jpg"
+  },
+  {
+   "screen": "Setup wizard, \"Build one for me\" (ez)",
+   "line": "Tapping a card lights it and animates its picture for a moment (about a third of a second) before moving on. With Motion Off it moves on instantly.",
+   "status": "pass",
+   "note": "Gold border plus a .38 s picture animation, moves on after 300 ms; with Motion Off it moved on in 27 ms.",
+   "shot": "checklist/shots/A/023-wizard-card-picked.jpg"
+  },
+  {
+   "screen": "Setup wizard, \"Build one for me\" (ez)",
+   "line": "Rapid double taps must not advance twice or build twice.",
+   "status": "fail",
+   "note": "With Motion Off, a real double tap advanced twice (question 2 jumped to 5 for a veteran answer path) and two clicks 60 ms apart skipped a question. With Motion on, the double tap advanced once.",
+   "shot": "checklist/shots/A/023-wizard-card-picked.jpg"
+  },
+  {
+   "screen": "Setup wizard, \"Build one for me\" (ez)",
+   "line": "Question 1 \"Have you followed a training plan before?\" Answers: Never, Less than 6 months, More than 6 months. Pyro says: \"No wrong answers here. I just need to know where you're starting from.\"",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/021-wizard-q1.jpg"
+  },
+  {
+   "screen": "Setup wizard, \"Build one for me\" (ez)",
+   "line": "Question 2 \"Do you know the weights you normally use?\" Grey line: \"Roughly what you use on your main exercises, without checking anywhere.\" Answers: No I don't track, For a couple of lifts, Yes for most.",
+   "status": "pass",
+   "note": "The button reads \"No, I don’t track\" (with a comma).",
+   "shot": "checklist/shots/A/024-wizard-q2.jpg"
+  },
+  {
+   "screen": "Setup wizard, \"Build one for me\" (ez)",
+   "line": "Question 3 \"The last three months, honestly?\" Answers: Not training right now, On and off, Twice a week or more.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/025-wizard-q3.jpg"
+  },
+  {
+   "screen": "Setup wizard, \"Build one for me\" (ez)",
+   "line": "Question 4 \"How many days a week?\" Answers: One day, Two days, Three days, plus Four days and Five days. A beginner (the three experience answers add to two or less) only sees One, Two and Three.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/026-wizard-q4-beginner.jpg"
+  },
+  {
+   "screen": "Setup wizard, \"Build one for me\" (ez)",
+   "line": "Question 5 \"One week, or two that alternate?\" has a grey line explaining A B A and B A B. Answers: One week, Two weeks (gets a second board to flip to). It is only asked of someone with more than six months of experience who is training now. Everyone else silently gets one week.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/034-wizard-q5-two-weeks.jpg"
+  },
+  {
+   "screen": "Setup wizard, \"Build one for me\" (ez)",
+   "line": "Question 6 \"How long is a session?\" Answers: 30 minutes (big lifts only), 45 minutes, 60 minutes (everything including a burner at the end).",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/027-wizard-q6.jpg"
+  },
+  {
+   "screen": "Setup wizard, \"Build one for me\" (ez)",
+   "line": "Question 7 \"What do you train with?\" Answers: A gym, A barbell at home, Dumbbells and a bench, Just dumbbells, Nothing but a floor.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/028-wizard-q7.jpg"
+  },
+  {
+   "screen": "Setup wizard, \"Build one for me\" (ez)",
+   "line": "Question 8 \"What is it for?\" Answers: Get strong, Build muscle, Lose weight (paired exercises, cardio finisher, daily walk), Just get moving (lighter, shorter, daily walk). Pyro says \"Last one. Tap it and I'll forge your week.\"",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/029-wizard-q8.jpg"
+  },
+  {
+   "screen": "Setup wizard, \"Build one for me\" (ez)",
+   "line": "Tapping the last answer builds the week. The wizard closes, the board shows the new workouts on the right days, and a forging sound plays.",
+   "status": "pass",
+   "note": "Board showed Mon, Wed, Fri Full Body A, B, C. The forging sound (sfxIgnite was called) was not heard (phone).",
+   "shot": "checklist/shots/A/030-wizard-built-week.jpg"
+  },
+  {
+   "screen": "Setup wizard, \"Build one for me\" (ez)",
+   "line": "No separate forging animation or film was found in the wizard code. The only thing that follows is the sound and the \"Your week is forged\" popup after about a second (the popup is an overlay, covered by others). The owner should confirm whether a film was expected here.",
+   "status": "fail",
+   "note": "Confirmed: no film, the \"Your week is forged\" popup with \"Show me the week\" about 900 ms later (owner still to confirm). Style breach in the same popup for Just get moving: British spelling \"This week will not maximise any one thing\".",
+   "shot": "checklist/shots/A/031-week-forged-popup.jpg"
+  },
+  {
+   "screen": "Setup wizard, \"Build one for me\" (ez)",
+   "line": "Building twice (double tap, or tapping a different goal quickly) must not create duplicate workouts.",
+   "status": "pass",
+   "note": "Double tap on Build muscle and a quick tap on Lose weight after it each built only three workouts.",
+   "shot": ""
+  },
+  {
+   "screen": "Setup wizard, \"Build one for me\" (ez)",
+   "line": "A one day week, Lose weight and Just get moving each also add a \"Power Walk\" workout into Saved workouts.",
+   "status": "pass",
+   "note": "One day and Lose weight each added Power Walk to Saved. Just get moving was not built separately (code read shows the same path).",
+   "shot": "checklist/shots/A/038-forged-into-saved.jpg"
+  },
+  {
+   "screen": "Setup wizard, \"Build one for me\" (ez)",
+   "line": "Choosing Two weeks creates a second board, and the board shows a \"Flip to week 2\" button.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/035-week-board-two-week.jpg"
+  },
+  {
+   "screen": "Setup wizard, \"Build one for me\" (ez)",
+   "line": "Opened from Saved workouts, the built week goes into Saved workouts (blocked with a message if Saved is nearly full) and the days are untouched.",
+   "status": "pass",
+   "note": "Built into Saved, days untouched; with six saved (seeded) it said \"Not enough room\". The popup button still says \"Show me the week\" after building into Saved.",
+   "shot": "checklist/shots/A/040-saved-nearly-full.jpg"
+  },
+  {
+   "screen": "Setup wizard, \"Build one for me\" (ez)",
+   "line": "Floor only or limited equipment weeks come out shorter by design, with unavailable slots dropped.",
+   "status": "eyes",
+   "note": "A floor only, one day lean week had 5 rows against 6 for gym weeks; a strict same answers comparison across equipment was not run.",
+   "shot": ""
+  },
+  {
+   "screen": "Home screen header (home)",
+   "line": "The FORGE mark and word sit top left and the mark glows or breathes.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/048-home-header.jpg"
+  },
+  {
+   "screen": "Home screen header (home)",
+   "line": "The one line tagline under the word matches the one from the launch screen and does not change while you stay on the screen.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/048-home-header.jpg"
+  },
+  {
+   "screen": "Home screen header (home)",
+   "line": "The gear button top right opens Settings.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/049-settings-from-gear.jpg"
+  },
+  {
+   "screen": "Home screen header (home)",
+   "line": "A small grey note appears under the header only when storage is synced (\"Synced storage\") or memory only (\"Session only. Save the file and open it directly to keep history\"). It is hidden for the normal case.",
+   "status": "pass",
+   "note": "Hidden in the normal case. With storage blocked the note read \"Session only. Save the file and open it directly to keep history\". The Synced storage case could not be produced in a browser.",
+   "shot": "checklist/shots/A/081-store-note-memory.jpg"
+  },
+  {
+   "screen": "Home screen header (home)",
+   "line": "A Week and Month switch sits under the header, with Week selected by default. Switching to Month shows the month calendar and switching back shows the week board. The page jumps to the top on each switch and a tick sound plays.",
+   "status": "pass",
+   "note": "Week is default; Month shows the calendar; scroll returns to the top on each switch; sfxTick is called (the sound itself is a phone check).",
+   "shot": "checklist/shots/A/050-month-view.jpg"
+  },
+  {
+   "screen": "Home screen header (home)",
+   "line": "The home screen has no bottom or top tab bar. Navigation is the gear, the Week/Month switch, the two footer plates and the phone back button.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/048-home-header.jpg"
+  },
+  {
+   "screen": "Home screen header (home)",
+   "line": "The background has a faint anvil watermark, embers and wind lines that move. They should not block taps and should be still with Motion Off.",
+   "status": "fail",
+   "note": "Taps pass through (all background layers pointer-events none) and the watermark is still. But with Motion Off the hearth glow behind the board still animates (bg-light \"hearthbreath\" running, although a mo-off rule sets animation none, so another rule outranks it). Wind lines never showed in any Motion setting (bg-wind display none even in Full) and embers show only in Full.",
+   "shot": "checklist/shots/A/080-home-motion-off.jpg"
+  },
+  {
+   "screen": "Home screen header (home)",
+   "line": "If Away from the app for ten minutes or more while on Month, the app returns on Week. Away for ten minutes while looking at an older week, it returns to this week.",
+   "status": "pass",
+   "note": "Away 10.5 min (clock moved, page hidden then shown): Month came back as Week, and a past week came back to this week. Away 2 min kept Month.",
+   "shot": ""
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "The label above the board reads \"Your Week\" on a one week program.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/044-board-done-day.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "On a two week program the label reads \"Week 1, this week\", \"Week 2, next week\" and so on, and the board takes a cooler look on the other week.",
+   "status": "pass",
+   "note": "Week 2 takes the cool blue look (body.wkother).",
+   "shot": "checklist/shots/A/082-two-week-other-board.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "On a two week program a \"Flip to week N\" button sits beside the label. Tapping it folds the board over to the other week without jumping the page, and a sound plays.",
+   "status": "pass",
+   "note": "Board folds (flip-out class), sfxLog called (sound itself is a phone check). The page was too short to scroll, so \"no jump\" was only seen from the top.",
+   "shot": "checklist/shots/A/082-two-week-other-board.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "Seven day boxes are listed, Sunday first. Each has a left column with three letters over the date number.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/044-board-done-day.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "Today's column is lit and its box glows.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/044-board-done-day.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "A day whose workouts are all finished goes cool and dim.",
+   "status": "pass",
+   "note": "The finished Monday gets the quenched class and reads grey steel.",
+   "shot": "checklist/shots/A/044-board-done-day.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "Tapping a day's left column (letters and date) opens that day's sheet.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/051-day-sheet.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "A completely empty board shows a line \"Tap + on any day to fill it. Saved workouts, at the bottom, can forge you a whole week.\" and each empty day reads \"Add a workout\" with a plus.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/018-empty-week.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "Once any workout exists, empty days show only a quiet plus and a small REST button.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/044-board-done-day.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "Tapping the plus on a day asks \"What goes on it?\" with I'll build it or Forge it for me (day builder popup is an overlay).",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/052-what-goes-on-it.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "Tapping REST turns that empty day into a rest day with a short vibration and tick. The rest day then shows as a slim rest row with the rest label.",
+   "status": "pass",
+   "note": "Vibrate 12 and sfxTick were called (felt and heard only on the phone).",
+   "shot": "checklist/shots/A/053-rest-day.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "Three or more earlier workouts left open shows one calm line, \"Three workouts from earlier this week are still open. Any of them, any day.\" and the Skipped tags are hidden.",
+   "status": "pass",
+   "note": "Seeded three passed workouts undone: the one line showed and no Skipped tags.",
+   "shot": "checklist/shots/A/067-three-still-open.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "A workout card shows its name, any pills, and a three line drag grip on the right.",
+   "status": "pass",
+   "note": "Grip is 29x44 px.",
+   "shot": "checklist/shots/A/044-board-done-day.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "Pill \"Resume 3/12\" shows on a workout with sets logged but not finished.",
+   "status": "pass",
+   "note": "Reads \"RESUME 3/14\" on the seeded state.",
+   "shot": "checklist/shots/A/042-board-resume-pill.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "Pill \"Done\" (themed word) plus a stamped seal appears on a finished workout.",
+   "status": "fail",
+   "note": "The pill reads COMPLETE, but no stamped seal shows: the svg.seal is in the card markup with display none. If the seal was retired, the list is wrong.",
+   "shot": "checklist/shots/A/044-board-done-day.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "Pill \"Skipped\" appears on a past day's unfinished workout (still doable any day this week).",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/066-skipped-pills.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "A gold up arrow appears on a card when a level up is ready, and tapping it opens the level up sheet without opening the workout.",
+   "status": "fail",
+   "note": "LIST WRONG: the level up badge is a bicep (flexing arm), not a gold up arrow. Tapping it (22x22 px, small) opens the level up sheet and does not open the workout.",
+   "shot": "checklist/shots/A/064-level-up-from-card.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "The next workout up gets a glow.",
+   "status": "eyes",
+   "note": "The upnext class moves to the next workout (Wednesday after Monday was done), but no glow could be seen in the screenshot; its computed shadow is only the inset highlight.",
+   "shot": "checklist/shots/A/044-board-done-day.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "A workout marked Optional shows the word Optional under its name. A rest day card shows the user's rest label instead.",
+   "status": "pass",
+   "note": "Optional (seeded DB.vOvr) and the rest label \"Stretch and walk\" (seeded DB.restLabel).",
+   "shot": "checklist/shots/A/065-optional-and-rest-label.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "Tapping a normal workout card opens the workout session screen.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/041-session-opened.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "Tapping a finished card asks \"View workout\" (reopens with sets ticked) or \"Do workout again\" (starts fresh).",
+   "status": "eyes",
+   "note": "Asks \"Full Body A / Finished today, 6 of 14 sets.\" View workout reopens with 6 ticked; Do workout again starts at 0. Side effects: Do workout again also opened the Level up sheet over the session, and backing out without logging left Monday no longer COMPLETE.",
+   "shot": "checklist/shots/A/047-do-again.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "Pressing and holding a workout card for about half a second (not on the grip) vibrates and opens that day's sheet.",
+   "status": "pass",
+   "note": "650 ms hold opened the day sheet with vibrate 14; the workout did not open.",
+   "shot": "checklist/shots/A/054-hold-card-day-sheet.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "Pressing and holding a card on the Saved shelf opens its own action menu (Edit, Duplicate, Send, Delete and so on).",
+   "status": "pass",
+   "note": "Holding Power Walk on the Saved shelf opened Edit, Duplicate, Send, Delete.",
+   "shot": "checklist/shots/A/072-saved-card-hold-menu.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "Pressing and holding the three line grip for about 0.4 seconds picks the card up (vibrates). Dragging then moves it between days or into Saved (Saved only while that sheet is open). Releasing without moving does nothing.",
+   "status": "pass",
+   "note": "Grip hold 0.4 s vibrates (12) and picks up; release without moving changes nothing; Wed to Tue moved it; a Saved card dragged out of the open Saved sheet landed on Tuesday. Dragging a board card INTO Saved was not tried.",
+   "shot": "checklist/shots/A/056-after-drag.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "While dragging, the target day lights up. A day that already has the maximum workouts refuses the drop with a message, and the card goes back. A placeholder slot shows where it will land and slides.",
+   "status": "fail",
+   "note": "Target day lights and the dashed slot slides (pass part). But over a full day (Friday seeded to three) the day showed dropfull and on release the card dropped onto Thursday, a rest day, with no message, instead of being refused and going back.",
+   "shot": "checklist/shots/A/058-day-full-refused.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "Dragging a card into a day above or below another sets its order within the day.",
+   "status": "pass",
+   "note": "Dropping above the first card reordered the day.",
+   "shot": "checklist/shots/A/056-after-drag.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "Dragging the \"Last week\" card moves it to another day for this week only. It cannot go to Saved.",
+   "status": "pass",
+   "note": "Dragged the Last week card from Saturday to Thursday: only DB.carry changed, days untouched. Saved cannot be open during a board drag, so the Saved half was not tried.",
+   "shot": "checklist/shots/A/075-last-week-card.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "A \"Pump Day, OPEN\" card appears at the top of the board while a Pump Day session is in progress, with a Resume pill and tap to continue.",
+   "status": "pass",
+   "note": "Seeded an open Pump Day session: OPEN card at the top with RESUME 1/34; tapping it opened Pump Day.",
+   "shot": "checklist/shots/A/068-pump-day-open-card.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "A \"Last week\" card (pill \"Last week\") appears on a day when \"do it today\" was chosen on the new week question. Tapping it asks Start it or Let it go. Let it go shows an Undo toast. A finished copy shows Done.",
+   "status": "pass",
+   "note": "Do it today put a LAST WEEK card on Saturday; tapping asked Start it / Let it go; Let it go showed \"Full Body C let go. Undo\" and Undo put it back; finished it shows COMPLETE (the themed Done).",
+   "shot": "checklist/shots/A/078-last-week-card-done.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "A \"This week only\" card (pill) shows a workout added just for one date from the calendar. Tapping it opens it, or, on next week's board, shows a note that it is planned for next week.",
+   "status": "pass",
+   "note": "A one off on today showed THIS WEEK ONLY and opened the workout. On next week's board (two week program) a tap said \"This one is planned for next week.\" The pill still reads \"This week only\" there.",
+   "shot": "checklist/shots/A/103-next-week-only-note.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "A \"Bonus\" card (pill) appears on a day when a workout was finished that the plan did not carry. Tapping it opens that session in Workouts finished. Holding it offers Open the session and Save this workout.",
+   "status": "pass",
+   "note": "Seeded a session on Saturday: BONUS card; tap opened it in Workouts finished; hold offered Open the session and, for a workout kept nowhere, Save this workout.",
+   "shot": "checklist/shots/A/071-bonus-hold-menu.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "On a two week program the other week's board is a plan only. Check what tapping a card does there (progress and Skipped states are not shown).",
+   "status": "eyes",
+   "note": "On Week 2, next week, no progress or Skipped shows, and tapping a card opens that workout's session straight away, the same as this week.",
+   "shot": "checklist/shots/A/083-two-week-other-card-tap.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "Swiping the board sideways (right for earlier, left to come forward) moves between this week and up to two years of past weeks, with the board sliding off and the next one sliding in. Swiping is ignored mid card drag. A hold is cancelled by a swipe, and a swipe does not also tap a card.",
+   "status": "pass",
+   "note": "Swipe right went to Last week, then 2 weeks ago; swipe left came forward; boards slide. A swipe that started on a card opened nothing. Swipe during a card drag and a hold cancelled by a swipe were not separately tried. Code caps history at 104 weeks.",
+   "shot": "checklist/shots/A/060-past-week.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "Small dots beside the label show position (five at most) and tapping a dot jumps to that week.",
+   "status": "fail",
+   "note": "Five dots show position and tapping a dot can jump (tapping the 2 weeks ago dot worked). But each dot is 7x7 px (this week 9x9), far under the ~40 px tap rule, and the This week dot covers the centre of the Last week dot, so a tap on Last week landed on This week.",
+   "shot": "checklist/shots/A/059-board-with-history-dots.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "A past week board shows its dates, finished sessions with sets, time and records, \"Missed\" for planned days not done, and REST for empty days. It cannot be edited. Tapping a finished day opens that session in Workouts finished.",
+   "status": "pass",
+   "note": "Dates, finished sessions with \"6 sets · 42 min\", MISSED for Friday, REST for empty days, no grips; tapping a finished day opened it in Workouts finished. Records were not seeded.",
+   "shot": "checklist/shots/A/063-past-session-in-history.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "A summary line under the label on a past week reads like \"Dec 6 to Dec 12, 3 of 4 done, 38 sets, 2 records\".",
+   "status": "pass",
+   "note": "Reads \"Dec 6 to Dec 12 · 2 of 3 done · 12 sets\" (records left out when there are none).",
+   "shot": "checklist/shots/A/060-past-week.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "A \"Back to this week\" button appears while looking at a past week. The flip button is hidden then.",
+   "status": "pass",
+   "note": "Back to this week shows on past weeks and returns. Flip hiding was only seen on a one week program.",
+   "shot": "checklist/shots/A/060-past-week.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "Moving a card or drop on the wrong week should not be possible.",
+   "status": "pass",
+   "note": "Past weeks carry no grips and no plus; nothing could be dragged or dropped there.",
+   "shot": "checklist/shots/A/060-past-week.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "Weeks from before the plan was remembered show finished sessions and no Missed tags.",
+   "status": "pass",
+   "note": "Two and three weeks back (no kept plan) show sessions only, no Missed and no REST labels.",
+   "shot": "checklist/shots/A/061-two-weeks-back.jpg"
+  },
+  {
+   "screen": "Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)",
+   "line": "The week reset and the end of week question appear automatically (popup, covered by others).",
+   "status": "eyes",
+   "note": "The new week question appeared by itself (seeded week marker). The week reset and the end of week question were not produced.",
+   "shot": "checklist/shots/A/074-new-week-question.jpg"
+  },
+  {
+   "screen": "Month calendar (monthBox, cmMonth)",
+   "line": "A header shows the month name and year with previous and next arrows. Arrows disable at the earliest month with history and twelve months ahead.",
+   "status": "pass",
+   "note": "Earliest month with history (November 2026) disables the back arrow; December 2027 disables the next arrow.",
+   "shot": "checklist/shots/A/085-month-limit-ahead.jpg"
+  },
+  {
+   "screen": "Month calendar (monthBox, cmMonth)",
+   "line": "Swiping sideways on the grid changes month.",
+   "status": "pass",
+   "note": "Swipe left went to January 2027, swipe right back. Each swipe logged a console error (see errors).",
+   "shot": "checklist/shots/A/084-month-view.jpg"
+  },
+  {
+   "screen": "Month calendar (monthBox, cmMonth)",
+   "line": "Weekday letters S M T W T F S head the grid, and each date is a tappable square.",
+   "status": "pass",
+   "note": "Squares measure 47x52 px.",
+   "shot": "checklist/shots/A/084-month-view.jpg"
+  },
+  {
+   "screen": "Month calendar (monthBox, cmMonth)",
+   "line": "Finished days show a tick and a short workout name. Planned days show a short name, with a plus when more than one.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/084-month-view.jpg"
+  },
+  {
+   "screen": "Month calendar (monthBox, cmMonth)",
+   "line": "Today is ringed and the chosen date is highlighted.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/084-month-view.jpg"
+  },
+  {
+   "screen": "Month calendar (monthBox, cmMonth)",
+   "line": "Tapping a date selects it and shows its panel below with the full date, and \"Today\" if so.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/086-month-past-done.jpg"
+  },
+  {
+   "screen": "Month calendar (monthBox, cmMonth)",
+   "line": "A past date lists finished sessions (name, sets, time, records, Done pill). Tapping one opens it in Workouts finished.",
+   "status": "pass",
+   "note": "Records were not seeded.",
+   "shot": "checklist/shots/A/086-month-past-done.jpg"
+  },
+  {
+   "screen": "Month calendar (monthBox, cmMonth)",
+   "line": "A past date from a kept plan shows \"Missed\" for undone planned workouts.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/087-month-missed.jpg"
+  },
+  {
+   "screen": "Month calendar (monthBox, cmMonth)",
+   "line": "A past date with nothing shows \"Nothing that day.\" A future date with nothing shows \"Nothing planned.\"",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/088-month-planned.jpg"
+  },
+  {
+   "screen": "Month calendar (monthBox, cmMonth)",
+   "line": "A planned workout row shows \"About N min\" and, if only for that day, \"this day only\". Past days this week say \"Not done yet. Do it any day this week.\"",
+   "status": "pass",
+   "note": "The line reads \"Not done yet. Do it any day this week\" with no final period.",
+   "shot": "checklist/shots/A/089-month-not-done-yet.jpg"
+  },
+  {
+   "screen": "Month calendar (monthBox, cmMonth)",
+   "line": "Start (or Resume) button on a today or earlier planned workout opens it.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/089-month-not-done-yet.jpg"
+  },
+  {
+   "screen": "Month calendar (monthBox, cmMonth)",
+   "line": "Change button (or tapping the row) on a today or later workout opens a menu: Move to another day, Set its days, Take it off.",
+   "status": "pass",
+   "note": "Both the Change button and the row open it.",
+   "shot": "checklist/shots/A/090-month-change-menu.jpg"
+  },
+  {
+   "screen": "Month calendar (monthBox, cmMonth)",
+   "line": "Add a workout button on today and later dates opens a picker of existing workouts plus Make a new one, and shows a message if that day is full.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/092-month-day-full.jpg"
+  },
+  {
+   "screen": "Month calendar (monthBox, cmMonth)",
+   "line": "Move mode shows \"Moving X, tap the day it should be on.\" with a Cancel button. Past dates are disabled. Moving to the same day cancels. Messages appear if it is already on that day, that day is full, or it was already moved into that week once.",
+   "status": "pass",
+   "note": "Past dates disabled (18), same day cancels, \"already on that day\", \"That day already has 3 workouts\", and \"was already moved into that week once\" (after Just this one) all seen.",
+   "shot": "checklist/shots/A/093-month-move-mode.jpg"
+  },
+  {
+   "screen": "Month calendar (monthBox, cmMonth)",
+   "line": "Moving a repeating workout asks \"Just this one\" or \"Every Tuesday\" style choices. Take it off asks the same.",
+   "status": "pass",
+   "note": "",
+   "shot": "checklist/shots/A/097-month-take-off-ask.jpg"
+  },
+  {
+   "screen": "Month calendar (monthBox, cmMonth)",
+   "line": "Set its days opens a sheet with seven day toggles, \"Every week\" and \"Every other week\" toggle, a preview month and a summary sentence. Save is disabled until at least one day is picked. A day at its limit shows a message.",
+   "status": "pass",
+   "note": "Save dims (opacity .4, no taps) with no day; a full weekday says \"That day already has 3 workouts. Move one off first.\"",
+   "shot": "checklist/shots/A/098-set-its-days.jpg"
+  },
+  {
+   "screen": "Month calendar (monthBox, cmMonth)",
+   "line": "Every calendar change shows an Undo toast for about five seconds.",
+   "status": "pass",
+   "note": "Undo showed after move, take off, set its days and Every Monday, and went away after about 5 s (4.96 s). Undo restored the days.",
+   "shot": "checklist/shots/A/095-month-undo-toast.jpg"
+  },
+  {
+   "screen": "Month calendar (monthBox, cmMonth)",
+   "line": "Phone back leaves move mode first, then the month.",
+   "status": "pass",
+   "note": "history.back() left move mode first, then the month.",
+   "shot": ""
+  },
+  {
+   "screen": "Footer plates (foot)",
+   "line": "Two plates sit side by side: \"Saved workouts\" (themed \"Kept pieces\") and \"Workouts finished\" (themed \"Pieces finished\"). The first opens the Saved workouts sheet and the second opens Workouts finished.",
+   "status": "pass",
+   "note": "Saved workouts opens the Saved sheet and Workouts finished opens its sheet. The themed names (Kept pieces, Pieces finished) never show in this build (GENERIC copy).",
+   "shot": "checklist/shots/A/101-workouts-finished-from-footer.jpg"
+  },
+  {
+   "screen": "Footer plates (foot)",
+   "line": "Below them in faint text is the app name and version number.",
+   "status": "pass",
+   "note": "Reads \"FORGE v5.413\".",
+   "shot": "checklist/shots/A/106-footer-version.jpg"
+  }
+ ],
+ "extras": [
+  {
+   "screen": "Month calendar",
+   "what": "The Undo note (z-index above sheets) sits over the bottom row of an open action sheet for its 5 seconds: \"Take it off\" could not be tapped under it.",
+   "shot": "checklist/shots/A/097-month-take-off-ask.jpg"
+  },
+  {
+   "screen": "Month calendar",
+   "what": "The Undo note overlaps the Pyro grip hint, so the hint text \"to another day.\" runs under the note (overlapping text).",
+   "shot": "checklist/shots/A/095-month-undo-toast.jpg"
+  },
+  {
+   "screen": "Week board",
+   "what": "The Pyro grip hint card stays at the bottom over the footer plates and the Add a workout button on the board and the month view.",
+   "shot": "checklist/shots/A/084-month-view.jpg"
+  },
+  {
+   "screen": "Week board",
+   "what": "On next week's board a one off card wears a \"This week only\" pill, which reads wrong for a workout that is next week.",
+   "shot": "checklist/shots/A/103-next-week-only-note.jpg"
+  },
+  {
+   "screen": "Week board",
+   "what": "A card dropped over a full day landed on a rest day (Thursday shows REST DAY plus Full Body B).",
+   "shot": "checklist/shots/A/058-day-full-refused.jpg"
+  },
+  {
+   "screen": "Week board",
+   "what": "Do workout again opened the Level up sheet over the fresh session, and its rows look clipped on the left mid animation.",
+   "shot": "checklist/shots/A/047-do-again.jpg"
+  },
+  {
+   "screen": "Week board",
+   "what": "While dragging, the floating card lets text behind it show through.",
+   "shot": "checklist/shots/A/055-dragging-card.jpg"
+  },
+  {
+   "screen": "Week board",
+   "what": "On a past week, a press and hold on a finished card opens it in Workouts finished, the same as a tap.",
+   "shot": ""
+  },
+  {
+   "screen": "Setup wizard",
+   "what": "Saved workouts shows \"Hold the lines on one, then drag it to a day.\" even when it holds nothing but Pump Day.",
+   "shot": "checklist/shots/A/036-saved-sheet-empty.jpg"
+  },
+  {
+   "screen": "Setup wizard",
+   "what": "After Forge me a week from Saved, the popup button still says \"Show me the week\" though the week went into Saved.",
+   "shot": "checklist/shots/A/038-forged-into-saved.jpg"
+  },
+  {
+   "screen": "Home screen header",
+   "what": "In Calm (the default) and Off, the hearth glow keeps breathing because a later rule outranks the mo-calm / mo-off \"animation:none\" rule.",
+   "shot": "checklist/shots/A/080-home-motion-off.jpg"
+  },
+  {
+   "screen": "First run welcome",
+   "what": "Terms of use and Privacy policy links are under the 40 px tap rule (70x16 and 185x32).",
+   "shot": "checklist/shots/A/012-terms-page.jpg"
+  }
+ ],
+ "shots": [
+  {
+   "file": "checklist/shots/A/001-launch-250ms.jpg",
+   "screen": "Launch screen",
+   "shows": "launch film at about 250 ms",
+   "from": "",
+   "by": "app opened cold, 250 ms in"
+  },
+  {
+   "file": "checklist/shots/A/002-launch-900ms.jpg",
+   "screen": "Launch screen",
+   "shows": "launch film at about 900 ms",
+   "from": "001-launch-250ms.jpg",
+   "by": "app opened cold, 900 ms in"
+  },
+  {
+   "file": "checklist/shots/A/003-launch-1700ms.jpg",
+   "screen": "Launch screen",
+   "shows": "launch film at about 1700 ms",
+   "from": "002-launch-900ms.jpg",
+   "by": "app opened cold, 1700 ms in"
+  },
+  {
+   "file": "checklist/shots/A/004-launch-2500ms.jpg",
+   "screen": "Launch screen",
+   "shows": "launch film at about 2500 ms",
+   "from": "003-launch-1700ms.jpg",
+   "by": "app opened cold, 2500 ms in"
+  },
+  {
+   "file": "checklist/shots/A/005-launch-3300ms.jpg",
+   "screen": "Launch screen",
+   "shows": "launch film at about 3300 ms",
+   "from": "004-launch-2500ms.jpg",
+   "by": "app opened cold, 3300 ms in"
+  },
+  {
+   "file": "checklist/shots/A/006-launch-4100ms.jpg",
+   "screen": "Launch screen",
+   "shows": "launch film at about 4100 ms",
+   "from": "005-launch-3300ms.jpg",
+   "by": "app opened cold, 4100 ms in"
+  },
+  {
+   "file": "checklist/shots/A/007-launch-fading.jpg",
+   "screen": "Launch screen",
+   "shows": "launch fading out",
+   "from": "006-launch-4100ms.jpg",
+   "by": "film ends by itself"
+  },
+  {
+   "file": "checklist/shots/A/008-welcome-questions.jpg",
+   "screen": "First run welcome",
+   "shows": "first run welcome, two safety questions unanswered",
+   "from": "007-launch-fading.jpg",
+   "by": "launch hands over on a first run"
+  },
+  {
+   "file": "checklist/shots/A/009-launch-motion-off.jpg",
+   "screen": "Launch screen",
+   "shows": "launch with Motion Off at 0.4 s: the last frame drawn at once",
+   "from": "",
+   "by": "Motion set to Off, app opened cold"
+  },
+  {
+   "file": "checklist/shots/A/010-welcome-q1-no.jpg",
+   "screen": "First run welcome",
+   "shows": "first safety question answered No (lit), Continue still disabled",
+   "from": "008-welcome-questions.jpg",
+   "by": "tap No on question one"
+  },
+  {
+   "file": "checklist/shots/A/011-welcome-both-answered.jpg",
+   "screen": "First run welcome",
+   "shows": "both safety questions answered No, Continue enabled reading Both answered",
+   "from": "010-welcome-q1-no.jpg",
+   "by": "tap No on question two"
+  },
+  {
+   "file": "checklist/shots/A/012-terms-page.jpg",
+   "screen": "First run welcome",
+   "shows": "terms of use page opened in a new tab",
+   "from": "011-welcome-both-answered.jpg",
+   "by": "tap terms of use"
+  },
+  {
+   "file": "checklist/shots/A/013-privacy-page.jpg",
+   "screen": "First run welcome",
+   "shows": "privacy policy page opened in a new tab",
+   "from": "011-welcome-both-answered.jpg",
+   "by": "tap privacy policy"
+  },
+  {
+   "file": "checklist/shots/A/014-welcome-start-question.jpg",
+   "screen": "First run welcome",
+   "shows": "start question with Pyro and three picture cards",
+   "from": "011-welcome-both-answered.jpg",
+   "by": "tap Continue with both No"
+  },
+  {
+   "file": "checklist/shots/A/015-welcome-back-to-safety.jpg",
+   "screen": "First run welcome",
+   "shows": "back from the start question: the safety questions with both answers still lit",
+   "from": "014-welcome-start-question.jpg",
+   "by": "browser back (same handler as phone back)"
+  },
+  {
+   "file": "checklist/shots/A/016-welcome-backup-question.jpg",
+   "screen": "First run welcome",
+   "shows": "Restore a backup? question that comes before the file picker",
+   "from": "014-welcome-start-question.jpg",
+   "by": "tap I have a backup"
+  },
+  {
+   "file": "checklist/shots/A/017-welcome-after-picker-cancel.jpg",
+   "screen": "First run welcome",
+   "shows": "welcome still standing after the file picker was dismissed",
+   "from": "016-welcome-backup-question.jpg",
+   "by": "Choose a file, then cancel the picker"
+  },
+  {
+   "file": "checklist/shots/A/018-empty-week.jpg",
+   "screen": "First run welcome",
+   "shows": "empty week board after I know what I am building",
+   "from": "014-welcome-start-question.jpg",
+   "by": "tap I know what I'm building"
+  },
+  {
+   "file": "checklist/shots/A/019-welcome-one-thing.jpg",
+   "screen": "First run welcome",
+   "shows": "One thing before you start screen after a Yes answer",
+   "from": "011-welcome-both-answered.jpg",
+   "by": "answer Yes on a question, tap Continue"
+  },
+  {
+   "file": "checklist/shots/A/020-welcome-one-thing-back.jpg",
+   "screen": "First run welcome",
+   "shows": "what back does on the One thing before you start screen",
+   "from": "019-welcome-one-thing.jpg",
+   "by": "browser back (same handler as phone back)"
+  },
+  {
+   "file": "checklist/shots/A/021-wizard-q1.jpg",
+   "screen": "Setup wizard",
+   "shows": "setup wizard question 1, training plan before",
+   "from": "014-welcome-start-question.jpg",
+   "by": "tap Build one for me"
+  },
+  {
+   "file": "checklist/shots/A/022-wizard-back-to-welcome.jpg",
+   "screen": "Setup wizard",
+   "shows": "back arrow on question 1 returns to the start question",
+   "from": "021-wizard-q1.jpg",
+   "by": "tap the back arrow"
+  },
+  {
+   "file": "checklist/shots/A/023-wizard-card-picked.jpg",
+   "screen": "Setup wizard",
+   "shows": "a tapped answer lights up for a moment before the next question",
+   "from": "021-wizard-q1.jpg",
+   "by": "tap Never"
+  },
+  {
+   "file": "checklist/shots/A/024-wizard-q2.jpg",
+   "screen": "Setup wizard",
+   "shows": "question 2, weights you normally use",
+   "from": "023-wizard-card-picked.jpg",
+   "by": "answer moves on"
+  },
+  {
+   "file": "checklist/shots/A/025-wizard-q3.jpg",
+   "screen": "Setup wizard",
+   "shows": "question 3, the last three months",
+   "from": "024-wizard-q2.jpg",
+   "by": "tap No, I don't track"
+  },
+  {
+   "file": "checklist/shots/A/026-wizard-q4-beginner.jpg",
+   "screen": "Setup wizard",
+   "shows": "question 4 for a beginner: only one, two or three days",
+   "from": "025-wizard-q3.jpg",
+   "by": "tap Not training right now"
+  },
+  {
+   "file": "checklist/shots/A/027-wizard-q6.jpg",
+   "screen": "Setup wizard",
+   "shows": "question 6, session length (question 5 skipped for a beginner)",
+   "from": "026-wizard-q4-beginner.jpg",
+   "by": "tap Three days"
+  },
+  {
+   "file": "checklist/shots/A/028-wizard-q7.jpg",
+   "screen": "Setup wizard",
+   "shows": "question 7, equipment (scrolled to show all five)",
+   "from": "027-wizard-q6.jpg",
+   "by": "tap 45 minutes"
+  },
+  {
+   "file": "checklist/shots/A/029-wizard-q8.jpg",
+   "screen": "Setup wizard",
+   "shows": "question 8, what is it for",
+   "from": "028-wizard-q7.jpg",
+   "by": "tap A gym"
+  },
+  {
+   "file": "checklist/shots/A/030-wizard-built-week.jpg",
+   "screen": "Setup wizard",
+   "shows": "board right after the week is built, before the popup",
+   "from": "029-wizard-q8.jpg",
+   "by": "tap Build muscle (double tapped)"
+  },
+  {
+   "file": "checklist/shots/A/031-week-forged-popup.jpg",
+   "screen": "Setup wizard",
+   "shows": "Your week is forged popup",
+   "from": "030-wizard-built-week.jpg",
+   "by": "about a second after the build"
+  },
+  {
+   "file": "checklist/shots/A/032-week-board-beginner.jpg",
+   "screen": "Setup wizard",
+   "shows": "the forged three day beginner week on the board",
+   "from": "031-week-forged-popup.jpg",
+   "by": "tap Show me the week"
+  },
+  {
+   "file": "checklist/shots/A/033-wizard-q4-veteran.jpg",
+   "screen": "Setup wizard",
+   "shows": "question 4 for a veteran: five choices",
+   "from": "025-wizard-q3.jpg",
+   "by": "answer More than 6 months, Yes for most, Twice a week or more"
+  },
+  {
+   "file": "checklist/shots/A/034-wizard-q5-two-weeks.jpg",
+   "screen": "Setup wizard",
+   "shows": "question 5, one week or two that alternate",
+   "from": "033-wizard-q4-veteran.jpg",
+   "by": "tap Three days"
+  },
+  {
+   "file": "checklist/shots/A/035-week-board-two-week.jpg",
+   "screen": "Setup wizard",
+   "shows": "two week program board, Week 1 with the flip button",
+   "from": "034-wizard-q5-two-weeks.jpg",
+   "by": "finish the wizard with Two weeks, Get strong"
+  },
+  {
+   "file": "checklist/shots/A/036-saved-sheet-empty.jpg",
+   "screen": "Setup wizard",
+   "shows": "Saved workouts sheet with nothing saved, showing the Forge me a week card",
+   "from": "032-week-board-beginner.jpg",
+   "by": "tap Saved workouts"
+  },
+  {
+   "file": "checklist/shots/A/037-saved-wizard-back.jpg",
+   "screen": "Setup wizard",
+   "shows": "back arrow on the first question of Forge me a week closes to the board",
+   "from": "036-saved-sheet-empty.jpg",
+   "by": "Forge me a week, then the back arrow"
+  },
+  {
+   "file": "checklist/shots/A/038-forged-into-saved.jpg",
+   "screen": "Setup wizard",
+   "shows": "Your week is forged popup after Forge me a week from Saved workouts",
+   "from": "036-saved-sheet-empty.jpg",
+   "by": "Forge me a week, answer every question"
+  },
+  {
+   "file": "checklist/shots/A/039-saved-plus-menu.jpg",
+   "screen": "Setup wizard",
+   "shows": "Add a workout menu from the Saved workouts plus: I will build it, Forge me a week, Forge me a workout, Bring one in",
+   "from": "038-forged-into-saved.jpg",
+   "by": "tap the plus in Saved workouts"
+  },
+  {
+   "file": "checklist/shots/A/040-saved-nearly-full.jpg",
+   "screen": "Setup wizard",
+   "shows": "Saved workouts is nearly full message (six saved, seeded)",
+   "from": "039-saved-plus-menu.jpg",
+   "by": "tap Forge me a week"
+  },
+  {
+   "file": "checklist/shots/A/041-session-opened.jpg",
+   "screen": "Week board",
+   "shows": "the workout session screen for Full Body A",
+   "from": "032-week-board-beginner.jpg",
+   "by": "tap the Full Body A card"
+  },
+  {
+   "file": "checklist/shots/A/042-board-resume-pill.jpg",
+   "screen": "Week board",
+   "shows": "board with a Resume pill on the workout that has sets logged",
+   "from": "041-session-opened.jpg",
+   "by": "log three sets, then back"
+  },
+  {
+   "file": "checklist/shots/A/043-finish-film.jpg",
+   "screen": "Week board",
+   "shows": "the finish screen after the last set",
+   "from": "042-board-resume-pill.jpg",
+   "by": "log every set, Finish workout"
+  },
+  {
+   "file": "checklist/shots/A/044-board-done-day.jpg",
+   "screen": "Week board",
+   "shows": "board with Monday finished: Done pill, seal, cool day, next workout glowing",
+   "from": "043-finish-film.jpg",
+   "by": "tap Done on the finish screen"
+  },
+  {
+   "file": "checklist/shots/A/045-done-card-question.jpg",
+   "screen": "Week board",
+   "shows": "tapping a finished card asks View workout or Do workout again",
+   "from": "044-board-done-day.jpg",
+   "by": "tap the finished Full Body A card"
+  },
+  {
+   "file": "checklist/shots/A/046-view-workout.jpg",
+   "screen": "Week board",
+   "shows": "View workout: the finished session reopened with its sets ticked",
+   "from": "045-done-card-question.jpg",
+   "by": "tap View workout"
+  },
+  {
+   "file": "checklist/shots/A/047-do-again.jpg",
+   "screen": "Week board",
+   "shows": "Do workout again: the workout opened fresh with nothing ticked",
+   "from": "045-done-card-question.jpg",
+   "by": "tap Do workout again"
+  },
+  {
+   "file": "checklist/shots/A/048-home-header.jpg",
+   "screen": "Home screen header",
+   "shows": "home screen header: mark, FORGE, tagline, gear, Week/Month switch",
+   "from": "032-week-board-beginner.jpg",
+   "by": "launch with a week"
+  },
+  {
+   "file": "checklist/shots/A/049-settings-from-gear.jpg",
+   "screen": "Home screen header",
+   "shows": "Settings sheet opened from the gear",
+   "from": "048-home-header.jpg",
+   "by": "tap the gear"
+  },
+  {
+   "file": "checklist/shots/A/050-month-view.jpg",
+   "screen": "Home screen header",
+   "shows": "Month view after tapping Month",
+   "from": "048-home-header.jpg",
+   "by": "tap Month"
+  },
+  {
+   "file": "checklist/shots/A/051-day-sheet.jpg",
+   "screen": "Week board",
+   "shows": "the day sheet for Wednesday after tapping its date column",
+   "from": "048-home-header.jpg",
+   "by": "tap WED 16 column"
+  },
+  {
+   "file": "checklist/shots/A/052-what-goes-on-it.jpg",
+   "screen": "Week board",
+   "shows": "What goes on it? chooser after tapping the plus on an empty day",
+   "from": "048-home-header.jpg",
+   "by": "tap the plus on Tuesday"
+  },
+  {
+   "file": "checklist/shots/A/053-rest-day.jpg",
+   "screen": "Week board",
+   "shows": "Thursday turned into a rest day after tapping REST",
+   "from": "048-home-header.jpg",
+   "by": "tap REST on Thursday"
+  },
+  {
+   "file": "checklist/shots/A/054-hold-card-day-sheet.jpg",
+   "screen": "Week board",
+   "shows": "holding a workout card opens its day sheet",
+   "from": "048-home-header.jpg",
+   "by": "press and hold Full Body B for about half a second"
+  },
+  {
+   "file": "checklist/shots/A/055-dragging-card.jpg",
+   "screen": "Week board",
+   "shows": "a workout card in the air over Tuesday: the day lights and a slot shows where it lands",
+   "from": "048-home-header.jpg",
+   "by": "hold the three line grip, then drag"
+  },
+  {
+   "file": "checklist/shots/A/056-after-drag.jpg",
+   "screen": "Week board",
+   "shows": "Full Body B now on Tuesday after the drag",
+   "from": "055-dragging-card.jpg",
+   "by": "let go over Tuesday"
+  },
+  {
+   "file": "checklist/shots/A/057-drag-over-full-day.jpg",
+   "screen": "Week board",
+   "shows": "dragging over a day that already holds three workouts",
+   "from": "056-after-drag.jpg",
+   "by": "drag Full Body B over Friday (seeded to three)"
+  },
+  {
+   "file": "checklist/shots/A/058-day-full-refused.jpg",
+   "screen": "Week board",
+   "shows": "what happens when the card is let go over a full day",
+   "from": "057-drag-over-full-day.jpg",
+   "by": "let go over Friday"
+  },
+  {
+   "file": "checklist/shots/A/059-board-with-history-dots.jpg",
+   "screen": "Week board",
+   "shows": "this week with position dots beside the label (history seeded)",
+   "from": "044-board-done-day.jpg",
+   "by": "launch with older sessions"
+  },
+  {
+   "file": "checklist/shots/A/060-past-week.jpg",
+   "screen": "Week board",
+   "shows": "last week on the board: Done sessions, Missed Friday, summary line, Back to this week",
+   "from": "059-board-with-history-dots.jpg",
+   "by": "swipe the board to the right"
+  },
+  {
+   "file": "checklist/shots/A/061-two-weeks-back.jpg",
+   "screen": "Week board",
+   "shows": "two weeks back: a week whose plan was not kept shows sessions only, no Missed",
+   "from": "060-past-week.jpg",
+   "by": "swipe right again"
+  },
+  {
+   "file": "checklist/shots/A/062-far-back-dots.jpg",
+   "screen": "Week board",
+   "shows": "several weeks back: the dots slide along",
+   "from": "061-two-weeks-back.jpg",
+   "by": "keep swiping right"
+  },
+  {
+   "file": "checklist/shots/A/063-past-session-in-history.jpg",
+   "screen": "Week board",
+   "shows": "tapping a finished day on a past week opens that session in Workouts finished",
+   "from": "060-past-week.jpg",
+   "by": "tap Full Body A on last week"
+  },
+  {
+   "file": "checklist/shots/A/064-level-up-from-card.jpg",
+   "screen": "Week board",
+   "shows": "the level up sheet opened from the badge on a workout card",
+   "from": "044-board-done-day.jpg",
+   "by": "tap the level up badge on Full Body C"
+  },
+  {
+   "file": "checklist/shots/A/065-optional-and-rest-label.jpg",
+   "screen": "Week board",
+   "shows": "Wednesday marked Optional and a rest day with its own label (both seeded)",
+   "from": "044-board-done-day.jpg",
+   "by": "seeded state"
+  },
+  {
+   "file": "checklist/shots/A/066-skipped-pills.jpg",
+   "screen": "Week board",
+   "shows": "Skipped pills on passed days still undone (placement times seeded to before the week)",
+   "from": "044-board-done-day.jpg",
+   "by": "seeded state"
+  },
+  {
+   "file": "checklist/shots/A/067-three-still-open.jpg",
+   "screen": "Week board",
+   "shows": "three passed workouts undone: one calm line and no Skipped tags (seeded)",
+   "from": "066-skipped-pills.jpg",
+   "by": "seeded state"
+  },
+  {
+   "file": "checklist/shots/A/068-pump-day-open-card.jpg",
+   "screen": "Week board",
+   "shows": "Pump Day, OPEN card at the top of the board with a Resume pill (open session seeded)",
+   "from": "044-board-done-day.jpg",
+   "by": "seeded state"
+  },
+  {
+   "file": "checklist/shots/A/069-bonus-card.jpg",
+   "screen": "Week board",
+   "shows": "Bonus card on Saturday for a workout finished on a day that did not carry it (seeded log)",
+   "from": "044-board-done-day.jpg",
+   "by": "seeded state"
+  },
+  {
+   "file": "checklist/shots/A/070-bonus-opens-history.jpg",
+   "screen": "Week board",
+   "shows": "tapping the Bonus card opens that session in Workouts finished",
+   "from": "069-bonus-card.jpg",
+   "by": "tap the Bonus card"
+  },
+  {
+   "file": "checklist/shots/A/071-bonus-hold-menu.jpg",
+   "screen": "Week board",
+   "shows": "holding a Bonus card of a workout not kept anywhere: Open the session and Save this workout",
+   "from": "069-bonus-card.jpg",
+   "by": "press and hold the Bonus card"
+  },
+  {
+   "file": "checklist/shots/A/072-saved-card-hold-menu.jpg",
+   "screen": "Week board",
+   "shows": "holding a card on the Saved shelf opens its action menu",
+   "from": "036-saved-sheet-empty.jpg",
+   "by": "open Saved workouts, press and hold Power Walk"
+  },
+  {
+   "file": "checklist/shots/A/073-saved-card-dragged-out.jpg",
+   "screen": "Week board",
+   "shows": "a Saved card dragged out of the sheet over the week board",
+   "from": "036-saved-sheet-empty.jpg",
+   "by": "hold the grip on a Saved card and drag up"
+  },
+  {
+   "file": "checklist/shots/A/074-new-week-question.jpg",
+   "screen": "Week board",
+   "shows": "the new week question about a workout missed last week",
+   "from": "060-past-week.jpg",
+   "by": "open the app in a new week (week marker seeded)"
+  },
+  {
+   "file": "checklist/shots/A/075-last-week-card.jpg",
+   "screen": "Week board",
+   "shows": "the Last week card on today after Do it today",
+   "from": "074-new-week-question.jpg",
+   "by": "tap Do it today"
+  },
+  {
+   "file": "checklist/shots/A/076-last-week-card-question.jpg",
+   "screen": "Week board",
+   "shows": "tapping the Last week card asks Start it or Let it go",
+   "from": "075-last-week-card.jpg",
+   "by": "tap the Last week card"
+  },
+  {
+   "file": "checklist/shots/A/077-let-it-go-undo.jpg",
+   "screen": "Week board",
+   "shows": "Let it go removes the card and shows an Undo note",
+   "from": "076-last-week-card-question.jpg",
+   "by": "tap Let it go"
+  },
+  {
+   "file": "checklist/shots/A/078-last-week-card-done.jpg",
+   "screen": "Week board",
+   "shows": "the Last week card after its workout was finished",
+   "from": "075-last-week-card.jpg",
+   "by": "Start it, log, Finish"
+  },
+  {
+   "file": "checklist/shots/A/079-home-motion-full.jpg",
+   "screen": "Home screen header",
+   "shows": "home screen with Motion set to Full: embers and wind in the background",
+   "from": "048-home-header.jpg",
+   "by": "Motion Full (set in storage)"
+  },
+  {
+   "file": "checklist/shots/A/080-home-motion-off.jpg",
+   "screen": "Home screen header",
+   "shows": "home screen with Motion Off",
+   "from": "048-home-header.jpg",
+   "by": "Motion Off (set in storage)"
+  },
+  {
+   "file": "checklist/shots/A/081-store-note-memory.jpg",
+   "screen": "Home screen header",
+   "shows": "the Session only note under the header when the browser will not let the app save (storage blocked)",
+   "from": "048-home-header.jpg",
+   "by": "storage blocked in the browser"
+  },
+  {
+   "file": "checklist/shots/A/082-two-week-other-board.jpg",
+   "screen": "Week board",
+   "shows": "Week 2, next week: the other board in its cooler look",
+   "from": "035-week-board-two-week.jpg",
+   "by": "tap Flip to week 2"
+  },
+  {
+   "file": "checklist/shots/A/083-two-week-other-card-tap.jpg",
+   "screen": "Week board",
+   "shows": "what tapping a card on next week's board does",
+   "from": "082-two-week-other-board.jpg",
+   "by": "tap Full Body B on Week 2"
+  },
+  {
+   "file": "checklist/shots/A/084-month-view.jpg",
+   "screen": "Month calendar",
+   "shows": "Month view on December 2026: ticks on finished days, short names on planned ones, a plus on a day with two, today ringed and selected",
+   "from": "048-home-header.jpg",
+   "by": "tap Month (extra workouts seeded on Dec 24 and Dec 26)"
+  },
+  {
+   "file": "checklist/shots/A/085-month-limit-ahead.jpg",
+   "screen": "Month calendar",
+   "shows": "twelve months ahead: the next arrow is disabled",
+   "from": "084-month-view.jpg",
+   "by": "tap the next arrow until it stops"
+  },
+  {
+   "file": "checklist/shots/A/086-month-past-done.jpg",
+   "screen": "Month calendar",
+   "shows": "Monday Dec 7 selected: the finished session with sets, time and a Done pill",
+   "from": "084-month-view.jpg",
+   "by": "tap Dec 7"
+  },
+  {
+   "file": "checklist/shots/A/087-month-missed.jpg",
+   "screen": "Month calendar",
+   "shows": "Friday Dec 11 from last week: Missed",
+   "from": "086-month-past-done.jpg",
+   "by": "tap Dec 11"
+  },
+  {
+   "file": "checklist/shots/A/088-month-planned.jpg",
+   "screen": "Month calendar",
+   "shows": "Monday Dec 21 planned: About N min with a Change button and Add a workout",
+   "from": "084-month-view.jpg",
+   "by": "tap Dec 21"
+  },
+  {
+   "file": "checklist/shots/A/089-month-not-done-yet.jpg",
+   "screen": "Month calendar",
+   "shows": "Wednesday Dec 16 this week, not done: Not done yet line and a Start button",
+   "from": "084-month-view.jpg",
+   "by": "tap Dec 16"
+  },
+  {
+   "file": "checklist/shots/A/090-month-change-menu.jpg",
+   "screen": "Month calendar",
+   "shows": "Change on a planned workout: Move to another day, Set its days, Take it off",
+   "from": "088-month-planned.jpg",
+   "by": "tap Change"
+  },
+  {
+   "file": "checklist/shots/A/091-month-add-picker.jpg",
+   "screen": "Month calendar",
+   "shows": "Add a workout on Dec 22: a list of existing workouts plus Make a new one",
+   "from": "088-month-planned.jpg",
+   "by": "tap Add a workout"
+  },
+  {
+   "file": "checklist/shots/A/092-month-day-full.jpg",
+   "screen": "Month calendar",
+   "shows": "Add a workout on a day already holding three",
+   "from": "088-month-planned.jpg",
+   "by": "tap Add a workout on Dec 26"
+  },
+  {
+   "file": "checklist/shots/A/093-month-move-mode.jpg",
+   "screen": "Month calendar",
+   "shows": "move mode: Moving Full Body A, tap the day it should be on, with Cancel; past dates greyed",
+   "from": "090-month-change-menu.jpg",
+   "by": "tap Move to another day"
+  },
+  {
+   "file": "checklist/shots/A/094-month-move-ask.jpg",
+   "screen": "Month calendar",
+   "shows": "moving a weekly workout asks Just this one or Every Monday",
+   "from": "093-month-move-mode.jpg",
+   "by": "tap Dec 22"
+  },
+  {
+   "file": "checklist/shots/A/095-month-undo-toast.jpg",
+   "screen": "Month calendar",
+   "shows": "after Just this one: Full Body A on Dec 22 and the Undo note at the bottom",
+   "from": "094-month-move-ask.jpg",
+   "by": "tap Just this one"
+  },
+  {
+   "file": "checklist/shots/A/096-this-week-only-card.jpg",
+   "screen": "Week board",
+   "shows": "a workout put on today only shows a This week only card on Saturday (one off seeded the way a calendar move stores it)",
+   "from": "044-board-done-day.jpg",
+   "by": "seeded one-off on today"
+  },
+  {
+   "file": "checklist/shots/A/097-month-take-off-ask.jpg",
+   "screen": "Month calendar",
+   "shows": "Take it off asks Just this one or Every Wednesday",
+   "from": "090-month-change-menu.jpg",
+   "by": "Change, Take it off on Dec 23"
+  },
+  {
+   "file": "checklist/shots/A/098-set-its-days.jpg",
+   "screen": "Month calendar",
+   "shows": "Set its days: seven day toggles, Every week or Every other week, a preview month and a summary",
+   "from": "090-month-change-menu.jpg",
+   "by": "Change, Set its days"
+  },
+  {
+   "file": "checklist/shots/A/099-set-its-days-none.jpg",
+   "screen": "Month calendar",
+   "shows": "Set its days with no day picked: Pick at least one day, Save dimmed",
+   "from": "098-set-its-days.jpg",
+   "by": "untick Monday"
+  },
+  {
+   "file": "checklist/shots/A/100-set-its-days-every-other.jpg",
+   "screen": "Month calendar",
+   "shows": "Set its days, Monday and Saturday, every other week, with the summary line",
+   "from": "099-set-its-days-none.jpg",
+   "by": "tick Monday and Saturday, Every other week"
+  },
+  {
+   "file": "checklist/shots/A/101-workouts-finished-from-footer.jpg",
+   "screen": "Footer plates",
+   "shows": "Workouts finished opened from the right footer plate",
+   "from": "048-home-header.jpg",
+   "by": "tap Workouts finished"
+  },
+  {
+   "file": "checklist/shots/A/102-month-moved-once.jpg",
+   "screen": "Month calendar",
+   "shows": "the Move question that comes before the \"already moved into that week once\" message (shown after Just this one)",
+   "from": "094-month-move-ask.jpg",
+   "by": "Change on Dec 28, Move, tap Dec 23"
+  },
+  {
+   "file": "checklist/shots/A/103-next-week-only-note.jpg",
+   "screen": "Week board",
+   "shows": "tapping a This week only card on next week's board",
+   "from": "082-two-week-other-board.jpg",
+   "by": "move Mon Dec 21 to Tue Dec 22 just this one, flip to week 2, tap the card"
+  },
+  {
+   "file": "checklist/shots/A/104-set-its-days-full-day.jpg",
+   "screen": "Month calendar",
+   "shows": "Set its days: picking a weekday that already holds three workouts",
+   "from": "099-set-its-days-none.jpg",
+   "by": "tick Thursday (Thursday seeded with three)"
+  },
+  {
+   "file": "checklist/shots/A/105-saved-from-footer.jpg",
+   "screen": "Footer plates",
+   "shows": "Saved workouts opened from the left footer plate",
+   "from": "048-home-header.jpg",
+   "by": "tap Saved workouts"
+  },
+  {
+   "file": "checklist/shots/A/106-footer-version.jpg",
+   "screen": "Footer plates",
+   "shows": "bottom of the home screen: the two plates and the faint FORGE v5.413",
+   "from": "048-home-header.jpg",
+   "by": "scroll to the bottom"
+  }
+ ],
+ "errors": [
+  "[welcome] console.error: The AudioContext encountered an error from the audio device or the WebAudio renderer. (headless Chrome has no audio device; probably environmental, seen once)",
+  "[month] console.error (twice, once per month swipe): Ignored attempt to cancel a touchend event with cancelable=false, for example because scrolling is in progress and cannot be interrupted. (the month swipe calls preventDefault on touchend; seen with CDP touch input)"
+ ]
+}

@@ -1,0 +1,2346 @@
+{
+ "slice": "E",
+ "build": "v5.413",
+ "lines": [
+  {
+   "screen": "Workout finished film (exportOvl)",
+   "line": "The film shows a bronze crest with the workout name across the top, dips into a quench tub, steams, and settles. Tapping the crest skips the film to its end.",
+   "status": "pass",
+   "note": "",
+   "shot": "011-film-crest-hot.jpg"
+  },
+  {
+   "screen": "Workout finished film (exportOvl)",
+   "line": "With Animation Off or phone reduce motion on, the film is skipped and the crest appears finished at once.",
+   "status": "eyes",
+   "note": "Animation Off skips the film, but first a 2.4 s glowing anvil quench plays (with the quench sound), then the crest shows finished (034, 035). Reduced motion shows the crest finished at once with no sound (036, 037). The how-to line expects the seal, but this bullet says \"at once\".",
+   "shot": "034-film-animation-off-seal.jpg"
+  },
+  {
+   "screen": "Workout finished film (exportOvl)",
+   "line": "A quench sound plays during the dunk (respects volume and mute).",
+   "status": "phone",
+   "note": "A spy saw sfxQuench called about 1.4 s after Finish, during the dunk. Hearing it, and checking volume and mute, needs the phone.",
+   "shot": "012-film-plunge.jpg"
+  },
+  {
+   "screen": "Workout finished film (exportOvl)",
+   "line": "\"Session logged\" heading shows above the card.",
+   "status": "fail",
+   "note": "LIST WRONG: on the Forge look the whole card under the crest is display:none (#exportOvl.fin-q hides .fin-plate and .fin-note), also with Animation Off and reduced motion. \"Session logged\" is in the DOM but never seen. Only the crest, the pills, Pyro and Done show.",
+   "shot": "015-film-end-pills.jpg"
+  },
+  {
+   "screen": "Workout finished film (exportOvl)",
+   "line": "Workout name shows large, with \"Optional:\" removed.",
+   "status": "fail",
+   "note": "LIST WRONG: on the Forge look the whole card under the crest is display:none (#exportOvl.fin-q hides .fin-plate and .fin-note), also with Animation Off and reduced motion. The name only shows on the crest ribbon (FULL BODY A).",
+   "shot": "015-film-end-pills.jpg"
+  },
+  {
+   "screen": "Workout finished film (exportOvl)",
+   "line": "Date line shows the date and, if known, the session length (for example \"47 min\" or \"1 h 5 min\").",
+   "status": "fail",
+   "note": "LIST WRONG: on the Forge look the whole card under the crest is display:none (#exportOvl.fin-q hides .fin-plate and .fin-note), also with Animation Off and reduced motion. The date line is in the DOM (\"Sat Dec 19 · 1 min\") but hidden.",
+   "shot": "015-film-end-pills.jpg"
+  },
+  {
+   "screen": "Workout finished film (exportOvl)",
+   "line": "Big number shows sets done. Label reads \"set\" for one, \"sets\" otherwise, or \"of N sets\" when the plan had more.",
+   "status": "fail",
+   "note": "LIST WRONG: on the Forge look the whole card under the crest is display:none (#exportOvl.fin-q hides .fin-plate and .fin-note), also with Animation Off and reduced motion. The sets text is in the DOM (\"10 of 10 sets\") but hidden.",
+   "shot": "015-film-end-pills.jpg"
+  },
+  {
+   "screen": "Workout finished film (exportOvl)",
+   "line": "A records row shows only if you broke records: number plus \"new record\" or \"new records\", up to three exercise names, and an arrow. Tapping it unfolds a list below.",
+   "status": "fail",
+   "note": "LIST WRONG: on the Forge look the whole card under the crest is display:none (#exportOvl.fin-q hides .fin-plate and .fin-note), also with Animation Off and reduced motion. The records row (\"10 new records / Machine Leg Press · Machine Seated Row · Lat Pulldown\") is in the DOM but hidden, so nobody can tap it.",
+   "shot": "015-film-end-pills.jpg"
+  },
+  {
+   "screen": "Workout finished film (exportOvl)",
+   "line": "The unfolded records list shows each exercise, the new best, and \"was\" the old best (formatted as weight x reps, seconds, minutes or reps). Tapping the row again folds it away.",
+   "status": "fail",
+   "note": "LIST WRONG: on the Forge look the whole card under the crest is display:none (#exportOvl.fin-q hides .fin-plate and .fin-note), also with Animation Off and reduced motion. There is no way to unfold the list. The records pill opens the Records list sheet instead.",
+   "shot": "015-film-end-pills.jpg"
+  },
+  {
+   "screen": "Workout finished film (exportOvl)",
+   "line": "Records pill on the crest (trophy and \"N records\" or \"1 record\") fades in after the film. Tapping it opens the Records list sheet. Hidden if no records.",
+   "status": "eyes",
+   "note": "The pill fades in after the film, opens the Records list, and is hidden when there are no records (045). The count is per SET, not per lift: three lifts beaten gave \"10 records\", and Pyro said \"10 new records\".",
+   "shot": "015-film-end-pills.jpg"
+  },
+  {
+   "screen": "Workout finished film (exportOvl)",
+   "line": "Level up pill on the crest (flexing arm and \"N level ups\" or \"1 level up\") fades in after the film. Tapping it opens the Level up sheet. When every one is answered it changes to a \"Level ups done\" look. Hidden if nothing to raise.",
+   "status": "pass",
+   "note": "\"3 level ups\" and \"1 level up\" seen. It changes to \"Level ups done\" (green outline) and after that takes no taps (pointer-events none).",
+   "shot": "027-film-level-ups-done.jpg"
+  },
+  {
+   "screen": "Workout finished film (exportOvl)",
+   "line": "A \"Level up x N\" row on the card, with the line \"Tap to raise now, or later from the board\". Tapping opens the Level up sheet. Hidden if nothing to raise or all answered.",
+   "status": "fail",
+   "note": "LIST WRONG: on the Forge look the whole card under the crest is display:none (#exportOvl.fin-q hides .fin-plate and .fin-note), also with Animation Off and reduced motion. The \"Level up x N\" row is not visible, so the pill is the only way in.",
+   "shot": "015-film-end-pills.jpg"
+  },
+  {
+   "screen": "Workout finished film (exportOvl)",
+   "line": "\"You did not get to\" box lists up to three lifts skipped, then \"and N more\". Not tappable. Hidden if none skipped.",
+   "status": "fail",
+   "note": "LIST WRONG: on the Forge look the whole card under the crest is display:none (#exportOvl.fin-q hides .fin-plate and .fin-note), also with Animation Off and reduced motion. #finMiss reads \"You did not get to / Lat Pulldown, Cable Seated Row, Leg Extension and 2 more\" in the DOM, but nothing shows on screen.",
+   "shot": "045-film-plain.jpg"
+  },
+  {
+   "screen": "Workout finished film (exportOvl)",
+   "line": "Pyro (the mascot) speaks a line after the film ends: \"[Name] is done.\", \"One new record.\" or \"N new records.\", \"One lift is ready to go up. Tap the pill to raise it.\" or \"Every set counted. Good work.\" if nothing else.",
+   "status": "pass",
+   "note": "Seen: \"Full Body A is done. 10 new records. 3 lifts are ready to go up. Tap the pill to raise them.\", the singular line (040) and \"Every set counted. Good work.\" (045). That last line also played when 6 of 7 sets were skipped. Once every level up is answered, Pyro still says to tap the pill (043).",
+   "shot": "016-film-pyro-line.jpg"
+  },
+  {
+   "screen": "Workout finished film (exportOvl)",
+   "line": "The Done button closes the sheet, then may raise the \"whole week complete\" question (if every workout this week is done) and the Pump Day earned question.",
+   "status": "pass",
+   "note": "Done closed the film, then asked \"The whole week, complete\" (029). When the week was not complete, \"You earned a Pump Day\" came instead (222). When both were due, the Pump Day question waited behind the week question (221).",
+   "shot": "029-after-done-q29.jpg"
+  },
+  {
+   "screen": "Workout finished film (exportOvl)",
+   "line": "A note line under the card exists but is never shown (may be retired).",
+   "status": "unreachable",
+   "note": "(may be retired) Confirmed: #sumNote is in the markup but never shows in any run.",
+   "shot": ""
+  },
+  {
+   "screen": "Workout finished film (exportOvl)",
+   "line": "A reopened workout finished again without new sets just leaves without showing this film.",
+   "status": "pass",
+   "note": "View workout, then Finish with no new sets: it went back to the week with no film and no new log.",
+   "shot": "047-reopened-finish-no-film.jpg"
+  },
+  {
+   "screen": "Workout finished film (exportOvl)",
+   "line": "Level up used to open by itself here; that auto open is no longer used (may be retired).",
+   "status": "unreachable",
+   "note": "(may be retired) Confirmed: the level up never opened by itself after any finish, and nothing calls lvlAutoOpen.",
+   "shot": ""
+  },
+  {
+   "screen": "Records list (finRecOvl)",
+   "line": "Slides up from the bottom with a trophy, then \"N records\" or \"1 record\".",
+   "status": "pass",
+   "note": "Slides up with a trophy and \"10 records\"; \"1 record\" also seen (041).",
+   "shot": "017-records-sheet.jpg"
+  },
+  {
+   "screen": "Records list (finRecOvl)",
+   "line": "Each row shows exercise name, the new best, and \"was\" the old best.",
+   "status": "pass",
+   "note": "For example \"Machine Leg Press / 70 lb × 5 / was 70 lb × 4\".",
+   "shot": "017-records-sheet.jpg"
+  },
+  {
+   "screen": "Records list (finRecOvl)",
+   "line": "The X in the corner closes it.",
+   "status": "pass",
+   "note": "",
+   "shot": ""
+  },
+  {
+   "screen": "Records list (finRecOvl)",
+   "line": "Tapping the dark area outside closes it.",
+   "status": "pass",
+   "note": "",
+   "shot": "018-records-closed.jpg"
+  },
+  {
+   "screen": "Level up sheet (lvlOvl)",
+   "line": "Two swords slide in, clash with sparks, and a banner reads \"Level up\" with the workout name and \"N lifts\" or \"1 lift\". Sound effects play (clank per row).",
+   "status": "pass",
+   "note": "Banner reads \"LEVEL UP / FULL BODY A · 3 LIFTS\". A spy saw luRack called once per row. Hearing the clank needs the phone.",
+   "shot": "020-levelup-swords.jpg"
+  },
+  {
+   "screen": "Level up sheet (lvlOvl)",
+   "line": "Animation Off or reduced motion shows all rows at once with no clank.",
+   "status": "pass",
+   "note": "Rows land at once and luRack is never called.",
+   "shot": "038-levelup-animation-off.jpg"
+  },
+  {
+   "screen": "Level up sheet (lvlOvl)",
+   "line": "Tapping anywhere on the sheet while rows are landing skips to the finished state.",
+   "status": "pass",
+   "note": "",
+   "shot": "030-levelup-skipped.jpg"
+  },
+  {
+   "screen": "Level up sheet (lvlOvl)",
+   "line": "Pyro mascot reacts: jolt, hop on each row landing, cheer on Level up, nod on Not yet, party on Level up all.",
+   "status": "pass",
+   "note": "Checked from the pyroAct calls (jolt, a hop per row, cheer, nod, party), not by eye.",
+   "shot": "021-levelup-rows-landing.jpg"
+  },
+  {
+   "screen": "Level up sheet (lvlOvl)",
+   "line": "Each row shows exercise name, old number, arrow, new number (counts up), and a \"+N\" gain tag. Lifts without a plain weight show where it moves from and to.",
+   "status": "eyes",
+   "note": "Old to new and the \"+2.5 lb\" tag pass. The gain tag wraps differently from row to row, so a person should look. A lift without a plain weight was not tried.",
+   "shot": "022-levelup-rows.jpg"
+  },
+  {
+   "screen": "Level up sheet (lvlOvl)",
+   "line": "Each row shows \"You did ...\" with what you did last time when known.",
+   "status": "pass",
+   "note": "\"You did 5, 5, 5, 5\".",
+   "shot": "022-levelup-rows.jpg"
+  },
+  {
+   "screen": "Level up sheet (lvlOvl)",
+   "line": "Each row has a \"Level up\" button. Tapping stamps the row with a tick and the new weight and plays a quench sound.",
+   "status": "pass",
+   "note": "The row stamps \"✓ 72.5 lb\" and a spy saw luQuench called.",
+   "shot": "023-levelup-one-stamped.jpg"
+  },
+  {
+   "screen": "Level up sheet (lvlOvl)",
+   "line": "Each row has a \"Not yet\" button. Tapping stamps \"NOT YET\" and plays a thud.",
+   "status": "pass",
+   "note": "The row stamps NOT YET and a spy saw luThud called.",
+   "shot": "024-levelup-not-yet.jpg"
+  },
+  {
+   "screen": "Level up sheet (lvlOvl)",
+   "line": "An answered row has an \"Undo\" button that returns it to unanswered.",
+   "status": "pass",
+   "note": "",
+   "shot": "025-levelup-undo.jpg"
+  },
+  {
+   "screen": "Level up sheet (lvlOvl)",
+   "line": "Footer while rows are open: a main button that reads \"Level up all\", \"Level up the other N\" (some answered), or \"Level up the last one\".",
+   "status": "pass",
+   "note": "\"Level up all\", \"Level up the other 2\" and \"Level up the last one\" all seen.",
+   "shot": "023-levelup-one-stamped.jpg"
+  },
+  {
+   "screen": "Level up sheet (lvlOvl)",
+   "line": "Footer second button \"Remind me later\" (or \"Not today\" when it opened before a session). It saves answers already given, keeps the rest waiting on the workout's arrow, and the app will ask once on next open.",
+   "status": "pass",
+   "note": "Remind me later saved the answered row and set DB.lvlRem. On relaunch the app asked \"Level up now?\" (201). The sheet shows \"Not today\" when it opens before a session (033).",
+   "shot": "033-levelup-not-today.jpg"
+  },
+  {
+   "screen": "Level up sheet (lvlOvl)",
+   "line": "Footer once every row is answered: \"Done\" button applies the raises and closes.",
+   "status": "pass",
+   "note": "",
+   "shot": "026-levelup-all-answered.jpg"
+  },
+  {
+   "screen": "Level up sheet (lvlOvl)",
+   "line": "Empty state: title \"Nothing to raise yet\" with an \"OK\" button.",
+   "status": "unreachable",
+   "note": "No tap reaches an empty sheet: \"Level ups done\" takes no taps, and the arm hides when nothing is ready. A direct openLevel call showed \"NOTHING TO RAISE YET\" with OK, and OK closes it.",
+   "shot": "048-levelup-empty-direct.jpg"
+  },
+  {
+   "screen": "Level up sheet (lvlOvl)",
+   "line": "\"Level up all\" and \"Done\" write the new targets into that workout only.",
+   "status": "pass",
+   "note": "Only that workout in DB.custom changed (72.5/42.5/82.5). DB.up was left alone.",
+   "shot": ""
+  },
+  {
+   "screen": "Level up sheet (lvlOvl)",
+   "line": "The \"Don't ask again\" tick and \"Not now for all\" button are described in comments but no longer appear (may be retired). The Settings row \"Level ups left for later\" is the way to turn reminders off.",
+   "status": "unreachable",
+   "note": "(may be retired) Confirmed: neither appears in any way the sheet opens (finish pill, before a session, from the question).",
+   "shot": ""
+  },
+  {
+   "screen": "Level up sheet (lvlOvl)",
+   "line": "Closing by back or tapping outside records nothing.",
+   "status": "fail",
+   "note": "Back and the X both close it and record nothing. Tapping the dark area above the sheet does NOT close it; the sheet stays open.",
+   "shot": "030-levelup-skipped.jpg"
+  },
+  {
+   "screen": "Ease in sheet (backOvl)",
+   "line": "Banner \"Ease in\" and a line like \"3 exercises have waited 6 weeks\" (or \"N weeks or more\").",
+   "status": "pass",
+   "note": "\"EASE IN / 4 EXERCISES HAVE WAITED 3 WEEKS OR MORE\" and \"1 EXERCISE HAS WAITED 3 WEEKS\" (082). Logs were seeded 3 to 6 weeks back.",
+   "shot": "080-ease-in-sheet.jpg"
+  },
+  {
+   "screen": "Ease in sheet (backOvl)",
+   "line": "A list per exercise showing struck out old weight, a down arrow (up arrow for assisted machines), new lighter weight and unit.",
+   "status": "pass",
+   "note": "For example 70 struck out, then a down arrow, then 57.5 lb. Assisted Pull-Up shows an up arrow (50 to 62.5).",
+   "shot": "080-ease-in-sheet.jpg"
+  },
+  {
+   "screen": "Ease in sheet (backOvl)",
+   "line": "Note line \"Just for getting going again. Level ups bring you back.\"",
+   "status": "pass",
+   "note": "",
+   "shot": "080-ease-in-sheet.jpg"
+  },
+  {
+   "screen": "Ease in sheet (backOvl)",
+   "line": "Main button \"Ease it\" (one lift) or \"Ease all N\". Writes the lighter weights into this workout.",
+   "status": "pass",
+   "note": "\"Ease all 4\" wrote 57.5, 30, 75 and 62.5 into this workout. With one lift the button reads \"Ease it\" (082).",
+   "shot": "082-ease-in-one.jpg"
+  },
+  {
+   "screen": "Ease in sheet (backOvl)",
+   "line": "\"Keep my weights\" button leaves everything as is.",
+   "status": "pass",
+   "note": "Targets were unchanged after Keep my weights.",
+   "shot": "083-ease-keep-then-level-up.jpg"
+  },
+  {
+   "screen": "Ease in sheet (backOvl)",
+   "line": "After either, the Reforge or Level up question may follow after a short pause.",
+   "status": "pass",
+   "note": "After Keep my weights the level up sheet opened about 0.65 s later.",
+   "shot": "083-ease-keep-then-level-up.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "Title \"Workouts finished\". It opens on the latest day this week that has anything, else on the week summary.",
+   "status": "pass",
+   "note": "It opens on Sat Dec 19, the latest day. When this week has nothing, it opens on the week summary (117).",
+   "shot": "090-hist-opens-on-today.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "Four tabs: Week, Month, All, Marks. The selected one is highlighted.",
+   "status": "pass",
+   "note": "",
+   "shot": "091-hist-week-summary.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "A Back arrow (top left) appears only in a detail page or in the Walks view; it returns to the week.",
+   "status": "pass",
+   "note": "The arrow only shows on a detail page and on Walks, and it returns to the week on show.",
+   "shot": "096-hist-detail-note.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "Share button at the bottom: shares the open session as text, or the whole history if none is open. On phone it opens the share sheet; in a browser it copies and the button briefly says \"Copied\". If nothing logged, shows \"Nothing to share\".",
+   "status": "phone",
+   "note": "Chrome has navigator.share, so Share took the system share path and the button said nothing (104). With share removed, the button said \"Copied\" and the clipboard held the session text, or the full history when no session was open (105). \"Nothing to share\" cannot come up here, because with no logs the sheet does not open (it says No history yet).",
+   "shot": "105-hist-share-copied.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "Done button closes the sheet.",
+   "status": "pass",
+   "note": "The sheet also has an X.",
+   "shot": ""
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "Header with a left arrow (earlier week), the week name (\"This week\", \"Last week\", or \"Mar 3 to Mar 9\"), and a right arrow (disabled and dimmed on this week).",
+   "status": "pass",
+   "note": "\"This week\", \"Last week\" and \"Nov 29 to Dec 5\" seen. On this week the right arrow is dimmed (opacity .25) and takes no taps.",
+   "shot": "094-hist-last-week.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "Seven day circles with weekday letter and date. Colors: filled with the workout colour if trained, walk look if only a walk, a mark if a record was broken, ring for today, faded for future, highlighted when selected. Tapping a day with anything on it (or a missed workout) opens that day; tapping again closes it.",
+   "status": "pass",
+   "note": "Classes and colors seen for trained, walk, record, today, future and selected. One tap opens a day and a second tap closes it.",
+   "shot": "090-hist-opens-on-today.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "Day view lists that day's cards, or \"Nothing logged this day.\" Below, a \"Not done\" box lists workouts planned that day this week and never done anywhere in the week.",
+   "status": "eyes",
+   "note": "Cards and the \"Not done\" box (Upper B) pass. \"Nothing logged this day.\" was never seen: a day with only a missed workout shows just the Not done box. The code shows that line only when the day has no card and no missed workout, and no such day opens when tapped.",
+   "shot": "092-hist-day-not-done.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "Week summary line: \"N of M workouts\", sets, records, total time, and \"the week before X\" time.",
+   "status": "pass",
+   "note": "\"1 of 2 workouts · 13 sets · 11 records · 1 h 18 min · the week before 1 h 30 min\".",
+   "shot": "091-hist-week-summary.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "Session card per workout: anvil mark, date, workout name, big set count with \"of N sets\", minutes, and a records tag. Marked done days show \"Marked done\"; extra sets show an extra line. Tapping opens the session detail page.",
+   "status": "pass",
+   "note": "\"Marked done\" and \"Extra sets · Machine Seated Row 2 sets\" also checked.",
+   "shot": "091-hist-week-summary.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "Empty weeks say \"Nothing finished yet this week.\" or \"Nothing finished this week.\"",
+   "status": "pass",
+   "note": "\"Nothing finished yet this week.\" (117) and \"Nothing finished this week.\" (095).",
+   "shot": "117-hist-empty-this-week.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "Bottom row \"Walks . N >\" opens the Walks view (when walks exist) or \"Add a walk\" row opens the walk entry sheet (when none).",
+   "status": "pass",
+   "note": "\"Walks · 3 ›\" opens Walks, and \"Add a walk\" opens the walk entry sheet (116).",
+   "shot": "116-hist-add-a-walk-row.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "Header with left and right arrows and \"Month Year\". Opens on the latest month with a log.",
+   "status": "pass",
+   "note": "\"Dec 2026\" (short month).",
+   "shot": "106-hist-month.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "Sun to Sat grid. Days with a session are highlighted in the workout colour; today is ringed; tapping a logged day opens that session's detail page.",
+   "status": "pass",
+   "note": "",
+   "shot": "108-hist-month-detail.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "One list of every session and walk, newest first. Walk cards have a gold date and dashed edge and open the remove question when tapped.",
+   "status": "pass",
+   "note": "Walk dates are orange rgb(255,138,31) with a dashed edge. Tapping one asks \"Remove this walk?\" (207).",
+   "shot": "109-hist-all.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "\"N of 8 earned\" and a shelf of eight shield marks: First workout (finish 1), Ten down (10), Four weeks (4 weeks in a row), Record breaker (25 records), Full pump (all three Pump Days), Fifty down (50), Thousand sets (1,000 sets), Quarter year (12 weeks in a row).",
+   "status": "pass",
+   "note": "\"1 OF 8 EARNED\" with the eight names and their rules.",
+   "shot": "110-hist-marks.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "An earned mark is gold with its description; an unearned mark is dim with \"x of y\" progress. Not tappable.",
+   "status": "pass",
+   "note": "Earned marks are gold; unearned ones show progress like \"7 of 10\". No tap handler.",
+   "shot": "110-hist-marks.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "Title becomes the date; workout name shows; \"Extra sets\" label if it was extra.",
+   "status": "pass",
+   "note": "",
+   "shot": "098-hist-detail-extra.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "A time button (\"Add the time\" or the length) opens the minutes editor sheet to correct the length (empty or 0 clears it; over 600 caps).",
+   "status": "pass",
+   "note": "0 or empty gives \"Add the time\"; 700 caps at \"10 H\".",
+   "shot": "099-hist-mins-editor.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "Each exercise lists its sets as chips (weight x reps, \"N reps\", or \"Ns held\"). A SWAP tag shows if swapped. Record or top sets are gold; matching sets tinted.",
+   "status": "pass",
+   "note": "\"70×5\", \"15 reps\", \"45s held\", a SWAP tag (097), gold record chips and a tinted match chip.",
+   "shot": "097-hist-detail-swap.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "Tapping a set chip turns it into number boxes with an OK button; editing removes its record badge.",
+   "status": "pass",
+   "note": "After the edit the chip lost its record mark.",
+   "shot": "102-hist-chip-edited.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "The session note shows if one was saved.",
+   "status": "pass",
+   "note": "\"Felt strong today.\"",
+   "shot": "096-hist-detail-note.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "\"Delete workout\" row asks \"Delete [name]?\" (see Questions), then 5 seconds to undo.",
+   "status": "pass",
+   "note": "\"Delete Full Body A?\" then a 5 second Undo, and Undo brought it back.",
+   "shot": "103-hist-deleted-undo.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "Title is the week name or \"All time\". Shows an ember pill with the walking streak (when above 0), a plus button to add a walk, a big minutes number with a progress bar toward the weekly target, and \"N WALKS . LONGEST N . N% OF N MIN\".",
+   "status": "pass",
+   "note": "Ember pill \"3\", plus button, 196 MIN, bar at 47%, \"3 WALKS · LONGEST 70 · 47% OF 420 MIN\".",
+   "shot": "111-hist-walks-week.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "Walk rows show a walker icon, short day, \"N minutes\", and distance, steps, calories, heart rate when known. Tapping a row asks to remove it.",
+   "status": "pass",
+   "note": "Tapping a row asks \"Remove this walk?\", and Undo shows after the remove.",
+   "shot": "111-hist-walks-week.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "\"Sync walks now\" row appears only where Health Connect is connected; shows \"SYNCING...\" then a result question.",
+   "status": "phone",
+   "note": "No Sync row on the web, as expected. Health Connect sync needs the phone.",
+   "shot": ""
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "\"Every walk\" button switches to all time (hours when over 90 min); then it reads \"[week name] only\" to go back.",
+   "status": "pass",
+   "note": "\"4 HOURS, ALL TIME\". The button then reads \"This week only\".",
+   "shot": "112-hist-walks-all.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "line": "Empty: \"No walks yet this week.\", \"No walks that week.\", or \"No walks logged yet.\"",
+   "status": "pass",
+   "note": "All three seen (118, 114, 115).",
+   "shot": "118-hist-walks-none-this-week.jpg"
+  },
+  {
+   "screen": "Progress (progOvl) (may be retired: nothing opens it)",
+   "line": "Title \"Progress\", subtitle \"N sessions logged . tap an exercise for its chart\".",
+   "status": "unreachable",
+   "note": "(may be retired) Confirmed: nothing opens showProgress except its own sheet and the weigh-in save. A direct call showed \"Progress\" and \"9 sessions logged · tap an exercise for its chart\".",
+   "shot": "120-progress-top.jpg"
+  },
+  {
+   "screen": "Progress (progOvl) (may be retired: nothing opens it)",
+   "line": "A key: up arrow up, down arrow down, dot held.",
+   "status": "unreachable",
+   "note": "(may be retired) Direct call showed the key \"▲ up ▼ down ● held\".",
+   "shot": "120-progress-top.jpg"
+  },
+  {
+   "screen": "Progress (progOvl) (may be retired: nothing opens it)",
+   "line": "Empty state: weigh in and walks strips plus \"Nothing logged yet. Finish a session and this fills in.\"",
+   "status": "unreachable",
+   "note": "(may be retired) Not checked: the direct call was made on a profile that had logs.",
+   "shot": ""
+  },
+  {
+   "screen": "Progress (progOvl) (may be retired: nothing opens it)",
+   "line": "\"THE LAST 8 WEEKS\" strip (only if any sets): bar chart of weight moved per week (this week highlighted, biggest week in gold), range labels, rows for sessions this week, sets this week, weight moved, each with an arrow against the week before, and a caption \"Arrows compare against the week before...\"",
+   "status": "unreachable",
+   "note": "(may be retired) Direct call showed the strip, \"gold = your biggest week (4,913 lb)\", rows with arrows and the caption.",
+   "shot": "120-progress-top.jpg"
+  },
+  {
+   "screen": "Progress (progOvl) (may be retired: nothing opens it)",
+   "line": "BODYWEIGHT strip: \"Log a weigh in\" row (opens the weigh in sheet); if weigh ins exist, \"Current (date)\" with change, \"Vs 30 days ago\", a line chart (last 26), and range labels. With one weigh in no chart; message \"Log one more session and a line appears here\" style note does not show for it.",
+   "status": "unreachable",
+   "note": "(may be retired) Direct call: \"Log a weigh-in\" opens the weigh-in sheet. There were no weigh-ins, so no chart.",
+   "shot": "123-weigh-in-sheet.jpg"
+  },
+  {
+   "screen": "Progress (progOvl) (may be retired: nothing opens it)",
+   "line": "WALKS strip (only if a walk in the last 30 days): streak at the target minutes, this week's minutes out of target with a percent, longest walk and total hours.",
+   "status": "unreachable",
+   "note": "(may be retired) Direct call showed \"Streak at 60 min 3 days\", \"196 / 420 min 47%\", \"Longest walk 70 min\" and \"4h all time\".",
+   "shot": "121-progress-middle.jpg"
+  },
+  {
+   "screen": "Progress (progOvl) (may be retired: nothing opens it)",
+   "line": "\"VS LAST SESSION\" and \"VS YOUR BEST EVER\" lists: each exercise with its top set and an up, down or held arrow.",
+   "status": "unreachable",
+   "note": "(may be retired) Direct call: both lists show top sets with ▲, ● same, or \"new\".",
+   "shot": "121-progress-middle.jpg"
+  },
+  {
+   "screen": "Progress (progOvl) (may be retired: nothing opens it)",
+   "line": "Tapping an exercise row opens its chart (tap again to close): \"EST 1RM best and latest\" for weighted lifts, \"ASSISTANCE\" for assisted machines (down is good), \"BEST reps or sec\" for bodyweight and holds; a line chart with a dot per session; first date, session count, last date; volume last and best. With under two sessions: \"Log one more session and a line appears here.\"",
+   "status": "unreachable",
+   "note": "(may be retired) Direct call: an exercise row was tapped, but the chart contents were not checked line by line.",
+   "shot": "122-progress-chart.jpg"
+  },
+  {
+   "screen": "Progress (progOvl) (may be retired: nothing opens it)",
+   "line": "The weigh in sheet (bwOvl, Back asks \"Keep the change?\") has date, weight box, Save; empty weight removes that day; a weight outside 50 to 1500 lb shows \"Check the number\"; missing date shows \"Not yet\".",
+   "status": "unreachable",
+   "note": "(may be retired) Direct call: Back with a weight typed asks \"Keep the change?\" (283), no date gives \"Not yet\" (281), and 20 lb gives \"Check the number\" (282).",
+   "shot": "283-q-keep-the-change.jpg"
+  },
+  {
+   "screen": "Settings (settingsOvl)",
+   "line": "Theme row (hidden in this release): shows current theme with CHANGE; opens the theme picker (may be retired).",
+   "status": "pass",
+   "note": "#themeSet is display:none.",
+   "shot": "150-settings-open.jpg"
+  },
+  {
+   "screen": "Settings (settingsOvl)",
+   "line": "Volume slider 0 to 10 with a number (or \"MUTED\" at 0). Dragging changes it quietly; letting go plays the rest alert sample. Controls every sound in the app.",
+   "status": "phone",
+   "note": "At 0 it reads \"MUTED\" and the Sound summary reads \"Muted\" (151, 152). The sample stays silent while dragging and sfxRest plays once on release (spy). Whether it controls every sound needs the phone.",
+   "shot": "151-settings-volume-muted.jpg"
+  },
+  {
+   "screen": "Settings (settingsOvl)",
+   "line": "\"Alert when rest ends\" On and Off buttons. Off stops the rest alert sound only; the buzz still fires.",
+   "status": "phone",
+   "note": "On and Off switch, and switching On plays the test sample (spy). Off silencing only the sound while the buzz still fires needs the phone.",
+   "shot": "150-settings-open.jpg"
+  },
+  {
+   "screen": "Settings (settingsOvl)",
+   "line": "\"Rest alerts\" row with \"Switch rest alerts on\" button and note: shows only on the Android app and only when Android is holding notifications back. Tapping opens Android's own notification screen. Hidden once alerts get through.",
+   "status": "phone",
+   "note": "Hidden on the web (#ntLbl display none), as expected; Android only.",
+   "shot": ""
+  },
+  {
+   "screen": "Settings (settingsOvl)",
+   "line": "Animation: Full, Low, Off. Low and Off reduce or remove motion; Off also skips the finish film and level up animation.",
+   "status": "pass",
+   "note": "Low adds the mo-calm class and Off adds mo-off. With Off the finish skips the film (the anvil quench seal plays first, see the finish film Animation Off line) and the level up rows land at once (038).",
+   "shot": "154-settings-preferences-all.jpg"
+  },
+  {
+   "screen": "Settings (settingsOvl)",
+   "line": "Weight: lb or kg. Changing it re rounds untouched targets to the new plates and may show a note \"Targets rounded to kilogram plates.\" or \"...pound plates.\" Also follows into Distance until Distance has been chosen.",
+   "status": "pass",
+   "note": "kg asked \"Kilograms: Targets rounded to kilogram plates.\" (only when an unlogged lift was on the board); back to lb asked \"Pounds: ...pound plates.\" While Distance was unset it followed to km.",
+   "shot": "214-q-targets-rounded-kg.jpg"
+  },
+  {
+   "screen": "Settings (settingsOvl)",
+   "line": "Distance: mi or km.",
+   "status": "pass",
+   "note": "",
+   "shot": "153-settings-kg.jpg"
+  },
+  {
+   "screen": "Settings (settingsOvl)",
+   "line": "Icons: Color or Classic. Changing it reloads the app.",
+   "status": "pass",
+   "note": "Classic and Color each reloaded the page.",
+   "shot": "156-home-classic-icons.jpg"
+  },
+  {
+   "screen": "Settings (settingsOvl)",
+   "line": "Level ups left for later: \"Remind me\" or \"Don't remind\". Don't remind stops the level up questions on app open and before sessions.",
+   "status": "eyes",
+   "note": "The row switches DB.lvlNoAuto. Whether that then stops the questions at launch and before sessions was not run again.",
+   "shot": "154-settings-preferences-all.jpg"
+  },
+  {
+   "screen": "Settings (settingsOvl)",
+   "line": "Week: \"One week\" or \"Two weeks\", with a line explaining two weeks take turns by the calendar. Choosing the other asks a question (see Questions) and closes Settings on yes.",
+   "status": "pass",
+   "note": "The line is there. Cancel stays in Settings; yes closes Settings and lands on Week 2 (157).",
+   "shot": "209-q-two-week.jpg"
+  },
+  {
+   "screen": "Settings (settingsOvl)",
+   "line": "Pump Day section appears only if Pump Day was deleted: \"Put it back in saved workouts\" button.",
+   "status": "pass",
+   "note": "State seeded with DB.pumpHide. \"Put it back in saved workouts\" brought it back with a \"Put back\" note and the section hid.",
+   "shot": "155-settings-pump-back.jpg"
+  },
+  {
+   "screen": "Settings (settingsOvl)",
+   "line": "\"Connect to Health Connect\" button (or \"Health Connect not available\" with a note about update needed or not installed). Note explains walks from Samsung Health or a watch flow in and nothing leaves the phone. Tapping asks Android for permission, then syncs.",
+   "status": "phone",
+   "note": "The Walks part is hidden on the web (display none), as expected.",
+   "shot": ""
+  },
+  {
+   "screen": "Settings (settingsOvl)",
+   "line": "\"Automatic backup\" tile (Android app only): status line (Off, On after next workout, \"Saved [date], in Documents under a Forge folder\", or red \"could not be written last time\") and an On/Off button. Tapping anywhere on the tile toggles it. Turning on writes one at once and shows a \"Backup on\" note.",
+   "status": "phone",
+   "note": "#ydAuto is hidden on the web, as expected; Android app only.",
+   "shot": ""
+  },
+  {
+   "screen": "Settings (settingsOvl)",
+   "line": "\"Its own history\" tile (always): status line (\"It starts keeping one as soon as you log something\", \"One day in it so far...\", or \"N days kept, back to [date]\") and \"Open\" button. Opens the Go back to a day sheet.",
+   "status": "pass",
+   "note": "\"5 days kept, back to Tue Dec 15.\" and \"One day in it so far. Every day you train joins it.\" seen, and Open opens the sheet. \"It starts keeping one...\" never shows, because launch always writes a day.",
+   "shot": "158-settings-your-data.jpg"
+  },
+  {
+   "screen": "Settings (settingsOvl)",
+   "line": "\"A backup in your Drive\" tile (only where Google sign in works): On/Off with status (\"Off. Nothing is sent anywhere.\", \"On. It goes up after your next workout.\", \"Sent [date], to a Forge folder in your Drive.\", or red failure line). Turning on starts Google sign in; turning off asks Pause or Disconnect.",
+   "status": "phone",
+   "note": "The tile shows on the web with \"Off. Nothing is sent anywhere.\" and an Off button. Turning it on starts Google sign in, so it was not pressed.",
+   "shot": "158-settings-your-data.jpg"
+  },
+  {
+   "screen": "Settings (settingsOvl)",
+   "line": "\"A BACKUP YOU KEEP\" group: \"Make a backup\" (everything in one file), \"My history as text\" (readable, cannot be restored), \"Copy my history\" (to clipboard, button says \"Copied\" briefly). Each asks \"Where should it go?\" or says \"Nothing to export\" or \"Nothing to copy\" if no sessions. Make a backup on a phone with no sessions still works.",
+   "status": "pass",
+   "note": "Make a backup and My history as text ask \"Where should it go?\" (211, 215). Copy my history goes straight to the clipboard and reads \"Copied\" for about 1.4 s, with no question. With no sessions: \"Nothing to export\" and \"Nothing to copy\", while Make a backup still asks where.",
+   "shot": "160-settings-copied.jpg"
+  },
+  {
+   "screen": "Settings (settingsOvl)",
+   "line": "\"STARTING OVER\" group: red \"Restore a backup\" (replaces everything). Footnote \"New phone, or something went wrong. It asks you twice.\" Flow: explain question, then phone file picker, then count and replace confirmation, then the app reloads.",
+   "status": "phone",
+   "note": "The red label and the footnote match, and the explanation question shows (212). The file picker and later steps need the phone.",
+   "shot": "159-settings-your-data-lower.jpg"
+  },
+  {
+   "screen": "Settings (settingsOvl)",
+   "line": "Hints: \"Show them again\" always; \"Turn them off\" only while hints are on. Show them again confirms with a note \"Hints are back...\". Turning off shows a line in the hint bar \"They are in Settings if you change your mind.\"",
+   "status": "pass",
+   "note": "After Turn them off, only \"Show them again\" is left and the hint bar says \"They are in Settings if you change your mind.\" The summary reads \"Hints are off\" (166).",
+   "shot": "162-settings-hints-off.jpg"
+  },
+  {
+   "screen": "Settings (settingsOvl)",
+   "line": "Practice run: \"Replay the first run . nothing is saved\" closes Settings and starts a sandbox copy of the first run; leaving throws it away.",
+   "status": "pass",
+   "note": "The sandbox starts with a SANDBOX bar and a Leave button. Leave brought back the real week with nothing saved. Back inside the sandbox does nothing visible (164).",
+   "shot": "163-practice-run.jpg"
+  },
+  {
+   "screen": "Settings (settingsOvl)",
+   "line": "Not in Settings: Google Calendar, a watch switch, a standalone notification toggle, a sound on/off per effect.",
+   "status": "pass",
+   "note": "The Settings text has no calendar, watch, notification or per-sound control.",
+   "shot": ""
+  },
+  {
+   "screen": "Theme picker (themeOvl) (may be retired)",
+   "line": "Title \"Choose a theme\" and line \"Each one is its own place, and changes everything: palette, lettering, and the sounds it makes.\"",
+   "status": "unreachable",
+   "note": "(may be retired) Confirmed: the Settings Theme row is hidden. A direct openThemePick call shows this exact title and line.",
+   "shot": "135-theme-picker.jpg"
+  },
+  {
+   "screen": "Theme picker (themeOvl) (may be retired)",
+   "line": "Four cards with icon, name and description: Obsidian, Tundra, Forge, Moonwell. Tapping one applies it; the current one shows \"CURRENT\".",
+   "status": "unreachable",
+   "note": "(may be retired) Direct call showed Obsidian, Tundra, Forge (CURRENT) and Moonwell, each with a description. Applying one was not tried.",
+   "shot": "135-theme-picker.jpg"
+  },
+  {
+   "screen": "Go back to a day (vaultOvl)",
+   "line": "Title \"Go back to a day\" with X button (closes).",
+   "status": "pass",
+   "note": "The X closes it back to Settings.",
+   "shot": "190-vault-list.jpg"
+  },
+  {
+   "screen": "Go back to a day (vaultOvl)",
+   "line": "Explainer: every day you logged something is kept by the app; going back asks first and writes today down first.",
+   "status": "pass",
+   "note": "",
+   "shot": "190-vault-list.jpg"
+  },
+  {
+   "screen": "Go back to a day (vaultOvl)",
+   "line": "A row per day, newest first (max 400): \"Today\", \"Yesterday\" or the date; a CHECKPOINT tag where relevant; \"N sessions\" count; and a \"Go back\" button.",
+   "status": "pass",
+   "note": "Today, Yesterday, dates, a CHECKPOINT tag, \"N SESSIONS\" and Go back all seen. The vault was seeded across 4 clock days.",
+   "shot": "190-vault-list.jpg"
+  },
+  {
+   "screen": "Go back to a day (vaultOvl)",
+   "line": "Footnote when old days were merged: \"The N oldest days were folded into the first entry to save room. Nothing you have now was lost.\"",
+   "status": "unreachable",
+   "note": "Needs the vault past its size cap; not produced.",
+   "shot": ""
+  },
+  {
+   "screen": "Go back to a day (vaultOvl)",
+   "line": "Go back asks a confirm question (see Questions); on yes the app reloads on that day.",
+   "status": "pass",
+   "note": "Go back on Thu Dec 17 reloaded the app with 3 sessions, and today was saved as a boundary first.",
+   "shot": "191-vault-after-go-back.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Nothing logged yet\": \"Log a set first.\" OK.",
+   "status": "pass",
+   "note": "",
+   "shot": "230-q-nothing-logged.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Finish with N left?\": N sets still unlogged, can open again later. Finish / Cancel.",
+   "status": "pass",
+   "note": "\"Finish with 14 left?\" Finish / Cancel.",
+   "shot": "205-q-finish-with-left.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Keep the changes?\": changed the workout during the session. Save permanently / Just today / Cancel.",
+   "status": "pass",
+   "note": "Buttons: Save permanently / Cancel / Just today.",
+   "shot": "290-q-keep-the-changes.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"This workout is complete\": reopened finished workout, anything you log is saved under today. Log it today / Cancel.",
+   "status": "pass",
+   "note": "\"You finished it Monday. Anything you log now is saved under today, Saturday.\" Log it today / Cancel.",
+   "shot": "233-q-workout-complete.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Close out the open session?\" (also \"...sessions?\"): another session still has sets; logging here closes it out. Close out and log here / Back to session / Cancel.",
+   "status": "pass",
+   "note": "Close out and log here / Cancel / Back to session. The plural version was not produced.",
+   "shot": "271-q-close-out-open-session.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Nothing to log\": \"Nothing on this set yet. Tap the number, set what you did, then log it.\" OK.",
+   "status": "pass",
+   "note": "The plan was seeded with a 0 rep set.",
+   "shot": "307-q-nothing-to-log.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Already saved\" note: set from a reopened workout cannot change. OK.",
+   "status": "pass",
+   "note": "",
+   "shot": "232-q-already-saved.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "[Workout name] (reopen question for a finished day): \"Finished today or [day], N of M sets.\" View workout / Do workout again / Cancel.",
+   "status": "pass",
+   "note": "\"Finished Monday, 7 of 10 sets.\" and \"Finished today, 1 of 7 sets.\" seen. View workout sits on top, with Cancel and Do workout again side by side below.",
+   "shot": "231-q-reopen-earlier-day.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Do workout again\": start fresh this week, history stays. Do workout again / Cancel.",
+   "status": "pass",
+   "note": "Reached from the day sheet row \"Do again\". Choosing \"Do workout again\" on the reopen question starts the workout at once, with no confirm.",
+   "shot": "234-q-do-workout-again.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "[Workout name] \"You did not get to it last week\": banner \"FROM LAST WEEK\". Start it / Let it go.",
+   "status": "pass",
+   "note": "Clock set to the next Monday.",
+   "shot": "302-q-from-last-week.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"You did not get to [name] last week\": banner \"NEW WEEK\". Do it today / Let it go.",
+   "status": "pass",
+   "note": "Clock set to the next Monday.",
+   "shot": "300-q-new-week-missed.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"A new week\": \"Your week has been reset.\" plus lines about missed workouts. OK only.",
+   "status": "pass",
+   "note": "The i line reads \"Every day is open and ready to go, and last week is saved in your history.\" OK only.",
+   "shot": "303-q-a-new-week.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"The whole week, complete\": offered once per week after the last day. Go round again / Cancel.",
+   "status": "pass",
+   "note": "",
+   "shot": "029-after-done-q29.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Level up now?\": \"[Workout] has N level ups waiting.\" YES / NO. NO leads to \"Remind you again?\" YES / NO (flexing arm opens it any time).",
+   "status": "pass",
+   "note": "\"Full Body A has 2 level ups waiting.\" YES / NO, then \"Remind you again?\" YES / NO.",
+   "shot": "201-q-level-up-now.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Targets worth a look\" / \"A weight the machine does not have\" / \"Weights the machines do not have\": exercises asking for weights their machine lacks. Show me / Later / Leave them.",
+   "status": "unreachable",
+   "note": "These titles need offLattice() to be true, and since v5.354 it always returns false. Code read only.",
+   "shot": ""
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"A raise that has not stuck\" / \"Raises that have not stuck\": raised weights not matched since. Show me / Later / Leave them.",
+   "status": "pass",
+   "note": "Seeded with a raise stamp and two short sessions. \"Your machine leg press asks for 90 and your best is 70.\" Show me / Leave them / Later.",
+   "shot": "304-q-raise-not-stuck.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Worth a look after the import\": imported file asks for weights never lifted. Show me / Later / Leave as imported.",
+   "status": "eyes",
+   "note": "Reached by pasting a week code asking 90 on a lift logged at 70, then relaunching. Show me / Leave as imported / Later. The wording starts with \"One exercise\" and goes on with \"They can be set to the best in your history\".",
+   "shot": "305-q-worth-a-look-import.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Assisted machine\": explains assisted machines and lower is better. Got it only.",
+   "status": "pass",
+   "note": "Opened by a direct exInvInfo call (the button lives in the exercise sheets). Got it only.",
+   "shot": "284-q-assisted-machine.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"This was not saved\": storage full, make a backup. OK.",
+   "status": "unreachable",
+   "note": "Needs a save to fail, which was not forced. Code read: title and OK.",
+   "shot": ""
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Guard your history?\" (one time nudge after 5 or more sessions with no backup): on Android Turn it on / Cancel; elsewhere info with OK.",
+   "status": "pass",
+   "note": "Web version: an info notice with OK, 6 s after launch with 9 sessions and no backup. The Android \"Turn it on\" version needs the phone.",
+   "shot": "280-q-guard-history.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Back it up for you?\": Google Drive backup offer, once, after a workout (an info line says it goes to a Forge folder in your Drive). Back me up / Keep me offline.",
+   "status": "fail",
+   "note": "LIST WRONG: it is asked about 7 s after any launch once a session exists, not after a workout. Buttons are Back me up / Keep me offline, plus an i line that matches. No Drive button was pressed; back closed it.",
+   "shot": "286-q-drive-offer.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Turn Drive backup off?\": Pause / Disconnect / Cancel.",
+   "status": "phone",
+   "note": "Needs Drive turned on (Google sign in), which was not pressed.",
+   "shot": ""
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Could not reach Drive\": OK.",
+   "status": "phone",
+   "note": "Needs a Drive attempt, which was not made.",
+   "shot": ""
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Where should it go?\": Save to phone / Send / Cancel. \"Nothing to export\" and \"Nothing to copy\" notices.",
+   "status": "pass",
+   "note": "Save to phone / Cancel / Send. Both notices seen (218, 219).",
+   "shot": "211-q-where-backup.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Copied instead\": saving or sharing failed, copied to clipboard. OK.",
+   "status": "unreachable",
+   "note": "In a browser, saving takes the download path and does not fail. Only the Android app path can lead here.",
+   "shot": ""
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Restore a backup?\": Choose a file / Cancel.",
+   "status": "pass",
+   "note": "Choose a file / Cancel.",
+   "shot": "212-q-restore.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Could not read it\": file is not a Forge backup. OK. (Same title is reused for a wrong week file, a bad pasted workout, and a vault day that cannot be rebuilt.)",
+   "status": "phone",
+   "note": "The file case needs the file picker. The pasted code case was seen (248). The vault day case was not produced.",
+   "shot": "248-q-could-not-read-paste.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Restore N sessions?\": shows the backup's session count and date, replaces current data, cannot be undone. Restore (red) / Cancel.",
+   "status": "phone",
+   "note": "Needs a backup file chosen with the phone file picker.",
+   "shot": ""
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Go back to [date]?\": Go back / Cancel (vault). Also \"Nothing kept yet\" (empty vault, OK), \"Try it again\" (day moved while list was open, OK).",
+   "status": "pass",
+   "note": "\"Go back to Thu Dec 17?\" Go back / Cancel. \"Nothing kept yet\" cannot be reached: launch always writes a day, so with nothing logged the sheet opens on \"Today CHECKPOINT 0 sessions\". \"Try it again\" needs a race and was not produced.",
+   "shot": "216-q-go-back-to-day.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Let the rest alert reach you?\": Android is holding notifications back. Open the setting / Cancel.",
+   "status": "phone",
+   "note": "Android notifications only.",
+   "shot": ""
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Walks synced\": result of manual sync. OK. \"Could not sync\": Health Connect did not answer. OK.",
+   "status": "phone",
+   "note": "Health Connect only.",
+   "shot": ""
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Share this workout\": Save to phone / Send / Cancel.",
+   "status": "pass",
+   "note": "",
+   "shot": "242-q-share-workout.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Share your week\": Save to phone / Send / Cancel. \"Send your week\": As a file / As text / Cancel. \"Nothing to share\" notices (also from history Share).",
+   "status": "pass",
+   "note": "\"Send your week\": As a file / Cancel / As text (240). \"Share your week\": Save to phone / Cancel / Send (241). \"Nothing to share\" when the board is empty (252).",
+   "shot": "241-q-share-your-week.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Add N workouts?\": lists names, goes to Saved workouts. Add them / Cancel. Then \"Added\" notice.",
+   "status": "eyes",
+   "note": "\"Add 1 workout?\" names Full Body A, and \"Added\" follows (251). The button says \"Add them\" even for one workout.",
+   "shot": "250-q-add-workouts.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Nothing to add\" (empty week file), \"Nothing pasted\", \"Could not read it\" (pasted code), \"Could not read it\" (week file) notices.",
+   "status": "pass",
+   "note": "Nothing to add (249), Nothing pasted (247) and Could not read it for pasted text (248). The week file case needs the file picker.",
+   "shot": "249-q-nothing-to-add.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Two week program\": This board becomes Week 1. Switch to two weeks / Cancel.",
+   "status": "pass",
+   "note": "",
+   "shot": "209-q-two-week.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"One week program\": other week's workouts move to Saved workouts. Switch to one week / Cancel.",
+   "status": "pass",
+   "note": "Message: \"You are switching to a one week program. This week's board stays as your week.\" Switch to one week / Cancel.",
+   "shot": "210-q-one-week.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"It has its own copy now\": one time note when a workout is put on a second day. OK.",
+   "status": "pass",
+   "note": "The placement was seeded (Full Body A also put on Wednesday).",
+   "shot": "285-q-own-copy.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Take [name] off [day]?\": Just this one / Every [weekday] / Cancel. \"Move [name] to [day]?\": Just this one / Every [weekday] / Cancel (calendar view).",
+   "status": "pass",
+   "note": "\"Take Full Body A off Monday, Dec 21?\" and \"Move Full Body A to Wednesday, Dec 23?\" Just this one / Cancel / Every Monday.",
+   "shot": "292-q-take-off-day.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Delete [name]?\": goes to scrap heap, history stays. Delete / Cancel (two places).",
+   "status": "fail",
+   "note": "LIST WRONG: the title reads \"Delete this workout\", and the name is in the message: \"Delete Full Body A? It goes to the scrap heap, and sessions you already logged stay in your history.\" Delete has a red outline. Only the day sheet path was tried.",
+   "shot": "243-q-delete-workout.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Delete [name] for good?\": 5 seconds to undo, from the scrap heap. Delete / Cancel.",
+   "status": "fail",
+   "note": "LIST WRONG: the title reads \"Gone for good\", and the message is \"Delete Full Body A for good? You get 5 seconds to undo it, then it is gone.\" Delete / Cancel.",
+   "shot": "244-q-delete-for-good.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Back from the heap\" notice; \"No room for it\" notice (Saved workouts full).",
+   "status": "pass",
+   "note": "\"Back from the heap\" seen. \"No room for it\" needs Saved workouts to be full and was not produced.",
+   "shot": "245-q-back-from-heap.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Leave without creating?\": new workout has a name but is not created. Leave / Cancel.",
+   "status": "pass",
+   "note": "",
+   "shot": "270-q-leave-without-creating.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Remove [exercise]?\": its sets go with it. Remove / Keep.",
+   "status": "pass",
+   "note": "It only asks when the row has typed numbers or sets logged in the open session. Otherwise the row is removed at once with Undo.",
+   "shot": "274-q-remove-row-builder.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Remove [exercise]?\" (in session): comes off this workout. Remove permanently / Just today / Cancel.",
+   "status": "pass",
+   "note": "Built-in day. The sheet was opened by a direct openExEdit call, not by press and hold. Remove permanently / Cancel / Just today.",
+   "shot": "273-q-remove-in-session.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Add it permanently?\" / \"Add them permanently?\": Add permanently / Just today / Cancel.",
+   "status": "pass",
+   "note": "A lift added to a built-in day during a session. Add permanently / Cancel / Just today.",
+   "shot": "272-q-add-permanently.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Keep the change?\": unsaved edit on a sheet. Save / Discard.",
+   "status": "pass",
+   "note": "",
+   "shot": "283-q-keep-the-change.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Delete Pump Day?\": Delete / Cancel (Settings can put it back).",
+   "status": "pass",
+   "note": "\"It leaves Saved workouts. Settings can put it back, and nothing you logged is lost.\"",
+   "shot": "306-q-delete-pump-day.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"You earned a Pump Day\": banner \"Unlocked\". Show me / Later; the three Pump kinds melt under it.",
+   "status": "eyes",
+   "note": "Asked straight after Done, it shows the three kinds underneath (222). When it waited behind \"The whole week, complete\", it showed with no kinds and no melt (221).",
+   "shot": "222-q-pump-earned-melt.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Your week is forged\": after the first run builder. Show me the week only.",
+   "status": "pass",
+   "note": "Seen during first run setup (\"Show me the week\" only). No shot taken.",
+   "shot": ""
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Hold on\" notes (generic, OK only) for things like Saved workouts full, a day full, Hints back, Targets rounded, Copied, Saved, Backup on, Backup not saved, Not disconnected.",
+   "status": "eyes",
+   "note": "The notices are OK only, but each has its own title (\"Kilograms\", \"Pounds\", \"Hints on\", \"Put back\", \"Already saved\") instead of \"Hold on\".",
+   "shot": "217-q-hints-back.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"No history yet\": \"Finish a session and it will show up here.\" OK.",
+   "status": "pass",
+   "note": "",
+   "shot": "208-q-no-history.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Delete [workout]?\" in history detail: erases N sets from [date], 5 seconds to undo. Delete (red) / Cancel.",
+   "status": "pass",
+   "note": "\"This erases 10 sets from Sat Dec 19. You get 5 seconds to undo it.\" Delete has a red outline.",
+   "shot": "206-q-delete-session.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Remove this walk?\": date and minutes, sessions untouched. Remove / Cancel (5 second undo).",
+   "status": "pass",
+   "note": "\"Sat Dec 19, 65 min. Sessions are untouched; only this walk goes.\" Undo shows after the remove.",
+   "shot": "207-q-remove-walk.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Not yet\" (walk or weigh in missing date) and \"Check the number\" (bad body weight) notices.",
+   "status": "pass",
+   "note": "Walk: \"Give it a date and at least one minute.\" Weigh-in: \"Give it a date.\" Check the number (282).",
+   "shot": "291-q-not-yet-walk.jpg"
+  },
+  {
+   "screen": "Shared question box (askOvl)",
+   "line": "\"Close Forge?\": \"Forge closes. Your session stays exactly where it is. Nothing is lost.\" Close / Cancel (Android back button on home screen; wording changes by theme).",
+   "status": "pass",
+   "note": "Browser back on the home screen. Close / Cancel, and Cancel stays put. The Android back button needs the phone.",
+   "shot": "260-q-close-forge.jpg"
+  }
+ ],
+ "extras": [
+  {
+   "screen": "Workout finished film",
+   "what": "Records are counted per set: three lifts, each beaten on every set, gave \"10 records\" on the pill and in Pyro's line, and the sheet header said \"10 records\" over three rows.",
+   "shot": "017-records-sheet.jpg"
+  },
+  {
+   "screen": "Workout finished film",
+   "what": "After every level up is answered and the pill reads \"Level ups done\", Pyro still says \"One lift is ready to go up. Tap the pill to raise it.\"",
+   "shot": "043-levelup-empty.jpg"
+  },
+  {
+   "screen": "Workout finished film",
+   "what": "Pyro says \"Every set counted. Good work.\" even when 6 of 7 sets were skipped.",
+   "shot": "045-film-plain.jpg"
+  },
+  {
+   "screen": "Level up sheet",
+   "what": "The sheet has an X and a drag bar. The X closes it and records nothing.",
+   "shot": "022-levelup-rows.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "what": "The how-to says the footer reads \"Pieces finished\" on the Forge look, but it reads \"WORKOUTS FINISHED\".",
+   "shot": "150-settings-open.jpg"
+  },
+  {
+   "screen": "Workouts finished / history (histOvl)",
+   "what": "The sheet also has an X in the corner as well as Done.",
+   "shot": "090-hist-opens-on-today.jpg"
+  },
+  {
+   "screen": "Shared question box",
+   "what": "\"Do workout again\" on the reopen question starts the workout at once with no confirm. The confirm only comes from the day sheet row, which is labeled \"Do again\", not \"Do workout again\".",
+   "shot": "204-q-do-again.jpg"
+  },
+  {
+   "screen": "Shared question box",
+   "what": "\"The whole week, complete\" was also asked at launch, not only after Done, on a week whose only workout was already finished.",
+   "shot": ""
+  },
+  {
+   "screen": "Ease in sheet",
+   "what": "The sheet has an X. The title line wraps so that \"MORE\" sits alone on the second line.",
+   "shot": "080-ease-in-sheet.jpg"
+  },
+  {
+   "screen": "Go back to a day (vaultOvl)",
+   "what": "With nothing logged, the vault sheet opens on a single \"Today CHECKPOINT 0 sessions\" row instead of showing the \"Nothing kept yet\" notice.",
+   "shot": ""
+  },
+  {
+   "screen": "Settings (settingsOvl)",
+   "what": "Back inside the practice run sandbox does nothing visible: no question, and you stay in the sandbox.",
+   "shot": "164-practice-run-back.jpg"
+  },
+  {
+   "screen": "Shared question box",
+   "what": "The delete question has a third button in the DOM with no text (a hidden alternate slot).",
+   "shot": "243-q-delete-workout.jpg"
+  }
+ ],
+ "shots": [
+  {
+   "file": "010-last-set-sheet.jpg",
+   "screen": "Last set prompt",
+   "shows": "That was your last set sheet after logging every set of Full Body A (3 lifts, 10 sets), seeded with a lighter session the week before",
+   "from": "",
+   "by": "log the last set"
+  },
+  {
+   "file": "011-film-crest-hot.jpg",
+   "screen": "Workout finished film",
+   "shows": "hot bronze crest with FULL BODY A on its ribbon, held by tongs over the water tub",
+   "from": "010-last-set-sheet.jpg",
+   "by": "Finish workout"
+  },
+  {
+   "file": "012-film-plunge.jpg",
+   "screen": "Workout finished film",
+   "shows": "crest going under the water",
+   "from": "011-film-crest-hot.jpg",
+   "by": "film plays"
+  },
+  {
+   "file": "013-film-steam.jpg",
+   "screen": "Workout finished film",
+   "shows": "steam and splash over the tub while the crest is under",
+   "from": "012-film-plunge.jpg",
+   "by": "film plays"
+  },
+  {
+   "file": "014-film-lift-out.jpg",
+   "screen": "Workout finished film",
+   "shows": "crest lifting out cold and green",
+   "from": "013-film-steam.jpg",
+   "by": "film plays"
+  },
+  {
+   "file": "015-film-end-pills.jpg",
+   "screen": "Workout finished film",
+   "shows": "settled crest with 10 records and 3 level ups pills, Done button",
+   "from": "014-film-lift-out.jpg",
+   "by": "film ends"
+  },
+  {
+   "file": "016-film-pyro-line.jpg",
+   "screen": "Workout finished film",
+   "shows": "Pyro speaks under the crest after the film",
+   "from": "015-film-end-pills.jpg",
+   "by": "wait"
+  },
+  {
+   "file": "017-records-sheet.jpg",
+   "screen": "Records list",
+   "shows": "records sheet risen from the bottom: trophy, title, each lift with new best and was",
+   "from": "016-film-pyro-line.jpg",
+   "by": "tap the records pill"
+  },
+  {
+   "file": "018-records-closed.jpg",
+   "screen": "Workout finished film",
+   "shows": "records sheet gone after tapping the dark area above it",
+   "from": "017-records-sheet.jpg",
+   "by": "tap outside the sheet"
+  },
+  {
+   "file": "019-film-skipped.jpg",
+   "screen": "Workout finished film",
+   "shows": "crest at its finished state 0.95 s in, after a tap on the crest",
+   "from": "011-film-crest-hot.jpg",
+   "by": "tap the crest during the film"
+  },
+  {
+   "file": "020-levelup-swords.jpg",
+   "screen": "Level up sheet",
+   "shows": "swords sliding in behind the Level up banner",
+   "from": "016-film-pyro-line.jpg",
+   "by": "tap the level ups pill"
+  },
+  {
+   "file": "021-levelup-rows-landing.jpg",
+   "screen": "Level up sheet",
+   "shows": "rows landing one by one, numbers counting up",
+   "from": "020-levelup-swords.jpg",
+   "by": "film plays"
+  },
+  {
+   "file": "022-levelup-rows.jpg",
+   "screen": "Level up sheet",
+   "shows": "three rows, each with old to new, gain tag, You did line, Level up and Not yet; footer Level up all and Remind me later",
+   "from": "021-levelup-rows-landing.jpg",
+   "by": "rows finish landing"
+  },
+  {
+   "file": "023-levelup-one-stamped.jpg",
+   "screen": "Level up sheet",
+   "shows": "first row stamped with a tick and its new weight, Undo; footer now Level up the other 2",
+   "from": "022-levelup-rows.jpg",
+   "by": "Level up on the first row"
+  },
+  {
+   "file": "024-levelup-not-yet.jpg",
+   "screen": "Level up sheet",
+   "shows": "second row stamped NOT YET with Undo; footer Level up the last one",
+   "from": "023-levelup-one-stamped.jpg",
+   "by": "Not yet on the second row"
+  },
+  {
+   "file": "025-levelup-undo.jpg",
+   "screen": "Level up sheet",
+   "shows": "second row back to Level up and Not yet after Undo",
+   "from": "024-levelup-not-yet.jpg",
+   "by": "Undo on the second row"
+  },
+  {
+   "file": "026-levelup-all-answered.jpg",
+   "screen": "Level up sheet",
+   "shows": "every row answered, footer shows Done",
+   "from": "025-levelup-undo.jpg",
+   "by": "Level up the other 2"
+  },
+  {
+   "file": "027-film-level-ups-done.jpg",
+   "screen": "Workout finished film",
+   "shows": "crest pill now reads Level ups done",
+   "from": "026-levelup-all-answered.jpg",
+   "by": "Done on the level up sheet"
+  },
+  {
+   "file": "028-after-done.jpg",
+   "screen": "Workout finished film",
+   "shows": "what follows Done",
+   "from": "027-film-level-ups-done.jpg",
+   "by": "Done"
+  },
+  {
+   "file": "029-after-done-q29.jpg",
+   "screen": "Shared question box",
+   "shows": "question after Done: The whole week, complete",
+   "from": "028-after-done.jpg",
+   "by": "Done"
+  },
+  {
+   "file": "030-levelup-skipped.jpg",
+   "screen": "Level up sheet",
+   "shows": "all rows landed and buttons shown right after a tap on the banner while rows were landing",
+   "from": "021-levelup-rows-landing.jpg",
+   "by": "tap the sheet while rows land"
+  },
+  {
+   "file": "031-film-after-remind.jpg",
+   "screen": "Workout finished film",
+   "shows": "back on the crest after Remind me later; pill now counts the two left",
+   "from": "022-levelup-rows.jpg",
+   "by": "Level up on one row, then Remind me later"
+  },
+  {
+   "file": "032-levelup-from-question.jpg",
+   "screen": "Level up sheet",
+   "shows": "level up sheet opened by YES on Level up now?, two lifts left",
+   "from": "201-q-level-up-now.jpg",
+   "by": "YES"
+  },
+  {
+   "file": "033-levelup-not-today.jpg",
+   "screen": "Level up sheet",
+   "shows": "level up opened by itself before the first set, footer Not today",
+   "from": "204-q-do-again.jpg",
+   "by": "Do workout again, wait"
+  },
+  {
+   "file": "034-film-animation-off-seal.jpg",
+   "screen": "Workout finished film",
+   "shows": "Animation Off: what shows in the first second after Finish (the session seal) before the crest",
+   "from": "010-last-set-sheet.jpg",
+   "by": "Finish workout"
+  },
+  {
+   "file": "035-film-animation-off-end.jpg",
+   "screen": "Workout finished film",
+   "shows": "Animation Off: crest shown finished, pills already in place",
+   "from": "034-film-animation-off-seal.jpg",
+   "by": "seal ends"
+  },
+  {
+   "file": "036-film-reduced-motion.jpg",
+   "screen": "Workout finished film",
+   "shows": "phone reduce motion on: 0.25 s after Finish",
+   "from": "010-last-set-sheet.jpg",
+   "by": "Finish workout"
+  },
+  {
+   "file": "037-film-reduced-motion-end.jpg",
+   "screen": "Workout finished film",
+   "shows": "finished crest",
+   "from": "",
+   "by": "wait 1.75 s"
+  },
+  {
+   "file": "038-levelup-animation-off.jpg",
+   "screen": "Level up sheet",
+   "shows": "every row and button already shown 0.25 s after opening",
+   "from": "",
+   "by": "tap the level ups pill"
+  },
+  {
+   "file": "039-levelup-reduced-motion.jpg",
+   "screen": "Level up sheet",
+   "shows": "every row and button already shown 0.25 s after opening",
+   "from": "",
+   "by": "tap the level ups pill"
+  },
+  {
+   "file": "040-film-one-record-one-level.jpg",
+   "screen": "Workout finished film",
+   "shows": "crest with 1 record and 1 level up pills; Pyro line in the singular; no You did not get to box anywhere on screen",
+   "from": "205-q-finish-with-left.jpg",
+   "by": "Finish"
+  },
+  {
+   "file": "041-records-sheet-one.jpg",
+   "screen": "Records list",
+   "shows": "1 record sheet",
+   "from": "040-film-one-record-one-level.jpg",
+   "by": "tap the records pill"
+  },
+  {
+   "file": "042-levelup-one-lift.jpg",
+   "screen": "Level up sheet",
+   "shows": "1 lift banner, one row, footer Level up all",
+   "from": "040-film-one-record-one-level.jpg",
+   "by": "tap the level up pill"
+  },
+  {
+   "file": "043-levelup-empty.jpg",
+   "screen": "Workout finished film",
+   "shows": "after the one level up is answered, the pill reads Level ups done and takes no taps, while Pyro still says to tap the pill to raise it",
+   "from": "042-levelup-one-lift.jpg",
+   "by": "Done on the level up sheet"
+  },
+  {
+   "file": "044-levelup-before-session.jpg",
+   "screen": "Level up sheet",
+   "shows": "level up opened by itself before the first set",
+   "from": "",
+   "by": "open a workout that has a level up waiting"
+  },
+  {
+   "file": "045-film-plain.jpg",
+   "screen": "Workout finished film",
+   "shows": "crest with no pills (no records, nothing to raise); Pyro: Every set counted",
+   "from": "205-q-finish-with-left.jpg",
+   "by": "Finish"
+  },
+  {
+   "file": "046-reopened-workout.jpg",
+   "screen": "Workout session",
+   "shows": "finished workout reopened with its logged set ticked",
+   "from": "203-q-reopen-finished.jpg",
+   "by": "View workout"
+  },
+  {
+   "file": "047-reopened-finish-no-film.jpg",
+   "screen": "Week board",
+   "shows": "back on the week after Finish on a reopened workout with no new sets; no film",
+   "from": "046-reopened-workout.jpg",
+   "by": "Finish workout"
+  },
+  {
+   "file": "048-levelup-empty-direct.jpg",
+   "screen": "Level up sheet",
+   "shows": "empty state, opened by a direct openLevel call because no button reaches it: Nothing to raise yet with OK",
+   "from": "",
+   "by": "script call openLevel (no tap path found)"
+  },
+  {
+   "file": "080-ease-in-sheet.jpg",
+   "screen": "Ease in sheet",
+   "shows": "Ease in sheet before the first set: banner, 4 exercises have waited 3 weeks or more, rows with struck old weight, arrow, new weight and lb, note, Ease all 4, Keep my weights",
+   "from": "",
+   "by": "tap Full Body A after a 3 to 6 week break (logs seeded)"
+  },
+  {
+   "file": "081-ease-in-after.jpg",
+   "screen": "Ease in sheet",
+   "shows": "what follows Ease all after the short pause",
+   "from": "080-ease-in-sheet.jpg",
+   "by": "Ease all 4"
+  },
+  {
+   "file": "082-ease-in-one.jpg",
+   "screen": "Ease in sheet",
+   "shows": "one lift waited: 1 exercise has waited 3 weeks, button Ease it",
+   "from": "",
+   "by": "tap Full Body A (logs seeded)"
+  },
+  {
+   "file": "083-ease-keep-then-level-up.jpg",
+   "screen": "Ease in sheet",
+   "shows": "after Keep my weights, the level up sheet follows after a short pause",
+   "from": "082-ease-in-one.jpg",
+   "by": "Keep my weights"
+  },
+  {
+   "file": "090-hist-opens-on-today.jpg",
+   "screen": "Workouts finished",
+   "shows": "opens on Saturday (today, latest day with anything): the day circle selected, the session card and the walk card",
+   "from": "",
+   "by": "tap Workouts finished on the home footer"
+  },
+  {
+   "file": "091-hist-week-summary.jpg",
+   "screen": "Workouts finished",
+   "shows": "week summary: N of M workouts line, session cards, Walks row",
+   "from": "090-hist-opens-on-today.jpg",
+   "by": "tap the selected day again"
+  },
+  {
+   "file": "092-hist-day-not-done.jpg",
+   "screen": "Workouts finished",
+   "shows": "Tuesday: Not done box naming Upper B, planned and never done",
+   "from": "091-hist-week-summary.jpg",
+   "by": "tap Tue 15"
+  },
+  {
+   "file": "093-hist-day-walk-only.jpg",
+   "screen": "Workouts finished",
+   "shows": "Thursday: a walk only (walk look on the circle, walk card)",
+   "from": "092-hist-day-not-done.jpg",
+   "by": "tap Thu 17"
+  },
+  {
+   "file": "094-hist-last-week.jpg",
+   "screen": "Workouts finished",
+   "shows": "Last week: summary line with the week before time, cards including Marked done",
+   "from": "091-hist-week-summary.jpg",
+   "by": "left arrow"
+  },
+  {
+   "file": "095-hist-empty-past-week.jpg",
+   "screen": "Workouts finished",
+   "shows": "a past week with nothing: dates in the header and Nothing finished this week.",
+   "from": "094-hist-last-week.jpg",
+   "by": "left arrow"
+  },
+  {
+   "file": "096-hist-detail-note.jpg",
+   "screen": "Workouts finished",
+   "shows": "session detail page for Wed Dec 9: date title, name, time button, set chips (match tinted, held seconds, reps only) and the saved note",
+   "from": "094-hist-last-week.jpg",
+   "by": "tap the Dec 9 card"
+  },
+  {
+   "file": "097-hist-detail-swap.jpg",
+   "screen": "Workouts finished",
+   "shows": "Dec 16 detail: SWAP tag on the swapped lift, gold record chip, 1 h 5 min time button",
+   "from": "091-hist-week-summary.jpg",
+   "by": "tap the Dec 16 card"
+  },
+  {
+   "file": "098-hist-detail-extra.jpg",
+   "screen": "Workouts finished",
+   "shows": "Dec 18 extra sets entry: Extra sets label under the name",
+   "from": "091-hist-week-summary.jpg",
+   "by": "tap the Dec 18 extra card"
+  },
+  {
+   "file": "099-hist-mins-editor.jpg",
+   "screen": "Workouts finished",
+   "shows": "minutes editor sheet over the session page",
+   "from": "096-hist-detail-note.jpg",
+   "by": "tap the time button"
+  },
+  {
+   "file": "100-hist-detail-add-time.jpg",
+   "screen": "Workouts finished",
+   "shows": "time button reads Add the time after clearing the minutes",
+   "from": "099-hist-mins-editor.jpg",
+   "by": "clear the minutes and save"
+  },
+  {
+   "file": "101-hist-chip-edit.jpg",
+   "screen": "Workouts finished",
+   "shows": "a set chip turned into weight and reps boxes with OK",
+   "from": "100-hist-detail-add-time.jpg",
+   "by": "tap a set chip"
+  },
+  {
+   "file": "102-hist-chip-edited.jpg",
+   "screen": "Workouts finished",
+   "shows": "edited chip no longer gold (record badge removed)",
+   "from": "101-hist-chip-edit.jpg",
+   "by": "change reps, OK"
+  },
+  {
+   "file": "103-hist-deleted-undo.jpg",
+   "screen": "Workouts finished",
+   "shows": "back on the week after deleting, with the 5 second undo note",
+   "from": "206-q-delete-session.jpg",
+   "by": "Delete"
+  },
+  {
+   "file": "104-hist-share-native.jpg",
+   "screen": "Workouts finished",
+   "shows": "Share with the browser share function present: no Copied, the browser share is asked for",
+   "from": "090-hist-opens-on-today.jpg",
+   "by": "Share"
+  },
+  {
+   "file": "105-hist-share-copied.jpg",
+   "screen": "Workouts finished",
+   "shows": "Share in a browser without a share sheet: button says Copied",
+   "from": "090-hist-opens-on-today.jpg",
+   "by": "Share"
+  },
+  {
+   "file": "106-hist-month.jpg",
+   "screen": "Workouts finished",
+   "shows": "Month tab: December 2026 grid, logged days filled, today ringed",
+   "from": "091-hist-week-summary.jpg",
+   "by": "Month tab"
+  },
+  {
+   "file": "107-hist-month-prev.jpg",
+   "screen": "Workouts finished",
+   "shows": "November 2026 after the left arrow",
+   "from": "106-hist-month.jpg",
+   "by": "left arrow"
+  },
+  {
+   "file": "108-hist-month-detail.jpg",
+   "screen": "Workouts finished",
+   "shows": "session page opened from the month grid",
+   "from": "106-hist-month.jpg",
+   "by": "tap Dec 9"
+  },
+  {
+   "file": "109-hist-all.jpg",
+   "screen": "Workouts finished",
+   "shows": "All tab: sessions and walks newest first, walk cards dashed with gold date",
+   "from": "091-hist-week-summary.jpg",
+   "by": "All tab"
+  },
+  {
+   "file": "110-hist-marks.jpg",
+   "screen": "Workouts finished",
+   "shows": "Marks tab: N of 8 earned and the shelf of eight shields",
+   "from": "091-hist-week-summary.jpg",
+   "by": "Marks tab"
+  },
+  {
+   "file": "111-hist-walks-week.jpg",
+   "screen": "Workouts finished",
+   "shows": "Walks view for this week: ember streak pill, plus, big minutes, bar, walk rows, Every walk",
+   "from": "091-hist-week-summary.jpg",
+   "by": "tap Walks row"
+  },
+  {
+   "file": "112-hist-walks-all.jpg",
+   "screen": "Workouts finished",
+   "shows": "Every walk: All time title, hours, button now reads This week only",
+   "from": "111-hist-walks-week.jpg",
+   "by": "Every walk"
+  },
+  {
+   "file": "113-hist-walk-add-sheet.jpg",
+   "screen": "Walk entry",
+   "shows": "walk entry sheet opened from the plus in Walks",
+   "from": "111-hist-walks-week.jpg",
+   "by": "plus"
+  },
+  {
+   "file": "114-hist-walks-empty-week.jpg",
+   "screen": "Workouts finished",
+   "shows": "Walks view for a past week with no walks: No walks that week.",
+   "from": "095-hist-empty-past-week.jpg",
+   "by": "tap Walks row"
+  },
+  {
+   "file": "115-hist-walks-none.jpg",
+   "screen": "Workouts finished",
+   "shows": "Every walk with every walk removed: No walks logged yet.",
+   "from": "112-hist-walks-all.jpg",
+   "by": "remove each walk"
+  },
+  {
+   "file": "116-hist-add-a-walk-row.jpg",
+   "screen": "Workouts finished",
+   "shows": "with no walks the row reads Add a walk",
+   "from": "115-hist-walks-none.jpg",
+   "by": "back arrow"
+  },
+  {
+   "file": "117-hist-empty-this-week.jpg",
+   "screen": "Workouts finished",
+   "shows": "this week has nothing: opens on the week summary, Nothing finished yet this week.",
+   "from": "",
+   "by": "tap Workouts finished"
+  },
+  {
+   "file": "118-hist-walks-none-this-week.jpg",
+   "screen": "Workouts finished",
+   "shows": "Walks view: No walks yet this week.",
+   "from": "117-hist-empty-this-week.jpg",
+   "by": "tap Walks row"
+  },
+  {
+   "file": "120-progress-top.jpg",
+   "screen": "Progress",
+   "shows": "Progress sheet opened by a direct showProgress call (no button opens it)",
+   "from": "",
+   "by": "script call showProgress"
+  },
+  {
+   "file": "121-progress-middle.jpg",
+   "screen": "Progress",
+   "shows": "Progress sheet further down",
+   "from": "120-progress-top.jpg",
+   "by": "scroll"
+  },
+  {
+   "file": "122-progress-chart.jpg",
+   "screen": "Progress",
+   "shows": "an exercise row opened to its chart",
+   "from": "121-progress-middle.jpg",
+   "by": "tap an exercise row"
+  },
+  {
+   "file": "123-weigh-in-sheet.jpg",
+   "screen": "Progress",
+   "shows": "weigh in sheet",
+   "from": "121-progress-middle.jpg",
+   "by": "Log a weigh-in"
+  },
+  {
+   "file": "135-theme-picker.jpg",
+   "screen": "Theme picker",
+   "shows": "theme picker opened by a direct openThemePick call (the Settings row is hidden)",
+   "from": "",
+   "by": "script call openThemePick"
+  },
+  {
+   "file": "150-settings-open.jpg",
+   "screen": "Settings",
+   "shows": "Settings as first opened: the first part open, the rest folded with their summaries",
+   "from": "",
+   "by": "gear on the home header"
+  },
+  {
+   "file": "151-settings-volume-muted.jpg",
+   "screen": "Settings",
+   "shows": "volume dragged to 0: number reads MUTED",
+   "from": "150-settings-open.jpg",
+   "by": "drag the volume slider to the left"
+  },
+  {
+   "file": "152-settings-preferences.jpg",
+   "screen": "Settings",
+   "shows": "Preferences open, Sound folded with summary Muted",
+   "from": "151-settings-volume-muted.jpg",
+   "by": "tap Preferences"
+  },
+  {
+   "file": "153-settings-kg.jpg",
+   "screen": "Settings",
+   "shows": "Weight kg and Distance km selected after the switch",
+   "from": "214-q-targets-rounded-kg.jpg",
+   "by": "OK"
+  },
+  {
+   "file": "154-settings-preferences-all.jpg",
+   "screen": "Settings",
+   "shows": "Preferences rows: Animation, Weight, Distance, Icons, Level ups left for later, Week with its line",
+   "from": "152-settings-preferences.jpg",
+   "by": "scroll"
+  },
+  {
+   "file": "155-settings-pump-back.jpg",
+   "screen": "Settings",
+   "shows": "Pump Day section with Put it back in saved workouts (shown because Pump Day was deleted; state seeded)",
+   "from": "154-settings-preferences-all.jpg",
+   "by": "open Settings after deleting Pump Day"
+  },
+  {
+   "file": "156-home-classic-icons.jpg",
+   "screen": "Home",
+   "shows": "home after Icons Classic: the app reloaded with outline icons",
+   "from": "154-settings-preferences-all.jpg",
+   "by": "Icons Classic"
+  },
+  {
+   "file": "157-home-two-week.jpg",
+   "screen": "Home",
+   "shows": "after switching to two weeks: Settings closed, Week 2 on show",
+   "from": "209-q-two-week.jpg",
+   "by": "Switch to two weeks"
+  },
+  {
+   "file": "158-settings-your-data.jpg",
+   "screen": "Settings",
+   "shows": "Your data open: Its own history tile, A BACKUP YOU KEEP rows, STARTING OVER with the red Restore a backup",
+   "from": "150-settings-open.jpg",
+   "by": "tap Your data"
+  },
+  {
+   "file": "159-settings-your-data-lower.jpg",
+   "screen": "Settings",
+   "shows": "lower half of Your data",
+   "from": "158-settings-your-data.jpg",
+   "by": "scroll"
+  },
+  {
+   "file": "160-settings-copied.jpg",
+   "screen": "Settings",
+   "shows": "Copy my history reads Copied for a moment",
+   "from": "158-settings-your-data.jpg",
+   "by": "Copy my history"
+  },
+  {
+   "file": "161-settings-learn.jpg",
+   "screen": "Settings",
+   "shows": "Learn: Hints with Show them again and Turn them off, Practice run",
+   "from": "150-settings-open.jpg",
+   "by": "tap Learn"
+  },
+  {
+   "file": "162-settings-hints-off.jpg",
+   "screen": "Settings",
+   "shows": "after Turn them off: the hint bar line They are in Settings if you change your mind.",
+   "from": "161-settings-learn.jpg",
+   "by": "Turn them off"
+  },
+  {
+   "file": "163-practice-run.jpg",
+   "screen": "Settings",
+   "shows": "Practice run: Settings closed and the first run starts over in a sandbox",
+   "from": "161-settings-learn.jpg",
+   "by": "Replay the first run"
+  },
+  {
+   "file": "164-practice-run-back.jpg",
+   "screen": "Settings",
+   "shows": "what back does inside the practice run",
+   "from": "163-practice-run.jpg",
+   "by": "back"
+  },
+  {
+   "file": "165-settings-your-data-new.jpg",
+   "screen": "Settings",
+   "shows": "Your data on a new install with nothing logged",
+   "from": "150-settings-open.jpg",
+   "by": "tap Your data"
+  },
+  {
+   "file": "166-settings-hints-off-summary.jpg",
+   "screen": "Settings",
+   "shows": "Learn folded with summary Hints are off",
+   "from": "162-settings-hints-off.jpg",
+   "by": "open another part"
+  },
+  {
+   "file": "167-practice-run-left.jpg",
+   "screen": "Home",
+   "shows": "back on the real week after leaving the practice run",
+   "from": "163-practice-run.jpg",
+   "by": "Leave"
+  },
+  {
+   "file": "168-settings-from-session.jpg",
+   "screen": "Settings",
+   "shows": "Settings opened from the gear on the session header",
+   "from": "",
+   "by": "gear on the session header"
+  },
+  {
+   "file": "190-vault-list.jpg",
+   "screen": "Go back to a day",
+   "shows": "Go back to a day: X, explainer, a row per day newest first with Today, Yesterday, dates, CHECKPOINT tag, session counts, Go back",
+   "from": "158-settings-your-data.jpg",
+   "by": "Its own history, Open"
+  },
+  {
+   "file": "191-vault-after-go-back.jpg",
+   "screen": "Go back to a day",
+   "shows": "home after Go back to Thu Dec 17: the app reloaded with 3 sessions",
+   "from": "216-q-go-back-to-day.jpg",
+   "by": "Go back"
+  },
+  {
+   "file": "201-q-level-up-now.jpg",
+   "screen": "Shared question box",
+   "shows": "Level up now? asked on app open, YES / NO",
+   "from": "031-film-after-remind.jpg",
+   "by": "close and reopen the app"
+  },
+  {
+   "file": "202-q-remind-again.jpg",
+   "screen": "Shared question box",
+   "shows": "Remind you again? YES / NO",
+   "from": "201-q-level-up-now.jpg",
+   "by": "NO"
+  },
+  {
+   "file": "203-q-reopen-finished.jpg",
+   "screen": "Shared question box",
+   "shows": "reopen question on a COMPLETE card: View workout / Do workout again / Cancel",
+   "from": "",
+   "by": "tap the COMPLETE card"
+  },
+  {
+   "file": "204-q-do-again.jpg",
+   "screen": "Level up sheet",
+   "shows": "no confirm after Do workout again on the reopen question: the workout opened fresh and the level up sheet rose before the first set",
+   "from": "203-q-reopen-finished.jpg",
+   "by": "Do workout again"
+  },
+  {
+   "file": "205-q-finish-with-left.jpg",
+   "screen": "Shared question box",
+   "shows": "Finish with N left? after logging 4 of 18 sets",
+   "from": "",
+   "by": "Finish workout"
+  },
+  {
+   "file": "206-q-delete-session.jpg",
+   "screen": "Shared question box",
+   "shows": "Delete Full Body A? erases N sets from date, 5 seconds to undo; Delete in red outline",
+   "from": "100-hist-detail-add-time.jpg",
+   "by": "Delete workout"
+  },
+  {
+   "file": "207-q-remove-walk.jpg",
+   "screen": "Shared question box",
+   "shows": "Remove this walk? with date and minutes",
+   "from": "109-hist-all.jpg",
+   "by": "tap a walk card"
+  },
+  {
+   "file": "208-q-no-history.jpg",
+   "screen": "Shared question box",
+   "shows": "No history yet notice with OK",
+   "from": "",
+   "by": "tap Workouts finished with nothing logged"
+  },
+  {
+   "file": "209-q-two-week.jpg",
+   "screen": "Shared question box",
+   "shows": "Two week program question",
+   "from": "154-settings-preferences-all.jpg",
+   "by": "Two weeks"
+  },
+  {
+   "file": "210-q-one-week.jpg",
+   "screen": "Shared question box",
+   "shows": "One week program question",
+   "from": "154-settings-preferences-all.jpg",
+   "by": "One week"
+  },
+  {
+   "file": "211-q-where-backup.jpg",
+   "screen": "Shared question box",
+   "shows": "Where should it go? after Make a backup",
+   "from": "158-settings-your-data.jpg",
+   "by": "Make a backup"
+  },
+  {
+   "file": "212-q-restore.jpg",
+   "screen": "Shared question box",
+   "shows": "Restore a backup? Choose a file / Cancel",
+   "from": "159-settings-your-data-lower.jpg",
+   "by": "Restore a backup"
+  },
+  {
+   "file": "214-q-targets-rounded-kg.jpg",
+   "screen": "Shared question box",
+   "shows": "note after switching to kg: Targets rounded to kilogram plates.",
+   "from": "152-settings-preferences.jpg",
+   "by": "tap kg"
+  },
+  {
+   "file": "215-q-where-text.jpg",
+   "screen": "Shared question box",
+   "shows": "Where should it go? after My history as text",
+   "from": "158-settings-your-data.jpg",
+   "by": "My history as text"
+  },
+  {
+   "file": "216-q-go-back-to-day.jpg",
+   "screen": "Shared question box",
+   "shows": "Go back to a date? Go back / Cancel",
+   "from": "190-vault-list.jpg",
+   "by": "Go back on a row"
+  },
+  {
+   "file": "217-q-hints-back.jpg",
+   "screen": "Shared question box",
+   "shows": "Hints are back note",
+   "from": "161-settings-learn.jpg",
+   "by": "Show them again"
+  },
+  {
+   "file": "218-q-nothing-to-export.jpg",
+   "screen": "Shared question box",
+   "shows": "Nothing to export notice",
+   "from": "165-settings-your-data-new.jpg",
+   "by": "My history as text with nothing logged"
+  },
+  {
+   "file": "219-q-nothing-to-copy.jpg",
+   "screen": "Shared question box",
+   "shows": "Nothing to copy notice",
+   "from": "165-settings-your-data-new.jpg",
+   "by": "Copy my history with nothing logged"
+  },
+  {
+   "file": "221-q-pump-earned.jpg",
+   "screen": "Shared question box",
+   "shows": "You earned a Pump Day with the Unlocked banner, the three kinds, Show me / Later",
+   "from": "029-q-week-complete.jpg",
+   "by": "Cancel on the week question"
+  },
+  {
+   "file": "222-q-pump-earned-melt.jpg",
+   "screen": "Shared question box",
+   "shows": "You earned a Pump Day with the Unlocked banner, the three kinds, Show me / Later",
+   "from": "",
+   "by": "Done on the finish film, week not yet complete"
+  },
+  {
+   "file": "230-q-nothing-logged.jpg",
+   "screen": "Shared question box",
+   "shows": "Nothing logged yet notice",
+   "from": "",
+   "by": "Finish workout with no sets logged"
+  },
+  {
+   "file": "231-q-reopen-earlier-day.jpg",
+   "screen": "Shared question box",
+   "shows": "reopen question for a workout finished on an earlier day",
+   "from": "",
+   "by": "tap the COMPLETE card"
+  },
+  {
+   "file": "232-q-already-saved.jpg",
+   "screen": "Shared question box",
+   "shows": "note after tapping a set saved on an earlier day",
+   "from": "231-q-reopen-earlier-day.jpg",
+   "by": "View workout, then tap a logged set"
+  },
+  {
+   "file": "233-q-workout-complete.jpg",
+   "screen": "Shared question box",
+   "shows": "This workout is complete question",
+   "from": "232-q-already-saved.jpg",
+   "by": "log a set not done that day"
+  },
+  {
+   "file": "234-q-do-workout-again.jpg",
+   "screen": "Shared question box",
+   "shows": "Do workout again confirm",
+   "from": "",
+   "by": "day sheet (tap MON), Do again"
+  },
+  {
+   "file": "240-q-send-your-week.jpg",
+   "screen": "Shared question box",
+   "shows": "Send your week question",
+   "from": "",
+   "by": "Saved workouts, plus, Bring one in, Send my week instead"
+  },
+  {
+   "file": "241-q-share-your-week.jpg",
+   "screen": "Shared question box",
+   "shows": "Share your week question",
+   "from": "",
+   "by": "As a file"
+  },
+  {
+   "file": "242-q-share-workout.jpg",
+   "screen": "Shared question box",
+   "shows": "Share this workout question",
+   "from": "",
+   "by": "day sheet (tap MON), Send"
+  },
+  {
+   "file": "243-q-delete-workout.jpg",
+   "screen": "Shared question box",
+   "shows": "Delete [name]? from the day sheet",
+   "from": "",
+   "by": "day sheet, Delete"
+  },
+  {
+   "file": "244-q-delete-for-good.jpg",
+   "screen": "Shared question box",
+   "shows": "Delete [name] for good?",
+   "from": "",
+   "by": "Saved workouts, Scrap heap, delete on the row"
+  },
+  {
+   "file": "245-q-back-from-heap.jpg",
+   "screen": "Shared question box",
+   "shows": "Back from the heap notice",
+   "from": "",
+   "by": "Scrap heap, put back"
+  },
+  {
+   "file": "246-bring-sheet.jpg",
+   "screen": "Shared question box",
+   "shows": "Bring a workout in sheet (where the paste and send-week questions start)",
+   "from": "",
+   "by": "Saved workouts, plus, Bring one in"
+  },
+  {
+   "file": "247-q-nothing-pasted.jpg",
+   "screen": "Shared question box",
+   "shows": "Nothing pasted notice",
+   "from": "",
+   "by": "Bring one in, paste view, empty box, then its button"
+  },
+  {
+   "file": "248-q-could-not-read-paste.jpg",
+   "screen": "Shared question box",
+   "shows": "Could not read it after a bad pasted code",
+   "from": "",
+   "by": "paste plain text"
+  },
+  {
+   "file": "249-q-nothing-to-add.jpg",
+   "screen": "Shared question box",
+   "shows": "Nothing to add after pasting a week with no workouts",
+   "from": "",
+   "by": "paste a week code with no workouts"
+  },
+  {
+   "file": "250-q-add-workouts.jpg",
+   "screen": "Shared question box",
+   "shows": "Add N workouts? after pasting a real week code",
+   "from": "",
+   "by": "paste a week code made by this app"
+  },
+  {
+   "file": "251-q-added.jpg",
+   "screen": "Shared question box",
+   "shows": "Added notice",
+   "from": "",
+   "by": "Add them"
+  },
+  {
+   "file": "252-q-nothing-to-share-week.jpg",
+   "screen": "Shared question box",
+   "shows": "Nothing to share when the week board is empty",
+   "from": "",
+   "by": "Send my week instead, As a file, with nothing on the week"
+  },
+  {
+   "file": "260-q-close-forge.jpg",
+   "screen": "Shared question box",
+   "shows": "question on the browser back button at home",
+   "from": "",
+   "by": "back on the home screen"
+  },
+  {
+   "file": "270-q-leave-without-creating.jpg",
+   "screen": "Shared question box",
+   "shows": "Leave without creating? after typing a name",
+   "from": "",
+   "by": "Saved workouts, plus, I will build it, type a name, Back"
+  },
+  {
+   "file": "271-q-close-out-open-session.jpg",
+   "screen": "Shared question box",
+   "shows": "Close out the open session? when logging in a second workout",
+   "from": "",
+   "by": "log a set in Day 1 while Full Body A has a set logged"
+  },
+  {
+   "file": "272-q-add-permanently.jpg",
+   "screen": "Shared question box",
+   "shows": "Add it permanently? after adding a lift to a built-in day in a session",
+   "from": "",
+   "by": "Add an exercise, tick a lift, ADD 1"
+  },
+  {
+   "file": "273-q-remove-in-session.jpg",
+   "screen": "Shared question box",
+   "shows": "Remove [exercise]? in a session (built-in day, sheet opened by a direct call since the hold gesture was not driven)",
+   "from": "",
+   "by": "hold an exercise name (called openExEdit), bin"
+  },
+  {
+   "file": "274-q-remove-row-builder.jpg",
+   "screen": "Shared question box",
+   "shows": "Remove [exercise]? in the workout builder (row has logged history)",
+   "from": "",
+   "by": "day sheet, Edit, bin on a row"
+  },
+  {
+   "file": "280-q-guard-history.jpg",
+   "screen": "Shared question box",
+   "shows": "Guard your history? nudge (web: info with OK)",
+   "from": "",
+   "by": "launch with 9 sessions and no backup (keys cleared)"
+  },
+  {
+   "file": "281-q-not-yet-weigh-in.jpg",
+   "screen": "Shared question box",
+   "shows": "Not yet after saving a weigh-in with no date",
+   "from": "",
+   "by": "clear the date, Save"
+  },
+  {
+   "file": "282-q-check-the-number.jpg",
+   "screen": "Shared question box",
+   "shows": "Check the number after a 20 lb weigh-in",
+   "from": "",
+   "by": "weight 20, Save"
+  },
+  {
+   "file": "283-q-keep-the-change.jpg",
+   "screen": "Shared question box",
+   "shows": "Keep the change? on back with an unsaved weigh-in",
+   "from": "",
+   "by": "back with a weight typed"
+  },
+  {
+   "file": "284-q-assisted-machine.jpg",
+   "screen": "Shared question box",
+   "shows": "Assisted machine info (called directly; the button lives in the exercise sheets)",
+   "from": "",
+   "by": "script call exInvInfo"
+  },
+  {
+   "file": "285-q-own-copy.jpg",
+   "screen": "Shared question box",
+   "shows": "It has its own copy now note after a workout lands on a second day (placed by seeding)",
+   "from": "",
+   "by": "put Full Body A on Wednesday too"
+  },
+  {
+   "file": "286-q-drive-offer.jpg",
+   "screen": "Shared question box",
+   "shows": "Back it up for you? Google Drive offer with its i line opened (no Drive button pressed)",
+   "from": "",
+   "by": "launch with sessions logged; tap the i"
+  },
+  {
+   "file": "290-q-keep-the-changes.jpg",
+   "screen": "Shared question box",
+   "shows": "Keep the changes? at Finish after changing the workout during the session",
+   "from": "",
+   "by": "Edit this workout from the lift menu, add a set, Back, Finish, Finish"
+  },
+  {
+   "file": "291-q-not-yet-walk.jpg",
+   "screen": "Shared question box",
+   "shows": "Not yet after saving a walk with no date",
+   "from": "",
+   "by": "Workouts finished, Add a walk, clear the date, Save"
+  },
+  {
+   "file": "292-q-take-off-day.jpg",
+   "screen": "Shared question box",
+   "shows": "Take [name] off [day]? from the calendar",
+   "from": "",
+   "by": "Month, tap Mon Dec 21, Change, take it off"
+  },
+  {
+   "file": "293-q-move-day.jpg",
+   "screen": "Shared question box",
+   "shows": "Move [name] to [day]? from the calendar",
+   "from": "",
+   "by": "Change, Move, pick Wed Dec 23"
+  },
+  {
+   "file": "300-q-new-week-missed.jpg",
+   "screen": "Shared question box",
+   "shows": "NEW WEEK question for a workout missed last week",
+   "from": "",
+   "by": "open the app on the next Monday (clock set) with Day 1 undone"
+  },
+  {
+   "file": "301-home-carry-card.jpg",
+   "screen": "Home",
+   "shows": "the Last week card on today after Do it today",
+   "from": "300-q-new-week-missed.jpg",
+   "by": "Do it today"
+  },
+  {
+   "file": "302-q-from-last-week.jpg",
+   "screen": "Shared question box",
+   "shows": "FROM LAST WEEK question on tapping the Last week card",
+   "from": "301-home-carry-card.jpg",
+   "by": "tap the Last week card"
+  },
+  {
+   "file": "303-q-a-new-week.jpg",
+   "screen": "Shared question box",
+   "shows": "A new week notice with its i line open",
+   "from": "",
+   "by": "open the app on the next Monday with nothing missed"
+  },
+  {
+   "file": "304-q-raise-not-stuck.jpg",
+   "screen": "Shared question box",
+   "shows": "A raise that has not stuck (raise stamp and two short sessions seeded)",
+   "from": "",
+   "by": "launch"
+  },
+  {
+   "file": "305-q-worth-a-look-import.jpg",
+   "screen": "Shared question box",
+   "shows": "Worth a look after the import (pasted week code asking 90 on a lift logged at 70)",
+   "from": "",
+   "by": "launch after importing"
+  },
+  {
+   "file": "306-q-delete-pump-day.jpg",
+   "screen": "Shared question box",
+   "shows": "Delete Pump Day? question",
+   "from": "",
+   "by": "Saved workouts, Pump Day, Delete"
+  },
+  {
+   "file": "307-q-nothing-to-log.jpg",
+   "screen": "Shared question box",
+   "shows": "Nothing to log notice on a set with 0 reps (plan seeded as 70x0)",
+   "from": "",
+   "by": "tap the anvil on a set with no reps"
+  }
+ ],
+ "errors": []
+}
