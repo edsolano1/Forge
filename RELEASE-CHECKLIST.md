@@ -1,0 +1,908 @@
+# Forge release checklist (inventory, 19 Dec 2026)
+
+Every screen, popup and interaction, in plain words. The owner checks these off on the checklist page; this file is the source the page was built from.
+
+# Stage 1-main
+
+## Launch screen (splash)
+How to get there: Open the app cold. It plays before everything else.
+- The anvil film plays: a sword strikes in the coals, then the word Forge, a short rule and one random tagline appear.
+- Tapping anywhere on the launch screen skips ahead, but it still waits for the hammer strike to land before handing over.
+- The launch screen ends by fading out, then the week board arrives with a short staggered entrance.
+- Nothing speaks over the film. Any automatic question (new week, finished week, backup nudge, Drive offer, lower targets offer, level ups left for later) waits until the launch has been gone for about a second.
+- Only one automatic question appears per app opening, and none appears while a sheet is open or a workout is running.
+- With Motion set to Off the film and entrance animations should be skipped or shortened (check).
+- A second tagline copy sits under the FORGE word on the home screen and should match the one said on the launch screen.
+
+## First run welcome (welcome)
+How to get there: First launch with no program (after the launch screen), or Settings, Sandbox. Back (phone back button) behaves per stage.
+- Screen one shows the logo mark, the title "Welcome to Forge", and "Glad you are here. Two quick questions first".
+- Question one: "Any injury, pain, or medical condition that currently limits how you move or exercise?" with No and Yes buttons.
+- Question two: "Has a doctor ever told you to avoid or limit exercise?" with No and Yes buttons.
+- Tapping No or Yes lights that answer in place without replaying the screen entrance. Tapping the other one switches it.
+- The Continue button starts disabled and says "Answer both to go on". Once both are answered it enables and says "Both answered".
+- The small print says Forge is not medical advice and has working Terms of use and Privacy policy links that open in a new tab.
+- Continue records the answers and the date. The phone back button does nothing on this screen.
+- If either answer was Yes, a second screen "One thing before you start" appears advising to show the plan to a doctor or trainer, with an Understood button ("Take me to the start"). Back from it returns to the question screen.
+- If both answers were No, Continue goes straight to the start question.
+- The start question "Where do you want to start?" shows Pyro with a speech bubble: "I'm Pyro. I keep the fire going while you train. Where do we start?" The words type out letter by letter with little blips and his mouth moving.
+- Choice one "I know what I'm building / Start with an empty week" closes the welcome and lands on an empty week board.
+- Choice two "Build one for me / Answer a few questions, get a week" opens the setup wizard.
+- Choice three "I have a backup / Bring your history back from a Forge file" opens the restore file picker. Cancelling it leaves the welcome standing.
+- Phone back from the start question returns to the two safety questions with the answers still lit.
+- Each card shows its own drawn picture and presses visibly.
+
+## Setup wizard, "Build one for me" (ez)
+How to get there: Welcome choice two, or Saved workouts then "Forge me a week" (builds into Saved instead of onto days).
+- A back arrow sits top left and a row of progress dots fills as you move through the questions.
+- Back arrow on the first question returns to the welcome, or, if opened from Saved workouts, simply closes to the board.
+- Back arrow on later questions steps back one question, skipping any question that was skipped going forward.
+- Every question shows its title, an optional grey line, Pyro with a typed out speech bubble, then big picture cards with a bold name and a small description.
+- Tapping a card lights it and animates its picture for a moment (about a third of a second) before moving on. With Motion Off it moves on instantly.
+- Rapid double taps must not advance twice or build twice.
+- Question 1 "Have you followed a training plan before?" Answers: Never, Less than 6 months, More than 6 months. Pyro says: "No wrong answers here. I just need to know where you're starting from."
+- Question 2 "Do you know the weights you normally use?" Grey line: "Roughly what you use on your main exercises, without checking anywhere." Answers: No I don't track, For a couple of lifts, Yes for most.
+- Question 3 "The last three months, honestly?" Answers: Not training right now, On and off, Twice a week or more.
+- Question 4 "How many days a week?" Answers: One day, Two days, Three days, plus Four days and Five days. A beginner (the three experience answers add to two or less) only sees One, Two and Three.
+- Question 5 "One week, or two that alternate?" has a grey line explaining A B A and B A B. Answers: One week, Two weeks (gets a second board to flip to). It is only asked of someone with more than six months of experience who is training now. Everyone else silently gets one week.
+- Question 6 "How long is a session?" Answers: 30 minutes (big lifts only), 45 minutes, 60 minutes (everything including a burner at the end).
+- Question 7 "What do you train with?" Answers: A gym, A barbell at home, Dumbbells and a bench, Just dumbbells, Nothing but a floor.
+- Question 8 "What is it for?" Answers: Get strong, Build muscle, Lose weight (paired exercises, cardio finisher, daily walk), Just get moving (lighter, shorter, daily walk). Pyro says "Last one. Tap it and I'll forge your week."
+- Tapping the last answer builds the week. The wizard closes, the board shows the new workouts on the right days, and a forging sound plays.
+- No separate forging animation or film was found in the wizard code. The only thing that follows is the sound and the "Your week is forged" popup after about a second (the popup is an overlay, covered by others). The owner should confirm whether a film was expected here.
+- Building twice (double tap, or tapping a different goal quickly) must not create duplicate workouts.
+- A one day week, Lose weight and Just get moving each also add a "Power Walk" workout into Saved workouts.
+- Choosing Two weeks creates a second board, and the board shows a "Flip to week 2" button.
+- Opened from Saved workouts, the built week goes into Saved workouts (blocked with a message if Saved is nearly full) and the days are untouched.
+- Floor only or limited equipment weeks come out shorter by design, with unavailable slots dropped.
+
+## Home screen header (home)
+How to get there: Launch, or back out of any screen.
+- The FORGE mark and word sit top left and the mark glows or breathes.
+- The one line tagline under the word matches the one from the launch screen and does not change while you stay on the screen.
+- The gear button top right opens Settings.
+- A small grey note appears under the header only when storage is synced ("Synced storage") or memory only ("Session only. Save the file and open it directly to keep history"). It is hidden for the normal case.
+- A Week and Month switch sits under the header, with Week selected by default. Switching to Month shows the month calendar and switching back shows the week board. The page jumps to the top on each switch and a tick sound plays.
+- The home screen has no bottom or top tab bar. Navigation is the gear, the Week/Month switch, the two footer plates and the phone back button.
+- The background has a faint anvil watermark, embers and wind lines that move. They should not block taps and should be still with Motion Off.
+- If Away from the app for ten minutes or more while on Month, the app returns on Week. Away for ten minutes while looking at an older week, it returns to this week.
+
+## Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)
+How to get there: Home screen, Week selected.
+- The label above the board reads "Your Week" on a one week program.
+- On a two week program the label reads "Week 1, this week", "Week 2, next week" and so on, and the board takes a cooler look on the other week.
+- On a two week program a "Flip to week N" button sits beside the label. Tapping it folds the board over to the other week without jumping the page, and a sound plays.
+- Seven day boxes are listed, Sunday first. Each has a left column with three letters over the date number.
+- Today's column is lit and its box glows.
+- A day whose workouts are all finished goes cool and dim.
+- Tapping a day's left column (letters and date) opens that day's sheet.
+- A completely empty board shows a line "Tap + on any day to fill it. Saved workouts, at the bottom, can forge you a whole week." and each empty day reads "Add a workout" with a plus.
+- Once any workout exists, empty days show only a quiet plus and a small REST button.
+- Tapping the plus on a day asks "What goes on it?" with I'll build it or Forge it for me (day builder popup is an overlay).
+- Tapping REST turns that empty day into a rest day with a short vibration and tick. The rest day then shows as a slim rest row with the rest label.
+- Three or more earlier workouts left open shows one calm line, "Three workouts from earlier this week are still open. Any of them, any day." and the Skipped tags are hidden.
+- A workout card shows its name, any pills, and a three line drag grip on the right.
+- Pill "Resume 3/12" shows on a workout with sets logged but not finished.
+- Pill "Done" (themed word) plus a stamped seal appears on a finished workout.
+- Pill "Skipped" appears on a past day's unfinished workout (still doable any day this week).
+- A gold up arrow appears on a card when a level up is ready, and tapping it opens the level up sheet without opening the workout.
+- The next workout up gets a glow.
+- A workout marked Optional shows the word Optional under its name. A rest day card shows the user's rest label instead.
+- Tapping a normal workout card opens the workout session screen.
+- Tapping a finished card asks "View workout" (reopens with sets ticked) or "Do workout again" (starts fresh).
+- Pressing and holding a workout card for about half a second (not on the grip) vibrates and opens that day's sheet.
+- Pressing and holding a card on the Saved shelf opens its own action menu (Edit, Duplicate, Send, Delete and so on).
+- Pressing and holding the three line grip for about 0.4 seconds picks the card up (vibrates). Dragging then moves it between days or into Saved (Saved only while that sheet is open). Releasing without moving does nothing.
+- While dragging, the target day lights up. A day that already has the maximum workouts refuses the drop with a message, and the card goes back. A placeholder slot shows where it will land and slides.
+- Dragging a card into a day above or below another sets its order within the day.
+- Dragging the "Last week" card moves it to another day for this week only. It cannot go to Saved.
+- A "Pump Day, OPEN" card appears at the top of the board while a Pump Day session is in progress, with a Resume pill and tap to continue.
+- A "Last week" card (pill "Last week") appears on a day when "do it today" was chosen on the new week question. Tapping it asks Start it or Let it go. Let it go shows an Undo toast. A finished copy shows Done.
+- A "This week only" card (pill) shows a workout added just for one date from the calendar. Tapping it opens it, or, on next week's board, shows a note that it is planned for next week.
+- A "Bonus" card (pill) appears on a day when a workout was finished that the plan did not carry. Tapping it opens that session in Workouts finished. Holding it offers Open the session and Save this workout.
+- On a two week program the other week's board is a plan only. Check what tapping a card does there (progress and Skipped states are not shown).
+- Swiping the board sideways (right for earlier, left to come forward) moves between this week and up to two years of past weeks, with the board sliding off and the next one sliding in. Swiping is ignored mid card drag. A hold is cancelled by a swipe, and a swipe does not also tap a card.
+- Small dots beside the label show position (five at most) and tapping a dot jumps to that week.
+- A past week board shows its dates, finished sessions with sets, time and records, "Missed" for planned days not done, and REST for empty days. It cannot be edited. Tapping a finished day opens that session in Workouts finished.
+- A summary line under the label on a past week reads like "Dec 6 to Dec 12, 3 of 4 done, 38 sets, 2 records".
+- A "Back to this week" button appears while looking at a past week. The flip button is hidden then.
+- Moving a card or drop on the wrong week should not be possible.
+- Weeks from before the plan was remembered show finished sessions and no Missed tags.
+- The week reset and the end of week question appear automatically (popup, covered by others).
+
+## Month calendar (monthBox, cmMonth)
+How to get there: Home screen, tap Month.
+- A header shows the month name and year with previous and next arrows. Arrows disable at the earliest month with history and twelve months ahead.
+- Swiping sideways on the grid changes month.
+- Weekday letters S M T W T F S head the grid, and each date is a tappable square.
+- Finished days show a tick and a short workout name. Planned days show a short name, with a plus when more than one.
+- Today is ringed and the chosen date is highlighted.
+- Tapping a date selects it and shows its panel below with the full date, and "Today" if so.
+- A past date lists finished sessions (name, sets, time, records, Done pill). Tapping one opens it in Workouts finished.
+- A past date from a kept plan shows "Missed" for undone planned workouts.
+- A past date with nothing shows "Nothing that day." A future date with nothing shows "Nothing planned."
+- A planned workout row shows "About N min" and, if only for that day, "this day only". Past days this week say "Not done yet. Do it any day this week."
+- Start (or Resume) button on a today or earlier planned workout opens it.
+- Change button (or tapping the row) on a today or later workout opens a menu: Move to another day, Set its days, Take it off.
+- Add a workout button on today and later dates opens a picker of existing workouts plus Make a new one, and shows a message if that day is full.
+- Move mode shows "Moving X, tap the day it should be on." with a Cancel button. Past dates are disabled. Moving to the same day cancels. Messages appear if it is already on that day, that day is full, or it was already moved into that week once.
+- Moving a repeating workout asks "Just this one" or "Every Tuesday" style choices. Take it off asks the same.
+- Set its days opens a sheet with seven day toggles, "Every week" and "Every other week" toggle, a preview month and a summary sentence. Save is disabled until at least one day is picked. A day at its limit shows a message.
+- Every calendar change shows an Undo toast for about five seconds.
+- Phone back leaves move mode first, then the month.
+
+## Footer plates (foot)
+How to get there: Bottom of the home screen.
+- Two plates sit side by side: "Saved workouts" (themed "Kept pieces") and "Workouts finished" (themed "Pieces finished"). The first opens the Saved workouts sheet and the second opens Workouts finished.
+- Below them in faint text is the app name and version number.
+
+## Workout session screen (session)
+How to get there: Tap a workout card on the board, Resume pill, a Saved workout, Start in the calendar, or View workout on a finished card.
+- The screen slides in. The header has a Back arrow, the workout name, a status line under it, a progress ring, a quick timer button (stopwatch icon) and a gear (Settings).
+- The Back arrow leaves the session and returns to the board. Sets already logged stay saved. A workout opened and never touched leaves nothing behind. The rest timer keeps running on the board.
+- Phone back does the same.
+- The status line reads "0 of 12 sets" before starting, then "N of M sets" with an estimated time in minutes left once under way. A reopened finished workout reads "Finished today" or the weekday first.
+- The progress ring fills as sets log, shows "3/12" in the middle and turns full colour when all sets are done.
+- The quick timer button opens the quick timer sheet (overlay).
+- A reopened finished workout shows its previous sets ticked and locked if from an earlier day (tapping one says "That set is already saved. It stays as it is." and the first new set asks where it will be saved).
+- Exercises show as stacked cards but only one is open at a time. The others fold to a single line showing name and a summary (the plan like "3 sets, 135 lb × 8", then "1 of 3", then "Done").
+- Tapping a folded card opens it and folds the previous one, with a smooth fold. The wrist and notification follow the open lift.
+- When the last set of a lift is logged the card gets a stamped anvil seal with sparks and a small shake, then folds and the next unfinished lift opens and glows briefly, scrolling into view. If none are left ahead it goes back to a skipped one.
+- An open card shows a drag handle, the exercise name, the plan summary, and small tools: a level up arrow when a raise is ready, a how to book icon when instructions exist, and a three dot More button.
+- The name shows a gold SWAPPED tag when the exercise was swapped.
+- Under the name are small links: How to (instructions or an outside link), Note, and History (only once you have logged it before).
+- An exercise coaching line (if any) and the user's own note (if saved) show on the open card.
+- A "Last" line shows what you did last time.
+- Column headers show weight unit (LB or KG) and REPS above the set rows.
+- Each set row shows the set number, a weight box, a times sign, a reps box, and a round anvil button at the end. Boxes show the plan as faint ghost numbers until set or logged.
+- Tapping the weight box or the reps box opens the number picker (wheel for weight and reps, typed field for seconds) as an overlay.
+- Changing a weight carries it down to the later unlogged sets of that lift. Reps are not carried.
+- The anvil button on a set logs it: the row shows done, a sound and vibration play, the anvil flares, the rest timer starts, and the numbers lock to what was used.
+- Tapping the anvil again takes the set back (numbers return to the plan or your edited draft, a sound plays and the rest stops).
+- A set beating last time or a record flares gold with a different sound and longer buzz. A first ever set stays quiet in sound but reads gold.
+- The next set's anvil is the bright one. In a superset it takes turns between the two exercises.
+- Tapping the anvil on a set with nothing in it shows "Nothing on this set yet. Tap the number, set what you did, then log it."
+- Logging a first set in a workout while a different workout has sets open asks to close out the other one or go back to it.
+- Logging the last set of the whole day does not start a rest timer and stops any running one.
+- Timed exercises (planks, holds) show one wide box with the unit "sec" and a play button before the anvil.
+- Tapping a hold's play button gives a 3, 2, 1 lead in with ticks, then counts up in the box with a buzz and sound when the target is reached. Tapping again pauses and keeps the time (button shows resume). Pressing play again continues, and the longest break is recorded. Logging the set stops the clock and keeps the time.
+- Tapping a hold's play button while another timer runs stops the rest timer.
+- Cardio rows (minutes or calories) show one wide box with "min" or "cal" and the anvil, no weight box and no play button.
+- Bodyweight exercises (like crunches) show reps only, with no weight box.
+- A foot line under the sets shows the rest (hourglass icon, for example "Rest 90 sec") on the left and "Best 185×5" with a cup icon on the right. The record only shows once you have one.
+- Inside a superset the rest line reads "Straight to the next. Rest comes after the round" for all but the last exercise, and the last one shows the rest "after the round".
+- A superset shows a section title with a chain icon (lettered A, B when there are several) and its exercises grouped together. The rest timer starts only after the last exercise in the group.
+- Section titles like "Straight sets" appear once above their exercises.
+- Pressing and holding an exercise card body (not a button or box) for half a second vibrates and opens the exercise edit sheet (sets and rest, changed for today only or for good).
+- Pressing and holding the three line handle for half a second then dragging reorders exercises. The list collapses so the picked block can be moved, a line shows where it lands, and the list auto scrolls near the top and bottom edges. Letting go saves the order.
+- The three dot More button opens a menu: History (only if there is one), Your note, Swap this exercise, Edit this workout.
+- The level up arrow on an exercise opens the level up sheet.
+- At the end of the list is a dashed "Add an exercise" bar that opens the exercise picker.
+- Next is a dashed "Add a note" bar. Tapping it turns it into a "Session notes" box that stays open and saves as you type. A day that already has a note opens it already showing.
+- At the bottom is the big "Finish workout" button.
+- Finish with nothing logged says "Nothing logged yet. Log a set first."
+- Finish with sets left asks "Finish with N left?" explaining you can open it again later, with Finish and cancel.
+- If the workout was edited during the session it asks "Keep the changes?" with "Save permanently" or "Just today" before finishing.
+- Finish then plays a quench or seal film and opens the finish screen (an overlay, covered by others), and returns the board with the day marked Done.
+- Finishing a reopened workout with nothing added just closes with nothing changed.
+- When the last set is logged a "That was your last set" popup appears after a moment with options to finish, add an exercise or add a note.
+- If nothing is logged for five minutes after the rest ends, a "Still there? Your workout is open." alert sounds and buzzes and a notification is posted.
+- After a break away from training, a "Back after a break" ease in question appears about half a second after opening. A Reforge question appears if lifts came up well short last time. A level up question appears if raises are ready. Only one appears.
+- Opening a session never shows a hint over the new workout until it has settled.
+- A session auto closed after four hours or after midnight and left idle files its sets into history.
+- Screen scroll resets to the top when a fresh workout opens.
+
+## Rest timer pill (timerPill)
+How to get there: Appears at the bottom of the session screen after logging a set that has a rest. It stays while you peek at the board. It is hidden when no session screen is open.
+- A flame animates in the pill and burns down as the rest runs out.
+- The pill shows a countdown like 1:30, a minus 15 button, a plus 15 button and a Skip button.
+- A line shows "Up next: Exercise, set 2 of 3, 135 lb × 8".
+- Minus 15 and plus 15 move the clock (minimum one second left) and also move the Android alarm and notification, and the watch. Plus 15 flares the flame and plays a higher tick.
+- Skip ends the rest at once and cancels the alarm, notification and watch chip. Logging the next set also ends the rest.
+- When the rest ends the pill shows GO, rings, plays the rest bell and vibrates, then repeats once shortly after. Backgrounded, a notification and a train of buzzes alert instead.
+- GO hides about four seconds after the app is in view, and at once if the app was away more than a couple of seconds, or ten minutes later.
+- Returning to the app after a rest already ended just removes the pill quietly.
+- First rest ever may ask for notification permission once (system prompt).
+- The rest notification shows a live countdown and has plus 30 and Skip buttons that act on the timer.
+- Starting a hold timer or leaving for Settings should not leave a stale pill.
+- Tapping a set's anvil during GO stops the alarm.
+
+## Hint tips (hintBar, hintSpot, hintFly)
+How to get there: They appear by themselves, one at a time, over the bottom of the screen.
+- A bar at the bottom shows Pyro, the label PYRO, one sentence, and a "Got it" button.
+- Hint "Tap the anvil to log a set." appears on the session screen on a first visit. It also has a "No hints" button (only on this hint) that turns all hints off and says briefly "They are in Settings if you change your mind."
+- Hint "Hold the three lines on a workout and drag it to another day." appears on the board after at least one workout has been finished, not on an empty board or the month view, and not during the first ten minutes after finishing a workout.
+- Hint "Press and hold an exercise's name to change its sets or rest." appears on the session screen once at least one workout is finished and the anvil hint is done.
+- Each hint shows a glowing ring around the thing it points at (next anvil, exercise name or workout card) and dims the screen once per launch then relaxes. Pyro flies from the bar to the lit item and points with a hand.
+- Doing the thing, or tapping Got it, retires the hint for good. Ignoring it retires it after it has been seen three times.
+- Touching elsewhere (scrolling) removes the dim but leaves the ring and tip.
+- Hints do not appear over the launch, welcome, wizard, builder, a popup, the sandbox, or off screen targets. They hide when you leave their screen.
+- Hints can be turned back on in Settings.
+
+## Pyro the mascot (outside popups)
+How to get there: Welcome start question, every wizard question, hint bar and flying hint.
+- Pyro is a flame character with two eyes, a smile and two small hands at his sides.
+- In speech rows his mouth opens as the typed words appear and blips play. With Motion Off the whole line appears at once and no blips.
+- The speech bubble text matches the aria label for accessibility.
+- The hands should not overlap the face or get clipped at the edges of the bar or the flying hint.
+- The flying Pyro keeps up with scrolling and the hand on the lit item side points.
+- Pyro also appears inside the finish screen and level up sheets (overlays, covered by others).
+
+## Toasts, banners and notices
+How to get there: Appear over the screen.
+- Undo toast: a small bar with a message and an Undo button that lasts about five seconds with a shrinking line. Used after calendar changes, letting go a last week workout and similar. A new one replaces the old one. Tapping Undo reverts.
+- Sandbox banner: when the sandbox is open a bar at the top says "SANDBOX · nothing here is saved" with a Leave button. Leave throws away the sandbox and restores the real week and library, and closes any open welcome or wizard.
+- Most notes ("That day is full", "Saved workouts is full at N", "This workout has a session open with sets in it. Finish it first.") use a small popup with an OK button (overlay, covered by others).
+- No in app "update available" prompt was found in the page code. The Health Connect note in Settings says the Health Connect app needs an update. Updates come from the install source.
+
+## Phone back button, overall
+How to get there: Android back or browser back.
+- Back closes things in order: launch screen, wizard, welcome stage, a night in history, the lift list, the top sheet, an open session, the builder, a calendar move, the month.
+- Back on the plain week board asks "close the app?" with Close.
+- Back on the welcome safety questions does nothing.
+
+## Retired or hidden (may be retired)
+- The "sides" bar with a Pump Day chip under the week board is retired. It draws nothing (may be retired).
+- The quick timer button on the home header is gone. It lives only in the session header.
+- The week guide line "hold a workout to edit it" (weekHint) is hidden (may be retired).
+- The Progress button on the footer is shelved (may be retired).
+- The whole week UNLOCK button is removed from the footer. Reopening one workout lives in the hold menu.
+- The walk clock and walk chip are retired. Walks are now cardio rows (may be retired).
+- The tour has been replaced by the three hints. The first run tour offer no longer exists.
+- Theme picker and the other three themes (Arcanum, Moon, light) are off and only the Forge look runs (may be retired).
+- The old first run path without the wizard is dead code (may be retired).
+# Stage 2-workout
+
+## Day sheet (dayOvl)
+How to get there: Tap the day header (day name and date number) on a week board column, or press and hold a workout card on the week board.
+- The header shows the three letter weekday, the date number and the full day name, with a close cross on the right.
+- Tapping the close cross, swiping the sheet down or tapping outside closes it.
+- Each workout planned for that day appears as a card with its name.
+- A card shows a "Resume x/y" tag when sets are already logged for it today.
+- A card shows a "Done" tag when it was finished this week and nothing is in progress.
+- Tapping a workout card closes the sheet and opens that workout (starts or resumes the session).
+- Under each card is a list of actions that applies to that workout.
+- "Do again" appears only on a finished workout and unlocks it so it can be done once more.
+- "Level up" appears only when the workout has lifts ready to go heavier (or a level up was postponed). It closes the sheet and opens the level up sheet.
+- "Lower targets" appears only when a target is heavier than anything lifted or the machine has. It closes the sheet and opens the lower targets sheet.
+- "Edit" closes the sheet and opens the workout in the builder.
+- "Duplicate" closes the sheet and makes a copy of the workout.
+- "Send" closes the sheet and shares that one workout.
+- "Off the week" (built in workout) or "Move to Saved" (your own workout) takes it off this day, opens Saved workouts and confirms with a "Moved to Saved workouts" note. The note shows only if it really landed in Saved.
+- "Delete" appears only on workouts you made yourself and asks before deleting, with Cancel returning to this sheet.
+- Any bonus workouts done that day are listed as cards tagged "Bonus"; tapping one opens its session.
+- Holding a bonus card on the board opens a different small menu (Open the session, Save this workout), not this sheet.
+- If the day has no workout, it says "Nothing on this day yet." and offers three rows: "Forge it for me" (auto builds a day), "I'll build it" (opens the builder for that day) and "This is a rest day".
+- If the day has fewer than the maximum number of workouts (and is not the rest day slot), an "Add another workout" row appears at the bottom and opens the new day flow.
+- Choosing any action row closes the sheet first, then does its job.
+
+## Set number editor (editOvl)
+How to get there: Tap the weight box, the reps box, or the seconds box on any set row inside a workout session.
+- The title says Weight, Reps or Seconds, with the exercise name and set number under it.
+- A small line shows "Target for this set" with the planned numbers.
+- Weight and reps open on a flick wheel (a drum on its side with a flapper that clicks at each notch). Seconds open on a plain typed number field.
+- The wheel only offers weights that really exist for that lift (plate steps, dumbbell sizes, or kilogram steps).
+- Flicking or dragging the wheel coasts and settles on a real number, with a click and a short buzz at each notch.
+- Bigger numbers sit above, so pulling down brings the bigger number into the window.
+- Arrow keys and mouse wheel also move the wheel.
+- A "LAST TIME" chip shows what that set was last time.
+- A "PLAN" or "LEVEL UP" chip shows the planned number, and it is hidden when it equals last time.
+- Marks on the wheel read LAST, UP or PLAN beside the matching numbers.
+- "Type it" swaps the wheel for a number keypad field, selects the number so typing replaces it, and shows the plus and minus buttons.
+- The plus and minus buttons step weight by one real step for that lift, reps by one and seconds by five. They play a tick, and weight will not step to zero.
+- Typing accepts a decimal comma as a point, caps weight at 2000 and reps or seconds at 9999, and ignores empty or invalid input.
+- Pressing Enter on a keyboard saves and closes.
+- For barbell and plate machine lifts, a plate picture and a sentence show what plates go on each side (or on the peg), update as the number changes, and warn when the plates fall short or the weight is lighter than the bar.
+- A bar row ("Show the plates" or the bar name with its weight) opens a list of bars plus "No plates". Picking one redraws the plates and is remembered for that lift only after Done.
+- Lifts with dumbbells, cables, kettlebells, bands, assisted machines and cardio show no plate row.
+- "Done" saves the number into the set box, and on a weight it also copies the new weight to the later unlogged sets of that lift. It never changes sets already logged.
+- Done on a logged set updates the saved set and re-checks its grade, so a lowered number loses a record or gold mark.
+- "Cancel" closes with no change.
+- Closing with the back button or cross after changing the number asks "Keep the change?" with Save or Discard.
+- Tapping a set already saved in a late added session says "That set is already saved. It stays as it is." and does not open.
+
+## Exercise history (exHistOvl)
+How to get there: Tap "History" under an exercise in a session, or choose History in the exercise More menu. It appears only after the exercise has been logged at least once.
+- The title is the exercise name.
+- A best line shows your best set with the date.
+- Each past session is a row with a date, the sets done and a marker.
+- An up arrow marks a better session than the one before, a dash marks a tie, and the oldest row has no marker.
+- If nothing is logged it says "Nothing on this one yet" (it may be unreachable since the link only shows with history).
+- A close cross or swipe down closes it.
+
+## Exercise More menu (exMoreOvl)
+How to get there: Tap the three dots at the right of an exercise name inside a session.
+- The title is the exercise name.
+- "History" appears only if the lift has been logged before and opens its history.
+- "Your note" opens the note sheet and shows a small "Saved" tag when a note exists.
+- "Swap this exercise" opens the swap sheet for that exercise.
+- "Edit this workout" opens the exercise changes sheet, or for your own workouts it leaves the session and opens the builder at that exercise.
+- Choosing any row closes the menu first.
+- A close cross or swipe down closes it.
+- Separate buttons beside the dots: the "How to do it" circle (shown only if instructions or a figure exist) opens the instructions, and a level up arrow can appear that opens level up.
+
+## Exercise note (exNoteOvl)
+How to get there: Tap "Note" under an exercise in a session, or "Your note" in the More menu.
+- The title is the exercise name.
+- A line explains the note is yours and stays on that exercise every time it comes round.
+- The text box holds your note, with an example in grey when empty.
+- The note saves itself shortly after typing stops, so none is lost.
+- Clearing the box and leaving removes the note.
+- A saved note shows on the exercise card in the session and the Note link looks marked.
+- The "Assisted machine" tick marks the lift as an assisted machine (lower number is stronger). It applies immediately and the box shows a check when on.
+- The "Info" button explains what assisted machine means.
+- "Done" closes the sheet and refreshes the session.
+- Leaving the sheet by back button or cross also saves the note.
+
+## Exercise changes (exEditOvl)
+How to get there: Choose "Edit this workout" in the exercise More menu during a session on a built in workout.
+- The title is the exercise name, with a small bin icon beside it.
+- The bin asks to remove the exercise with a choice of "Remove permanently" or "Just today", and shows an Undo after.
+- The bin is greyed out and cannot be used once sets are logged on that exercise today.
+- Rest chips offer the preset rests, plus a Custom chip.
+- The Custom chip opens minute and second boxes with an OK button, and shows the custom time on the chip once set.
+- The current rest chip is highlighted.
+- A sets counter has minus and plus buttons. Minus never goes below one set and plus adds a copy of the last set.
+- A line shows the target for each set and, if in a superset, says rest and rounds apply to all the exercises in it.
+- If the exercise sits in a superset or circuit, a list shows each member with its order number, an up and a down arrow to move it, and an "Out" button (circuits of three or more) to take it out while the rest stay linked.
+- An "Unlink" link on that list breaks the whole superset into separate exercises.
+- The sheet stays open while moving, ejecting or unlinking.
+- If the exercise is alone and other blocks exist, a "Superset" button opens the partner picker.
+- The question "Keep this change?" is followed by three buttons: "Cancel", "Just today" and "Save permanently".
+- "Just today" applies to this session only. "Save permanently" changes the workout for future weeks too.
+- Saving closes the sheet, refreshes the session and the home screen, and plays a click sound.
+- Taking out or adding exercises is not done here (see Add an exercise note below).
+
+## Superset partner picker (exJoinOvl)
+How to get there: Tap "Superset" inside the exercise changes sheet (only when the exercise is not already in a superset).
+- The title is "Superset it with" with a close cross.
+- A line explains the two run back to back with one shared rest and that it lands right after the held exercise.
+- Every other exercise or existing superset in the workout is listed, with its name and a second line (the group title, or "superset" with the other names).
+- Tapping one joins them, closes this and the changes sheet, and refreshes the session.
+- Nothing is selectable if there are no other exercises.
+
+## Add an exercise (older list) (exAddOvl)
+How to get there: (may be retired) Nothing opens it. The page comment says it stays only so close calls land; the live picker is a different sheet (axOvl) that "Add one more exercise" and the builder open.
+- (may be retired) It would show a search box and a list of up to sixty library lifts not already in the workout.
+- (may be retired) Tapping a lift would ask "Add it permanently?" with Add permanently or Just today.
+- (may be retired) It would show "Nothing matches that." for an empty search.
+
+## How to do it (instrOvl)
+How to get there: Tap the "How to" link or the "How to do it" circle on an exercise in a session. It shows only for exercises that have written instructions or a moving figure.
+- The title is the exercise name.
+- Two moving lifter figures (front and side views) play automatically when the exercise has a figure, and stop when the sheet closes.
+- The figures move regardless of the Animation setting.
+- "Set up" shows one written sentence.
+- "Do" shows a bulleted list of cues.
+- "Avoid" shows the common mistake in italics.
+- Exercises with only a figure show only the figures and hide the three written parts.
+- A custom exercise with only a link you typed opens that link in the browser instead of this sheet.
+- A close cross or swipe down closes it.
+
+## Swap exercise (swapOvl)
+How to get there: Choose "Swap this exercise" in the exercise More menu in a session.
+- The title is "Swap exercise" with a close cross, and a line says "This swap is for today only."
+- A search box filters the list by name as you type.
+- With no search, a top row "Keep (exercise name)" with "remove any swap" undoes an earlier swap.
+- "Comparable" lists lifts for the same muscle group, alphabetically, each with name, planned sets and a moving lifter picture when one exists.
+- "Everything else" lists the rest alphabetically.
+- Pump Day exercises only swap with other Pump Day exercises, and ordinary workouts never offer Pump Day ones.
+- Lifter pictures animate only for rows currently on screen while scrolling.
+- If the search matches nothing it says "Nothing matches that."
+- Tapping a lift replaces the exercise for today only and closes the sheet.
+- A swapped exercise shows a gold "SWAPPED" tag on its card.
+- If sets were already logged, those sets stay with the original lift and the new lift appears right after with the remaining sets at its own suggested weight, with no question asked.
+- If nothing was logged, the swap simply replaces it.
+
+## Quick timer (timerOvl)
+How to get there: Tap the stopwatch icon button in the top bar of the home screen.
+- The title is "Quick timer" and a line says it starts a rest timer without logging a set.
+- A tall bar (the heat bar) is dragged up or down to choose the time, from 0:15 at the bottom to 5:00 at the top in 15 second steps, with a tick sound at each step.
+- A big time number and the words "Drag up for more" sit beside the bar.
+- The bar fill rises as you drag.
+- The sheet always opens at 0:15.
+- The Start button reads "Start 0:15" and updates to the chosen time.
+- Tapping Start closes the sheet and starts the rest timer pill with that time.
+- No way to type a time is offered.
+
+## Pump Day (pumpOvl)
+How to get there: Tap the Pump Day card in Saved workouts or on the home screen, or the Pump Day side tab, once at least one kind is unlocked and no Pump Day is in progress.
+- If nothing is unlocked yet, no sheet opens and a note says when Upper, Lower and Full body open.
+- If a Pump Day is already in progress, tapping goes straight to it with no sheet.
+- The title is "Pump Day" with a line saying it is high reps, light weight, short rests, and that its numbers stay separate.
+- Three kind buttons: Upper, Lower and Full body, each with a lifter picture.
+- The picked kind is highlighted and its lifter animates; the others show a still.
+- A locked kind is greyed and cannot be tapped, and shows a progress bar and "x of y".
+- The sheet opens on the last used kind, or the first unlocked one.
+- "What do you have today?" offers three choices: Gym, Dumbbells and Nothing. The picked one is highlighted and remembered.
+- Tapping a kind or equipment choice plays a tick.
+- "Delete Pump Day" asks "Delete Pump Day?"; confirming removes it from Saved workouts, closes the sheet and offers an Undo. Settings has a way to put it back.
+- "Not now" closes the sheet.
+- "Start" saves the kind and equipment choice, closes the sheet and starts a Pump Day workout.
+- A close cross or swipe down closes it.
+
+## Lower targets (easeOvl)
+How to get there: From "Lower targets" in the day sheet or the workout menu, or by tapping "Show me" on the question asked at launch about targets that are too heavy (after an import or a raise that did not stick).
+- It walks through one exercise at a time. The line under the title reads "One exercise to look at." or "Exercise 2 of 5."
+- The title is "Out of reach" (heavier than your best) or "Not on the machine" (the weight does not exist on that machine).
+- The exercise name is shown with what it asks for and what your best is (or what the machine has).
+- A line says where it stands, such as "in Push Day and Pull Day" or "in 3 of your workouts".
+- "Use (best weight)" changes that lift everywhere it stands, keeping the same reps, plays a click and moves to the next exercise.
+- "Keep (asked weight)" leaves it and moves to the next.
+- "Stop for now" closes the sheet. Unviewed exercises come back at the next launch.
+- After the last exercise the sheet closes by itself with a small buzz if any change was made, and the list stops coming back.
+- The sheet does not open when nothing needs attention.
+
+## Walk entry (walkAddOvl)
+How to get there: In History, tap "Add a walk" (the plus row in the walks area or the plus button on the walks heading).
+- The title is "Add a walk" with a line "For a walk the phone did not record."
+- A date field starts on today.
+- A minutes field starts empty.
+- A steps field is optional and starts empty.
+- "Add" saves the walk to history with a noon timestamp, sorts walks by date, closes the sheet and refreshes History.
+- Missing date or less than one minute shows "Give it a date and at least one minute."
+- "Cancel" closes with no change.
+- Leaving the sheet after typing minutes asks "Keep the change?" with Save or Discard.
+- It sits above the History sheet.
+
+## Workout length (minsOvl)
+How to get there: In History, open a finished workout and tap the time button ("Add the time" or the minutes shown). The button is missing on entries marked as not a real session.
+- The title is "Workout length" and a line says "Minutes from the first set to the finish. Save it empty or as 0 to remove it."
+- A number box (0 to 600) opens filled with the current minutes and focused with its text selected.
+- "Save" stores the minutes (capped at 600) and refreshes History.
+- Saving empty or 0 removes the time.
+- A negative or invalid entry closes the sheet and changes nothing.
+- "Cancel" closes with no change.
+- It sits above the History sheet.
+
+## Last set prompt (lastOvl)
+How to get there: Appears by itself about one second after you log the final remaining set of a workout (a second and a half after a record or level up set). It does not appear when opening an already complete workout or if another sheet is open.
+- The title is "That was your last set".
+- "Finish workout" closes the prompt and opens the finish flow.
+- "Add a note" closes the prompt, shows the workout note box and scrolls to it.
+- "Add one more exercise" closes the prompt and opens the add an exercise picker.
+- "Not yet" closes the prompt and leaves the workout open.
+- If a set is unticked and logged again later, the prompt shows again.
+- No rest timer starts after the last set.
+# Stage 3-builder
+
+## Saved workouts shelf (savedOvl)
+How to get there: the "Saved workouts" plate at the bottom of the home screen; also opens after you drag a card onto it, after a bonus workout is saved, and after the Pump Day reward ("Show me").
+- Title reads "Saved workouts" (or the app's themed word) with a plus button and a close X at the top right.
+- The plus button opens the "Add a workout" chooser (dfOvl).
+- The X closes the shelf.
+- A small hint, "Not part of the week. Open one whenever you want it.", shows only when at least one workout is saved.
+- The Pump Day card is always first. It shows locked with a progress bar until a kind is earned, shows a level up arrow when ready, shows "Resume x/y" if open, and is hidden if the owner removed it.
+- Tapping an unlocked Pump Day card opens it.
+- Tapping a locked Pump Day card should explain how to earn it, and the three progress bars (upper, lower, full) should read correctly.
+- Each saved workout is a card with its name, a grip on the right, and a pill: "Resume x/y" if started, "done" if finished this week, or a level up arrow if ready.
+- Tapping a saved card opens that workout's session.
+- Tapping the level up arrow on a card opens the level up sheet and does not open the workout.
+- Holding a card (not on the grip) opens its menu (mkActOvl).
+- Holding the grip about half a second then dragging lifts the card; the shelf closes and the card floats over the week, and dropping it on a day places it there.
+- Dropping onto a full day should be refused and the card should return.
+- Empty state: a "Forge me a week" card plus the line "Your own workouts sit here too, once you build one."
+- Tapping the empty state "Forge me a week" card closes the shelf and starts the week forge wizard.
+- Tip at the bottom: "Hold the lines on one, then drag it to a day."
+- A "Scrap heap (n)" button appears only when something has been deleted, and opens the Scrap heap.
+- Shelf cards should show done and resume states correctly and the shelf should refresh after anything moves in or out.
+- Going over the 10 workout limit shows "Saved workouts is full at 10. Delete one first." wherever it can happen (taking a workout off a day, duplicating, calendar removal).
+- Starting a workout or opening the builder from here closes the shelf first.
+
+## Add a workout chooser (dfOvl)
+How to get there: the plus in Saved workouts; the plus on an empty or non full day; "Add another workout" in a day's menu; "Forge it for me" and "I'll build it" on an empty day sheet.
+- Heading is "Add a workout" with "Where does it come from?" (from Saved) or the weekday name with "What goes on it?" (from a day), plus a close X.
+- Card "I'll build it" opens the new workout builder (to Saved, or onto that day).
+- Card "Forge me a week" (Saved version only) closes this and opens the week forge wizard.
+- Card "Forge me a workout" (Saved version only) asks "Which day?" with seven day buttons.
+- In the day picker, full days show "full" and are greyed and dead; a free day closes the shelf and goes to the forge steps.
+- Card "Bring one in" (Saved version only) opens Bring a workout in.
+- Day version has two cards: "I'll build it" and "Forge it for me".
+- "Forge it for me" asks "What do you have?" with Gym, Dumbbells, Nothing. The remembered choice is highlighted.
+- Choosing Nothing skips the kind question and forges a full body day.
+- Gym or Dumbbells goes to "What kind of day?" saying "Built on [day], with dumbbells / for a gym."
+- First card "Pick for me" gives a reason line for what the week is missing.
+- Four kind cards each show a small animated lifter: Push day, Pull day, Leg day, Full body day, each with a muscle description.
+- Picking a kind closes the sheet and plays the forge animation, then the day is filled.
+- The lifter animations should stop when the sheet closes.
+- The close X should close the sheet at every step.
+
+## Scrap heap (scrapOvl)
+How to get there: the "Scrap heap (n)" button inside Saved workouts (only visible when something was deleted).
+- Heading "Scrap heap" with a close X and the hint "Workouts you deleted. Put one back and it lands in Saved workouts." (hold)
+- Empty state: "Nothing in it. A workout you delete waits here."
+- Each entry shows the workout name, "Deleted today / yesterday / n days ago / date", and how many exercises it had.
+- "Put it back" returns the workout to Saved workouts (never straight onto a day), closes the heap and shows "[name] is back in Saved workouts. Hold the lines on it, then drag it to a day."
+- "Put it back" when Saved is full shows "No room for it" and changes nothing.
+- A restored workout should keep its exercises and not clash with an existing one.
+- "Delete for good" asks "Gone for good", then removes it and offers a 5 second UNDO bar that puts it back in the same spot.
+- The heap keeps 20 at most, dropping the oldest.
+- The count on the Scrap heap button should update after each action.
+
+## Workout menu (mkActOvl)
+How to get there: hold a week card, hold a saved card, hold a bonus card, the "Change" button or tapping a planned workout in the month calendar, or "Do workout again" from a locked card. Title is the workout name, and the same sheet has a close X.
+- Week card hold menu in this order (each only when relevant): "Show the level up", "Lower targets", "Edit", "Duplicate", "Add another workout" (only if that day has fewer than 3), "Move to Saved workouts" / "Take it off [day]" / "Take it off the week", and "Delete" (only for your own workouts).
+- Built in workouts have no Delete and no Move to Saved (the removal wording differs).
+- "Show the level up" appears only if a raise was declined earlier, and reopens that sheet.
+- "Lower targets" appears only if targets are out of reach, and opens the ease sheet.
+- "Edit" opens the builder on that workout.
+- "Duplicate" makes "[name] copy" in Saved workouts (not on a day); it is refused if Saved is full.
+- "Add another workout" opens the Add a workout chooser for that day.
+- "Move to Saved workouts" takes it off that day only and lands it on the shelf; refused with a message if a session is open on it.
+- Saved card hold menu: "Do workout again" (only if locked this week, asks to confirm), "Show the level up", "Lower targets", "Edit", "Duplicate", "Send" (share the workout), "Delete".
+- "Delete" from either menu asks "Delete [name]? It goes to the scrap heap, and sessions you already logged stay in your history." with Delete and Cancel.
+- After delete a 5 second UNDO bar restores the workout, its day and its place.
+- Delete is refused with a message if a session is open on it.
+- Bonus card hold menu: subtitle "A bonus, not on this week's plan."; "Open the session" and "Save this workout" (only if not already kept).
+- "Save this workout" sends it to Saved workouts and opens the shelf.
+- Calendar version: subtitle shows the date; "Move to another day", "Set its days" (not for a one off day), "Take it off".
+- Calendar "Move to another day" puts the calendar into move mode (see calendar section).
+- Calendar "Take it off" asks "Take [name] off [date]?" with "Just this one", "Every [weekday]" and Cancel.
+- A workout with an open session shows a "move busy" message instead of the calendar menu.
+- Buttons are dead for a moment after a long press and then work.
+
+## Workout builder screen (full screen, no overlay id; id "make")
+How to get there: "I'll build it" from a chooser or an empty day, the plus in Saved workouts, "Edit" in a hold menu, the calendar "Make a new one", or editing a session's exercises.
+- The header has a back arrow, a title following the workout's name (starts "New workout"), a subtitle ("Give it a name" while creating, then "n sets"), and a "Workout settings" button once the workout exists.
+- Stage 1 (creating): a "Name" field, a "Where it lives" note ("It goes on [day]." or "It goes to Saved workouts."), and "Create this workout".
+- If the builder was opened from the bare entry with no day chosen, "Where it lives" shows eight tiles: seven weekdays and SAVED.
+- Weekday tiles show "Free", "n on it" or "Full"; a full day says "That day is full. Move something off it first." and cannot be selected.
+- Tapping weekday tiles toggles several days; tapping SAVED clears them all.
+- On an existing workout, tapping a day tile places it right away, and refuses if a session is open on it.
+- "Create this workout" with no name shows "Name the workout first. It goes on the card."
+- After Create the screen moves to the work list and the workout is already saved.
+- Back arrow before creating, with a typed name, asks "Leave without creating?"; after creating it just leaves, since changes save as you go.
+- Back arrow from Workout settings returns to the work list.
+- Workout settings screen: Name field, a "This workout" row of toggles, the day tiles, "Done", and a red "Delete workout" (own workouts only).
+- Toggle "Mark done / Done this week" marks the workout finished for the week without logging; tapping again undoes it.
+- Toggle "Required" is ticked by default; unticking makes the workout optional, and re ticking restores it.
+- "Duplicate" (own workouts only) makes a copy in Saved.
+- Work list: heading "The work"; empty state "Nothing here yet. Add your first exercise."
+- Each exercise card shows a grip (not shown when inside a superset), the name, and a remove (bin) button.
+- Dragging the grip reorders; a superset or circuit moves as a block.
+- Removing an exercise with typed numbers or logged sets asks "Remove [name]? Its sets go with it." with Remove or Keep.
+- Any removal shows a 5 second UNDO bar that restores the exercise and its superset links.
+- A dropdown on each exercise chooses what a set counts in: Weight and reps, Reps only, Seconds for lifts; Minutes, Calories, Seconds for cardio.
+- Changing the unit resets the numbers to a sensible starting value (45 sec, 20 min, 200 cal, 10 reps).
+- Assisted machines show a tag "assisted, less is more".
+- Each set has its own line "Set 1, Set 2 ...", with weight and reps boxes for weight work or one box with a unit word for other kinds.
+- Weight box is limited to 2000 and reps to 999; negative or zero reps are corrected.
+- Each set has a clock button for its own rest (shows "none" or a time like 1:30); tapping opens minute and second boxes (0 to 30 min, 0 to 59 sec) with OK.
+- A minus and plus stepper under the sets changes the set count from 1 to 12 (minus is disabled at 1, plus at 12); plus copies the last set.
+- A "Superset" button on each exercise not already in a run opens the superset picker.
+- A superset or circuit group shows a header "Superset · n" (or "Circuit · n" for three or more) with an "Unlink" link; unlinking a group down to one exercise dissolves it.
+- "Add an exercise" at the end of the list opens the exercise picker (axOvl).
+- The final button reads "Done" (or the save word) and closes the builder; saving with no name shows the naming message.
+- Everything autosaves on each change, and the week and Saved lists should update behind the builder.
+- The shelf, if open, is closed when the builder opens.
+
+## Exercise picker (axOvl)
+How to get there: "Add an exercise" in the builder, in a session's edit mode, or in a session's exercise editor (plus button).
+- Header has a back arrow (to the muscle tiles), the title "Add an exercise", and a close X; tapping the dark area outside also closes it.
+- A "Search" box shows "Search N lifts"; typing jumps to a Search results list and clearing it returns to the tiles.
+- Muscle tiles with anatomy pictures and a lift count: Chest, Back, Shoulders, Arms, Legs, Core, Cardio, Mobility.
+- Tapping a tile slides to that muscle's lifts and the title becomes the muscle name; Arms, Legs and others show a row of picture chips with "All" first, to narrow further.
+- "All N lifts" link under the tiles shows every lift.
+- "New exercise of your own" link (also at the foot of every list) closes the picker and opens Add your own exercise; it is not offered when adding to a live session day ("built" mode).
+- The list has "YOUR RECENT LIFTS" (with "LAST weight x reps · date") and "EVERYTHING ELSE · A TO Z"; with nothing recent the heading is "A TO Z"; no matches shows "NOTHING MATCHES".
+- Lifts you have not done show "starts [first set]"; lifts already in the workout show "Already in this workout".
+- Tapping a lift ticks it; tapping again unticks; several can be ticked at once. In the builder, lifts already in the workout can still be ticked again; in other modes they are locked.
+- Custom exercises show a pencil that opens them for editing, without ticking the row (builder only).
+- Bottom bar reads "Tap lifts to add" (greyed) until something is ticked, then "Add N".
+- Adding in the builder appends each lift with its usual targets (your last weight if known) and scrolls to the new one.
+- Adding to a live session day asks "Add it permanently?" with "Add permanently", "Just today" and Cancel; adding to a session in edit mode adds directly.
+- Newly added exercises in a session flash briefly.
+- Scroll position should hold while ticking.
+- The old pickers mkPickOvl and exAddOvl exist but are not opened (see below).
+
+## Old exercise picker (mkPickOvl)
+How to get there: nothing opens it; it is kept only so close calls work.
+- (may be retired) A sheet with search, muscle chips, list and a "New exercise" button that is never shown; confirm nothing in the app opens it.
+
+## Add your own exercise (mkCexOvl)
+How to get there: "New exercise of your own" in the picker; also the pencil beside a custom exercise in the picker (edit mode).
+- Title "Add your own exercise".
+- Two buttons choose Lifting or Cardio, with a line under them: "Counted in weight, reps or a timed hold." or "Counted in minutes or calories, like a machine counts." The kind defaults to the builder's kind.
+- Explanatory text: "It joins the library and can be used on any day. Progress and personal bests track it like any other exercise."
+- Fields: "Exercise name", "Setup note (optional)", "Link to a demo (optional)" (a web address; "https://" is added if missing).
+- Toggle "Assisted machine" with an "Info" button that explains that a lower number means less help and grading runs backwards.
+- A folded "ADVANCED muscle and equipment, both optional" row with a caret; opening shows a Muscle row of chips (pick one, tap again to clear) and a "What it needs" row of equipment chips (pick several), plus a footnote about tagging.
+- In edit mode the Advanced fold opens by itself if tags are set.
+- "Add" with an empty name shows "Give it a name first."
+- A saved lifting exercise starts as 3 sets of 10 with 60 sec rest; cardio starts as 20 min.
+- After "Add" the exercise joins the library and is added to the workout straight away as a new row.
+- "Cancel" closes with nothing saved.
+- Going Back (hardware) with a typed name asks "Keep the change?" with Save or Discard.
+- In edit mode the title still reads "Add your own exercise", the kind buttons are hidden and replaced with a sentence, and the button still reads "Add" (check whether this wording should change); saving updates the name, note, link, assisted flag and tags and refreshes the list and builder.
+- A cex made from a session edit hands back to the session.
+
+## Superset picker (mkSSOvl)
+How to get there: the "Superset" button on an exercise in the builder.
+- Title "Run [exercise] with", plus the line "They run back to back, sharing one rest at the end. Pick as many as go round before you are back at the start."
+- Lists every other exercise in the workout with its first set line; ones already in another group are greyed with "Already running with another".
+- Tapping a row ticks it with a check mark; tapping again unticks.
+- Empty state: "Add another exercise first. There is nothing to run this with yet."
+- A seventh pick is refused with "A superset holds six at most. Save the rest for the next one."
+- The green button is hidden until something is ticked, then reads "Superset them" (one pick) or "Make a circuit of N" (more).
+- Confirming moves the picks to sit directly under the first exercise, links them, and the builder redraws with a group header.
+- "Cancel" closes with nothing changed.
+
+## Bring a workout in (bringOvl)
+How to get there: "Bring one in" on the Add a workout chooser (which is on the plus in Saved workouts).
+- Title "Bring a workout in" with "It lands in Saved workouts, ready to put on a day. Your week, your logs and your records are untouched."
+- A "Just tap the file" explainer shows only when the app can be handed files by the phone, otherwise it should not show.
+- "Find the file myself" opens the phone file picker for a workout file (json).
+- "Paste a code" switches to a paste view with a large text box "Hold here and paste", plus "Bring it in" and "Cancel" (Cancel goes back to the list).
+- "Bring it in" with an empty box shows "Nothing pasted"; a bad code shows "Could not read it"; a good code closes the sheet and asks "Add N workouts?" naming up to four, then adds them to Saved without changing existing ones.
+- "Send my week instead" asks whether to send as a file or as text, and does the share.
+- A file with no workouts shows "That week has no workouts in it."
+- There is no close X on this sheet; the only way back from the first view is the dark area or hardware back (check this).
+
+## Reforge / eased target question (rfOvl)
+How to get there: appears by itself when you start a workout whose lift was lighter than planned last time (and again today), or when planned targets sit well under what you lifted, only when nothing else is open and not in the tour.
+- Title "Reforge" with the exercise name, or "N exercises" when several are affected.
+- An animation: a cold sword is struck into the coals and heats from the tip (about 2.5 seconds); tapping the sheet skips to the question. Reduced motion or a calm setting skips straight to the question.
+- A sentence starting "We noticed..." explains what happened and offers a choice.
+- Single exercise shows old weight, an arrow and the new weight with the unit.
+- Several exercises show a list, one row per exercise (name, old weight, arrow, new weight).
+- Main button reads "Drop to [weight]", "Change to [weight]", "Move to [weight]" or "Drop both / all N" and writes the new targets.
+- Second button reads "Stay at [weight]" (or "Stay where I am") and remembers the choice so it is not asked again for the same session.
+- A note "Level ups bring it back up, one small step at a time." shows except when every row is a raise.
+- Afterwards the home screen and any open session refresh, and a level up sheet may follow after a short delay.
+- Assisted machines word things as help rather than weight.
+- Closing the sheet should stop the animation.
+
+## Forge a day (see Add a workout chooser above): same overlay, id dfOvl.
+- (Covered above.)
+
+## Weigh-in (bwOvl)
+How to get there: a "Log a weigh-in" row at the top of the Progress sheet. (may be retired) The Progress button is shelved in the footer and nothing found opens the Progress sheet, so this popup looks unreachable.
+- Title "Log a weigh-in" with "One weight per day. Enter the same date again to replace it. Save it empty to remove it."
+- A date field defaulting to today and a weight box with placeholder "Weight in [unit] · last [value]".
+- "Save" stores one entry per day, replacing the same date, sorted by date; weights under 50 or over 1500 show "Check the number".
+- "Save" with an empty weight removes that date's entry.
+- A missing date shows "Not yet / Give it a date."
+- "Cancel" closes; going back with a typed weight asks "Keep the change?".
+- After saving, the Progress sheet reopens showing current weight, change vs previous, change vs 30 days ago, and a chart once there are two or more entries.
+
+## Calendar day: add a workout (calPickOvl)
+How to get there: month view of the home calendar, select today or a later date, then the "Add a workout" button in the day panel (hidden for past days).
+- Title "Add a workout", subtitle is the chosen date, plus a close X.
+- Refuses with "That day already has 3 workouts. Move one off first." when the day is full.
+- List of every existing workout (from all weekdays, both weeks if two week mode, and Saved), each with a small label of its weekday or "Saved"; rest days are left out.
+- Tapping one closes this sheet and opens "Which days?" for it.
+- A button "Make a new one" closes this and opens the builder to make a new workout on that date's weekday (switching to the right week board if needed).
+
+## Calendar day: which days (calRepOvl)
+How to get there: from the calendar add list, or "Set its days" in a planned workout's menu.
+- Title is the workout name with "Which days?" and a close X.
+- A row of seven day buttons toggles which weekdays it repeats on; the selected day is pre ticked.
+- Selecting a day that already has 3 workouts shows "That day already has 3 workouts. Move one off first."
+- Two buttons: "Every week" and "Every other week" (every other week creates a two week program that starts out the same).
+- A live sentence reads like "Mon, Wed and Fri, every week" or "Pick at least one day."; notes appear: "Each day keeps its own weights." (several days, one week program) or "This gives you two weeks that take turns. They start out the same."
+- A small month preview shows how the choice will look on the calendar, updating as you toggle.
+- "Save" is greyed until at least one day is chosen; saving closes the sheet, shows "[name] is on your calendar." and removes it from Saved if it was there.
+- "Cancel" or X closes with nothing changed.
+
+## Calendar move and take off flow (uses the menu above, no overlay of its own)
+How to get there: "Move to another day" in the calendar workout menu.
+- The day panel changes to "Moving [name]" with "Tap the day it should be on." and a Cancel button.
+- Tapping a date moves it, with prompts: if it is already on that day, "[name] is already on that day."; if the day is full, the three workout message; if moved into a week once already, a refusal message.
+- For a repeating workout it asks "Move [name] to [date]?" with "Just this one", "Every [weekday]" and Cancel.
+- Tapping the original day cancels the move.
+- "Take it off" confirms and shows an UNDO style note such as "[name] taken off [date]."
+- Taking it off every weekday sends it to Saved, or refuses if Saved is full.
+# Stage 4-finish
+
+## Workout finished film (exportOvl)
+How to get there: finish a workout (Finish button, then confirm questions if sets are unlogged or the plan was edited). On Forge look it plays the film; on other looks or Animation Off it shows the plate with a short seal animation first.
+- The film shows a bronze crest with the workout name across the top, dips into a quench tub, steams, and settles. Tapping the crest skips the film to its end.
+- With Animation Off or phone reduce motion on, the film is skipped and the crest appears finished at once.
+- A quench sound plays during the dunk (respects volume and mute).
+- "Session logged" heading shows above the card.
+- Workout name shows large, with "Optional:" removed.
+- Date line shows the date and, if known, the session length (for example "47 min" or "1 h 5 min").
+- Big number shows sets done. Label reads "set" for one, "sets" otherwise, or "of N sets" when the plan had more.
+- A records row shows only if you broke records: number plus "new record" or "new records", up to three exercise names, and an arrow. Tapping it unfolds a list below.
+- The unfolded records list shows each exercise, the new best, and "was" the old best (formatted as weight x reps, seconds, minutes or reps). Tapping the row again folds it away.
+- Records pill on the crest (trophy and "N records" or "1 record") fades in after the film. Tapping it opens the Records list sheet. Hidden if no records.
+- Level up pill on the crest (flexing arm and "N level ups" or "1 level up") fades in after the film. Tapping it opens the Level up sheet. When every one is answered it changes to a "Level ups done" look. Hidden if nothing to raise.
+- A "Level up x N" row on the card, with the line "Tap to raise now, or later from the board". Tapping opens the Level up sheet. Hidden if nothing to raise or all answered.
+- "You did not get to" box lists up to three lifts skipped, then "and N more". Not tappable. Hidden if none skipped.
+- Pyro (the mascot) speaks a line after the film ends: "[Name] is done.", "One new record." or "N new records.", "One lift is ready to go up. Tap the pill to raise it." or "Every set counted. Good work." if nothing else.
+- The Done button closes the sheet, then may raise the "whole week complete" question (if every workout this week is done) and the Pump Day earned question.
+- A note line under the card exists but is never shown (may be retired).
+- A reopened workout finished again without new sets just leaves without showing this film.
+- Level up used to open by itself here; that auto open is no longer used (may be retired).
+
+## Records list (finRecOvl)
+How to get there: tap the records pill on the finish film crest.
+- Slides up from the bottom with a trophy, then "N records" or "1 record".
+- Each row shows exercise name, the new best, and "was" the old best.
+- The X in the corner closes it.
+- Tapping the dark area outside closes it.
+
+## Level up sheet (lvlOvl)
+How to get there: the level up pill or row on the finish film; the flexing arm on a workout card on the week board; the flexing arm on an exercise in a session; the day menu "Level up" or "Show the level up"; Pump Day arm; also opens by itself before your first set once a day (after Ease in and Reforge), and from the "Level up now?" question on app open.
+- Two swords slide in, clash with sparks, and a banner reads "Level up" with the workout name and "N lifts" or "1 lift". Sound effects play (clank per row).
+- Animation Off or reduced motion shows all rows at once with no clank.
+- Tapping anywhere on the sheet while rows are landing skips to the finished state.
+- Pyro mascot reacts: jolt, hop on each row landing, cheer on Level up, nod on Not yet, party on Level up all.
+- Each row shows exercise name, old number, arrow, new number (counts up), and a "+N" gain tag. Lifts without a plain weight show where it moves from and to.
+- Each row shows "You did ..." with what you did last time when known.
+- Each row has a "Level up" button. Tapping stamps the row with a tick and the new weight and plays a quench sound.
+- Each row has a "Not yet" button. Tapping stamps "NOT YET" and plays a thud.
+- An answered row has an "Undo" button that returns it to unanswered.
+- Footer while rows are open: a main button that reads "Level up all", "Level up the other N" (some answered), or "Level up the last one".
+- Footer second button "Remind me later" (or "Not today" when it opened before a session). It saves answers already given, keeps the rest waiting on the workout's arrow, and the app will ask once on next open.
+- Footer once every row is answered: "Done" button applies the raises and closes.
+- Empty state: title "Nothing to raise yet" with an "OK" button.
+- "Level up all" and "Done" write the new targets into that workout only.
+- The "Don't ask again" tick and "Not now for all" button are described in comments but no longer appear (may be retired). The Settings row "Level ups left for later" is the way to turn reminders off.
+- Closing by back or tapping outside records nothing.
+
+## Ease in sheet (backOvl)
+How to get there: appears by itself before the first set of a workout when some lifts have not been done for weeks.
+- Banner "Ease in" and a line like "3 exercises have waited 6 weeks" (or "N weeks or more").
+- A list per exercise showing struck out old weight, a down arrow (up arrow for assisted machines), new lighter weight and unit.
+- Note line "Just for getting going again. Level ups bring you back."
+- Main button "Ease it" (one lift) or "Ease all N". Writes the lighter weights into this workout.
+- "Keep my weights" button leaves everything as is.
+- After either, the Reforge or Level up question may follow after a short pause.
+
+## Workouts finished / history (histOvl)
+How to get there: "Workouts finished" button in the home footer (reads "Pieces finished" on the Forge look). Also opened by tapping a finished workout card. If no logs exist, a question "No history yet" appears instead (see Questions).
+- Title "Workouts finished". It opens on the latest day this week that has anything, else on the week summary.
+- Four tabs: Week, Month, All, Marks. The selected one is highlighted.
+- A Back arrow (top left) appears only in a detail page or in the Walks view; it returns to the week.
+- Share button at the bottom: shares the open session as text, or the whole history if none is open. On phone it opens the share sheet; in a browser it copies and the button briefly says "Copied". If nothing logged, shows "Nothing to share".
+- Done button closes the sheet.
+WEEK tab:
+- Header with a left arrow (earlier week), the week name ("This week", "Last week", or "Mar 3 to Mar 9"), and a right arrow (disabled and dimmed on this week).
+- Seven day circles with weekday letter and date. Colors: filled with the workout colour if trained, walk look if only a walk, a mark if a record was broken, ring for today, faded for future, highlighted when selected. Tapping a day with anything on it (or a missed workout) opens that day; tapping again closes it.
+- Day view lists that day's cards, or "Nothing logged this day." Below, a "Not done" box lists workouts planned that day this week and never done anywhere in the week.
+- Week summary line: "N of M workouts", sets, records, total time, and "the week before X" time.
+- Session card per workout: anvil mark, date, workout name, big set count with "of N sets", minutes, and a records tag. Marked done days show "Marked done"; extra sets show an extra line. Tapping opens the session detail page.
+- Empty weeks say "Nothing finished yet this week." or "Nothing finished this week."
+- Bottom row "Walks . N >" opens the Walks view (when walks exist) or "Add a walk" row opens the walk entry sheet (when none).
+MONTH tab:
+- Header with left and right arrows and "Month Year". Opens on the latest month with a log.
+- Sun to Sat grid. Days with a session are highlighted in the workout colour; today is ringed; tapping a logged day opens that session's detail page.
+ALL tab:
+- One list of every session and walk, newest first. Walk cards have a gold date and dashed edge and open the remove question when tapped.
+MARKS tab:
+- "N of 8 earned" and a shelf of eight shield marks: First workout (finish 1), Ten down (10), Four weeks (4 weeks in a row), Record breaker (25 records), Full pump (all three Pump Days), Fifty down (50), Thousand sets (1,000 sets), Quarter year (12 weeks in a row).
+- An earned mark is gold with its description; an unearned mark is dim with "x of y" progress. Not tappable.
+SESSION DETAIL page (tap a session):
+- Title becomes the date; workout name shows; "Extra sets" label if it was extra.
+- A time button ("Add the time" or the length) opens the minutes editor sheet to correct the length (empty or 0 clears it; over 600 caps).
+- Each exercise lists its sets as chips (weight x reps, "N reps", or "Ns held"). A SWAP tag shows if swapped. Record or top sets are gold; matching sets tinted.
+- Tapping a set chip turns it into number boxes with an OK button; editing removes its record badge.
+- The session note shows if one was saved.
+- "Delete workout" row asks "Delete [name]?" (see Questions), then 5 seconds to undo.
+WALKS view (from week tab):
+- Title is the week name or "All time". Shows an ember pill with the walking streak (when above 0), a plus button to add a walk, a big minutes number with a progress bar toward the weekly target, and "N WALKS . LONGEST N . N% OF N MIN".
+- Walk rows show a walker icon, short day, "N minutes", and distance, steps, calories, heart rate when known. Tapping a row asks to remove it.
+- "Sync walks now" row appears only where Health Connect is connected; shows "SYNCING..." then a result question.
+- "Every walk" button switches to all time (hours when over 90 min); then it reads "[week name] only" to go back.
+- Empty: "No walks yet this week.", "No walks that week.", or "No walks logged yet."
+
+## Progress (progOvl) (may be retired: nothing opens it)
+How to get there: no current entry point; the Progress button was shelved. It would also open after saving a weigh in.
+- Title "Progress", subtitle "N sessions logged . tap an exercise for its chart".
+- A key: up arrow up, down arrow down, dot held.
+- Empty state: weigh in and walks strips plus "Nothing logged yet. Finish a session and this fills in."
+- "THE LAST 8 WEEKS" strip (only if any sets): bar chart of weight moved per week (this week highlighted, biggest week in gold), range labels, rows for sessions this week, sets this week, weight moved, each with an arrow against the week before, and a caption "Arrows compare against the week before..."
+- BODYWEIGHT strip: "Log a weigh in" row (opens the weigh in sheet); if weigh ins exist, "Current (date)" with change, "Vs 30 days ago", a line chart (last 26), and range labels. With one weigh in no chart; message "Log one more session and a line appears here" style note does not show for it.
+- WALKS strip (only if a walk in the last 30 days): streak at the target minutes, this week's minutes out of target with a percent, longest walk and total hours.
+- "VS LAST SESSION" and "VS YOUR BEST EVER" lists: each exercise with its top set and an up, down or held arrow.
+- Tapping an exercise row opens its chart (tap again to close): "EST 1RM best and latest" for weighted lifts, "ASSISTANCE" for assisted machines (down is good), "BEST reps or sec" for bodyweight and holds; a line chart with a dot per session; first date, session count, last date; volume last and best. With under two sessions: "Log one more session and a line appears here."
+- The weigh in sheet (bwOvl, Back asks "Keep the change?") has date, weight box, Save; empty weight removes that day; a weight outside 50 to 1500 lb shows "Check the number"; missing date shows "Not yet".
+
+## Settings (settingsOvl)
+How to get there: gear icon on the home header and on the session header. Parts fold like an accordion, one open at a time; each header shows a short summary of what is chosen. First opens on the first part. Footer: version and name, "Terms" and "Privacy" links, and two credit lines (arm icon from Twemoji, muscle pictures from body highlighter).
+- Theme row (hidden in this release): shows current theme with CHANGE; opens the theme picker (may be retired).
+SOUND part (summary shows "Muted" at 0):
+- Volume slider 0 to 10 with a number (or "MUTED" at 0). Dragging changes it quietly; letting go plays the rest alert sample. Controls every sound in the app.
+- "Alert when rest ends" On and Off buttons. Off stops the rest alert sound only; the buzz still fires.
+- "Rest alerts" row with "Switch rest alerts on" button and note: shows only on the Android app and only when Android is holding notifications back. Tapping opens Android's own notification screen. Hidden once alerts get through.
+PREFERENCES part:
+- Animation: Full, Low, Off. Low and Off reduce or remove motion; Off also skips the finish film and level up animation.
+- Weight: lb or kg. Changing it re rounds untouched targets to the new plates and may show a note "Targets rounded to kilogram plates." or "...pound plates." Also follows into Distance until Distance has been chosen.
+- Distance: mi or km.
+- Icons: Color or Classic. Changing it reloads the app.
+- Level ups left for later: "Remind me" or "Don't remind". Don't remind stops the level up questions on app open and before sessions.
+- Week: "One week" or "Two weeks", with a line explaining two weeks take turns by the calendar. Choosing the other asks a question (see Questions) and closes Settings on yes.
+- Pump Day section appears only if Pump Day was deleted: "Put it back in saved workouts" button.
+WALKS part (Android only, hidden until Health Connect plugin exists; hides itself once connected):
+- "Connect to Health Connect" button (or "Health Connect not available" with a note about update needed or not installed). Note explains walks from Samsung Health or a watch flow in and nothing leaves the phone. Tapping asks Android for permission, then syncs.
+YOUR DATA part (summary "Backups, history, and starting over"; shows "A backup could not be made. Open this to see." if the last write failed):
+- "Automatic backup" tile (Android app only): status line (Off, On after next workout, "Saved [date], in Documents under a Forge folder", or red "could not be written last time") and an On/Off button. Tapping anywhere on the tile toggles it. Turning on writes one at once and shows a "Backup on" note.
+- "Its own history" tile (always): status line ("It starts keeping one as soon as you log something", "One day in it so far...", or "N days kept, back to [date]") and "Open" button. Opens the Go back to a day sheet.
+- "A backup in your Drive" tile (only where Google sign in works): On/Off with status ("Off. Nothing is sent anywhere.", "On. It goes up after your next workout.", "Sent [date], to a Forge folder in your Drive.", or red failure line). Turning on starts Google sign in; turning off asks Pause or Disconnect.
+- "A BACKUP YOU KEEP" group: "Make a backup" (everything in one file), "My history as text" (readable, cannot be restored), "Copy my history" (to clipboard, button says "Copied" briefly). Each asks "Where should it go?" or says "Nothing to export" or "Nothing to copy" if no sessions. Make a backup on a phone with no sessions still works.
+- "STARTING OVER" group: red "Restore a backup" (replaces everything). Footnote "New phone, or something went wrong. It asks you twice." Flow: explain question, then phone file picker, then count and replace confirmation, then the app reloads.
+LEARN part (summary "Hints are on" or "Hints are off"):
+- Hints: "Show them again" always; "Turn them off" only while hints are on. Show them again confirms with a note "Hints are back...". Turning off shows a line in the hint bar "They are in Settings if you change your mind."
+- Practice run: "Replay the first run . nothing is saved" closes Settings and starts a sandbox copy of the first run; leaving throws it away.
+- Not in Settings: Google Calendar, a watch switch, a standalone notification toggle, a sound on/off per effect.
+
+## Theme picker (themeOvl) (may be retired)
+How to get there: CHANGE on the Settings Theme row, which is hidden in this release (themes are switched off).
+- Title "Choose a theme" and line "Each one is its own place, and changes everything: palette, lettering, and the sounds it makes."
+- Four cards with icon, name and description: Obsidian, Tundra, Forge, Moonwell. Tapping one applies it; the current one shows "CURRENT".
+
+## Go back to a day (vaultOvl)
+How to get there: Settings, Your data, "Its own history" tile, "Open" button. If empty, shows a "Nothing kept yet" question instead.
+- Title "Go back to a day" with X button (closes).
+- Explainer: every day you logged something is kept by the app; going back asks first and writes today down first.
+- A row per day, newest first (max 400): "Today", "Yesterday" or the date; a CHECKPOINT tag where relevant; "N sessions" count; and a "Go back" button.
+- Footnote when old days were merged: "The N oldest days were folded into the first entry to save room. Nothing you have now was lost."
+- Go back asks a confirm question (see Questions); on yes the app reloads on that day.
+
+## Shared question box (askOvl)
+How to get there: any confirmation, notice or choice in the app. It has a title, message, optional banner strip above the title, optional "i" info button that reveals a longer line, a main button (default "Confirm", or "OK" alone when it is just a notice), an optional alternate button, and Cancel (or a custom label; hidden for pure statements). Delete style questions use a red outline main button. Questions asked while another is open queue behind it; an identical one already waiting is dropped. Back button on the sheet cancels.
+Questions the app can show (title, then buttons):
+Finish and sessions
+- "Nothing logged yet": "Log a set first." OK.
+- "Finish with N left?": N sets still unlogged, can open again later. Finish / Cancel.
+- "Keep the changes?": changed the workout during the session. Save permanently / Just today / Cancel.
+- "This workout is complete": reopened finished workout, anything you log is saved under today. Log it today / Cancel.
+- "Close out the open session?" (also "...sessions?"): another session still has sets; logging here closes it out. Close out and log here / Back to session / Cancel.
+- "Nothing to log": "Nothing on this set yet. Tap the number, set what you did, then log it." OK.
+- "Already saved" note: set from a reopened workout cannot change. OK.
+- [Workout name] (reopen question for a finished day): "Finished today or [day], N of M sets." View workout / Do workout again / Cancel.
+- "Do workout again": start fresh this week, history stays. Do workout again / Cancel.
+- [Workout name] "You did not get to it last week": banner "FROM LAST WEEK". Start it / Let it go.
+- "You did not get to [name] last week": banner "NEW WEEK". Do it today / Let it go.
+- "A new week": "Your week has been reset." plus lines about missed workouts. OK only.
+- "The whole week, complete": offered once per week after the last day. Go round again / Cancel.
+Levels and ease
+- "Level up now?": "[Workout] has N level ups waiting." YES / NO. NO leads to "Remind you again?" YES / NO (flexing arm opens it any time).
+- "Targets worth a look" / "A weight the machine does not have" / "Weights the machines do not have": exercises asking for weights their machine lacks. Show me / Later / Leave them.
+- "A raise that has not stuck" / "Raises that have not stuck": raised weights not matched since. Show me / Later / Leave them.
+- "Worth a look after the import": imported file asks for weights never lifted. Show me / Later / Leave as imported.
+- "Assisted machine": explains assisted machines and lower is better. Got it only.
+Backups, files and restore
+- "This was not saved": storage full, make a backup. OK.
+- "Guard your history?" (one time nudge after 5 or more sessions with no backup): on Android Turn it on / Cancel; elsewhere info with OK.
+- "Back it up for you?": Google Drive backup offer, once, after a workout (an info line says it goes to a Forge folder in your Drive). Back me up / Keep me offline.
+- "Turn Drive backup off?": Pause / Disconnect / Cancel.
+- "Could not reach Drive": OK.
+- "Where should it go?": Save to phone / Send / Cancel. "Nothing to export" and "Nothing to copy" notices.
+- "Copied instead": saving or sharing failed, copied to clipboard. OK.
+- "Restore a backup?": Choose a file / Cancel.
+- "Could not read it": file is not a Forge backup. OK. (Same title is reused for a wrong week file, a bad pasted workout, and a vault day that cannot be rebuilt.)
+- "Restore N sessions?": shows the backup's session count and date, replaces current data, cannot be undone. Restore (red) / Cancel.
+- "Go back to [date]?": Go back / Cancel (vault). Also "Nothing kept yet" (empty vault, OK), "Try it again" (day moved while list was open, OK).
+- "Let the rest alert reach you?": Android is holding notifications back. Open the setting / Cancel.
+- "Walks synced": result of manual sync. OK. "Could not sync": Health Connect did not answer. OK.
+Sharing and importing workouts
+- "Share this workout": Save to phone / Send / Cancel.
+- "Share your week": Save to phone / Send / Cancel. "Send your week": As a file / As text / Cancel. "Nothing to share" notices (also from history Share).
+- "Add N workouts?": lists names, goes to Saved workouts. Add them / Cancel. Then "Added" notice.
+- "Nothing to add" (empty week file), "Nothing pasted", "Could not read it" (pasted code), "Could not read it" (week file) notices.
+Workouts, plan and builder
+- "Two week program": This board becomes Week 1. Switch to two weeks / Cancel.
+- "One week program": other week's workouts move to Saved workouts. Switch to one week / Cancel.
+- "It has its own copy now": one time note when a workout is put on a second day. OK.
+- "Take [name] off [day]?": Just this one / Every [weekday] / Cancel. "Move [name] to [day]?": Just this one / Every [weekday] / Cancel (calendar view).
+- "Delete [name]?": goes to scrap heap, history stays. Delete / Cancel (two places).
+- "Delete [name] for good?": 5 seconds to undo, from the scrap heap. Delete / Cancel.
+- "Back from the heap" notice; "No room for it" notice (Saved workouts full).
+- "Leave without creating?": new workout has a name but is not created. Leave / Cancel.
+- "Remove [exercise]?": its sets go with it. Remove / Keep.
+- "Remove [exercise]?" (in session): comes off this workout. Remove permanently / Just today / Cancel.
+- "Add it permanently?" / "Add them permanently?": Add permanently / Just today / Cancel.
+- "Keep the change?": unsaved edit on a sheet. Save / Discard.
+- "Delete Pump Day?": Delete / Cancel (Settings can put it back).
+- "You earned a Pump Day": banner "Unlocked". Show me / Later; the three Pump kinds melt under it.
+- "Your week is forged": after the first run builder. Show me the week only.
+- "Hold on" notes (generic, OK only) for things like Saved workouts full, a day full, Hints back, Targets rounded, Copied, Saved, Backup on, Backup not saved, Not disconnected.
+History and walks
+- "No history yet": "Finish a session and it will show up here." OK.
+- "Delete [workout]?" in history detail: erases N sets from [date], 5 seconds to undo. Delete (red) / Cancel.
+- "Remove this walk?": date and minutes, sessions untouched. Remove / Cancel (5 second undo).
+- "Not yet" (walk or weigh in missing date) and "Check the number" (bad body weight) notices.
+App exit
+- "Close Forge?": "Forge closes. Your session stays exactly where it is. Nothing is lost." Close / Cancel (Android back button on home screen; wording changes by theme).
