@@ -170,6 +170,8 @@ questions (splash overlap, rest chips wrapping in the builder) that only the pho
 
 **Release plan and scope freeze (owner, 19 Dec):** the app is feature frozen for release 1. From here only three kinds of work go in: fixing something broken, a store requirement, and wording. Every new idea goes in the backlog below and waits for the next round. Pyro has his floating hands (v5.412) and is done for release 1.
 
+**Armor finish is in release 1 (owner, 19 Dec):** the finish screen earns the armor piece for the muscle group the workout trained most. It counts as finishing planned work, not a new feature: the quench and steam finish was started and never finished, and the finish screen was part of the first plan. Only the piece on the finish screen goes in. A rack or collection of pieces is earned gear and stays in the backlog. Owner rule for every idea from here: say whether it is needed for release 1 or a nice to have, checked against this scope.
+
 Good enough to release means all of these are true:
 1. A brand new person can go from install to a finished first workout with nothing breaking (welcome, setup, week, log sets, finish, level up).
 2. The owner's own data survives the update, and backup and restore work.
