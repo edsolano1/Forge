@@ -187,6 +187,7 @@ How to get there: Tap a workout card on the board, Resume pill, a Saved workout,
 - Finishing a reopened workout with nothing added just closes with nothing changed.
 - When the last set is logged a "That was your last set" popup appears after a moment with options to finish, add an exercise or add a note.
 - If nothing is logged for five minutes after the rest ends, a "Still there? Your workout is open." alert sounds and buzzes and a notification is posted.
+- The same "Still there?" notification reaches the watch and buzzes it. The watch app draws nothing of its own for this: Android mirrors the phone's notification (it is not marked phone only, and the watch app does not turn mirroring off). Not yet seen on the real watch; check it in the phone test run, and check that Forge notifications are allowed for the watch in the Galaxy Wearable app.
 - After a break away from training, a "Back after a break" ease in question appears about three quarters of a second after opening. A Reforge question appears if lifts came up well short last time, and a level up question if raises are ready. They come one at a time, but answering ease in can open Level up or Reforge right after.
 - Opening a session never shows a hint over the new workout until it has settled.
 - A session whose date has passed and that has sat idle four hours (both, not either) is auto closed at launch and its sets filed into history; a same day session stays open to resume.
