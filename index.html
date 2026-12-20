@@ -4234,6 +4234,15 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     
   </div>
 </div>
+<!-- Machine steps (v5.418): how much this machine goes up by, asked once per lift and kept. -->
+<div class="ovl" id="msOvl">
+  <div class="sheet" style="max-width:420px">
+    <h3 id="msTtl">How much does this machine go up by?</h3>
+    <div class="footnote" id="msWhy" style="margin:0 2px 12px"></div>
+    <div class="pk-kits" id="msChips"></div>
+    <div class="sheet-btns" style="margin-top:16px"><div class="btn" id="msNo" onclick="msPick(0)">Not sure</div></div>
+  </div>
+</div>
 <div class="ovl" id="exNoteOvl">
   <div class="sheet" style="max-width:420px">
     <h3 id="exNoteName" data-ttl="Your note">Note</h3>
@@ -9127,7 +9136,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.417';
+var APPV='v5.418';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -9726,8 +9735,9 @@ function backGap(exId){
 function backDown(id,name,w,n){
   var dn=!invEx(id),isdb=isDb(id,name),x=w;
   for(var i=0;i<n;i++){
-    var ln=isdb?null:latticeNext(id,x,dn),nx;
-    if(ln!=null)nx=ln;
+    var ln=isdb?null:latticeNext(id,x,dn),nx,ms=mStep(id);
+    if(ms)nx=mNext(x,dn,ms);
+    else if(ln!=null)nx=ln;
     else{
       var st=stepFor(id,x),plate=(x>=40?5:2.5);
       if(isdb)nx=dbWalk(x,dn,st);
@@ -10242,6 +10252,58 @@ function paceFor(id,w){var u=paceU(id,w);return u?ls(u):0;}
 // Machines also do not step the way their logs suggest: add-on plates, half pins and different
 // machines in different gyms. 2.5 is the smallest step anywhere and never dangerous; anything
 // bigger he dials himself. Kilograms keep their plate step (plateNext), which is already small.
+// ---- MACHINE STEPS (v5.418, owner, 20 Dec) ----
+// The 2.5 lb rule above is safe but it does not know the machine: his leg press stack goes by 20,
+// and Ease in offered 235 from 240, a weight it does not have (owner: "this is not the first
+// time"). So each lift can remember how its machine steps, set once by him, never guessed from
+// the log (the v5.354 lesson). Once set, a level up, Ease in, Reforge's notch, the number
+// sheet's plus and minus and the watch wheel all move by it, snapped to that machine's own
+// rungs: 235 eased is 220, raised is 240. Not set, nothing changes. Asked once per lift, the
+// first time he logs a weight that is not the one on the plan (msSoon), and always changeable
+// from the lift's menu. DB.mstep[exId] is the step in pounds; DB.msAsk[exId] means asked.
+function mStep(id){var s=(DB.mstep||{})[slotBase(id)];return s>0?s:0;}
+function mNext(x,dn,s){
+  var k=x/s,q=dn?Math.ceil(k-0.002)*s:Math.floor(k+0.002)*s,n=dn?q-s:q+s;
+  return n<0?0:Math.round(n*100)/100;
+}
+function mStepDsp(lb){return UNIT_KG?Math.round(lb/LB_PER_KG*100)/100:lb;}
+function mStepChoices(){return UNIT_KG?[1,2.5,5,10]:[2.5,5,10,15,20];}
+function mStepOk(id,name){var d=EX[id]||{};return !(d.cardio||d.bw||isDb(id,name||d.name));}
+var MSID=null;
+function msOpen(id,why){
+  if(!mStepOk(id))return false;
+  MSID=id;var cur=mStep(id),nm=(EX[id]||{}).name||'this machine';
+  document.getElementById('msTtl').textContent='How much does '+nm+' go up by?';
+  document.getElementById('msWhy').textContent=why==='ask'
+    ?'You changed the weight Forge planned. Tell it the machine\'s step and it will only offer weights this machine has.'
+    :'Forge will only offer weights this machine has: level ups, easing back in, and plus and minus.';
+  document.getElementById('msChips').innerHTML=mStepChoices().map(function(v){
+    var lb=UNIT_KG?Math.round(v*LB_PER_KG*100)/100:v,on=cur&&Math.abs(mStepDsp(cur)-v)<0.01;
+    return '<button class="pk-kit'+(on?' on':'')+'" onclick="msPick('+lb+')">'+v+' '+wUnitName()+'</button>';}).join('');
+  document.getElementById('msNo').textContent=cur?'Clear it':'Not sure';
+  document.getElementById('msOvl').classList.add('on');
+  return true;
+}
+function msPick(lb){
+  var id=MSID;if(!id)return;
+  DB.mstep=DB.mstep||{};DB.msAsk=DB.msAsk||{};
+  if(lb>0)DB.mstep[id]=lb;else delete DB.mstep[id];
+  DB.msAsk[id]=1;saveDB();
+  closeOvl('msOvl');MSID=null;
+  try{if(sessionOpen())renderSession();}catch(e){}
+  try{wearPush();}catch(e){}
+}
+// Asked after a logged set whose weight is not the plan's, once per lift, never over another sheet.
+function msSoon(wk,slot,i,exId,e,dayDone){
+  if(SANDBOX||dayDone||!e||!(e.w>0))return;
+  if(mStep(exId)||(DB.msAsk||{})[exId]||!mStepOk(exId))return;
+  var A=DB.active[wk],rf=null;
+  edAllRows(wk).forEach(function(row){if(rf)return;var r=rowFor(A&&A.swaps,row,wk);if(r.id===slot)rf=r;});
+  if(!rf||rf.data.bw||!mStepOk(exId,rf.data.name))return;
+  var lines=String(rf.data.sets||'').split('\n'),tg=parseTarget(lines[Math.min(i,lines.length-1)]);
+  if(!tg||tg.type!=='wr'||!(tg.w>0)||gradeW(tg.w)===gradeW(e.w))return;
+  setTimeout(function(){try{if(CUR===wk&&!topOvl())msOpen(exId,'ask');}catch(err){}},1300);
+}
 function stepFor(id,w){
   if(!UNIT_KG)return 2.5;
   return w>=40?5:2.5;
@@ -10357,8 +10419,9 @@ function levelPlan(wk,showAll){
       // on an untrained lift it asks for one rung and so is exactly dbNext.
       var isdb=isDb(id,rf.data.name);
       var ln=isdb?null:latticeNext(id,base,down);
-      var nw;
-      if(ln!=null)nw=ln;
+      var nw,ms=mStep(id);
+      if(ms)nw=mNext(base,down,ms);
+      else if(ln!=null)nw=ln;
       else{
         // A learned machine lattice is unit-agnostic and steps by itself; plain plate
         // math steps in the display unit's own plates (2.5/5 lb, or 2.5/5 kg in kg mode).
@@ -14660,8 +14723,9 @@ function saveEdit(){
 }
 // One real step of a lift's weight, up or down: the level up's own chain (v5.305).
 function notchW(id,name,x,dn){
-  var isdb=isDb(id,name),ln=isdb?null:latticeNext(id,x,dn),nx;
-  if(ln!=null)nx=ln;
+  var isdb=isDb(id,name),ln=isdb?null:latticeNext(id,x,dn),nx,ms=mStep(id);
+  if(ms)nx=mNext(x,dn,ms);
+  else if(ln!=null)nx=ln;
   else{
     var st=stepFor(id,x),plate=(x>=40?5:2.5);
     if(isdb)nx=dbWalk(x,dn,st);
@@ -14930,6 +14994,7 @@ function toggleSet(id,i,rest,unit){
     try{idleArm();}catch(e){}                     // still there? five minutes after the rest
     try{if(dayDone)lastSoon(gr);}catch(e){}         // that was your last set
     try{rfSoon(id,i,exId,e,dayDone);}catch(err){}   // v5.362: two light sessions in a row
+    try{msSoon(CUR,id,i,exId,e,dayDone);}catch(err){}   // v5.418: how this machine steps, asked once
     WEARJUST={id:id,i:i,g:gr};   // v5.284: what this set graded, for the wrist's own cue
     try{wearPush();}catch(e){}   // the wrist moves on with the phone
     try{
@@ -15175,13 +15240,15 @@ function openExMore(id){
     hist:'<svg viewBox="0 0 20 20"><path d="M3 15V9M7.3 15V5M11.6 15v-4M16 15V7"/></svg>',
     note:'<svg viewBox="0 0 20 20"><path d="M4 3.5h9l3 3v10h-12z"/><path d="M7 8.5h6M7 12h4"/></svg>',
     swap:'<svg viewBox="0 0 20 20"><path d="M3 7h11l-2.6-2.6M17 13H6l2.6 2.6"/></svg>',
-    edit:'<svg viewBox="0 0 20 20"><path d="M4 6h12M4 10h12M4 14h12"/></svg>'};
+    edit:'<svg viewBox="0 0 20 20"><path d="M4 6h12M4 10h12M4 14h12"/></svg>',
+    step:'<svg viewBox="0 0 20 20"><path d="M4 16h3v-3h3v-3h3V7h3V4"/></svg>'};
   function row(k,label,small){
     return '<button class="xm-row" onclick="exMoreGo(\''+k+'\')">'+I[k]+'<span>'+label+'</span>'+(small?'<small>'+small+'</small>':'')+'</button>';
   }
   var h='';
   if(m.hist)h+=row('hist','History');
   h+=row('note','Your note',m.note?'Saved':'');
+  if(mStepOk(m.ex,m.name)){var ms=mStep(m.ex);h+=row('step','Machine steps',ms?mStepDsp(ms)+' '+wUnitName():'Not set');}
   h+=row('swap','Swap this exercise');
   h+=row('edit','Edit this workout');
   document.getElementById('exMoreList').innerHTML=h;
@@ -15194,6 +15261,7 @@ function exMoreGo(k){
   else if(k==='hist')openExHist(m.ex);
   else if(k==='note')openExNote(m.ex);
   else if(k==='swap')openSwap(m.row);
+  else if(k==='step')msOpen(m.ex,'menu');
   else if(k==='edit')openExEdit(id);
 }
 // ---- that was your last set (x1) ----
@@ -23414,7 +23482,7 @@ function wearPushNow(detailId){
         // current weight looked cleverer and produced 4 kg - a number no gym owns - because
         // the pounds it started from do not sit on the kilogram lattice. Two of the smallest
         // plate is what a bar actually moves by, and that is a constant per unit.
-        step:(UNIT_KG?2.5:(dspW(wLb)>=40?5:2.5))};
+        step:(mStep(nx.exId)?mStepDsp(mStep(nx.exId)):(UNIT_KG?2.5:(dspW(wLb)>=40?5:2.5)))};
     // Every set of the CURRENT lift, not just the one you are on. "Set 1 of 3" answered
     // where you are but never what the whole climb looks like - a pyramid reads as a
     // mystery one rung at a time. Done sets carry what was actually logged, the rest

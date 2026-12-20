@@ -718,6 +718,12 @@ How to get there: finish a workout (Finish button, then confirm questions if set
 - A reopened workout finished again without new sets just leaves without showing this film.
 - Level up used to open by itself here; that auto open is no longer used (may be retired).
 
+## Machine steps (msOvl)
+How to get there: log a set at a weight different from the plan on a machine lift (not dumbbells, bodyweight or cardio), or open the lift's menu and tap Machine steps.
+- After a set logged off the plan, "How much does [lift] go up by?" opens once for that lift, with 2.5, 5, 10, 15 and 20 lb (1, 2.5, 5, 10 kg) and Not sure. It never opens over another sheet and never asks again for that lift.
+- With a step set, level ups, easing back in after a break, and the number sheet plus and minus only offer weights on that step (for example 240 eases to 220 on a 20 lb stack).
+- The lift menu shows Machine steps with the step or Not set; tapping it opens the same sheet, where the step can be changed or cleared.
+
 ## Records list (finRecOvl)
 How to get there: tap the records pill under the finish film figure.
 - Slides up from the bottom with a trophy, then "N records" or "1 record".
