@@ -11,6 +11,12 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 20 Dec 2026, computer chat: v5.418 machine steps, watch 1.48 LOG SET fix (lead)
+
+- Owner asked for help deciding, then "Build both". v5.418: each lift remembers its machine step (DB.mstep), asked once after a set logged off the plan, and in the lift menu; level ups, Ease in, plus and minus and the watch wheel move by it (240 eases to 220). Details in CLAUDE.md.
+- Calf raise LOG SET did nothing on watch 1.45. Paired both devices (watch moved to home Wi-Fi), but the phone log only went back to 5:12 that morning and the watch dropped off Wi-Fi; cause not proven. Likely a dimmed (disabled) LOG SET swallowing the press. Watch 1.48 now always answers a press and keeps its own press record (taps prefs, ForgeTap). Built, not installed. Forge-Android commit on main.
+- device-settings.sh save on the watch refused: an older save was never restored. Nothing was changed on either device this time, so nothing to restore; the stale save file needs a look before the next install.
+
 ### 19 Dec 2026, computer chat: small armor icon, and an open question on machine steps (lead)
 
 - Owner, mid leg day: Ease in took his leg press from 240 to 235 but the stack goes by 20, and this is not the first time. Cause: since v5.354 every suggested weight (level up, Ease in, Reforge) moves by 2.5 lb and the app never knows a machine step. Asked him: each lift remembers its machine step (my pick, needed for release 1 as a fix) or he picks the weight on the sheets each time. Not built yet.
