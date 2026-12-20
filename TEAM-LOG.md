@@ -11,6 +11,11 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 19 Dec 2026, computer chat: small armor icon, and an open question on machine steps (lead)
+
+- Owner, mid leg day: Ease in took his leg press from 240 to 235 but the stack goes by 20, and this is not the first time. Cause: since v5.354 every suggested weight (level up, Ease in, Reforge) moves by 2.5 lb and the app never knows a machine step. Asked him: each lift remembers its machine step (my pick, needed for release 1 as a fix) or he picks the weight on the sheets each time. Not built yet.
+- Owner: the little anvil still shows at the bottom of the screen on standby; it should be the armor. Phone 1.13 (213) and watch 1.48 (248) BUILT, NOT INSTALLED: the watch chip and standby icon and the phone status bar icon are now a white breastplate vector. Includes the never installed 1.12 and 1.47. Forge-Android dde9f30.
+
 ### 19 Dec 2026, computer chat: v5.417 the armor finish is live (lead)
 
 - Owner: "Build it" after round 6 (plain head). The bronze crest film is replaced: the lifter in dark iron armor, front and back; each trained section dips in a wooden tub and flies on as one gold piece, the most trained hottest; cardio is a heart on the chest plus plain gold on the muscles that machine works (FA_CARDIO, our table, owner deferred). Plain iron head, no helmet, no face. Name ribbon above, trained line and records / level up pills under the figure. Details in CLAUDE.md v5.417; RELEASE-CHECKLIST finish lines rewritten from crest to figure.
