@@ -11,6 +11,12 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 20 Dec 2026, computer chat: always install, phone 1.13 and watch 1.48 installed (lead)
+
+- Owner: "You don't have to tell me or ask me to install. Always install whatever you need to on these two apps... If you're able to auto update, that's better." Rule is in CLAUDE.md (Working agreement) and memory.
+- Installed phone 1.13 (was 1.11) and watch 1.48 (was 1.45). Both kept portrait, auto-rotate off; watch stay-awake 7 and Auto Wi-Fi 0 untouched.
+- New `tools/install.sh` installs both over Wi-Fi; Windows task "Forge auto install" runs it quietly every 10 minutes and installs any newer build when a device is on the home Wi-Fi (skips if Forge is open on screen). Either chat: after a build, run it; the task catches whatever is missed.
+
 ### 20 Dec 2026, computer chat: v5.418 machine steps, watch 1.48 LOG SET fix (lead)
 
 - Owner asked for help deciding, then "Build both". v5.418: each lift remembers its machine step (DB.mstep), asked once after a set logged off the plan, and in the lift menu; level ups, Ease in, plus and minus and the watch wheel move by it (240 eases to 220). Details in CLAUDE.md.

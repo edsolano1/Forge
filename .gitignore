@@ -8,3 +8,8 @@ icons/wizard/raw/
 
 # device snapshots are per machine and go stale; each session saves its own
 tools/.device-*.txt
+
+# install state for tools/install.sh, per machine
+tools/.installed-*.txt
+tools/.install-log.txt
+tools/.install-lock/
