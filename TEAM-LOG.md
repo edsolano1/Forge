@@ -11,6 +11,13 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 20 Dec 2026, computer chat: watch press lost again, phone 1.14 (lead)
+
+- Owner, at the gym on watch 1.48: LOG SET did nothing on Incline Dumbbell Press set 3. Earlier it was calf raise set 3.
+- The page is not the cause: 1,248 random watch logs on his backup, with taps, picks and other screens mixed in, none lost.
+- Best fit: the phone handed presses on by a broadcast that Android 14 and later may queue while the app is in the background. Phone 1.14 hands them over directly. Built, not installed, not tested on a device. Details in Arcanum-Android/HANDOFF.md.
+- To do when the watch is on Wi-Fi: read its own press record (taps.xml) for this evening before calling the cause proven.
+
 ### 20 Dec 2026, computer chat: the lifter picks the level up weight (lead)
 
 - Owner decided: a level up tells the lifter they earned it, the lifter picks the new weight, and the app only suggests. Small suggestions, legs may be higher, leg press type machines step by 20. Research it, nobody gets hurt.
