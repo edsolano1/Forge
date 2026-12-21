@@ -11,6 +11,12 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 21 Dec 2026, computer chat: gym feedback, day after (lead)
+
+- Phone 1.14 installed itself at 23:35 on 20 Dec. Android's own exit record shows Forge was NOT closed during the workout: the same process ran until that install, in the background (importance 400). That fits the queued press theory and rules out Android closing the app. Still needs a real press with 1.14.
+- Found: forge-backup.json in his Drive has not changed since 2 Dec, evening. Cause not known yet; reading the phone's own status next.
+- Open, one at a time: watch test, Drive backup, words under the armor (A, B or C), a weaker set still shows violet, the leftover Test workout.
+
 ### 20 Dec 2026, computer chat: v5.421, no more level up questions (lead)
 
 - Owner decided: no level up questions, a quiet Ready to level up tag, he enters the weight or uses the barrel. Reps and time are typed with plus and minus. Built and pushed. Details in CLAUDE.md v5.421.
