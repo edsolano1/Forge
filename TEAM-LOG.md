@@ -11,6 +11,12 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 20 Dec 2026, computer chat: owner hates the level up questions, wants a quiet tag (lead)
+
+- Owner: "I'm hating the step up questions. Maybe we should just have a you are ready to level up." The three ways to pick (A, B, C) are dropped. The page now shows one idea: a Ready to level up tag on the lift, nothing opens by itself, a tap opens the weights. Waiting on his yes. Not built.
+- If built, these stop: the sheet before the first set (lvlStart), Level up now? and Remind you again? (lvlRemindAsk), and the machine step question (msSoon; the step stays in the lift menu). Ease in and Reforge stay, they make things lighter.
+- Jefit checked: a purple marker at the start of a workout, new weight preloaded, revert or switch off. Only 7 people found commenting (2 of them Jefit staff): likes were few, complaints were too heavy, too fast (a jump from 15 to 45 lb), weights the gym does not have, and an unclear marker. Too small to call general opinion; Reddit and Google Play could not be read.
+
 ### 20 Dec 2026, computer chat: watch press lost again, phone 1.14 (lead)
 
 - Owner, at the gym on watch 1.48: LOG SET did nothing on Incline Dumbbell Press set 3. Earlier it was calf raise set 3.
