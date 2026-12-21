@@ -15,7 +15,7 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 - Owner: "We aren't releasing yet. I think we have some features that we're still finalizing." The finish screen is one of them: built, not signed off. He asked to see every possible animation, one body part versus whole body.
 - Ran every version through the real app. Three faults found and fixed (text under the buttons on a whole body day, a frozen puff of steam on one or two muscle days, shrugs lighting nothing). Earlier tests had only covered push, legs, run, push and run, and full body.
-- A page with every version to play, and a bigger plates option for whole body days, is waiting on his picks. The bigger plates are NOT in the app.
+- A page with every version to play, and a bigger plates option for whole body days, is waiting on his picks. https://claude.ai/artifact/9Pp1tJC2jiXcMEgsdRSDyG (picks/plates, marks/<version>). The bigger plates are NOT in the app.
 
 ### 20 Dec 2026, computer chat: always install, phone 1.13 and watch 1.48 installed (lead)
 
