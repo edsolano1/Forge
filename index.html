@@ -9142,7 +9142,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.421';
+var APPV='v5.422';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -19677,25 +19677,41 @@ async function drivePush(interactive,quiet){
     try{
       localStorage.setItem('arc_drive_ok',String(Date.now()));
       localStorage.setItem('arc_lastbk',String(Date.now()));
-      localStorage.removeItem('arc_drive_fail');
+      localStorage.removeItem('arc_drive_fail');localStorage.removeItem('arc_drive_why');
     }catch(e){}
     driveDraw();
     if(interactive&&!quiet)mkNote('Your training is in a Forge folder in your Drive, and it refreshes itself after every workout from now on.','Backed up to Drive');
     return true;
   }catch(e){
-    try{localStorage.setItem('arc_drive_fail',String(Date.now()));}catch(e2){}
+    // Why, in Google's or the phone's own words (v5.422). It went nineteen days without a copy and
+    // nothing on the phone said what had gone wrong.
+    DRV.why=String((e&&(e.message||e.type||e.error))||e||'').slice(0,160);
+    try{localStorage.setItem('arc_drive_fail',String(Date.now()));localStorage.setItem('arc_drive_why',DRV.why);}catch(e2){}
     driveDraw();
     // An automatic copy that failed says so ONCE, in Settings, and never interrupts. The usual
     // reason is no signal, which fixes itself by the next workout.
     if(interactive&&!quiet){
-      ask('Forge could not reach your Drive just now. It will try again after your next workout, and Make a backup still works.',
-        null,'Could not reach Drive',"OK",false);
+      if(driveNo(DRV.why)&&driveNever())return false;   // he closed Google's window: that is his answer
+      ask(driveWhy(DRV.why)+' It tries again after your next workout.',
+        null,'Not backed up yet','OK',false,{label:'Turn it off',fn:function(){driveOffNow(false);}});
     }
     return false;
   }finally{DRV.busy=false;}
 }
+// Closing Google's own window is a no. Everything else is a fault, and a fault keeps trying.
+function driveNo(w){return /no thanks|popup_closed|access_denied|cancel/i.test(w||'');}
+function driveNever(){try{return !localStorage.getItem('arc_drive_ok');}catch(e){return true;}}
+function driveWhy(w){
+  if(/consent/i.test(w)||driveNo(w))return 'Google needs your OK again before Forge can send your backup.';
+  if(/failed to fetch|network|timeout|offline/i.test(w))return 'Forge could not reach the internet.';
+  if(/40[13]/.test(w))return 'Google turned the backup away.';
+  return 'Your Drive did not take the backup.';
+}
 function driveToggle(){
   if(!driveAvail())return;
+  // On but failing: a tap tries again right now, with Google's window if it needs one (v5.422).
+  var w0=driveWhen();
+  if(driveOn()&&w0.bad>w0.ok){if(!DRV.busy){driveSay('Trying now\u2026');drivePush(true);}return;}
   if(driveOn()){
     // Off is a question since v5.333 (owner): PAUSE keeps Google's permission so ON is one tap
     // again, DISCONNECT also withdraws it. Neither touches the file already in the Drive.
@@ -19715,7 +19731,8 @@ function ydTile(e,el){
 }
 function driveOffNow(revoke){
   var tok=(DRV.tok&&Date.now()<DRV.exp)?DRV.tok:'';
-  try{localStorage.setItem('arc_drive','0');}catch(e){}
+  // Switched off by him: no failure left behind to nag about.
+  try{localStorage.setItem('arc_drive','0');localStorage.removeItem('arc_drive_fail');localStorage.removeItem('arc_drive_why');}catch(e){}
   DRV.tok=null;DRV.exp=0;
   driveDraw();
   if(!revoke)return;
@@ -19733,15 +19750,17 @@ function driveOffNow(revoke){
       });
   }).catch(function(){DRV.tok=null;DRV.exp=0;bad();});
 }
-// Turning it on signs in FIRST and only writes the switch once a real copy has landed, so the
-// row can never read ON over an account that was never granted.
+// Turning it on sends a copy right away. A no at Google's window the first time switches it back
+// off; any other failure leaves it on, says why, and tries again after the next workout (v5.422).
 function driveStart(){
   if(!driveAvail())return;
   try{localStorage.setItem('arc_drive','1');}catch(e){}
   driveDraw();
   drivePush(true).then(function(ok){
     if(ok)return;
-    try{localStorage.setItem('arc_drive','0');}catch(e){}
+    // Only a no switches it off (v5.422). A failed try used to switch it off too, right after saying
+    // it would try again after the next workout, so it never did.
+    if(driveNo(DRV.why)&&driveNever()){try{localStorage.setItem('arc_drive','0');localStorage.removeItem('arc_drive_fail');}catch(e){}}
     driveDraw();
   });
 }
@@ -19750,6 +19769,7 @@ function driveWhen(){
   try{ok=+localStorage.getItem('arc_drive_ok')||0;bad=+localStorage.getItem('arc_drive_fail')||0;}catch(e){}
   return {ok:ok,bad:bad};
 }
+function driveSay(t){var e=document.getElementById('ydDriveSt');if(e){e.textContent=t;e.style.color='';}}
 function driveDraw(){
   var box=document.getElementById('ydDrive');
   if(!box)return;
@@ -19764,11 +19784,14 @@ function driveDraw(){
   if(tg){tg.textContent=on?'On':'Off';tg.style.color=on?'var(--go)':'';tg.style.borderColor=on?'var(--go)':'';}
   if(!st)return;
   var w=driveWhen();
-  st.textContent=!on?'Off. Nothing is sent anywhere.':
-    (w.bad>w.ok?'It could not be sent last time. It tries again after your next workout.':
-    (w.ok?'Sent '+pretty(new Date(w.ok).toISOString().slice(0,10))+', to a Forge folder in your Drive.':
+  var day=function(t){return pretty(new Date(t-new Date(t).getTimezoneOffset()*60000).toISOString().slice(0,10));};
+  var why='';try{why=localStorage.getItem('arc_drive_why')||'';}catch(e){}
+  // Off after a failure is not the same as off because he turned it off, and says so.
+  st.textContent=!on?(w.bad>w.ok&&w.ok?'Off. The last copy went up '+day(w.ok)+'. Tap to turn it back on.':'Off. Nothing is sent anywhere.'):
+    (w.bad>w.ok?driveWhy(why)+' Tap to try now.'+(w.ok?' Last copy: '+day(w.ok)+'.':''):
+    (w.ok?'Sent '+day(w.ok)+', to a Forge folder in your Drive.':
           'On. It goes up after your next workout.'));
-  st.style.color=(on&&w.bad>w.ok)?'#f0645a':'';
+  st.style.color=(w.bad>w.ok&&(on||w.ok))?'#f0645a':'';
 }
 // The question, asked once ever and only when there is a real yes behind it. It waits for a
 // finished workout rather than meeting somebody at the door, because "keep what you have done so

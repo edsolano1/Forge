@@ -11,6 +11,13 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 21 Dec 2026, computer chat: v5.422, Drive backup stays on after a failure (lead)
+
+- Read from his phone: Drive backup is OFF. Last good copy 2 Dec, a failure 18 Dec at 22:02. A failed try used to switch the backup off by itself. Fixed; details in CLAUDE.md v5.422.
+- He has to turn it back on himself (Settings, Your data), because Google may ask for his OK. Not backed up to Drive until then.
+- The leftover 13 Dec Test workout (bench 150x8 twice) is still in his history.
+- Watch test with 1.14 still to do.
+
 ### 21 Dec 2026, computer chat: gym feedback, day after (lead)
 
 - Phone 1.14 installed itself at 23:35 on 20 Dec. Android's own exit record shows Forge was NOT closed during the workout: the same process ran until that install, in the background (importance 400). That fits the queued press theory and rules out Android closing the app. Still needs a real press with 1.14.
