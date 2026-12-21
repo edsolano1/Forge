@@ -11,6 +11,12 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 21 Dec 2026, computer chat: a six day split for the owner (lead)
+
+- Owner: "we will redo our new split... i want to try to do 6 days a week during my time off." Drafted: Pull A, Legs A, Push A, Pull B, Legs B, Push B, Sunday off. Five lifts a day, two sets each the first week (60 sets), three on most lifts after (79). Every target is one he already matched or beat, checked by script against his 20 Dec backup. No Romanian deadlift, no sumo squat, hammer curl kept at 25.
+- On a private page for his OK. Nothing in his week has changed yet. The plan data is in Arcanum-Backups/split-2026-12-21 on the computer.
+- When he says yes: add the six workouts and put them on the days. His old workouts stay in the list. The Test workout is still not deleted; he has not said yes to that.
+
 ### 21 Dec 2026, computer chat: v5.423, Drive backup cause found, missed workout question gone (lead)
 
 - Drive backup: the offline worker was replaying old Google Drive answers. Fixed and tested. He still has to turn the backup on once more in Settings.
