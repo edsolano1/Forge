@@ -2636,6 +2636,8 @@ body.forge .inp::placeholder{color:#7a5c46;}
 .fa-rib{position:absolute;left:50%;top:0;transform:translateX(-50%);max-width:78%;box-sizing:border-box;border:1.5px solid #e9b84a;border-radius:99px;padding:5px 16px;color:#ffe3a6;font:600 13px Barlow,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(10,6,4,.6);pointer-events:none;}
 .fa-sum{position:absolute;left:4%;right:4%;top:80.6%;text-align:center;color:#d9cbbb;font:500 14px/1.35 Barlow,system-ui,sans-serif;opacity:0;pointer-events:none;}
 .fa-sum b{color:#fff3d6;font-weight:700;}
+.fa-sum{text-wrap:balance;}
+.fa-sum.many{left:1%;right:1%;top:76.6%;font-size:12.5px;line-height:1.28;}
 .fin-stage .fa-lb{font:600 34px Barlow,system-ui,sans-serif;letter-spacing:6px;fill:#c9a46a;opacity:.75;text-anchor:middle;}
 #finRecOvl{padding:0;z-index:310;}
 #finRecOvl.on{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;padding:0;}
@@ -9136,7 +9138,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.418';
+var APPV='v5.419';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -18239,7 +18241,7 @@ var FQ_TROPHY='<svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill
 // the app's lift groups, folded into the eleven armor sections
 var FA_SEC={'chest-press':'chest','chest-fly':'chest','back-straight':'back','back-vertical':'back','back-horizontal':'back',
   biceps:'biceps',triceps:'triceps',quad:'quad',glute:'glute',hamstring:'hamstring',calf:'calf',
-  'delt-side':'delt','delt-rear':'delt','delt-press':'delt',core:'core',forearm:'forearm'};
+  'delt-side':'delt','delt-rear':'delt','delt-press':'delt',core:'core',forearm:'forearm',traps:'back'};
 // which body map regions make up each section, front (f) and back (b)
 var FA_RG={chest:['f-chest'],back:['b-upper-back','b-trapezius','f-trapezius'],biceps:['f-biceps'],triceps:['b-triceps'],
   forearm:['f-forearm','b-forearm'],quad:['f-quadriceps','f-adductors'],glute:['b-gluteal'],hamstring:['b-hamstring','b-adductors'],
@@ -18338,15 +18340,16 @@ function finEPrep(s){
   var rib=document.getElementById('finRib'),sum=document.getElementById('finSum');
   if(rib)rib.textContent=String(s.name||'').replace('Optional: ','')||'Workout';
   if(sum){var n=Object.keys(sets).filter(function(k){return sets[k]>0;}).sort(function(a,b){return sets[b]-sets[a];});
+    var many=n.length>5;sum.classList.toggle('many',many);   // a whole body day has to clear the buttons (v5.419)
     sum.innerHTML=(n.length?n.map(function(k){return '<b>'+FA_NM[k]+'</b> '+sets[k];}).join(' \u00b7 ')+' sets':'')+
-      (s.cmin?(n.length?'<br>':'')+'<b>Cardio</b> '+s.cmin+' min':'');}
+      (s.cmin?(n.length?(many?' \u00b7 ':'<br>'):'')+'<b>Cardio</b> '+s.cmin+' min':'');}
   // ---- the two buttons under the figure, side by side when both are there
   var pr=document.getElementById('finPR'),pl=document.getElementById('finPL'),REC=s.prs||0;
   pr.hidden=!REC;if(REC)pr.innerHTML=FQ_TROPHY+'<span>'+REC+(REC===1?' record':' records')+'</span>';
   var pills=[pr,pl];
   // ---- the timeline: into the water, under, then one piece at a time onto the figure
   var X0=250,SLOT=950/Math.max(N,1),ST=Math.min(260,2400/Math.max(N,1)),DIP=[150,650],UP=1500,
-      LAND=N?UP+(N-1)*ST+800:0,T={pills:LAND+300,end:LAND+900};
+      LAND=N?UP+(N-1)*ST+800:0,T={pills:LAND+300,end:N?Math.max(LAND+900,3400):900};   // never before the last steam has gone (v5.419)
   P.forEach(function(p,i){p.sx=X0+SLOT*(i+.5);p.s=Math.min(.8,SLOT*.9/p.w,230/p.h);p.f0=UP+i*ST;});
   function draw(t){
     var tub=N?seg(t,0,200)*(1-seg(t,LAND,LAND+400)):0;
