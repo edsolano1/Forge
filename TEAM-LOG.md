@@ -11,6 +11,14 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 20 Dec 2026, computer chat: the lifter picks the level up weight (lead)
+
+- Owner decided: a level up tells the lifter they earned it, the lifter picks the new weight, and the app only suggests. Small suggestions, legs may be higher, leg press type machines step by 20. Research it, nobody gets hurt.
+- Sources read: ACSM 2009 position stand (2 to 10% up, less for small muscles, after 1 to 2 extra reps on two sessions in a row). The 2026 update gave no number in the part we could read. Study guides for the NSCA exam: 2.5 to 5 lb upper, 5 to 10 lb legs for newer lifters. StrengthLog: if the next step is too big, add reps first. The NSCA book itself was not read.
+- Checked on his 8 Dec backup: 9 of 22 weighted lifts had a target more than 10% over what he last lifted. One dumbbell step is 11 to 25% from 20 to 45 lb.
+- Suggestion rule in the mockup: upper 5 lb if that is 5% or less, else 2.5. Legs 10, 5 or 2.5 the same way. A known machine step is used as is. If one step is over 10%, stay and add 2 reps. Over 10% by choice shows a warning, never a block.
+- Mockup "Forge level up weights" has three ways to pick. Waiting on his pick. Not built. Still to settle: whether a level up needs two good sessions in a row (today it is one).
+
 ### 20 Dec 2026, computer chat: bench asked for 150 because of our own watch test (lead)
 
 - Owner, at the gym: "Dangerous suggestion dude." Bench asked for 150x8; he got 4. His real last bench on record is 135 (2 Dec: 9, 8, 6, 5).
