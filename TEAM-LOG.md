@@ -11,6 +11,13 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 20 Dec 2026, computer chat: bench asked for 150 because of our own watch test (lead)
+
+- Owner, at the gym: "Dangerous suggestion dude." Bench asked for 150x8; he got 4. His real last bench on record is 135 (2 Dec: 9, 8, 6, 5).
+- Most likely cause: the "Test" workout from the 13 Dec watch check had two bench sets marked done at 150x8 and was saved as real. His card reads Last 150x8, 150x8. Reproduced on his 8 Dec backup: without that workout Ease in offers 132.5 and Reforge 135; with it, neither asks. Waiting on him to delete it (his history, his tap).
+- Open: after 4 of 8 reps the app still leaves the next sets at 150. Asked him whether it should offer a lighter weight there. Not built.
+- Rule for both chats: a workout made to test a device is deleted before the session ends, or he is told to delete it.
+
 ### 20 Dec 2026, computer chat: v5.420, brightness by how hard each muscle was hit (lead)
 
 - Owner: a full body day is "just a dimmer version"; on push day chest is the main focus, "triceps, obviously, on the push days get more than the biceps... we dim it depending on how intense it was and how many exercises actually hit it as the main focus." Built and live. Helper muscles count for part of a set.
