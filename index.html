@@ -337,6 +337,14 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
   border:1px solid color-mix(in srgb,var(--go) 45%,transparent);cursor:pointer;
   background:color-mix(in srgb,var(--go) 12%,transparent);color:var(--go);
   position:relative;transition:background .15s;}
+.lv-tag{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:10px 0 2px 12px;padding:0 16px 0 10px;border:1.5px solid var(--gold);border-radius:999px;background:rgba(255,138,31,.1);color:var(--gold);font-family:var(--sans);font-weight:600;font-size:15px;letter-spacing:0;text-transform:none;-webkit-tap-highlight-color:transparent;}
+.lv-tag svg{width:21px;height:21px;flex:none;}
+.lv-tag:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.exc.shut .lv-tag{display:none;}
+.ed-warn{font-size:15px;font-weight:600;line-height:1.35;color:#ffb0a0;margin-top:10px;text-align:center;}
+#editOvl .ed-type.sg{border-color:#4fd68a;color:#7fe0a8;}
+.lv-why{display:block;margin:10px 0;font-size:15px;line-height:1.4;color:var(--txt2);}
+.lu-did b{display:block;font-weight:600;font-size:15px;color:#7fe0a8;}
 /* position + z-index: the pulsing ::after below is absolutely positioned and paints AFTER the
    in-flow svg, so on the phone the arrow sometimes vanished under it until a scroll repainted
    the card (seen 12 Sep). Lifting the arrow above the glow layer ends that. */
@@ -4154,7 +4162,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div class="ed-ex" id="edEx"></div>
     <div class="ed-set" id="edSet"></div>
     <div id="edPlates" hidden><div class="edp-art" id="edpArt"></div><div class="edp-say" id="edpSay"></div></div>
-    <input class="ed-big" id="edBig" inputmode="decimal" enterkeyhint="done" oninput="if(edCtx)delete edCtx.lb;edPlates()" onfocus="this.select()">
+    <input class="ed-big" id="edBig" inputmode="decimal" enterkeyhint="done" oninput="if(edCtx)delete edCtx.lb;edPlates();edWarn()" onfocus="this.select()">
     <div class="ed-unit" id="edUnit"></div>
     <!-- The weight drum (v5.359, owner picked A): a drum on its side with a flapper, like the
          big wheel on the game show. Only weights that exist for this lift are on it. -->
@@ -4169,6 +4177,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     </div>
     <div class="ed-pm"><button aria-label="Less" onclick="edStep(-1)">&minus;</button><button aria-label="More" onclick="edStep(1)">+</button></div>
     <div id="edpBar"></div>
+    <div class="ed-warn" id="edWarnT" role="status" hidden></div>
     <div class="ed-hint" id="edHint"></div>
     <div class="sheet-btns">
       <div class="btn" onclick="closeOvl('editOvl')">Cancel</div>
@@ -4429,12 +4438,9 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 </svg>
 <div class="ovl" id="lvlOvl" onclick="if(event.target===this)backCloses(this.id)">
   <div class="sheet lvl-s" style="max-width:440px" onclick="lvlSkip(event)">
-    <!-- Level up (v5.363, owner picked version A of the stat sheet, 8 Dec). Two swords slide in
-         and clash with sparks behind the banner, then each lift lands with a clank on the rack,
-         its number counting from the old target to the new one. Every row answers LEVEL UP or
-         NOT YET; LEVEL UP ALL answers the rest, NOT NOW FOR ALL records nothing and leaves them
-         on the workout's arrow. It opens by itself on the finish screen (lvlAutoOpen) unless
-         Don't ask again was ticked (DB.lvlNoAuto), which Settings turns back on. Back and
+    <!-- Level up (crest v5.363; picking v5.421). Two swords slide in and clash behind the banner,
+         then each lift lands with a clank. A row shows where the lift is and what is suggested, and
+         its button opens the number sheet where he picks. Only ever opened by a tap. Back and
          tapping outside record nothing. A tap on the sheet skips the landing. -->
     <i class="lvl-glow"></i>
     <div class="lvl-py" id="lvlPy" aria-hidden="true"></div>
@@ -4616,8 +4622,6 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div class="presets" style="grid-template-columns:1fr 1fr" id="distRow"></div>
     <div class="sfx-lbl" style="margin-top:14px"><span>Icons</span></div>
     <div class="presets" style="grid-template-columns:1fr 1fr" id="icoRow"></div>
-    <div class="sfx-lbl" style="margin-top:14px"><span>Level ups left for later</span></div>
-    <div class="presets" style="grid-template-columns:1fr 1fr" id="lvlAutoRow"></div>
     <div class="sfx-lbl" style="margin-top:14px"><span>Week</span></div>
     <div class="presets" style="grid-template-columns:1fr 1fr" id="twoRow"></div>
     <div class="footnote" style="margin:6px 2px 0">Two weeks take turns by the calendar, and you flip to the other one with the button at the top of the week.</div>
@@ -9138,7 +9142,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.420';
+var APPV='v5.421';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -9813,7 +9817,7 @@ function backAsk(wk){
 function backEnd(mark){
   var plan=BKPLAN||[],wk=BKWK;
   // A target far too light was not on that sheet, so it still gets its question (v5.401).
-  setTimeout(function(){try{if(!rfStart(wk))lvlStart(wk,plan);}catch(e){}},600);
+  setTimeout(function(){try{rfStart(wk);}catch(e){}},600);
   DB.backDone=DB.backDone||{};
   plan.forEach(function(p){DB.backDone[wk+'|'+p.sk]=mark+p.last;});
   BKPLAN=null;
@@ -10051,7 +10055,6 @@ function rfSkip(e){
 }
 function rfEnd(){
   var pl=RFPLAN||[];
-  if(pl.length)setTimeout(function(){try{lvlStart(pl[0].wk,pl);}catch(e){}},600);
   RFPLAN=null;
   saveDB();closeOvl('rfOvl');renderHome();
   if(sessionOpen())renderSession();
@@ -10260,9 +10263,8 @@ function paceFor(id,w){var u=paceU(id,w);return u?ls(u):0;}
 // time"). So each lift can remember how its machine steps, set once by him, never guessed from
 // the log (the v5.354 lesson). Once set, a level up, Ease in, Reforge's notch, the number
 // sheet's plus and minus and the watch wheel all move by it, snapped to that machine's own
-// rungs: 235 eased is 220, raised is 240. Not set, nothing changes. Asked once per lift, the
-// first time he logs a weight that is not the one on the plan (msSoon), and always changeable
-// from the lift's menu. DB.mstep[exId] is the step in pounds; DB.msAsk[exId] means asked.
+// rungs: 235 eased is 220, raised is 240. Not set, nothing changes. Set from the lift's menu;
+// it is no longer asked mid workout (v5.421). DB.mstep[exId] is the step in pounds; DB.msAsk[exId] means asked.
 function mStep(id){var s=(DB.mstep||{})[slotBase(id)];return s>0?s:0;}
 function mNext(x,dn,s){
   var k=x/s,q=dn?Math.ceil(k-0.002)*s:Math.floor(k+0.002)*s,n=dn?q-s:q+s;
@@ -10294,17 +10296,6 @@ function msPick(lb){
   closeOvl('msOvl');MSID=null;
   try{if(sessionOpen())renderSession();}catch(e){}
   try{wearPush();}catch(e){}
-}
-// Asked after a logged set whose weight is not the plan's, once per lift, never over another sheet.
-function msSoon(wk,slot,i,exId,e,dayDone){
-  if(SANDBOX||dayDone||!e||!(e.w>0))return;
-  if(mStep(exId)||(DB.msAsk||{})[exId]||!mStepOk(exId))return;
-  var A=DB.active[wk],rf=null;
-  edAllRows(wk).forEach(function(row){if(rf)return;var r=rowFor(A&&A.swaps,row,wk);if(r.id===slot)rf=r;});
-  if(!rf||rf.data.bw||!mStepOk(exId,rf.data.name))return;
-  var lines=String(rf.data.sets||'').split('\n'),tg=parseTarget(lines[Math.min(i,lines.length-1)]);
-  if(!tg||tg.type!=='wr'||!(tg.w>0)||gradeW(tg.w)===gradeW(e.w))return;
-  setTimeout(function(){try{if(CUR===wk&&!topOvl())msOpen(exId,'ask');}catch(err){}},1300);
 }
 function stepFor(id,w){
   if(!UNIT_KG)return 2.5;
@@ -10358,6 +10349,35 @@ function offLatFix(id,w,best){
   if(ws[above])return ws[above];
   if(ws[below])return ws[below];
   return (typeof best==='number'&&best>0)?best:null;   // neither rung logged: fall back to his best
+}
+// ---- WHAT A LEVEL UP SUGGESTS (v5.421) ----
+// Owner, 20 Dec: the lifter picks the new weight, the app only suggests, and nobody gets hurt. The
+// numbers are the American College of Sports Medicine's (2009): go up 2 to 10 percent, less for
+// small muscles and more for big ones. In pounds that is 2.5 for small muscles, up to 5 for chest
+// and back, up to 10 for legs, each only when it is 5 percent or less of the weight. A dumbbell
+// rack or a machine with a known step only has its own weights. When even one step is over 10
+// percent (a 25 lb dumbbell to a 30), two more reps come first; at 15 reps the jump is suggested
+// after all, with the reps brought down to match.
+var LV_MAX=0.10,LV_REPS=15;
+function lvSize(id){
+  var g=GRP[slotBase(id)]||'';
+  if(/^(quad|glute|hamstring|calf|posterior)$/.test(g))return [10,5,2.5];
+  if(/^(chest-press|back-vertical|back-horizontal|back-straight)$/.test(g))return [5,2.5];
+  return [2.5];
+}
+function lvSuggest(id,name,w,reps,down){
+  var ms=mStep(id),nw;
+  if(ms)nw=mNext(w,down,ms);
+  else if(isDb(id,name))nw=dbNext(w,down);
+  else if(UNIT_KG)nw=plateNext(w,down);
+  else{
+    var st=2.5;lvSize(id).some(function(x){if(x/w<=0.05+1e-9){st=x;return true;}return false;});
+    nw=down?Math.max(0,w-st):w+st;
+  }
+  nw=Math.round(nw*100)/100;
+  if(down||(nw-w)/w<=LV_MAX+1e-9)return {w:nw,r:reps};
+  if(reps+2<=LV_REPS)return {w:w,r:reps+2};
+  return {w:nw,r:Math.max(5,Math.min(reps,Math.floor((w*(1+reps/30)/nw-1)*30)))};
 }
 // Every lift that met all its targets last time, with the numbers it would move to. Nothing
 // is written until the sheet is confirmed - this only describes the change.
@@ -10419,25 +10439,11 @@ function levelPlan(wk,showAll){
       // because the gcd of three sessions says 2.5. So on a dumbbell the RACK decides which
       // weights exist and the learned pace only decides how many rungs - that is dbWalk, and
       // on an untrained lift it asks for one rung and so is exactly dbNext.
-      var isdb=isDb(id,rf.data.name);
-      var ln=isdb?null:latticeNext(id,base,down);
-      var nw,ms=mStep(id);
-      if(ms)nw=mNext(base,down,ms);
-      else if(ln!=null)nw=ln;
-      else{
-        // A learned machine lattice is unit-agnostic and steps by itself; plain plate
-        // math steps in the display unit's own plates (2.5/5 lb, or 2.5/5 kg in kg mode).
-        var st=stepFor(id,base),plate=(base>=40?5:2.5);
-        if(isdb)nw=dbWalk(base,down,st);
-        else if(st!==plate)nw=down?Math.max(0,base-st):base+st;
-        else nw=plateNext(base,down);
-        // Only a lift with NO usable history is an estimate. A barbell whose logged
-        // weights already sit on plate steps has confirmed plate math - marking it ~
-        // would hedge about the one thing the history corroborates.
-        if(!stackStep(id))est=true;
-      }
-      nw=Math.round(nw*100)/100;
-      return nw+'x'+t.r;
+      // Reps go up from what was done at that weight, so one accept always clears the log.
+      var reps=(ls&&typeof ls.r==='number'&&lw===base)?Math.max(t.r,Math.min(ls.r,LV_REPS)):t.r;
+      var sg=lvSuggest(id,rf.data.name,base,t.r,down);
+      if(sg.w===base&&sg.r>t.r)sg=lvSuggest(id,rf.data.name,base,reps,down);
+      return sg.w+'x'+sg.r;
     });
     if(next.join('\n')===lines.join('\n'))return;
     // A declined raise stays declined until the lift is beaten again. The signature pins the
@@ -10635,32 +10641,16 @@ function lvlHidden(wk){try{return levelPlan(wk,true).length>levelPlan(wk).length
 // Level ups the owner can judge for himself. The plan is cached while the sheet is open so the
 // answers given on the cards (p.pick) are the ones DONE applies.
 //   LVLMODE 'land' : the crest is playing and the lifts are landing one by one; a tap skips it.
-//           'pick' : every row answers LEVEL UP or NOT YET, LEVEL UP ALL answers the rest.
-//           'done' : NOT NOW FOR ALL (or a Don't ask again) has been said; OK closes.
-// LVLAUTO is true when the finish screen opened it by itself, the only time Don't ask again shows.
-var LVLPLAN=null,LVLMODE='',LVLAUTO=false,LVLNOASK=false,LVLT=[],LVLFX=null;
-var LVARROW='<svg viewBox="0 0 24 24"><path d="M12 19V6M6 11l6-6 6 6"/></svg>';
-// Level ups still waiting are asked about before the first set (v5.402, owner: he skipped one at the
-// finish, trained the same workout at the old weight, and only saw it again at the end). Last in
-// line after Ease in and Reforge, and never about a lift one of those just asked about. Once a day
-// for a workout, so leaving and coming back does not repeat it. A Not yet is an answer and stays
-// quiet until the lift is logged again; the Settings switch that stops the finish sheet stops this.
-var LVLST=false;
-function lvlStart(wk,not){
-  var A=DB.active[wk];
-  if(SANDBOX||DB.lvlNoAuto||CUR!==wk||!sessionOpen()||!A||(A.re&&A.re.late)||Object.keys(A.entries||{}).length)return false;
-  if(A.lvAsk===today()||document.querySelector('.ovl.on'))return false;
-  var skip={};(not||[]).forEach(function(p){skip[p.slot]=1;});
-  if(!levelPlan(wk).some(function(p){return !skip[p.slot];}))return false;
-  A.lvAsk=today();saveDB();
-  openLevel(wk,false,false,skip);
-  return true;
-}
-function openLevel(wk,showAll,auto,skip){
-  LVLWK=wk;LVLALL=!!showAll;LVLAUTO=!!auto;LVLNOASK=!!DB.lvlNoAuto;LVLST=!!skip;
-  LVLPLAN=levelPlan(wk,LVLALL).filter(function(p){return !skip||!skip[p.slot];});
+//           'pick' : each row's button opens the number sheet; DONE writes what was picked.
+var LVLPLAN=null,LVLMODE='',LVLT=[],LVLFX=null;
+// The list of lifts that are ready, opened only by a tap: the finish screen's pill, the arm on a
+// card, or its menu. Each row shows where the lift is and what is suggested; the button opens the
+// number sheet and the lifter picks (lvPick). Nothing is chosen for him and there is no all at once.
+function openLevel(wk,showAll){
+  LVLWK=wk;LVLALL=!!showAll;
+  LVLPLAN=levelPlan(wk,LVLALL);
   var plan=LVLPLAN,W1=W[wk];
-  plan.forEach(function(p){p.done=false;p.pick='';p.nums=lvlNums(p);});
+  plan.forEach(function(p){p.done=false;p.pick='';lvPrep(p);});
   document.getElementById('lvlTitle').textContent=plan.length?
     ((W1?W1.name.replace('Optional: ',''):'')+' · '+plan.length+(plan.length===1?' lift':' lifts')):'Nothing to raise yet';
   document.getElementById('lvlOvl').classList.add('on');
@@ -10705,8 +10695,6 @@ function lvlPlay(){
       r.classList.add('land');
       pyroAct('lvlPy','hop',450);
       if(i<8)sfx(function(t){luRack(t,i);});
-      var n=plan[i].nums,el=r.querySelector('.lu-new');
-      if(n&&el)lvlCount(el,n.a,n.b,520);
       lvlLater(function(){var g=r.querySelector('.lu-gain');if(g)g.classList.add('on');},540);
     },at);
   });
@@ -10717,14 +10705,6 @@ function lvlSkip(e){
   if(LVLMODE!=='land')return;
   if(e&&e.target&&e.target.closest&&e.target.closest('.sheet-x,.sheet-grab'))return;
   lvlStop();LVLMODE='pick';lvlDraw();
-}
-// The number counts from the old target to the new one in real steps; a timer sets the end
-// value too, because a page that is not being painted runs no animation frames.
-function lvlCount(el,a,b,ms){
-  var t0=performance.now(),step=(Math.round(a)===a&&Math.round(b)===b&&Math.abs(b-a)<=10)?1:2.5;
-  var put=function(v){if(el.firstChild)el.firstChild.nodeValue=lvlN(v);};
-  (function f(t){var k=Math.min(1,(t-t0)/ms),v=a+(b-a)*(1-Math.pow(1-k,3));put(k<1?Math.floor(v/step)*step:b);if(k<1)requestAnimationFrame(f);})(t0);
-  lvlLater(function(){put(b);},ms+60);
 }
 function lvlN(x){var v=Math.round(x*10)/10;return String(v);}
 // One target line in plain words: "8 at 160 lb", "12 reps", "30 sec".
@@ -10774,44 +10754,15 @@ function lvlWhere(lines){
   if(sameU)return (sameV?v[0]:v.join(', '))+(u[0]?' '+((u[0]==='reps'&&sameV&&v[0]==='1')?'rep':u[0]):'');
   return v.map(function(x,i){return x+(u[i]?' '+u[i]:'');}).join(', ');
 }
-// One number each side when the raise moves one thing by one amount on every set ("90 lb" to
-// "92.5 lb", "12 reps" to "14 reps"); null for a pyramid or a mixed change, which is said in words.
-function lvlNums(p){
-  try{
-    var F=p.from.map(parseTarget),T=p.to.map(parseTarget);
-    var one=function(L,f){var v=L.map(f);return v.every(function(x){return x!==null&&x===v[0];})?v[0]:null;};
-    var kinds=F.concat(T).map(function(t){return t.type==='wr'?(t.w>0?'w':'r'):(t.unit||'?');});
-    if(!kinds.every(function(k){return k===kinds[0];})||kinds[0]==='?')return null;
-    if(kinds[0]==='w'){
-      var a=one(F,function(t){return t.w;}),b=one(T,function(t){return t.w;});
-      if(a!==null&&b!==null&&a!==b){var A=Number(fmtW(a)),B=Number(fmtW(b));if(isFinite(A)&&isFinite(B))return {a:A,b:B,u:wUnitName()};}
-    }
-    var ra=one(F,function(t){return t.r;}),rb=one(T,function(t){return t.r;});
-    if(ra!==null&&rb!==null&&ra!==rb&&isFinite(ra)&&isFinite(rb))return {a:+ra,b:+rb,u:kinds[0]==='w'||kinds[0]==='r'?'reps':kinds[0]};
-  }catch(e){}
-  return null;
-}
 function lvlRowHTML(p,pi,pre){
-  var n=p.nums,s=pre?'':p.pick,act='';
-  if(!pre){
-    if(s==='up')act='<span class="lu-stamp y">\u2713 '+(n?lvlN(n.b)+' '+esc(n.u):'LEVELED UP')+'</span><button type="button" class="lu-b u" onclick="lvlPick('+pi+',\'\')">Undo</button>';
-    else if(s==='no')act='<span class="lu-stamp n">NOT YET</span><button type="button" class="lu-b u" onclick="lvlPick('+pi+',\'\')">Undo</button>';
-    else act='<button type="button" class="lu-b l" onclick="lvlPick('+pi+',\'up\')">'+LVARROW+'Level up</button>'+
-             '<button type="button" class="lu-b n" onclick="lvlPick('+pi+',\'no\')">Not yet</button>';
-  }
-  var nums,gain='';
-  if(n){
-    var shown=pre?n.a:(s==='no'?n.a:n.b),d=Math.round((n.b-n.a)*10)/10;
-    nums='<span class="lu-old">'+lvlN(n.a)+' →</span><span class="lu-new">'+lvlN(shown)+'<small>'+esc(n.u)+'</small></span>';
-    gain=' <span class="lu-gain'+(pre?'':' on')+'">'+(d>0?'+':'')+lvlN(d)+' '+esc(n.u)+'</span>';
-  }else{
-    nums='<span class="lu-old">'+esc(lvlWhere(p.from))+' →</span><span class="lu-new">'+esc(lvlWhere(s==='no'?p.from:p.to))+'</span>';
-  }
+  var s=pre?'':p.pick,act='',was=lvlWhere(p.from),now=lvlWhere(p.to);
+  if(!pre)act=s?'<span class="lu-stamp '+(s==='up'?'y':'n')+'">'+(s==='up'?'\u2713 Done':'Staying')+'</span><button type="button" class="lu-b u" onclick="lvPick('+pi+')">Change</button>'
+    :'<button type="button" class="lu-b l" onclick="lvPick('+pi+')">Pick '+lvWhat(p)+'</button>';
   var did=lvlDid(p);
   return '<div class="lu-row'+(pre?'':' land')+(s==='up'?' y':s==='no'?' n':'')+'">'+
-    '<span class="lu-nm">'+esc(p.name)+gain+'</span>'+
-    '<span class="lu-nums">'+nums+'</span>'+
-    (did?'<span class="lu-did">You did '+esc(did)+'</span>':'')+
+    '<span class="lu-nm">'+esc(p.name)+'</span>'+
+    '<span class="lu-nums">'+(s==='up'?'<span class="lu-old">'+esc(was)+' \u2192</span>':'')+'<span class="lu-new">'+esc(s==='up'?now:was)+'</span></span>'+
+    '<span class="lu-did">'+(did?'You did '+esc(did)+'. ':'')+(s?'':'<b>Suggested: '+esc(p.sug)+'</b>')+'</span>'+
     '<span class="lu-act">'+act+'</span></div>';
 }
 function lvlDraw(){
@@ -10821,82 +10772,114 @@ function lvlDraw(){
   lvlFoot();
 }
 function lvlFoot(){
-  var plan=LVLPLAN||[],foot=document.getElementById('lvlFootRow'),h='';
-  var open=plan.filter(function(p){return !p.pick;}).length;
+  var foot=document.getElementById('lvlFootRow');
   if(LVLMODE==='land'){foot.innerHTML='';return;}
-  if(!plan.length)h='<button type="button" class="lu-go" onclick="closeOvl(\'lvlOvl\')">OK</button>';
-  else if(open)h='<button type="button" class="lu-go" onclick="lvlAllUp()">'+(open===1&&plan.length>1?'Level up the last one':open<plan.length?'Level up the other '+open:'Level up all')+'</button>'+
-                 '<button type="button" class="lu-later" onclick="lvlRemind()">'+(LVLST?'Not today':'Remind me later')+'</button>';
-  else h='<button type="button" class="lu-go" onclick="applyLevel()">Done</button>';
-  foot.innerHTML=h;
+  foot.innerHTML='<button type="button" class="lu-go" onclick="applyLevel()">Done</button>';
 }
-// A row's answer only marks it, and UNDO takes it back, until DONE. LEVEL UP plays the light
-// quench (owner picked it eased in, 8 Dec: the old one hit at once and was too abrupt).
-function lvlPick(pi,v){
-  var p=LVLPLAN&&LVLPLAN[pi];if(!p)return;
-  p.pick=v;
-  if(v==='up'){sfx(luQuench);pyroAct('lvlPy','cheer',1000);}else if(v==='no'){sfx(luThud);pyroAct('lvlPy','nod',750);}
-  lvlDraw();
+// ---- PICKING THE NEW WEIGHT (v5.421) ----
+// Owner, 20 Dec: "we should just have the ability to enter the weight or have the barrel." One
+// sheet, the number sheet a set's own weight uses: the barrel, with what is suggested marked on it
+// and one tap away, and Type it. When the suggestion is reps or seconds it opens on the typed
+// number instead, and a weighted lift can still go up in weight from there. It opens on the number
+// he is on now, so Done without a change means stay, and the tag goes quiet until he does the lift
+// again. LVP is what is being picked: {p, i (row on the list) or null, top, inv}.
+var LVP=null;
+function lvKind(p,lines){
+  var t=parseTarget((lines||p.from)[0]);
+  if(t.type!=='wr')return 'sec';
+  return t.w>0?'w':'r';
 }
-function lvlAllUp(){
-  (LVLPLAN||[]).forEach(function(p){if(!p.pick)p.pick='up';});
-  sfx(luQuench);pyroAct('lvlPy','party',1300);lvlDraw();
+function lvWhat(p){return p.sugK==='sec'?'time':p.sugK==='r'?'reps':'weight';}
+function lvPrep(p){
+  var inv=!!invEx(p.id),k=lvKind(p);
+  p.sugK=k==='w'?(backTop(p.to,inv)===backTop(p.from,inv)?'r':'w'):k;
+  // Said the way it will be written: reps when it is reps, and both when a big step brings them down.
+  var a=lvLine(p.from,inv),b=lvLine(p.to,inv);
+  p.sug=p.sugK==='r'?b.r+' reps':lvlWhere(p.to)+(k==='w'&&b.r!==a.r?' \u00d7 '+b.r:'');
+  return p;
 }
-// Don't ask again is only offered on a sheet that opened by itself. Returns true when this
-// answer has just switched the opening off, so the sheet can say where to turn it back on.
-function lvlSaveAsk(){
-  if(!LVLAUTO||LVLNOASK===!!DB.lvlNoAuto)return false;
-  if(LVLNOASK)DB.lvlNoAuto=1;else delete DB.lvlNoAuto;
-  saveDB();try{drawLvlAutoRow();}catch(e){}
-  return LVLNOASK;
+// The tag on the open lift in a workout.
+function lvTag(slot){
+  var p=levelPlan(CUR).filter(function(x){return x.slot===slot;})[0];
+  if(!p)return;
+  LVLWK=CUR;lvOpen(lvPrep(p),null);
 }
-function lvlSaid(title,msg){
-  LVLMODE='done';
-  document.getElementById('lvlList').innerHTML='<div class="lu-done"><b>'+esc(title)+'</b><p>'+esc(msg)+'</p></div>';
-  document.getElementById('lvlFootRow').innerHTML='<button type="button" class="lu-go" onclick="closeOvl(\'lvlOvl\')">OK</button>';
+function lvPick(i){var p=(LVLPLAN||[])[i];if(p)lvOpen(p,i);}
+// The line whose number is shown: the heaviest (the lightest when assisted), and its reps.
+function lvLine(lines,inv){
+  var top=backTop(lines,inv),hit=null;
+  lines.forEach(function(x){var t=parseTarget(x);if(!hit&&(t.type!=='wr'||!(top>0)||t.w===top))hit=t;});
+  return hit||parseTarget(lines[0]);
 }
-// REMIND ME LATER (v5.386, owner's flow of 13 Dec). Whatever was already answered on the rows is
-// kept; the rest stay on the workout's flexing arm, and the next time the app opens it asks once.
-function lvlRemind(){
-  sfx(luThud);lvlStop();
-  var plan=LVLPLAN||[],wk=LVLWK;
-  lvlFinish(plan.filter(function(p){return p.pick==='up';}),plan.filter(function(p){return p.pick==='no';}),false);
-  var n=0;try{n=levelPlan(wk).length;}catch(e){}
-  if(n){DB.lvlRem=DB.lvlRem||{};DB.lvlRem[wk]=1;saveDB();}
+function lvOpen(p,i,which){
+  var inv=!!invEx(p.id),k=lvKind(p),a=lvLine(p.from,inv),b=lvLine(p.to0||p.to,inv);
+  p.to0=p.to0||p.to.slice();
+  which=which||(p.sugK==='w'?'w':'r');
+  var c=lvLine(p.pick==='up'?p.to:p.from,inv),isSec=k==='sec'&&a.unit==='sec';
+  LVP={p:p,i:i,inv:inv,k:k,which:which,a:a};
+  var cur=which==='w'?dspW(c.w):c.r;
+  edCtx={lv:1,id:p.slot,i:0,which:which,val:cur,open:cur,lb0:which==='w'?c.w:undefined,isSec:isSec,ex:p.id,nm:p.name,cu:null,plan:''};
+  document.getElementById('edEx').textContent=which==='w'?'New weight':isSec?'New time':'New reps';
+  var did=lvlDid(p);
+  document.getElementById('edSet').textContent=p.name+(did?' \u00b7 You did '+did:'');
+  document.getElementById('edUnit').textContent=which==='w'?wUnitName():(isSec?'seconds':'reps');
+  edPad();edShow();edpOpen();
+  if(which==='w'){
+    edCtx.sug=p.sugK==='w'?b.w:null;edCtx.sugT=fmtW(b.w)+' '+wUnitName()+(b.r!==a.r?' \u00d7 '+b.r:'');
+    try{edDrumOpen(null);}catch(e){edDrumClose();}
+    document.getElementById('edHint').textContent='';
+  }else{
+    edDrumClose();
+    var next=k==='w'?lvSuggestW(p,a.w):0;
+    document.getElementById('edHint').innerHTML='<button type="button" class="ed-type sg" onclick="lvUse('+b.r+')">Suggested '+b.r+(isSec?' seconds':' reps')+'</button>'+
+      (k==='w'?'<span class="lv-why">'+(next?'The next weight is '+Math.round(Math.abs(next-a.w)/a.w*100)+'% more, so a few more reps come first.':'')+'</span><button type="button" class="ed-type" onclick="lvOpen(LVP.p,LVP.i,\'w\')">Go up in weight instead</button>':'');
+  }
+  edWarn();
+  document.getElementById('editOvl').classList.add('on');
 }
-// Asked when the app opens, and when it comes back to the front, never over anything else.
-// YES opens the level up. NO asks whether to remind again; a second NO stops the asking for
-// that workout, and its flexing arm still opens the level up.
-var LVLREMT=0;
-var LVLSPL=false;
-function lvlRemindAsk(){
-  try{
-    if(SANDBOX||DB.lvlNoAuto||!DB.lvlRem)return;
-    // The opening film can outlast the three second wait. Hold until the launch has been gone for
-    // a full beat, so the question never lands on top of it (v5.387).
-    if(typeof splashGone!=='undefined'&&(!splashGone||!LVLSPL)){LVLSPL=!!splashGone;setTimeout(function(){autoRun(lvlRemindAsk);},1200);return;}
-    if(Date.now()-LVLREMT<600000)return;
-    if(sessionOpen()||document.querySelector('.ovl.on'))return;
-    var wk=null;
-    Object.keys(DB.lvlRem).forEach(function(k){var c=0;try{c=W[k]?levelPlan(k).length:0;}catch(e){}if(!c)delete DB.lvlRem[k];else if(!wk)wk=k;});
-    if(!wk)return;
-    LVLREMT=Date.now();
-    var nm=String((W[wk]||{}).name||'').replace('Optional: ',''),n=levelPlan(wk).length;
-    ask(nm+' has '+n+(n===1?' level up':' level ups')+' waiting.',function(){openLevel(wk);},'Level up now?','YES',function(){
-      setTimeout(function(){
-        ask('The flexing arm on the workout opens them any time.',function(){},'Remind you again?','YES',
-          function(){if(DB.lvlRem){delete DB.lvlRem[wk];saveDB();}},null,'NO');
-      },220);
-    },null,'NO');
-  }catch(e){}
+function lvSuggestW(p,w){var n=notchW(p.id,p.name,w,!!invEx(p.id));return n===w?0:n;}
+function lvUse(r){document.getElementById('edBig').value=r;try{sfxTick&&sfxTick();}catch(e){}}
+// Over ten percent is his to choose, and it says so once, plainly.
+function edWarn(v){
+  var e=document.getElementById('edWarnT');if(!e)return;
+  var L=edCtx&&edCtx.lv&&edCtx.which==='w'&&LVP&&!LVP.inv?LVP:null,t='';
+  if(L){
+    if(v===undefined)v=edCtx.lb!==undefined?edCtx.lb:inW(edRead());
+    var pc=(v-L.a.w)/L.a.w;
+    if(pc>LV_MAX+1e-9)t='That is '+Math.round(pc*100)+'% more. The guideline is 10% or less.';
+  }
+  e.textContent=t;e.hidden=!t;
 }
-var LVL_OFFNOTE='This won\'t open by itself any more. Turn it back on in Settings, under Preferences.';
-// NOT NOW FOR ALL records nothing: every level up stays on the workout's arrow, as before.
-function lvlNotNow(){
-  sfx(luThud);
-  var off=lvlSaveAsk();
-  lvlStop();
-  lvlSaid('Not now','Your level ups are waiting on the workout\'s arrow whenever you want them.'+(off?' '+LVL_OFFNOTE:''));
+function lvSave(){
+  var L=LVP,p=L.p,c=edCtx,v=edRead(),d,to;
+  if(c.which==='w'){
+    v=c.lb!==undefined?c.lb:(v===c.open?c.lb0:Math.round(inW(v)*100)/100);
+    if(!(v>0)&&!L.inv)v=L.a.w;
+    d=Math.round((v-L.a.w)*100)/100;
+  }else{v=Math.round(v);if(!(v>0))v=L.a.r;d=v-L.a.r;}
+  var sg=lvLine(p.to0,L.inv);
+  // Exactly what was suggested is written the way it was worked out, line by line. Anything else
+  // moves every set by the same amount, so a pyramid keeps its shape.
+  if(d&&(c.which==='w'?(p.sugK==='w'&&Math.abs(v-sg.w)<0.01):(p.sugK!=='w'&&v===sg.r)))to=p.to0.slice();
+  else to=p.from.map(function(x){
+    var t=parseTarget(x);
+    if(c.which==='w')return (t.type==='wr'&&t.w>0)?Math.max(0,Math.round((t.w+d)*100)/100)+'x'+t.r:x;
+    var n=Math.max(1,t.r+d);
+    return t.type==='wr'?t.w+'x'+n:n+' '+t.unit;
+  });
+  p.to=to;p.pick=d?'up':'no';
+  LVP=null;closeOvl('editOvl');edCtx=null;
+  if(L.i!==null){if(d){sfx(luQuench);pyroAct('lvlPy','cheer',1000);}lvlDraw();return;}
+  if(d)sfx(luQuench);
+  // The sets not done yet take the new number, even one he had already changed by hand today.
+  var A=DB.active[LVLWK];if(d&&A&&A.draft)delete A.draft[p.slot];
+  var wk=LVLWK;
+  lvlFinish(d?[p]:[],d?[]:[p]);
+  if(d)undoOffer(p.name+' is now '+lvlWhere(p.to)+'.',function(){
+    LVLWK=wk;lvlWrite([Object.assign({},p,{to:p.from})]);
+    var k=p.sk||p.id;delete DB.upAt[k];delete DB.upSet[k];saveDB();
+    renderHome();if(sessionOpen())renderSession();try{wearPush();}catch(e){}
+  });
 }
 // The write, shared by RAISE on a plate and by the foot button. Lands in THIS workout's own rows,
 // one day's copy, nobody else's; a lift with no row to carry it falls back to the global table.
@@ -10925,26 +10908,23 @@ function lvlWrite(items){
   });
   saveDB();
 }
-// DONE raises the rows answered LEVEL UP and files the NOT YET ones. Every row is answered by
-// then: DONE only shows once none is left open.
+// DONE writes the lifts he picked a number for and files the ones he chose to stay on. A lift he
+// did not touch keeps its tag.
 function applyLevel(){
-  var plan=LVLPLAN||[],off=lvlSaveAsk();
-  var ups=plan.filter(function(p){return p.pick==='up';}),nos=plan.filter(function(p){return p.pick!=='up';});
-  lvlFinish(ups,nos,off);
-  if(off)lvlSaid('Saved',(ups.length?ups.length+(ups.length===1?' lift':' lifts')+' leveled up. ':'')+LVL_OFFNOTE);
+  var plan=LVLPLAN||[];
+  lvlFinish(plan.filter(function(p){return p.pick==='up';}),plan.filter(function(p){return p.pick==='no';}));
 }
 // NOT YET is remembered the way a declined level up always was: DB.upSkip, pinned to the session
 // that earned it and the targets it was judged against (skipSig). levelPlan keeps it quiet until
 // the exercise is logged again, and it comes back the next time every set is met. The card's
 // hold menu and the day sheet still show it before that (lvlHidden).
 // The sound was already played on the row (v5.363), so this one writes silently.
-function lvlFinish(ups,nos,stay){
+function lvlFinish(ups,nos){
   DB.upSkip=DB.upSkip||{};
   nos.forEach(function(p){DB.upSkip[p.sk||p.id]=skipSig(p.id,p.from);});
   if(ups.length)lvlWrite(ups);
   else saveDB();
-  try{if(DB.lvlRem&&DB.lvlRem[LVLWK]&&!levelPlan(LVLWK).length){delete DB.lvlRem[LVLWK];saveDB();}}catch(e){}
-  if(!stay)closeOvl('lvlOvl');
+  if(document.getElementById('lvlOvl').classList.contains('on'))closeOvl('lvlOvl');
   renderHome();
   if(sessionOpen())renderSession();
   try{wearPush();}catch(e){}   // v5.385: a raise taken mid workout reaches the wrist at once
@@ -14123,7 +14103,7 @@ function openWNow(wk,dk){
   syncPumpBtn();
   // Back after a break: asked once the screen has settled, and only before the first set.
   // Then Reforge (v5.399), for lifts that came up well short last time. One question, never both.
-  setTimeout(function(){try{if(!backAsk(wk)&&!rfStart(wk))lvlStart(wk);}catch(e){}},650);
+  setTimeout(function(){try{if(!backAsk(wk))rfStart(wk);}catch(e){}},650);
 }
 function rowFor(swaps,row,wk){
   var base=typeof row==='string'?row:row[0];
@@ -14461,7 +14441,7 @@ function renderSession(){
       // as "rename this"; the hold changes the exercise, not what it is called. It stops short of
       // the links row below on purpose: Instructions and Add note are not part of what a hold does.
       html+='<div class="ex-h"><div class="ex-body"><div class="ex-nrow">'+DRAGSVG+'<div class="ex-n">'+esc(r.name)+(rf.swapId?' <span style="color:var(--gold);font-size:11px;font-weight:500">SWAPPED</span>':'')+'</div><span class="ex-mt" data-plan="'+esc(planTxt)+'">'+esc(planTxt)+'</span>'+
-            '<div class="ex-tools">'+(ready&&canRaise[rf.id]?'<span class="lvl" title="Level up" onclick="event.stopPropagation();openLevel(CUR)">'+ARROW+'</span>':'')+((exInstrFor(rf.swapId||rf.exId)||figOf(rf.swapId||rf.exId)||refLink(rf.swapId||id,r.name))?'<div class="ex-more ex-how" onclick="event.stopPropagation();XMCUR=\''+id+'\';exMoreGo(\'how\')" title="How to do it" aria-label="How to do it">'+HOWI+'</div>':'')+'<div class="ex-more" onclick="event.stopPropagation();openExMore(\''+id+'\')" title="More" aria-label="More for this exercise"><svg viewBox="0 0 20 20"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg></div></div></div>';
+            '<div class="ex-tools">'+((exInstrFor(rf.swapId||rf.exId)||figOf(rf.swapId||rf.exId)||refLink(rf.swapId||id,r.name))?'<div class="ex-more ex-how" onclick="event.stopPropagation();XMCUR=\''+id+'\';exMoreGo(\'how\')" title="How to do it" aria-label="How to do it">'+HOWI+'</div>':'')+'<div class="ex-more" onclick="event.stopPropagation();openExMore(\''+id+'\')" title="More" aria-label="More for this exercise"><svg viewBox="0 0 20 20"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg></div></div></div>';
       // Your own note on the exercise. Keyed on exId, so it follows the lift through a swap and
       // survives every session - machine seat height, a grip, a cue that only matters to you.
       // Separate from r.note, which is the app's own coaching line and is not yours to edit.
@@ -14484,6 +14464,10 @@ function renderSession(){
       // nowhere else on the card.
       html+=(L?'<div class="ex-stats"><span class="ex-stat st-last">Last <b>'+fmtSets(L.sets)+'</b></span></div>':'')+
             '</div>';   // closes ex-body
+      // A level up is a quiet tag on the lift, never a question (v5.421, owner: "I'm hating the step
+      // up questions... just have a you are ready to level up"). The plan stays as it is until he
+      // taps this and picks.
+      if(ready&&canRaise[rf.id]&&!allDone&&!(A.re))html+='<button type="button" class="lv-tag" onclick="event.stopPropagation();lvTag(\''+id+'\')">'+BICEP+'Ready to level up</button>';
       // The button sits beside the instructions because that is where you already look for
       // "how do I do this one".
       var rl=refLink(rf.swapId||id,r.name);
@@ -14628,13 +14612,15 @@ function openEdit(id,i,which,quiet){
   document.getElementById('edHint').textContent='Target for this set: '+tgt;
   edShow();
   if(quiet)return;      // the plus and minus set the number without the sheet
-  // A weight opens on the drum (v5.359, owner pick A); reps and seconds keep the typed field.
+  // A weight opens on the drum (v5.359, owner pick A).
   edpOpen();
-  if(which==='w'||!isSec){try{edDrumOpen(curEl);}catch(e){edDrumClose();}}else edDrumClose();
+  if(which==='w'){try{edDrumOpen(curEl);}catch(e){edDrumClose();}}else edDrumClose();
+  edWarn();
   document.getElementById('editOvl').classList.add('on');
-  // The keyboard stays down on open now (v5.309): the plus and minus are the one thumb way in,
-  // and a keyboard that jumps up over them defeats that. Tapping the number brings it up, and
-  // selects what is there so typing replaces it.
+  // Reps, seconds, minutes and calories are typed (v5.421, owner: they never go crazy high, most
+  // likely he enters the number), so the keyboard is up at once with the number selected. Plus and
+  // minus stay under it. This replaces the reps wheel of v5.377.
+  if(which!=='w'){var bg=document.getElementById('edBig');try{bg.focus();bg.select();}catch(e){}}
 }
 function edShow(){document.getElementById('edBig').value=(Math.round(edCtx.val*100)/100);}
 // Two things the pad used to wave through. A decimal COMMA is how half the world writes half
@@ -14669,6 +14655,7 @@ function inpOwn(el,v){if(!el)return;el.value=v;el.classList.remove('ghost');}
 function inpGhost(el){if(!el||el.type==='hidden')return;el.value='';el.classList.add('ghost');}
 function saveEdit(){
   if(!edCtx)return;
+  if(edCtx.lv){lvSave();return;}
   edCtx.val=edRead();
   var el=document.getElementById((edCtx.which==='w'?'w-':'r-')+edCtx.id+'-'+edCtx.i);
   // The pad speaks the display unit; storage speaks pounds. A weight converts exactly once
@@ -14745,11 +14732,12 @@ function edStep(dir){
   if(edCtx.which==='w'){
     var el=document.getElementById('w-'+edCtx.id+'-'+edCtx.i),v=edRead(),cur;
     if(edCtx.lb!==undefined)cur=edCtx.lb;
+    else if(edCtx.lb0!==undefined&&v===edCtx.open)cur=edCtx.lb0;
     else if(v===edCtx.open&&el&&el.dataset.lb!==undefined&&el.dataset.lb!=='')cur=parseFloat(el.dataset.lb)||0;
     else cur=inW(v);
     var nv=notchW(edCtx.ex,edCtx.nm,cur,dir<0);
     if(nv<=0||nv===cur)return;
-    edCtx.lb=nv;big.value=fmtW(nv);edPlates();
+    edCtx.lb=nv;big.value=fmtW(nv);edPlates();edWarn();
   }else{
     var st=edCtx.isSec?5:1;
     big.value=Math.max(st,edRead()+dir*st);
@@ -14803,7 +14791,7 @@ function edDrumOpen(curEl){
     for(y=cur+1;y<=Math.max(60,cur+20);y++)up.push(y);
     down.reverse();
   }else{
-    cur=(curEl&&curEl.dataset.lb!==undefined&&curEl.dataset.lb!=='')?(parseFloat(curEl.dataset.lb)||0):inW(ctx.val);
+    cur=(curEl&&curEl.dataset.lb!==undefined&&curEl.dataset.lb!=='')?(parseFloat(curEl.dataset.lb)||0):(ctx.lb0!==undefined?ctx.lb0:inW(ctx.val));
     cur=Math.max(0,Math.round(cur*100)/100);
     x=cur;
     while(x>0&&g++<400){var n=notchW(ctx.ex,ctx.nm,x,true);if(!(n<x))break;down.push(n);x=n;}
@@ -14828,6 +14816,8 @@ function edDrumOpen(curEl){
   var chips='';
   if(last)chips+=isR?'<span>LAST TIME '+(last.lw>0?fmtW(last.lw)+' &times; ':'')+last.r+'</span>':'<span>LAST TIME '+fmtW(last.w)+(last.r?' &times; '+last.r:'')+'</span>';
   if(upW!=null&&(!last||!near(upW,last.w)))chips+='<span class="t">'+(isR?'PLAN '+upW+' REPS':(last&&upW>last.w?'LEVEL UP ':'PLAN ')+fmtW(upW))+'</span>';
+  // Picking a level up: what is suggested, one tap away on the wheel (v5.421).
+  if(ctx.lv){last=null;upW=ctx.sug||null;chips=upW?'<button type="button" class="ed-type sg" onclick="EDD&&EDD.go('+upW+')">Suggested '+(ctx.sugT||fmtW(upW)+' '+wUnitName())+'</button>':'';}
   document.getElementById('edCtxChips').innerHTML=chips;
   var drum=document.getElementById('edDrum'),flap=document.getElementById('edFlap'),stage=document.getElementById('edStage');
   drum.querySelectorAll('.it').forEach(function(e){e.remove();});
@@ -14841,7 +14831,7 @@ function edDrumOpen(curEl){
   stage.setAttribute('aria-label',(isR?(ctx.cu==='min'?'Minutes':ctx.cu==='cal'?'Calories':'Reps'):'Weight')+' wheel. Arrow keys move one step.');
   // UP only when the plan really is a raise on last time; otherwise it is just the plan.
   var isUp=!isR&&upW!=null&&last&&upW>last.w+0.6;
-  function tag(v){return near(v,last&&last.w)?'<span class="mk last">LAST</span>':(upW!=null&&near(v,upW)?(isUp?'<span class="mk up">UP</span>':'<span class="mk plan">PLAN</span>'):'');}
+  function tag(v){return near(v,last&&last.w)?'<span class="mk last">LAST</span>':(upW!=null&&near(v,upW)?((isUp||ctx.lv)?'<span class="mk up">UP</span>':'<span class="mk plan">PLAN</span>'):'');}
   function paint(){
     var base=Math.round(S.pos);
     POOL.forEach(function(d,k){
@@ -14861,7 +14851,7 @@ function edDrumOpen(curEl){
     var v=vals[Math.max(0,Math.min(N,Math.round(S.pos)))];
     if(!isR)edCtx.lb=v;
     document.getElementById('edBig').value=F(v);
-    if(!isR)edPlates();
+    if(!isR){edPlates();edWarn();}
   }
   function tick(dir){
     try{flap.animate([{transform:'rotate('+(dir>0?-22:22)+'deg)'},{transform:'rotate(0)'}],{duration:140,easing:'cubic-bezier(.2,1.6,.4,1)'});}catch(e){}
@@ -14879,6 +14869,7 @@ function edDrumOpen(curEl){
     check();paint();S.raf=requestAnimationFrame(loop);
   }
   function kick(){if(!S.raf)S.raf=requestAnimationFrame(loop);}
+  S.go=function(v){vals.forEach(function(x,k){if(Math.abs(x-v)<0.02){S.pos=k;S.vel=0;}});check();paint();settle();};
   stage.onpointerdown=function(e){initAudio();S.drag={p:e.clientY,hist:[]};S.vel=0;try{stage.setPointerCapture(e.pointerId);}catch(x){}kick();};
   stage.onpointermove=function(e){
     if(!S.drag)return;var now=performance.now(),d=(e.clientY-S.drag.p)/40;
@@ -14996,7 +14987,6 @@ function toggleSet(id,i,rest,unit){
     try{idleArm();}catch(e){}                     // still there? five minutes after the rest
     try{if(dayDone)lastSoon(gr);}catch(e){}         // that was your last set
     try{rfSoon(id,i,exId,e,dayDone);}catch(err){}   // v5.362: two light sessions in a row
-    try{msSoon(CUR,id,i,exId,e,dayDone);}catch(err){}   // v5.418: how this machine steps, asked once
     WEARJUST={id:id,i:i,g:gr};   // v5.284: what this set graded, for the wrist's own cue
     try{wearPush();}catch(e){}   // the wrist moves on with the phone
     try{
@@ -18474,7 +18464,7 @@ function pyroFin(s,name){
   var n=0,pr=(s&&s.prs)||0;try{n=FINWK?levelPlan(FINWK).length:0;}catch(x){}
   var t=(name?name+' is done. ':'Workout done. ');
   if(pr)t+=(pr===1?'One new record. ':pr+' new records. ');
-  if(n)t+=(n===1?'One lift is':n+' lifts are')+' ready to go up. Tap the pill to raise '+(n===1?'it.':'them.');
+  if(n)t+=(n===1?'One lift is':n+' lifts are')+' ready to go up. Tap the pill to pick '+(n===1?'the weight.':'the weights.');
   // He only says every set counted when every set did (v5.414).
   else if(!pr)t+=(s&&s.planned&&s.sets<s.planned)?'Good work today.':'Every set counted. Good work.';
   e.classList.remove('on');e.innerHTML=pyroRow(t.trim());e.hidden=false;
@@ -18485,20 +18475,6 @@ function pyroFin(s,name){
 // The level up sheet opens over the finish screen and the finish stays under it (v5.386).
 function finRaise(){if(FINWK)openLevel(FINWK);}
 function finRecOpen(){var o=document.getElementById('finRecOvl');if(o)o.classList.add('on');}
-// The level up opens by itself over the finish screen (v5.363, owner picked By itself: right
-// after I finish the workout), unless Don't ask again was ticked. The finish screen stays under
-// it, so closing the level up lands back on the result. Never over any other question.
-function lvlAutoOpen(){
-  if(SANDBOX||DB.lvlNoAuto||!FINWK)return;
-  setTimeout(function(){
-    var fin=document.getElementById('exportOvl');
-    if(!fin||!fin.classList.contains('on'))return;
-    var other=Array.prototype.some.call(document.querySelectorAll('.ovl.on'),function(o){return o!==fin;});
-    if(other)return;
-    var n=0;try{n=levelPlan(FINWK).length;}catch(e){}
-    if(n)openLevel(FINWK,false,true);
-  },900+(typeof finELeft==='function'?finELeft():0));   // after the finish film, never over it (v5.372)
-}
 function finishSession(){
   var wk=CUR;
   if(reClean(wk)){leaveSession();return;}   // reopened and nothing added: there is nothing to finish (x3)
@@ -21837,11 +21813,6 @@ function fcOne(s){if(s.__fc)return;s.__fc=1;var c;try{c=FCI[fcKey(s.innerHTML)];
 function fcScan(n){if(!n||n.nodeType!==1)return;if(n.closest&&n.closest('svg')){if(n.tagName&&n.tagName.toLowerCase()==='svg')fcOne(n);return;}var L=n.querySelectorAll?n.querySelectorAll('svg'):[];for(var i=0;i<L.length;i++)fcOne(L[i]);}
 if(ICO_FC){try{fcScan(document.documentElement);new MutationObserver(function(R){for(var i=0;i<R.length;i++){var A=R[i].addedNodes;for(var j=0;j<A.length;j++){try{fcScan(A[j]);}catch(e){}}}}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}}
 function icoSet(on){try{localStorage.setItem('arc_fc',on?'1':'0');}catch(e){}if(!!on!==ICO_FC)location.reload();}
-// Whether the level up opens by itself after a workout (v5.363). Off is DB.lvlNoAuto, set by the
-// sheet's own Don't ask again; this is the way back.
-function drawLvlAutoRow(){var e=document.getElementById('lvlAutoRow');if(!e)return;var off=!!DB.lvlNoAuto;
-  e.innerHTML=[['0','Remind me'],['1','Don\'t remind']].map(function(u){var on=(off?'1':'0')===u[0];return '<button class="preset sm'+(on?' on':'')+'" onclick="lvlAutoSet('+u[0]+')">'+u[1]+'</button>';}).join('');}
-function lvlAutoSet(off){if(off)DB.lvlNoAuto=1;else delete DB.lvlNoAuto;saveDB();drawLvlAutoRow();}
 function drawIcoRow(){var e=document.getElementById('icoRow');if(!e)return;e.innerHTML=[['1','Color'],['0','Classic']].map(function(u){var on=(ICO_FC?'1':'0')===u[0];return '<button class="preset sm'+(on?' on':'')+'" onclick="icoSet('+u[0]+')">'+u[1]+'</button>';}).join('');}
 function kgSet(on){
   var was=UNIT_KG,snapped=0;
@@ -22159,8 +22130,8 @@ function sfx(fn){
 function vib(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}
 // ---- Level up and Reforge sounds, v5.363 (owner's picks, 8 Dec) ----
 // On the rack: each lift that lands is a bar set down on steel, a little higher for each one.
-// The light quench: LEVEL UP and LEVEL UP ALL, a hiss that EASES in over 160ms (the old quench
-// hit .40 in 30ms and he found it abrupt). The thud: NOT YET and NOT NOW FOR ALL. Coals: the
+// The light quench: a level up picked, a hiss that EASES in over 160ms (the old quench
+// hit .40 in 30ms and he found it abrupt). The thud: Reforge. Coals: the
 // sword striking into the fire on Reforge. All of them go through sfx(), so a hidden page or a
 // suspended context plays nothing.
 function luNoise(t,dur,type,f,q,peak,att){
@@ -24206,7 +24177,6 @@ function restHideSoon(){
 }
 document.addEventListener('visibilitychange',function(){
   if(document.visibilityState!=='visible')return;
-  setTimeout(lvlRemindAsk,900);   // v5.386: level ups left for later, asked when the app comes back
   try{wearBind();}catch(e){}   // v5.283: free once bound, and it repairs a page that lost the race
 
   // A rest that ran out while the app was away (v5.197). The page's clock is frozen in the
@@ -24958,7 +24928,7 @@ function openTimerSheet(){
 }
 function openSettings(){
   initAudio();
-  drawAlertLvl();drawThemePick();drawMotion();drawSfxKeys();drawUnitRow();drawDistRow();drawIcoRow();drawLvlAutoRow();drawTwoRow();drawHintRow();ntDraw();hcDraw();autoBkDraw();vaultDraw();driveDraw();
+  drawAlertLvl();drawThemePick();drawMotion();drawSfxKeys();drawUnitRow();drawDistRow();drawIcoRow();drawTwoRow();drawHintRow();ntDraw();hcDraw();autoBkDraw();vaultDraw();driveDraw();
   scrapApply();pumpBackDraw();
   var ts=document.getElementById('themeSet');
   if(ts)ts.style.display=THEMES_ON?'':'none';
@@ -26943,7 +26913,6 @@ function sbEnd(){
   try{if(bonusHeal())renderHome();}catch(e){}
   try{pumpHello(true);}catch(e){}
   // Level ups left for later are asked about once the launch has cleared (v5.386).
-  setTimeout(function(){autoRun(lvlRemindAsk);},3000);
   // The vault gets the launch too, not just a finished session: a week built on a day nobody
   // trained is still work worth keeping. It writes nothing when nothing changed, and the
   // day-coalescing means opening the app twice is still one entry.

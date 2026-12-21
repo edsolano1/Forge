@@ -11,6 +11,12 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 20 Dec 2026, computer chat: v5.421, no more level up questions (lead)
+
+- Owner decided: no level up questions, a quiet Ready to level up tag, he enters the weight or uses the barrel. Reps and time are typed with plus and minus. Built and pushed. Details in CLAUDE.md v5.421.
+- He asked whether the barrel should be for reps too. Built as weight only, the way he was leaning. Waiting to hear how it feels.
+- The watch then stopped logging anything. He suspected the questions. Tested: a watch log lands with every one of those sheets open on the phone, 54 of 54, so they are not the cause. Phone 1.14 is still waiting for his phone to be on home Wi-Fi.
+
 ### 20 Dec 2026, computer chat: owner hates the level up questions, wants a quiet tag (lead)
 
 - Owner: "I'm hating the step up questions. Maybe we should just have a you are ready to level up." The three ways to pick (A, B, C) are dropped. The page now shows one idea: a Ready to level up tag on the lift, nothing opens by itself, a tap opens the weights. Waiting on his yes. Not built.
