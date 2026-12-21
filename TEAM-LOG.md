@@ -11,6 +11,14 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 20 Dec 2026, computer chat: v5.420, brightness by how hard each muscle was hit (lead)
+
+- Owner: a full body day is "just a dimmer version"; on push day chest is the main focus, "triceps, obviously, on the push days get more than the biceps... we dim it depending on how intense it was and how many exercises actually hit it as the main focus." Built and live. Helper muscles count for part of a set.
+- Owner: prefers one plate going up over "20 different little pieces". Past five pieces the armor now goes in as up to four big halves. This replaces the A or B plates question; do not ask it again.
+- Owner: the heart is "reserved" for cardio. It already was; the whole body picture he saw had a rower in it.
+- Owner: the muscle list at the bottom "looks kind of whack". Three replacements to pick from, NOT in the app yet: https://claude.ai/artifact/H3sxcidEK6jDKyYMUMZ1fp (picks/words).
+- Owner: "Just give me one item of review at a time, or one item per page." No long review pages again.
+
 ### 20 Dec 2026, computer chat: v5.419, armor finish checked in all 29 versions (lead)
 
 - Owner: "We aren't releasing yet. I think we have some features that we're still finalizing." The finish screen is one of them: built, not signed off. He asked to see every possible animation, one body part versus whole body.
