@@ -17,6 +17,7 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 - The page is not the cause: 1,248 random watch logs on his backup, with taps, picks and other screens mixed in, none lost.
 - Best fit: the phone handed presses on by a broadcast that Android 14 and later may queue while the app is in the background. Phone 1.14 hands them over directly. Built, not installed, not tested on a device. Details in Arcanum-Android/HANDOFF.md.
 - To do when the watch is on Wi-Fi: read its own press record (taps.xml) for this evening before calling the cause proven.
+- Same night he sent two watch screens: stuck on incline set 3, then Back sat on "Asking your phone for this workout". It happened again on shoulder press. That request is a different message and also went unanswered, and the watch still saw the phone as connected, so the phone side is not hearing anything, not just LOG SET. If the phone record says NO PAGE, Android closed the app and 1.14 alone is not enough: consider a foreground service while a workout is open.
 
 ### 20 Dec 2026, computer chat: the lifter picks the level up weight (lead)
 
