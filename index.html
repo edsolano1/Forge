@@ -9142,7 +9142,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.422';
+var APPV='v5.423';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -12593,8 +12593,6 @@ function weekHello(){
   var ws=String(weekStartTs()),seen='';
   try{seen=localStorage.getItem('arc_wkhello')||'';}catch(e){}
   if(seen===ws)return;
-  // The week is marked as greeted only once every question has an answer (v5.327). It used to be
-  // marked before asking, so closing the app on the question let every missed workout go.
   var wkMark=function(){try{localStorage.setItem('arc_wkhello',ws);localStorage.removeItem('arc_wkans');}catch(e){}};
   if(!seen){wkMark();return;}             // the very first run has no last week to speak of
   var prev=+seen,any=false;
@@ -12604,47 +12602,14 @@ function weekHello(){
     if(t>=prev&&t<+ws)any=true;
   });
   if(!any){wkMark();return;}
-  // Name what did not happen, so the quiet reset never reads as the app not noticing (v5.108).
-  // Judged against the board as it stands now: each placed workout with no finished log inside
-  // last week. Rest and optional days are not things you miss.
-  var missed=[],missIds=[];
-  try{
-    // On a two week program the board that was live LAST week is the one to judge.
-    var LD=twoOn()?(DB.two.view===DB.two.live?(DB.two.other||{}):DB.days):DB.days;
-    if(!twoOn())LD=DB.days;
-    DAYS.forEach(function(d){(LD[d.k]||[]).forEach(function(id){
-      if(wkVar(id)||!W[id]||calDropped(id,d.k,prev))return;
-      var hit=(DB.logs||[]).some(function(l){
-        if(l.day!==id||!l.sealed||l.unsealed)return false;
-        var t=new Date(l.date+'T12:00:00').getTime();return t>=prev&&t<+ws;
-      });
-      if(!hit&&missIds.indexOf(id)<0){missed.push(W[id].name.replace('Optional: ',''));missIds.push(id);}
-    });});
-  }catch(e){}
-  // A workout left behind is ASKED about, one question each (v5.296, owner picked 1 of three).
-  // He was a workout behind, the week turned over, and he no longer knew where he was. The
-  // question is the notice: nothing else is said on a week that left something behind.
-  if(missIds.length){
-    // What was already answered before the app was closed is not asked twice.
-    var ans=[];try{var a0=JSON.parse(localStorage.getItem('arc_wkans')||'null');if(a0&&a0.ws===ws)ans=a0.ids||[];}catch(e){}
-    var todo=[];missIds.slice(0,3).forEach(function(id,i){if(ans.indexOf(id)<0)todo.push([id,missed[i]]);});
-    if(!todo.length){wkMark();return;}
-    var left=todo.length;
-    var done=function(id){ans.push(id);if(--left<=0)wkMark();else{try{localStorage.setItem('arc_wkans',JSON.stringify({ws:ws,ids:ans}));}catch(e){}}};
-    // One question per opening (owner, Nov 2026); the answers already given are kept, so the
-    // next workout left behind is asked about the next time the app is opened.
-    todo.slice(0,1).forEach(function(p){
-      askCrest('NEW WEEK');
-      ask('',function(){carryAdd(p[0]);done(p[0]);},'You did not get to '+p[1]+' last week','Do it today',function(){done(p[0]);},null,'Let it go');
-    });
-    return;
-  }
+  // Nothing here names a missed workout or asks about one (v5.423, owner: "it's really obnoxious
+  // and it makes me feel worse about missing workouts"). Swiping back to last week shows it to
+  // anyone who wants to look. This replaces the question of v5.296. Never put it back.
   wkMark();
   // One sentence (owner, 30 Sep: "just say week has been reset, something super simple"). The
   // four line version was right about what it said and wrong about when it said it: this lands
   // at launch, before anybody has asked a question. It waits behind the i now.
-  var tail=missed.length?' '+(missed.length===1?missed[0]+' did not happen last week. It is':missed.slice(0,-1).join(', ')+' and '+missed[missed.length-1]+' did not happen last week. They are')+' back on the board, no catching up owed.':'';
-  askAlso('Every day is open and ready to go, and last week is saved in your history.'+tail);
+  askAlso('Every day is open and ready to go. Last week is saved, and you can swipe back to it any time.');
   ask('Your week has been reset.',null,'A new week','OK',false);
 }
 // Offered once per week, and only after the last day is done. Finishing the week left you with
@@ -19642,8 +19607,9 @@ async function drivePut(body,interactive){
   }
   var name=mine.length?('forge-backup-'+today()+'.json'):DRIVE_NAME;
   var mk=null;
-  // Twice, because the folder id is remembered and the folder can be deleted out of Drive. A 404
-  // on making the file is that: forget the folder, find or make another, and try once more.
+  // Twice, because the folder id is remembered, and the folder can be deleted out of Drive or the
+  // id can be wrong (until v5.423 the offline worker answered the folder search with an old list,
+  // so his phone had saved the backup FILE as its folder). Forget it, look again, try once more.
   for(var n=0;n<2;n++){
     var dir=await driveDir(interactive);
     var B='-forge-'+Date.now();
@@ -19652,7 +19618,7 @@ async function drivePut(body,interactive){
       '\r\n--'+B+'\r\nContent-Type: application/json\r\n\r\n'+body+'\r\n--'+B+'--';
     mk=await driveFetch(DRIVE_UP+'?uploadType=multipart&fields=id,md5Checksum',
       {method:'POST',headers:{'Content-Type':'multipart/related; boundary='+B},body:multi},interactive);
-    if(mk.status!==404)break;
+    if(mk.ok||mk.status===401||mk.status>=500)break;
     try{localStorage.removeItem('arc_drive_dir');}catch(e){}
   }
   if(!mk.ok)throw new Error('make '+mk.status);

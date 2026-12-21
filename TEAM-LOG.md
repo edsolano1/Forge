@@ -11,6 +11,14 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 21 Dec 2026, computer chat: v5.423, Drive backup cause found, missed workout question gone (lead)
+
+- Drive backup: the offline worker was replaying old Google Drive answers. Fixed and tested. He still has to turn the backup on once more in Settings.
+- Owner: the new week question about a missed workout is "really obnoxious and it makes me feel worse about missing workouts". Removed. He can swipe back to see last week.
+- His week holds Test (Sun, made by our own testing on 13 Dec), Legs A + Arms, Chest + Shoulders + Triceps, Pull day (never logged, starter weights), Legs B + Arms, Back + Chest. He asked for help cleaning it up. Waiting for his yes to delete Test with its 13 Dec sets and take Pull day off the week.
+- He expected the watch app to open by itself when Forge opens on the phone. It has never done that. Backlog idea: open it when a workout STARTS on the phone.
+- Watch test with 1.14 still to do. The watch reads as connected.
+
 ### 21 Dec 2026, computer chat: v5.422, Drive backup stays on after a failure (lead)
 
 - Read from his phone: Drive backup is OFF. Last good copy 2 Dec, a failure 18 Dec at 22:02. A failed try used to switch the backup off by itself. Fixed; details in CLAUDE.md v5.422.

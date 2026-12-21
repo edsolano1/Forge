@@ -1,5 +1,5 @@
 // Arcanum offline shell
-var CACHE = 'arcanum-v767';
+var CACHE = 'arcanum-v768';
 var SHELL = [
   './',
   './index.html',
@@ -62,6 +62,12 @@ self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
   if (req.url.indexOf('http') !== 0) return;
+  // Only the app's own files and its fonts are kept. Everything else goes straight to the network.
+  // Until v768 every GET was cached, with the query string cut off, so Google Drive's answers were
+  // replayed to different questions and the Drive backup failed from 2 to 21 Dec 2026.
+  var at = new URL(req.url);
+  if (at.origin !== self.location.origin &&
+      at.hostname !== 'fonts.googleapis.com' && at.hostname !== 'fonts.gstatic.com') return;
 
   var isDoc = req.mode === 'navigate' || (req.destination === 'document') ||
               /\.html($|\?)/.test(req.url) || req.url.replace(/[?#].*$/, '').endsWith('/');
