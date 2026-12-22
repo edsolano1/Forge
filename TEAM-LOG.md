@@ -11,6 +11,11 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 22 Dec 2026, computer chat: v5.424, weaker sets stop looking matched (lead)
+
+- Cause: violet was the base colour of every logged set, so `under` looked the same as `match`. Violet now needs `.ismatch`; a weaker set is cream with a tan anvil.
+- The split is still waiting: Forge was not open on his phone at 00:18 (watcher b4p26cjlk runs until about 01:20). Still open, one at a time: open Forge so the split goes on, Drive backup on, the finish words (A, B or C), the watch test, the leftover Test workout.
+
 ### 21 Dec 2026, computer chat: putting the split on his week (lead)
 
 - Owner: "Go ahead and add that split to my week", and add the notes to each lift, appending to any note already there. His legs goal is size, not definition.

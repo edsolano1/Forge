@@ -671,7 +671,11 @@ body:not(:has(#session.on)) #timerPill{display:none;}
 /* set rows */
 .sets{padding:0 10px 10px;}
 .srow{display:flex;align-items:center;gap:8px;padding:7px 6px;border-radius:12px;transition:background .22s;}
-.srow.done{background:color-mix(in srgb,var(--match) 8%,transparent);}
+/* A logged set wears its grade and nothing else (v5.424). Violet used to sit on .done itself, so
+   every set that was not gold, a weaker one included, read as matched: his 150x4 against 150x8
+   came up violet. Plain .done is now the ungraded look (bright numbers, a filled tan anvil);
+   violet is only for .ismatch, gold only for .ispr. */
+.srow.done.ismatch{background:color-mix(in srgb,var(--match) 8%,transparent);}
 .srow.ispr{background:color-mix(in srgb,var(--gold) 10%,transparent);}
 .srow.isunder{background:color-mix(in srgb,var(--txt3) 14%,transparent);}
 .srow.done.isunder .sno{background:color-mix(in srgb,var(--txt3) 26%,transparent);color:var(--txt2);}
@@ -679,13 +683,15 @@ body:not(:has(#session.on)) #timerPill{display:none;}
 .srow.done.isunder .chk{background:var(--txt3);border-color:var(--txt3);box-shadow:none;}
 .srow.done.isunder .chk svg{stroke:var(--bg);}
 .sno{width:22px;height:22px;border-radius:8px;background:var(--surface2);color:var(--txt3);font-family:var(--mono);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.srow.done .sno{background:color-mix(in srgb,var(--match) 18%,transparent);color:var(--match);}
+.srow.done .sno{color:var(--txt2);}
+.srow.done.ismatch .sno{background:color-mix(in srgb,var(--match) 18%,transparent);color:var(--match);}
 .srow.ispr .sno{background:color-mix(in srgb,var(--gold) 20%,transparent);color:var(--gold);}
 .inp{background:transparent;border:none;border-bottom:1.5px solid var(--line);color:var(--txt);font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:18px;font-weight:500;padding:5px 2px;border-radius:0;text-align:center;width:64px;letter-spacing:-.02em;}
 .inp.wide{width:76px;}
 .inp[readonly]{cursor:pointer;}
 .inp[readonly]:hover{border-bottom-color:var(--c);}
-.srow.done .inp{color:var(--match);border-bottom-color:transparent;}
+.srow.done .inp{color:var(--txt);border-bottom-color:transparent;}
+.srow.done.ismatch .inp{color:var(--match);}
 .srow.ispr .inp{color:var(--gold);border-bottom-color:transparent;}
 .mul{font-size:13px;color:var(--txt3);font-family:var(--mono);}
 .unit{font-size:13px;color:var(--txt3);}
@@ -699,7 +705,8 @@ body:not(:has(#session.on)) #timerPill{display:none;}
 .srow.done.isunder .chk svg.glyph{color:var(--bg);}
 .chk:hover{border-color:#3d434a;}
 .chk:hover svg{stroke:var(--txt2);}
-.srow.done .chk{background:var(--match);border-color:var(--match);}
+.srow.done .chk{background:var(--txt2);border-color:var(--txt2);}
+.srow.done.ismatch .chk{background:var(--match);border-color:var(--match);}
 .srow.done .chk svg{stroke:#0b0c0e;stroke-width:3;}
 .srow.ispr .chk{background:var(--gold);border-color:var(--gold);}
 .srow.ispr .chk svg{stroke:#0b0c0e;stroke-width:3;}
@@ -1987,9 +1994,9 @@ body.light .markglow,body.booting .markglow{animation:none;opacity:0;}
 .card:hover{box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 22%,transparent),0 16px 40px -22px color-mix(in srgb,var(--c) 60%,transparent);}
 .ring .bar{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--c) 65%,transparent));}
 .ring.full .bar{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--go) 75%,transparent));}
-.srow.done .inp{text-shadow:0 0 16px color-mix(in srgb,var(--go) 42%,transparent);}
+.srow.done.ismatch .inp{text-shadow:0 0 16px color-mix(in srgb,var(--go) 42%,transparent);}
 .srow.ispr .inp{text-shadow:0 0 18px color-mix(in srgb,var(--gold) 48%,transparent);}
-.srow.done .chk{box-shadow:0 0 16px -3px color-mix(in srgb,var(--match) 70%,transparent);}
+.srow.done.ismatch .chk{box-shadow:0 0 16px -3px color-mix(in srgb,var(--match) 70%,transparent);}
 .srow.ispr .chk{box-shadow:0 0 18px -3px color-mix(in srgb,var(--gold) 75%,transparent);}
 .finishbtn{box-shadow:0 0 34px -10px color-mix(in srgb,var(--go) 80%,transparent);}
 body.light .card-day,body.light .srow.done .inp,body.light .srow.ispr .inp{text-shadow:none;}
@@ -2316,8 +2323,9 @@ body.forge .srow .unit{grid-column:3;justify-self:start;font-family:var(--mono);
 body.forge .srow .hold{width:40px;height:34px;border-radius:10px;margin:0;}
 body.forge .mul{display:none;}
 body.forge .chk{width:40px;height:34px;border-radius:10px;margin:0;border:1px solid #4a2c1c;background:#130c09;}
-body.forge .srow.done{background:rgba(143,111,190,.08);}
-body.forge .srow.done .inp{border-color:#4a3a6a;color:var(--match);}
+body.forge .srow.done.ismatch{background:rgba(143,111,190,.08);}
+body.forge .srow.done .inp{border-color:#241510;color:var(--txt);}
+body.forge .srow.done.ismatch .inp{border-color:#4a3a6a;color:var(--match);}
 body.forge .srow.ispr{background:rgba(255,138,31,.10);}
 body.forge .srow.ispr .inp{border-color:#6a3f26;color:var(--gold);}
 body.forge .srow.done.isunder{background:transparent;}
@@ -9142,7 +9150,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.423';
+var APPV='v5.424';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
