@@ -11,6 +11,14 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 22 Dec 2026, computer chat: v5.426, both cleanups are built and live (lead)
+
+- Built from his saved picks (picks/levelup and picks/finished). What changed is in CLAUDE.md under v5.426. He will demo it on his phone.
+- You did: no A, B or C pick was ever saved, so A (a tile per set) is in. Easy to swap (`lvYdHTML`). Ask him.
+- Found and fixed while testing: a level up smaller than what he had already done brought the Ready to level up tag straight back.
+- BACKLOG, do not build yet, his words: "Should there a gradient image behind the workout to show what the user did. Cardio would be that heart workout banner. I guess this is a later issue, let's backlog it so we don't scope creep. This is a great idea. We can have the user select the gradient banner for the workouts of their choice and it will appear on their week under their workout window. That way they make the association with the picture and their workout card."
+- Still waiting on him: a new name for Saved workouts (offered: The Armory, Workout Vault, Workout Bank, Workout Library, The Stockroom).
+
 ### 22 Dec 2026, computer chat: his level up cuts are in, one look left to pick (lead)
 
 - He tapped Build it this way. LIST: keep the swords, banner and flame, and the Pick weight button; cut the workout name and count, the You did line and the Suggested number. PICKER: keep the Suggested button (it rolls), minus and plus for reps, and the new weight and reps switch that saves both; cut the New weight title (the lift name is the title), the UP mark, Flick up or down, Type it, the why line, Go up in weight instead, and Cancel.

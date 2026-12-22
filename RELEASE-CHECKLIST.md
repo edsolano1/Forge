@@ -103,8 +103,8 @@ How to get there: Home screen, Week selected.
 - On a two week program the other week's board is a plan only. Check what tapping a card does there (progress and Skipped states are not shown).
 - Swiping the board sideways (right for earlier, left to come forward) moves between this week and up to two years of past weeks, with the board sliding off and the next one sliding in. Swiping is ignored mid card drag. A hold is cancelled by a swipe, and a swipe does not also tap a card.
 - Small dots beside the label show position (five at most); each dot has its own tap area that does not overlap the next, and tapping a dot jumps to that week.
-- A past week board shows its dates, finished sessions with sets, time and records, "Missed" for planned days not done, and REST for empty days. It cannot be edited. Tapping a finished day opens that session in Workouts finished.
-- A summary line under the label on a past week reads like "Dec 6 to Dec 12, 3 of 4 done, 38 sets, 2 records".
+- A past week board shows its dates, finished sessions with sets, time and records, and empty days stay blank. Nothing ever says Missed. It cannot be edited. Tapping a finished day opens that session in Workouts finished.
+- A summary line under the label on a past week reads like "Dec 6 to Dec 12, 3 workouts, 38 sets, 2 records".
 - A "Back to this week" button appears while looking at a past week. The flip button is hidden then.
 - Moving a card or drop on the wrong week should not be possible.
 - Weeks from before the plan was remembered show finished sessions and no Missed tags.
@@ -119,7 +119,6 @@ How to get there: Home screen, tap Month.
 - Today is ringed and the chosen date is highlighted.
 - Tapping a date selects it and shows its panel below with the full date, and "Today" if so.
 - A past date lists finished sessions (name, sets, time, records, Done pill). Tapping one opens it in Workouts finished.
-- A past date from a kept plan shows "Missed" for undone planned workouts.
 - A past date with nothing shows "Nothing that day." A future date with nothing shows "Nothing planned."
 - A planned workout row shows "About N min" and, if only for that day, "this day only". Past days this week say "Not done yet. Do it any day this week."
 - Start (or Resume) button on a today or earlier planned workout opens it.
@@ -281,15 +280,13 @@ How to get there: Tap the day header (day name and date number) on a week board 
 How to get there: Tap the weight box, the reps box, or the seconds box on any set row inside a workout session.
 - The title says Weight, Reps or Seconds, with the exercise name and set number under it.
 - A small line shows "Target for this set" with the planned numbers on lifts with no plate row (cables, reps); lifts that show plates hide it.
-- Weight and reps open on a flick wheel (a drum on its side with a flapper that clicks at each notch). A cardio minutes or calories box opens a wheel titled Minutes or Calories. Seconds open on a plain typed number field.
-- The wheel only offers weights the lift can be: nothing under the bar for barbell lifts, no 0 for dumbbells or kettlebells, dumbbells up to 200 lb, kettlebells 5 to 110 lb (assisted lifts keep 0).
-- Flicking or dragging the wheel coasts and settles on a real number, with a click and a short buzz at each notch.
-- Bigger numbers sit above, so pulling down brings the bigger number into the window.
-- Arrow keys and mouse wheel also move the wheel.
-- A "LAST TIME" chip shows what that set was last time.
-- A "PLAN" or "LEVEL UP" chip shows the planned number, and it is hidden when it equals last time.
-- Marks on the wheel read LAST, UP or PLAN beside the matching numbers.
-- "Type it" swaps the wheel for a number keypad field, selects the number so typing replaces it, and shows the plus and minus buttons.
+- A weight opens on two barrels: whole numbers, a point, then 0 or 5. Reps, seconds, minutes and calories open ready to type.
+- Flicking or dragging a barrel coasts and settles, with a click and a short buzz at each number. Bigger numbers sit above.
+- Tapping the big number turns it into a box to type in, and the barrel then rolls to what was typed (nearest half). Tapping the half flips it.
+- It never settles on a weight the lift cannot be: under the bar, or 0 on a dumbbell or kettlebell (assisted lifts keep 0).
+- Arrow keys and the mouse wheel also move the barrels.
+- "LAST TIME" and "PLAN" or "LEVEL UP" chips sit above. The plan's number is orange on the barrel and last time's is steel.
+- Done while a barrel is still rolling saves the number it is heading for. Done without a change keeps the exact weight.
 - The plus and minus buttons step weight by one real step for that lift, reps by one and seconds by five. They play a tick, and weight will not step to zero.
 - Typing accepts a decimal comma as a point, caps weight at 2000 and reps or seconds at 9999, and ignores empty or invalid input.
 - Pressing Enter on a keyboard saves and closes.
@@ -733,22 +730,15 @@ How to get there: tap the records pill under the finish film figure.
 
 ## Level up sheet (lvlOvl)
 How to get there: the level up pill or row on the finish film; the flexing arm on a workout card on the week board; the flexing arm on an exercise in a session; the day menu "Level up" or "Show the level up"; Pump Day arm; also opens by itself before your first set once a day (after Ease in and Reforge), and from the "Level up now?" question on app open.
-- Two swords slide in, clash with sparks, and a banner reads "Level up" with the workout name and "N lifts" or "1 lift". Sound effects play (clank per row).
-- Animation Off or reduced motion shows all rows at once with no clank.
-- Tapping anywhere on the sheet while rows are landing skips to the finished state.
-- Pyro mascot reacts: jolt, hop on each row landing, cheer on Level up, nod on Not yet, party on Level up all.
-- Each row shows exercise name, old number, arrow, new number (counts up), and a "+N" gain tag. Lifts without a plain weight show where it moves from and to.
-- Each row shows "You did ..." with what you did last time when known.
-- Each row has a "Level up" button. Tapping stamps the row with a tick and the new weight and plays a quench sound.
-- Each row has a "Not yet" button. Tapping stamps "NOT YET" and plays a thud.
-- An answered row has an "Undo" button that returns it to unanswered.
-- Footer while rows are open: a main button that reads "Level up all", "Level up the other N" (some answered), or "Level up the last one".
-- Footer second button "Remind me later" (or "Not today" when it opened before a session). It saves answers already given, keeps the rest waiting on the workout's arrow, and the app will ask once on next open.
-- Footer once every row is answered: "Done" button applies the raises and closes.
-- Empty state: title "Nothing to raise yet" with an "OK" button.
-- "Level up all" and "Done" write the new targets into that workout only.
-- The "Don't ask again" tick and "Not now for all" button are described in comments but no longer appear (may be retired). The Settings row "Level ups left for later" is the way to turn reminders off.
-- Closing by back or tapping outside records nothing.
+- Two swords slide in, clash with sparks, and a banner reads "Level up". Animation Off or reduced motion shows it all at once.
+- Each row is the lift, its number now, and "Pick weight" or "Pick reps". Nothing else.
+- After a pick the row shows each number that moved (old, arrow, new), Done, and Change. Left alone it says Staying.
+- The picker: the lift's name, You did as one tile per set (gold is past the goal), Weight and Reps side by side, a green Suggested button, then the barrels or minus and plus.
+- Suggested rolls the barrels to the number instead of jumping. Weight and reps are both saved, whichever is on screen.
+- Switching between Weight and Reps never moves the sheet. Over 10% more than he lifted, one red line says so.
+- The X closes it, and asks first if something was changed. After a pick from inside a workout an Undo is offered.
+- Once answered, the tag stays away until the lift is done again.
+- Empty state: title "Nothing to raise yet".
 
 ## Ease in sheet (backOvl)
 How to get there: appears by itself before the first set of a workout when some lifts have not been done for weeks.
@@ -761,27 +751,16 @@ How to get there: appears by itself before the first set of a workout when some 
 
 ## Workouts finished / history (histOvl)
 How to get there: "Workouts finished" button in the home footer (reads "Pieces finished" on the Forge look). Also opened by tapping a finished workout card. If no logs exist, a question "No history yet" appears instead (see Questions).
-- Title "Workouts finished". It opens on the latest day this week that has anything, else on the week summary.
-- Four tabs: Week, Month, All, Marks. The selected one is highlighted.
-- A Back arrow (top left) appears only in a detail page or in the Walks view; it returns to the week.
-- Share button at the bottom: shares the open session as text, or the whole history if none is open. On phone it opens the share sheet; in a browser it copies and the button briefly says "Copied". If nothing logged, shows "Nothing to share".
-- Done button closes the sheet.
-WEEK tab:
-- Header with a left arrow (earlier week), the week name ("This week", "Last week", or "Mar 3 to Mar 9"), and a right arrow (disabled and dimmed on this week).
-- Seven day circles with weekday letter and date. Colors: filled with the workout colour if trained, walk look if only a walk, a mark if a record was broken, ring for today, faded for future, highlighted when selected. Tapping a day with anything on it (or a missed workout) opens that day; tapping again closes it.
-- Day view lists that day's cards, or "Nothing logged this day." Below, a "Not done" box lists workouts planned that day this week and never done anywhere in the week.
-- Week summary line: "N of M workouts", sets, records, total time, and "the week before X" time.
-- Session card per workout: anvil mark, date, workout name, big set count with "of N sets", minutes, and a records tag. Marked done days show "Marked done"; extra sets show an extra line. Tapping opens the session detail page.
-- Empty weeks say "Nothing finished yet this week." or "Nothing finished this week."
-- Bottom row "Walks . N >" opens the Walks view (when walks exist) or "Add a walk" row opens the walk entry sheet (when none).
-MONTH tab:
-- Header with left and right arrows and "Month Year". Opens on the latest month with a log.
-- Sun to Sat grid. Days with a session are highlighted in the workout colour; today is ringed; tapping a logged day opens that session's detail page.
-ALL tab:
-- One list of every session and walk, newest first. Walk cards have a gold date and dashed edge and open the remove question when tapped.
-MARKS tab:
-- "N of 8 earned" and a shelf of eight shield marks: First workout (finish 1), Ten down (10), Four weeks (4 weeks in a row), Record breaker (25 records), Full pump (all three Pump Days), Fifty down (50), Thousand sets (1,000 sets), Quarter year (12 weeks in a row).
-- An earned mark is gold with its description; an unearned mark is dim with "x of y" progress. Not tappable.
+- One fixed size. The title, buttons and days never move, whatever day, week or month is on screen.
+- A medal button by the title ("5 of 8 marks") opens the marks. Two tabs: Week and Month. The picked one is cream.
+- Back (top left) shows in an open workout, the walks and the marks, and returns to where he was.
+- Week: arrows, the week's name, seven days (lit where he trained, today underlined). Tapping a lit day turns it cream and outlines its workout in the list.
+- Each workout is a name, then day, sets, time and records on one line. Tapping it opens it.
+- All the week's walks are one line with their total time, which opens the walks. With none, "Add a walk".
+- Month: days he trained are lit, and tapping one opens its week with that day lit.
+- The arrows stop at the first workout or walk and at this week or month.
+- Share shows only on an open workout. Nothing says Missed or Not done.
+MARKS: "N of 8 earned" and eight shields, gold when earned, else dim with "x of y".
 SESSION DETAIL page (tap a session):
 - Title becomes the date; workout name shows; "Extra sets" label if it was extra.
 - A time button ("Add the time" or the length) opens the minutes editor sheet to correct the length (empty or 0 clears it; over 600 caps).

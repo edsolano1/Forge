@@ -343,8 +343,6 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .exc.shut .lv-tag{display:none;}
 .ed-warn{font-size:15px;font-weight:600;line-height:1.35;color:#ffb0a0;margin-top:10px;text-align:center;}
 #editOvl .ed-type.sg{border-color:#4fd68a;color:#7fe0a8;}
-.lv-why{display:block;margin:10px 0;font-size:15px;line-height:1.4;color:var(--txt2);}
-.lu-did b{display:block;font-weight:600;font-size:15px;color:#7fe0a8;}
 /* position + z-index: the pulsing ::after below is absolutely positioned and paints AFTER the
    in-flow svg, so on the phone the arrow sometimes vanished under it until a scroll repainted
    the card (seen 12 Sep). Lifting the arrow above the glow layer ends that. */
@@ -2223,61 +2221,34 @@ body.forge .daybox.quenched .dayhead{background:#171716;border-color:#343433;}
 body.forge .daybox.quenched .dayhead > span:first-child{background:transparent;border:0;color:#84827f;}
 body.forge .daybox.quenched .dh-d{color:#84827f;}
 
-/* ---- Workouts finished, v5.167: the seal roll (owner picked AE, 16 Sep). ----
-   The week is a line of seven stamps, trained days struck and turned; one line says the week in
-   words; each session is the finish screen's seal rolled small. No gold-versus-violet counts:
-   that story is per lift, one tap in. */
-#histOvl .sheet{background:#0a0605;border-color:#4a2c1c;}
-body.forge .hsegb.on{background:#3a1d0c;color:#ffd9b5;}
-body.forge .hwk{gap:5px;margin-bottom:17px;}
-body.forge .hwk-c{aspect-ratio:1;border-radius:50%;border:1.5px solid #3a2214;background:#0e0806;padding:0;justify-content:center;gap:0;transition:transform .22s;}
-body.forge .hwk-c i{font-size:10px;letter-spacing:.08em;color:var(--txt3);}
-body.forge .hwk-c b{font-size:13px;font-weight:600;color:var(--txt2);}
-body.forge .hwk-c::after{display:none;}
-body.forge .hwk-c.has{border-color:var(--gold);background:radial-gradient(circle at 50% 40%,#3a1d0c,#130c09);box-shadow:0 0 12px -4px rgba(255,138,31,.7);transform:rotate(-8deg);}
-body.forge .hwk-c.has i{color:var(--gold);}
-body.forge .hwk-c.has b{color:#ffd9b5;}
-body.forge .hwk-c.pr{border-color:#ffd08a;box-shadow:0 0 14px -3px rgba(255,208,138,.9);}
-body.forge .hwk-c.walk{border-style:dashed;border-color:#6a3f26;}
-body.forge .hwk-c.now{border-color:#a0521c;border-style:dashed;}
-body.forge .hwk-c.now.has{border-style:solid;}
-/* v5.257 (owner picked C from three). The v5.185 ring was drawn 5px OUTSIDE the circle and the
-   gap between days is 5px, so it always landed on the neighbours, and the day to its right is
-   painted afterwards and covered it: a ring whole on one side and eaten on the other. The mark
-   is off the circle now. The day you chose keeps the face every finished day has, and a lit bar
-   sits under it, in the space below the strip where nothing competes. Nothing in this strip may
-   draw outside its own cell again: 5px is the entire budget and the ring wanted 5. */
-body.forge .hwk-c.sel b{color:#fff;}
-/* The box is inset -9px top AND bottom, so it is centred on the CELL and not on the bar it
-   draws. That is the whole trick: a finished day is tilted 8 degrees, and turning the bar back
-   level only lands it under the middle of the circle if it pivots about the circle's centre.
-   Pinned at the bottom alone it pivoted about itself and came out 3.6px to the right at phone
-   width and 7px on the unfolded screen, because the error grows with the cell. Measured 0px at
-   375 and at 904 this way. Never pin this to one edge. */
-body.forge .hwk-c.sel::before{content:'';display:block;position:absolute;left:12%;right:12%;
-  top:-9px;bottom:-9px;border-bottom:2px solid #ffd9b5;border-radius:0 0 2px 2px;
-  filter:drop-shadow(0 0 5px rgba(255,217,181,.9));pointer-events:none;}
-body.forge .hwk-c.sel.has::before{transform:rotate(8deg);}
-body.forge .hwk-c.fut{opacity:.4;}
-.hline{text-align:center;font-size:13px;color:var(--txt2);margin:0 0 12px;}
-.hrow-min{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--txt3);margin-left:8px;align-self:baseline;}
+/* ---- Workouts finished, v5.426 (owner took the old one apart piece by piece, 22 Dec). ----
+   One size for every day, week and month: the list inside scrolls and the buttons never move. It
+   used to fit its content, so every day he tapped slid the whole menu up or down. Cream is the one
+   that is picked. Gone: All, the week totals, the anvil on every card, a walk's steps and heart
+   rate, and every Not done and Missed. Marks is a medal by the title, since it is not a stretch of time. */
+#histOvl .sheet{background:#0a0605;border-color:#4a2c1c;box-sizing:border-box;display:flex;flex-direction:column;
+  height:max(340px,min(660px,calc(var(--usablevh) - 54px - var(--kb,0px))));}
+#histOvl .hh,#histOvl .sheet-btns{flex:none;}
+#histBody{flex:1;min-height:0;display:flex;flex-direction:column;}
+#histBody>*{flex:none;}
+#histBody>.hscroll{flex:1;min-height:0;max-height:none;}
+#histOvl .hh{margin-bottom:12px;}
+#histShareBtn[hidden]{display:none;}
+#histBody>.hdet-t{align-self:flex-start;}
+.hmdl{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-6px 0 -4px;color:#ffd08a;font-family:var(--sans);font-size:15px;font-weight:600;}
+.hmdl:focus-visible,.hsegb:focus-visible,.hwk-c:focus-visible,.hcell:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.hh.sub .hmdl{display:none;}
+.hcd{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;border:1.5px solid #4a2f1c;border-radius:12px;background:#1a0f09;padding:11px 13px;margin-bottom:8px;}
+.hcd b{display:block;font-family:'Marcellus',serif;font-weight:400;font-size:18px;line-height:1.2;color:#fff6e6;}
+.hcd span{display:block;margin-top:4px;font-size:15px;line-height:1.35;color:var(--txt2);}
+.hcd em{font-style:normal;color:#ffb866;}
+.hcd.on{border-color:#ffe9cf;background:#2a190e;}
+.hcd:focus-visible,.hwl:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;}
+.hwl{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 4px;border-top:1px solid #35210f;font-size:15px;color:var(--txt2);}
+.hwl svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.hwl span{flex:1;}
 .hdet-t{display:inline-flex;align-items:center;gap:7px;margin:-4px 0 12px;padding:0 12px;height:32px;border-radius:16px;border:1px solid #4a2c1c;background:#130c09;color:var(--txt2);cursor:pointer;font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
 .hdet-t svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
-.hline b{font-family:var(--mono);font-weight:700;color:var(--txt);}
-.hline em{font-style:normal;font-family:var(--mono);font-weight:700;color:var(--gold);}
-body.forge .hrow.hseal{position:relative;display:block;border-radius:14px;padding:13px 14px 12px;margin-bottom:10px;
-  background:linear-gradient(180deg,#1f130c,#120b08);border:1px solid #6a3f26;border-top-color:#8a5433;
-  box-shadow:inset 0 1px 0 rgba(255,215,170,.16),0 14px 28px -14px rgba(0,0,0,.9);}
-body.forge .hrow.hseal:hover{background:linear-gradient(180deg,#1f130c,#130c09);border-color:#8a5433;}
-body.forge .hrow-mk{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;transform:rotate(-12deg);box-shadow:0 0 12px -4px rgba(255,138,31,.7),inset 0 0 0 2px #120b08,inset 0 0 0 3px #6a3f26;}
-body.forge .hrow-mk svg{width:20px;height:20px;}
-body.forge .hseal .hrow-d{color:var(--gold);letter-spacing:.18em;font-size:10px;}
-body.forge .hseal .hrow-n{font-size:16px;margin:2px 60px 0 0;white-space:normal;line-height:1.2;}
-body.forge .hrow-hero{display:flex;align-items:baseline;gap:8px;margin-top:9px;}
-body.forge .hrow-hero b{font-family:var(--mono);font-weight:700;font-size:24px;color:#fff6e6;line-height:1;letter-spacing:-.02em;}
-body.forge .hrow-hero span{font-family:var(--mono);font-weight:500;font-size:13px;color:var(--txt2);}
-body.forge .hrow-rec{margin-left:auto;font-style:normal;font-family:var(--mono);font-weight:700;font-size:11px;color:#1b0f06;background:#ffd08a;border-radius:6px;padding:3px 8px;box-shadow:0 0 10px rgba(255,208,138,.5);}
-body.forge .hseal .hrow-m{margin-top:8px;}
 /* every button that adds something: the week's green plus and plain words (v5.395, owner) */
 body.forge .ax-mk,body.forge .mk-new,body.forge .mk-add,body.forge .hrow.hwalk.hadd{display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;min-height:48px;padding:0 14px;
   border:1px solid #6a3f26;border-radius:14px;background:#130c09;color:#fff6e6;font-family:var(--sans);font-size:15px;font-weight:400;letter-spacing:0;text-transform:none;}
@@ -2503,7 +2474,6 @@ body.forge .sheet.has-x>.hh.sub h3{flex:1;min-width:0;}
 body.forge .hset{font-family:var(--mono);border-radius:10px;border:1px solid #3a2214;background:#0e0806;color:var(--txt2);}
 body.forge .hset.pr{border-color:#6a3f26;color:var(--gold);background:rgba(255,138,31,.08);}
 body.forge .hset.mt{border-color:#4a3a6a;color:var(--match);background:rgba(143,111,190,.08);}
-body.forge .hrow-rec{border-radius:10px;}
 body.forge .hex-n{font-family:'Marcellus',serif;font-weight:400;font-size:16px;color:#fff6e6;}
 body.forge .hnote{border-radius:10px;}
 /* the forge beam: the same gradient and glow the level-up sheet's own banner is made of */
@@ -2521,10 +2491,10 @@ body.forge .s-head{backdrop-filter:none;background:rgba(12,7,5,.96);}
 
 /* X1 (v5.179, owner's pick): a fine grain on the sheets and the big plates. Static, one tiny SVG noise
    tile at low opacity, blended over the fill; small chips and cells stay smooth so numbers stay crisp. */
-body.forge .sheet,body.forge .exc,body.forge .card,body.forge .mk-row,body.forge .fin-plate,body.forge .hrow.hseal,
+body.forge .sheet,body.forge .exc,body.forge .card,body.forge .mk-row,body.forge .fin-plate,
 body.forge .ez-card,body.forge .fbtn,body.forge .set-card{position:relative;}   /* not .timer-pill: it is fixed, and fixed already anchors the grain */
 body.forge .sheet::after,body.forge .exc::after,body.forge .card::after,body.forge .mk-row::after,body.forge .fin-plate::after,
-body.forge .hrow.hseal::after,body.forge .ez-card::after,body.forge .fbtn::after,body.forge .timer-pill::after,body.forge .set-card::after{
+body.forge .ez-card::after,body.forge .fbtn::after,body.forge .timer-pill::after,body.forge .set-card::after{
   content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.45;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");}
 html.mo-off body.forge .sheet::after{display:none;}
@@ -2552,7 +2522,6 @@ body.wkpast .pw-dots i.on::before{background:#9fb0c2;}
 .pw-back{display:block;margin:6px auto 4px;color:#ffb070;background:transparent;border:1px solid #7a4a2a;border-radius:999px;padding:11px 20px;min-height:42px;cursor:pointer;font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;}
 .pw-back[hidden]{display:none;}
 .pwc{cursor:pointer;}
-.pwc.pwmiss{cursor:default;opacity:.8;}
 .dayempty.pwrest{cursor:default;pointer-events:none;min-height:30px;}
 body.forge.wkother #bg{filter:hue-rotate(168deg) saturate(.5);}
 /* the hearth glow is not in #bg: it is painted by body::before and #home::before (v5.141) */
@@ -2860,13 +2829,13 @@ html.mo-off .lvl-row{opacity:1;transform:none;transition:none;}
 .lu-gain{font-family:var(--mono);font-size:13px;color:#7fe0a8;white-space:nowrap;opacity:0;transition:opacity .3s;}
 .lu-gain.on{opacity:1;}
 .lu-nums{font-family:var(--mono);display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 7px;}
-.lu-old{color:var(--txt3);font-size:14px;}
+.lu-old{color:var(--txt2);font-size:14px;}.lu-mv{display:inline-flex;align-items:baseline;gap:7px;white-space:nowrap;}
 .lu-new{font-size:24px;color:#fff6e6;}
 .lu-new small{font-size:11px;color:var(--txt3);margin-left:3px;}
 .lu-row.y .lu-new{color:var(--gold);text-shadow:0 0 14px rgba(255,200,120,.85);}
 .lu-row.n .lu-new{color:var(--txt3);}
 .lu-did{font-size:13px;color:var(--txt3);line-height:1.35;overflow-wrap:anywhere;}
-.lu-act{grid-column:2;grid-row:1 / span 3;display:flex;flex-direction:column;gap:6px;width:112px;}
+.lu-act{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;gap:6px;width:112px;}
 #lvlOvl .lu-b{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:999px;white-space:nowrap;font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;min-height:40px;}
 #lvlOvl .lu-b.l{background:rgba(79,214,138,.1);border:1.5px solid #4fd68a;color:#4fd68a;min-height:40px;font-size:15px;}
 #lvlOvl .lu-b.l svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;}
@@ -2913,21 +2882,12 @@ body.light #wcover{background:linear-gradient(180deg,#04322f 0%,#021c1b 42%,#010
 /* ---------- history ---------- */
 .hh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px;}
 .hh h3{margin-bottom:0;}
-.hseg{display:flex;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-shrink:0;}
-.hsegb{color:var(--txt3);cursor:pointer;background:transparent;transition:.15s;font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:13px;min-height:40px;box-sizing:border-box;flex:1 0 auto;display:flex;align-items:center;justify-content:center;padding:0 8px;}
-.hsegb:hover{color:var(--txt2);}
-/* Touch sizes on Workouts finished. Nothing here changes what is drawn or how tall anything
-   is: each control gets an unseen area around it that takes the touch, 40px tall or more. The
-   tabs lose the frame's clipping to do it, so the end tabs carry the rounded corners instead. */
-.hseg{overflow:visible;flex:1 1 auto;}
-.hsegb,.hnav{position:relative;}
-.hsegb:first-child{border-radius:8px 0 0 8px;}
-.hsegb:last-child{border-radius:0 8px 8px 0;}
-.hsegb::after{content:'';position:absolute;left:0;right:0;top:-7px;bottom:-7px;}
-.hnav::after{content:'';position:absolute;inset:-5px;}
-.hsegb.on{background:color-mix(in srgb,var(--go) 16%,transparent);color:var(--go);}
+.hseg{display:flex;gap:4px;flex:1 0 100%;padding:4px;border:1px solid #4a2f1c;border-radius:12px;background:#0c0705;}
+.hsegb{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-height:42px;display:flex;align-items:center;justify-content:center;border-radius:9px;font-family:var(--sans);font-weight:600;font-size:15px;color:var(--txt2);}
+.hsegb.on{background:#ffe9cf;color:#160b03;}
+.hnav{position:relative;}
 .hscroll{max-height:calc(var(--usablevh) * .56);overflow-y:auto;}
-/* Achievements, the hallmark shelf (v5.377). Four tabs now, so the tabs sit a little tighter. */
+/* Achievements, the hallmark shelf (v5.377), behind the medal button since v5.426. */
 .ach-sum{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3);text-align:center;margin:4px 0 10px;}
 .ach-shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 6px;padding:16px 8px;border:1px solid var(--line);border-radius:16px;background:rgba(0,0,0,.25);}
 .achm{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;min-width:0;}
@@ -2939,53 +2899,29 @@ body.light #wcover{background:linear-gradient(180deg,#04322f 0%,#021c1b 42%,#010
 .achm.off b{color:var(--txt3);}
 .hrow{display:flex;align-items:center;gap:11px;padding:12px 13px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--surface);cursor:pointer;transition:.15s;}
 .hrow:hover{border-color:color-mix(in srgb,var(--hc) 45%,var(--line));background:var(--surface2);}
-.hrow-b{flex:1;min-width:0;}
-.hrow-d{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--hc);}
-.hrow-n{font-family:'Marcellus',serif;font-size:16px;color:var(--txt);margin-top:3px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .hrow-m{font-family:var(--mono);font-size:11px;color:var(--txt3);margin-top:4px;}
-.hrow-m .pr{color:var(--gold);}
-/* A walk in the history list: the same card as a session, told apart quietly - gold date
-   line, a dashed edge, and no chevron because there is no deeper page behind it. */
 .hrow.hwalk{--hc:var(--gold);border-style:dashed;}
 .hrow.hadd{justify-content:center;padding:10px 13px;font-family:var(--mono);font-size:11px;
   letter-spacing:.12em;color:var(--txt3);margin-bottom:8px;}
 .hrow.hadd:hover{color:var(--gold);}
 .hcal-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}
-.hcal-t{font-family:'Marcellus',serif;font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt);}
-.hnav{border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--txt2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;width:40px;height:40px;}
-.hnav:hover{color:var(--txt);border-color:color-mix(in srgb,var(--go) 40%,var(--line));}
+.hcal-t{font-family:'Marcellus',serif;font-size:19px;color:#fff6e6;}
+.hnav{all:unset;box-sizing:border-box;border-radius:10px;border:1px solid #4a2f1c;background:#1a0f09;color:var(--txt2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:22px;line-height:1;width:48px;height:44px;}
+.hnav:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .hgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
-/* the week strip: seven days, lit where something happened, gold where a record fell */
+/* the week strip: seven days, lit where he trained, cream on the one picked */
 .hwk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:12px;}
-.hwk-c{position:relative;border-radius:10px;border:1px solid transparent;padding:7px 0 8px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--txt3);--hc:var(--go);}
-.hwk-c i{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.08em;}
-.hwk-c b{font-family:var(--mono);font-weight:500;font-size:15px;color:var(--txt2);}
-.hwk-c.fut{opacity:.45;}
-.hwk-c.has{background:var(--surface2);border-color:color-mix(in srgb,var(--hc) 45%,var(--line));cursor:pointer;}
-.hwk-c.has b{color:var(--txt);}
-.hwk-c.has::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--hc);}
-.hwk-c.pr::after{background:var(--gold);box-shadow:0 0 8px var(--gold);}
-.hwk-c.walk{border-style:dashed;border-color:color-mix(in srgb,var(--gold) 40%,var(--line));cursor:pointer;}
-.hwk-c.now{border-color:var(--txt3);}
-.hwk-c.now i{color:var(--go);}
-.hwk-c.sel{background:color-mix(in srgb,var(--go) 16%,transparent);border-color:var(--go);}
+.hwk-c,.hcell{all:unset;box-sizing:border-box;border:1px solid transparent;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--txt2);font-family:var(--sans);}
+.hwk-c{min-height:52px;border-color:#35210f;}
+.hwk-c i{font-style:normal;font-size:13px;line-height:1.1;}
+.hwk-c b{font-weight:500;font-size:16px;line-height:1.1;}
+.hwk-c.has,.hcell.has{border-color:#b86a2a;background:#2c180b;color:#ffe6c8;cursor:pointer;}
+.hwk-c.now b,.hcell.now{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px;}
+.hwk-c.sel{background:#ffe9cf;border-color:#ffe9cf;color:#160b03;}.hwk-c.sel b{font-weight:700;}
+.hcell{height:42px;font-size:15px;}
 .hnav.off{opacity:.25;pointer-events:none;}
-.hnone{color:var(--txt3);font-size:13px;padding:14px 4px 18px;text-align:center;}
-/* What a day was carrying and never got (v5.264). Dashed and grey on purpose: it is a record,
-   not a telling off, and it must never compete with the sessions above it. */
-.hmiss{margin-top:9px;padding:11px 14px;border:1px dashed var(--line);border-radius:12px;}
-.hmiss b{display:block;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--txt3);}
-.hmiss span{display:block;font-size:13px;color:var(--txt2);margin-top:5px;line-height:1.5;}
-.hdow{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--txt3);text-align:center;padding:2px 0 4px;}
-.hcell{position:relative;aspect-ratio:1;border-radius:10px;border:1px solid transparent;display:flex;align-items:center;justify-content:center;
-  font-family:var(--mono);font-size:11px;color:var(--txt3);}
-.hcell.pad{opacity:0;}
-.hcell.has{background:var(--surface2);border-color:color-mix(in srgb,var(--hc) 40%,var(--line));color:var(--txt);cursor:pointer;transition:.15s;}
-.hcell.has:hover{box-shadow:0 0 16px -6px color-mix(in srgb,var(--hc) 90%,transparent);}
-.hcell.has::after{content:'';position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--hc);
-  box-shadow:0 0 8px color-mix(in srgb,var(--hc) 80%,transparent);}
-.hcell.now{border-color:var(--txt3);color:var(--txt);}
+.hnone{color:var(--txt2);font-size:15px;padding:14px 4px 18px;text-align:center;}
+.hdow{font-size:13px;color:var(--txt2);text-align:center;padding:2px 0 4px;}
 .hdet-n{font-family:'Marcellus',serif;font-size:16px;color:var(--txt);letter-spacing:.02em;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px;}
 .hex{padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);}
 .hex-n{font-size:13px;color:var(--txt2);margin-bottom:6px;}
@@ -3246,11 +3182,11 @@ html.fready .sp-tag{animation:spin2 .7s ease .48s forwards;}
 html.fready .sp-rule{animation:spin2 .6s ease .62s forwards;}
 body.light .card,body.light .exc,body.light .sheet,body.light .timer-pill{background:var(--surface);border-top-color:var(--line);}
 body.light{--sans:'Libre Franklin',system-ui,sans-serif;--mono:'Courier Prime',ui-monospace,monospace;}
-body.light .sp-word,body.light .sheet h3,body.light .ed-ex,body.light .hrow-n,body.light .hdet-n{font-family:'Libre Franklin',system-ui,sans-serif;font-weight:600;}
+body.light .sp-word,body.light .sheet h3,body.light .ed-ex,body.light .hdet-n{font-family:'Libre Franklin',system-ui,sans-serif;font-weight:600;}
 /* Courier Prime is wide and light - figures need a shade more weight and less tracking to
    hold their own against the mono the other themes use */
 body.light .num,body.light .inp,body.light .ttime,body.light .ed-big{font-weight:700;letter-spacing:-.02em;}
-body.light .card-day,body.light .pill,body.light .hsegb,body.light .hrow-d{font-weight:700;}
+body.light .card-day,body.light .pill,body.light .hsegb{font-weight:700;}
 /* frost mode: day accents are tuned for obsidian, so darken them onto the pale ground */
 body.light .card-day,body.light .s-sub b,body.light .sect-t .ss{color:color-mix(in srgb,var(--c) 50%,#0b1018);}
 /* a glow does nothing on a pale ground, so Frost marks today by weight of tint instead */
@@ -3738,19 +3674,47 @@ body.forge .exc .srow{grid-template-columns:18px 1fr 1fr 48px;padding:6px 4px;}
 .ed-ctx{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:22px;}
 .ed-ctx span{font-family:var(--mono);font-size:11px;letter-spacing:1px;border:1px solid #4a2c1c;border-radius:999px;padding:3px 9px;color:var(--txt2);}
 .ed-ctx span.t{border-color:#7a4a2a;color:#ffb070;}
-.ed-stage{position:relative;height:236px;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;outline:none;}
-.ed-stage:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:18px;}
-.ed-dw{position:relative;}
-.ed-drum{position:relative;width:220px;height:236px;perspective:520px;border-radius:18px;background:linear-gradient(#0c0704 0%,#2a180e 22%,#3a2214 50%,#2a180e 78%,#0c0704 100%);border:1px solid #5a3622;overflow:hidden;box-shadow:inset 0 0 0 6px #22140c,inset 0 10px 18px rgba(0,0,0,.6),inset 0 -10px 18px rgba(0,0,0,.6);}
-.ed-drum .rim{position:absolute;inset:0 0 0 auto;width:14px;background:repeating-linear-gradient(#5a3622 0 2px,transparent 2px 9px);opacity:.5;}
-.ed-drum .rim.l{inset:0 auto 0 0;}
-.ed-drum .win{position:absolute;left:8px;right:8px;top:50%;height:46px;margin-top:-23px;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);background:rgba(255,138,31,.08);border-radius:4px;pointer-events:none;z-index:3;}
-.ed-drum .it{position:absolute;left:0;right:0;top:50%;height:44px;margin-top:-22px;display:flex;align-items:center;justify-content:center;gap:5px;font-family:var(--mono);font-size:30px;color:#f3e6d4;backface-visibility:hidden;will-change:transform,opacity;}
-.ed-drum .it small{font-size:13px;color:#bd9678;align-self:flex-end;margin-bottom:10px;}
-.ed-drum .it .mk{position:absolute;left:18px;font-size:10px;letter-spacing:1px;font-family:var(--mono);}
-.ed-drum .it .mk.last{color:#9fb0c2;}.ed-drum .it .mk.up{color:#8fd486;}.ed-drum .it .mk.plan{color:#ffb070;}
-.ed-flap{position:absolute;right:-16px;top:50%;width:26px;height:20px;margin-top:-10px;z-index:4;transform-origin:100% 50%;pointer-events:none;}
-.ed-flap svg{display:block;}
+.ed-stage{position:relative;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;}
+.ed-drum{position:relative;width:140px;height:220px;perspective:520px;border-radius:16px;background:linear-gradient(#0c0704 0%,#2a180e 22%,#3a2214 50%,#2a180e 78%,#0c0704 100%);border:1px solid #5a3622;overflow:hidden;touch-action:none;cursor:grab;box-shadow:inset 0 10px 18px rgba(0,0,0,.6),inset 0 -10px 18px rgba(0,0,0,.6);}
+.ed-drum.half{width:84px;}
+.ed-drum:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.ed-drum .win{position:absolute;left:6px;right:6px;top:50%;height:50px;margin-top:-25px;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);background:rgba(255,138,31,.09);border-radius:4px;pointer-events:none;z-index:3;}
+.ed-drum .it{position:absolute;left:0;right:0;top:50%;height:46px;margin-top:-23px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:34px;color:#d9c3a8;backface-visibility:hidden;will-change:transform,opacity;}
+.ed-drum .it.f{color:#fff6e6;}.ed-drum .it.last{color:#a9bccf;}.ed-drum .it.plan{color:#ffb070;}.ed-drum .it.sug{color:#7fe0a8;}
+.ed-stage:not(.hit) .half .it{color:#d9c3a8;}   /* the half is tinted only beside its own whole number */
+.ed-dot{width:26px;text-align:center;font-family:var(--mono);font-size:46px;line-height:1;color:#fff6e6;}
+.ed-lb{width:34px;padding-left:8px;text-align:left;font-size:15px;color:var(--txt2);}
+.ed-typein{position:absolute;left:6px;right:6px;top:50%;height:50px;margin:-25px 0 0;width:calc(100% - 12px);box-sizing:border-box;border:0;border-radius:4px;background:#4a2a14;color:#fff;font-family:var(--mono);font-size:32px;text-align:center;padding:0;z-index:4;outline:none;}
+/* picking a level up */
+#lvYd{margin:12px 0 0;text-align:left;}
+.lvy-h{display:flex;justify-content:space-between;gap:10px;font-size:15px;line-height:1.3;color:var(--txt2);margin-bottom:7px;}
+.lvy-h b{font-weight:600;color:var(--txt);}
+.lvy-t{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px;}
+.lvy-t div{border:1px solid #4a2f1c;border-radius:12px;background:#0f0906;text-align:center;padding:9px 3px 8px;line-height:1.1;}
+.lvy-t b{display:block;font-family:var(--mono);font-weight:400;font-size:32px;line-height:1;color:#fff6e6;}
+.lvy-t span{display:block;margin-top:5px;font-size:14px;color:var(--txt2);}
+.lvy-t .g{border-color:#d58a2c;background:linear-gradient(#3a210b,#1c1007);}
+.lvy-t .g b,.lvy-t .g span{color:#ffc36b;}.lvy-t .g span{font-weight:600;}
+.lv-two{display:flex;gap:8px;margin:12px 0 0;}
+.lv-two button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-width:0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid #4a2f1c;border-radius:12px;background:#120b07;color:var(--txt2);font-family:var(--sans);font-weight:600;font-size:15px;line-height:1.1;}
+.lv-two b{font-family:var(--mono);font-weight:400;font-size:20px;line-height:1.1;color:#fff6e6;}
+.lv-two button.on{border:2px solid var(--gold);background:#38200f;color:#ffd9b0;}
+.lv-two button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.lv-two[hidden],#lvYd[hidden]{display:none;}
+.lvpick .ed-ctx{margin:12px 0;}.ed-ctx:empty{display:none;}
+/* Weight and reps are the same height, and the over ten percent line has its place kept, so nothing
+   moves when he switches or while a barrel rolls. */
+.lvpick.lv2{box-sizing:border-box;display:flex;flex-direction:column;}
+.lvpick.lv2 .ed-big{margin-top:auto;}.lvpick.lv2 .sheet-btns{margin-top:12px;}
+.lvpick .ed-warn{min-height:20px;margin:10px 0 0;}
+.lvpick.lv2 .ed-warn[hidden]{display:block!important;visibility:hidden;}
+.lvpick #edCancel,.lvpick .ed-set,.lvpick .ed-hint{display:none;}
+.lvpick .ed-type.sg.at{background:#1d7a48;color:#fff;}
+.lvpick .ed-big{width:120px;margin:20px auto 0;}
+.lvpick .ed-unit{margin:4px 0 14px;}
+.lvpick .ed-pm{justify-content:space-between;width:264px;max-width:100%;margin:-96px auto 44px;pointer-events:none;}
+.lvpick.lv2 .ed-pm{margin-bottom:auto;}
+.lvpick .ed-pm button{width:60px;height:60px;border-radius:50%;pointer-events:auto;}
 /* The calendar (v5.398): Week and Month over the board, the month, the day under it. */
 .calm,.cals{display:flex;border:1px solid #4a2c1c;border-radius:999px;overflow:hidden;}
 .calm{margin-top:22px;}.calm+.storenote+.sec-row,.calm+.sec-row{margin-top:18px;}
@@ -3804,7 +3768,7 @@ body.calon #home>.sec-row,body.calon #pwSum,body.calon #weekHint,body.calon #wee
 .edp-say{min-height:40px;margin-top:8px;text-align:center;font-size:15px;line-height:1.35;color:var(--txt2);}
 .edp-say b{font-size:16px;font-weight:600;color:var(--txt);}
 .edp-say em{display:block;font-style:normal;font-size:13px;color:#ffb070;}
-.edp-on .ed-stage,.edp-on .ed-drum{height:168px;}.edp-on .ed-dhint{display:none;}.edp-on .ed-drumwrap{margin-top:4px;}
+.edp-on .ed-drum{height:168px;}.edp-on .ed-drumwrap{margin-top:4px;}
 .edp-row,.edp-list button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 14px;font-family:var(--sans);font-size:15px;color:var(--txt);text-align:left;}
 .edp-row{border:1px solid #4a2c1c;border-radius:12px;background:#130c09;margin-top:12px;}
 .edp-row span,.edp-list span{flex:1;}.edp-row i,.edp-list i{font-style:normal;font-family:var(--mono);color:var(--txt2);}
@@ -3816,9 +3780,8 @@ body.calon #home>.sec-row,body.calon #pwSum,body.calon #weekHint,body.calon #wee
 .edp-row:focus-visible,.edp-list button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;}
 .ed-drumwrap[hidden]{display:none;}
 .edp-on .ed-hint{display:none;}
-@media (max-height:700px){.edp-on .ed-stage,.edp-on .ed-drum{height:132px;}}
+@media (max-height:700px){.ed-drum{height:168px;}.edp-on .ed-drum{height:132px;}}
 .edp-pick #edPlates,.edp-pick .ed-drumwrap,.edp-pick .ed-big,.edp-pick .ed-unit,.edp-pick .ed-pm,.edp-pick .ed-hint{display:none!important;}
-.ed-dhint{font-size:13px;line-height:1.4;color:var(--txt2);}
 .ed-type{all:unset;box-sizing:border-box;cursor:pointer;color:var(--txt2);border:1px solid #4a2c1c;border-radius:999px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;}
 .ed-type:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 @media (prefers-reduced-motion:reduce){.ed-flap{transition:none;}}
@@ -4177,26 +4140,29 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
   <div class="sheet edsheet">
     <div class="ed-ex" id="edEx"></div>
     <div class="ed-set" id="edSet"></div>
+    <!-- Picking a level up (v5.426): what was done, a tile a set, then weight and reps side by side. -->
+    <div id="lvYd" hidden></div>
+    <div class="lv-two" id="lvTwo" role="group" aria-label="What to change" hidden></div>
     <div id="edPlates" hidden><div class="edp-art" id="edpArt"></div><div class="edp-say" id="edpSay"></div></div>
-    <input class="ed-big" id="edBig" inputmode="decimal" enterkeyhint="done" oninput="if(edCtx)delete edCtx.lb;edPlates();edWarn()" onfocus="this.select()">
+    <div class="ed-ctx" id="edCtxChips"></div>
+    <input class="ed-big" id="edBig" inputmode="decimal" enterkeyhint="done" oninput="if(edCtx)delete edCtx.lb;lvIn();edPlates();edWarn()" onfocus="this.select()">
     <div class="ed-unit" id="edUnit"></div>
-    <!-- The weight drum (v5.359, owner picked A): a drum on its side with a flapper, like the
-         big wheel on the game show. Only weights that exist for this lift are on it. -->
+    <!-- The weight barrels (v5.426, owner's design): whole numbers, a point, then 0 or 5. Tap the
+         number to type it. They replace the one drum of v5.359 and its Type it button. -->
     <div class="ed-drumwrap" id="edDrumWrap" hidden>
-      <div class="ed-ctx" id="edCtxChips"></div>
-      <div class="ed-stage" id="edStage" tabindex="0" role="slider" aria-label="Weight wheel. Arrow keys move one step." aria-valuenow="0">
-        <div class="ed-dw"><div class="ed-drum" id="edDrum"><div class="rim l"></div><div class="rim"></div><div class="win"></div></div>
-        <div class="ed-flap" id="edFlap"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M2 10 L22 3 Q26 10 22 17 Z" fill="#ff8a1f" stroke="#ffcf7a" stroke-width="1"/><circle cx="21" cy="10" r="2.4" fill="#1a0d05"/></svg></div></div>
+      <div class="ed-stage" id="edStage">
+        <div class="ed-drum" id="edDrum" tabindex="0" role="slider" aria-label="Weight. Arrow keys move one. Enter types it." aria-valuenow="0"><div class="win"></div></div>
+        <div class="ed-dot" aria-hidden="true">.</div>
+        <div class="ed-drum half" id="edHalf" tabindex="0" role="slider" aria-label="Half, 0 or 5" aria-valuenow="0"><div class="win"></div></div>
+        <div class="ed-lb" id="edDrumU" aria-hidden="true">lb</div>
       </div>
-      <div class="ed-dhint">Flick up or down.</div>
-      <button class="ed-type" type="button" onclick="edTypeIt()">Type it</button>
     </div>
     <div class="ed-pm"><button aria-label="Less" onclick="edStep(-1)">&minus;</button><button aria-label="More" onclick="edStep(1)">+</button></div>
     <div id="edpBar"></div>
     <div class="ed-warn" id="edWarnT" role="status" hidden></div>
     <div class="ed-hint" id="edHint"></div>
     <div class="sheet-btns">
-      <div class="btn" onclick="closeOvl('editOvl')">Cancel</div>
+      <div class="btn" id="edCancel" onclick="closeOvl('editOvl')">Cancel</div>
       <div class="btn btn-go" onclick="saveEdit()">Done</div>
     </div>
   </div>
@@ -4972,17 +4938,14 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div class="hh">
       <button class="iconbtn bkb" id="histBk" onclick="histUp()" aria-label="Back"><svg viewBox="0 0 20 20"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
       <h3 id="histTitle">Workouts finished</h3>
-      <div class="hseg" id="histSeg">
-        <div class="hsegb on" id="hsegWeek" onclick="histMode('week')">Week</div>
-        <div class="hsegb" id="hsegCal" onclick="histMode('cal')">Month</div>
-        <div class="hsegb" id="hsegList" onclick="histMode('list')">All</div>
-        <div class="hsegb" id="hsegAch" onclick="histMode('ach')">Marks</div>
+      <button type="button" class="hmdl" id="histMdl" onclick="histMode('ach')"></button>
+      <div class="hseg" id="histSeg" role="group" aria-label="View">
+        <button type="button" class="hsegb on" id="hsegWeek" onclick="histMode('week')">Week</button>
+        <button type="button" class="hsegb" id="hsegCal" onclick="histMode('cal')">Month</button>
       </div>
     </div>
     <div id="histBody"></div>
-    <!-- SHARE does the sharing (v5.176): the open session, or the whole history, straight to the
-         phone's share sheet. It used to unfold two more buttons, which read as a button that did
-         nothing (owner, 17 Sep). Saving a file and copying live in Backup &amp; restore. -->
+    <!-- Share is for the workout that is open (v5.426); the whole history is in Backup &amp; restore. -->
     <div class="sheet-btns">
       <div class="btn" onclick="histShare()" id="histShareBtn">Share</div>
       <div class="btn btn-go" onclick="closeOvl('histOvl')">Done</div>
@@ -9158,7 +9121,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.425';
+var APPV='v5.426';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -10665,10 +10628,10 @@ var LVLPLAN=null,LVLMODE='',LVLT=[],LVLFX=null;
 function openLevel(wk,showAll){
   LVLWK=wk;LVLALL=!!showAll;
   LVLPLAN=levelPlan(wk,LVLALL);
-  var plan=LVLPLAN,W1=W[wk];
+  var plan=LVLPLAN;
   plan.forEach(function(p){p.done=false;p.pick='';lvPrep(p);});
-  document.getElementById('lvlTitle').textContent=plan.length?
-    ((W1?W1.name.replace('Optional: ',''):'')+' · '+plan.length+(plan.length===1?' lift':' lifts')):'Nothing to raise yet';
+  // The workout's name and the count are gone (v5.426): he just came from that workout.
+  var lt=document.getElementById('lvlTitle');lt.textContent=plan.length?'':'Nothing to raise yet';lt.hidden=!!plan.length;
   document.getElementById('lvlOvl').classList.add('on');
   document.getElementById('lvlList').scrollTop=0;
   lvlPlay();
@@ -10723,62 +10686,26 @@ function lvlSkip(e){
   lvlStop();LVLMODE='pick';lvlDraw();
 }
 function lvlN(x){var v=Math.round(x*10)/10;return String(v);}
-// One target line in plain words: "8 at 160 lb", "12 reps", "30 sec".
-function lvlLine(s){
-  var t=parseTarget(s);
-  if(t.type==='wr')return t.w===0?(t.r+(t.r===1?' rep':' reps')):(t.r+' at '+fmtW(t.w)+' '+wUnitName());
-  if(t.unit)return t.r+' '+t.unit;
-  return String(s).trim();
+// What a level up changed, in the numbers that moved (v5.426). Reps alone are progress: this row
+// used to print only the weight, so 10 to 12 reps read "25 lb to 25 lb".
+function lvlMoved(p,to){
+  var inv=!!invEx(p.id),a=lvLine(p.from,inv),b=lvLine(to||p.to,inv),u=a.type==='wr'?'reps':(a.unit||'reps'),o=[];
+  if(a.type==='wr'&&a.w!==b.w)o.push([fmtW(a.w),fmtW(b.w),wUnitName()]);
+  if(a.r!==b.r)o.push([a.r,b.r,b.r===1&&u==='reps'?'rep':u]);
+  return o;
 }
-// The targets it was judged against: "4 sets of 8 at 160 lb". Sets that differ are listed in order.
-function lvlTarget(p){
-  var g=[];
-  p.from.forEach(function(f){
-    var x=lvlLine(f),last=g[g.length-1];
-    if(last&&last.x===x)last.n++;else g.push({x:x,n:1});
-  });
-  return g.map(function(q){return q.n+(q.n===1?' set of ':' sets of ')+q.x;}).join(', ');
-}
-// What was done in the session that earned it, set by set, read through lastForSlot (the same
-// log isReady judged). A weight that was not the target's is said: "8 at 165".
-function lvlDid(p){
-  var L=lastForSlot(p.id,p.slot),units={},out=[];
-  if(!L)return '';
-  // sets with different target weights: say every weight, so each number can be matched to its set
-  var w0=parseTarget(p.from[0]).w,mixed=p.from.some(function(f){return parseTarget(f).w!==w0;});
-  p.from.forEach(function(f,i){
-    var t=parseTarget(f),s=L.sets[i];if(!s)return;
-    var x=String(s.r);
-    if(typeof s.w==='number'&&s.w>0&&(mixed||fmtW(s.w)!==fmtW(t.w||0)))x+=' at '+fmtW(s.w);
-    units[t.type==='wr'?'':(t.unit||'')]=1;
-    out.push(x);
-  });
-  var u=Object.keys(units);
-  return out.join(', ')+((u.length===1&&u[0])?' '+u[0]:'');
-}
-// Where a set of targets stands, as one short phrase: "165 lb", "14 reps", "35 sec". Sets that
-// differ are listed in order.
-function lvlWhere(lines){
-  var v=[],u=[];
-  lines.forEach(function(s){
-    var t=parseTarget(s);
-    if(t.type==='wr'){if(t.w===0){v.push(String(t.r));u.push('reps');}else{v.push(fmtW(t.w));u.push(wUnitName());}}
-    else if(t.unit){v.push(String(t.r));u.push(t.unit);}
-    else{v.push(String(s).trim());u.push('');}
-  });
-  var sameU=u.every(function(x){return x===u[0];}),sameV=v.every(function(x){return x===v[0];});
-  if(sameU)return (sameV?v[0]:v.join(', '))+(u[0]?' '+((u[0]==='reps'&&sameV&&v[0]==='1')?'rep':u[0]):'');
-  return v.map(function(x,i){return x+(u[i]?' '+u[i]:'');}).join(', ');
-}
+function lvlSaid(p,to){return lvlMoved(p,to).map(function(m){return m[1]+' '+m[2];}).join(' and ')||'the same';}
+// A row is the lift, the number that would move, and the button. What was done and what is
+// suggested live on the next screen, where he decides (owner, 22 Dec).
 function lvlRowHTML(p,pi,pre){
-  var s=pre?'':p.pick,act='',was=lvlWhere(p.from),now=lvlWhere(p.to);
+  var s=pre?'':p.pick,act='',a=lvLine(p.from,!!invEx(p.id)),nums='';
   if(!pre)act=s?'<span class="lu-stamp '+(s==='up'?'y':'n')+'">'+(s==='up'?'\u2713 Done':'Staying')+'</span><button type="button" class="lu-b u" onclick="lvPick('+pi+')">Change</button>'
     :'<button type="button" class="lu-b l" onclick="lvPick('+pi+')">Pick '+lvWhat(p)+'</button>';
-  var did=lvlDid(p);
+  if(s==='up')nums=lvlMoved(p).map(function(m){return '<span class="lu-mv"><span class="lu-old">'+m[0]+' \u2192</span> <span class="lu-new">'+m[1]+' '+m[2]+'</span></span>';}).join('');
+  else nums='<span class="lu-new">'+(p.sugK==='w'?fmtW(a.w)+' '+wUnitName():a.r+' '+(p.sugK==='sec'?(a.unit||'sec'):'reps'))+'</span>';
   return '<div class="lu-row'+(pre?'':' land')+(s==='up'?' y':s==='no'?' n':'')+'">'+
     '<span class="lu-nm">'+esc(p.name)+'</span>'+
-    '<span class="lu-nums">'+(s==='up'?'<span class="lu-old">'+esc(was)+' \u2192</span>':'')+'<span class="lu-new">'+esc(s==='up'?now:was)+'</span></span>'+
-    '<span class="lu-did">'+(did?'You did '+esc(did)+'. ':'')+(s?'':'<b>Suggested: '+esc(p.sug)+'</b>')+'</span>'+
+    '<span class="lu-nums">'+nums+'</span>'+
     '<span class="lu-act">'+act+'</span></div>';
 }
 function lvlDraw(){
@@ -10792,13 +10719,15 @@ function lvlFoot(){
   if(LVLMODE==='land'){foot.innerHTML='';return;}
   foot.innerHTML='<button type="button" class="lu-go" onclick="applyLevel()">Done</button>';
 }
-// ---- PICKING THE NEW WEIGHT (v5.421) ----
-// Owner, 20 Dec: "we should just have the ability to enter the weight or have the barrel." One
-// sheet, the number sheet a set's own weight uses: the barrel, with what is suggested marked on it
-// and one tap away, and Type it. When the suggestion is reps or seconds it opens on the typed
-// number instead, and a weighted lift can still go up in weight from there. It opens on the number
-// he is on now, so Done without a change means stay, and the tag goes quiet until he does the lift
-// again. LVP is what is being picked: {p, i (row on the list) or null, top, inv}.
+// ---- PICKING THE NEW NUMBERS (v5.421, redrawn v5.426) ----
+// Owner, 22 Dec, taking the old screen apart piece by piece: the lift's name is the title, what he
+// did is its own section (a tile a set, gold when it beat the goal), weight and reps sit side by
+// side and BOTH are saved, and Suggested rolls the barrels there so he locks it in with Done. Gone:
+// New weight, the UP mark, Flick up or down, Type it, why it says reps, Go up in weight instead
+// (going there and back threw his reps away and said Staying), and Cancel, since the X does that.
+// It opens on the numbers he is on now, so Done without a change means stay, and the tag goes quiet
+// until he does the lift again. LVP is what is being picked: p, i (row on the list) or null, a (now),
+// b (suggested), w in pounds and r, and which of the two is on screen.
 var LVP=null;
 function lvKind(p,lines){
   var t=parseTarget((lines||p.from)[0]);
@@ -10808,10 +10737,12 @@ function lvKind(p,lines){
 function lvWhat(p){return p.sugK==='sec'?'time':p.sugK==='r'?'reps':'weight';}
 function lvPrep(p){
   var inv=!!invEx(p.id),k=lvKind(p);
+  // Sets that share one goal get one suggestion, the smallest step of them, never "35, 30 lb".
+  if(k!=='sec'&&p.from.every(function(x){return x===p.from[0];})){
+    var lo=p.to.slice().sort(function(x,y){var a=parseTarget(x),b=parseTarget(y);return (inv?b.w-a.w:a.w-b.w)||a.r-b.r;})[0];
+    p.to=p.to.map(function(){return lo;});
+  }
   p.sugK=k==='w'?(backTop(p.to,inv)===backTop(p.from,inv)?'r':'w'):k;
-  // Said the way it will be written: reps when it is reps, and both when a big step brings them down.
-  var a=lvLine(p.from,inv),b=lvLine(p.to,inv);
-  p.sug=p.sugK==='r'?b.r+' reps':lvlWhere(p.to)+(k==='w'&&b.r!==a.r?' \u00d7 '+b.r:'');
   return p;
 }
 // The tag on the open lift in a workout.
@@ -10827,61 +10758,110 @@ function lvLine(lines,inv){
   lines.forEach(function(x){var t=parseTarget(x);if(!hit&&(t.type!=='wr'||!(top>0)||t.w===top))hit=t;});
   return hit||parseTarget(lines[0]);
 }
-function lvOpen(p,i,which){
-  var inv=!!invEx(p.id),k=lvKind(p),a=lvLine(p.from,inv),b=lvLine(p.to0||p.to,inv);
-  p.to0=p.to0||p.to.slice();
-  which=which||(p.sugK==='w'?'w':'r');
-  var c=lvLine(p.pick==='up'?p.to:p.from,inv),isSec=k==='sec'&&a.unit==='sec';
-  LVP={p:p,i:i,inv:inv,k:k,which:which,a:a};
-  var cur=which==='w'?dspW(c.w):c.r;
-  edCtx={lv:1,id:p.slot,i:0,which:which,val:cur,open:cur,lb0:which==='w'?c.w:undefined,isSec:isSec,ex:p.id,nm:p.name,cu:null,plan:''};
-  document.getElementById('edEx').textContent=which==='w'?'New weight':isSec?'New time':'New reps';
-  var did=lvlDid(p);
-  document.getElementById('edSet').textContent=p.name+(did?' \u00b7 You did '+did:'');
-  document.getElementById('edUnit').textContent=which==='w'?wUnitName():(isSec?'seconds':'reps');
-  edPad();edShow();edpOpen();
-  if(which==='w'){
-    edCtx.sug=p.sugK==='w'?b.w:null;edCtx.sugT=fmtW(b.w)+' '+wUnitName()+(b.r!==a.r?' \u00d7 '+b.r:'');
-    try{edDrumOpen(null);}catch(e){edDrumClose();}
-    document.getElementById('edHint').textContent='';
-  }else{
-    edDrumClose();
-    var next=k==='w'?lvSuggestW(p,a.w):0;
-    document.getElementById('edHint').innerHTML='<button type="button" class="ed-type sg" onclick="lvUse('+b.r+')">Suggested '+b.r+(isSec?' seconds':' reps')+'</button>'+
-      (k==='w'?'<span class="lv-why">'+(next?'The next weight is '+Math.round(Math.abs(next-a.w)/a.w*100)+'% more, so a few more reps come first.':'')+'</span><button type="button" class="ed-type" onclick="lvOpen(LVP.p,LVP.i,\'w\')">Go up in weight instead</button>':'');
-  }
-  edWarn();
-  document.getElementById('editOvl').classList.add('on');
+function lvDid(p){var L=lastForSlot(p.id,p.slot);return L?p.from.map(function(f,i){return {t:parseTarget(f),s:L.sets[i]};}).filter(function(x){return x.s&&x.s.r>0;}):[];}
+// What he did, a tile a set. Gold is past the goal, in reps or in weight; plain is the goal met.
+function lvYdHTML(p){
+  var d=lvDid(p),inv=!!invEx(p.id),u=wUnitName();if(!d.length)return '';
+  var sec=d[0].t.type!=='wr',w0=d[0].s.w||0,oneW=d.every(function(x){return (x.s.w||0)===w0;}),oneG=d.every(function(x){return x.t.w===d[0].t.w&&x.t.r===d[0].t.r;});
+  var past=function(x){return sec||!(x.s.w>=0)?0:(inv?-1:1)*(Number(x.s.w||0)-Number(x.t.w||0));},off=d.some(function(x){return Math.abs(past(x))>.01;});
+  var tiles=d.map(function(x){
+    var dr=x.s.r-x.t.r,dw=past(x),g=dr>0||dw>.01,say=dr>0?'+'+dr+(sec?' sec':dr===1?' rep':' reps'):dw>.01?(inv?'\u2212':'+')+fmtW(Math.abs(dw))+' '+u:dr===0?'Goal met':'';
+    if(!oneW)say='at '+fmtW(x.s.w||0);
+    return '<div'+(g?' class="g"':'')+'><b>'+x.s.r+'</b><span>'+(say||'&nbsp;')+'</span></div>';
+  }).join('');
+  var goal=oneG?'Goal '+d[0].t.r+(sec?' sec':'')+(off&&d[0].t.w>0?' at '+fmtW(d[0].t.w)+' '+u:''):'';
+  return '<div class="lvy-h"><b>You did'+(off&&oneW?' at '+fmtW(w0)+' '+u:'')+'</b><span>'+goal+'</span></div><div class="lvy-t" style="--n:'+Math.min(4,d.length)+'">'+tiles+'</div>';
 }
-function lvSuggestW(p,w){var n=notchW(p.id,p.name,w,!!invEx(p.id));return n===w?0:n;}
-function lvUse(r){document.getElementById('edBig').value=r;try{sfxTick&&sfxTick();}catch(e){}}
+// The number sheet's level up face on or off: a set's own weight uses the same sheet.
+function lvFace(on){
+  var s=document.querySelector('#editOvl .edsheet');s.classList.toggle('lvpick',on);s.classList.remove('lv2');s.style.minHeight='';
+  document.getElementById('edCtxChips').innerHTML='';
+  if(!on){LVP=null;document.getElementById('lvYd').hidden=true;document.getElementById('lvTwo').hidden=true;}
+}
+function lvOpen(p,i){
+  var inv=!!invEx(p.id),k=lvKind(p),a=lvLine(p.from,inv);
+  p.to0=p.to0||p.to.slice();
+  var b=lvLine(p.to0,inv),c=p.pick==='up'?lvLine(p.to,inv):a,ref=a.w||0;
+  // The ten percent line is measured from what he really lifted, when that is past the old goal.
+  lvDid(p).forEach(function(x,n,all){var m=Math.min.apply(null,all.map(function(y){return Number(y.s.w)||0;}));if(m>ref)ref=m;});
+  lvFace(true);
+  LVP={p:p,i:i,inv:inv,k:k,a:a,b:b,w:c.w||0,r:c.r,w0:c.w||0,r0:c.r,ref:ref,which:''};
+  document.getElementById('edEx').textContent=p.name;
+  document.getElementById('edSet').textContent='';
+  document.getElementById('edHint').textContent='';
+  var y=document.getElementById('lvYd'),h=lvYdHTML(p);y.innerHTML=h;y.hidden=!h;
+  document.getElementById('editOvl').classList.add('on');
+  if(k==='w'){
+    var s=document.querySelector('#editOvl .edsheet');s.classList.add('lv2');
+    lvShow('w');s.style.minHeight=s.offsetHeight+'px';
+  }
+  if(k!=='w'||p.sugK!=='w')lvShow('r');
+}
+function lvShow(which){
+  var L=LVP;if(!L)return;
+  if(EDD)EDD.land();
+  L.which=which;
+  var W1=which==='w',isSec=L.k==='sec'&&L.a.unit==='sec',v=W1?dspW(L.w):L.r;
+  edCtx={lv:1,id:L.p.slot,i:0,which:which,val:v,open:v,lb0:W1?L.w:undefined,isSec:isSec,ex:L.p.id,nm:L.p.name,cu:null,plan:''};
+  document.getElementById('edUnit').textContent=W1?wUnitName():(isSec?'seconds':'reps');
+  var two=document.getElementById('lvTwo');two.hidden=L.k!=='w';
+  two.innerHTML=L.k==='w'?[['w','Weight'],['r','Reps']].map(function(t){return '<button type="button" class="'+(which===t[0]?'on':'')+'" aria-pressed="'+(which===t[0])+'" onclick="lvShow(\''+t[0]+'\')">'+t[1]+'<b></b></button>';}).join(''):'';
+  var has=W1?L.p.sugK==='w':(L.p.sugK!=='w'||L.b.r!==L.a.r);
+  document.getElementById('edCtxChips').innerHTML=has?'<button type="button" class="ed-type sg" onclick="lvGo()">Suggested '+(W1?fmtW(L.b.w)+' '+wUnitName()+(L.b.r!==L.a.r?' \u00d7 '+L.b.r:''):L.b.r+(isSec?' seconds':' reps'))+'</button>':'';
+  edPad();edShow();edpOpen();
+  if(W1){try{edDrumOpen(null);}catch(e){edDrumClose();}}else edDrumClose();
+  lvSync();edWarn();
+}
+// Keeps the two numbers, the switch and the Suggested button agreeing with what is on screen.
+function lvIn(){
+  if(!LVP||!edCtx||!edCtx.lv)return;
+  if(edCtx.which==='w')LVP.w=edCtx.lb!==undefined?edCtx.lb:Math.round(inW(edRead())*100)/100;
+  else{var v=Math.round(edRead());if(v>0)LVP.r=v;}
+  lvSync();
+}
+function lvSync(){
+  var L=LVP;if(!L)return;
+  var b=document.querySelectorAll('#lvTwo b');
+  if(b.length===2){b[0].textContent=fmtW(L.w)+' '+wUnitName();b[1].textContent=L.r;}
+  var g=document.querySelector('#edCtxChips .sg');
+  if(g)g.classList.toggle('at',L.which==='w'?Math.abs(L.w-L.b.w)<0.01&&L.r===L.b.r:L.r===L.b.r);
+}
+function lvDirty(){if(EDD)EDD.land();return !!LVP&&(Math.abs(LVP.w-LVP.w0)>0.01||LVP.r!==LVP.r0);}
+// Suggested: the barrels roll there, and reps count there. The number is his at once, so Done can
+// be pressed before the rolling stops.
+function lvGo(){
+  var L=LVP;if(!L)return;
+  if(L.which==='w'){L.r=L.b.r;if(EDD)EDD.go(L.b.w);lvSync();return;}
+  var big=document.getElementById('edBig'),to=L.b.r,at=L.r,st=edCtx&&edCtx.isSec?5:1;
+  L.r=to;lvSync();
+  (function step(){
+    if(LVP!==L||L.which==='w'||L.r!==to)return;
+    if(lvlCalm()||Math.abs(to-at)<st)at=to;else at+=at<to?st:-st;
+    big.value=at;try{sfxTick&&sfxTick();}catch(e){}
+    if(at!==to)setTimeout(step,110);
+  })();
+}
 // Over ten percent is his to choose, and it says so once, plainly.
-function edWarn(v){
+function edWarn(){
   var e=document.getElementById('edWarnT');if(!e)return;
-  var L=edCtx&&edCtx.lv&&edCtx.which==='w'&&LVP&&!LVP.inv?LVP:null,t='';
-  if(L){
-    if(v===undefined)v=edCtx.lb!==undefined?edCtx.lb:inW(edRead());
-    var pc=(v-L.a.w)/L.a.w;
-    if(pc>LV_MAX+1e-9)t='That is '+Math.round(pc*100)+'% more. The guideline is 10% or less.';
+  var L=edCtx&&edCtx.lv&&LVP&&LVP.k==='w'&&LVP.which==='w'&&!LVP.inv?LVP:null,t='';
+  if(L&&L.ref>0){
+    var pc=(L.w-L.ref)/L.ref;
+    if(pc>LV_MAX+1e-9)t='That is '+Math.round(pc*100)+'% more. The guideline is 10%.';
   }
   e.textContent=t;e.hidden=!t;
 }
 function lvSave(){
-  var L=LVP,p=L.p,c=edCtx,v=edRead(),d,to;
-  if(c.which==='w'){
-    v=c.lb!==undefined?c.lb:(v===c.open?c.lb0:Math.round(inW(v)*100)/100);
-    if(!(v>0)&&!L.inv)v=L.a.w;
-    d=Math.round((v-L.a.w)*100)/100;
-  }else{v=Math.round(v);if(!(v>0))v=L.a.r;d=v-L.a.r;}
-  var sg=lvLine(p.to0,L.inv);
+  var L=LVP,p=L.p,to;
+  if(L.k==='w'&&!(L.w>0)&&!L.inv)L.w=L.a.w;
+  var dw=L.k==='w'?Math.round((L.w-L.a.w)*100)/100:0,dr=L.r-L.a.r,d=!!(dw||dr);
   // Exactly what was suggested is written the way it was worked out, line by line. Anything else
   // moves every set by the same amount, so a pyramid keeps its shape.
-  if(d&&(c.which==='w'?(p.sugK==='w'&&Math.abs(v-sg.w)<0.01):(p.sugK!=='w'&&v===sg.r)))to=p.to0.slice();
+  if(d&&L.r===L.b.r&&(L.k!=='w'||Math.abs(L.w-L.b.w)<0.01))to=p.to0.slice();
   else to=p.from.map(function(x){
-    var t=parseTarget(x);
-    if(c.which==='w')return (t.type==='wr'&&t.w>0)?Math.max(0,Math.round((t.w+d)*100)/100)+'x'+t.r:x;
-    var n=Math.max(1,t.r+d);
-    return t.type==='wr'?t.w+'x'+n:n+' '+t.unit;
+    var t=parseTarget(x),n=Math.max(1,t.r+dr);
+    if(t.type!=='wr')return n+' '+t.unit;
+    return (t.w>0?Math.max(0,Math.round((t.w+dw)*100)/100):t.w)+'x'+n;
   });
   p.to=to;p.pick=d?'up':'no';
   LVP=null;closeOvl('editOvl');edCtx=null;
@@ -10891,9 +10871,9 @@ function lvSave(){
   var A=DB.active[LVLWK];if(d&&A&&A.draft)delete A.draft[p.slot];
   var wk=LVLWK;
   lvlFinish(d?[p]:[],d?[]:[p]);
-  if(d)undoOffer(p.name+' is now '+lvlWhere(p.to)+'.',function(){
+  if(d)undoOffer(p.name+' is now '+lvlSaid(p)+'.',function(){
     LVLWK=wk;lvlWrite([Object.assign({},p,{to:p.from})]);
-    var k=p.sk||p.id;delete DB.upAt[k];delete DB.upSet[k];saveDB();
+    var k=p.sk||p.id;delete DB.upAt[k];delete DB.upSet[k];delete DB.upSkip[k];saveDB();
     renderHome();if(sessionOpen())renderSession();try{wearPush();}catch(e){}
   });
 }
@@ -10915,7 +10895,9 @@ function lvlWrite(items){
       });
     });
     if(!wrote)DB.up[p.id]=p.to.join('\n');
-    delete DB.upSkip[p.sk||p.id];
+    // Answered, whatever he picked (v5.426). A pick below what he already did still counts as beaten,
+    // and the tag came straight back. It is quiet until he does the lift again.
+    DB.upSkip[p.sk||p.id]=skipSig(p.id,p.to);
     // When this target was written. Until the lift is logged again, it has not been tried, so the
     // out of reach check leaves it alone (v5.232).
     DB.upAt=DB.upAt||{};DB.upAt[p.sk||p.id]=Date.now();
@@ -11774,19 +11756,11 @@ function calPanel(){
       any=true;var live=thisWk&&loggedCount(x.id)>0,sub='';
       try{sub='About '+fmtMins(estMins(estSecs(x.id)*estRatio()));}catch(e){}
       if(x.one)sub+=' &middot; this day only';
-      if(ts<t0)sub='Not done yet. Do it any day this week';
+      if(ts<t0)sub='Do it any day this week';
       var ask="calAct('"+x.id+"',"+(x.one?1:0)+')';
       h+=calRow(calNm(x.id),sub,
         (ts<=t0?'<button class="calgo" onclick="event.stopPropagation();'+(x.one?"openW('"+x.id+"','lw')":"LP.fired=false;mkTap('"+x.id+"','"+dk+"')")+'">'+(live?'Resume':'Start')+'</button>':'')+
         (ts>=t0?'<button class="calb" onclick="event.stopPropagation();'+ask+'">Change</button>':''),ts>=t0?ask:'');
-    });
-  }else{
-    // what that week's board had and nobody did, for the weeks whose plan was kept
-    ((((DB.wplan||{})[calWs(ts)])||{})[dk]||[]).forEach(function(p){
-      if(p[2]>=calAdd(ts,1))return;
-      var a=isoOf(calWs(ts)),b=isoOf(calAdd(calWs(ts),6));
-      if((DB.logs||[]).some(function(L){return L.date>=a&&L.date<=b&&L.day===p[0];}))return;
-      any=true;h+=calRow(p[1],'Missed','','',1);
     });
   }
   if(!any)h+='<p class="caln0">'+(ts<t0?'Nothing that day.':'Nothing planned.')+'</p>';
@@ -12000,11 +11974,9 @@ function calBind(){
 // on the board without going into Workouts finished. Swipe the board right for the week before,
 // left to come forward; the dots show where you are and can be tapped. A past week is cooled iron
 // (the two week program's cool), shows what was finished on each day with its sets, time and
-// records, and says Missed for a planned day that went by. Look only: nothing on it can be moved
-// or edited, and a finished day opens that session in Workouts finished. Menus are untouched.
-// Which days were planned was never kept before this, so DB.wplan now remembers each week's
-// board as it stands (with when each piece landed, so a late drop never reads as Missed). Weeks
-// from before v5.353 show what was finished and no Missed, because the plan is not known.
+// records. Look only: nothing on it can be moved or edited, and a finished day opens that session
+// in Workouts finished. It shows what he did and nothing else: Missed is gone from every past week
+// (v5.426, owner: it only makes him feel worse). DB.wplan still keeps each week's board as it stood.
 var PW={off:0,on:false,lock:null,sx:0,sy:0,dx:0,swiped:0,hid:0};
 function wplanSnap(){
   if(SANDBOX||twoOff())return;
@@ -12054,10 +12026,9 @@ function pwApply(){
   if(wf)wf.hidden=true;
   var d0=pwStart(PW.off),y=d0.getFullYear(),m=d0.getMonth(),dd=d0.getDate();
   var isoAt=function(js){return isoOf(new Date(y,m,dd+js).getTime());};
-  var endAt=function(js){return new Date(y,m,dd+js+1).getTime();};
-  var first=isoAt(0),last=isoAt(6),plan=(DB.wplan||{})[d0.getTime()]||null;
+  var first=isoAt(0),last=isoAt(6);
   var inWk=[];(DB.logs||[]).forEach(function(L,i){if(L.date>=first&&L.date<=last)inWk.push(i);});
-  var sets=0,recs=0,planned=0,done=0;
+  var sets=0,recs=0;
   var wl=document.getElementById('weekLabel');if(wl)wl.textContent=pwName(PW.off);
   var rows=DAYS.map(function(dy){
     var iso=isoAt(dy.js),h='',any=false;
@@ -12067,29 +12038,16 @@ function pwApply(){
       try{col=dayC(L.day);}catch(e){}
       sets+=st.n;recs+=st.pr;
       var meta=L.marked?'Marked done':st.n+' set'+(st.n===1?'':'s')+(L.mins?' &middot; '+fmtMins(L.mins):'')+(st.pr?' &middot; '+st.pr+' record'+(st.pr>1?'s':''):'');
-      // done reads bright with its tag, so a Missed day is the quiet one, not the other way round
       h+='<div class="card pwc pwdone" style="--c:'+col+'" onclick="pwOpen('+i+')">'+
         '<div class="card-top"><span class="card-name">'+esc(nm)+'</span><span class="card-r"><span class="pill pill-done">'+TXT('done')+'</span></span></div><div class="card-meta">'+meta+'</div></div>';
     });
-    // what was planned here and never done, if this week's plan was kept
-    if(plan&&plan[dy.k])plan[dy.k].forEach(function(p){
-      if(p[2]>=endAt(dy.js))return;         // put there after the day was over
-      planned++;
-      var ok=inWk.some(function(i){var L=DB.logs[i];return L.day===p[0]&&(L.wk===dy.k||!L.wk);});
-      if(ok){done++;return;}
-      any=true;
-      var col='var(--txt3)';try{if(W[p[0]])col=dayC(p[0]);}catch(e){}
-      h+='<div class="card waiting pwc pwmiss" style="--c:'+col+'"><div class="card-top"><span class="card-name">'+esc(p[1])+'</span>'+
-        '<span class="card-r"><span class="pill pill-wait">Missed</span></span></div></div>';
-    });
-    if(!any)h='<div class="dayempty dayadd quiet pwrest">'+(plan?'<span class="dayrest">REST</span>':'')+'</div>';
+    if(!any)h='<div class="dayempty dayadd quiet pwrest"></div>';
     return '<div class="daybox'+(any?'':' empty')+'"><div class="dayhead"><span><b class="dh-n">'+dy.n.slice(0,3).toUpperCase()+'</b><b class="dh-d">'+new Date(y,m,dd+dy.js).getDate()+'</b></span></div>'+h+'</div>';
   }).join('');
   document.getElementById('weekCards').innerHTML=rows;
   var MOs=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],d6=new Date(y,m,dd+6);
   var line=MOs[m]+' '+dd+' to '+MOs[d6.getMonth()]+' '+d6.getDate();
-  if(plan&&planned)line+=' \u00b7 '+done+' of '+planned+' done';
-  else line+=' \u00b7 '+(inWk.length?inWk.length+' session'+(inWk.length>1?'s':''):'nothing logged');
+  line+=' \u00b7 '+(inWk.length?inWk.length+' workout'+(inWk.length>1?'s':''):'nothing logged');
   if(sets)line+=' \u00b7 '+sets+' sets';
   if(recs)line+=' \u00b7 '+recs+' record'+(recs>1?'s':'');
   if(sum)sum.textContent=line;
@@ -12269,7 +12227,6 @@ function weekMins(t0,t1){
 // Time under the hammer (v5.219). It used to sit under the board on the week screen, which is a
 // plan, not a record. Workouts finished already totals the week's minutes on its own summary line,
 // so the only thing that had to move is the comparison: what the week BEFORE the one on show cost.
-function prevWeekMins(wk0){return weekMins(wk0-7*86400000,wk0).m;}
 function markRest(k){
   if(!k||(DB.days[k]||[]).length)return;
   DB.days[k]=['rest'];saveDB();renderHome();
@@ -14581,6 +14538,7 @@ function openEdit(id,i,which,quiet){
   // A cardio box counts minutes or calories, never reps (v5.414): it used to open as a Reps wheel.
   var ln0=(r.sets.split('\n')[i]||''),cu=/\bmin\b/.test(ln0)?'min':/\bcal\b/.test(ln0)?'cal':null;
   edCtx={id:id,i:i,which:which,val:cur,open:cur,isSec:isSec,ex:rex,nm:r.name,cu:cu};
+  lvFace(false);
   document.getElementById('edEx').textContent=which==='w'?'Weight':(isSec?'Seconds':cu==='min'?'Minutes':cu==='cal'?'Calories':'Reps');
   document.getElementById('edSet').textContent=r.name+' \u00b7 Set '+(i+1);
   // wUnitName itself, so this label cannot drift from the unit beside every number (v5.266).
@@ -14636,6 +14594,7 @@ function inpOwn(el,v){if(!el)return;el.value=v;el.classList.remove('ghost');}
 function inpGhost(el){if(!el||el.type==='hidden')return;el.value='';el.classList.add('ghost');}
 function saveEdit(){
   if(!edCtx)return;
+  if(EDD)EDD.land();                       // Done while it still spins takes what is under the line
   if(edCtx.lv){lvSave();return;}
   edCtx.val=edRead();
   var el=document.getElementById((edCtx.which==='w'?'w-':'r-')+edCtx.id+'-'+edCtx.i);
@@ -14721,23 +14680,18 @@ function edStep(dir){
     edCtx.lb=nv;big.value=fmtW(nv);edPlates();edWarn();
   }else{
     var st=edCtx.isSec?5:1;
-    big.value=Math.max(st,edRead()+dir*st);
+    big.value=Math.max(st,edRead()+dir*st);lvIn();
   }
   try{sfxTick&&sfxTick();}catch(e){}
 }
-// ---------- the weight drum (v5.359, owner pick A from the weightwheel mockup) ----------
-// A drum on its side. Flick it and it coasts, then eases onto a real number; a flapper on the
-// right kicks at every notch, with a short buzz. The notches are not a fixed 2.5 grid: they are
-// walked out of notchW, the same step the plus and minus use, so a dumbbell lift only offers
-// dumbbells that exist and a kilogram lifter gets the kilogram lattice. LAST marks what was
-// lifted on this set last time and UP the planned level up, so how far you are moving shows.
-// Bigger numbers sit ABOVE (v5.400, owner, 16 Dec: higher on the wheel should be a higher
-// number), and the wheel still moves WITH the finger, which he called perfect. Those two
-// together mean pulling DOWN brings the next bigger number into the window. v5.361 and v5.383
-// had a swipe up raise it; with bigger above, that would run the wheel against the finger.
-// Mouse wheel and arrow keys raise on up, which is where the bigger numbers are.
-// Whatever it lands on is written to the typed field and kept as exact pounds in edCtx.lb, so
-// DONE saves it the way the plus and minus always have. TYPE IT puts the keypad back.
+// ---------- the weight barrels (v5.426, owner's design; one drum since v5.359) ----------
+// Two of them: whole numbers, a point, then 0 or 5, so every half is reachable and nothing else is
+// in the way. Flick and it coasts, then eases onto a number with a tick and a short buzz a notch.
+// Tap the big number to type it; tap the half to flip it. Bigger numbers sit ABOVE (v5.400) and the
+// barrel moves WITH the finger, so pulling down brings the next bigger one in. Mouse wheel and
+// arrow keys raise on up. A weight that is not a half (46.3) keeps its own stop on the small barrel.
+// The number is kept as exact pounds in edCtx.lb, and one nobody moved keeps the pounds it came with.
+// EDD.go rolls to a weight, EDD.land stops where it stands.
 var EDD=null;
 function edDrumClose(){
   var w=document.getElementById('edDrumWrap');if(w)w.hidden=true;
@@ -14746,10 +14700,8 @@ function edDrumClose(){
   if(EDD&&EDD.raf)cancelAnimationFrame(EDD.raf);
   EDD=null;
 }
-function edTypeIt(){
-  edDrumClose();
-  var b=document.getElementById('edBig');if(b){try{b.focus();b.select();}catch(e){}}
-}
+// Only weights a lift can really be (v5.414): nothing under the bar it is loaded on, no empty
+// dumbbell or kettlebell, and no rack past what gyms carry. An assisted lift keeps 0.
 function edRange(id,name){
   var e=EX[id]||EX[slotBase(id||'')]||null;
   if(e&&e.inv)return {lo:0,hi:2000};   // assisted: 0 is no help at all, a real choice
@@ -14762,113 +14714,162 @@ function edRange(id,name){
 }
 function edDrumOpen(curEl){
   var ctx=edCtx;if(!ctx)return;
-  // Reps ride the same drum (v5.377, owner picked it from the backlog mockup): whole numbers
-  // from 1 up, LAST and PLAN marked the same way. Seconds keep the typed field.
-  var isR=ctx.which==='r',F=isR?String:fmtW;
-  var cur,down=[],up=[],x,y,g=0;
-  if(isR){
-    cur=Math.max(1,Math.round(ctx.val||1));
-    for(x=1;x<cur;x++)down.push(x);
-    for(y=cur+1;y<=Math.max(60,cur+20);y++)up.push(y);
-    down.reverse();
-  }else{
-    cur=(curEl&&curEl.dataset.lb!==undefined&&curEl.dataset.lb!=='')?(parseFloat(curEl.dataset.lb)||0):(ctx.lb0!==undefined?ctx.lb0:inW(ctx.val));
-    cur=Math.max(0,Math.round(cur*100)/100);
-    x=cur;
-    while(x>0&&g++<400){var n=notchW(ctx.ex,ctx.nm,x,true);if(!(n<x))break;down.push(n);x=n;}
-    y=cur;g=0;
-    while(g++<400){var m=notchW(ctx.ex,ctx.nm,y,false);if(!(m>y)||m>2000)break;up.push(m);y=m;}
-    // Only weights the lift can really be (v5.414): nothing under the bar it is loaded on, no
-    // empty dumbbell or kettlebell, and no rack past what gyms carry. An assisted lift keeps 0,
-    // which is no help at all. The number already in the box is always kept.
-    var rg=edRange(ctx.ex,ctx.nm);
-    down=down.filter(function(v){return v>=rg.lo-0.01;});
-    up=up.filter(function(v){return v<=rg.hi+0.01;});
-  }
-  var vals=down.reverse().concat([cur],up);
-  // what this set was last time, and the plan's weight for it
+  var cur=(curEl&&curEl.dataset.lb!==undefined&&curEl.dataset.lb!=='')?(parseFloat(curEl.dataset.lb)||0):(ctx.lb0!==undefined?ctx.lb0:inW(ctx.val));
+  cur=Math.max(0,Math.round(cur*100)/100);
+  var shown=dspW(cur),wh=Math.floor(shown+1e-6),fr=Math.round((shown-wh)*100)/100,HF=[0,.5];
+  if(fr>0.01&&Math.abs(fr-.5)>0.01)HF=[0,fr,.5].sort(function(a,b){return a-b;});
+  var rg=edRange(ctx.ex,ctx.nm),MIN=dspW(rg.lo),lo=Math.min(wh,Math.floor(MIN)),hi=Math.max(wh,Math.floor(dspW(rg.hi)));
+  // what this set was last time, and the plan's weight for it (the plan's own line, never a draft)
   var last=null,upW=null;
-  try{var lf=lastFor(ctx.ex);if(lf&&lf.sets.length){var ls=lf.sets[Math.min(ctx.i,lf.sets.length-1)];if(ls&&(isR?ls.r>0:ls.w>0))last={w:isR?ls.r:ls.w,r:ls.r,lw:ls.w};}}catch(e){}
-  // The plan's weight comes from the plan's own line, not the box: the box shows a draft once
-  // anything has been changed, and calling a draft the plan was wrong.
-  try{var pm0=String(ctx.plan||'').match(/^\s*([0-9]+(?:\.[0-9]+)?)\s*[x\u00d7]/i);if(pm0&&!isR){var pw=parseFloat(pm0[1]);if(pw>0)upW=pw;}
-    if(isR){var pr0=String(ctx.plan||'').match(/[x\u00d7]\s*([0-9]+)/i);if(pr0&&parseInt(pr0[1],10)>0)upW=parseInt(pr0[1],10);}}catch(e){}
-  function near(a,b){return b!=null&&Math.abs(a-b)<0.6;}
-  var chips='';
-  if(last)chips+=isR?'<span>LAST TIME '+(last.lw>0?fmtW(last.lw)+' &times; ':'')+last.r+'</span>':'<span>LAST TIME '+fmtW(last.w)+(last.r?' &times; '+last.r:'')+'</span>';
-  if(upW!=null&&(!last||!near(upW,last.w)))chips+='<span class="t">'+(isR?'PLAN '+upW+' REPS':(last&&upW>last.w?'LEVEL UP ':'PLAN ')+fmtW(upW))+'</span>';
-  // Picking a level up: what is suggested, one tap away on the wheel (v5.421).
-  if(ctx.lv){last=null;upW=ctx.sug||null;chips=upW?'<button type="button" class="ed-type sg" onclick="EDD&&EDD.go('+upW+')">Suggested '+(ctx.sugT||fmtW(upW)+' '+wUnitName())+'</button>':'';}
-  document.getElementById('edCtxChips').innerHTML=chips;
-  var drum=document.getElementById('edDrum'),flap=document.getElementById('edFlap'),stage=document.getElementById('edStage');
-  drum.querySelectorAll('.it').forEach(function(e){e.remove();});
-  var POOL=[];for(var k=0;k<13;k++){var d=document.createElement('div');d.className='it';drum.appendChild(d);POOL.push(d);}
+  if(!ctx.lv){
+    try{var lf=lastFor(ctx.ex);if(lf&&lf.sets.length){var ls=lf.sets[Math.min(ctx.i,lf.sets.length-1)];if(ls&&ls.w>0)last={w:ls.w,r:ls.r};}}catch(e){}
+    try{var pm0=String(ctx.plan||'').match(/^\s*([0-9]+(?:\.[0-9]+)?)\s*[x\u00d7]/i);if(pm0&&parseFloat(pm0[1])>0)upW=parseFloat(pm0[1]);}catch(e){}
+    var chips='';
+    if(last)chips+='<span>LAST TIME '+fmtW(last.w)+(last.r?' &times; '+last.r:'')+'</span>';
+    if(upW!=null&&(!last||Math.abs(upW-last.w)>=0.4))chips+='<span class="t">'+(last&&upW>last.w?'LEVEL UP ':'PLAN ')+fmtW(upW)+'</span>';
+    document.getElementById('edCtxChips').innerHTML=chips;
+  }
+  // The number to look for is tinted: green for suggested, orange for the plan, steel for last time.
+  var sg=ctx.lv&&LVP&&LVP.p.sugK==='w'?dspW(LVP.b.w):null,tint=sg!=null?[[sg,'sug']]:[];
+  if(!ctx.lv){if(upW!=null)tint.push([dspW(upW),'plan']);if(last)tint.push([dspW(last.w),'last']);}
+  function hue(n,half){for(var k=0;k<tint.length;k++){var f=Math.floor(tint[k][0]+1e-6);if(half?Math.abs(tint[k][0]-f-n)<0.01:f===n)return ' '+tint[k][1];}return '';}
   document.getElementById('edDrumWrap').hidden=false;
+  document.getElementById('edDrumU').textContent=wUnitName();
   ['edBig','edUnit'].forEach(function(id){document.getElementById(id).style.display='none';});
   var pm=document.querySelector('#editOvl .ed-pm');if(pm)pm.style.display='none';
   if(EDD&&EDD.raf)cancelAnimationFrame(EDD.raf);
-  var S=EDD={vals:vals,pos:down.length,vel:0,drag:null,raf:0,lastTick:down.length};
-  var ANG=22,R=115,N=vals.length-1,unitTxt=isR?(ctx.cu||'reps'):wUnitName();
-  stage.setAttribute('aria-label',(isR?(ctx.cu==='min'?'Minutes':ctx.cu==='cal'?'Calories':'Reps'):'Weight')+' wheel. Arrow keys move one step.');
-  // UP only when the plan really is a raise on last time; otherwise it is just the plan.
-  var isUp=!isR&&upW!=null&&last&&upW>last.w+0.6;
-  function tag(v){return near(v,last&&last.w)?'<span class="mk last">LAST</span>':(upW!=null&&near(v,upW)?((isUp||ctx.lv)?'<span class="mk up">UP</span>':'<span class="mk plan">PLAN</span>'):'');}
-  function paint(){
-    var base=Math.round(S.pos);
-    POOL.forEach(function(d,k){
-      var i=base+k-6,a=(i-S.pos)*ANG;   // v5.400: bigger numbers ABOVE; the drag below still follows the finger
-      if(i<0||i>N||Math.abs(a)>76){d.style.opacity=0;return;}
-      var v=vals[i];
-      if(d.dataset.v!==String(v)){d.dataset.v=v;d.innerHTML=F(v)+'<small>'+unitTxt+'</small>'+tag(v);}
-      d.style.transform='translateZ('+(-R)+'px) rotateX('+a+'deg) translateZ('+R+'px)';
-      d.style.opacity=Math.pow(Math.max(0,Math.cos(a*Math.PI/180)),1.5);
-    });
-    var v=vals[Math.max(0,Math.min(N,Math.round(S.pos)))];
-    stage.setAttribute('aria-valuenow',F(v));
-    stage.setAttribute('aria-valuetext',F(v)+' '+unitTxt);
+  var S=EDD={raf:0,goal:null},big=document.getElementById('edBig'),said=null,prev=0;
+  function mk(id,n,at,txt,cls,five){
+    var el=document.getElementById(id),D={el:el,n:n,pos:at,vel:0,drag:null,to:null,an:null,tick:at},pool=[];
+    el.querySelectorAll('.it,.ed-typein').forEach(function(e){e.remove();});
+    for(var k=0;k<11;k++){var d=document.createElement('div');d.className='it';d.setAttribute('aria-hidden','true');el.appendChild(d);pool.push(d);}
+    el.setAttribute('aria-valuemin',txt(0));el.setAttribute('aria-valuemax',txt(n));
+    D.lim=function(x){return Math.max(0,Math.min(n,x));};
+    D.at=function(){return D.lim(Math.round(D.pos));};
+    D.paint=function(){
+      var base=Math.round(D.pos);
+      pool.forEach(function(d,k){
+        var i=base+k-5,a=(i-D.pos)*24;
+        if(i<0||i>n||Math.abs(a)>78){d.style.opacity=0;return;}
+        if(d._i!==i){d._i=i;d.textContent=txt(i);d.className='it'+(five(i)?' f':'')+cls(i);}
+        d.style.transform='translateZ(-108px) rotateX('+a+'deg) translateZ(108px)';
+        d.style.opacity=Math.pow(Math.max(0,Math.cos(a*Math.PI/180)),1.5);
+      });
+      el.setAttribute('aria-valuenow',txt(D.at()));el.setAttribute('aria-valuetext',txt(D.at()));
+    };
+    el.onpointerdown=function(e){
+      if(e.target.className==='ed-typein')return;
+      initAudio();S.goal=null;B.forEach(function(x){if(x.an){x.an=null;x.to=x===D?null:Math.round(x.pos);}});
+      D.drag={y:e.clientY,y0:e.clientY,t0:performance.now(),far:0,h:[],spin:Math.abs(D.vel)>0.02};D.vel=0;D.to=null;
+      try{el.setPointerCapture(e.pointerId);}catch(x){}kick();
+    };
+    el.onpointermove=function(e){
+      var G=D.drag;if(!G)return;var now=performance.now(),d=(e.clientY-G.y)/42;
+      G.far=Math.max(G.far,Math.abs(e.clientY-G.y0));D.pos=D.lim(D.pos+d);
+      G.h.push({d:d,t:now});G.h=G.h.filter(function(q){return now-q.t<90;});G.y=e.clientY;kick();
+    };
+    function end(e){
+      var G=D.drag;if(!G)return;D.drag=null;var h=G.h;
+      if(e.type==='pointerup'&&G.far<7&&!G.spin&&performance.now()-G.t0<400){
+        if(five===hfive)D.to=(D.at()+1)%(n+1);else{D.pos=D.at();edTypeOn(D);}
+        kick();return;
+      }
+      var dt=h.length>1?Math.max(16,h[h.length-1].t-h[0].t):16;
+      D.vel=Math.max(-3,Math.min(3,h.reduce(function(a,x){return a+x.d;},0)/dt*16));kick();
+    }
+    el.onpointerup=end;el.onpointercancel=end;
+    function nudge(d){S.goal=null;D.an=null;D.vel=0;D.to=D.lim((D.to!==null?D.to:Math.round(D.pos))+d);kick();}
+    el.onwheel=function(e){e.preventDefault();nudge(e.deltaY<0?1:-1);};
+    el.onkeydown=function(e){
+      if(e.target!==el)return;
+      if(e.key==='ArrowUp'||e.key==='ArrowRight')nudge(1);
+      else if(e.key==='ArrowDown'||e.key==='ArrowLeft')nudge(-1);
+      else if((e.key==='Enter'||e.key===' ')&&five!==hfive)edTypeOn(D);
+      else return;
+      e.preventDefault();e.stopPropagation();
+    };
+    return D;
   }
-  function settle(){
+  function hfive(){return true;}
+  var B=[mk('edDrum',hi-lo,wh-lo,function(i){return String(lo+i);},function(i){return hue(lo+i,false);},function(i){return (lo+i)%5===0;}),
+    mk('edHalf',HF.length-1,Math.max(0,HF.map(function(x){return Math.abs(x-fr)<=0.01;}).indexOf(true)),function(i){return String(Math.round(HF[i]*(HF[i]*10%1?100:10)));},function(i){return hue(HF[i],true);},hfive)];
+  function val(){return S.goal!==null?S.goal:Math.round((lo+B[0].at()+HF[B[1].at()])*100)/100;}
+  // Every change is written as it happens, so Done never waits for the barrel to stop.
+  function write(){
+    var v=val();if(v===said)return;said=v;
     if(EDD!==S||!edCtx)return;
-    var v=vals[Math.max(0,Math.min(N,Math.round(S.pos)))];
-    if(!isR)edCtx.lb=v;
-    document.getElementById('edBig').value=F(v);
-    if(!isR){edPlates();edWarn();}
+    edCtx.lb=Math.abs(v-shown)<0.01?cur:Math.round(inW(v)*100)/100;
+    big.value=fmtW(edCtx.lb);
+    if(edCtx.lv)lvIn();
+    edPlates(v);edWarn();
+    document.getElementById('edStage').classList.toggle('hit',tint.some(function(t){return Math.floor(t[0]+1e-6)===Math.floor(v+1e-6);}));
   }
-  function tick(dir){
-    try{flap.animate([{transform:'rotate('+(dir>0?-22:22)+'deg)'},{transform:'rotate(0)'}],{duration:140,easing:'cubic-bezier(.2,1.6,.4,1)'});}catch(e){}
+  function click(){
     try{sfx(function(t){pt(t,1800,0.025,0.045,'square');});}catch(e){}
     vib(6);
   }
-  function check(){var r=Math.round(S.pos);if(r!==S.lastTick){tick(r>S.lastTick?1:-1);S.lastTick=r;if(!isR)edPlates(dspW(vals[Math.max(0,Math.min(N,r))]));}}
-  function clamp(){if(S.pos<0){S.pos=0;S.vel=0;}if(S.pos>N){S.pos=N;S.vel=0;}}
-  function loop(){
+  function loop(now){
     S.raf=0;if(EDD!==S)return;
-    if(!S.drag){
-      if(Math.abs(S.vel)>0.004){S.pos+=S.vel;S.vel*=0.95;clamp();}
-      else{var t=Math.round(S.pos),dd=t-S.pos;if(Math.abs(dd)<0.002){S.pos=t;S.vel=0;check();paint();settle();return;}S.pos+=dd*0.22;S.vel=0;}
+    var dt=prev?Math.min(3,(now-prev)/16.7):1,busy=false;prev=now;
+    B.forEach(function(D){
+      if(D.drag)busy=true;
+      else if(D.an){
+        var q=Math.min(1,(now-D.an.t)/D.an.ms),e=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;
+        D.pos=D.an.a+(D.an.b-D.an.a)*e;busy=true;
+        if(q>=1){D.pos=D.an.b;D.an=null;}
+      }else if(Math.abs(D.vel)>0.004){
+        var p=D.pos+D.vel*dt;D.pos=D.lim(p);D.vel=p!==D.pos?0:D.vel*Math.pow(.95,dt);busy=true;
+      }else{
+        var to=D.to!==null?D.to:D.at(),dd=to-D.pos;
+        if(Math.abs(dd)<0.003){D.pos=to;D.to=null;D.vel=0;}else{D.pos+=dd*Math.min(1,.2*dt);busy=true;}
+      }
+      var r=D.at();if(r!==D.tick){D.tick=r;click();}
+      D.paint();
+    });
+    if(!busy)floor();
+    write();
+    if(busy)S.raf=requestAnimationFrame(loop);else{prev=0;S.goal=null;}
+  }
+  // Nothing lighter than the lift can be: 2.0 on a dumbbell goes back up to 2.5.
+  function floor(){
+    if(S.goal===null&&val()<MIN-0.01&&Math.abs(val()-shown)>0.01){S.go(dspW(rg.lo),true);}
+  }
+  function kick(){if(!S.raf){prev=0;S.raf=requestAnimationFrame(loop);}}
+  // Rolls there, the whole number and the half together, and the number is already his.
+  S.go=function(lb,isShown){
+    var v=isShown?lb:dspW(lb),w=Math.max(lo,Math.min(hi,Math.floor(v+1e-6))),f=v-Math.floor(v+1e-6),h=0,now=performance.now();
+    HF.forEach(function(x,k){if(Math.abs(x-f)<Math.abs(HF[h]-f))h=k;});
+    S.goal=Math.round((w+HF[h])*100)/100;
+    [w-lo,h].forEach(function(b,k){
+      var D=B[k];D.drag=null;D.vel=0;D.to=null;
+      if(lvlCalm()){D.pos=b;D.an=null;}
+      else D.an=D.pos===b?null:{a:D.pos,b:b,t:now,ms:Math.min(1600,700+Math.abs(b-D.pos)*60)};
+    });
+    write();kick();
+  };
+  S.land=function(){
+    var t=document.querySelector('#edDrum .ed-typein');if(t)t.blur();
+    if(S.raf)cancelAnimationFrame(S.raf);S.raf=0;
+    var v=val();B.forEach(function(D){D.drag=null;D.an=null;D.vel=0;if(D.to!==null)D.pos=D.to;D.to=null;D.pos=D.at();});
+    if(S.goal===null)v=val();
+    if(v<MIN-0.01&&Math.abs(v-shown)>0.01)v=MIN;
+    S.goal=v;write();B[0].pos=B[0].lim(Math.floor(v+1e-6)-lo);S.goal=null;B.forEach(function(D){D.paint();});
+  };
+  // Typing on the barrel itself: it opens on the number, and the barrel rolls to what was typed.
+  function edTypeOn(D){
+    if(D.el.querySelector('.ed-typein'))return;
+    var t=document.createElement('input'),done=false;
+    t.className='ed-typein';t.inputMode='decimal';t.enterKeyHint='done';t.setAttribute('aria-label','Type the weight');t.value=fmtW(edCtx.lb!==undefined?edCtx.lb:cur);
+    D.el.appendChild(t);t.focus();t.select();
+    function ok(){
+      if(done)return;done=true;
+      var v=parseFloat(String(t.value).replace(',','.'));t.remove();
+      if(EDD===S&&v>=0)S.go(Math.max(Math.min(MIN,shown),Math.min(hi,Math.round(v*2)/2)),true);
     }
-    check();paint();S.raf=requestAnimationFrame(loop);
+    t.onblur=ok;
+    t.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();e.stopPropagation();ok();}};
   }
-  function kick(){if(!S.raf)S.raf=requestAnimationFrame(loop);}
-  S.go=function(v){vals.forEach(function(x,k){if(Math.abs(x-v)<0.02){S.pos=k;S.vel=0;}});check();paint();settle();};
-  stage.onpointerdown=function(e){initAudio();S.drag={p:e.clientY,hist:[]};S.vel=0;try{stage.setPointerCapture(e.pointerId);}catch(x){}kick();};
-  stage.onpointermove=function(e){
-    if(!S.drag)return;var now=performance.now(),d=(e.clientY-S.drag.p)/40;
-    S.pos+=d;clamp();S.drag.hist.push({d:d,t:now});S.drag.hist=S.drag.hist.filter(function(h){return now-h.t<90;});S.drag.p=e.clientY;kick();
-  };
-  function end(){
-    if(!S.drag)return;var h=S.drag.hist,dt=h.length>1?(h[h.length-1].t-h[0].t)||16:16;
-    S.vel=Math.max(-3,Math.min(3,h.reduce(function(a,x){return a+x.d;},0)/dt*16));S.drag=null;kick();
-  }
-  stage.onpointerup=end;stage.onpointercancel=end;
-  stage.onwheel=function(e){e.preventDefault();S.pos=Math.round(S.pos)+(e.deltaY<0?1:-1);clamp();kick();};
-  stage.onkeydown=function(e){
-    if(e.key==='ArrowUp'||e.key==='ArrowRight')S.pos=Math.round(S.pos)+1;
-    else if(e.key==='ArrowDown'||e.key==='ArrowLeft')S.pos=Math.round(S.pos)-1;
-    else return;
-    e.preventDefault();clamp();kick();
-  };
-  paint();settle();
+  B.forEach(function(D){D.paint();});write();
 }
 function toggleSet(id,i,rest,unit){
   initAudio();stopRestAlert();
@@ -19260,14 +19261,12 @@ function historyText(){
       return buildExport(L.day,{date:L.date,entries:L.entries,note:L.note,swaps:L.swaps||{},name:L.name});
     }).join('\n\n------------------------\n\n');
 }
-// The history sheet's SHARE (v5.176). Inside a session it shares that day; on the week, month or
-// list it shares everything. On the phone that is Android's share sheet, so Messages, email, Drive,
-// Keep and the rest are all reachable; in a browser it is the browser's own share, or the clipboard.
+// Share on an open workout (v5.176): Android's share sheet on the phone, the browser's own in a
+// browser, else the clipboard. The whole history is saved from Backup & restore (v5.426).
 function histShare(){
-  if(!DB.logs.length){ask('Finish a session first.',null,'Nothing to share');return;}
-  var L=(HIST.sel!==null)?DB.logs[HIST.sel]:null;
-  var txt=L?buildExport(L.day,{date:L.date,entries:L.entries,note:L.note,swaps:L.swaps||{},name:L.name}):historyText();
-  var name=APPNAME().toLowerCase()+(L?'-'+L.date:'-history-'+today())+'.txt';
+  var L=(HIST.sel!==null)?DB.logs[HIST.sel]:null;if(!L)return;
+  var txt=buildExport(L.day,{date:L.date,entries:L.entries,note:L.note,swaps:L.swaps||{},name:L.name});
+  var name=APPNAME().toLowerCase()+'-'+L.date+'.txt';
   var C=window.Capacitor,native=false;
   try{native=!!(C&&C.isNativePlatform&&C.isNativePlatform());}catch(e){}
   if(native){sendOut(txt,name,true);return;}
@@ -20363,7 +20362,7 @@ function edPlates(v){
 function edpOpen(){
   var b=document.getElementById('edpBar'),s=document.querySelector('#editOvl .edsheet');
   s.classList.remove('edp-pick');b.innerHTML='';
-  if(edCtx.which==='w'&&edpFor(edCtx.ex,edCtx.nm)){edCtx.bar=edCtx.bar0=edpBar(edCtx.ex,edCtx.nm);edpRow();}
+  if(edCtx.which==='w'&&!edCtx.lv&&edpFor(edCtx.ex,edCtx.nm)){edCtx.bar=edCtx.bar0=edpBar(edCtx.ex,edCtx.nm);edpRow();}
   edPlates();
 }
 // The word list survives, demoted to a much smaller job: which bar to OPEN on. Getting it
@@ -20677,22 +20676,19 @@ function showHistory(){
   if(!DB.logs.length){ask('Finish a session and it will show up here.',null,'No history yet');return;}
   HIST.sel=null;HIST.mon=null;HIST.wk0=null;HIST.day=null;HIST.wkAll=false;
   if(HIST.mode==='walks')HIST.mode='week';
-  // Open on the DAY, not the week (v5.261, owner). You come in here straight off a session to
-  // look at what you just did, and the week summary made that two taps away. The latest day
-  // this week that has anything on it, which right after finishing is today. A week with
-  // nothing in it still opens on the week, because there is no day to show.
-  HIST.day=histLastDay();
   try{hcSyncProbe();}catch(e){}
   renderHist();
   document.getElementById('histOvl').classList.add('on');
 }
-// Week first (owner, 12 Sep 2026): the sheet opens on what you did THIS week, because that is
-// the unit the app plans in. Month is the calendar; All is the flat list; walks and their
-// totals live behind one row instead of sitting on top of everything.
-var HIST={mode:'week',mon:null,sel:null,wk0:null,day:null};
-function histMode(m){HIST.mode=m;HIST.sel=null;HIST.ed=null;HIST.day=null;renderHist();}
+// Week and Month, two ways to look at the same days (v5.426). Walks sit behind the one line under
+// the week's workouts and marks behind the medal, each with a Back to where he was.
+var HIST={mode:'week',mon:null,sel:null,wk0:null,day:null,from:'week'};
+function histMode(m){
+  if((m==='ach'||m==='walks')&&(HIST.mode==='week'||HIST.mode==='cal'))HIST.from=HIST.mode;
+  HIST.mode=m;HIST.sel=null;HIST.ed=null;if(m!=='week')HIST.day=null;renderHist();
+}
 // ---- Achievements (v5.377, owner picked A, hallmarks, from the backlog mockup) ----
-// A shelf of stamped gold marks under Workouts finished, MARKS tab. Everything is counted from
+// A shelf of stamped gold marks under Workouts finished, behind the medal button. Everything is counted from
 // DB.logs each time it is drawn, so nothing is stored and nothing can drift: delete a workout
 // and its mark goes with it. Weeks in a row is the best run ever, not the current one, so a
 // week off never takes a mark back. Nothing here nags or notifies; you open it yourself.
@@ -20716,6 +20712,7 @@ function achStats(){
   var pu=0;try{var u=pumpUnlock();['upper','lower','full'].forEach(function(k){if(u[k]&&u[k].open)pu++;});}catch(e){}
   return {fin:fin,sets:sets,recs:recs,weeks:best,pump:pu};
 }
+function achGot(){var S=achStats();return ACH.filter(function(a){return (S[a.k]||0)>=a.need;}).length;}
 function achHtml(){
   var S=achStats(),got=0;
   var tiles=ACH.map(function(a){
@@ -20728,36 +20725,31 @@ function achHtml(){
   return '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="achG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#e0a03c"/><stop offset="1" stop-color="#8a5216"/></linearGradient></defs></svg>'+
     '<div class="hscroll"><div class="ach-sum">'+got+' of '+ACH.length+' earned</div><div class="ach-shelf">'+tiles+'</div></div>';
 }
-function histWeek(d){HIST.wk0=(HIST.wk0||weekStartTs())+d*7*86400000;HIST.day=null;renderHist();}
-function histDay(iso){HIST.day=(HIST.day===iso?null:iso);renderHist();}
-// One card for a session or a walk, shared by every view of this sheet.
-function histRowHtml(it){
-  if(it.walk){
-    var wk=it.walk;
-    var meta=(wk.min||0)+' min'+
-      (wk.dist?' &middot; '+fmtDist(wk.dist):'')+(wk.steps?' &middot; '+Math.round(wk.steps).toLocaleString()+' steps':'')+
-      (wk.kcal?' &middot; '+Math.round(wk.kcal)+' cal':'')+
-      (wk.bpm?' &middot; '+Math.round(wk.bpm)+' bpm':'');
-    return '<div class="hrow hwalk" onclick="walkRm('+it.wi+')">'+
-      '<div class="hrow-b">'+
-        '<div class="hrow-d">'+pretty(wk.date)+'</div>'+
-        '<div class="hrow-n">Walk</div>'+
-        '<div class="hrow-m">'+meta+'</div>'+
-      '</div>'+
-    '</div>';
-  }
-  var i=it.log,L=DB.logs[i],w=W[L.day],s=histSetsOf(L);
-  var planned=0;try{planned=w?totalSets(L.day):0;}catch(e){}
-  var of=(planned&&planned>=s.n)?'of '+planned+' sets':(s.n===1?'set':'sets');
-  return '<div class="hrow hseal" style="--hc:'+dayC(L.day)+'" onclick="histOpen('+i+')">'+
-      '<div class="hrow-mk"><svg viewBox="0 0 100 100">'+anvilAt(59,'fill="var(--gold)"')+'</svg></div>'+
-      '<div class="hrow-b">'+
-        '<div class="hrow-d">'+pretty(L.date)+'</div>'+
-        '<div class="hrow-n">'+esc(w?w.name.replace('Optional: ',''):(L.name||'A deleted workout'))+'</div>'+
-        (L.marked?'<div class="hrow-m">Marked done</div>':L.extra?'<div class="hrow-m">'+reExtraLine(L)+'</div>':
-        '<div class="hrow-hero"><b>'+s.n+'</b><span>'+of+'</span>'+(L.mins?'<i class="hrow-min">'+fmtMins(L.mins)+'</i>':'')+(s.pr?'<em class="hrow-rec">'+s.pr+' record'+(s.pr>1?'s':'')+'</em>':'')+'</div>')+
-      '</div>'+
-    '</div>';
+function histWeek(d){var t=new Date(HIST.wk0||weekStartTs());HIST.wk0=new Date(t.getFullYear(),t.getMonth(),t.getDate()+7*d).getTime();HIST.day=null;renderHist();}
+// A day lights up its workout in the week's list; nothing else on the sheet moves.
+function histDay(iso){
+  var b=document.querySelector('#histBody .hscroll'),y=b?b.scrollTop:0;
+  HIST.day=(HIST.day===iso?null:iso);renderHist();
+  b=document.querySelector('#histBody .hscroll');if(b)b.scrollTop=y;
+  histLit();try{sfxTick&&sfxTick();}catch(e){}
+}
+function histLit(){
+  var b=document.querySelector('#histBody .hscroll'),c=b&&b.querySelector('.hcd.on');if(!c)return;
+  var a=c.offsetTop-b.offsetTop,z=a+c.offsetHeight;
+  if(a<b.scrollTop||z>b.scrollTop+b.clientHeight)b.scrollTop=a;
+}
+// A day on the month opens its week with that day lit.
+function histGo(iso){HIST.mode='week';HIST.wk0=calWs(new Date(iso+'T12:00:00').getTime());HIST.day=iso;renderHist();histLit();}
+// The first day with anything on it, so the arrows stop where the history starts.
+function histFirst(){
+  var a=null;[DB.logs,DB.walks].forEach(function(l){(l||[]).forEach(function(x){if(x.date&&(!a||x.date<a))a=x.date;});});
+  return a?new Date(a+'T12:00:00').getTime():Date.now();
+}
+// One finished workout: its name, then the day, sets, time and records on one line.
+function histCard(i){
+  var L=DB.logs[i],w=W[L.day],s=histSetsOf(L);
+  var m=L.marked?'Marked done':L.extra?reExtraLine(L):s.n+(s.n===1?' set':' sets')+(L.mins?' &middot; '+fmtMins(L.mins):'')+(s.pr?' &middot; <em>'+s.pr+' record'+(s.pr>1?'s':'')+'</em>':'');
+  return '<button type="button" class="hcd'+(HIST.day===L.date?' on':'')+'" onclick="histOpen('+i+')"><b>'+esc(w?w.name.replace('Optional: ',''):(L.name||'A deleted workout'))+'</b><span>'+pretty(L.date)+' &middot; '+m+'</span></button>';
 }
 // Sessions and walks together, newest first, optionally inside [t0,t1).
 function histItems(t0,t1){
@@ -20783,108 +20775,27 @@ function histWeekName(wk0){
     (MO[new Date(wk0).getMonth()]+' '+new Date(wk0).getDate()+' to '+MO[new Date(wk1-day).getMonth()]+' '+new Date(wk1-day).getDate());
 }
 // The week: seven days across the top, what you did under them.
-// What was on a day and never got done (v5.264, owner). Workouts finished used to show a
-// selected day's sessions and say nothing at all about the one you planned and did not do, so
-// an empty Tuesday and a Tuesday you walked away from looked identical.
-// Only THIS week, and only a day that has already finished: today's workout is not missed, it
-// is pending, and a past week's board is not the board that week actually ran. Same wasThere
-// test the board's own pill uses, so a workout dragged onto a day after that day had passed
-// never counts against it.
-function histMissed(iso){
-  var out=[];
-  if(!iso||twoOff())return out;
-  var d=new Date(iso+'T12:00:00'),t=d.getTime(),js=d.getDay();
-  var ws=weekStartTs();
-  if(t<ws||t>=ws+7*86400000)return out;           // not this week
-  if(js>=new Date().getDay())return out;          // today and ahead are not missed
-  var dObj=null;DAYS.forEach(function(x){if(x.js===js)dObj=x;});
-  if(!dObj)return out;
-  var done={};
-  // Done ANYWHERE this week, not just on this date (v5.269, owner). Monday's workout caught up
-  // on Wednesday is recorded on Wednesday, which is the day it happened, and Monday stops
-  // saying anything. Owner's words: why would it call it Monday if I did it on Wednesday. This
-  // also makes the sheet agree with the board, whose Waiting pill clears the same way.
-  (DB.logs||[]).forEach(function(L){
-    var lt=new Date(L.date+'T12:00:00').getTime();
-    if(lt>=ws&&lt<ws+7*86400000)done[L.day]=1;
-  });
-  (liveDays()[dObj.k]||[]).forEach(function(id){
-    // Any variant, not just rest (v5.267). An OPTIONAL day is not owed, and every other counter
-    // in the app agrees: waitingCount, the week summary and weekHello all test wkVar(id) itself.
-    // Testing only for 'rest' had the same sheet say "1 of 2 workouts" for the week and then
-    // list the optional third one as Not done on its day.
-    if(wkVar(id)||!W[id]||done[id])return;
-    if(!wasThere(id,dObj.k,js))return;
-    out.push(W[id].name.replace('Optional: ',''));
-  });
-  return out;
-}
-// The latest day of the week on show that has anything logged or walked, or null when the week
-// is empty (v5.261). Null leaves the week summary up, which is the only honest thing to show
-// when there is no day to open.
-function histLastDay(){
-  var day=86400000,wk0=HIST.wk0||weekStartTs();
-  var items=histItems(wk0,wk0+7*day),best=null;
-  items.forEach(function(it){
-    var iso=isoOf(it.t);
-    if(!best||iso>best)best=iso;
-  });
-  return best;
-}
+// The week: its days, what he finished, and all its walks as one line.
 function histWeekHtml(){
-  var day=86400000,ws=weekStartTs(),wk0=HIST.wk0||ws,wk1=wk0+7*day,todayIso=isoOf(Date.now());
-  var items=histItems(wk0,wk1);
-  var byIso={};items.forEach(function(it){var k=isoOf(it.t);(byIso[k]=byIso[k]||[]).push(it);});
-  // the strip
-  var strip='';
+  var ws=weekStartTs(),d0=new Date(HIST.wk0||ws),wk0=d0.getTime(),todayIso=isoOf(Date.now());
+  var at=function(n){return new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+n).getTime();},wk1=at(7);
+  var items=histItems(wk0,wk1),on={},strip='';
+  items.forEach(function(it){if(it.log!==undefined)on[DB.logs[it.log].date]=1;});
   for(var i=0;i<7;i++){
-    var t=wk0+i*day,iso=isoOf(t),list=byIso[iso]||[];
-    var sess=list.some(function(x){return x.log!==undefined&&!DB.logs[x.log].marked;});
-    var walk=list.some(function(x){return x.walk;});
-    var pr=list.some(function(x){return x.log!==undefined&&histSetsOf(DB.logs[x.log]).pr>0;});
-    var col='';
-    if(sess){var L0=DB.logs[list.filter(function(x){return x.log!==undefined;})[0].log];col=' style="--hc:'+dayC(L0.day)+'"';}
-    strip+='<div class="hwk-c'+(sess?' has':'')+(walk&&!sess?' walk':'')+(pr?' pr':'')+(iso===todayIso?' now':'')+(t>Date.now()?' fut':'')+(HIST.day===iso?' sel':'')+'"'+col+
-      ((list.length||histMissed(iso).length)?' onclick="histDay(\''+iso+'\')"':'')+'><i>'+DW[new Date(t).getDay()].slice(0,1)+'</i><b>'+new Date(t).getDate()+'</b></div>';
+    var iso=isoOf(at(i)),sel=HIST.day===iso,js=new Date(at(i)).getDay();
+    strip+='<button type="button" class="hwk-c'+(on[iso]?' has':'')+(iso===todayIso?' now':'')+(sel?' sel':'')+'" aria-label="'+pretty(iso)+(on[iso]?', workout finished':'')+'" aria-pressed="'+sel+'"'+
+      (on[iso]?' onclick="histDay(\''+iso+'\')"':' disabled')+'><i>'+DW[js].slice(0,3)+'</i><b>'+new Date(at(i)).getDate()+'</b></button>';
   }
-  var off=Math.round((ws-wk0)/(7*day));   // how many weeks back, for the forward arrow and the empty line
-  var title=histWeekName(wk0);
-  var h='<div class="hcal-h"><div class="hnav" onclick="histWeek(-1)">&lsaquo;</div>'+
-    '<div class="hcal-t">'+title+'</div>'+
-    '<div class="hnav'+(off===0?' off':'')+'" onclick="'+(off===0?'':'histWeek(1)')+'">&rsaquo;</div></div>'+
-    '<div class="hwk">'+strip+'</div>';
-  if(HIST.day){
-    var dl=byIso[HIST.day]||[];
-    // No date line here (v5.257, owner). The circle above it already says W and 30, and every
-    // row below carries the full date in its own header, so this was the same day said three
-    // times. Never reintroduce a heading that repeats what the thing it sits over already shows.
-    // What you planned and did not do, under what you did. The board's own Skipped pill STAYS:
-    // that one is a nudge while the week is still running and you can still catch it up, this
-    // one is the record of a day that has gone. They answer different questions (v5.264).
-    var ms=histMissed(HIST.day);
-    h+='<div class="hscroll">'+(dl.length?dl.map(histRowHtml).join(''):(ms.length?'':'<div class="hnone">Nothing logged this day.</div>'))+
-      (ms.length?'<div class="hmiss"><b>Not done</b><span>'+ms.map(esc).join(', ')+'</span></div>':'')+'</div>';
-    return h;
-  }
-  // what the week added up to
-  var sess=0,sets=0,recs=0,mins=0,doneIds={};
-  items.forEach(function(it){
-    if(it.log===undefined)return;
-    var L=DB.logs[it.log],s=histSetsOf(L);
-    if(L.marked||!s.n)return;
-    if(L.sealed){sess++;doneIds[L.day]=1;}sets+=s.n;recs+=s.pr;mins+=(L.mins||0);
-  });
-  var planned=0,done=0;
-  DAYS.forEach(function(d){boardIds(d.k).forEach(function(id){if(wkVar(id)||!W[id])return;planned++;if(doneIds[id])done++;});});
-  var walks=items.filter(function(it){return it.walk;}).length;
-  h+='<div class="hline"><b>'+(planned?done+'</b> of '+planned+' workouts':sess+'</b> '+(sess===1?'workout':'workouts'))+' &middot; <b>'+sets+'</b> '+(sets===1?'set':'sets')+(recs?' &middot; <em>'+recs+' record'+(recs===1?'':'s')+'</em>':'')+(mins?' &middot; <b>'+fmtMins(mins)+'</b>':'')+
-    (function(){var pm=prevWeekMins(wk0);return pm?' &middot; the week before <b>'+fmtMins(pm)+'</b>':'';})()+'</div>';
-  var sessions=items.filter(function(it){return it.log!==undefined;});
-  h+='<div class="hscroll">'+(sessions.length?sessions.map(histRowHtml).join(''):'<div class="hnone">'+(off===0?'Nothing finished yet this week.':'Nothing finished this week.')+'</div>')+
-    ((DB.walks||[]).length?'<div class="hrow hwalk hadd" onclick="histMode(\'walks\')">Walks'+(walks?' &middot; '+walks:'')+' &rsaquo;</div>':
-      '<div class="hrow hwalk hadd" onclick="openWalkAdd()">'+PLUS+'Add a walk</div>')+
-    '</div>';
-  return h;
+  var walks=items.filter(function(it){return it.walk;}),mins=walks.reduce(function(a,it){return a+(it.walk.min||0);},0);
+  var ses=items.filter(function(it){return it.log!==undefined;});
+  return histNav(histWeekName(wk0),'histWeek',wk0>histFirst(),wk0<ws)+'<div class="hwk">'+strip+'</div>'+
+    '<div class="hscroll">'+(ses.length?ses.map(function(it){return histCard(it.log);}).join(''):'<div class="hnone">'+(wk0>=ws?'Nothing finished yet this week.':'Nothing finished this week.')+'</div>')+
+    (walks.length?'<button type="button" class="hwl" onclick="histMode(\'walks\')">'+WALKI+'<span>'+walks.length+(walks.length===1?' walk':' walks')+' &middot; '+fmtMins(mins)+'</span><i aria-hidden="true">&rsaquo;</i></button>':
+      '<div class="hrow hwalk hadd" onclick="openWalkAdd()">'+PLUS+'Add a walk</div>')+'</div>';
+}
+function histNav(t,fn,back,fwd){
+  var b=function(n,ok,lb,ch){return '<button type="button" class="hnav'+(ok?'':' off')+'" aria-label="'+lb+'"'+(ok?' onclick="'+fn+'('+n+')"':' disabled')+'>'+ch+'</button>';};
+  return '<div class="hcal-h">'+b(-1,back,'Earlier','&lsaquo;')+'<div class="hcal-t" aria-live="polite">'+t+'</div>'+b(1,fwd,'Later','&rsaquo;')+'</div>';
 }
 // The walks of the week on screen (v5.240, owner picked 1A). One number, a bar, a quiet line,
 // then the walks themselves on rules.
@@ -20989,7 +20900,7 @@ function deleteLog(i){
     renderHist();renderHome();
   },'Delete '+(w?w.name.replace('Optional: ',''):(L.name||'A deleted workout'))+'?','Delete');
 }
-function histUp(){if(HIST.sel!==null)histBack();else histMode('week');}
+function histUp(){if(HIST.sel!==null)histBack();else histMode(HIST.from||'week');}
 function histBack(){HIST.sel=null;HIST.ed=null;renderHist();}
 // Session length (v5.177). Kept on the log in whole minutes, shown on the seal row and added up
 // in the week line, and correctable from the session's page: a start-to-finish clock is wrong
@@ -21032,9 +20943,10 @@ function histSetsOf(L){var n=0,pr=0;for(var k in L.entries)L.entries[k].forEach(
 function renderHist(){
   var seg=document.getElementById('histSeg'),body=document.getElementById('histBody'),ttl=document.getElementById('histTitle');
   if(!body)return;
+  var share=document.getElementById('histShareBtn');
   if(HIST.sel!==null&&DB.logs[HIST.sel]){
     var L=DB.logs[HIST.sel],w=W[L.day];
-    seg.parentNode.classList.add('sub');
+    seg.parentNode.classList.add('sub');share.hidden=false;
     ttl.textContent=pretty(L.date);
     var rows='';
     for(var id in L.entries){
@@ -21065,43 +20977,25 @@ function renderHist(){
       '<div class="hdel" onclick="deleteLog('+HIST.sel+')"><svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4.5h4V6M6.5 6l.7 10h5.6l.7-10M9 9v4M11 9v4"/></svg>Delete workout</div>';
     return;
   }
-  seg.parentNode.classList.toggle('sub',HIST.mode==='walks');
-  ttl.textContent=HIST.mode!=='walks'?'Workouts finished':HIST.wkAll?'All time':histWeekName(HIST.wk0||weekStartTs());
-  document.getElementById('hsegWeek').className='hsegb'+(HIST.mode==='week'||HIST.mode==='walks'?' on':'');
-  document.getElementById('hsegList').className='hsegb'+(HIST.mode==='list'?' on':'');
-  document.getElementById('hsegCal').className='hsegb'+(HIST.mode==='cal'?' on':'');
-  document.getElementById('hsegAch').className='hsegb'+(HIST.mode==='ach'?' on':'');
+  share.hidden=true;
+  var sub=HIST.mode==='walks'||HIST.mode==='ach';
+  seg.parentNode.classList.toggle('sub',sub);
+  ttl.textContent=!sub?'Workouts finished':HIST.mode==='ach'?'Marks':HIST.wkAll?'All time':histWeekName(HIST.wk0||weekStartTs());
   if(HIST.mode==='ach'){body.innerHTML=achHtml();return;}
-  if(HIST.mode==='week'){body.innerHTML=histWeekHtml();return;}
   if(HIST.mode==='walks'){body.innerHTML=walksHtml();return;}
-  if(HIST.mode==='list'){
-    // Sessions and walks shuffle into ONE list by date (user call, Aug 24): a walk wears
-    // the same card as a session, told apart by the gold date line, the dashed edge and
-    // having no page behind it. Everything rides INSIDE the scroller (user note, Aug 24).
-    body.innerHTML='<div class="hscroll">'+histItems().map(histRowHtml).join('')+'</div>';
-    return;
-  }
-  var m=HIST.mon||(HIST.mon=histLatestMon());
-  var byDay={};
-  DB.logs.forEach(function(L,i){
-    var p=logParts(L);
-    if(p.y===m.y&&p.m===m.m)byDay[p.d]=i;
-  });
-  var first=new Date(m.y,m.m,1),lead=first.getDay(),days=new Date(m.y,m.m+1,0).getDate();
-  var now=new Date(),isNow=now.getFullYear()===m.y&&now.getMonth()===m.m;
-  var cells=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(function(d){return '<div class="hdow">'+d.toUpperCase()+'</div>';}).join('');
-  for(var i=0;i<lead;i++)cells+='<div class="hcell pad"></div>';
+  document.getElementById('histMdl').innerHTML='<svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 1l8 3v7c0 5-4 8-8 10-4-2-8-5-8-10V4z" fill="#e9a94a"/></svg>'+achGot()+' of '+ACH.length+' marks';
+  [['hsegWeek','week'],['hsegCal','cal']].forEach(function(t){var b=document.getElementById(t[0]),o=HIST.mode===t[1];b.classList.toggle('on',o);b.setAttribute('aria-pressed',String(o));});
+  if(HIST.mode==='week'){body.innerHTML=histWeekHtml();return;}
+  var m=HIST.mon||(HIST.mon=histLatestMon()),now=new Date(),f=new Date(histFirst()),on={};
+  DB.logs.forEach(function(L){on[L.date]=1;});
+  var lead=new Date(m.y,m.m,1).getDay(),days=new Date(m.y,m.m+1,0).getDate(),mo=m.y*12+m.m;
+  var cells=DW.map(function(d){return '<div class="hdow">'+d.slice(0,3)+'</div>';}).join('');
+  for(var i=0;i<lead;i++)cells+='<span></span>';
   for(var d=1;d<=days;d++){
-    var idx=byDay[d],w=idx!==undefined?W[DB.logs[idx].day]:null;
-    cells+='<div class="hcell'+(idx!==undefined?' has':'')+(isNow&&now.getDate()===d?' now':'')+'"'+
-      (w?' style="--hc:'+dayC(DB.logs[idx].day)+'"':'')+
-      (idx!==undefined?' onclick="histOpen('+idx+')"':'')+'>'+d+'</div>';
+    var iso=isoOf(new Date(m.y,m.m,d).getTime());
+    cells+='<button type="button" class="hcell'+(on[iso]?' has':'')+(iso===isoOf(Date.now())?' now':'')+'" aria-label="'+pretty(iso)+(on[iso]?', workout finished':'')+'"'+(on[iso]?' onclick="histGo(\''+iso+'\')"':' disabled')+'>'+d+'</button>';
   }
-  body.innerHTML=
-    '<div class="hcal-h"><div class="hnav" onclick="histMon(-1)">&lsaquo;</div>'+
-      '<div class="hcal-t">'+MO[m.m]+' '+m.y+'</div>'+
-      '<div class="hnav" onclick="histMon(1)">&rsaquo;</div></div>'+
-    '<div class="hgrid">'+cells+'</div>';
+  body.innerHTML=histNav(MO[m.m]+' '+m.y,'histMon',mo>f.getFullYear()*12+f.getMonth(),mo<now.getFullYear()*12+now.getMonth())+'<div class="hgrid">'+cells+'</div>';
 }
 // alt is an optional third choice {label,fn} - it gets its own full-width row above the
 // pair and takes the accent, because when there is a way out that loses nothing it should
@@ -21197,7 +21091,7 @@ function askNow(msg,onYes,title,yesLabel,onNo,alt,noLabel,info,crest,danger){
 // Only the sheets with a real SAVE or ADD are listed; the rest close as before. SAVE runs the
 // sheet's own save, which closes it; DISCARD closes it with nothing written.
 var UNSAVED={
-  editOvl:{dirty:function(){return !!edCtx&&(edRead()!==edCtx.open||edCtx.bar!==edCtx.bar0);},save:function(){saveEdit();}},
+  editOvl:{dirty:function(){return !!edCtx&&(edCtx.lv?lvDirty():edRead()!==edCtx.open||edCtx.bar!==edCtx.bar0);},save:function(){saveEdit();}},
   bwOvl:{dirty:function(){return !!document.getElementById('bwW').value;},save:function(){bwSave();}},
   walkAddOvl:{dirty:function(){return !!document.getElementById('waMin').value;},save:function(){walkAddSave();}},
   mkCexOvl:{dirty:function(){return !!document.getElementById('mkCexName').value.trim();},save:function(){mkSaveCex();}}
