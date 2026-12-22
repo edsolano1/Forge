@@ -4021,7 +4021,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 </div>
 <div id="sbxBar">
   <span class="sbx-dot"></span>
-  <span class="sbx-txt">SANDBOX &middot; nothing here is saved</span>
+  <span class="sbx-txt" id="sbxTxt">SANDBOX &middot; nothing here is saved</span>
   <span class="sbx-out" onclick="sbEnd()">Leave</span>
 </div>
 <div id="home">
@@ -9127,7 +9127,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.428';
+var APPV='v5.429';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -12721,7 +12721,7 @@ document.documentElement.style.background=                 // no pale gutter if 
 // Whatever this is set to, dismissSplash has to end the launch - both of its exits clear
 // body.booting. The 0 path did not, and that is what held the whole ground at opacity 0 for
 // three builds. See the comment in dismissSplash.
-var SPLASH_ON=1;
+var SPLASH_ON=/[?&]demo=/.test(location.search)?0:1;   // a demo link goes straight to its screen
 // A tap skips the film to its last frame, holds it half a second so the word is seen, and hands
 // over (v5.414). It used to call dismissSplash, which waits for the film to end, so a tap did nothing.
 function splashTap(){
@@ -26727,7 +26727,7 @@ function libSwap(to){
     for(k in want)live[k]=want[k];
   });
 }
-function sbStart(){
+function sbStart(seed){
   if(SANDBOX)return;
   closeOvl('settingsOvl');
   persistNow();                       // last honest write before the real week goes out of reach
@@ -26739,7 +26739,7 @@ function sbStart(){
   SBLIB={W:Object.assign({},W),EX:Object.assign({},EX),
          NOREF:Object.assign({},NOREF),GRP:Object.assign({},GRP)};
   libSwap({W:W0,EX:EX0,NOREF:NOREF0,GRP:GRP0});
-  SBDB=DB;DB=sbSeed();SANDBOX=true;   // set the flag AFTER the swap: persistNow above must land
+  SBDB=DB;DB=seed||sbSeed();SANDBOX=true;   // set the flag AFTER the swap: persistNow above must land
   document.body.classList.add('sbx');
   if(CUR){document.getElementById('session').classList.remove('on');CUR=null;}
   stopTimer();stopHold();resetHoldState();
@@ -26748,13 +26748,48 @@ function sbStart(){
   // run is actually asked, so the screen this exists to show was a screen no new user ever
   // sees. offerStart hands over to the tour offer itself, exactly as it does on a cold install,
   // so the whole sequence is reproduced rather than approximated.
-  blankWeek();
+  if(seed)mergeCustom();else blankWeek();   // dayMap drops any id it does not know yet
   dayMap();
   mergeCustom();renderHome();window.scrollTo(0,0);
-  offerStart();
+  if(!seed)offerStart();
+}
+// ---------- the demo links (v5.429) ----------
+// ?demo=level opens the level up screen and ?demo=finished opens Workouts finished, both on made up
+// lifts, in the sandbox, so nothing is saved. Owner, 22 Dec: "I'm not going to build a whole ass
+// workout to test it". Every new screen he is asked to try gets a link like this. Reloading starts
+// it over, and Leave goes to the plain app.
+var SBDEMO='';
+function demoSeed(){
+  var d=sbSeed(),at=function(n){var x=new Date();x.setDate(x.getDate()-n);return x;};
+  var mk=function(id,nm,col,rows){
+    d.custom[id]={name:nm,custom:1,made:1,kind:'lift',tag:'Demo',time:'Anytime',color:col,sections:[{title:'Straight sets',ss:false,rows:rows.map(function(r){return [r[0],{sets:r[1],rest:'90 sec'}];})}]};
+  };
+  mk('cusdemo1','Demo legs','#ff8a1f',[['hack','160x8\n160x8\n160x8'],['lpress','240x10\n240x10\n240x10\n240x10'],['dblat','10x10\n10x10\n10x10'],['plank','40 sec\n40 sec']]);
+  mk('cusdemo2','Demo chest','#e0b667',[['bench','135x8\n135x8\n135x8'],['dblat','10x10\n10x10']]);
+  var S=function(w,r,x){return r.map(function(n,i){return Object.assign({w:w,r:n,unit:''},x===i?{pr:true,g:'pr'}:{});});};
+  var log=function(n,id,e,m){d.logs.push({date:isoOf(at(n).getTime()),day:id,entries:e,note:'',swaps:{},mins:m,sealed:1});};
+  for(var k=6;k>=1;k--){
+    log(k*7+2,'cusdemo2',{bench:S(135,[8,8,k%2?8:7],k===3?0:-1),dblat:S(10,[10,9])},38+k);
+    if(k>1)log(k*7,'cusdemo1',{hack:S(150,[8,8,8]),lpress:S(230,[10,10,10,10],k===2?1:-1)},44+k);
+  }
+  log(7,'cusdemo1',{hack:S(160,[10,11,9],1),lpress:S(240,[12,11,10,13],3),dblat:S(10,[12,11,10]),plank:[{r:42,unit:'sec'},{r:41,unit:'sec'}]},47);
+  log(new Date().getDay()?1:0,'cusdemo2',{bench:S(135,[8,8,8]),mbench:S(120,[10,10])},41);
+  [1,6,8,9,12,16,20].forEach(function(n){d.walks.push({date:isoOf(at(n).getTime()),min:24+n,dist:1.2,steps:2600,kcal:140,bpm:104,ts:at(n).getTime()});});
+  d.days[DAYS[new Date().getDay()].k]=['cusdemo1'];d.extra=['cusdemo2'];
+  return d;
+}
+function demoStart(which){
+  SBDEMO=which;STARTPEND=false;sbStart(demoSeed());STARTPEND=false;
+  document.getElementById('sbxTxt').textContent='DEMO \u00b7 nothing here is saved';
+  splashTap();
+  (function go(){
+    if(!splashGone){setTimeout(go,100);return;}
+    setTimeout(function(){if(which==='finished')showHistory();else openLevel('cusdemo1');},350);
+  })();
 }
 function sbEnd(){
   if(!SANDBOX)return;
+  if(SBDEMO){location.replace(location.pathname);return;}
   SANDBOX=false;
   document.body.classList.remove('sbx');
   ['editOvl','exportOvl','askOvl','swapOvl','lvlOvl','exEditOvl','exNoteOvl','exAddOvl','settingsOvl','histOvl','progOvl','bwOvl'].forEach(function(id){
@@ -26802,6 +26837,7 @@ function sbEnd(){
   }
   setTimeout(function(){autoRun(weekHello);},900);
   initBack();
+  try{var dm=/[?&]demo=(level|finished)\b/.exec(location.search);if(dm)demoStart(dm[1]);}catch(e){}
   // Android 13 and up will not deliver a notification until the app has asked. That ask used to
   // happen here, a second into the very first launch, on top of the welcome: a permission box
   // before the app had said what it was for, which is the one moment somebody is most likely to

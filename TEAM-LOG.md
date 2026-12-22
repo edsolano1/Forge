@@ -15,6 +15,7 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 - He tried v5.427: "it looks awesome though!!" His You did pick saved: B, the bars. His note: "Line is your goal can go, we can just use a green line and text above it that just says goal and the number, that way the user know the green goal is the green line." Built and live.
 - Still waiting on him: a new name for Saved workouts.
+- v5.429 adds demo links, since the plain web link opens an empty app: https://edsolano1.github.io/Forge/?demo=level and ?demo=finished. Rule: never send him the bare link to test a screen.
 
 ### 22 Dec 2026, computer chat: v5.426, both cleanups are built and live (lead)
 
