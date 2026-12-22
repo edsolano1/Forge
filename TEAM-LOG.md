@@ -11,6 +11,11 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 22 Dec 2026, computer chat: sets from the watch, tested (lead)
+
+- The watch kept a record of 20 Dec: 8 of 10 LOG SET presses got no answer, all before phone 1.14 went on that night. With 1.14, a sleeping phone answered 7 of 7 taps from the watch. Nothing was started or logged. Details in the Android HANDOFF.md.
+- Still to see: a real LOG SET at his next workout.
+
 ### 22 Dec 2026, computer chat: v5.433, a line when reps jump (lead)
 
 - He asked to see it first ("show me what you mean?"), then "Add it". Level up shows one line when the new reps are more than 3 past his best set last time. Nothing for going lighter.
