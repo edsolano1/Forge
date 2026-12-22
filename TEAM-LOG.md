@@ -14,7 +14,7 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 ### 22 Dec 2026, computer chat: v5.424, weaker sets stop looking matched (lead)
 
 - Cause: violet was the base colour of every logged set, so `under` looked the same as `match`. Violet now needs `.ismatch`; a weaker set is cream with a tan anvil.
-- The split is still waiting: Forge was not open on his phone at 00:18 (watcher b4p26cjlk runs until about 01:20). Still open, one at a time: open Forge so the split goes on, Drive backup on, the finish words (A, B or C), the watch test, the leftover Test workout.
+- 00:28: the split is on his phone (Mon Pull A to Sat Chest C, Sun off), notes appended, old workouts in saved (8). Backup first: Arcanum-Backups/split-2026-12-21/phone-before.json (294 KB). Survives a reload; phone runs v5.424. Raise sets: chest 28 Dec, the rest 4 Jan. Still open, one at a time: Drive backup on, the finish words (A, B or C), the watch test, the leftover Test workout.
 
 ### 21 Dec 2026, computer chat: putting the split on his week (lead)
 
