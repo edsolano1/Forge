@@ -3719,17 +3719,21 @@ body.forge .exc .srow{grid-template-columns:18px 1fr 1fr 48px;padding:6px 4px;}
 .lv-two[hidden],#lvYd[hidden]{display:none;}
 .lvpick .ed-ctx{margin:12px 0;}.ed-ctx:empty{display:none;}
 /* Weight and reps are the same height, and the over ten percent line has its place kept, so nothing
-   moves when he switches or while a barrel rolls. */
+   moves when he switches, while a barrel rolls, or when the reps line comes up. */
 .lvpick.lv2{box-sizing:border-box;display:flex;flex-direction:column;}
 .lvpick.lv2 .ed-big{margin-top:auto;}.lvpick.lv2 .sheet-btns{margin-top:12px;}
 .lvpick .ed-warn{min-height:20px;margin:10px 0 0;}
-.lvpick.lv2 .ed-warn[hidden]{display:block!important;visibility:hidden;}
+.lvpick .ed-warn[hidden]{display:block!important;visibility:hidden;}
+.lvpick .ed-warn:not([hidden]){animation:lvwarn .25s ease-out;}
+@keyframes lvwarn{from{opacity:0;transform:translateY(6px);}}
+html.mo-off .lvpick .ed-warn{animation:none!important;}
+@media (prefers-reduced-motion:reduce){.lvpick .ed-warn{animation:none!important;}}
 .lvpick #edCancel,.lvpick .ed-set,.lvpick .ed-hint{display:none;}
 .lvpick .ed-type.sg.at{background:#1d7a48;color:#fff;}
 .lvpick .ed-big{width:120px;margin:20px auto 0;}
 .lvpick .ed-unit{margin:4px 0 14px;}
 .lvpick .ed-pm{justify-content:space-between;width:264px;max-width:100%;margin:-96px auto 44px;pointer-events:none;}
-.lvpick.lv2 .ed-pm{margin-bottom:auto;}
+.lvpick.lv2 .ed-pm{margin-bottom:auto;padding-bottom:20px;}
 .lvpick .ed-pm button{width:60px;height:60px;border-radius:50%;pointer-events:auto;}
 /* The calendar (v5.398): Week and Month over the board, the month, the day under it. */
 .calm,.cals{display:flex;border:1px solid #4a2c1c;border-radius:999px;overflow:hidden;}
@@ -3796,7 +3800,7 @@ body.calon #home>.sec-row,body.calon #pwSum,body.calon #weekHint,body.calon #wee
 .edp-row:focus-visible,.edp-list button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;}
 .ed-drumwrap[hidden]{display:none;}
 .edp-on .ed-hint{display:none;}
-@media (max-height:700px){.ed-drum{height:168px;}.lvpick .ed-drum{height:128px;}.edp-on .ed-drum{height:132px;}}
+@media (max-height:700px){.lvpick.lv2 .ed-big{font-size:48px;}.lvpick.lv2 .ed-pm{margin-top:-93px;padding-bottom:17px;}.ed-drum{height:168px;}.lvpick .ed-drum{height:128px;}.edp-on .ed-drum{height:132px;}}
 .edp-pick #edPlates,.edp-pick .ed-drumwrap,.edp-pick .ed-big,.edp-pick .ed-unit,.edp-pick .ed-pm,.edp-pick .ed-hint{display:none!important;}
 .ed-type{all:unset;box-sizing:border-box;cursor:pointer;color:var(--txt2);border:1px solid #4a2c1c;border-radius:999px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;}
 .ed-type:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
@@ -9136,7 +9140,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.432';
+var APPV='v5.433';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -10352,7 +10356,7 @@ function offLatFix(id,w,best){
 // rack or a machine with a known step only has its own weights. When even one step is over 10
 // percent (a 25 lb dumbbell to a 30), two more reps come first; at 15 reps the jump is suggested
 // after all, with the reps brought down to match.
-var LV_MAX=0.10,LV_REPS=15;
+var LV_MAX=0.10,LV_REPS=15,LV_RJUMP=3;
 function lvSize(id){
   var g=GRP[slotBase(id)]||'';
   if(/^(quad|glute|hamstring|calf|posterior)$/.test(g))return [10,5,2.5];
@@ -10827,7 +10831,7 @@ function lvShow(which){
   document.getElementById('edCtxChips').innerHTML=has?'<button type="button" class="ed-type sg" onclick="lvGo()">Suggested '+(W1?fmtW(L.b.w)+' '+wUnitName()+(L.b.r!==L.a.r?' \u00d7 '+L.b.r:''):L.b.r+(isSec?' seconds':' reps'))+'</button>':'';
   edPad();edShow();edpOpen();
   if(W1){try{edDrumOpen(null);}catch(e){edDrumClose();}}else edDrumClose();
-  lvSync();edWarn();
+  lvSync();
 }
 // Keeps the two numbers, the switch and the Suggested button agreeing with what is on screen.
 function lvIn(){
@@ -10842,6 +10846,7 @@ function lvSync(){
   if(b.length===2){b[0].textContent=fmtW(L.w)+' '+wUnitName();b[1].textContent=L.r;}
   var g=document.querySelector('#edCtxChips .sg');
   if(g)g.classList.toggle('at',L.which==='w'?Math.abs(L.w-L.b.w)<0.01&&L.r===L.b.r:L.r===L.b.r);
+  edWarn();
 }
 function lvDirty(){if(EDD)EDD.land();return !!LVP&&(Math.abs(LVP.w-LVP.w0)>0.01||LVP.r!==LVP.r0);}
 // Suggested: the barrels roll there, and reps count there. The number is his at once, so Done can
@@ -10858,7 +10863,16 @@ function lvGo(){
     if(at!==to)setTimeout(step,110);
   })();
 }
-// Over ten percent is his to choose, and it says so once, plainly.
+// The most reps he got last time on the sets whose number is shown, or 0 when there is nothing to
+// judge by: a hold, or a weight now lighter than every one of those sets.
+function lvBestR(L){
+  if(L.k==='sec')return 0;
+  var d=lvDid(L.p).filter(function(x){return L.k!=='w'||x.t.w===L.a.w;});
+  if(L.k==='w'&&d.every(function(x){return (L.inv?-1:1)*(L.w-(Number(x.s.w)||0))<-0.01;}))return 0;
+  return d.reduce(function(m,x){return Math.max(m,x.s.r);},0);
+}
+// Over ten percent is his to choose, and it says so once, plainly. So are reps more than LV_RJUMP
+// past his best set last time (v5.433). Going lighter or lower never says a thing.
 function edWarn(){
   var e=document.getElementById('edWarnT');if(!e)return;
   var L=edCtx&&edCtx.lv&&LVP&&LVP.k==='w'&&LVP.which==='w'&&!LVP.inv?LVP:null,t='';
@@ -10866,7 +10880,10 @@ function edWarn(){
     var pc=(L.w-L.ref)/L.ref;
     if(pc>LV_MAX+1e-9)t='That is '+Math.round(pc*100)+'% more. The guideline is 10%.';
   }
-  e.textContent=t;e.hidden=!t;
+  var R=edCtx&&edCtx.lv&&LVP&&LVP.which==='r'?LVP:null,best=R?lvBestR(R):0;
+  if(best>0&&R.r-best>LV_RJUMP)t='That is '+(R.r-best)+' more than your best set last time.';
+  if(e.textContent!==t)e.textContent=t;
+  e.hidden=!t;
 }
 function lvSave(){
   var L=LVP,p=L.p,to;
@@ -26863,7 +26880,7 @@ function demoStart(which){
   (function go(){
     if(!splashGone){setTimeout(go,100);return;}
     setTimeout(function(){if(which==='workout'){showHistory();histWeek(-1);setTimeout(function(){histOpen(DB.logs.map(function(L){return L.day;}).lastIndexOf('cusdemo1'));},900);}
-      else if(which==='finished'){showHistory();histWeek(-1);}else if(which==='vault')savedTap();else openLevel('cusdemo1');},350);
+      else if(which==='finished'){showHistory();histWeek(-1);}else if(which==='vault')savedTap();else{openLevel('cusdemo1');if(which==='reps')setTimeout(function(){lvPick(LVLPLAN.map(function(x){return x.sugK;}).indexOf('r'));document.getElementById('edBig').value=16;lvIn();},500);}},350);
   })();
 }
 function sbEnd(){
@@ -26916,7 +26933,7 @@ function sbEnd(){
   }
   setTimeout(function(){autoRun(weekHello);},900);
   initBack();
-  try{var dm=/[?&]demo=(level|finished|workout|vault)\b/.exec(location.search);if(dm)demoStart(dm[1]);}catch(e){}
+  try{var dm=/[?&]demo=(level|reps|finished|workout|vault)\b/.exec(location.search);if(dm)demoStart(dm[1]);}catch(e){}
   // Android 13 and up will not deliver a notification until the app has asked. That ask used to
   // happen here, a second into the very first launch, on top of the welcome: a permission box
   // before the app had said what it was for, which is the one moment somebody is most likely to

@@ -736,6 +736,7 @@ How to get there: the level up pill or row on the finish film; the flexing arm o
 - The picker: the lift's name, You did as one bar per set (gold is past the goal) with a green line and "Goal 10" above it, Weight and Reps side by side, a green Suggested button, then the barrels or minus and plus.
 - Suggested rolls the barrels to the number instead of jumping. Weight and reps are both saved, whichever is on screen.
 - Switching between Weight and Reps never moves the sheet. Over 10% more than he lifted, one red line says so.
+- Reps more than 3 past his best set last time: one line says how many more. Nothing for fewer reps, a lighter weight or a timed hold. The sheet does not move when it shows. Try it: ?demo=reps
 - The X closes it, and asks first if something was changed. After a pick from inside a workout an Undo is offered.
 - Once answered, the tag stays away until the lift is done again.
 - Empty state: title "Nothing to raise yet".

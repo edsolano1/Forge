@@ -11,6 +11,11 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 22 Dec 2026, computer chat: v5.433, a line when reps jump (lead)
+
+- He asked to see it first ("show me what you mean?"), then "Add it". Level up shows one line when the new reps are more than 3 past his best set last time. Nothing for going lighter.
+- "Last time" was added to the words from the mockup, because the app looks at the last workout, not his best ever.
+
 ### 22 Dec 2026, computer chat: v5.432, the Workout Vault (lead)
 
 - Saved workouts is renamed Workout Vault everywhere people can read it, and the watch list heading says VAULT (watch 1.49). He passed on The Armory because a new person would not know it holds saved workouts. Use the new name from here on.
