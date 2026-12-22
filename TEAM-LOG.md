@@ -11,6 +11,10 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 22 Dec 2026, computer chat: v5.432, the Workout Vault (lead)
+
+- Saved workouts is renamed Workout Vault everywhere people can read it, and the watch list heading says VAULT (watch 1.49). He passed on The Armory because a new person would not know it holds saved workouts. Use the new name from here on.
+
 ### 22 Dec 2026, computer chat: v5.431, an opened workout is bars (lead)
 
 - He picked C, bars: "Bars is the way. Some visual is help fahter than Hella numbers." Take that as a general rule: show it as a picture before a row of numbers.

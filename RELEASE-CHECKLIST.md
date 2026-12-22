@@ -33,9 +33,9 @@ How to get there: First launch with no program (after the launch screen), or Set
 - Each card shows its own drawn picture and presses visibly.
 
 ## Setup wizard, "Build one for me" (ez)
-How to get there: Welcome choice two, or Saved workouts then "Forge me a week" (builds into Saved instead of onto days).
+How to get there: Welcome choice two, or Workout Vault then "Forge me a week" (builds into the Vault instead of onto days).
 - A back arrow sits top left and a row of progress dots fills as you move through the questions.
-- Back arrow on the first question returns to the welcome, or, if opened from Saved workouts, simply closes to the board.
+- Back arrow on the first question returns to the welcome, or, if opened from Workout Vault, simply closes to the board.
 - Back arrow on later questions steps back one question, skipping any question that was skipped going forward.
 - Every question shows its title, an optional grey line, Pyro with a typed out speech bubble, then big picture cards with a bold name and a small description.
 - Tapping a card lights it and animates its picture for a moment (about a third of a second) before moving on. With Motion Off it moves on instantly.
@@ -51,9 +51,9 @@ How to get there: Welcome choice two, or Saved workouts then "Forge me a week" (
 - Tapping the last answer builds the week. The wizard closes, the board shows the new workouts on the right days, and a forging sound plays.
 - No separate forging animation or film was found in the wizard code. The only thing that follows is the sound and the "Your week is forged" popup after about a second (the popup is an overlay, covered by others). The owner should confirm whether a film was expected here.
 - Building twice (double tap, or tapping a different goal quickly) must not create duplicate workouts.
-- A one day week, Lose weight and Just get moving each also add a "Power Walk" workout into Saved workouts.
+- A one day week, Lose weight and Just get moving each also add a "Power Walk" workout into Workout Vault.
 - Choosing Two weeks creates a second board, and the board shows a "Flip to week 2" button.
-- Opened from Saved workouts, the built week goes into Saved workouts (blocked with a message if Saved is nearly full) and the days are untouched.
+- Opened from Workout Vault, the built week goes into Workout Vault (blocked with a message if the Vault is nearly full) and the days are untouched.
 - Floor only or limited equipment weeks come out shorter by design, with unavailable slots dropped.
 
 ## Home screen header (home)
@@ -76,7 +76,7 @@ How to get there: Home screen, Week selected.
 - Today's column is lit and its box glows.
 - A day whose workouts are all finished goes cool and dim.
 - Tapping a day's left column (letters and date) opens that day's sheet.
-- A completely empty board shows a line "Tap + on any day to fill it. Saved workouts, at the bottom, can forge you a whole week." and each empty day reads "Add a workout" with a plus.
+- A completely empty board shows a line "Tap + on any day to fill it. Workout Vault, at the bottom, can forge you a whole week." and each empty day reads "Add a workout" with a plus.
 - Once any workout exists, empty days show only a quiet plus and a small REST button.
 - Tapping the plus on a day asks "What goes on it?" with I'll build it or Forge it for me (day builder popup is an overlay).
 - Tapping REST turns that empty day into a rest day with a short vibration and tick. The rest day then shows as a slim rest row with the rest label.
@@ -91,11 +91,11 @@ How to get there: Home screen, Week selected.
 - Tapping a normal workout card opens the workout session screen.
 - Tapping a finished card asks "View workout" (reopens with sets ticked) or "Do workout again" (starts fresh).
 - Pressing and holding a workout card for about half a second (not on the grip) vibrates and opens that day's sheet.
-- Pressing and holding a card on the Saved shelf opens its own action menu (Edit, Duplicate, Send, Delete and so on).
-- Pressing and holding the three line grip for about 0.4 seconds picks the card up (vibrates). Dragging then moves it between days or into Saved (Saved only while that sheet is open). Releasing without moving does nothing.
-- While dragging, the target day lights up. A day that already has the maximum workouts, or a full Saved shelf, refuses the drop with a message, and the card goes back. A placeholder slot shows where it will land and slides.
+- Pressing and holding a card on the Vault opens its own action menu (Edit, Duplicate, Send, Delete and so on).
+- Pressing and holding the three line grip for about 0.4 seconds picks the card up (vibrates). Dragging then moves it between days or into the Vault (Saved only while that sheet is open). Releasing without moving does nothing.
+- While dragging, the target day lights up. A day that already has the maximum workouts, or a full Vault, refuses the drop with a message, and the card goes back. A placeholder slot shows where it will land and slides.
 - Dragging a card into a day above or below another sets its order within the day.
-- Dragging the "Last week" card moves it to another day for this week only. It cannot go to Saved.
+- Dragging the "Last week" card moves it to another day for this week only. It cannot go to the Vault.
 - A "Pump Day, OPEN" card appears at the top of the board while a Pump Day session is in progress, with a Resume pill and tap to continue.
 - A "Last week" card (pill "Last week") appears on a day when "do it today" was chosen on the new week question. Tapping it asks Start it or Let it go. Let it go shows an Undo toast. A finished copy shows Done.
 - A "This week only" card (pill) shows a workout added just for one date from the calendar. Tapping it opens it, or, on next week's board, shows a note that it is planned for next week.
@@ -132,11 +132,11 @@ How to get there: Home screen, tap Month.
 
 ## Footer plates (foot)
 How to get there: Bottom of the home screen.
-- Two plates sit side by side: "Saved workouts" (themed "Kept pieces") and "Workouts finished" (themed "Pieces finished"). The first opens the Saved workouts sheet and the second opens Workouts finished.
+- Two plates sit side by side: "Workout Vault" (themed "Kept pieces") and "Workouts finished" (themed "Pieces finished"). The first opens the Workout Vault sheet and the second opens Workouts finished.
 - Below them in faint text is the app name and version number.
 
 ## Workout session screen (session)
-How to get there: Tap a workout card on the board, Resume pill, a Saved workout, Start in the calendar, or View workout on a finished card.
+How to get there: Tap a workout card on the board, Resume pill, a workout in the Vault, Start in the calendar, or View workout on a finished card.
 - The screen slides in. The header has a Back arrow, the workout name, a status line under it, a progress ring, a quick timer button (stopwatch icon) and a gear (Settings).
 - The Back arrow leaves the session and returns to the board. Sets already logged stay saved. A workout opened and never touched leaves nothing behind. The rest timer keeps running on the board.
 - Phone back does the same.
@@ -232,7 +232,7 @@ How to get there: Welcome start question, every wizard question, hint bar and fl
 How to get there: Appear over the screen.
 - Undo toast: a small bar with a message and an Undo button that lasts about five seconds with a shrinking line. Used after calendar changes, letting go a last week workout and similar. A new one replaces the old one. Tapping Undo reverts.
 - Sandbox banner: when the sandbox is open a bar at the top says "SANDBOX · nothing here is saved" with a Leave button. Leave throws away the sandbox and restores the real week and library, and closes any open welcome or wizard.
-- Most notes ("That day is full", "Saved workouts is full at N", "This workout has a session open with sets in it. Finish it first.") use a small popup with an OK button (overlay, covered by others).
+- Most notes ("That day is full", "Your Workout Vault is full at N", "This workout has a session open with sets in it. Finish it first.") use a small popup with an OK button (overlay, covered by others).
 - No in app "update available" prompt was found in the page code. The Health Connect note in Settings says the Health Connect app needs an update. Updates come from the install source.
 
 ## Phone back button, overall
@@ -268,7 +268,7 @@ How to get there: Tap the day header (day name and date number) on a week board 
 - "Edit" closes the sheet and opens the workout in the builder.
 - "Duplicate" closes the sheet and makes a copy of the workout.
 - "Send" closes the sheet and shares that one workout.
-- "Off the week" (built in workout) or "Move to Saved" (your own workout) takes it off this day and confirms with a "Moved to Saved workouts." note, without opening Saved workouts. The note shows only if it really landed in Saved.
+- "Off the week" (built in workout) or "Move to Workout Vault" (your own workout) takes it off this day and confirms with a "Moved to your Workout Vault." note, without opening Workout Vault. The note shows only if it really landed in Saved.
 - "Delete" appears only on workouts you made yourself and asks before deleting, with Cancel returning to this sheet.
 - Any bonus workouts done that day are listed as cards tagged "Bonus"; tapping one opens its session.
 - Holding a bonus card on the board opens a different small menu (Open the session, Save this workout), not this sheet.
@@ -404,7 +404,7 @@ How to get there: Tap the stopwatch icon button in the top bar of the home scree
 - No way to type a time is offered.
 
 ## Pump Day (pumpOvl)
-How to get there: Tap the Pump Day card in Saved workouts or on the home screen, or the Pump Day side tab, once at least one kind is unlocked and no Pump Day is in progress.
+How to get there: Tap the Pump Day card in Workout Vault or on the home screen, or the Pump Day side tab, once at least one kind is unlocked and no Pump Day is in progress.
 - If nothing is unlocked yet, no sheet opens and a note says when Upper, Lower and Full body open.
 - If a Pump Day is already in progress, tapping goes straight to it with no sheet.
 - The title is "Pump Day" with a line saying it is high reps, light weight, short rests, and that its numbers stay separate.
@@ -414,7 +414,7 @@ How to get there: Tap the Pump Day card in Saved workouts or on the home screen,
 - The sheet opens on the last used kind, or the first unlocked one.
 - "What do you have today?" offers three choices: Gym, Dumbbells and Nothing. The picked one is highlighted and remembered.
 - Tapping a kind or equipment choice plays a tick.
-- "Delete Pump Day" asks "Delete Pump Day?"; confirming removes it from Saved workouts, closes the sheet and offers an Undo. Settings has a way to put it back.
+- "Delete Pump Day" asks "Delete Pump Day?"; confirming removes it from Workout Vault, closes the sheet and offers an Undo. Settings has a way to put it back.
 - "Not now" closes the sheet.
 - "Start" saves the kind and equipment choice, closes the sheet and starts a Pump Day workout.
 - A close cross or swipe down closes it.
@@ -464,9 +464,9 @@ How to get there: Appears by itself about one second after you log the final rem
 - No rest timer starts after the last set.
 # Stage 3-builder
 
-## Saved workouts shelf (savedOvl)
-How to get there: the "Saved workouts" plate at the bottom of the home screen; also opens after you drag a card onto it, after a bonus workout is saved, and after the Pump Day reward ("Show me").
-- Title reads "Saved workouts" (or the app's themed word) with a plus button and a close X at the top right.
+## Workout Vault shelf (savedOvl)
+How to get there: the "Workout Vault" plate at the bottom of the home screen; also opens after you drag a card onto it, after a bonus workout is saved, and after the Pump Day reward ("Show me").
+- Title reads "Workout Vault" (or the app's themed word) with a plus button and a close X at the top right.
 - The plus button opens the "Add a workout" chooser (dfOvl).
 - The X closes the shelf.
 - A small hint, "Not part of the week. Open one whenever you want it.", shows only when at least one workout is saved.
@@ -484,17 +484,17 @@ How to get there: the "Saved workouts" plate at the bottom of the home screen; a
 - Tip at the bottom: "Hold the lines on one, then drag it to a day."
 - A "Scrap heap (n)" button appears only when something has been deleted, and opens the Scrap heap.
 - Shelf cards should show done and resume states correctly and the shelf should refresh after anything moves in or out.
-- Going over the 10 workout limit shows "Saved workouts is full at 10. Delete one first." wherever it can happen (taking a workout off a day, duplicating, calendar removal).
+- Going over the 10 workout limit shows "Your Workout Vault is full at 10. Delete one first." wherever it can happen (taking a workout off a day, duplicating, calendar removal).
 - Starting a workout or opening the builder from here closes the shelf first.
 
 ## Add a workout chooser (dfOvl)
-How to get there: the plus in Saved workouts; the plus on an empty or non full day; "Add another workout" in a day's menu; "Forge it for me" and "I'll build it" on an empty day sheet.
-- Heading is "Add a workout" with "Where does it come from?" (from Saved) or the weekday name with "What goes on it?" (from a day), plus a close X.
-- Card "I'll build it" opens the new workout builder (to Saved, or onto that day).
-- Card "Forge me a week" (Saved version only) closes this and opens the week forge wizard.
-- Card "Forge me a workout" (Saved version only) asks "Which day?" with seven day buttons.
+How to get there: the plus in Workout Vault; the plus on an empty or non full day; "Add another workout" in a day's menu; "Forge it for me" and "I'll build it" on an empty day sheet.
+- Heading is "Add a workout" with "Where does it come from?" (from the Vault) or the weekday name with "What goes on it?" (from a day), plus a close X.
+- Card "I'll build it" opens the new workout builder (to the Vault, or onto that day).
+- Card "Forge me a week" (Vault version only) closes this and opens the week forge wizard.
+- Card "Forge me a workout" (Vault version only) asks "Which day?" with seven day buttons.
 - In the day picker, full days show "full" and are greyed and dead; a free day closes the shelf and goes to the forge steps.
-- Card "Bring one in" (Saved version only) opens Bring a workout in.
+- Card "Bring one in" (Vault version only) opens Bring a workout in.
 - Day version has two cards: "I'll build it" and "Forge it for me".
 - "Forge it for me" asks "What do you have?" with Gym, Dumbbells, Nothing. The remembered choice is highlighted.
 - Choosing Nothing skips the kind question and forges a full body day.
@@ -506,12 +506,12 @@ How to get there: the plus in Saved workouts; the plus on an empty or non full d
 - The close X should close the sheet at every step.
 
 ## Scrap heap (scrapOvl)
-How to get there: the "Scrap heap (n)" button inside Saved workouts (only visible when something was deleted).
-- Heading "Scrap heap" with a close X and the hint "Workouts you deleted. Put one back and it lands in Saved workouts." (hold)
+How to get there: the "Scrap heap (n)" button inside Workout Vault (only visible when something was deleted).
+- Heading "Scrap heap" with a close X and the hint "Workouts you deleted. Put one back and it lands in Workout Vault." (hold)
 - Empty state: "Nothing in it. A workout you delete waits here."
 - Each entry shows the workout name, "Deleted today / yesterday / n days ago / date", and how many exercises it had.
-- "Put it back" returns the workout to Saved workouts (never straight onto a day), closes the heap and shows "[name] is back in Saved workouts. Hold the lines on it, then drag it to a day."
-- "Put it back" when Saved is full shows "No room for it" and changes nothing.
+- "Put it back" returns the workout to Workout Vault (never straight onto a day), closes the heap and shows "[name] is back in Workout Vault. Hold the lines on it, then drag it to a day."
+- "Put it back" when the Vault is full shows "No room for it" and changes nothing.
 - A restored workout should keep its exercises and not clash with an existing one.
 - "Delete for good" asks "Gone for good", then removes it and offers a 5 second UNDO bar that puts it back in the same spot.
 - The heap keeps 20 at most, dropping the oldest.
@@ -519,20 +519,20 @@ How to get there: the "Scrap heap (n)" button inside Saved workouts (only visibl
 
 ## Workout menu (mkActOvl)
 How to get there: hold a week card, hold a saved card, hold a bonus card, the "Change" button or tapping a planned workout in the month calendar, or "Do workout again" from a locked card. Title is the workout name, and the same sheet has a close X.
-- Holding a week card opens the day sheet, not this menu. Its rows per workout read "Do again", "Level up", "Lower targets", "Edit", "Duplicate", "Send", "Move to Saved", "Delete", and "Add another workout" sits once at the foot of the day (only when it has room).
+- Holding a week card opens the day sheet, not this menu. Its rows per workout read "Do again", "Level up", "Lower targets", "Edit", "Duplicate", "Send", "Move to Workout Vault", "Delete", and "Add another workout" sits once at the foot of the day (only when it has room).
 - Built in workouts have no Delete and no Move to Saved (the removal wording differs).
 - On the day sheet the "Level up" row shows whenever a raise is ready and reopens the level up sheet. On the saved card menu, "Show the level up" should appear after a raise was declined (check).
 - "Lower targets" appears only if targets are out of reach, and opens the ease sheet.
 - "Edit" opens the builder on that workout.
-- "Duplicate" makes "[name] copy" in Saved workouts (not on a day); it is refused if Saved is full.
+- "Duplicate" makes "[name] copy" in Workout Vault (not on a day); it is refused if the Vault is full.
 - "Add another workout" opens the Add a workout chooser for that day.
-- "Move to Saved workouts" takes it off that day only and lands it on the shelf; refused with a message if a session is open on it.
+- "Move to Workout Vault" takes it off that day only and lands it on the shelf; refused with a message if a session is open on it.
 - Saved card hold menu: "Do workout again" (only if locked this week, asks to confirm), "Show the level up", "Lower targets", "Edit", "Duplicate", "Send" (share the workout), "Delete".
 - "Delete" from either menu asks "Delete [name]? It goes to the scrap heap, and sessions you already logged stay in your history." with Delete and Cancel.
 - After delete a 5 second UNDO bar restores the workout, its day and its place.
 - Delete is refused with a message if a session is open on it.
 - Bonus card hold menu: subtitle "A bonus, not on this week's plan."; "Open the session" and "Save this workout" (only if not already kept).
-- "Save this workout" sends it to Saved workouts and opens the shelf.
+- "Save this workout" sends it to Workout Vault and opens the shelf.
 - Calendar version: subtitle shows the date; "Move to another day", "Set its days" (not for a one off day), "Take it off".
 - Calendar "Move to another day" puts the calendar into move mode (see calendar section).
 - Calendar "Take it off" asks "Take [name] off [date]?" with "Just this one", "Every [weekday]" and Cancel.
@@ -540,9 +540,9 @@ How to get there: hold a week card, hold a saved card, hold a bonus card, the "C
 - Buttons are dead for a moment after a long press and then work.
 
 ## Workout builder screen (full screen, no overlay id; id "make")
-How to get there: "I'll build it" from a chooser or an empty day, the plus in Saved workouts, "Edit" in a hold menu, the calendar "Make a new one", or editing a session's exercises.
+How to get there: "I'll build it" from a chooser or an empty day, the plus in Workout Vault, "Edit" in a hold menu, the calendar "Make a new one", or editing a session's exercises.
 - The header has a back arrow, a title following the workout's name (starts "New workout"), a subtitle ("Give it a name" while creating, then "n sets"), and a "Workout settings" button once the workout exists.
-- Stage 1 (creating): a "Name" field, a "Where it lives" note ("It goes on [day]." or "It goes to Saved workouts."), and "Create this workout".
+- Stage 1 (creating): a "Name" field, a "Where it lives" note ("It goes on [day]." or "It goes to Workout Vault."), and "Create this workout".
 - If the builder was opened from the bare entry with no day chosen, "Where it lives" shows eight tiles: seven weekdays and SAVED.
 - Weekday tiles show "Free", "n on it" or "Full"; a full day says "That day is full. Move something off it first." and cannot be selected.
 - Tapping weekday tiles toggles several days; tapping SAVED clears them all.
@@ -626,8 +626,8 @@ How to get there: the "Superset" button on an exercise in the builder.
 - "Cancel" closes with nothing changed.
 
 ## Bring a workout in (bringOvl)
-How to get there: "Bring one in" on the Add a workout chooser (which is on the plus in Saved workouts).
-- Title "Bring a workout in" with "It lands in Saved workouts, ready to put on a day. Your week, your logs and your records are untouched."
+How to get there: "Bring one in" on the Add a workout chooser (which is on the plus in Workout Vault).
+- Title "Bring a workout in" with "It lands in Workout Vault, ready to put on a day. Your week, your logs and your records are untouched."
 - A "Just tap the file" explainer shows only when the app can be handed files by the phone, otherwise it should not show.
 - "Find the file myself" opens the phone file picker for a workout file (json).
 - "Paste a code" switches to a paste view with a large text box "Hold here and paste", plus "Bring it in" and "Cancel" (Cancel goes back to the list).
@@ -689,7 +689,7 @@ How to get there: "Move to another day" in the calendar workout menu.
 - For a repeating workout it asks "Move [name] to [date]?" with "Just this one", "Every [weekday]" and Cancel.
 - Tapping the original day cancels the move.
 - "Take it off" confirms and shows an UNDO style note such as "[name] taken off [date]."
-- Taking it off every weekday sends it to Saved, or refuses if Saved is full.
+- Taking it off every weekday sends it to Saved, or refuses if the Vault is full.
 # Stage 4-finish
 
 ## Workout finished film (exportOvl)
@@ -803,7 +803,7 @@ PREFERENCES part:
 - Icons: Color or Classic. Changing it reloads the app.
 - Level ups left for later: "Remind me" or "Don't remind". Don't remind stops the level up questions on app open and before sessions.
 - Week: "One week" or "Two weeks", with a line explaining two weeks take turns by the calendar. Choosing the other asks a question (see Questions) and closes Settings on yes.
-- Pump Day section appears only if Pump Day was deleted: "Put it back in saved workouts" button.
+- Pump Day section appears only if Pump Day was deleted: "Put it back in Workout Vault" button.
 WALKS part (Android only, hidden until Health Connect plugin exists; hides itself once connected):
 - "Connect to Health Connect" button (or "Health Connect not available" with a note about update needed or not installed). Note explains walks from Samsung Health or a watch flow in and nothing leaves the phone. Tapping asks Android for permission, then syncs.
 YOUR DATA part (summary "Backups, history, and starting over"; shows "A backup could not be made. Open this to see." if the last write failed):
@@ -870,16 +870,16 @@ Backups, files and restore
 Sharing and importing workouts
 - "Share this workout": Save to phone / Send / Cancel.
 - "Share your week": Save to phone / Send / Cancel. "Send your week": As a file / As text / Cancel. "Nothing to share" notices (also from history Share).
-- "Add N workouts?": lists names, goes to Saved workouts. Add them / Cancel. Then "Added" notice.
+- "Add N workouts?": lists names, goes to Workout Vault. Add them / Cancel. Then "Added" notice.
 - "Nothing to add" (empty week file), "Nothing pasted", "Could not read it" (pasted code), "Could not read it" (week file) notices.
 Workouts, plan and builder
 - "Two week program": This board becomes Week 1. Switch to two weeks / Cancel.
-- "One week program": other week's workouts move to Saved workouts. Switch to one week / Cancel.
+- "One week program": other week's workouts move to Workout Vault. Switch to one week / Cancel.
 - "It has its own copy now": one time note when a workout is put on a second day. OK.
 - "Take [name] off [day]?": Just this one / Every [weekday] / Cancel. "Move [name] to [day]?": Just this one / Every [weekday] / Cancel (calendar view).
 - "Delete this workout": the message reads "Delete [name]? It goes to the scrap heap, and sessions you already logged stay in your history." Delete (red outline) / Cancel (two places).
 - "Gone for good": the message reads "Delete [name] for good? You get 5 seconds to undo it, then it is gone." Delete / Cancel.
-- "Back from the heap" notice; "No room for it" notice (Saved workouts full).
+- "Back from the heap" notice; "No room for it" notice (Workout Vault full).
 - "Leave without creating?": new workout has a name but is not created. Leave / Cancel.
 - "Remove [exercise]?": its sets go with it. Remove / Keep.
 - "Remove [exercise]?" (in session): comes off this workout. Remove permanently / Just today / Cancel.
@@ -888,7 +888,7 @@ Workouts, plan and builder
 - "Delete Pump Day?": Delete / Cancel (Settings can put it back).
 - "You earned a Pump Day": banner "Unlocked". Show me / Later; the three Pump kinds melt under it.
 - "Your week is forged": after the first run builder. Show me the week only.
-- "Hold on" notes (generic, OK only) for things like Saved workouts full, a day full, Hints back, Targets rounded, Copied, Saved, Backup on, Backup not saved, Not disconnected.
+- "Hold on" notes (generic, OK only) for things like Workout Vault full, a day full, Hints back, Targets rounded, Copied, Saved, Backup on, Backup not saved, Not disconnected.
 History and walks
 - "No history yet": "Finish a session and it will show up here." OK.
 - "Delete [workout]?" in history detail: erases N sets from [date], 5 seconds to undo. Delete (red) / Cancel.

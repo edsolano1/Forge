@@ -4196,7 +4196,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 <div class="ovl" id="bringOvl">
   <div class="sheet" style="max-width:440px">
     <h3>Bring a workout in</h3>
-    <p>It lands in Saved workouts, ready to put on a day. Your week, your logs and your records are untouched.</p>
+    <p>It lands in your Workout Vault, ready to put on a day. Your week, your logs and your records are untouched.</p>
     <div id="bringList">
       <!-- Shown only when the app can really be handed a file by the phone: the wrapper sets the
            flag. Promising a tap that does nothing is worse than not offering it. -->
@@ -4346,7 +4346,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 <div class="ovl" id="savedOvl">
   <div class="sheet" style="max-width:520px">
     <div class="sv-head" id="extraLabel">
-      <h3 id="extraLabelTxt">Saved workouts</h3>
+      <h3 id="extraLabelTxt">Workout Vault</h3>
       <span class="sv-acts">
         <button class="sv-btn" onclick="svAdd()" title="Add a workout" aria-label="Add a workout"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></button>
         <button class="sv-btn sv-x" onclick="closeOvl('savedOvl')" title="Close" aria-label="Close"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
@@ -4625,7 +4625,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div class="footnote" style="margin:6px 2px 0">Two weeks take turns by the calendar, and you flip to the other one with the button at the top of the week.</div>
     <div id="pumpBackSec" hidden>
     <div class="sfx-lbl" style="margin-top:14px"><span>Pump Day</span></div>
-    <div class="presets" style="grid-template-columns:1fr"><button class="preset sm" onclick="pumpBack()">Put it back in saved workouts</button></div>
+    <div class="presets" style="grid-template-columns:1fr"><button class="preset sm" onclick="pumpBack()">Put it back in your Workout Vault</button></div>
     </div>
     </div>
     <!-- Walks flow in from Health Connect, the phone's own health vault - Samsung Health and
@@ -4735,7 +4735,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
       <span class="dst">Scrap heap</span>
       <button class="dsb dsx" onclick="closeOvl('scrapOvl')" title="Close"><svg viewBox="0 0 20 20"><path d="M6 6l8 8M14 6l-8 8"/></svg></button>
     </div>
-    <div class="mk-hint" style="margin:0 0 12px">Workouts you deleted. Put one back and it lands in Saved workouts.</div>
+    <div class="mk-hint" style="margin:0 0 12px">Workouts you deleted. Put one back and it lands in your Workout Vault.</div>
     <div id="scrapBody"></div>
   </div>
 </div>
@@ -9136,7 +9136,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.431';
+var APPV='v5.432';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -11452,7 +11452,7 @@ function twoToggle(){
   var liveIds=[];DAYS.forEach(function(d){(liveRaw()[d.k]||[]).forEach(function(id){liveIds.push(id);});});
   var moving=otherIds.filter(function(id){return liveIds.indexOf(id)<0&&W[id];});
   ask('You are switching to a one week program. This week\'s board stays as your week.'+
-      (moving.length?' The '+(moving.length===1?'workout':moving.length+' workouts')+' on the other week ('+moving.map(function(id){return W[id].name.replace('Optional: ','');}).join(', ')+') '+(moving.length===1?'moves':'move')+' to Saved workouts.':''),
+      (moving.length?' The '+(moving.length===1?'workout':moving.length+' workouts')+' on the other week ('+moving.map(function(id){return W[id].name.replace('Optional: ','');}).join(', ')+') '+(moving.length===1?'moves':'move')+' to your Workout Vault.':''),
     function(){
       if(twoOff())twoSwapBoards();          // show the live board
       DB.extra=DB.extra||[];
@@ -11830,7 +11830,7 @@ function calOff(id,one){
   ask('',function(){calChange(nm+' taken off '+calWhen(ts)+'.',function(){calPut(iso,'off',id);});},
     'Take '+nm+' off '+calWhen(ts)+'?','Just this one',null,
     {label:'Every '+DAYS[new Date(ts).getDay()].n,fn:function(){
-      if((DB.extra||[]).length>=BANK_MAX&&calSpots(id)===calSpots(id,dk)){mkNote('Saved workouts is full at '+BANK_MAX+'. Delete one first.');return;}
+      if((DB.extra||[]).length>=BANK_MAX&&calSpots(id)===calSpots(id,dk)){mkNote('Your Workout Vault is full at '+BANK_MAX+'. Delete one first.');return;}
       calChange(nm+' taken off every '+DAYS[new Date(ts).getDay()].n+'.',function(){
         calBoards().forEach(function(b){b[dk]=(b[dk]||[]).filter(function(x){return x!==id;});});
         calForget(id);
@@ -11890,7 +11890,7 @@ function calAddOpen(){
   var row=function(id,sub){if(seen[id]||id==='rest'||!calOK(id)||wkVar(id)==='rest')return;seen[id]=1;
     h+='<button class="xm-row" onclick="closeOvl(\'calPickOvl\');calRep(\''+id+'\')"><span>'+esc(calNm(id))+'</span><small>'+sub+'</small></button>';};
   DAYS.forEach(function(d){calBoards().forEach(function(b){(b[d.k]||[]).forEach(function(id){row(id,d.n);});});});
-  extraIds().forEach(function(id){row(id,'Saved');});
+  extraIds().forEach(function(id){row(id,'Vault');});
   document.getElementById('calPickBody').innerHTML=(h?dsRows(h):'')+'<button class="cala" onclick="closeOvl(\'calPickOvl\');calNew()"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg>Make a new one</button>';
   document.getElementById('calPickSub').textContent=calWhen(ts);
   document.getElementById('calPickOvl').classList.add('on');
@@ -13721,7 +13721,7 @@ function renderHome(){
   // It used to say "Forge me a week further down" and there has been nothing further down
   // since v5.260 turned the fold into a sheet. A whole week is forged from Saved workouts;
   // the + on a day only ever fills that one day.
-  var hint=bare?'<div class="footnote" style="margin:0 2px 12px">Tap + on any day to fill it. Saved workouts, at the bottom, can forge you a whole week.</div>':'';
+  var hint=bare?'<div class="footnote" style="margin:0 2px 12px">Tap + on any day to fill it. Your Workout Vault, at the bottom, can forge you a whole week.</div>':'';
   // A rough week gets one calm line, not a board full of Waiting pills (v5.111).
   var wc=waitingCount();
   if(!bare&&wc>=3)hint+='<div class="footnote" style="margin:0 2px 12px">'+(wc===3?'Three':wc===4?'Four':wc===5?'Five':wc===6?'Six':wc)+' workouts from earlier this week are still open. Any of them, any day.</div>';
@@ -13821,7 +13821,7 @@ function renderHome(){
         // a rack of kept pieces, the shelf the fold opens
         ?'<svg viewBox="0 0 20 20"><path d="M2.6 4.5h14.8v4h-14.8zM2.6 11.5h14.8v4h-14.8zM6 4.5v4M13 11.5v4"/></svg>'
         :'<svg viewBox="0 0 20 20"><path d="M3.5 4.5h13v4h-13zM3.5 11.5h13v4h-13z"/></svg>')+
-        (fgw?'Kept<br>pieces':'Saved<br>workouts')+'</div>'+
+        (fgw?'Kept<br>pieces':'Workout<br>Vault')+'</div>'+
       '<div class="fbtn" onclick="showHistory()">'+(fg
         // I1, the ledger with one line struck: a record of what you did is a page, not a stack
         ?'<svg viewBox="0 0 20 20"><path d="M3.4 6.6h13.2M3.4 10h13.2M3.4 13.4h6" stroke-width="1.1" opacity=".5"/><path d="M2.6 2.6h14.8v14.8h-14.8z"/><path d="M8.4 13.4l2.3 2.3 4.8-6" stroke-width="2"/></svg>'
@@ -15601,7 +15601,7 @@ function MKTXT(){
   // on it the same word, which is why "add a new day" read as nonsense next to a week that
   // already had all its days.
   if(GENERIC)return {t:'New workout',save:'Save this workout',hint:'Hold a workout to edit it',
-    act:'Edit this workout',mk:'New workout',xl:'Saved workouts',xa:'Take it off the week',xc:'SAVED'};
+    act:'Edit this workout',mk:'New workout',xl:'Workout Vault',xa:'Take it off the week',xc:'VAULT'};
   if(LT())return {t:'Stake a workout',save:'Stake this workout',hint:'Hold a workout to stake your own',act:'Stake this workout again',mk:'Stake a new workout',xl:'Cached days',xa:'Cache it off the plan',xc:'CACHED'};
   if(MW())return {t:'Draw a workout',save:'Draw this workout',hint:'Hold a workout to draw it anew',act:'Draw this workout again',mk:'Draw a new workout',xl:'Kept days',xa:'Keep it off the plan',xc:'KEPT'};
   if(FG())return {t:'Forge a workout',save:'Forge this workout',hint:'Hold a workout to work it',act:'Work this workout again',mk:'Forge a new workout',xl:'On the rack',xa:'Rack it off the plan',xc:'RACKED'};
@@ -16616,7 +16616,7 @@ function planOnBoard(id){
 function planDrop(id){
   planDropSilent(id);
   DB.extra=DB.extra||[];
-  if(DB.extra.length>=BANK_MAX){mkNote('Saved workouts is full at '+BANK_MAX+'. Delete one first.');return false;}
+  if(DB.extra.length>=BANK_MAX){mkNote('Your Workout Vault is full at '+BANK_MAX+'. Delete one first.');return false;}
   DB.extra.push(id);
   return true;
 }
@@ -16652,7 +16652,7 @@ function mkFlush(){
 function mkDuplicate(id){
   var src=DB.custom[id]||W[id];
   if(!src){mkNote('There is nothing here to copy yet.');return;}
-  if((DB.extra||[]).length>=BANK_MAX){mkNote('Saved workouts is full at '+BANK_MAX+'. Delete one first.');return;}
+  if((DB.extra||[]).length>=BANK_MAX){mkNote('Your Workout Vault is full at '+BANK_MAX+'. Delete one first.');return;}
   var copy;
   try{copy=JSON.parse(JSON.stringify(src));}catch(e){mkNote('That workout could not be copied.');return;}
   copy.name=(copy.name||'Workout').replace(/^Optional: /,'')+' copy';
@@ -16666,7 +16666,7 @@ function mkDuplicate(id){
   if(DB.extra.indexOf(nid)<0)DB.extra.push(nid);
   saveDB();renderHome();
   openMake(null,nid);
-  mkNote('Copied. It waits in Saved workouts until you put it on a day.','Copy made');
+  mkNote('Copied. It waits in your Workout Vault until you put it on a day.','Copy made');
 }
 // A hold used to jump straight into the editor, which buried Delete two screens deep
 // behind WORKOUT SETTINGS - deleting a workout was "tricky" in exactly those words. The
@@ -16711,7 +16711,7 @@ function dsActions(id,dk){
   h+=dsRow('edit','Edit','closeOvl(\'dayOvl\');openMake(\''+id+'\',\''+(mine?id:'')+'\')');
   h+=dsRow('copy','Duplicate','closeOvl(\'dayOvl\');mkDuplicate(\''+id+'\')');
   h+=dsRow('send','Send','closeOvl(\'dayOvl\');shareOne(\''+id+'\')');
-  h+=dsRow('shelf',mine?'Move to Saved':'Off the week','closeOvl(\'dayOvl\');savedOpen();planDropDay(\''+id+'\',\''+dk+'\');dsMoved(\''+id+'\')');
+  h+=dsRow('shelf',mine?'Move to Workout Vault':'Off the week','closeOvl(\'dayOvl\');savedOpen();planDropDay(\''+id+'\',\''+dk+'\');dsMoved(\''+id+'\')');
   if(mine)h+=dsRow('bin','Delete','dsDelete(\''+id+'\')');
   return dsRows(h);
 }
@@ -16719,7 +16719,7 @@ function dsActions(id,dk){
 function dsDelete(id){mkDelete(id);}
 // Says so only when it really landed in Saved workouts: not when it was refused, and not when
 // it still sits on another day.
-function dsMoved(id){if(!onPlan(id)&&(DB.extra||[]).indexOf(id)>=0)mkNote('Moved to Saved workouts.','Moved');}
+function dsMoved(id){if(!onPlan(id)&&(DB.extra||[]).indexOf(id)>=0)mkNote('Moved to your Workout Vault.','Moved');}
 // A card inside the sheet reads like the card on the board and does the same thing: it opens the
 // workout. Nothing here is a second way to start a session, it IS the session.
 function dsCard(id,dk){
@@ -16769,8 +16769,8 @@ function mkActions(id,dk){
   // on (the rest day just comes off, Pump Day lives on its own button), so for them the
   // honest label is still the removal. DELETE stays the only destroyer.
   var off=held
-    ?dsRow('shelf',mine?'Move to Saved workouts':'Take it off '+held.n,'savedOpen();planDropDay(\''+id+'\',\''+held.k+'\')')
-    :(onDays.length?dsRow('shelf',mine?'Move to Saved workouts':'Take it off the week','savedOpen();mkRestore(\''+id+'\')'):'');
+    ?dsRow('shelf',mine?'Move to Workout Vault':'Take it off '+held.n,'savedOpen();planDropDay(\''+id+'\',\''+held.k+'\')')
+    :(onDays.length?dsRow('shelf',mine?'Move to Workout Vault':'Take it off the week','savedOpen();mkRestore(\''+id+'\')'):'');
   // Locked this week: the first thing offered is to open just this one again (v5.112).
   var locked=loggedCount(id)===0&&lwOn(loggedThisWeek(),id,dk);
   // A raise that was turned down leaves nothing on the card. The menu is where it can be asked
@@ -16797,7 +16797,7 @@ function planDropDay(id,dk){
   // Saved workouts has a limit and this way in used to walk past it (v5.327).
   if(!onPlan(id)&&(DB.extra||[]).indexOf(id)<0&&(DB.extra||[]).length>=BANK_MAX){
     if(i>=0)arr.splice(i,0,id);
-    closeOvl('savedOvl');mkNote('Saved workouts is full at '+BANK_MAX+'. Delete one first.');return;
+    closeOvl('savedOvl');mkNote('Your Workout Vault is full at '+BANK_MAX+'. Delete one first.');return;
   }
   if(!onPlan(id))shelve(id);
   saveDB();mergeCustom();
@@ -16888,7 +16888,7 @@ function scrapBack(i){
   var e=(DB.scrap||[])[i];if(!e)return;
   DB.custom=DB.custom||{};DB.extra=DB.extra||[];
   if(DB.extra.length>=BANK_MAX){
-    ask('Saved workouts is full at '+BANK_MAX+'. Delete one of those first, then come back.',null,'No room for it',"OK",false);
+    ask('Your Workout Vault is full at '+BANK_MAX+'. Delete one of those first, then come back.',null,'No room for it',"OK",false);
     return;
   }
   var id=e.id;
@@ -16905,7 +16905,7 @@ function scrapBack(i){
   savedOpen();renderHome();scrapApply();
   try{sfxLog();}catch(err){}
   var nm=String((e.w&&e.w.name)||'It').replace('Optional: ','');
-  ask(nm+' is back in Saved workouts. Hold the lines on it, then drag it to a day.',null,'Back from the heap',"OK",false);
+  ask(nm+' is back in your Workout Vault. Hold the lines on it, then drag it to a day.',null,'Back from the heap',"OK",false);
 }
 function scrapBurn(i){
   var e=(DB.scrap||[])[i];if(!e)return;
@@ -17217,7 +17217,7 @@ function mkRender(){
        '<div style="font-size:12px;color:var(--txt3);line-height:1.55;margin:-4px 0 4px">'+
        (MK.fixDay
          ?'It goes on '+daysName(MK.fixDay)+'. Move it any time by dragging, or here in Workout Settings.'
-         :'It goes to Saved workouts. Place it on a day whenever you want it.')+'</div>';
+         :'It goes to your Workout Vault. Place it on a day whenever you want it.')+'</div>';
   }else{
   h+='<div class="mk-lbl">Where it lives</div><div class="mk-slots" style="--mkc:'+MK.color+'">';
   DAYS.forEach(function(d){
@@ -17227,7 +17227,7 @@ function mkRender(){
        'onclick="'+(full?'mkNote(\'That day is full. Move something off it first.\')':'mkSlotTog(\''+d.k+'\')')+'">'+
        '<b>'+d.n.slice(0,3).toUpperCase()+'</b><small>'+(full?'Full':(n?n+' on it':'Free'))+'</small></div>';
   });
-  h+='<div class="mk-slot'+(MK.slots.length?'':' sel')+'" onclick="mkSlotClear()"><b>SAVED</b><small>'+T.xl+'</small></div>';
+  h+='<div class="mk-slot'+(MK.slots.length?'':' sel')+'" onclick="mkSlotClear()"><b>VAULT</b><small>'+(GENERIC?'No day yet':T.xl)+'</small></div>';
   h+='</div>';
   }
   }
@@ -19212,7 +19212,7 @@ function weekConsider(d){
   for(var k in d.workouts){cnt++;if(names.length<4)names.push(d.workouts[k].name||'a workout');}
   if(!cnt){ask('That week has no workouts in it.',null,'Nothing to add',"OK",false);return;}
   ask(cnt+' workout'+(cnt===1?'':'s')+': '+names.join(', ')+(cnt>names.length?' and more':'')+
-      (cnt===1?'. It goes':'. They go')+' to Saved workouts, ready to place on any day you like. Nothing you already have is changed or replaced.',
+      (cnt===1?'. It goes':'. They go')+' to your Workout Vault, ready to place on any day you like. Nothing you already have is changed or replaced.',
     function(){weekAdd(d);},
     'Add '+cnt+' workout'+(cnt===1?'':'s')+'?',(cnt===1?'Add it':'Add them'));
 }
@@ -19270,7 +19270,7 @@ function weekAdd(d){
   }
   easeArm();                       // same for a week somebody sent (v5.251)
   mergeCustom();dayMap();saveDB();renderHome();
-  ask(added+' workout'+(added===1?' is':'s are')+' in Saved workouts. Hold the lines on one, then drag it to a day.',null,'Added');
+  ask(added+' workout'+(added===1?' is':'s are')+' in your Workout Vault. Hold the lines on one, then drag it to a day.',null,'Added');
 }
 function historyText(){
   return APPNAME()+' \u00b7 full history\n'+DB.logs.length+' session'+(DB.logs.length===1?'':'s')+'\n\n'+
@@ -24694,7 +24694,7 @@ function pumpHello(seedOnly){
   if(first||seedOnly||!fresh.length||DB.pumpHide)return;
   var names=fresh.map(function(k){return PUMP_LBL[k].toLowerCase();}).join(' and ');
   askCrest('Unlocked');
-  ask('Pump Day, '+names+', is in Saved workouts. It is built from the exercises you have been doing.',
+  ask('Pump Day, '+names+', is in your Workout Vault. It is built from the exercises you have been doing.',
     function(){try{renderHome();savedShow();}catch(e){}},'You earned a Pump Day','Show me',null,null,'Later');
   // the melt rides on the question only when it is the one on screen now; a queued one is plain
   try{if(document.getElementById('askTitle').textContent==='You earned a Pump Day'&&document.getElementById('askOvl').classList.contains('on'))pumpMelt(fresh);}catch(e){}
@@ -24757,14 +24757,14 @@ function pumpMelt(fresh){
 // Pump Day can be taken off the shelf and put back (v5.308, owner). Nothing is deleted: it is a
 // built in, so removing it is a flag, and Settings carries the way back for as long as it is set.
 function pumpHideAsk(){
-  ask('It leaves Saved workouts. Settings can put it back, and nothing you logged is lost.',function(){
+  ask('It leaves your Workout Vault. Settings can put it back, and nothing you logged is lost.',function(){
     DB.pumpHide=1;saveDB();closeOvl('pumpOvl');renderHome();pumpBackDraw();
     undoOffer('Pump Day deleted.',function(){if(!DB.pumpHide)return;delete DB.pumpHide;saveDB();renderHome();pumpBackDraw();});
   },'Delete Pump Day?','Delete');
 }
 function pumpBack(){
   delete DB.pumpHide;saveDB();renderHome();pumpBackDraw();
-  mkNote('Pump Day is back in Saved workouts.','Put back');
+  mkNote('Pump Day is back in your Workout Vault.','Put back');
 }
 function pumpBackDraw(){
   var e=document.getElementById('pumpBackSec');if(e)e.hidden=!DB.pumpHide;
@@ -25766,7 +25766,7 @@ function cardEnd(){
     renderHome();return;
   }
   if(d.mv&&d.overFull){
-    mkNote(d.overFull==='bank'?'Saved workouts is full at '+BANK_MAX+'. Delete one first.':daysName(d.overFull)+' already holds '+DAY_MAX+' workouts.');
+    mkNote(d.overFull==='bank'?'Your Workout Vault is full at '+BANK_MAX+'. Delete one first.':daysName(d.overFull)+' already holds '+DAY_MAX+' workouts.');
     if(!d.from&&!bank)savedShow();
     renderHome();return;
   }
@@ -25774,7 +25774,7 @@ function cardEnd(){
     var here=(key&&key===d.from);
     if(bank){
       if((DB.extra||[]).length>=BANK_MAX&&(DB.extra||[]).indexOf(d.id)<0){
-        mkNote('Saved workouts is full at '+BANK_MAX+'. Delete one first.');
+        mkNote('Your Workout Vault is full at '+BANK_MAX+'. Delete one first.');
       }else{
         planDropFrom(d.id,d.from||null);
         DB.extra=DB.extra||[];
@@ -26366,7 +26366,7 @@ var EZ_STEPS=[
 // 'saved' parks it in Saved workouts instead, because an existing user already HAS a week
 // and a generator that overwrites a Tuesday nobody asked it to touch is a bug with steps.
 function ezOpen(into){
-  if(into==='saved'&&(DB.extra||[]).length>5){mkNote('Saved workouts is nearly full. A built week can be up to five workouts. Clear some room first.','Not enough room');return;}
+  if(into==='saved'&&(DB.extra||[]).length>5){mkNote('Your Workout Vault is nearly full. A built week can be up to five workouts. Clear some room first.','Not enough room');return;}
   // done:false is the reset of the one-forge-per-run latch - see ezPick.
   EZ={step:0,level:null,days:null,goal:null,kit:null,into:into||'days',done:false};
   document.getElementById('ez').classList.add('on');
@@ -26758,7 +26758,7 @@ function ezForge(){
     lean:'The lifting stays heavy on purpose. It keeps your muscle while the weight comes off.',
     move:'This week will not maximize any one thing. It makes almost everything better at once, and it is the easiest plan to keep for years, which is the whole trick.'};
   var saved=(EZ.into==='saved');
-  var lead=saved?'It is waiting in Saved workouts. Hold the lines on one, then drag it to a day. ':'';
+  var lead=saved?'It is waiting in your Workout Vault. Hold the lines on one, then drag it to a day. ':'';
   if(two&&!saved)lead+='Week 2 is behind this one. Flip to it with the button at the top of the week. ';
   // 900ms, so the line that says what the plan believes is not landed on by the next thing.
   // There used to BE a next thing: the tour offer arrived as a second dialog, then as a second
@@ -26766,7 +26766,7 @@ function ezForge(){
   if(EZ_WHY[goal]){
     setTimeout(function(){
       // No CANCEL: the week is already written, so a cancel promised an undo that did not exist.
-      ask(lead+(EZ.xp1===0?'The weights are a starting guess. If one feels too heavy, tap it and lower it. Do any workout on any day.':EZ_WHY[goal])+(wid?' Your walk is in Saved workouts.':''),function(){},'Your week is forged','Show me the week',false);
+      ask(lead+(EZ.xp1===0?'The weights are a starting guess. If one feels too heavy, tap it and lower it. Do any workout on any day.':EZ_WHY[goal])+(wid?' Your walk is in your Workout Vault.':''),function(){},'Your week is forged','Show me the week',false);
     },900);
   }
 }
@@ -26863,7 +26863,7 @@ function demoStart(which){
   (function go(){
     if(!splashGone){setTimeout(go,100);return;}
     setTimeout(function(){if(which==='workout'){showHistory();histWeek(-1);setTimeout(function(){histOpen(DB.logs.map(function(L){return L.day;}).lastIndexOf('cusdemo1'));},900);}
-      else if(which==='finished'){showHistory();histWeek(-1);}else openLevel('cusdemo1');},350);
+      else if(which==='finished'){showHistory();histWeek(-1);}else if(which==='vault')savedTap();else openLevel('cusdemo1');},350);
   })();
 }
 function sbEnd(){
@@ -26916,7 +26916,7 @@ function sbEnd(){
   }
   setTimeout(function(){autoRun(weekHello);},900);
   initBack();
-  try{var dm=/[?&]demo=(level|finished|workout)\b/.exec(location.search);if(dm)demoStart(dm[1]);}catch(e){}
+  try{var dm=/[?&]demo=(level|finished|workout|vault)\b/.exec(location.search);if(dm)demoStart(dm[1]);}catch(e){}
   // Android 13 and up will not deliver a notification until the app has asked. That ask used to
   // happen here, a second into the very first launch, on top of the welcome: a permission box
   // before the app had said what it was for, which is the one moment somebody is most likely to
