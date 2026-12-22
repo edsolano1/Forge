@@ -2654,6 +2654,14 @@ body.forge .inp::placeholder{color:#7a5c46;}
 .fa-sum b{color:#fff3d6;font-weight:700;}
 .fa-sum{text-wrap:balance;}
 .fa-sum.many{left:1%;right:1%;top:76.6%;font-size:12.5px;line-height:1.28;}
+/* Heat bars (v5.425, owner picked C of three): the top three muscles under the figure, each a bar that
+   fills hot with its set count, the rest as one small line. Sized off the stage so it fits every phone. */
+#finStage{container-type:inline-size;}
+.fa-sum.wc{top:76.3%;left:0;right:0;display:grid;gap:.5cqw;padding:0 3cqw;font:500 max(13px,4.1cqw)/1.2 Barlow,system-ui,sans-serif;text-wrap:nowrap;}
+.fa-sum.wc div{display:grid;grid-template-columns:26cqw 1fr 6cqw;gap:3cqw;align-items:center;text-align:left;font-weight:600;line-height:1.1;color:#fff6e6;}
+.fa-sum.wc u{display:block;height:3.2cqw;border-radius:99px;background:#0a0503;border:1px solid #4a2f1c;overflow:hidden;text-decoration:none;}
+.fa-sum.wc u em{display:block;height:100%;width:0;border-radius:99px;}
+.fa-sum.wc s{text-decoration:none;color:#cbb9a6;line-height:1.1;}
 .fin-stage .fa-lb{font:600 34px Barlow,system-ui,sans-serif;letter-spacing:6px;fill:#c9a46a;opacity:.75;text-anchor:middle;}
 #finRecOvl{padding:0;z-index:310;}
 #finRecOvl.on{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;padding:0;}
@@ -9150,7 +9158,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.424';
+var APPV='v5.425';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -18326,10 +18334,19 @@ function finEPrep(s){
   // ---- the name across the top, and what was trained under the figure
   var rib=document.getElementById('finRib'),sum=document.getElementById('finSum');
   if(rib)rib.textContent=String(s.name||'').replace('Optional: ','')||'Workout';
-  if(sum){var n=Object.keys(sets).filter(function(k){return sets[k]>0;}).sort(function(a,b){return sets[b]-sets[a];});
-    var many=n.length>5;sum.classList.toggle('many',many);   // a whole body day has to clear the buttons (v5.419)
-    sum.innerHTML=(n.length?n.map(function(k){return '<b>'+FA_NM[k]+'</b> '+sets[k];}).join(' \u00b7 ')+' sets':'')+
-      (s.cmin?(n.length?(many?' \u00b7 ':'<br>'):'')+'<b>Cardio</b> '+s.cmin+' min':'');}
+  var HB=[],HBtop=[],HBmore=null;
+  if(sum){var n=Object.keys(sets).filter(function(k){return sets[k]>0;}).sort(function(a,b){return sets[b]-sets[a]||(work[b]||0)-(work[a]||0);});
+    sum.classList.remove('many');sum.classList.toggle('wc',n.length>0);
+    if(n.length){
+      // Heat bars (v5.425, owner picked C): the three muscles hit hardest, a bar each that fills hot.
+      // Eight sets is a full bar; the heat of the bar is how hard the muscle was worked, helpers included.
+      HBtop=n.slice(0,3);var more=n.length-HBtop.length,
+          hot=function(k){var l=Math.pow(cl((work[k]||0)/FA_FULL),1.3);return mixc([190,120,50],[255,226,130],l);},
+          tail=[];if(more>0)tail.push('and '+more+' more muscle'+(more===1?'':'s'));if(s.cmin)tail.push((more>0?'plus ':'')+s.cmin+' min cardio');
+      sum.innerHTML=HBtop.map(function(k){return '<div><span>'+FA_NM[k]+'</span><u><em style="background:linear-gradient(90deg,#8a3208,'+hot(k)+')"></em></u><span></span></div>';}).join('')+
+        (tail.length?'<s>'+tail.join(', ')+'</s>':'');
+      HB=[].slice.call(sum.querySelectorAll('div'));HBmore=sum.querySelector('s');
+    }else sum.innerHTML=s.cmin?'<b>Cardio</b> '+s.cmin+' min':'';}
   // ---- the two buttons under the figure, side by side when both are there
   var pr=document.getElementById('finPR'),pl=document.getElementById('finPL'),REC=s.prs||0;
   pr.hidden=!REC;if(REC)pr.innerHTML=FQ_TROPHY+'<span>'+REC+(REC===1?' record':' records')+'</span>';
@@ -18349,7 +18366,11 @@ function finEPrep(s){
     puffs.forEach(function(c,i){var k=N?seg(t,PUFF[i].d,PUFF[i].d+1600):1,a=k<=0||k>=1?0:k<.25?.55*k/.25:.55*(1-(k-.25)/.75);
       c.setAttribute('opacity',a.toFixed(3));c.setAttribute('transform','translate(0 '+(-320*eo(k)).toFixed(1)+')');});
     if(hb){var h=seg(t,LAND+100,LAND+500),sc=h<.7?lerp(.1,1.25,h/.7):lerp(1.25,1,(h-.7)/.3);hb.setAttribute('opacity',h>0?1:0);hb.setAttribute('transform','scale('+sc.toFixed(3)+')');}
-    if(sum)sum.style.opacity=eo(seg(t,T.pills-200,T.pills+300));
+    if(sum){if(HB.length){var E=T.end;sum.style.opacity=1;
+        HB.forEach(function(e,i){var k=eo(seg(t,E-1200+i*150,E-400+i*150)),c=sets[HBtop[i]];e.style.opacity=seg(t,E-1300+i*150,E-1100+i*150);
+          e.children[1].firstChild.style.width=(100*Math.min(1,c/FA_FULL)*k)+'%';e.children[2].textContent=Math.round(c*k);});
+        if(HBmore)HBmore.style.opacity=eo(seg(t,E-400,E));}
+      else sum.style.opacity=eo(seg(t,T.pills-200,T.pills+300));}
     var both=!pr.hidden&&!pl.hidden,j=0;
     pills.forEach(function(p,i){if(p.hidden)return;var k=eo(seg(t,T.pills+j*160,T.pills+j*160+380));j++;p.style.left=both?(i?'73%':'27%'):'50%';
       p.style.opacity=k;p.style.transform='translateX(-50%) scale('+lerp(.6,1,k)+')';p.classList.toggle('on',k>.9);});

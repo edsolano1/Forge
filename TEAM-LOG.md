@@ -11,6 +11,12 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 22 Dec 2026, computer chat: v5.425 heat bars, Drive back (lead)
+
+- Drive backup is working: he turned it on at 00:53 and forge-backup-2026-12-22.json (438 KB) is in the Forge folder, checked on Drive itself.
+- He picked C (heat bars) for the words under the armor; built and shipped in v5.425.
+- Still open, one at a time: the watch test, the leftover Test workout (needs his yes), maybe the finish screen "You did not get to" line.
+
 ### 22 Dec 2026, computer chat: v5.424, weaker sets stop looking matched (lead)
 
 - Cause: violet was the base colour of every logged set, so `under` looked the same as `match`. Violet now needs `.ismatch`; a weaker set is cream with a tan anvil.
