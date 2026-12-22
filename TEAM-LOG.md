@@ -11,6 +11,13 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 22 Dec 2026, computer chat: Test workouts deleted from his phone (lead)
+
+- Owner: "Yes, delete them." Both workouts named Test are gone from saved workouts (6 left), plus the 13 Dec test log (bench 150x8 twice). Only the December Test had logged sets; the August one was a single ab machine lift. The other 42 logs, the new week and the notes are unchanged after a reload.
+- Backup first: Arcanum-Backups/tests-2026-12-22/phone-before.json. Both workouts are also in the app's scrap heap.
+- Found on the way: deleting a workout leaves it in DB.wplan, so an older week can show it as Missed once its log is gone. Cleared by hand this time; mkDelete still does it.
+- Older weeks (swipe back, and the calendar day page) still label undone workouts "Missed". Asking him whether to drop it. Then the watch test.
+
 ### 22 Dec 2026, computer chat: v5.425 heat bars, Drive back (lead)
 
 - Drive backup is working: he turned it on at 00:53 and forge-backup-2026-12-22.json (438 KB) is in the Forge folder, checked on Drive itself.
