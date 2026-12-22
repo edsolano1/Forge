@@ -11,6 +11,12 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 21 Dec 2026, computer chat: putting the split on his week (lead)
+
+- Owner: "Go ahead and add that split to my week", and add the notes to each lift, appending to any note already there. His legs goal is size, not definition.
+- Applied over the WebView by script when Forge is open (backup first to Arcanum-Backups/split-2026-12-21/phone-before.json). Six new workouts Mon to Sat, Sunday rest. Old workouts, Test included, moved to saved workouts, none deleted. Marker: localStorage arc_split1221 holds the new ids.
+- Week 1 is entered with 2 sets on most lifts (Pull A full). SETS MUST BE RAISED: chest lifts to full on 28 Dec, everything else on 4 Jan (plan-reviewed.json has the full counts). Notes on each lift say so in case no chat does it.
+
 ### 21 Dec 2026, computer chat: owner's split, chest first, reviewed by five agents (lead)
 
 - Owner: "my primary focus is chest. Then it's upper body. And my smallest focus is legs... I'm not going to skip leg day" (legs exactly once a week). He wants significant growth, not the bare minimum.
