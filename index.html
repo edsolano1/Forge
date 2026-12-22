@@ -3687,14 +3687,20 @@ body.forge .exc .srow{grid-template-columns:18px 1fr 1fr 48px;padding:6px 4px;}
 .ed-typein{position:absolute;left:6px;right:6px;top:50%;height:50px;margin:-25px 0 0;width:calc(100% - 12px);box-sizing:border-box;border:0;border-radius:4px;background:#4a2a14;color:#fff;font-family:var(--mono);font-size:32px;text-align:center;padding:0;z-index:4;outline:none;}
 /* picking a level up */
 #lvYd{margin:12px 0 0;text-align:left;}
-.lvy-h{display:flex;justify-content:space-between;gap:10px;font-size:15px;line-height:1.3;color:var(--txt2);margin-bottom:7px;}
-.lvy-h b{font-weight:600;color:var(--txt);}
-.lvy-t{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px;}
-.lvy-t div{border:1px solid #4a2f1c;border-radius:12px;background:#0f0906;text-align:center;padding:9px 3px 8px;line-height:1.1;}
-.lvy-t b{display:block;font-family:var(--mono);font-weight:400;font-size:32px;line-height:1;color:#fff6e6;}
-.lvy-t span{display:block;margin-top:5px;font-size:14px;color:var(--txt2);}
-.lvy-t .g{border-color:#d58a2c;background:linear-gradient(#3a210b,#1c1007);}
-.lvy-t .g b,.lvy-t .g span{color:#ffc36b;}.lvy-t .g span{font-weight:600;}
+/* You did (owner picked the bars, 22 Dec): a bar a set, one green line down through them, and the word
+   Goal with its number right above the line. --g is where the line sits, --a and --z the side columns. */
+.lvy{--a:46px;--z:34px;position:relative;}
+.lvy-h{display:flex;justify-content:space-between;gap:10px;font-size:15px;line-height:20px;margin-bottom:8px;}
+.lvy-h b{font-weight:600;color:var(--txt);}.lvy-h em{font-style:normal;font-weight:600;color:#ffc36b;}
+.lvy-b{position:relative;display:grid;gap:7px;padding:2px 0;}
+.lvy-b div{display:grid;grid-template-columns:var(--a) 1fr var(--z);align-items:center;font-size:15px;line-height:22px;color:var(--txt2);}
+.lvy-b u{display:block;height:18px;box-sizing:border-box;border:1px solid #4a2f1c;border-radius:99px;background:#0a0503;overflow:hidden;text-decoration:none;}
+.lvy-b i{display:block;height:100%;border-radius:99px;background:#a98f74;}
+.lvy-b .g i{background:linear-gradient(90deg,#c8641b,#ffc36b);}
+.lvy-b b{font-family:var(--mono);font-weight:400;font-size:21px;text-align:right;color:#fff6e6;}.lvy-b .g b{color:#ffc36b;}
+.lvy-g{position:absolute;top:0;bottom:0;left:var(--a);right:var(--z);pointer-events:none;}
+.lvy-g span{position:absolute;top:0;left:var(--g);transform:translateX(-50%);white-space:nowrap;font-size:15px;line-height:20px;font-weight:600;color:#4fd68a;}
+.lvy-g::after{content:'';position:absolute;left:var(--g);top:22px;bottom:-2px;width:3px;margin-left:-1.5px;border-radius:2px;background:#4fd68a;box-shadow:0 0 0 1.5px #120b07;}
 .lv-two{display:flex;gap:8px;margin:12px 0 0;}
 .lv-two button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-width:0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid #4a2f1c;border-radius:12px;background:#120b07;color:var(--txt2);font-family:var(--sans);font-weight:600;font-size:15px;line-height:1.1;}
 .lv-two b{font-family:var(--mono);font-weight:400;font-size:20px;line-height:1.1;color:#fff6e6;}
@@ -3780,7 +3786,7 @@ body.calon #home>.sec-row,body.calon #pwSum,body.calon #weekHint,body.calon #wee
 .edp-row:focus-visible,.edp-list button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;}
 .ed-drumwrap[hidden]{display:none;}
 .edp-on .ed-hint{display:none;}
-@media (max-height:700px){.ed-drum{height:168px;}.edp-on .ed-drum{height:132px;}}
+@media (max-height:700px){.ed-drum{height:168px;}.lvpick .ed-drum{height:128px;}.edp-on .ed-drum{height:132px;}}
 .edp-pick #edPlates,.edp-pick .ed-drumwrap,.edp-pick .ed-big,.edp-pick .ed-unit,.edp-pick .ed-pm,.edp-pick .ed-hint{display:none!important;}
 .ed-type{all:unset;box-sizing:border-box;cursor:pointer;color:var(--txt2);border:1px solid #4a2c1c;border-radius:999px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;}
 .ed-type:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
@@ -9121,7 +9127,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.427';
+var APPV='v5.428';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -10759,18 +10765,20 @@ function lvLine(lines,inv){
   return hit||parseTarget(lines[0]);
 }
 function lvDid(p){var L=lastForSlot(p.id,p.slot);return L?p.from.map(function(f,i){return {t:parseTarget(f),s:L.sets[i]};}).filter(function(x){return x.s&&x.s.r>0;}):[];}
-// What he did, a tile a set. Gold is past the goal, in reps or in weight; plain is the goal met.
+// What he did, a bar a set against one green goal line. Gold is past the goal, in reps or in weight.
+// Heavier than the goal is said once at the top. Sets with different weights show theirs in place of
+// Set 1, and sets with different goals keep the one line and say 11/12.
 function lvYdHTML(p){
   var d=lvDid(p),inv=!!invEx(p.id),u=wUnitName();if(!d.length)return '';
-  var sec=d[0].t.type!=='wr',w0=d[0].s.w||0,oneW=d.every(function(x){return (x.s.w||0)===w0;}),oneG=d.every(function(x){return x.t.w===d[0].t.w&&x.t.r===d[0].t.r;});
-  var past=function(x){return sec||!(x.s.w>=0)?0:(inv?-1:1)*(Number(x.s.w||0)-Number(x.t.w||0));},off=d.some(function(x){return Math.abs(past(x))>.01;});
-  var tiles=d.map(function(x){
-    var dr=x.s.r-x.t.r,dw=past(x),g=dr>0||dw>.01,say=dr>0?'+'+dr+(sec?' sec':dr===1?' rep':' reps'):dw>.01?(inv?'\u2212':'+')+fmtW(Math.abs(dw))+' '+u:dr===0?'Goal met':'';
-    if(!oneW)say='at '+fmtW(x.s.w||0);
-    return '<div'+(g?' class="g"':'')+'><b>'+x.s.r+'</b><span>'+(say||'&nbsp;')+'</span></div>';
+  var sec=d[0].t.type!=='wr',w0=d[0].s.w||0,oneW=sec||d.every(function(x){return (x.s.w||0)===w0;}),oneG=d.every(function(x){return x.t.w===d[0].t.w&&x.t.r===d[0].t.r;});
+  var past=function(x){return sec||!(x.s.w>=0)?0:(inv?-1:1)*(Number(x.s.w||0)-Number(x.t.w||0));},dw0=past(d[0]),off=d.some(function(x){return Math.abs(past(x))>.01;});
+  var top=Math.min(2,Math.max.apply(null,[1.3].concat(d.map(function(x){return x.s.r/Math.max(1,x.t.r);}))));
+  var bars=d.map(function(x,i){
+    return '<div'+(x.s.r>x.t.r||past(x)>.01?' class="g"':'')+'><span>'+(oneW?'Set '+(i+1):fmtW(x.s.w||0)+' '+u)+'</span><u><i style="width:'+Math.min(100,x.s.r/Math.max(1,x.t.r)/top*100).toFixed(1)+'%"></i></u><b>'+x.s.r+(oneG?'':'/'+x.t.r)+'</b></div>';
   }).join('');
-  var goal=oneG?'Goal '+d[0].t.r+(sec?' sec':'')+(off&&d[0].t.w>0?' at '+fmtW(d[0].t.w)+' '+u:''):'';
-  return '<div class="lvy-h"><b>You did'+(off&&oneW?' at '+fmtW(w0)+' '+u:'')+'</b><span>'+goal+'</span></div><div class="lvy-t" style="--n:'+Math.min(4,d.length)+'">'+tiles+'</div>';
+  return '<div class="lvy" style="--g:'+(100/top).toFixed(1)+'%'+(oneW?'':';--a:68px')+(oneG?'':';--z:62px')+'">'+
+    '<div class="lvy-h"><b>You did'+(off&&oneW?' at '+fmtW(w0)+' '+u:'')+'</b>'+(oneW&&oneG&&dw0>.01?'<em>'+(inv?'\u2212':'+')+fmtW(dw0)+' '+u+'</em>':'')+'</div>'+
+    '<div class="lvy-b">'+bars+'</div><div class="lvy-g"><span>Goal'+(oneG?' '+d[0].t.r+(sec?' sec':''):'')+'</span></div></div>';
 }
 // The number sheet's level up face on or off: a set's own weight uses the same sheet.
 function lvFace(on){

@@ -733,7 +733,7 @@ How to get there: the level up pill or row on the finish film; the flexing arm o
 - Two swords slide in, clash with sparks, and a banner reads "Level up". Animation Off or reduced motion shows it all at once.
 - Each row is the lift, its number now, and "Pick weight" or "Pick reps". Nothing else.
 - After a pick the row shows each number that moved (old, arrow, new), Done, and Change. Left alone it says Staying.
-- The picker: the lift's name, You did as one tile per set (gold is past the goal), Weight and Reps side by side, a green Suggested button, then the barrels or minus and plus.
+- The picker: the lift's name, You did as one bar per set (gold is past the goal) with a green line and "Goal 10" above it, Weight and Reps side by side, a green Suggested button, then the barrels or minus and plus.
 - Suggested rolls the barrels to the number instead of jumping. Weight and reps are both saved, whichever is on screen.
 - Switching between Weight and Reps never moves the sheet. Over 10% more than he lifted, one red line says so.
 - The X closes it, and asks first if something was changed. After a pick from inside a workout an Undo is offered.
