@@ -11,6 +11,12 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 22 Dec 2026, computer chat: his level up cuts are in, one look left to pick (lead)
+
+- He tapped Build it this way. LIST: keep the swords, banner and flame, and the Pick weight button; cut the workout name and count, the You did line and the Suggested number. PICKER: keep the Suggested button (it rolls), minus and plus for reps, and the new weight and reps switch that saves both; cut the New weight title (the lift name is the title), the UP mark, Flick up or down, Type it, the why line, Go up in weight instead, and Cancel.
+- His note: keep You did only if it gets its own polished section, "so it doesn't disappear as a line of text that no one reads unless they look for it". Three versions (A tiles, B bars past a goal line, C headline) are on the same page, https://claude.ai/artifact/Xs9ePoioJS93XnLWbmPjEu, saving to picks/youdid. Build all of it once he picks.
+- Finished workouts page: no picks saved yet.
+
 ### 22 Dec 2026, computer chat: level up and finished workouts, two dissections waiting on his picks (lead)
 
 - Owner on Pick weight: no Type it button, tap the number to change it; two barrels, whole pounds then a point and 0 or 5; the suggested weight must ROLL the barrel there so he locks it in, not jump. The level up screen is an overload of information: dissect it, one for weight and one for reps.
