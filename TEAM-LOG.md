@@ -11,6 +11,16 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 22 Dec 2026, computer chat: level up and finished workouts, two dissections waiting on his picks (lead)
+
+- Owner on Pick weight: no Type it button, tap the number to change it; two barrels, whole pounds then a point and 0 or 5; the suggested weight must ROLL the barrel there so he locks it in, not jump. The level up screen is an overload of information: dissect it, one for weight and one for reps.
+- Page: https://claude.ai/artifact/Xs9ePoioJS93XnLWbmPjEu (saves to picks/levelup).
+- Two bugs reproduced, not fixed yet, both go in with the new screen: a reps only level up reads "25 lb to 25 lb" (lvlWhere shows only the weight); and picking reps, then Go up in weight instead, then Done with no change throws the reps away and says Staying (lvSave judges only the number on screen).
+- Owner on Workouts finished: clunky, the menu moves on every day tapped, the Week, Month, All, Marks tabs are not the same kind of thing, the selected one needs a different color, and the day breakdown may not be needed.
+- Page: https://claude.ai/artifact/2gKSUuBjR5qFQEqqT5Mvux (saves to picks/finished). Measured cause: the sheet hangs from the bottom and fits its content, so the day row moves up to 207 px. Also found: last week reads "0 of 6 workouts" because histWeekHtml counts any week against today's board.
+- Owner wants a new name for Saved workouts that says repository. Names given in chat.
+- The Missed label question is now part 8 on the finished workouts page.
+
 ### 22 Dec 2026, computer chat: Test workouts deleted from his phone (lead)
 
 - Owner: "Yes, delete them." Both workouts named Test are gone from saved workouts (6 left), plus the 13 Dec test log (bench 150x8 twice). Only the December Test had logged sets; the August one was a single ab machine lift. The other 42 logs, the new week and the notes are unchanged after a reload.
