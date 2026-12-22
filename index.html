@@ -2234,7 +2234,6 @@ body.forge .daybox.quenched .dh-d{color:#84827f;}
 #histBody>.hscroll{flex:1;min-height:0;max-height:none;}
 #histOvl .hh{margin-bottom:12px;}
 #histShareBtn[hidden]{display:none;}
-#histBody>.hdet-t{align-self:flex-start;}
 .hsegb:focus-visible,.hwk-c:focus-visible,.hcell:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .hcd{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;border:1.5px solid #4a2f1c;border-radius:12px;background:#1a0f09;padding:11px 13px;margin-bottom:8px;}
 .hcd b{display:block;font-family:'Marcellus',serif;font-weight:400;font-size:18px;line-height:1.2;color:#fff6e6;}
@@ -2250,8 +2249,30 @@ body.forge .daybox.quenched .dh-d{color:#84827f;}
 .hwl{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 4px;border-top:1px solid #35210f;font-size:15px;color:var(--txt2);}
 .hwl svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
 .hwl span{flex:1;}
-.hdet-t{display:inline-flex;align-items:center;gap:7px;margin:-4px 0 12px;padding:0 12px;height:32px;border-radius:16px;border:1px solid #4a2c1c;background:#130c09;color:var(--txt2);cursor:pointer;font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
-.hdet-t svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+/* An opened workout is bars (v5.431, owner: "Bars is the way. Some visual is help faster than hella
+   numbers"). Length is reps against that lift's own best set of the day, gold is a record. */
+.hmeta{display:flex;align-items:center;gap:8px;margin:-8px 0 8px;font-size:15px;color:var(--txt2);}
+.hmeta>span{flex:1;min-width:0;line-height:1.3;}
+.hmeta button{all:unset;box-sizing:border-box;cursor:pointer;}
+.hmeta .ht{padding:12px 2px;margin:-12px 0;color:#ffd08a;text-decoration:underline;text-decoration-color:#7a4f2a;text-underline-offset:4px;}
+.hmeta .hbin{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid #4a2c1c;border-radius:50%;background:#130c09;}
+.hbin svg{width:18px;height:18px;fill:none;stroke:#ff8d7d;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.hbr{padding:12px 0 10px;border-top:1px solid #2c1b11;}.hbr:first-child{border-top:0;padding-top:2px;}
+.hbr h4{margin:0 0 5px;font-family:'Marcellus',serif;font-weight:400;font-size:17px;line-height:1.2;color:#fff6e6;}
+.hbr h4 small{font-family:var(--sans);font-size:14px;color:var(--txt2);margin-left:6px;}
+.hbs{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:66px 1fr minmax(34px,auto);gap:9px;align-items:center;width:100%;min-height:32px;font-size:15px;color:var(--txt2);}
+.hbs u{height:15px;border-radius:8px;background:#1c110b;overflow:hidden;text-decoration:none;}
+.hbs u i{display:block;height:100%;min-width:15px;border-radius:8px;background:linear-gradient(90deg,#8a4516,#d07a34);transform-origin:left;}
+.hbs b{font-family:var(--mono);font-weight:400;font-size:19px;line-height:1;text-align:right;color:#fff6e6;}
+.hbs b small{font-family:var(--sans);font-size:14px;color:var(--txt2);margin-left:3px;}
+.hbs.r u i{background:linear-gradient(90deg,#e09a30,#ffe09a);}.hbs.r b{color:#ffd98f;}
+.hmeta button:focus-visible,.hbs:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px;}
+.hbe{display:flex;align-items:center;gap:8px;min-height:52px;font-size:15px;color:var(--txt2);}
+.hbe input::-webkit-inner-spin-button,.hbe input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}
+#histOvl .hh.sub h3{line-height:1.15;text-wrap:balance;}
+.hbe{white-space:nowrap;}.hbe input{-moz-appearance:textfield;appearance:textfield;width:68px;min-height:44px;box-sizing:border-box;border:1px solid #6a3f26;border-radius:10px;background:#0e0806;color:#fff6e6;font-family:var(--mono);font-size:19px;text-align:center;}
+.hbe button{margin-left:auto;min-width:64px;min-height:44px;border:0;border-radius:99px;background:linear-gradient(#ffb35c,#e0842f 60%,#c96f24);color:#1b0f06;font-family:var(--sans);font-size:15px;font-weight:600;}
+#histOvl .hnote{font-size:15px;color:var(--txt2);font-style:normal;}
 /* every button that adds something: the week's green plus and plain words (v5.395, owner) */
 body.forge .ax-mk,body.forge .mk-new,body.forge .mk-add,body.forge .hrow.hwalk.hadd{display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;min-height:48px;padding:0 14px;
   border:1px solid #6a3f26;border-radius:14px;background:#130c09;color:#fff6e6;font-family:var(--sans);font-size:15px;font-weight:400;letter-spacing:0;text-transform:none;}
@@ -2474,10 +2495,6 @@ body.forge .bkb svg,body.forge .ax-bk svg{width:18px;height:18px;stroke-width:1.
 body.forge .sheet.has-x>.hh.sub{flex-wrap:nowrap;align-items:center;min-height:38px;margin-top:-8px;}
 body.forge .sheet.has-x>.hh.sub h3{flex:1;min-width:0;}
 /* S6: the history's chips and sub-rows. */
-body.forge .hset{font-family:var(--mono);border-radius:10px;border:1px solid #3a2214;background:#0e0806;color:var(--txt2);}
-body.forge .hset.pr{border-color:#6a3f26;color:var(--gold);background:rgba(255,138,31,.08);}
-body.forge .hset.mt{border-color:#4a3a6a;color:var(--match);background:rgba(143,111,190,.08);}
-body.forge .hex-n{font-family:'Marcellus',serif;font-weight:400;font-size:16px;color:#fff6e6;}
 body.forge .hnote{border-radius:10px;}
 /* the forge beam: the same gradient and glow the level-up sheet's own banner is made of */
 body.forge .ask-beam{
@@ -2925,17 +2942,7 @@ body.light #wcover{background:linear-gradient(180deg,#04322f 0%,#021c1b 42%,#010
 .hnav.off{opacity:.25;pointer-events:none;}
 .hnone{color:var(--txt2);font-size:15px;padding:14px 4px 18px;text-align:center;}
 .hdow{font-size:13px;color:var(--txt2);text-align:center;padding:2px 0 4px;}
-.hdet-n{font-family:'Marcellus',serif;font-size:16px;color:var(--txt);letter-spacing:.02em;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px;}
-.hex{padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);}
-.hex-n{font-size:13px;color:var(--txt2);margin-bottom:6px;}
-.hex-s{display:flex;flex-wrap:wrap;gap:5px;}
-.hset{font-family:var(--mono);font-size:11px;color:var(--txt);background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:4px 8px;cursor:pointer;}
-.hset.pr{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,transparent);}
-.hset.mt{color:var(--match);border-color:color-mix(in srgb,var(--match) 45%,transparent);}
 /* a chip mid-correction: the inputs take the chip's seat, sized like the builder's m/s pair */
-.hset.hed{display:inline-flex;align-items:center;gap:5px;padding:3px 6px;cursor:default;}
-.hset.hed i{font-style:normal;color:var(--txt3);font-size:11px;}
-.hset.hed .mk-num.sm{font-size:13px;}
 .hnote{margin-top:14px;font-size:13px;color:var(--txt3);line-height:1.6;font-style:italic;}
 /* Delete is one button everywhere (v5.392, owner's pick): the red bin with words, at the bottom. */
 .hdel{display:flex;align-items:center;justify-content:center;gap:9px;box-sizing:border-box;width:100%;margin-top:12px;padding:0 14px;border-radius:999px;cursor:pointer;border:1px solid #4a2c1c;background:#130c09;color:var(--txt2);font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;min-height:48px;}
@@ -3185,7 +3192,7 @@ html.fready .sp-tag{animation:spin2 .7s ease .48s forwards;}
 html.fready .sp-rule{animation:spin2 .6s ease .62s forwards;}
 body.light .card,body.light .exc,body.light .sheet,body.light .timer-pill{background:var(--surface);border-top-color:var(--line);}
 body.light{--sans:'Libre Franklin',system-ui,sans-serif;--mono:'Courier Prime',ui-monospace,monospace;}
-body.light .sp-word,body.light .sheet h3,body.light .ed-ex,body.light .hdet-n{font-family:'Libre Franklin',system-ui,sans-serif;font-weight:600;}
+body.light .sp-word,body.light .sheet h3,body.light .ed-ex{font-family:'Libre Franklin',system-ui,sans-serif;font-weight:600;}
 /* Courier Prime is wide and light - figures need a shade more weight and less tracking to
    hold their own against the mono the other themes use */
 body.light .num,body.light .inp,body.light .ttime,body.light .ed-big{font-weight:700;letter-spacing:-.02em;}
@@ -9129,7 +9136,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.430';
+var APPV='v5.431';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -11781,7 +11788,7 @@ function calOpenLog(i){
   if(!DB.logs[i])return;
   var t=new Date(DB.logs[i].date+'T12:00:00').getTime();
   HIST.mode='week';HIST.wk0=calWs(t);HIST.day=DB.logs[i].date;HIST.mon=null;HIST.wkAll=false;HIST.ed=null;HIST.sel=i;
-  renderHist();document.getElementById('histOvl').classList.add('on');
+  HIST.ly=0;renderHist();document.getElementById('histOvl').classList.add('on');histRise();
 }
 // ---- one change, with a way back ----
 function calChange(msg,fn){
@@ -12066,8 +12073,8 @@ function pwApply(){
 function pwOpen(i){
   if(Date.now()-PW.swiped<400||!DB.logs[i])return;
   HIST.mode='week';HIST.wk0=pwStart(PW.off).getTime();HIST.day=DB.logs[i].date;HIST.mon=null;HIST.wkAll=false;HIST.ed=null;HIST.sel=i;
-  renderHist();
-  document.getElementById('histOvl').classList.add('on');
+  HIST.ly=0;renderHist();
+  document.getElementById('histOvl').classList.add('on');histRise();
   try{sfxTick&&sfxTick();}catch(e){}
 }
 // Slide the board off the way the finger went and the next week in from the other side.
@@ -20895,7 +20902,36 @@ function emberPill(){
     '<svg viewBox="0 0 20 20"><path d="M10 17c2.8 0 4.6-1.8 4.6-4.2 0-3.4-3.4-4.6-3.4-7.8-2 1-3 2.6-3 4-1 0-1.6-.8-1.8-1.8-1 1.2-1.6 2.8-1.6 4.6C4.8 14.6 7 17 10 17z"/></svg>'+n+'</span>';
 }
 var WALK_WK=7;
-function histOpen(i){HIST.sel=i;HIST.ed=null;renderHist();}
+// The card he taps becomes the title, the rest fades, and the lifts come up with their bars growing.
+function histOpen(i){
+  var body=document.getElementById('histBody'),ls=body.querySelector('.hscroll'),c=ls&&ls.querySelector('.hcd[onclick="histOpen('+i+')"]');
+  var t=c&&c.querySelector('b'),from=t&&t.getBoundingClientRect(),calm=lvlCalm()||!body.animate,g=null;
+  HIST.ly=ls?ls.scrollTop:0;
+  if(from&&!calm){
+    var sh=body.parentNode,r=body.getBoundingClientRect(),q=sh.getBoundingClientRect(),y=ls.scrollTop,lh=ls.offsetHeight;
+    g=body.cloneNode(true);g.removeAttribute('id');g.setAttribute('aria-hidden','true');g.className='hghost';
+    g.style.cssText='position:absolute;z-index:1;pointer-events:none;overflow:hidden;left:'+(r.left-q.left-sh.clientLeft)+'px;top:'+(r.top-q.top-sh.clientTop+sh.scrollTop)+'px;width:'+r.width+'px;height:'+r.height+'px';
+    var gs=g.querySelector('.hscroll');gs.style.cssText='position:relative;overflow:hidden;max-height:none;height:'+lh+'px';
+    g.querySelector('.hcd[onclick="histOpen('+i+')"] b').style.visibility='hidden';
+    sh.appendChild(g);gs.scrollTop=y;
+    var a=g.animate([{opacity:1},{opacity:0}],{duration:200,easing:'ease-out',fill:'forwards'});
+    a.onfinish=a.oncancel=function(){g.remove();};setTimeout(function(){g.remove();},400);
+  }
+  HIST.sel=i;HIST.ed=null;renderHist();
+  histRise(from);
+}
+function histRise(from){
+  var body=document.getElementById('histBody'),h=document.getElementById('histTitle');
+  if(lvlCalm()||!body.animate||HIST.sel===null)return;
+  var E='cubic-bezier(.3,.75,.2,1)',to=h.getBoundingClientRect(),soft=[body.querySelector('.hmeta')];
+  if(from){
+    h.animate([{transformOrigin:'0 0',transform:'translate('+(from.left-to.left)+'px,'+(from.top-to.top)+'px) scale(.82)'},{transformOrigin:'0 0',transform:'none'}],{duration:480,easing:E});
+    soft.push(document.getElementById('histBk'),document.getElementById('histShareBtn'));
+  }
+  soft.forEach(function(e){if(e)e.animate([{opacity:0},{opacity:1}],{duration:260,delay:180,fill:'backwards'});});
+  [].forEach.call(body.querySelectorAll('.hbr'),function(e,i){e.animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:380,delay:160+Math.min(i,7)*55,easing:E,fill:'backwards'});});
+  [].forEach.call(body.querySelectorAll('.hbs u i'),function(e,i){e.animate([{transform:'scaleX(0)'},{transform:'none'}],{duration:480,delay:280+Math.min(i,16)*40,easing:E,fill:'backwards'});});
+}
 function walkAllTog(){HIST.wkAll=!HIST.wkAll;renderHist();try{sfxTick&&sfxTick();}catch(e){}}
 // ---------- correcting a sealed set ----------
 function histEditSet(key,si){
@@ -20945,7 +20981,11 @@ function deleteLog(i){
   },'Delete '+(w?w.name.replace('Optional: ',''):(L.name||'A deleted workout'))+'?','Delete');
 }
 function histUp(){if(HIST.sel!==null)histBack();else histMode(HIST.from||'week');}
-function histBack(){HIST.sel=null;HIST.ed=null;renderHist();}
+function histBack(){
+  HIST.sel=null;HIST.ed=null;renderHist();
+  var b=document.getElementById('histBody'),l=b.querySelector('.hscroll');if(l)l.scrollTop=HIST.ly||0;
+  if(b.animate&&!lvlCalm())b.animate([{opacity:0},{opacity:1}],{duration:240,easing:'ease-out'});
+}
 // Session length (v5.177). Kept on the log in whole minutes, shown on the seal row and added up
 // in the week line, and correctable from the session's page: a start-to-finish clock is wrong
 // whenever a session was left open, so the number has to be yours to fix.
@@ -20991,34 +21031,31 @@ function renderHist(){
   if(HIST.sel!==null&&DB.logs[HIST.sel]){
     var L=DB.logs[HIST.sel],w=W[L.day];
     seg.parentNode.classList.add('sub');share.hidden=false;
-    ttl.textContent=pretty(L.date);
-    var rows='';
+    ttl.textContent=w?w.name.replace('Optional: ',''):(L.name||'A deleted workout');
+    var rows='',old=body.querySelector('.hbl'),y=old?old.scrollTop:0,sn=histSetsOf(L).n;
     for(var id in L.entries){
-      var exid=exOfKey(L,id),ex=R(exid),wasSwap=exid!==id;
-      rows+='<div class="hex"><div class="hex-n">'+esc(ex?ex.name:id)+(wasSwap?' <span style="color:var(--gold);font-size:10px">SWAP</span>':'')+'</div><div class="hex-s">'+
-        L.entries[id].map(function(s,si){
-          // Sealed is not carved. A 40 typed where a 20 was meant would otherwise stand as
-          // this exercise's Best forever, and grade every honest set after it grey against a
-          // record that never happened. Tap a set to correct it; the edit costs the set its
-          // PR badge, because the claim was stamped against numbers that no longer exist,
-          // and Best/grading recompute from the raw logs so everything downstream follows.
-          if(HIST.ed&&HIST.ed.key===id&&HIST.ed.si===si){
-            var single=!!s.unit;
-            return '<span class="hset hed">'+
-              (single?'':'<input class="mk-num sm" type="number" inputmode="decimal" step="0.5" value="'+fmtW(s.w)+'" oninput="histEditVal(&#39;w&#39;,this.value)"><i>&times;</i>')+
-              '<input class="mk-num sm" type="number" inputmode="numeric" value="'+s.r+'" oninput="histEditVal(&#39;r&#39;,this.value)">'+
-              (single?'<i>'+s.unit+'</i>':'')+
-              '<button class="mk-rest-ok" onclick="histEditOK()">OK</button></span>';
-          }
-          var v=s.unit==='sec'?(s.r+'s held'):(s.w?fmtW(s.w)+'\u00d7'+s.r:s.r+' reps');
-          return '<span class="hset'+((s.pr||isTop(s.g))?' pr':(s.g==='match'?' mt':''))+'" onclick="histEditSet(\''+id+'\','+si+')" title="Tap to correct this set">'+v+'</span>';
-        }).join('')+'</div></div>';
+      var exid=exOfKey(L,id),ex=EX[exid]?R(exid):null,set=L.entries[id]||[];   // a lift he deleted since still opens
+      var top=set.reduce(function(a,s){return Math.max(a,Number(s.r)||0);},0)||1;
+      rows+='<div class="hbr"><h4>'+esc(ex?ex.name:'A deleted exercise')+(exid!==id&&(L.swaps||{})[id]?'<small>Swapped in</small>':'')+'</h4>'+
+        set.map(function(s,si){
+          // Sealed is not carved. A 40 typed where a 20 was meant would otherwise stand as this
+          // exercise's Best forever. Tap a set to correct it; the edit costs the set its record,
+          // because the claim was stamped against numbers that no longer exist, and Best and the
+          // grading recompute from the raw logs so everything downstream follows.
+          var u=s.unit?String(s.unit):'';
+          if(HIST.ed&&HIST.ed.key===id&&HIST.ed.si===si)return '<div class="hbe">'+
+            (u?'':'<input type="number" inputmode="decimal" step="0.5" aria-label="Weight" value="'+fmtW(s.w)+'" oninput="histEditVal(&#39;w&#39;,this.value)">'+wUnitName())+
+            '<input type="number" inputmode="numeric" aria-label="'+(u||'Reps')+'" value="'+s.r+'" oninput="histEditVal(&#39;r&#39;,this.value)">'+(u||'reps')+
+            '<button type="button" onclick="histEditOK()">Save</button></div>';
+          var lb=s.w?fmtW(s.w)+' '+wUnitName():'Set '+(si+1);
+          return '<button type="button" class="hbs'+(s.pr?' r':'')+'" onclick="histEditSet(\''+id+'\','+si+')" aria-label="'+lb+', '+s.r+' '+(u||'reps')+(s.pr?', record':'')+'. Fix this set">'+
+            '<span>'+lb+'</span><u><i style="width:'+Math.round((Number(s.r)||0)/top*100)+'%"></i></u><b>'+s.r+(u?'<small>'+u+'</small>':'')+'</b></button>';
+        }).join('')+'</div>';
     }
-    body.innerHTML='<div class="hdet-n">'+esc(w?w.name.replace('Optional: ',''):(L.name||'A deleted workout'))+'</div>'+
-      (L.extra?'<div class="hrow-m" style="margin:2px 0 8px">Extra sets</div>':'')+
-      (L.marked?'':'<button class="hdet-t" onclick="histMinsEdit()">'+MK_GLASS+'<span>'+(L.mins?fmtMins(L.mins):'Add the time')+'</span></button>')+
-      '<div class="hscroll">'+rows+(L.note?'<div class="hnote">'+esc(L.note)+'</div>':'')+'</div>'+
-      '<div class="hdel" onclick="deleteLog('+HIST.sel+')"><svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4.5h4V6M6.5 6l.7 10h5.6l.7-10M9 9v4M11 9v4"/></svg>Delete workout</div>';
+    body.innerHTML='<div class="hmeta"><span>'+pretty(L.date)+(L.marked?' &middot; Marked done':' &middot; <button type="button" class="ht" onclick="histMinsEdit()">'+(L.mins?fmtMins(L.mins):'Add the time')+'</button> &middot; '+sn+(L.extra?' extra':'')+(sn===1?' set':' sets'))+'</span>'+
+      '<button type="button" class="hbin" onclick="deleteLog('+HIST.sel+')" aria-label="Delete workout"><svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4.5h4V6M6.5 6l.7 10h5.6l.7-10M9 9v4M11 9v4"/></svg></button></div>'+
+      '<div class="hscroll hbl">'+rows+(L.note?'<div class="hnote">'+esc(L.note)+'</div>':'')+'</div>';
+    if(y)body.querySelector('.hbl').scrollTop=y;
     return;
   }
   share.hidden=true;
@@ -26789,7 +26826,7 @@ function sbStart(seed){
   if(!seed)offerStart();
 }
 // ---------- the demo links (v5.429) ----------
-// ?demo=level opens the level up screen and ?demo=finished opens Workouts finished, both on made up
+// ?demo=level opens the level up screen, ?demo=workout an opened finished workout and ?demo=finished opens Workouts finished, both on made up
 // lifts, in the sandbox, so nothing is saved. Owner, 22 Dec: "I'm not going to build a whole ass
 // workout to test it". Every new screen he is asked to try gets a link like this. Reloading starts
 // it over, and Leave goes to the plain app.
@@ -26825,7 +26862,8 @@ function demoStart(which){
   splashTap();
   (function go(){
     if(!splashGone){setTimeout(go,100);return;}
-    setTimeout(function(){if(which==='finished'){showHistory();histWeek(-1);}else openLevel('cusdemo1');},350);
+    setTimeout(function(){if(which==='workout'){showHistory();histWeek(-1);setTimeout(function(){histOpen(DB.logs.map(function(L){return L.day;}).lastIndexOf('cusdemo1'));},900);}
+      else if(which==='finished'){showHistory();histWeek(-1);}else openLevel('cusdemo1');},350);
   })();
 }
 function sbEnd(){
@@ -26878,7 +26916,7 @@ function sbEnd(){
   }
   setTimeout(function(){autoRun(weekHello);},900);
   initBack();
-  try{var dm=/[?&]demo=(level|finished)\b/.exec(location.search);if(dm)demoStart(dm[1]);}catch(e){}
+  try{var dm=/[?&]demo=(level|finished|workout)\b/.exec(location.search);if(dm)demoStart(dm[1]);}catch(e){}
   // Android 13 and up will not deliver a notification until the app has asked. That ask used to
   // happen here, a second into the very first launch, on top of the welcome: a permission box
   // before the app had said what it was for, which is the one moment somebody is most likely to

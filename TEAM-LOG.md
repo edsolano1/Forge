@@ -11,6 +11,11 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 22 Dec 2026, computer chat: v5.431, an opened workout is bars (lead)
+
+- He picked C, bars: "Bars is the way. Some visual is help fahter than Hella numbers." Take that as a general rule: show it as a picture before a row of numbers.
+- Delete sits under the X, not in the corner as on the mockup, because the X already lives there and a habit tap would have hit delete.
+
 ### 22 Dec 2026, computer chat: v5.430, a picked day floats up, marks parked (lead)
 
 - His words: "We should have the other workouts fade and then the workouts on that day float up to the top of the list... If the user selects to see he whole week, then the other workouts fade back into the list". Built. "I didn't like that just selecting the day gave the workouts on that day a colored border. That isn't polished enough and feels half assed." Hold every screen to that.

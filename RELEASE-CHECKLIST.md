@@ -763,12 +763,13 @@ How to get there: "Workouts finished" button in the home footer (reads "Pieces f
 - Share shows only on an open workout. Nothing says Missed or Not done.
 MARKS: parked, nothing on screen opens it.
 SESSION DETAIL page (tap a session):
-- Title becomes the date; workout name shows; "Extra sets" label if it was extra.
-- A time button ("Add the time" or the length) opens the minutes editor sheet to correct the length (empty or 0 clears it; over 600 caps).
-- Each exercise lists its sets as chips (weight x reps, "N reps", or "Ns held"). A SWAP tag shows if swapped. Record or top sets are gold; matching sets tinted.
-- Tapping a set chip turns it into number boxes with an OK button; editing removes its record badge.
+- The tapped card's name moves up to become the title, the other workouts fade, and the lifts come in with their bars growing. With Motion Off it just appears.
+- One line under the title: the day, the time and the number of sets ("extra sets" if it was extra).
+- The underlined time ("Add the time" or the length) opens the minutes editor sheet to correct the length (empty or 0 clears it; over 600 caps).
+- Each exercise shows one bar per set: weight on the left, reps (or sec, min, cal) on the right. The longest bar is the most reps for that lift that day. Record sets are gold, nothing else is. "Swapped in" shows if swapped.
+- Tapping a set turns it into number boxes with a Save button, and the list stays where it was; editing removes its gold.
 - The session note shows if one was saved.
-- "Delete workout" row asks "Delete [name]?" (see Questions), then 5 seconds to undo.
+- The small bin under the X asks "Delete [name]?" (see Questions), then 5 seconds to undo.
 WALKS view (from week tab):
 - Title is the week name or "All time". Shows an ember pill with the walking streak (when above 0), a plus button to add a walk, a big minutes number with a progress bar toward the weekly target, and "N WALKS . LONGEST N . N% OF N MIN".
 - Walk rows show a walker icon, short day, "N minutes", and distance, steps, calories, heart rate when known. Tapping a row asks to remove it.
