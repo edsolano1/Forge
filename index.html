@@ -9121,7 +9121,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.426';
+var APPV='v5.427';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -21298,7 +21298,7 @@ var BACK_RULES=[
   {n:'splash',       when:function(){return !splashGone;},                              act:function(){splashTap();}},
   {n:'the ritual',   when:function(){return onScr('ez');},                              act:function(){ezBack();}},
   {n:'the welcome',  when:function(){return onScr('welcome')&&!topOvl();},                         act:function(){wcBack();}},
-  {n:'a night in the history',when:function(){return tops('histOvl')&&HIST.sel!==null;},act:function(){histBack();}},
+  {n:'a night in the history',when:function(){return tops('histOvl')&&(HIST.sel!==null||HIST.mode==='ach'||HIST.mode==='walks');},act:function(){histUp();}},
   {n:'the lift list',when:function(){return tops('axOvl')&&document.getElementById('axOvl').classList.contains('inl');},act:function(){axBack();}},
   {n:'the sheet on top',when:function(){return !!topOvl();},                            act:function(){var id=topOvl().id;if(SHEET_LEAVE[id])sheetLeave(id);else backCloses(id);}},   // the note sheet redraws its card on back too (v5.414)
   {n:'a session',    when:function(){return sessionOpen();},                            act:function(){leaveSession();}},
