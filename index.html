@@ -2225,7 +2225,7 @@ body.forge .daybox.quenched .dh-d{color:#84827f;}
    One size for every day, week and month: the list inside scrolls and the buttons never move. It
    used to fit its content, so every day he tapped slid the whole menu up or down. Cream is the one
    that is picked. Gone: All, the week totals, the anvil on every card, a walk's steps and heart
-   rate, and every Not done and Missed. Marks is a medal by the title, since it is not a stretch of time. */
+   rate, and every Not done and Missed. Marks has no way in for now (v5.430, owner: not ready this year). */
 #histOvl .sheet{background:#0a0605;border-color:#4a2c1c;box-sizing:border-box;display:flex;flex-direction:column;
   height:max(340px,min(660px,calc(var(--usablevh) - 54px - var(--kb,0px))));}
 #histOvl .hh,#histOvl .sheet-btns{flex:none;}
@@ -2235,14 +2235,17 @@ body.forge .daybox.quenched .dh-d{color:#84827f;}
 #histOvl .hh{margin-bottom:12px;}
 #histShareBtn[hidden]{display:none;}
 #histBody>.hdet-t{align-self:flex-start;}
-.hmdl{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-6px 0 -4px;color:#ffd08a;font-family:var(--sans);font-size:15px;font-weight:600;}
-.hmdl:focus-visible,.hsegb:focus-visible,.hwk-c:focus-visible,.hcell:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
-.hh.sub .hmdl{display:none;}
+.hsegb:focus-visible,.hwk-c:focus-visible,.hcell:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .hcd{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;border:1.5px solid #4a2f1c;border-radius:12px;background:#1a0f09;padding:11px 13px;margin-bottom:8px;}
 .hcd b{display:block;font-family:'Marcellus',serif;font-weight:400;font-size:18px;line-height:1.2;color:#fff6e6;}
 .hcd span{display:block;margin-top:4px;font-size:15px;line-height:1.35;color:var(--txt2);}
 .hcd em{font-style:normal;color:#ffb866;}
-.hcd.on{border-color:#ffe9cf;background:#2a190e;}
+.hcd.gone,.hwl.gone,.hadd.gone{display:none!important;}
+.hcd.out,.hwl.out,.hadd.out{position:absolute!important;margin:0!important;pointer-events:none;}
+#histBody>.hscroll{position:relative;}
+.hall{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:4px;border-radius:14px;border:1px solid #6a3f26;background:#130c09;color:#fff6e6;font-size:15px;}
+.hall[hidden]{display:none;}
+.hall:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;}
 .hcd:focus-visible,.hwl:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;}
 .hwl{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 4px;border-top:1px solid #35210f;font-size:15px;color:var(--txt2);}
 .hwl svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
@@ -4944,7 +4947,6 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div class="hh">
       <button class="iconbtn bkb" id="histBk" onclick="histUp()" aria-label="Back"><svg viewBox="0 0 20 20"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
       <h3 id="histTitle">Workouts finished</h3>
-      <button type="button" class="hmdl" id="histMdl" onclick="histMode('ach')"></button>
       <div class="hseg" id="histSeg" role="group" aria-label="View">
         <button type="button" class="hsegb on" id="hsegWeek" onclick="histMode('week')">Week</button>
         <button type="button" class="hsegb" id="hsegCal" onclick="histMode('cal')">Month</button>
@@ -9127,7 +9129,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.429';
+var APPV='v5.430';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -20689,14 +20691,15 @@ function showHistory(){
   document.getElementById('histOvl').classList.add('on');
 }
 // Week and Month, two ways to look at the same days (v5.426). Walks sit behind the one line under
-// the week's workouts and marks behind the medal, each with a Back to where he was.
+// the week's workouts, with a Back to where he was.
 var HIST={mode:'week',mon:null,sel:null,wk0:null,day:null,from:'week'};
 function histMode(m){
   if((m==='ach'||m==='walks')&&(HIST.mode==='week'||HIST.mode==='cal'))HIST.from=HIST.mode;
   HIST.mode=m;HIST.sel=null;HIST.ed=null;if(m!=='week')HIST.day=null;renderHist();
 }
 // ---- Achievements (v5.377, owner picked A, hallmarks, from the backlog mockup) ----
-// A shelf of stamped gold marks under Workouts finished, behind the medal button. Everything is counted from
+// PARKED v5.430, owner 22 Dec: it will not be polished this year, so nothing on screen opens it.
+// To bring it back, add a button that calls histMode('ach'). Everything is counted from
 // DB.logs each time it is drawn, so nothing is stored and nothing can drift: delete a workout
 // and its mark goes with it. Weeks in a row is the best run ever, not the current one, so a
 // week off never takes a mark back. Nothing here nags or notifies; you open it yourself.
@@ -20720,7 +20723,6 @@ function achStats(){
   var pu=0;try{var u=pumpUnlock();['upper','lower','full'].forEach(function(k){if(u[k]&&u[k].open)pu++;});}catch(e){}
   return {fin:fin,sets:sets,recs:recs,weeks:best,pump:pu};
 }
-function achGot(){var S=achStats();return ACH.filter(function(a){return (S[a.k]||0)>=a.need;}).length;}
 function achHtml(){
   var S=achStats(),got=0;
   var tiles=ACH.map(function(a){
@@ -20734,20 +20736,53 @@ function achHtml(){
     '<div class="hscroll"><div class="ach-sum">'+got+' of '+ACH.length+' earned</div><div class="ach-shelf">'+tiles+'</div></div>';
 }
 function histWeek(d){var t=new Date(HIST.wk0||weekStartTs());HIST.wk0=new Date(t.getFullYear(),t.getMonth(),t.getDate()+7*d).getTime();HIST.day=null;renderHist();}
-// A day lights up its workout in the week's list; nothing else on the sheet moves.
+// A day takes over the list (v5.430, owner: a coloured border "isn't polished enough and feels half
+// assed"). The other workouts fade, that day's float up to the top, and Whole week brings the rest
+// back. The list is never drawn again for this: cards that leave are held where they stood while
+// they fade, and the ones that stay glide from where they were, so a quick second tap picks up
+// from whatever is on screen.
 function histDay(iso){
-  var b=document.querySelector('#histBody .hscroll'),y=b?b.scrollTop:0;
-  HIST.day=(HIST.day===iso?null:iso);renderHist();
-  b=document.querySelector('#histBody .hscroll');if(b)b.scrollTop=y;
-  histLit();try{sfxTick&&sfxTick();}catch(e){}
+  histFocus(HIST.day===iso?null:iso);try{sfxTick&&sfxTick();}catch(e){}
 }
-function histLit(){
-  var b=document.querySelector('#histBody .hscroll'),c=b&&b.querySelector('.hcd.on');if(!c)return;
-  var a=c.offsetTop-b.offsetTop,z=a+c.offsetHeight;
-  if(a<b.scrollTop||z>b.scrollTop+b.clientHeight)b.scrollTop=a;
+function histFocus(day){
+  var b=document.querySelector('#histBody .hscroll');if(!b)return;
+  var all=[].slice.call(b.querySelectorAll('.hcd,.hwl,.hadd')),btn=b.querySelector('.hall'),calm=lvlCalm()||!b.animate;
+  var was=HIST.day,by=b.getBoundingClientRect().top,sy=b.scrollTop;
+  var old=all.map(function(e){
+    if(e.classList.contains('gone'))return null;
+    var r=e.getBoundingClientRect();return {y:r.top-by,h:r.height,o:parseFloat(getComputedStyle(e).opacity)};
+  });
+  all.concat(btn).forEach(function(e){if(e.getAnimations)e.getAnimations().forEach(function(a){a.cancel();});});
+  if(!was)HIST.sy=sy;
+  HIST.day=day;
+  document.querySelectorAll('#histBody .hwk-c').forEach(function(c){var o=!!day&&c.dataset.d===day;c.classList.toggle('sel',o);c.setAttribute('aria-pressed',String(o));});
+  var stay=function(e){return !day||e.dataset.d===day;};
+  // Where every card would stand in the whole week, so one that was hidden floats up from its own place.
+  all.forEach(function(e){e.classList.remove('gone','out');e.style.top=e.style.width='';});
+  var home=all.map(function(e){return e.offsetTop;}),w=b.clientWidth;
+  all.forEach(function(e){e.classList.toggle('gone',!stay(e));});
+  btn.hidden=!day;b.scrollTop=day?0:(HIST.sy||0);
+  if(calm)return;
+  var now=b.scrollTop,EASE='cubic-bezier(.3,.75,.2,1)';
+  all.forEach(function(e,i){
+    var o=old[i];
+    if(stay(e)){
+      var y=e.offsetTop-now,from=o?o.y:(day?home[i]:y),dy=from-y,op=o?o.o:0;
+      // Leaving a day, the ones coming back wait for the day's own card to clear their place.
+      var late=!day&&!o,d=late?220:(o&&day?110:0);
+      if(!dy&&op===1)return;
+      e.animate([{transform:'translateY('+dy+'px)',opacity:op},{transform:'none',opacity:1}],
+        {duration:late?320:580,delay:d,easing:late?'ease-out':EASE,fill:'backwards'});
+    }else if(o&&o.o>.02){
+      e.classList.remove('gone');e.classList.add('out');e.style.top=(o.y+now)+'px';e.style.width=w+'px';
+      var a=e.animate([{opacity:o.o},{opacity:0}],{duration:200,easing:'ease-out',fill:'forwards'});
+      a.onfinish=function(){e.classList.remove('out');e.classList.add('gone');e.style.top=e.style.width='';a.cancel();};
+    }
+  });
+  if(day&&!was)btn.animate([{opacity:0},{opacity:1}],{duration:240,delay:330,fill:'backwards'});
 }
-// A day on the month opens its week with that day lit.
-function histGo(iso){HIST.mode='week';HIST.wk0=calWs(new Date(iso+'T12:00:00').getTime());HIST.day=iso;renderHist();histLit();}
+// A day on the month opens its week, then that day takes over the list.
+function histGo(iso){HIST.mode='week';HIST.wk0=calWs(new Date(iso+'T12:00:00').getTime());HIST.day=null;renderHist();histFocus(iso);}
 // The first day with anything on it, so the arrows stop where the history starts.
 function histFirst(){
   var a=null;[DB.logs,DB.walks].forEach(function(l){(l||[]).forEach(function(x){if(x.date&&(!a||x.date<a))a=x.date;});});
@@ -20757,7 +20792,7 @@ function histFirst(){
 function histCard(i){
   var L=DB.logs[i],w=W[L.day],s=histSetsOf(L);
   var m=L.marked?'Marked done':L.extra?reExtraLine(L):s.n+(s.n===1?' set':' sets')+(L.mins?' &middot; '+fmtMins(L.mins):'')+(s.pr?' &middot; <em>'+s.pr+' record'+(s.pr>1?'s':'')+'</em>':'');
-  return '<button type="button" class="hcd'+(HIST.day===L.date?' on':'')+'" onclick="histOpen('+i+')"><b>'+esc(w?w.name.replace('Optional: ',''):(L.name||'A deleted workout'))+'</b><span>'+pretty(L.date)+' &middot; '+m+'</span></button>';
+  return '<button type="button" class="hcd'+(HIST.day&&HIST.day!==L.date?' gone':'')+'" data-d="'+L.date+'" onclick="histOpen('+i+')"><b>'+esc(w?w.name.replace('Optional: ',''):(L.name||'A deleted workout'))+'</b><span>'+pretty(L.date)+' &middot; '+m+'</span></button>';
 }
 // Sessions and walks together, newest first, optionally inside [t0,t1).
 function histItems(t0,t1){
@@ -20791,15 +20826,16 @@ function histWeekHtml(){
   items.forEach(function(it){if(it.log!==undefined)on[DB.logs[it.log].date]=1;});
   for(var i=0;i<7;i++){
     var iso=isoOf(at(i)),sel=HIST.day===iso,js=new Date(at(i)).getDay();
-    strip+='<button type="button" class="hwk-c'+(on[iso]?' has':'')+(iso===todayIso?' now':'')+(sel?' sel':'')+'" aria-label="'+pretty(iso)+(on[iso]?', workout finished':'')+'" aria-pressed="'+sel+'"'+
+    strip+='<button type="button" class="hwk-c'+(on[iso]?' has':'')+(iso===todayIso?' now':'')+(sel?' sel':'')+'" data-d="'+iso+'" aria-label="'+pretty(iso)+(on[iso]?', workout finished':'')+'" aria-pressed="'+sel+'"'+
       (on[iso]?' onclick="histDay(\''+iso+'\')"':' disabled')+'><i>'+DW[js].slice(0,3)+'</i><b>'+new Date(at(i)).getDate()+'</b></button>';
   }
   var walks=items.filter(function(it){return it.walk;}),mins=walks.reduce(function(a,it){return a+(it.walk.min||0);},0);
   var ses=items.filter(function(it){return it.log!==undefined;});
   return histNav(histWeekName(wk0),'histWeek',wk0>histFirst(),wk0<ws)+'<div class="hwk">'+strip+'</div>'+
     '<div class="hscroll">'+(ses.length?ses.map(function(it){return histCard(it.log);}).join(''):'<div class="hnone">'+(wk0>=ws?'Nothing finished yet this week.':'Nothing finished this week.')+'</div>')+
-    (walks.length?'<button type="button" class="hwl" onclick="histMode(\'walks\')">'+WALKI+'<span>'+walks.length+(walks.length===1?' walk':' walks')+' &middot; '+fmtMins(mins)+'</span><i aria-hidden="true">&rsaquo;</i></button>':
-      '<div class="hrow hwalk hadd" onclick="openWalkAdd()">'+PLUS+'Add a walk</div>')+'</div>';
+    (walks.length?'<button type="button" class="hwl'+(HIST.day?' gone':'')+'" onclick="histMode(\'walks\')">'+WALKI+'<span>'+walks.length+(walks.length===1?' walk':' walks')+' &middot; '+fmtMins(mins)+'</span><i aria-hidden="true">&rsaquo;</i></button>':
+      '<div class="hrow hwalk hadd'+(HIST.day?' gone':'')+'" onclick="openWalkAdd()">'+PLUS+'Add a walk</div>')+
+    '<button type="button" class="hall" onclick="histDay(HIST.day)"'+(HIST.day?'':' hidden')+'>Whole week</button></div>';
 }
 function histNav(t,fn,back,fwd){
   var b=function(n,ok,lb,ch){return '<button type="button" class="hnav'+(ok?'':' off')+'" aria-label="'+lb+'"'+(ok?' onclick="'+fn+'('+n+')"':' disabled')+'>'+ch+'</button>';};
@@ -20991,7 +21027,6 @@ function renderHist(){
   ttl.textContent=!sub?'Workouts finished':HIST.mode==='ach'?'Marks':HIST.wkAll?'All time':histWeekName(HIST.wk0||weekStartTs());
   if(HIST.mode==='ach'){body.innerHTML=achHtml();return;}
   if(HIST.mode==='walks'){body.innerHTML=walksHtml();return;}
-  document.getElementById('histMdl').innerHTML='<svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 1l8 3v7c0 5-4 8-8 10-4-2-8-5-8-10V4z" fill="#e9a94a"/></svg>'+achGot()+' of '+ACH.length+' marks';
   [['hsegWeek','week'],['hsegCal','cal']].forEach(function(t){var b=document.getElementById(t[0]),o=HIST.mode===t[1];b.classList.toggle('on',o);b.setAttribute('aria-pressed',String(o));});
   if(HIST.mode==='week'){body.innerHTML=histWeekHtml();return;}
   var m=HIST.mon||(HIST.mon=histLatestMon()),now=new Date(),f=new Date(histFirst()),on={};
@@ -26774,6 +26809,12 @@ function demoSeed(){
   }
   log(7,'cusdemo1',{hack:S(160,[10,11,9],1),lpress:S(240,[12,11,10,13],3),dblat:S(10,[12,11,10]),plank:[{r:42,unit:'sec'},{r:41,unit:'sec'}]},47);
   log(new Date().getDay()?1:0,'cusdemo2',{bench:S(135,[8,8,8]),mbench:S(120,[10,10])},41);
+  // Last week is a full one, with two on the same day, so the day view has something to do.
+  mk('cusdemo3','Demo back','#e0b667',[['pullup','60x8\n60x8\n60x8']]);
+  var w0=new Date(weekStartTs()),lw=function(i,id,e,m){d.logs.push({date:isoOf(new Date(w0.getFullYear(),w0.getMonth(),w0.getDate()-7+i,12).getTime()),day:id,entries:e,note:'',swaps:{},mins:m,sealed:1});};
+  lw(1,'cusdemo3',{pullup:S(60,[8,8,7])},36);lw(3,'cusdemo2',{bench:S(135,[8,8,8],2),mbench:S(120,[10,10])},42);
+  lw(3,'cusdemo3',{pullup:S(60,[8,8,8],1)},22);lw(5,'cusdemo3',{pullup:S(55,[8,7,7],0)},31);
+  d.logs.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;});
   [1,6,8,9,12,16,20].forEach(function(n){d.walks.push({date:isoOf(at(n).getTime()),min:24+n,dist:1.2,steps:2600,kcal:140,bpm:104,ts:at(n).getTime()});});
   d.days[DAYS[new Date().getDay()].k]=['cusdemo1'];d.extra=['cusdemo2'];
   return d;
@@ -26784,7 +26825,7 @@ function demoStart(which){
   splashTap();
   (function go(){
     if(!splashGone){setTimeout(go,100);return;}
-    setTimeout(function(){if(which==='finished')showHistory();else openLevel('cusdemo1');},350);
+    setTimeout(function(){if(which==='finished'){showHistory();histWeek(-1);}else openLevel('cusdemo1');},350);
   })();
 }
 function sbEnd(){

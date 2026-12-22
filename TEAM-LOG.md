@@ -11,6 +11,14 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 22 Dec 2026, computer chat: v5.430, a picked day floats up, marks parked (lead)
+
+- His words: "We should have the other workouts fade and then the workouts on that day float up to the top of the list... If the user selects to see he whole week, then the other workouts fade back into the list". Built. "I didn't like that just selecting the day gave the workouts on that day a colored border. That isn't polished enough and feels half assed." Hold every screen to that.
+- Marks is off the screen: "achievements that we won't be able to rollout and polish before the year is over". Code kept, back on the backlog.
+- He asked if the missing reps warning was on purpose. It was not. Also the weight warning only fires going UP, never down. Nothing changed yet; on the roadmap.
+- Opened workout screen: he wants a better one. Mockup out, waiting on his pick.
+- The process doc is the Forge Roadmap page, https://claude.ai/artifact/Rj4oiMHPqGQC75WfSJYjAB . Update it with every block of work.
+
 ### 22 Dec 2026, computer chat: v5.428, You did is bars with a green goal line (lead)
 
 - He tried v5.427: "it looks awesome though!!" His You did pick saved: B, the bars. His note: "Line is your goal can go, we can just use a green line and text above it that just says goal and the number, that way the user know the green goal is the green line." Built and live.

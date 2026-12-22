@@ -752,15 +752,16 @@ How to get there: appears by itself before the first set of a workout when some 
 ## Workouts finished / history (histOvl)
 How to get there: "Workouts finished" button in the home footer (reads "Pieces finished" on the Forge look). Also opened by tapping a finished workout card. If no logs exist, a question "No history yet" appears instead (see Questions).
 - One fixed size. The title, buttons and days never move, whatever day, week or month is on screen.
-- A medal button by the title ("5 of 8 marks") opens the marks. Two tabs: Week and Month. The picked one is cream.
-- Back (top left) shows in an open workout, the walks and the marks, and returns to where he was.
+- Two tabs: Week and Month. The picked one is cream. No marks button (parked in v5.430).
+- Back (top left) shows in an open workout and the walks, and returns to where he was.
+- Tapping a day fades the other workouts and that day's float to the top. Whole week, or the same day again, fades the rest back in. Fast taps never leave a gap or a stuck card.
 - Week: arrows, the week's name, seven days (lit where he trained, today underlined). Tapping a lit day turns it cream and outlines its workout in the list.
 - Each workout is a name, then day, sets, time and records on one line. Tapping it opens it.
 - All the week's walks are one line with their total time, which opens the walks. With none, "Add a walk".
 - Month: days he trained are lit, and tapping one opens its week with that day lit.
 - The arrows stop at the first workout or walk and at this week or month.
 - Share shows only on an open workout. Nothing says Missed or Not done.
-MARKS: "N of 8 earned" and eight shields, gold when earned, else dim with "x of y".
+MARKS: parked, nothing on screen opens it.
 SESSION DETAIL page (tap a session):
 - Title becomes the date; workout name shows; "Extra sets" label if it was extra.
 - A time button ("Add the time" or the length) opens the minutes editor sheet to correct the length (empty or 0 clears it; over 600 caps).
