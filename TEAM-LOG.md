@@ -11,6 +11,12 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 21 Dec 2026, computer chat: owner's split, chest first, reviewed by five agents (lead)
+
+- Owner: "my primary focus is chest. Then it's upper body. And my smallest focus is legs... I'm not going to skip leg day" (legs exactly once a week). He wants significant growth, not the bare minimum.
+- Five Opus reviewers (volume, injury, exercise choice, leg day, devil's advocate) all said keep chest three days, pull twice, legs once (Wed), Sunday off, with changes: no DB shoulder press, direct triceps and biceps cut, no curls the day after Pull B, bench 140 at 2 reps in reserve, three different chest days, chest to full sets by week 2 and back and arms by week 3, deload the week the break ends or after 5 weeks, a 4 day version after the break.
+- Full plan in Arcanum-Backups/split-2026-12-21/plan-reviewed.json, on a private page for his OK. Nothing in his Forge week has changed yet.
+
 ### 21 Dec 2026, computer chat: a six day split for the owner (lead)
 
 - Owner: "we will redo our new split... i want to try to do 6 days a week during my time off." Drafted: Pull A, Legs A, Push A, Pull B, Legs B, Push B, Sunday off. Five lifts a day, two sets each the first week (60 sets), three on most lifts after (79). Every target is one he already matched or beat, checked by script against his 20 Dec backup. No Romanian deadlift, no sumo squat, hammer curl kept at 25.
