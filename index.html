@@ -3735,7 +3735,10 @@ body.forge .exc.shut{cursor:pointer;border-color:#2a1810;}
 .ex-swp{display:flex;align-items:center;gap:8px;padding:8px 13px;font-family:Barlow,sans-serif;font-weight:500;font-size:13px;line-height:1.2;color:#d6e6ff;background:linear-gradient(90deg,#1a3157,#121c30);border-bottom:1px solid #39598f;}
 .ex-swp svg{width:15px;height:15px;flex:none;fill:none;stroke:#7db4ff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 .ex-swp span{min-width:0;}
-.exc.shut .ex-swp,#sBody.rearrange .ex-swp{display:none;}
+.exc.shut .ex-swp,#sBody.rearrange .ex-swp,.ex-sw2,#sBody.rearrange .exc.shut .ex-sw2{display:none;}
+/* folded, the same words sit under the name (v5.441, owner picked B) */
+.exc.shut .ex-sw2{display:flex;align-items:center;gap:6px;margin-top:5px;font-family:Barlow,sans-serif;font-weight:500;font-size:13px;line-height:1.2;letter-spacing:0;color:#a9c8ff;}
+.ex-sw2 svg{width:15px;height:15px;flex:none;fill:none;stroke:#7db4ff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 body.forge .exc.shut .ex-mt{display:block;}
 body.forge .exc.shut .ex-tools,body.forge .exc.shut .exdrag,body.forge .exc.shut .ex-note,body.forge .exc.shut .ex-unote,
 body.forge .exc.shut .ex-stats,body.forge .exc.shut .sets,body.forge .exc.shut .shead,body.forge .exc.shut .ex-foot{display:none;}
@@ -4430,7 +4433,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div id="extraWrap">
       <div id="extraCards"></div>
       <!-- The scrap heap sits with the workouts, and only when it holds something (v5.236). -->
-      <div id="scrapLine" hidden><button class="sv-btn" onclick="openScrap()"><svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4.5h4V6M6.5 6l.7 10h5.6l.7-10M9 9v4M11 9v4"/></svg><span id="scrapLineTxt">Scrap heap</span></button></div>
+      <div id="scrapLine" hidden><button class="sv-btn" onclick="openScrap()"><svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4.5h4V6M6.5 6l.7 10h5.6l.7-10M9 9v4M11 9v4"/></svg><span id="scrapLineTxt">Deleted workouts</span></button></div>
     </div>
     <!-- It said HOLD ONE TO PLACE IT ON A DAY, and holding a card opens a menu with no day in
          it: edit, duplicate, send, delete. The gesture that really carries a workout to the
@@ -4451,9 +4454,6 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div class="sheet-btns" style="margin-top:8px">
       <div class="btn" onclick="lastDo('note')">Add a note</div>
       <div class="btn" onclick="lastDo('add')">Add one more exercise</div>
-    </div>
-    <div class="sheet-btns" style="margin-top:8px">
-      <div class="btn" onclick="lastDo()">Not yet</div>
     </div>
   </div>
 </div>
@@ -4802,10 +4802,9 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 <div class="ovl" id="scrapOvl">
   <div class="sheet" style="max-width:440px">
     <div class="dsh">
-      <span class="dst">Scrap heap</span>
+      <span class="dst">Deleted workouts</span>
       <button class="dsb dsx" onclick="closeOvl('scrapOvl')" title="Close"><svg viewBox="0 0 20 20"><path d="M6 6l8 8M14 6l-8 8"/></svg></button>
     </div>
-    <div class="mk-hint" style="margin:0 0 12px">Workouts you deleted. Put one back and it lands in your Workout Vault.</div>
     <div id="scrapBody"></div>
   </div>
 </div>
@@ -4968,7 +4967,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 <div class="ovl" id="swapOvl">
   <div class="sheet">
     <div class="sheet-head"><h3>Swap exercise</h3><button class="sheet-x" onclick="closeOvl('swapOvl')" aria-label="Close">&times;</button></div>
-    <p>This swap is for today only.</p>
+    <p>Today only.</p>
     <input class="mk-in" id="swapSearch" placeholder="Search exercises" autocomplete="off" oninput="swapList()" style="margin-bottom:10px">
     <div class="swaplist" id="swapList"></div>
   </div>
@@ -9227,7 +9226,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.440';
+var APPV='v5.441';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -14803,14 +14802,15 @@ function renderSession(){
         :(t0.type==='wr'&&!r.bw&&t0.w)?(fmtW(t0.w)+' '+wUnitName()+(t0.r?' × '+t0.r:''))
         :(t0.r?t0.r+(t0.r===1?' rep':' reps'):'');
       var planTxt=tg.length+(tg.length===1?' set':' sets')+(planAmt?' · '+planAmt:'');
+      var swn=rf.swapId?'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7h11M12 4l3 3-3 3M16 13H5M8 10l-3 3 3 3"/></svg><span>Instead of '+esc(R(row,wk).name)+'</span>':'';
       html+='<div class="exc'+(allDone?' alldone':'')+'" id="exc-'+id+'" onclick="sfTap(\''+id+'\')">'+
         // Across the top of a swapped lift: which one it stands in for (v5.440, owner picked C).
-        (rf.swapId?'<div class="ex-swp"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7h11M12 4l3 3-3 3M16 13H5M8 10l-3 3 3 3"/></svg><span>Instead of '+esc(R(row,wk).name)+'</span></div>':'');
+        (rf.swapId?'<div class="ex-swp">'+swn+'</div>':'');
       // ex-body groups everything a press-and-hold actually acts on - the name and the
       // target/last/best under it - as one box. Ringing the name alone read
       // as "rename this"; the hold changes the exercise, not what it is called. It stops short of
       // the links row below on purpose: Instructions and Add note are not part of what a hold does.
-      html+='<div class="ex-h"><div class="ex-body"><div class="ex-nrow">'+DRAGSVG+'<div class="ex-n">'+esc(r.name)+'</div><span class="ex-mt" data-plan="'+esc(planTxt)+'">'+esc(planTxt)+'</span>'+
+      html+='<div class="ex-h"><div class="ex-body"><div class="ex-nrow">'+DRAGSVG+'<div class="ex-n">'+esc(r.name)+(swn?'<div class="ex-sw2">'+swn+'</div>':'')+'</div><span class="ex-mt" data-plan="'+esc(planTxt)+'">'+esc(planTxt)+'</span>'+
             '<div class="ex-tools">'+((exInstrFor(rf.swapId||rf.exId)||figOf(rf.swapId||rf.exId)||refLink(rf.swapId||id,r.name))?'<div class="ex-more ex-how" onclick="event.stopPropagation();XMCUR=\''+id+'\';exMoreGo(\'how\')" title="How to do it" aria-label="How to do it">'+HOWI+'</div>':'')+'<div class="ex-more" onclick="event.stopPropagation();openExMore(\''+id+'\')" title="More" aria-label="More for this exercise"><svg viewBox="0 0 20 20"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg></div></div></div>';
       // Your own note on the exercise. Keyed on exId, so it follows the lift through a swap and
       // survives every session - machine seat height, a grip, a cue that only matters to you.
@@ -15920,7 +15920,9 @@ function swapList(){
   // The comparable lifts he already does come first, latest first, with what he last did (v5.439).
   var rec=axRecent(),mine=same.filter(function(k){return rec[k];}).sort(function(a,b){return rec[b].i-rec[a].i;});
   same=same.filter(function(k){return !rec[k];});
-  var html=q?'':'<div class="swapitem" onclick="doSwap(null)" style="border-color:#3a3a3c">Keep '+esc(EX[id].name)+'<small>remove any swap</small></div>';
+  // The way back shows only when there is a swap to undo (v5.441).
+  var sws=((DB.active||{})[CUR]||{}).swaps||{},sw=sws[swapTarget]||(splitSlot(swapTarget)?null:sws[id]);
+  var html=q||!sw||sw===id?'':'<div class="swapitem" onclick="doSwap(null)" style="border-color:#3a3a3c">Back to '+esc(EX[id].name)+'</div>';
   if(mine.length){
     html+='<div class="swaphead">You do these</div>';
     mine.forEach(function(k){html+=swapItem(k,rec[k]);});
@@ -17162,7 +17164,9 @@ function dsCard(id,dk){
   var w=W[id];if(!w)return '';
   var live=loggedCount(id)>0,sealed=!live&&lwOn(loggedThisWeek(),id,dk);
   var pill=live?'<span class="pill pill-live">Resume '+loggedCount(id)+'/'+totalSets(id)+'</span>':
-           sealed?'<span class="pill pill-done">'+TXT('done')+'</span>':'';
+           sealed?'<span class="pill pill-done">'+TXT('done')+'</span>':
+           // the tap always started it; now it says so (v5.441)
+           (twoOff()||wkVar(id)==='rest')?'':'<span class="nxt">Start</span>';
   return '<div class="card'+(sealed?' sealed':'')+'" style="--c:'+dayC(id)+'" onclick="closeOvl(\'dayOvl\');mkTap(\''+id+'\',\''+dk+'\')">'+
     '<div class="card-top"><span class="card-name">'+esc(w.name.replace('Optional: ',''))+'</span>'+
     '<span class="card-r">'+pill+'</span></div></div>';
@@ -17296,7 +17300,7 @@ function scrapApply(){
   var n=scrapCount();
   var L=document.getElementById('scrapLine'),T=document.getElementById('scrapLineTxt');
   if(L)L.hidden=!(n>0);   // it lives inside the Saved sheet now, so only the count decides
-  if(T)T.textContent='Scrap heap ('+n+')';
+  if(T)T.textContent='Deleted workouts ('+n+')';
 }
 function openScrap(){
   scrapDraw();
@@ -17305,7 +17309,7 @@ function openScrap(){
 function scrapDraw(){
   var b=document.getElementById('scrapBody');if(!b)return;
   var L=DB.scrap||[],h='';
-  if(!L.length)h='<div class="dsnone">Nothing in it. A workout you delete waits here.</div>';
+  if(!L.length)h='<div class="dsnone">Workouts you delete wait here.</div>';
   L.forEach(function(e,i){
     var rows=scrapRows(e.w);
     h+='<div class="scr"><div class="scr-n">'+esc(String((e.w&&e.w.name)||'A workout').replace('Optional: ',''))+'</div>'+
@@ -17382,7 +17386,7 @@ function mkDeleteX(id){
   if(openHere(id)){closeOvl('mkActOvl');mkNote('This workout has a session open. Finish it first.');return;}
   var nm=(W[id]&&W[id].name.replace('Optional: ',''))||'this workout';
   closeOvl('mkActOvl');
-  ask('Delete '+nm+'? It goes to the scrap heap, and sessions you already logged stay in your history.',function(){
+  ask('Delete '+nm+'? It goes to Deleted workouts, and sessions you already logged stay in your history.',function(){
     var back=wkUndo(id);
     scrapPut(id);
     DB.extra=(DB.extra||[]).filter(function(x){return x!==id;});
@@ -17424,7 +17428,7 @@ function mkDelete(id){
   closeOvl('mkActOvl');
   // Day-to-day model: a workout stands on one day, so a delete can only ever take the day
   // you are looking at. No other day needs naming - none is touched.
-  var msg='Delete '+nm+'? It goes to the scrap heap, and sessions you already logged stay in your history.';
+  var msg='Delete '+nm+'? It goes to Deleted workouts, and sessions you already logged stay in your history.';
   ask(msg,
     function(){
       var back=wkUndo(id);

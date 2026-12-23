@@ -11,6 +11,13 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 23 Dec 2026, computer chat: v5.441, third gym review batch built (lead)
+
+- Picked and built: words under a folded swapped lift (B), Start on the day menu, no Not yet after the last set, the way back in the swap list only when something is swapped, Scrap heap renamed Deleted workouts.
+- Sent back with a note: matching the Workouts finished switch to home. "it was a little too muted... week Tuesday and demo chest all have kind of the same shade so it kind of gets lost there's no real accentuation". Three new looks are on the next batch page.
+- Not answered: the two weeks text in Settings. Asked again.
+- Checked by tapping at 390 and 320 wide on sample data, back audit PASS. NOT seen on his phone.
+
 ### 23 Dec 2026, computer chat: v5.440, second gym review batch built (lead)
 
 - All eight picked on the page, no typed notes came through. Swap badge: C, the blue strip across the top. Quick timer: C, two barrels. Yes to: start a swapped lift at the last weight, take Pump Day out of this release, and four text cuts.
