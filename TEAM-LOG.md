@@ -11,6 +11,11 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 22 Dec 2026, computer chat: v5.434, two things on Wednesday (lead)
+
+- Owner: "why do i have 2 things on my wednesday?" Last week's Wednesday workout, done on Sunday, showed as a Bonus on this Wednesday. It now stands on Sunday, the day he did it. No log was changed.
+- Skipped tag: owner wants Skipped only on past weeks, never this one, and a way to bring a skipped workout forward. He asked for it to hang in the air while he picks the day. A playable mockup is waiting for his answer; not in the app yet.
+
 ### 22 Dec 2026, computer chat: sets from the watch, tested (lead)
 
 - The watch kept a record of 20 Dec: 6 of 8 LOG SET presses got no answer, all before phone 1.14 went on that night. With 1.14, a sleeping phone answered 7 of 7 taps from the watch. Nothing was started or logged. Details in the Android HANDOFF.md.

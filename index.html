@@ -9140,7 +9140,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.433';
+var APPV='v5.434';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -12276,7 +12276,9 @@ function markRest(k){
 // first cut of this read the recorded one only. The owner's own Sunday pump stayed invisible,
 // which was the whole point of the feature (v5.223).
 function bonusDay(L){
-  if(L.wk&&L.wk!=='*')return L.wk;
+  // The weekday it was opened from holds only while that day still plans it. A workout off the plan
+  // stands on the day he did it: last week's Wednesday, done on Sunday, sat on Wednesday (v5.434).
+  if(L.wk&&L.wk!=='*'&&(L.wk==='lw'||(DB.days[L.wk]||[]).indexOf(L.day)>=0))return L.wk;
   var t=new Date(L.date+'T12:00:00').getTime();
   if(isNaN(t))return null;
   var d=DAYS[new Date(t).getDay()];
