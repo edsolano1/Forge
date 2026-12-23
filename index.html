@@ -591,7 +591,7 @@ body.light .daybox.today > .dayglow::after{animation-duration:4.8s;opacity:.45;}
 /* The rest pill belongs to a session. On the week board it was a clock floating over a screen
    with nothing to time, and leaving a day mid-rest is not a reason to keep it hovering there.
    The countdown is in the notification shade the whole time, so nothing is lost by it going. */
-body:not(:has(#session.on)) #timerPill{display:none;}
+body:not(:has(#session.on)) #timerPill,body:not(:has(#session.on)) #lvNow{display:none;}
 
 /* ---------- SESSION ---------- */
 /* These are full-screen and fixed, so in the app build they run under both system bars: the
@@ -818,6 +818,23 @@ html.mo-off body.forge #bg > .bg-light{animation:none;opacity:.7;}
 .timer-pill.on{display:flex;}
 /* The undo note (v5.350, owner picked A of three): one line at the bottom for 5 seconds after
    something is let go, with UNDO. The line under it runs down so the time left can be seen. */
+/* Level up right after the lift (v5.444). Over the rest timer, under every sheet. */
+#lvNow{position:fixed;z-index:130;left:0;right:0;display:flex;justify-content:center;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(26px) scale(.94);transition:opacity .25s,transform .42s cubic-bezier(.2,1.5,.4,1),bottom .3s,visibility 0s .3s;}
+#lvNow.on{opacity:1;visibility:visible;transform:none;transition-delay:0s;}
+#lvNow button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;max-width:calc(100% - 32px);min-height:54px;padding:0 24px 0 14px;border-radius:99px;font:600 17px/1 var(--sans);color:#1c0f07;background:linear-gradient(180deg,#ffc061,#ff7a1a);box-shadow:0 8px 20px #000,0 0 18px rgba(255,140,40,.45);animation:lvnGlow 2.6s ease-in-out 1.6s infinite;-webkit-tap-highlight-color:transparent;}
+#lvNow.on button{pointer-events:auto;}
+#lvNow button:active{transform:scale(.95);}
+#lvNow button:focus-visible{outline:3px solid #ffd98a;outline-offset:2px;}
+#lvNow svg{width:27px;height:27px;flex:none;}
+#lvNow span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3;}
+#lvNow.calm,#lvNow.calm button{transition:none;animation:none;}
+@keyframes lvnGlow{50%{box-shadow:0 8px 20px #000,0 0 30px rgba(255,160,60,.85);}}
+#lvnSh{position:fixed;z-index:119;left:0;right:0;bottom:0;height:max(28vh,200px);pointer-events:none;opacity:0;background:linear-gradient(0deg,rgba(11,7,6,.96) 45%,rgba(11,7,6,0));}
+#lvnFx{position:fixed;z-index:125;left:0;right:0;bottom:0;height:max(25vh,186px);overflow:hidden;pointer-events:none;}
+#lvnFx i,#lvnFx u{position:absolute;display:block;opacity:0;}
+#lvnFx .ht{left:-20%;right:-20%;bottom:-70%;height:170%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,150,50,.75),rgba(255,100,20,.35) 55%,transparent);}
+#lvnFx u{width:5px;height:5px;border-radius:50%;background:#ffd58a;box-shadow:0 0 7px #ff8a1f;}
+#lvnFx i svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 6px rgba(255,138,31,.7));}
 #undoNote{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);width:min(420px,calc(100% - 32px));box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:4px 6px 4px 16px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;color:var(--txt);box-shadow:0 10px 34px rgba(0,0,0,.55);z-index:310;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;overflow:hidden;}
 #undoNote.on{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
 #undoNote span{flex:1;min-width:0;font-size:15px;color:var(--txt2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
@@ -2238,7 +2255,7 @@ body.forge .daybox.quenched .dh-d{color:#84827f;}
 #histOvl .hh{margin-bottom:12px;}
 #histShareBtn[hidden]{display:none;}
 .hsegb:focus-visible,.hwk-c:focus-visible,.hcell:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
-.hcd{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;border:1.5px solid #4a2f1c;border-radius:12px;background:#1a0f09;padding:11px 13px;margin-bottom:8px;}
+.hcd{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;border:1px solid #3a2214;border-left:4px solid #ff8a1f;border-radius:4px 12px 12px 4px;background:#120b08;padding:11px 13px;margin-bottom:8px;}
 .hcd b{display:block;font-family:'Marcellus',serif;font-weight:400;font-size:18px;line-height:1.2;color:#fff6e6;}
 .hcd span{display:block;margin-top:4px;font-size:15px;line-height:1.35;color:var(--txt2);}
 .hcd em{font-style:normal;color:#ffb866;}
@@ -2970,9 +2987,9 @@ body.light #wcover{background:linear-gradient(180deg,#04322f 0%,#021c1b 42%,#010
 /* ---------- history ---------- */
 .hh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px;}
 .hh h3{margin-bottom:0;}
-.hseg{display:flex;gap:4px;flex:1 0 100%;padding:4px;border:1px solid #4a2f1c;border-radius:12px;background:#0c0705;}
-.hsegb{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-height:42px;display:flex;align-items:center;justify-content:center;border-radius:9px;font-family:var(--sans);font-weight:600;font-size:15px;color:var(--txt2);}
-.hsegb.on{background:#ffe9cf;color:#160b03;}
+.hseg{display:flex;gap:4px;flex:1 0 100%;padding:4px;border:1px solid #4a2f1c;border-radius:99px;background:#0c0705;}
+.hsegb{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-height:42px;display:flex;align-items:center;justify-content:center;border:1.5px solid transparent;border-radius:99px;font-family:var(--sans);font-weight:600;font-size:15px;color:var(--txt2);}
+.hsegb.on{background:#24110a;border-color:#ff9a3c;color:#fff6e6;box-shadow:0 0 16px rgba(255,130,30,.5);}
 .hnav{position:relative;}
 .hscroll{max-height:calc(var(--usablevh) * .56);overflow-y:auto;}
 /* Achievements, the hallmark shelf (v5.377), behind the medal button since v5.426. */
@@ -2997,15 +3014,18 @@ body.light #wcover{background:linear-gradient(180deg,#04322f 0%,#021c1b 42%,#010
 .hnav{all:unset;box-sizing:border-box;border-radius:10px;border:1px solid #4a2f1c;background:#1a0f09;color:var(--txt2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:22px;line-height:1;width:48px;height:44px;}
 .hnav:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .hgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
-/* the week strip: seven days, lit where he trained, cream on the one picked */
+/* the week strip: no marks on the days he trained, the list under it says that (v5.444). Only the
+   one picked lights up. The month still marks them: it has no list. */
 .hwk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:12px;}
 .hwk-c,.hcell{all:unset;box-sizing:border-box;border:1px solid transparent;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--txt2);font-family:var(--sans);}
-.hwk-c{min-height:52px;border-color:#35210f;}
+.hwk-c{min-height:52px;transition:transform .3s cubic-bezier(.2,1.6,.4,1),border-color .2s,background .2s,box-shadow .2s;}
 .hwk-c i{font-style:normal;font-size:13px;line-height:1.1;}
 .hwk-c b{font-weight:500;font-size:16px;line-height:1.1;}
-.hwk-c.has,.hcell.has{border-color:#b86a2a;background:#2c180b;color:#ffe6c8;cursor:pointer;}
-.hwk-c.now b,.hcell.now{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px;}
-.hwk-c.sel{background:#ffe9cf;border-color:#ffe9cf;color:#160b03;}.hwk-c.sel b{font-weight:700;}
+.hwk-c.has{cursor:pointer;}.hcell.has{border-color:#b86a2a;background:#2c180b;color:#ffe6c8;cursor:pointer;}
+.hwk-c.now{border-color:#6b4a30;color:#fff6e6;}
+.hcell.now{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px;}
+.hwk-c.sel{background:#24110a;border-color:#ff9a3c;color:#fff6e6;box-shadow:0 0 14px rgba(255,130,30,.45);transform:translateY(-2px) scale(1.04);}.hwk-c.sel b{font-weight:700;}
+html.mo-off .hwk-c{transition:none;}
 .hcell{height:42px;font-size:15px;}
 .hnav.off{opacity:.25;pointer-events:none;}
 .hnone{color:var(--txt2);font-size:15px;padding:14px 4px 18px;text-align:center;}
@@ -4322,15 +4342,6 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     
   </div>
 </div>
-<!-- Machine steps (v5.418): how much this machine goes up by, asked once per lift and kept. -->
-<div class="ovl" id="msOvl">
-  <div class="sheet" style="max-width:420px">
-    <h3 id="msTtl">How much does this machine go up by?</h3>
-    <div class="footnote" id="msWhy" style="margin:0 2px 12px"></div>
-    <div class="pk-kits" id="msChips"></div>
-    <div class="sheet-btns" style="margin-top:16px"><div class="btn" id="msNo" onclick="msPick(0)">Not sure</div></div>
-  </div>
-</div>
 <div class="ovl" id="exNoteOvl">
   <div class="sheet" style="max-width:420px">
     <h3 id="exNoteName" data-ttl="Your note">Note</h3>
@@ -4760,7 +4771,6 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
         <svg class="chv" viewBox="0 0 20 20"><path d="M8 5l5 5-5 5"/></svg>
       </button>
     </div>
-    <div class="footnote" style="margin:8px 2px 0">New phone, or something went wrong. It asks you twice.</div>
     </div>
     <div class="set-card">
     <div class="set-sec">Learn</div>
@@ -4770,7 +4780,6 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
          NO HINTS turns them off. -->
     <div class="sfx-lbl"><span>Hints</span></div>
     <div class="presets" style="grid-template-columns:1fr" id="hintRow"></div>
-    <div class="footnote" style="margin:6px 2px 0">They appear as you go. Each one stops once you tap it.</div>
     <!-- The sandbox came off this sheet at release (Aug 23) as a dev tool, and came back
          (v5.41) as a user feature: it replays the whole first run - welcome, ritual,
          generated week - in a copy where nothing is saved, and leaving throws it all away. -->
@@ -9221,7 +9230,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.443';
+var APPV='v5.444';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -10165,9 +10174,9 @@ function backHeld(exId,slot){
   for(var k in b)if(b[k]===v&&k.slice(k.indexOf('|')+1)===sk)return true;
   return false;
 }
-function isReady(exId,tgts,slot){
-  if(backHeld(exId,slot))return false;
-  var L=lastForSlot(exId,slot);
+function isReady(exId,tgts,slot,live){
+  if(!live&&backHeld(exId,slot))return false;
+  var L=live||lastForSlot(exId,slot);
   if(!L||L.sets.length<tgts.length)return false;
   for(var i=0;i<tgts.length;i++){
     var t=tgts[i],s=L.sets[i];
@@ -10344,40 +10353,15 @@ function paceFor(id,w){var u=paceU(id,w);return u?ls(u):0;}
 // time"). So each lift can remember how its machine steps, set once by him, never guessed from
 // the log (the v5.354 lesson). Once set, a level up, Ease in, Reforge's notch, the number
 // sheet's plus and minus and the watch wheel all move by it, snapped to that machine's own
-// rungs: 235 eased is 220, raised is 240. Not set, nothing changes. Set from the lift's menu;
-// it is no longer asked mid workout (v5.421). DB.mstep[exId] is the step in pounds; DB.msAsk[exId] means asked.
+// rungs: 235 eased is 220, raised is 240. Not set, nothing changes. DB.mstep[exId] is the step in pounds.
+// The row that set it left the lift's menu in v5.444 (owner): the next gym's machine steps differently,
+// so it could not be pinned down. A step saved before that is still followed.
 function mStep(id){var s=(DB.mstep||{})[slotBase(id)];return s>0?s:0;}
 function mNext(x,dn,s){
   var k=x/s,q=dn?Math.ceil(k-0.002)*s:Math.floor(k+0.002)*s,n=dn?q-s:q+s;
   return n<0?0:Math.round(n*100)/100;
 }
 function mStepDsp(lb){return UNIT_KG?Math.round(lb/LB_PER_KG*100)/100:lb;}
-function mStepChoices(){return UNIT_KG?[1,2.5,5,10]:[2.5,5,10,15,20];}
-function mStepOk(id,name){var d=EX[id]||{};return !(d.cardio||d.bw||isDb(id,name||d.name));}
-var MSID=null;
-function msOpen(id,why){
-  if(!mStepOk(id))return false;
-  MSID=id;var cur=mStep(id),nm=(EX[id]||{}).name||'this machine';
-  document.getElementById('msTtl').textContent='How much does '+nm+' go up by?';
-  document.getElementById('msWhy').textContent=why==='ask'
-    ?'You changed the weight Forge planned. Tell it the machine\'s step and it will only offer weights this machine has.'
-    :'Forge will only offer weights this machine has: level ups, easing back in, and plus and minus.';
-  document.getElementById('msChips').innerHTML=mStepChoices().map(function(v){
-    var lb=UNIT_KG?Math.round(v*LB_PER_KG*100)/100:v,on=cur&&Math.abs(mStepDsp(cur)-v)<0.01;
-    return '<button class="pk-kit'+(on?' on':'')+'" onclick="msPick('+lb+')">'+v+' '+wUnitName()+'</button>';}).join('');
-  document.getElementById('msNo').textContent=cur?'Clear it':'Not sure';
-  document.getElementById('msOvl').classList.add('on');
-  return true;
-}
-function msPick(lb){
-  var id=MSID;if(!id)return;
-  DB.mstep=DB.mstep||{};DB.msAsk=DB.msAsk||{};
-  if(lb>0)DB.mstep[id]=lb;else delete DB.mstep[id];
-  DB.msAsk[id]=1;saveDB();
-  closeOvl('msOvl');MSID=null;
-  try{if(sessionOpen())renderSession();}catch(e){}
-  try{wearPush();}catch(e){}
-}
 function stepFor(id,w){
   if(!UNIT_KG)return 2.5;
   return w>=40?5:2.5;
@@ -10462,7 +10446,9 @@ function lvSuggest(id,name,w,reps,down){
 }
 // Every lift that met all its targets last time, with the numbers it would move to. Nothing
 // is written until the sheet is confirmed - this only describes the change.
-function levelPlan(wk,showAll){
+// now: a row in the workout that is open. Only that row is judged, by the sets just done today and
+// not by the last saved workout (v5.444).
+function levelPlan(wk,showAll,now){
   var w=W[wk],out=[];
   if(!w)return out;
   var A=DB.active[wk];
@@ -10470,13 +10456,17 @@ function levelPlan(wk,showAll){
     // resolve through any swap: readiness and the raise both belong to the lift actually
     // performed, not to the plan slot it sits in
     var rf=rowFor(A&&A.swaps,row,wk);
-    var id=rf.exId;
+    var id=rf.exId,live=null;
+    if(now){
+      if(rf.id!==now||!A)return;
+      live={sets:(A.entries[now]||[]).filter(Boolean),date:A.date};
+    }
     var tg=rf.data.sets.split('\n').map(parseTarget);
     // Per row, not per lift: a lift built twice in one day is two rows with two sets of targets,
     // and each is judged against its own block's last run (lastForSlot). Reading both blocks
     // joined together compared the back-off row against the heavy sets by index.
-    if(!isReady(id,tg,rf.id))return;
-    var L=lastForSlot(id,rf.id);
+    if(!isReady(id,tg,rf.id,live))return;
+    var L=live||lastForSlot(id,rf.id);
     var lines=rf.data.sets.split('\n');
     // A declined raise is keyed by the row's slot when the row is a repeat, so refusing the
     // back-off block's offer does not silence the heavy block's, or the other way round.
@@ -10530,8 +10520,8 @@ function levelPlan(wk,showAll){
     // A declined raise stays declined until the lift is beaten again. The signature pins the
     // refusal to one session and one set of targets, so a newer log - or a target that moved
     // for any other reason - brings the arrow back on its own.
-    if(!showAll&&(DB.upSkip||{})[sk]===skipSig(id,lines))return;
-    out.push({id:id,name:rf.data.name,from:lines,to:next,est:est,slot:rf.id,baseId:rf.baseId,swapped:!!rf.swapId,sk:sk});
+    if(!showAll&&(DB.upSkip||{})[sk]===skipSig(id,lines,live&&live.date))return;
+    out.push({live:live,id:id,name:rf.data.name,from:lines,to:next,est:est,slot:rf.id,baseId:rf.baseId,swapped:!!rf.swapId,sk:sk});
   });
   return out;
 }
@@ -10710,8 +10700,9 @@ function easeAll(){
   return out;
 }
 // What the notice has already been shown for. It asks again only when the list itself changes.
-function skipSig(exId,lines){
-  var L=lastFor(exId);
+// at: the date of a workout still open, for a level up taken before it is saved (v5.444).
+function skipSig(exId,lines,at){
+  var L=at?{date:at}:lastFor(exId);
   return (L&&L.date||'')+'|'+lines.join(',');
 }
 var LVLWK=null,LVLALL=false;
@@ -10860,7 +10851,7 @@ function lvLine(lines,inv){
   lines.forEach(function(x){var t=parseTarget(x);if(!hit&&(t.type!=='wr'||!(top>0)||t.w===top))hit=t;});
   return hit||parseTarget(lines[0]);
 }
-function lvDid(p){var L=lastForSlot(p.id,p.slot);return L?p.from.map(function(f,i){return {t:parseTarget(f),s:L.sets[i]};}).filter(function(x){return x.s&&x.s.r>0;}):[];}
+function lvDid(p){var L=p.live||lastForSlot(p.id,p.slot);return L?p.from.map(function(f,i){return {t:parseTarget(f),s:L.sets[i]};}).filter(function(x){return x.s&&x.s.r>0;}):[];}
 // What he did, a bar a set against one green goal line. Gold is past the goal, in reps or in weight.
 // Heavier than the goal is said once at the top. Sets with different weights show theirs in place of
 // Set 1, and sets with different goals keep the one line and say 11/12.
@@ -10981,7 +10972,10 @@ function lvSave(){
     return (t.w>0?Math.max(0,Math.round((t.w+dw)*100)/100):t.w)+'x'+n;
   });
   p.to=to;p.pick=d?'up':'no';
-  LVP=null;closeOvl('editOvl');edCtx=null;
+  LVP=null;
+  // the other half of a superset is offered next
+  if(LVN.pick){LVN.pick=null;if(LVN.q.length)LVN.t=setTimeout(function(){lvnNext(false);},900);}
+  closeOvl('editOvl');edCtx=null;
   if(L.i!==null){if(d){sfx(luQuench);pyroAct('lvlPy','cheer',1000);}lvlDraw();return;}
   if(d)sfx(luQuench);
   // The sets not done yet take the new number, even one he had already changed by hand today.
@@ -11014,7 +11008,7 @@ function lvlWrite(items){
     if(!wrote){DB.up[p.id]=p.to.join('\n');(DB.upLib=DB.upLib||{})[p.id]=Date.now();}   // upLib: when, for swLast
     // Answered, whatever he picked (v5.426). A pick below what he already did still counts as beaten,
     // and the tag came straight back. It is quiet until he does the lift again.
-    DB.upSkip[p.sk||p.id]=skipSig(p.id,p.to);
+    DB.upSkip[p.sk||p.id]=skipSig(p.id,p.to,p.live&&p.live.date);
     // When this target was written. Until the lift is logged again, it has not been tried, so the
     // out of reach check leaves it alone (v5.232).
     DB.upAt=DB.upAt||{};DB.upAt[p.sk||p.id]=Date.now();
@@ -11036,7 +11030,7 @@ function applyLevel(){
 // The sound was already played on the row (v5.363), so this one writes silently.
 function lvlFinish(ups,nos){
   DB.upSkip=DB.upSkip||{};
-  nos.forEach(function(p){DB.upSkip[p.sk||p.id]=skipSig(p.id,p.from);});
+  nos.forEach(function(p){DB.upSkip[p.sk||p.id]=skipSig(p.id,p.from,p.live&&p.live.date);});
   if(ups.length)lvlWrite(ups);
   else saveDB();
   if(document.getElementById('lvlOvl').classList.contains('on'))closeOvl('lvlOvl');
@@ -14428,6 +14422,7 @@ function openW(wk,dk){
   pageTurn(false,function(){openWNow(wk,dk);});
 }
 function openWNow(wk,dk){
+  lvnOff();
   // Started from Saved workouts, the list used to stay up over the session (v5.327).
   try{var svo=document.getElementById('savedOvl');if(svo&&svo.classList.contains('on')){svo._instant=1;closeOvl('savedOvl');}}catch(e){}
   // A session with nothing in it yet opens on its first lift, not where the last one ended.
@@ -15303,7 +15298,7 @@ function edDrumOpen(curEl){
   B.forEach(function(D){D.paint();});write();
 }
 function toggleSet(id,i,rest,unit){
-  initAudio();stopRestAlert();
+  initAudio();stopRestAlert();lvnOff();
   // The moment browsing becomes training: first set into this workout while another session
   // holds logged sets. Ask now - close that one out, or go back to it - never earlier.
   var others=CUR===OLDW?[]:openElsewhere(CUR);
@@ -15397,6 +15392,7 @@ function toggleSet(id,i,rest,unit){
     // The rest still counting from the set before is over too: no next set is left to be ready.
     if(dayDone&&timerInt&&!A.old)stopTimer();
     if(!A.old)try{idleArm();}catch(e){}                     // still there? five minutes after the rest
+    try{if(!dayDone&&!A.old&&!A.re)lvnSoon(id);}catch(e){}   // every set met the goal: level up while he is still at it
     try{if(dayDone&&!A.old)lastSoon(gr);}catch(e){}         // that was your last set
     if(!A.old)try{rfSoon(id,i,exId,e,dayDone);}catch(err){}   // v5.362: two light sessions in a row
     if(!A.old)WEARJUST={id:id,i:i,g:gr,t:wearSetText(e)};   // v5.284: what this set graded, for the wrist's own cue
@@ -15422,6 +15418,91 @@ function toggleSet(id,i,rest,unit){
   }
   delete holdAcc[key];delete holdBreak[key];delete pauseAt[key];
   saveDB();updateProg();
+}
+// ---- LEVEL UP RIGHT AFTER THE LIFT (v5.444, owner, 23 Dec) ----
+// "It's still fresh in their head... they can see what the weight stack goes by instead of trying
+// to recall it from memory after the workout." When the last set of a lift lands and every set met
+// its goal, a filled button comes up over the rest timer with a short rise of heat and arrows (he
+// picked Heat of three). It is an option, never a question: the next logged set puts it away and
+// the finish screen still lists it. A superset waits until all its halves are done and offers them
+// one at a time. The last lift of the day does not offer, the finish screen is a tap away. Judged
+// from the open workout (levelPlan's now), so nothing is written until he picks.
+var LVN={t:null,iv:null,q:[],p:null,wk:null,pick:null};
+function lvnBox(){
+  var b=document.getElementById('lvNow');
+  if(!b){b=document.createElement('div');b.id='lvNow';b.setAttribute('role','status');document.body.appendChild(b);}
+  return b;
+}
+function lvnHide(){clearInterval(LVN.iv);LVN.iv=null;var b=document.getElementById('lvNow');if(b)b.classList.remove('on');}
+function lvnOff(){
+  clearTimeout(LVN.t);LVN.t=null;LVN.q=[];LVN.p=null;LVN.pick=null;lvnHide();
+  ['lvnFx','lvnSh'].forEach(function(k){var e=document.getElementById(k);if(e)e.remove();});
+}
+function lvnPlan(slot){var p=levelPlan(CUR,false,slot)[0];return p?lvPrep(p):null;}
+function lvnSoon(id){
+  if(!sessionOpen())return;
+  var u=sfUnits().filter(function(x){return x.has(id);})[0];
+  if(!u||!u.done)return;
+  var q=u.cards.map(function(c){return c.id.slice(4);}).filter(function(s){return !!lvnPlan(s);});
+  if(!q.length)return;
+  // after the stamp has landed and the next lift has opened
+  LVN.wk=CUR;LVN.q=q;LVN.t=setTimeout(function(){lvnNext(true);},1500);
+}
+function lvnNext(fx){
+  LVN.p=null;lvnHide();
+  if(LVN.wk!==CUR||!sessionOpen())return;
+  while(LVN.q.length&&!LVN.p)LVN.p=lvnPlan(LVN.q.shift());
+  if(LVN.p)lvnShow(fx);
+}
+function lvnShow(fx){
+  var p=LVN.p,b=lvnBox(),calm=lvlCalm()||document.hidden;
+  b.innerHTML='<button type="button" onclick="lvnGo()">'+BICEP+'<span></span></button>';
+  b.querySelector('span').textContent='Level up '+p.name;
+  b.classList.toggle('calm',calm);
+  lvnPlace();clearInterval(LVN.iv);LVN.iv=setInterval(lvnPlace,250);
+  if(fx&&!calm&&!topOvl())lvnHeat();
+  setTimeout(function(){if(LVN.p===p)b.classList.add('on');},calm?20:240);
+}
+// Over the rest timer, or over an Undo, or at the foot when neither is up.
+function lvnPlace(){
+  var y=innerHeight-22;
+  ['timerPill','undoNote'].forEach(function(k){
+    var e=document.getElementById(k),r=e&&e.classList.contains('on')&&e.getBoundingClientRect();
+    if(r&&r.height&&r.top>innerHeight/2)y=Math.min(y,r.top-8);
+  });
+  lvnBox().style.bottom=Math.round(innerHeight-y)+'px';
+}
+function lvnGo(){
+  var p=LVN.p&&LVN.wk===CUR?lvnPlan(LVN.p.slot):null;   // a set may have been changed since
+  if(!p){lvnOff();return;}
+  LVN.p=null;lvnHide();LVLWK=CUR;LVN.pick=p;lvOpen(p,null);
+}
+// Shut without Done: the button is there again, quietly.
+function lvnBack(){
+  var p=LVN.pick;LVN.pick=null;
+  if(p&&LVN.wk===CUR){LVN.q.unshift(p.slot);LVN.t=setTimeout(function(){lvnNext(false);},300);}
+}
+function lvnHeat(){
+  if(!Element.prototype.animate)return;
+  ['lvnFx','lvnSh'].forEach(function(k){var e=document.getElementById(k);if(e)e.remove();});
+  var sh=document.createElement('div'),z=document.createElement('div'),W=innerWidth,H,n,i;
+  sh.id='lvnSh';z.id='lvnFx';z.setAttribute('aria-hidden','true');sh.setAttribute('aria-hidden','true');
+  z.innerHTML='<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="lvnG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a0"/><stop offset=".45" stop-color="#ffb03e"/><stop offset="1" stop-color="#e8590c"/></linearGradient></defs></svg><i class="ht"></i>';
+  document.body.appendChild(sh);document.body.appendChild(z);H=z.offsetHeight;
+  sh.animate([{opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.6},{opacity:0}],{duration:2300,fill:'both'});
+  z.querySelector('.ht').animate([{transform:'translateY(45%) scale(.8)',opacity:0},{transform:'none',opacity:1,offset:.3},{transform:'translateY(-4%) scale(1.05)',opacity:.8,offset:.55},{transform:'translateY(12%)',opacity:0}],{duration:2200,easing:'ease-out',fill:'both'});
+  for(n=-2;n<=2;n++){
+    var a=Math.abs(n),w=46-a*7,e=document.createElement('i');
+    e.style.cssText='width:'+w+'px;height:'+w*1.2+'px;top:0;left:'+(W/2+n*W*.19-w/2)+'px';
+    e.innerHTML='<svg viewBox="0 0 40 48"><path d="M20 2 38 22H28V46H12V22H2Z" fill="url(#lvnG)" stroke="#7a3208" stroke-width="2" stroke-linejoin="round"/></svg>';
+    z.appendChild(e);
+    e.animate([{transform:'translateY('+H+'px) scale(.7)',opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.74},{transform:'translateY('+(6+a*20)+'px)',opacity:0}],{duration:1650,delay:130+a*130,easing:'cubic-bezier(.35,.45,.5,.95)',fill:'both'});
+  }
+  for(i=0;i<20;i++){
+    var u=document.createElement('u');u.style.left=W*(.05+.9*((i*37%20)/20))+'px';u.style.top=H+'px';z.appendChild(u);
+    u.animate([{transform:'none',opacity:0},{opacity:1,offset:.2},{transform:'translate('+(i%5-2)*12+'px,'+(-H*(.55+(i%4)*.13))+'px) scale(.3)',opacity:0}],{duration:900+(i%5)*130,delay:120+i*38,easing:'ease-out',fill:'both'});
+  }
+  setTimeout(function(){z.remove();sh.remove();},2400);
 }
 // ---- one lift open at a time (v5.292) ----
 // SF.id is the row the lifter is on. A superset opens and shuts as one, because its halves take
@@ -15645,15 +15726,13 @@ function openExMore(id){
     hist:'<svg viewBox="0 0 20 20"><path d="M3 15V9M7.3 15V5M11.6 15v-4M16 15V7"/></svg>',
     note:'<svg viewBox="0 0 20 20"><path d="M4 3.5h9l3 3v10h-12z"/><path d="M7 8.5h6M7 12h4"/></svg>',
     swap:'<svg viewBox="0 0 20 20"><path d="M3 7h11l-2.6-2.6M17 13H6l2.6 2.6"/></svg>',
-    edit:'<svg viewBox="0 0 20 20"><path d="M4 6h12M4 10h12M4 14h12"/></svg>',
-    step:'<svg viewBox="0 0 20 20"><path d="M4 16h3v-3h3v-3h3V7h3V4"/></svg>'};
+    edit:'<svg viewBox="0 0 20 20"><path d="M4 6h12M4 10h12M4 14h12"/></svg>'};
   function row(k,label,small){
     return '<button class="xm-row" onclick="exMoreGo(\''+k+'\')">'+I[k]+'<span>'+label+'</span>'+(small?'<small>'+small+'</small>':'')+'</button>';
   }
   var h='';
   if(m.hist)h+=row('hist','History');
   h+=row('note','Your note',m.note?'Saved':'');
-  if(mStepOk(m.ex,m.name)){var ms=mStep(m.ex);h+=row('step','Machine steps',ms?mStepDsp(ms)+' '+wUnitName():'Not set');}
   h+=row('swap','Swap this exercise');
   h+=row('edit','Edit this workout');
   document.getElementById('exMoreList').innerHTML=h;
@@ -15666,7 +15745,6 @@ function exMoreGo(k){
   else if(k==='hist')openExHist(m.ex);
   else if(k==='note')openExNote(m.ex);
   else if(k==='swap')openSwap(m.row);
-  else if(k==='step')msOpen(m.ex,'menu');
   else if(k==='edit')openExEdit(id);
 }
 // ---- that was your last set (x1) ----
@@ -21619,6 +21697,7 @@ function closeOvl(id){
   if(id==='instrOvl')insAnimStop();
   if(id==='lvlOvl')lvlStop();
   if(id==='rfOvl')rfStop();
+  if(id==='editOvl'&&LVN.pick)lvnBack();
   document.getElementById(id).classList.remove('on');
   if(id==='askOvl')askDrain();   // whatever was asked while this one was up gets its turn
 }
@@ -27454,6 +27533,14 @@ function demoSkips(d,mk){
   d.days={sun:[],mon:['cusdemo3'],tue:['cusdemo2'],wed:[],thu:['cusdemo1'],fri:[],sat:['cusdemo5']};
   d.wplan={};d.wplan[pwStart(1).getTime()]={mon:[['cusdemo3','',0]],tue:[['cusdemo4','',0]],wed:[['cusdemo2','',0]],thu:[['cusdemo5','',0]]};
 }
+// Two sets of the first lift are done, so the next tap is the one that earns the level up.
+function demoLift(){
+  openW('cusdemo1',DAYS[new Date().getDay()].k);
+  setTimeout(function(){
+    var r=document.querySelectorAll('#exc-hack .srow .chk');if(r.length<3)return;
+    r[0].click();r[1].click();stopTimer();
+  },700);
+}
 function demoStart(which){
   SBDEMO=which;STARTPEND=false;sbStart(demoSeed(which));STARTPEND=false;
   document.getElementById('sbxTxt').textContent='DEMO \u00b7 nothing here is saved';
@@ -27461,7 +27548,7 @@ function demoStart(which){
   (function go(){
     if(!splashGone){setTimeout(go,100);return;}
     setTimeout(function(){if(which==='workout'){showHistory();histWeek(-1);setTimeout(function(){histOpen(DB.logs.map(function(L){return L.day;}).lastIndexOf('cusdemo1'));},900);}
-      else if(which==='finished'){showHistory();histWeek(-1);}else if(which==='vault')savedTap();else if(which==='skipped')pwGo(1);else{openLevel('cusdemo1');if(which==='reps')setTimeout(function(){lvPick(LVLPLAN.map(function(x){return x.sugK;}).indexOf('r'));document.getElementById('edBig').value=16;lvIn();},500);}},350);
+      else if(which==='finished'){showHistory();histWeek(-1);}else if(which==='vault')savedTap();else if(which==='skipped')pwGo(1);else if(which==='levelup')demoLift();else{openLevel('cusdemo1');if(which==='reps')setTimeout(function(){lvPick(LVLPLAN.map(function(x){return x.sugK;}).indexOf('r'));document.getElementById('edBig').value=16;lvIn();},500);}},350);
   })();
 }
 function sbEnd(){
@@ -27514,7 +27601,7 @@ function sbEnd(){
   }
   setTimeout(function(){autoRun(weekHello);},900);
   initBack();
-  try{var dm=/[?&]demo=(level|reps|finished|workout|vault|skipped)\b/.exec(location.search);if(dm)demoStart(dm[1]);}catch(e){}
+  try{var dm=/[?&]demo=(levelup|level|reps|finished|workout|vault|skipped)\b/.exec(location.search);if(dm)demoStart(dm[1]);}catch(e){}
   // Android 13 and up will not deliver a notification until the app has asked. That ask used to
   // happen here, a second into the very first launch, on top of the welcome: a permission box
   // before the app had said what it was for, which is the one moment somebody is most likely to

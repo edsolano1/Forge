@@ -942,3 +942,7 @@ Gym review batch four (v5.442)
 - What do you have has no line under the title. Workout settings says Which day.
 Start after moving the week (v5.443)
 - Move a workout onto a day that has passed. Start stays on the next workout from today on.
+
+Level up right after the lift (v5.444)
+- Finish a lift with every goal met: the button shows over the timer, the pick saves, Undo works, and the finish does not ask again.
+- Log the next set without tapping it: the button goes away and the finish still lists it.
