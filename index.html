@@ -2119,7 +2119,7 @@ body.forge .daybox.today .card{border-color:#a0521c;border-top-color:#c06a30;
   box-shadow:inset 0 1px 0 rgba(255,215,170,.18),0 0 24px -6px rgba(255,120,30,.55),0 10px 22px -10px rgba(0,0,0,.95);}
 /* The name owns the width (v5.165): it wraps to a second line instead of cutting off mid-word,
    and the pills beside it are compact. The set count is gone, so the second line is free. */
-body.forge .card .card-name{font-size:16px;white-space:normal;overflow:hidden;text-overflow:clip;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word;}
+body.forge .card .card-name{font-size:16px;white-space:normal;overflow:hidden;text-overflow:clip;line-height:1.15;padding-bottom:2px;margin-bottom:-2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word;}
 body.forge .card-r .pill{font-size:10px;letter-spacing:.04em;padding:3px 6px;}
 body.forge .card-r{gap:6px;}
 body.forge .card-r .lvl{width:22px;height:22px;border-radius:8px;}
@@ -2542,17 +2542,25 @@ body.wkpast .pw-dots i.on::before{background:#9fb0c2;}
 .pw-back[hidden]{display:none;}
 .pwc{cursor:pointer;}
 /* Skipped on a week that is over, and the hoist that moves it to this week (v5.435). */
-.pwskip{border-style:dashed;}.pwskip .card-name{color:#dcc0a6;}.pwskip .pill-wait{color:#c0a083;}
-.fwd-go{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:44px;margin-top:9px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #e0792c;border-radius:999px;background:linear-gradient(180deg,#57290f,#351708);color:#ffdcb8;font:600 15px var(--sans);box-shadow:inset 0 1px 0 rgba(255,210,160,.22),0 0 14px -5px rgba(255,122,26,.8);position:relative;z-index:1;transition:transform .12s;}
-.fwd-go:active{transform:scale(.975);}.fwd-go:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.pwskip{border-style:dashed;display:flex;align-items:center;gap:10px;}.pwskip .card-name{color:#dcc0a6;}.pw-b{flex:1;min-width:0;}
+.fwd-go{all:unset;box-sizing:border-box;cursor:pointer;flex:none;min-height:34px;padding:0 11px;display:flex;align-items:center;gap:5px;border:1px solid #e0792c;border-radius:999px;background:linear-gradient(180deg,#57290f,#351708);color:#ffdcb8;font:600 14px var(--sans);white-space:nowrap;position:relative;z-index:1;transition:transform .12s;}
+.fwd-go::after{content:'';position:absolute;inset:-9px -8px;}
+.fwd-go:active{transform:scale(.96);}.fwd-go:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 /* The past week is drawn cold; the one thing to press on it stays warm. */
 body.forge.wkpast .fwd-go{filter:hue-rotate(-168deg) saturate(1.7);}
-.fwd-go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-#lookBody{max-height:46vh;overflow-y:auto;margin:6px 0 0;}
-.look-r{display:flex;align-items:center;gap:14px;min-height:54px;padding:8px 0;border-bottom:1px solid #2a1810;}.look-r:last-child{border:0;}
-.look-r b{flex:1;min-width:0;font:400 17px/1.2 Marcellus,serif;color:var(--txt);}
-.look-r span{flex:none;text-align:right;font-size:14px;line-height:1.3;color:var(--txt2);}.look-r i{display:block;font-style:normal;font-weight:600;font-size:17px;color:var(--txt);}
-#lookGo{flex:1.7;white-space:nowrap;}
+.fwd-go svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;}
+/* This week has already passed (v5.436): small, with the calendar springing out of the top. */
+#oldOvl .sheet{position:relative;overflow:visible;text-align:center;padding:50px 16px 16px;max-width:380px;}#oldOvl .sheet-grab::before{display:none;}
+#oldOvl h3{font-size:20px;line-height:1.2;margin:0 0 4px;}#oldSub{margin:0;font-size:15px;line-height:1.35;color:var(--txt2);}
+#oldOvl .sheet-btns .btn{white-space:nowrap;padding:0 6px;}#oldOvl .btn[hidden]{display:none;}
+#oldOvl .sheet-x{position:absolute;top:10px;right:10px;margin:0;}
+#oldMark{position:absolute;left:50%;top:-32px;width:66px;height:66px;margin-left:-33px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6));}
+#oldOvl.on #oldMark{animation:oldBoo .6s .12s cubic-bezier(.3,1.7,.45,1) both;}#oldOvl.on #oldMark svg{animation:oldWag .5s .66s ease-in-out;}
+#oldMark svg{display:block;width:100%;height:100%;}
+@keyframes oldBoo{0%{opacity:0;transform:translateY(50px) scale(.3);}25%{opacity:1;}55%{transform:translateY(-18px) scale(1.15);}100%{opacity:1;transform:none;}}
+@keyframes oldWag{20%{transform:rotate(-13deg);}45%{transform:rotate(11deg);}70%{transform:rotate(-6deg);}}
+@media (prefers-reduced-motion:reduce){#oldOvl.on #oldMark,#oldOvl.on #oldMark svg{animation:none;}}
+.hed{padding:12px 2px 2px;font-size:14px;color:var(--txt2);}
 .pwmoved .pill-bonus{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 60%,transparent);}
 .card.landed{animation:fwdLand .75s cubic-bezier(.2,1.2,.35,1) .24s both;}
 @keyframes fwdLand{0%{transform:translateY(-34px) scale(1.06);opacity:0;box-shadow:0 26px 34px -12px rgba(255,122,26,.65);}55%{transform:none;opacity:1;box-shadow:0 0 26px 2px rgba(255,138,31,.6);}100%{transform:none;box-shadow:0 0 0 0 rgba(255,138,31,0);}}
@@ -4828,13 +4836,14 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
   </div>
 </div>
 
-<!-- What a skipped workout holds. Look only (v5.435). -->
-<div class="ovl" id="lookOvl">
+<!-- A workout tapped on a week that is over (v5.436). -->
+<div class="ovl" id="oldOvl">
   <div class="sheet">
-    <div class="sheet-head"><h3 id="lookTtl">Workout</h3><button class="sheet-x" onclick="closeOvl('lookOvl')" aria-label="Close">&times;</button></div>
-    <p id="lookSub"></p>
-    <div id="lookBody"></div>
-    <div class="sheet-btns"><div class="btn" onclick="closeOvl('lookOvl')">Close</div><div class="btn btn-go" id="lookGo" onclick="lookMove()">Move to this week</div></div>
+    <div id="oldMark"><svg viewBox="0 0 76 76" aria-hidden="true"><defs><linearGradient id="oldMk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd08a"/><stop offset=".55" stop-color="#ff8a1f"/><stop offset="1" stop-color="#c85a14"/></linearGradient></defs><rect x="9" y="13" width="58" height="55" rx="13" fill="url(#oldMk)" stroke="#ffe0b0" stroke-width="2"/><path d="M10 28h56" stroke="#7a3410" stroke-width="2.5"/><path d="M24 7v12M52 7v12" stroke="#ffe9c8" stroke-width="5.5" stroke-linecap="round"/><path d="M38 34.5v14" stroke="#2a1206" stroke-width="7" stroke-linecap="round"/><circle cx="38" cy="58.5" r="4.1" fill="#2a1206"/></svg></div>
+    <button class="sheet-x" onclick="closeOvl('oldOvl')" aria-label="Close">&times;</button>
+    <h3 id="oldTtl">This week has already passed</h3>
+    <p id="oldSub"></p>
+    <div class="sheet-btns"><div class="btn" id="oldGo" onclick="oldGo()">Open workout</div><div class="btn btn-go" id="oldMove" onclick="oldMove()">Move to this week</div></div>
   </div>
 </div>
 
@@ -9220,7 +9229,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.435';
+var APPV='v5.436';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -9248,6 +9257,7 @@ var saveT=null;
 // quarter-second before Android froze or killed the tab was never persisted - on relaunch
 // the session came back empty and reconcileActive then deleted the stub outright.
 function persistNow(){
+  if(typeof OLDV!=='undefined'&&OLDV){setTimeout(persistNow,0);return;}   // never while history is narrowed (oldView)
   clearTimeout(saveT);saveT=null;
   if(SANDBOX)return;   // both run on a swapped-in DB; nothing they do may reach storage
   var sv=null;
@@ -9763,6 +9773,7 @@ function invEx(exId){
 // A record means you expressed more strength than ever before - at ANY rep count - not
 // that you put a bigger number on the bar. Scored, not compared digit by digit.
 function setGrade(exId,set){
+  if(!OLDV&&CUR===OLDW&&oldIs())return oldView(function(){return setGrade(exId,set);});
   if(!set||(!set.w&&!set.r))return null;
   var b=bestEver(exId);
   if(!b)return 'first';                    // nothing to beat yet - set the baseline
@@ -12067,8 +12078,7 @@ function calBind(){
 // on the board without going into Workouts finished. Swipe the board right for the week before,
 // left to come forward; the dots show where you are and can be tapped. A past week is cooled iron
 // (the two week program's cool), shows what was finished on each day with its sets, time and
-// records. Look only: nothing on it can be moved or edited, and a finished day opens that session
-// in Workouts finished. A planned workout that never happened says Skipped and can be moved to this week
+// records. Any workout on it can be opened and changed, and saves to its own day (v5.436). A planned workout that never happened says Skipped and can be moved to this week
 // (v5.435, owner's idea). Never Missed, and never on the week still running. DB.wplan still keeps each week's board as it stood.
 var PW={off:0,on:false,lock:null,sx:0,sy:0,dx:0,swiped:0,hid:0};
 function wplanSnap(){
@@ -12123,9 +12133,9 @@ function pwSkips(ws,off){
 function dayNm(k){var n='';DAYS.forEach(function(d){if(d.k===k)n=d.n;});return n;}
 function pwSkipCard(r,ws,dk){
   var nm=esc(W[r.id].name.replace('Optional: ','')),c="--c:"+dayC(r.id);
-  if(r.st==='later')return '<div class="card pwc pwdone" style="'+c+'" onclick="pwOpen('+r.li+')"><div class="card-top"><span class="card-name">'+nm+'</span><span class="card-r"><span class="pill pill-done">'+TXT('done')+'</span></span></div><div class="card-meta">Done '+pretty(DB.logs[r.li].date)+'</div></div>';
+  if(r.st==='later')return '<div class="card pwc pwdone" style="'+c+'" onclick="oldAsk({li:'+r.li+'})"><div class="card-top"><span class="card-name">'+nm+'</span><span class="card-r"><span class="pill pill-done">'+TXT('done')+'</span></span></div><div class="card-meta">Done '+pretty(DB.logs[r.li].date)+'</div></div>';
   if(r.st==='moved')return '<div class="card pwc pwmoved" style="'+c+'" onclick="if(Date.now()-PW.swiped>400)fwdShow(\''+r.id+'\')"><div class="card-top"><span class="card-name">'+nm+'</span><span class="card-r"><span class="pill pill-bonus">Moved</span></span></div><div class="card-meta">It is on '+dayNm(r.dk)+' this week</div></div>';
-  return '<div class="card pwc pwskip" style="'+c+'" data-skip="'+r.id+'" onclick="lookOpen(\''+r.id+'\','+ws+',\''+dk+'\',this)"><div class="card-top" role="button" tabindex="0" onkeydown="if(event.key===\'Enter\')this.click()"><span class="card-name">'+nm+'</span><span class="card-r"><span class="pill pill-wait">Skipped</span></span></div><button type="button" class="fwd-go" onclick="event.stopPropagation();fwdOpen(\''+r.id+'\','+ws+',this.closest(\'.card\'))">Move to this week<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5"/></svg></button></div>';
+  return '<div class="card pwc pwskip" style="'+c+'" data-skip="'+r.id+'" onclick="oldAsk({li:-1,id:\''+r.id+'\',ws:'+ws+',dk:\''+dk+'\',el:this})"><div class="pw-b" role="button" tabindex="0" onkeydown="if(event.key===\'Enter\')this.click()"><div class="card-top"><span class="card-name">'+nm+'</span></div><div class="card-meta">Skipped</div></div><button type="button" class="fwd-go" onclick="event.stopPropagation();fwdOpen(\''+r.id+'\','+ws+',this.closest(\'.card\'))">Move to this week<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg></button></div>';
 }
 // ---------- the hoist (v5.435, owner: "This is perfect") ----------
 // Move to this week on a skipped card lifts it straight out of its old week, no question first:
@@ -12273,32 +12283,121 @@ function hoBind(){
   h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up);
 }
 // A tap anywhere else on a skipped card shows what the workout holds. Look only: it starts nothing.
-var LOOK=null;
-function lookOpen(id,ws,dk,el){
-  if(Date.now()-PW.swiped<400||HO.mode||!W[id])return;
-  LOOK={id:id,ws:ws,el:el};
-  var js=0;DAYS.forEach(function(d){if(d.k===dk)js=d.js;});var day=new Date(ws);day.setDate(day.getDate()+js);
-  document.getElementById('lookTtl').textContent=W[id].name.replace('Optional: ','');
-  document.getElementById('lookSub').textContent='Skipped '+pretty(isoOf(day.getTime()));
-  document.getElementById('lookBody').innerHTML=lookRows(id);
-  openHeld('lookOvl');document.getElementById('lookBody').scrollTop=0;
-  try{sfxTick&&sfxTick();}catch(e){}
+// ---- A workout from a week that is over (v5.436, owner, 22 Dec: "I want it to feel consistent. I
+// don't want it to feel blocked off") ----
+// Tapping one asks first, small: this week has already passed, move it to this week or open it.
+// Opened, it is the ordinary session screen on a COPY kept under its own id (OLDW), so nothing done
+// in it can reach this week's plan, or a session of the same workout that is running right now. No
+// rest timer, nothing sent to the watch, no level up. Leaving saves it into its own day, in date
+// order, and stamps L.ed with the day it was changed, which the backup file carries.
+var OLDW='oldwk',OLDV=0,OLDQ=null;
+function oldAsk(q){
+  if(Date.now()-PW.swiped<400||HO.mode)return;
+  var L=q.li>=0?DB.logs[q.li]:null;if(q.li>=0&&!L)return;
+  var id=L?L.day:q.id,nm=String((W[id]||{}).name||(L&&L.name)||'This workout').replace('Optional: ','');
+  if(!L){if(!W[id])return;var js=0;DAYS.forEach(function(d){if(d.k===q.dk)js=d.js;});var t=new Date(q.ws);t.setDate(t.getDate()+js);q.date=isoOf(t.getTime());}
+  else q.date=L.date;
+  OLDQ=q;
+  document.getElementById('oldSub').textContent=nm+(L?', done ':', planned for ')+pretty(q.date);
+  document.getElementById('oldMove').hidden=!!L;
+  document.getElementById('oldGo').classList.toggle('btn-go',!!L);
+  openHeld('oldOvl');
+  try{vib(12);sfxTick&&sfxTick();}catch(e){}
 }
-function lookRows(id){
-  var h='';
-  (W[id].sections||[]).forEach(function(S){(S.rows||[]).forEach(function(row){
-    var x=typeof row==='string'?row:row[0];if(!EX[x])return;
-    var r=R(row,id),T=String(r.sets||'').split('\n').filter(Boolean).map(parseTarget),n=T.length,a=T[0];if(!n)return;
-    var same=function(k){return T.every(function(t){return t[k]===a[k];});},ws=T.map(function(t){return t.w||0;}),lo=Math.min.apply(0,ws),hi=Math.max.apply(0,ws);
-    var reps=same('r')?n+(n===1?' set of ':' sets of ')+a.r:T.map(function(t){return t.r;}).join(', '),big=hi?(lo===hi?fmtW(hi):fmtW(lo)+' to '+fmtW(hi))+(UNIT_KG?' kg':' lb'):r.bw?'Body weight':'';
-    if(a.unit){big=a.r+' '+a.unit;reps=n+(n===1?' set':' sets');}
-    h+='<div class="look-r"><b>'+esc(r.name)+'</b><span>'+(big?'<i>'+big+'</i>':'')+reps+'</span></div>';
-  });});
-  return h||'<div class="look-r"><b>Nothing in it yet</b></div>';
+function oldMove(){var q=OLDQ;closeOvl('oldOvl');if(!q)return;
+  var el=document.body.contains(q.el)?q.el:document.querySelector('[data-skip="'+q.id+'"]');
+  if(el)setTimeout(function(){fwdOpen(q.id,q.ws,el);},MOTION==='off'?0:200);}
+function oldGo(){var q=OLDQ;closeOvl('oldOvl');if(!q)return;initAudio();
+  pageTurn(false,function(){if(oldBuild(q)){SF.wk=OLDW;SF.id=null;clearTimeout(SF.t);openWNow(OLDW,q.dk||null);}});}
+// The copy: the workout as it is planned, plus anything that was logged that day and is not in the
+// plan any more, each lift with at least as many rows as it has sets.
+function oldBuild(q){
+  var L=q.li>=0?DB.logs[q.li]:null,id=L?L.day:q.id,src=W[id],ent=L?JSON.parse(JSON.stringify(L.entries||{})):{},sw=L?JSON.parse(JSON.stringify(L.swaps||{})):{};
+  var secs=[],seen={},live=DB.active[id];
+  delete DB.active[id];                       // today's own changes to a running session are not this day's
+  try{if(src)edBlocks(id).forEach(function(b){
+    var rows=[];
+    b.rows.forEach(function(row){
+      var base=typeof row==='string'?row:row[0];if(!EX[base])return;
+      var ov=JSON.parse(JSON.stringify(typeof row==='string'?{}:(row[1]||{}))),r=R(row,id),k=ov.slot||base,x=sw[k]||sw[slotBase(k)];
+      ov.sets=edGet(id,base,'sets')||r.sets;ov.rest=edGet(id,base,'rest')||r.rest||'';
+      if(ent[k]&&ent[k].length>ov.sets.split('\n').length)ov.sets=setsFit(ov.sets,ent[k].length);
+      if(x&&ent[k]){ent[k]=ent[k].filter(Boolean);}
+      seen[k]=1;rows.push([base,ov]);
+    });
+    if(rows.length)secs.push({ss:!!b.ss&&rows.length>1,rows:rows});
+  });}finally{if(live)DB.active[id]=live;}
+  Object.keys(ent).forEach(function(k){
+    if(seen[k]||!(ent[k]||[]).length)return;
+    var x=exOfKey(L,k);if(!EX[x])return;      // a deleted exercise stays in the entry, unseen
+    var n=1,nk=x;while(seen[nk]||(nk!==k&&ent[nk]))nk=x+'~'+(++n);
+    if(nk!==k){ent[nk]=ent[k];delete ent[k];delete sw[k];}
+    seen[nk]=1;
+    secs.push({ss:false,rows:[[x,{sets:setsFit(EX[x].sets,ent[nk].length),rest:EX[x].rest||''}]]});
+  });
+  if(!secs.length)return false;
+  var w=src?JSON.parse(JSON.stringify(src)):{color:MK_COLS[0]};
+  w.name=String((src||{}).name||(L&&L.name)||'Workout').replace('Optional: ','');w.sections=secs;
+  slotWorkout(w);
+  DB.custom=DB.custom||{};DB.custom[OLDW]=w;W[OLDW]=w;
+  var A={date:q.date,entries:ent,note:L?(L.note||''):'',swaps:sw,wk:(L&&L.wk)||q.dk||'*',old:{id:id,date:q.date,i:L?q.li:-1,nw:L?0:1,dk:q.dk||''}};
+  A.old.snap=oldSnap(A);A.old.n=L?histSetsOf(L).n:0;
+  DB.active[OLDW]=A;
+  return true;
 }
-function lookMove(){var L=LOOK;LOOK=null;closeOvl('lookOvl');if(!L)return;
-  var el=document.body.contains(L.el)?L.el:document.querySelector('[data-skip="'+L.id+'"]');
-  if(el)setTimeout(function(){fwdOpen(L.id,L.ws,el);},MOTION==='off'?0:220);}
+function oldSnap(A){return JSON.stringify([reCompact(A),A.note||'',A.swaps||{}]);}
+function oldIs(){return !!(DB.active&&DB.active[OLDW]);}
+function oldLog(o){
+  if(o.nw)return null;
+  var L=DB.logs[o.i];if(L&&L.day===o.id&&L.date===o.date)return L;
+  return DB.logs.filter(function(x){return x&&x.day===o.id&&x.date===o.date;})[0]||null;
+}
+// Last, Best and the grade as they stood that day, so a set filled in later is judged against what
+// had been lifted by then and never against itself.
+function oldView(fn){
+  var o=DB.active[OLDW].old,all=DB.logs,me=oldLog(o);
+  OLDV=1;DB.logs=all.filter(function(x){return x&&x!==me&&x.date<=o.date;});
+  try{return fn();}finally{DB.logs=all;OLDV=0;}
+}
+function oldEnd(quiet){
+  var A=DB.active&&DB.active[OLDW],was=null,L=null,made=false,told='';
+  if(DB.custom)delete DB.custom[OLDW];
+  delete W[OLDW];
+  if(DB.active)delete DB.active[OLDW];
+  if(DB.extra)DB.extra=DB.extra.filter(function(x){return x!==OLDW;});
+  for(var d in (DB.days||{}))if(Array.isArray(DB.days[d])&&DB.days[d].indexOf(OLDW)>=0)DB.days[d]=DB.days[d].filter(function(x){return x!==OLDW;});
+  if(SESSEDIT&&SESSEDIT.wk===OLDW)SESSEDIT=null;
+  if(!A||!A.old){saveDB();return;}
+  if(oldSnap(A)!==A.old.snap){
+    var o=A.old,ent=reCompact(A),n=Object.keys(ent).length;
+    L=oldLog(o);
+    if(!n&&(!L||o.n)){told=L?'A finished workout keeps at least one set, so it was left as it was.':'Nothing was saved, because no set was logged.';L=null;}
+    else if(L){
+      was=JSON.stringify(L);
+      L.entries=ent;L.note=A.note||'';L.swaps=A.swaps||{};L.ed=today();if(n)delete L.marked;
+    }else{
+      L={day:o.id,name:(W[o.id]||{}).name||'',date:o.date,entries:ent,note:A.note||'',swaps:A.swaps||{},sealed:1,wk:o.dk||'*',ed:today()};
+      var i=DB.logs.length;while(i>0&&DB.logs[i-1].date>L.date)i--;
+      DB.logs.splice(i,0,L);made=true;
+    }
+  }
+  saveDB();
+  if(quiet)return;
+  if(told){setTimeout(function(){mkNote(told,'No change made');},260);return;}
+  if(!L)return;
+  try{autoBk();}catch(e){}try{vaultPut();}catch(e){}try{drivePush();}catch(e){}
+  undoOffer('Saved to '+pretty(L.date)+'.',function(){
+    var j=DB.logs.indexOf(L);if(j<0)return;
+    if(made)DB.logs.splice(j,1);else DB.logs[j]=JSON.parse(was);
+    saveDB();renderHome();
+  });
+}
+// The watch, the widget or the notification has something to do: save and get out of the way.
+function oldShut(){
+  if(CUR!==OLDW&&!oldIs())return;
+  document.getElementById('session').classList.remove('on');stopHold();resetHoldState();
+  oldEnd();CUR=null;renderHome();
+}
 function fwdOpen(id,ws,el){
   if(Date.now()-PW.swiped<400||!W[id]||HO.mode)return;
   if(carryHas(id)){mkNote('It is already on this week from another week.',W[id].name.replace('Optional: ',''));return;}
@@ -12369,7 +12468,7 @@ function pwApply(){
       try{col=dayC(L.day);}catch(e){}
       sets+=st.n;recs+=st.pr;
       var meta=L.marked?'Marked done':st.n+' set'+(st.n===1?'':'s')+(L.mins?' &middot; '+fmtMins(L.mins):'')+(st.pr?' &middot; '+st.pr+' record'+(st.pr>1?'s':''):'');
-      h+='<div class="card pwc pwdone" style="--c:'+col+'" onclick="pwOpen('+i+')">'+
+      h+='<div class="card pwc pwdone" style="--c:'+col+'" onclick="oldAsk({li:'+i+'})">'+
         '<div class="card-top"><span class="card-name">'+esc(nm)+'</span><span class="card-r"><span class="pill pill-done">'+TXT('done')+'</span></span></div><div class="card-meta">'+meta+'</div></div>';
     });
     (skips[dy.k]||[]).forEach(function(r){any=true;h+=pwSkipCard(r,d0.getTime(),dy.k);});
@@ -12383,14 +12482,6 @@ function pwApply(){
   if(sets)line+=' \u00b7 '+sets+' sets';
   if(recs)line+=' \u00b7 '+recs+' record'+(recs>1?'s':'');
   if(sum)sum.textContent=line;
-}
-// A finished day opens that very session in Workouts finished, on its week, so Back lands there.
-function pwOpen(i){
-  if(Date.now()-PW.swiped<400||!DB.logs[i])return;
-  HIST.mode='week';HIST.wk0=pwStart(PW.off).getTime();HIST.day=DB.logs[i].date;HIST.mon=null;HIST.wkAll=false;HIST.ed=null;HIST.sel=i;
-  HIST.ly=0;renderHist();
-  document.getElementById('histOvl').classList.add('on');histRise();
-  try{sfxTick&&sfxTick();}catch(e){}
 }
 // Slide the board off the way the finger went and the next week in from the other side.
 function pwGo(n,dir){
@@ -14182,6 +14273,7 @@ var STALE_MS=4*3600000;
 // seal the rest into history, and drop empty or unknown stubs
 function reconcileActive(){
   var live=[],changed=false,td=today();
+  if(oldIs()||(DB.custom&&DB.custom[OLDW]))oldEnd(true);   // the app closed on a past workout: it is saved
   for(var k in DB.active){
     var A=DB.active[k];
     if(!W[k]){delete DB.active[k];changed=true;continue;}
@@ -14364,7 +14456,7 @@ function openWNow(wk,dk){
   syncPumpBtn();
   // Back after a break: asked once the screen has settled, and only before the first set.
   // Then Reforge (v5.399), for lifts that came up well short last time. One question, never both.
-  setTimeout(function(){try{if(!backAsk(wk))rfStart(wk);}catch(e){}},650);
+  if(wk!==OLDW)setTimeout(function(){try{if(!backAsk(wk))rfStart(wk);}catch(e){}},650);
 }
 function rowFor(swaps,row,wk){
   var base=typeof row==='string'?row:row[0];
@@ -14653,6 +14745,7 @@ function showHint(k,scr){
   requestAnimationFrame(hintAim);
 }
 function renderSession(){
+  if(!OLDV&&CUR===OLDW&&oldIs())return oldView(renderSession);
   stopHold();resetHoldState();
   try{hintLeave('session');hintSession();}catch(e){}
   var wk=CUR,w=W[wk],A=DB.active[wk],html='';
@@ -14728,7 +14821,7 @@ function renderSession(){
       // A level up is a quiet tag on the lift, never a question (v5.421, owner: "I'm hating the step
       // up questions... just have a you are ready to level up"). The plan stays as it is until he
       // taps this and picks.
-      if(ready&&canRaise[rf.id]&&!allDone&&!(A.re))html+='<button type="button" class="lv-tag" onclick="event.stopPropagation();lvTag(\''+id+'\')">'+BICEP+'Ready to level up</button>';
+      if(ready&&canRaise[rf.id]&&!allDone&&!A.re&&!A.old)html+='<button type="button" class="lv-tag" onclick="event.stopPropagation();lvTag(\''+id+'\')">'+BICEP+'Ready to level up</button>';
       // The button sits beside the instructions because that is where you already look for
       // "how do I do this one".
       var rl=refLink(rf.swapId||id,r.name);
@@ -14814,7 +14907,7 @@ function renderSession(){
   // destructive button cost more trust than the rare wrong-day accident it saved.
   // The button stopped saying "export" (Aug 23): finishing LOGS the day, and the plain-text
   // copy on the next sheet is an option, not an obligation the label implies.
-  html+='<div class="finish-inline"><button class="finishbtn" onclick="finishSession()">Finish workout</button></div>';
+  html+='<div class="finish-inline"><button class="finishbtn" onclick="finishSession()">'+(A.old?'Save and close':'Finish workout')+'</button></div>';
   document.getElementById('sBody').innerHTML=html;
   // The ledger (v5.157): the tool row sits under the name, top left, as icon buttons. The markup
   // is built with the links after the stats; moving the node keeps every inline handler intact.
@@ -15198,7 +15291,7 @@ function toggleSet(id,i,rest,unit){
   initAudio();stopRestAlert();
   // The moment browsing becomes training: first set into this workout while another session
   // holds logged sets. Ask now - close that one out, or go back to it - never earlier.
-  var others=openElsewhere(CUR);
+  var others=CUR===OLDW?[]:openElsewhere(CUR);
   if(others.length&&(loggedCount(CUR)===0||reClean(CUR))){
     var nm=W[others[0]].name.replace('Optional: ',''),n1=loggedCount(others[0]);
     var msg=(others.length===1?nm+' is still open with '+n1+(n1===1?' set':' sets')+' on it.':others.length+' other sessions are still open.')+
@@ -15246,7 +15339,7 @@ function toggleSet(id,i,rest,unit){
     row.classList.remove('done');row.classList.remove('ispr');
     row.classList.remove('ismatch');row.classList.remove('isunder');
     sfxUndo();
-    stopTimer();   // a set taken back has nothing to rest from
+    if(!A.old)stopTimer();   // a set taken back has nothing to rest from
     lastOff();
   }else{
     var wEl=document.getElementById('w-'+key);
@@ -15259,8 +15352,7 @@ function toggleSet(id,i,rest,unit){
     if(r<=0){ask('Nothing on this set yet. Tap the number, set what you did, then log it.',null,'Nothing to log');return;}
     var e={w:w,r:r,unit:unit||''};
     if(holdBreak[key]>0)e.br=holdBreak[key];
-    if(!A.start)A.start=Date.now();
-    A.last=Date.now();   // v5.182: the session's length runs to its last logged set
+    if(!A.old){if(!A.start)A.start=Date.now();A.last=Date.now();}   // v5.182: the session's length runs to its last logged set
     var cb=row.querySelector('.chk'),gr=setGrade(exId,e);
     e.g=gr;
     // No hint here. A grade hint was built and cut in review: the colour key was deleted by the
@@ -15286,13 +15378,13 @@ function toggleSet(id,i,rest,unit){
     // than on position, so it holds when sets are done out of order, and it needs nothing
     // of whoever built the workout: every day earns it, generated or hand-made.
     var dayDone=loggedCount(CUR)>=totalSets(CUR);
-    if(secs>0&&!dayDone)startTimer(secs,(EX[exId]||{}).name);
+    if(secs>0&&!dayDone&&!A.old)startTimer(secs,(EX[exId]||{}).name);
     // The rest still counting from the set before is over too: no next set is left to be ready.
-    if(dayDone&&timerInt)stopTimer();
-    try{idleArm();}catch(e){}                     // still there? five minutes after the rest
-    try{if(dayDone)lastSoon(gr);}catch(e){}         // that was your last set
-    try{rfSoon(id,i,exId,e,dayDone);}catch(err){}   // v5.362: two light sessions in a row
-    WEARJUST={id:id,i:i,g:gr};   // v5.284: what this set graded, for the wrist's own cue
+    if(dayDone&&timerInt&&!A.old)stopTimer();
+    if(!A.old)try{idleArm();}catch(e){}                     // still there? five minutes after the rest
+    try{if(dayDone&&!A.old)lastSoon(gr);}catch(e){}         // that was your last set
+    if(!A.old)try{rfSoon(id,i,exId,e,dayDone);}catch(err){}   // v5.362: two light sessions in a row
+    if(!A.old)WEARJUST={id:id,i:i,g:gr};   // v5.284: what this set graded, for the wrist's own cue
     try{wearPush();}catch(e){}   // the wrist moves on with the phone
     try{
       // The record cue is for beating something, and the first time you do a lift there is
@@ -15672,11 +15764,12 @@ function updateProg(){
   var tot=totalSets(CUR),done=loggedCount(CUR),pct=tot?done/tot:0;
   var tm=estLabel(CUR,done,tot);
   var reA=DB.active[CUR];reA=(reA&&reA.re)?reA.re:null;
-  if(reA)tm='';
+  var oA=(DB.active[CUR]||{}).old;
+  if(reA||oA)tm='';
   // One line before the first set and after it (v5.405). "1 of 19 sets, 55 min left" wrapped, so the
   // first set pushed every card down and the next ring moved under the thumb. The ring beside it
   // already says 1/19, so once the workout is running this line is the time left.
-  document.getElementById('sSub').innerHTML=(!reA&&done&&done<tot&&tm)?tm:(reA?'Finished '+(reA.date===today()?'today':reDayName(reA.date))+' &middot; ':'')+'<b>'+done+'</b> of '+tot+(tot===1?' set':' sets')+
+  document.getElementById('sSub').innerHTML=(!reA&&done&&done<tot&&tm)?tm:(oA?pretty(oA.date)+' &middot; ':reA?'Finished '+(reA.date===today()?'today':reDayName(reA.date))+' &middot; ':'')+'<b>'+done+'</b> of '+tot+(tot===1?' set':' sets')+
     (tm?' &middot; '+tm:'');
   var C=106.8;
   document.getElementById('ringBar').setAttribute('stroke-dashoffset',C-C*pct);
@@ -18448,12 +18541,12 @@ function mkCommit(stay){
 function buildExport(wk,A){
   var w=W[wk];
   if(!w){   // the workout was deleted after it was logged: write the sets the log still holds (v5.181)
-    var o=APPNAME()+' \u00b7 '+(A.name||'A deleted workout')+'\n'+pretty(A.date)+(UNIT_KG?'  \u00b7  weights in kg':'')+'\n\n';
+    var o=APPNAME()+' \u00b7 '+(A.name||'A deleted workout')+'\n'+pretty(A.date)+(A.ed?'  \u00b7  edited '+pretty(A.ed):'')+(UNIT_KG?'  \u00b7  weights in kg':'')+'\n\n';
     for(var k in (A.entries||{})){var en=(A.entries[k]||[]).filter(function(x){return x;});if(en.length)o+=((EX[exOfKey(A,k)]||{}).name||k)+': '+fmtSets(en,true)+'\n';}
     if(A.note&&String(A.note).trim())o+='\nNote: '+String(A.note).trim();
     return o;
   }
-  var out=APPNAME()+' \u00b7 '+w.name.replace('Optional: ','')+'\n'+pretty(A.date)+(UNIT_KG?'  \u00b7  weights in kg':'')+'\n\n';
+  var out=APPNAME()+' \u00b7 '+w.name.replace('Optional: ','')+'\n'+pretty(A.date)+(A.ed?'  \u00b7  edited '+pretty(A.ed):'')+(UNIT_KG?'  \u00b7  weights in kg':'')+'\n\n';
   w.sections.forEach(function(sec){
     sec.rows.forEach(function(row){
       var rf=rowFor(A.swaps,row),id=rf.id,ent=(A.entries[id]||[]).filter(function(x){return x;});
@@ -18795,6 +18888,7 @@ function finRaise(){if(FINWK)openLevel(FINWK);}
 function finRecOpen(){var o=document.getElementById('finRecOvl');if(o)o.classList.add('on');}
 function finishSession(){
   var wk=CUR;
+  if(wk===OLDW){leaveSession();return;}   // a past workout saves on the way out
   if(reClean(wk)){leaveSession();return;}   // reopened and nothing added: there is nothing to finish (x3)
   if(loggedCount(wk)===0){
     ask('Log a set first.',null,'Nothing logged yet');
@@ -19581,14 +19675,14 @@ function weekAdd(d){
 function historyText(){
   return APPNAME()+' \u00b7 full history\n'+DB.logs.length+' session'+(DB.logs.length===1?'':'s')+'\n\n'+
     DB.logs.slice().reverse().map(function(L){
-      return buildExport(L.day,{date:L.date,entries:L.entries,note:L.note,swaps:L.swaps||{},name:L.name});
+      return buildExport(L.day,{date:L.date,entries:L.entries,note:L.note,swaps:L.swaps||{},name:L.name,ed:L.ed});
     }).join('\n\n------------------------\n\n');
 }
 // Share on an open workout (v5.176): Android's share sheet on the phone, the browser's own in a
 // browser, else the clipboard. The whole history is saved from Backup & restore (v5.426).
 function histShare(){
   var L=(HIST.sel!==null)?DB.logs[HIST.sel]:null;if(!L)return;
-  var txt=buildExport(L.day,{date:L.date,entries:L.entries,note:L.note,swaps:L.swaps||{},name:L.name});
+  var txt=buildExport(L.day,{date:L.date,entries:L.entries,note:L.note,swaps:L.swaps||{},name:L.name,ed:L.ed});
   var name=APPNAME().toLowerCase()+'-'+L.date+'.txt';
   var C=window.Capacitor,native=false;
   try{native=!!(C&&C.isNativePlatform&&C.isNativePlatform());}catch(e){}
@@ -21258,6 +21352,7 @@ function histEditOK(){
     if(s.w!==HIST.edv.w||s.r!==HIST.edv.r){
       s.w=HIST.edv.w;s.r=HIST.edv.r;
       delete s.pr;delete s.g;   // the grade belonged to the old numbers
+      if(L.date!==today())L.ed=today();   // changed after the day it was logged (v5.436)
       persistNow();
     }
   }
@@ -21360,7 +21455,7 @@ function renderHist(){
     }
     body.innerHTML='<div class="hmeta"><span>'+pretty(L.date)+(L.marked?' &middot; Marked done':' &middot; <button type="button" class="ht" onclick="histMinsEdit()">'+(L.mins?fmtMins(L.mins):'Add the time')+'</button> &middot; '+sn+(L.extra?' extra':'')+(sn===1?' set':' sets'))+'</span>'+
       '<button type="button" class="hbin" onclick="deleteLog('+HIST.sel+')" aria-label="Delete workout"><svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4.5h4V6M6.5 6l.7 10h5.6l.7-10M9 9v4M11 9v4"/></svg></button></div>'+
-      '<div class="hscroll hbl">'+rows+(L.note?'<div class="hnote">'+esc(L.note)+'</div>':'')+'</div>';
+      '<div class="hscroll hbl">'+rows+(L.note?'<div class="hnote">'+esc(L.note)+'</div>':'')+(L.ed?'<div class="hed">Edited '+pretty(L.ed)+'</div>':'')+'</div>';
     if(y)body.querySelector('.hbl').scrollTop=y;
     return;
   }
@@ -21664,6 +21759,7 @@ function leaveSession(){
   // counting on the home board, so peeking at the week never eats a rest alert
   stopHold();resetHoldState();
   try{idleOff();lastOff();}catch(e){}   // nobody to ask "still there?" once the session is left
+  if(CUR===OLDW){oldEnd();CUR=null;}
   // a browsed day that was never touched leaves nothing behind - no ghost half-open session
   // A finished workout that was opened and not added to: the copy goes, nothing was changed (x3).
   if(CUR&&reClean(CUR)){delete DB.active[CUR];saveDB();}
@@ -23607,6 +23703,7 @@ function wearSaved(){
 }
 function wearOpen(id){
   if(SANDBOX)return;
+  oldShut();
   var openWk=null;
   for(var k in (DB.active||{})){openWk=k;break;}
   if(openWk){
@@ -23677,15 +23774,16 @@ function wearDetail(id){
 // one with sets on it wins.
 function wearRun(){
   try{
-    if(CUR&&DB.active[CUR]&&loggedCount(CUR)>0)return CUR;
-    for(var k in (DB.active||{}))if(k!==CUR&&loggedCount(k)>0)return k;
-    return (CUR&&DB.active[CUR])?CUR:null;
+    if(CUR&&CUR!==OLDW&&DB.active[CUR]&&loggedCount(CUR)>0)return CUR;
+    for(var k in (DB.active||{}))if(k!==CUR&&k!==OLDW&&loggedCount(k)>0)return k;
+    return (CUR&&CUR!==OLDW&&DB.active[CUR])?CUR:null;
   }catch(e){return CUR;}
 }
 // Before acting on a press from the wrist: a press is about the running workout. If the phone
 // is sitting on another day it is brought back, and the day it was only looking at is dropped
 // the same way leaving it would have dropped it.
 function wearHome(){
+  oldShut();
   var run=wearRun();
   if(!run||run===CUR)return;
   if(sessionOpen()){
@@ -23753,6 +23851,7 @@ function wearPush(detailId){
   var keep=CUR,run=null;
   try{run=wearRun();}catch(e){}
   if(run&&run!==CUR)CUR=run;
+  else if(CUR===OLDW)CUR=null;   // a past workout is never shown on the wrist
   try{shadePush();}catch(e){}
   try{wearPushNow(detailId);}finally{CUR=keep;}
 }
@@ -23917,6 +24016,7 @@ function wearBind(){
 // is a real question and the phone still asks it.
 function wearStartAt(id,rowId,setIdx,w,r){
   if(SANDBOX)return;
+  oldShut();
   var openWk=null;
   for(var k in (DB.active||{})){openWk=k;break;}
   if(openWk&&openWk!==id){wearOpen(id);return;}   // something else is running: wearOpen says so

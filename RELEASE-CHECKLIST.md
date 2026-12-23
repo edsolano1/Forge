@@ -85,7 +85,11 @@ How to get there: Home screen, Week selected.
 - Pill "Done" (themed word) plus a stamped seal appears on a finished workout.
 - This week never says Skipped, however many days have gone by.
 - Swipe back to last week: a planned workout that was never done says Skipped with a Move to this week button. Done later says Complete with the date. Try it: ?demo=skipped
-- A tap on a skipped card, off the button, shows its lifts and starts nothing.
+- A tap on any workout on a past week, off the button, brings a small pop-up on the same screen: This week has already passed. A skipped one offers Open workout and Move to this week; a finished one offers Open workout.
+- Open workout on an old one, log a set or add a note, then go back: it says Saved to that day with Undo, and the card on that day shows the change. This week stays as it was.
+- Open an old workout and go back without changing anything: nothing is saved.
+- In an old workout no rest timer starts and the watch shows nothing.
+- A workout changed after its day shows Edited and the date at the bottom of its finished page.
 - Move to this week: chains lift the workout, it hangs over this week, drag it to a day or tap one. Passed days cannot be picked. Put it back and the phone's Back return it. It shows on this week as Moved and the past week says Moved too.
 - With Motion Off the hoist jumps from step to step with no chains swinging.
 - A bicep (flexing arm) badge appears on a card when a level up is ready, and tapping it opens the level up sheet without opening the workout.
