@@ -11,6 +11,12 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 23 Dec 2026, computer chat: v5.440, second gym review batch built (lead)
+
+- All eight picked on the page, no typed notes came through. Swap badge: C, the blue strip across the top. Quick timer: C, two barrels. Yes to: start a swapped lift at the last weight, take Pump Day out of this release, and four text cuts.
+- Pump Day is hidden by one switch (`PUMP_ON` in index.html). Nothing it logged is deleted.
+- Checked: tapped at 390 and 320 wide on sample data, the earlier batch's checks again, back audit PASS. NOT seen on his phone, and the barrels have not been felt by a real thumb.
+
 ### 23 Dec 2026, computer chat: v5.439, first gym review batch built (lead)
 
 - Reviews come in batches again: "Make sure that you're giving me a batch of reviews at a time. Not a single I can review a bit on my breaks." About eight on one page, one card at a time, saved as he taps.

@@ -924,3 +924,8 @@ Gym review batch one (v5.439), not yet seen on the phone
 - Tap the dark above any sheet: it closes. A question stays. A changed number asks first. With the keyboard up, the first tap only drops the keyboard.
 - Quick timer opens at the time you used last.
 - Superset partner list reads "160 lb × 8". Settings has a Credits link at the bottom. Delete Pump Day is under Start.
+
+Gym review batch two (v5.440), not yet seen on the phone
+- Swap a lift: a blue strip across the top of its card says "Instead of" and the planned lift. The weight boxes start at the weight you last used for it.
+- Quick timer: two barrels, minutes and seconds. It opens at the last time used, never goes under 0:15 or over 10:00.
+- Pump Day is out of this release: no card in Workout Vault, no message about earning one, nothing in Settings, not on the watch. The Pump Day checks above are parked. Old Pump Days still show in Workouts finished.

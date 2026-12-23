@@ -537,12 +537,11 @@ body.light .daybox.today > .dayglow::after{animation-duration:4.8s;opacity:.45;}
 .sv-btn{height:32px;min-width:32px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--txt2);display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font:inherit;transition:.15s;font-family:var(--sans);letter-spacing:0;text-transform:none;font-size:13px;}
 .sv-btn:hover{color:var(--txt);border-color:#33373d;}
 .sv-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;}
-#extraCards[hidden],#extraHint[hidden],#extraForge[hidden]{display:none;}
+#extraCards[hidden],#extraForge[hidden]{display:none;}
 /* Forge me a week moved into the fold in v5.192 and landed on top of the line under it: .mk-hint
    carries a -6px top margin, which is right when it tucks under a heading and wrong under a
    button. The button holds the gap itself and the line below sits where it is put (owner, 20 Sep). */
 #extraForge{margin:2px 0 12px;}
-#extraHint{margin-top:0;}
 .sec-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 0 12px;}
 .sec-row .sec-label{margin:0;}
 .wk-flip{display:flex;align-items:center;gap:6px;color:var(--txt2);border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 10px;cursor:pointer;white-space:nowrap;transition:.15s;font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:13px;}
@@ -2670,12 +2669,9 @@ body.forge .inp::placeholder{color:#7a5c46;}
   background:linear-gradient(90deg,#8a4a16,var(--go));transition:width .4s cubic-bezier(.2,.7,.2,1);}
 .card-meta.pump-n{margin-top:5px;}
 /* The quick timer's heat column (v5.308). */
-.qt{display:flex;align-items:center;justify-content:center;gap:26px;margin:14px 0 4px;}
-.qt-col{position:relative;width:78px;height:220px;border-radius:999px;border:1px solid #3a2214;background:#0e0806;overflow:hidden;touch-action:none;cursor:grab;flex:none;}
-.qt-col i{position:absolute;left:0;right:0;bottom:0;box-shadow:0 -1px 0 #ffd9a0;background:linear-gradient(0deg,#5a2408,var(--gold) 75%,#ffd9a0);}
-.qt-side{min-width:110px;text-align:left;}
-.qt-time{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:40px;line-height:1.1;letter-spacing:-.03em;color:var(--txt);}
-.qt-sub{font-size:13px;color:var(--txt3);margin-top:4px;}
+.qt{display:flex;justify-content:center;gap:16px;margin:16px 0 4px;}
+.qt-c{display:flex;flex-direction:column;align-items:center;gap:8px;font-family:Barlow,sans-serif;font-weight:500;font-size:13px;color:var(--txt2);}
+.qt .ed-drum{width:112px;height:176px;}
 /* All three kinds on the locked card (v5.308, owner: naming only the nearest read as if Upper
    were the only one to earn). */
 .pump-row{display:grid;grid-template-columns:92px 1fr auto;align-items:center;gap:10px;margin-top:9px;font-size:13px;color:var(--txt2);}
@@ -3736,6 +3732,10 @@ body.forge .ex-mt{display:none;font-family:var(--mono);font-size:13px;color:var(
 body.forge .ex-mt.part{color:var(--txt2);}
 body.forge .ex-mt.all{color:var(--match);}
 body.forge .exc.shut{cursor:pointer;border-color:#2a1810;}
+.ex-swp{display:flex;align-items:center;gap:8px;padding:8px 13px;font-family:Barlow,sans-serif;font-weight:500;font-size:13px;line-height:1.2;color:#d6e6ff;background:linear-gradient(90deg,#1a3157,#121c30);border-bottom:1px solid #39598f;}
+.ex-swp svg{width:15px;height:15px;flex:none;fill:none;stroke:#7db4ff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.ex-swp span{min-width:0;}
+.exc.shut .ex-swp,#sBody.rearrange .ex-swp{display:none;}
 body.forge .exc.shut .ex-mt{display:block;}
 body.forge .exc.shut .ex-tools,body.forge .exc.shut .exdrag,body.forge .exc.shut .ex-note,body.forge .exc.shut .ex-unote,
 body.forge .exc.shut .ex-stats,body.forge .exc.shut .sets,body.forge .exc.shut .shead,body.forge .exc.shut .ex-foot{display:none;}
@@ -4271,7 +4271,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 <div class="ovl" id="bringOvl">
   <div class="sheet" style="max-width:440px">
     <h3>Bring a workout in</h3>
-    <p>It lands in your Workout Vault, ready to put on a day. Your week, your logs and your records are untouched.</p>
+    <p>It lands in your Workout Vault.</p>
     <div id="bringList">
       <!-- Shown only when the app can really be handed a file by the phone: the wrapper sets the
            flag. Promising a tap that does nothing is worse than not offering it. -->
@@ -4387,7 +4387,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 <div class="ovl" id="mkSSOvl">
   <div class="sheet">
     <h3 id="mkSSTtl">Run it with</h3>
-    <p>They run back to back, sharing one rest at the end. Pick as many as you want in one round.</p>
+    <p>Pick one or more.</p>
     <div class="swaplist" id="mkSSList" style="margin-top:12px"></div>
     <div class="sheet-btns">
       <div class="btn" onclick="closeOvl('mkSSOvl')">Cancel</div>
@@ -4428,7 +4428,6 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
       </span>
     </div>
     <div id="extraWrap">
-      <div class="mk-hint" id="extraHint" hidden>Not part of the week. Open one whenever you want it.</div>
       <div id="extraCards"></div>
       <!-- The scrap heap sits with the workouts, and only when it holds something (v5.236). -->
       <div id="scrapLine" hidden><button class="sv-btn" onclick="openScrap()"><svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4.5h4V6M6.5 6l.7 10h5.6l.7-10M9 9v4M11 9v4"/></svg><span id="scrapLineTxt">Scrap heap</span></button></div>
@@ -4595,12 +4594,10 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 <div class="ovl" id="timerOvl">
   <div class="sheet" style="max-width:400px">
     <h3>Quick timer</h3>
-    <p>Start a rest timer on its own, without logging a set.</p>
-    <!-- The heat (v5.308): drag up and the metal heats, fifteen seconds to five minutes. One of five
-         the owner was shown; built on my pick while he walked, so it may be swapped for another. -->
+    <!-- Two barrels (v5.440, owner picked C of three), the weight sheet's own barrel. -->
     <div class="qt">
-      <div class="qt-col" id="qtCol"><i id="qtFill"></i></div>
-      <div class="qt-side"><div class="qt-time" id="qtTime">0:15</div><div class="qt-sub">Drag up for more</div></div>
+      <div class="qt-c"><div class="ed-drum" id="qtMin" tabindex="0" role="slider" aria-label="Minutes"><div class="win"></div></div><span>min</span></div>
+      <div class="qt-c"><div class="ed-drum" id="qtSec" tabindex="0" role="slider" aria-label="Seconds"><div class="win"></div></div><span>sec</span></div>
     </div>
     <div class="sheet-btns">
       <div class="btn btn-go" id="qtGo" onclick="qtStart()">Start</div>
@@ -4921,7 +4918,6 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <h3 id="mkCexTtl">Add your own exercise</h3>
     <div class="presets" style="grid-template-columns:1fr 1fr;margin-bottom:4px" id="mkCexKindRow"></div>
     <p id="mkCexKind"></p>
-    <p>It joins the library and can be used on any day. Progress and personal bests track it like any other exercise.</p>
     <input class="mk-in" id="mkCexName" placeholder="Exercise name" autocomplete="off">
     <input class="mk-in" id="mkCexNote" placeholder="Setup note (optional)" style="margin-top:9px" autocomplete="off">
     <input class="mk-in" id="mkCexLink" placeholder="Link to a demo (optional)" style="margin-top:9px" autocomplete="off" inputmode="url">
@@ -9231,7 +9227,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.439';
+var APPV='v5.440';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -11021,7 +11017,7 @@ function lvlWrite(items){
         wrote=true;
       });
     });
-    if(!wrote)DB.up[p.id]=p.to.join('\n');
+    if(!wrote){DB.up[p.id]=p.to.join('\n');(DB.upLib=DB.upLib||{})[p.id]=Date.now();}   // upLib: when, for swLast
     // Answered, whatever he picked (v5.426). A pick below what he already did still counts as beaten,
     // and the tag came straight back. It is quiet until he does the lift again.
     DB.upSkip[p.sk||p.id]=skipSig(p.id,p.to);
@@ -14165,7 +14161,7 @@ function renderHome(){
   // vanishing: a thing you can see is something to aim at, and a thing that is simply absent
   // teaches nobody anything. The bar is the nearest kind's progress.
   var pu=pumpUnlock(),plock=!pu.any&&!po;
-  var pumpGone=!!DB.pumpHide&&!po;
+  var pumpGone=!pumpOn()&&!po;
   var pumpCard=pumpGone?'':plock
     ?'<div class="card pumpcard pumplk" onclick="openPump()"><div class="card-top"><span class="card-name">'+esc(W.pump.name)+'</span>'+
       '<span class="card-r"><span class="pill">LOCKED</span></span></div>'+
@@ -14181,9 +14177,9 @@ function renderHome(){
     :'<button class="ez-card" style="--i:0;width:100%;margin-bottom:6px" onclick="closeOvl(\'savedOvl\');ezOpen(\'saved\')">'+
        '<span class="ez-art">'+WZ.xp1[2]+'</span><span><b>Forge me a week</b>'+
        '<small>A balanced week, built for you</small></span></button>'+
-     '<div class="bank-empty">Your own workouts sit here too, once you build one.</div>');
+     '<div class="bank-empty">'+(pumpGone?'Your own workouts sit here once you build one.':'Your own workouts sit here too, once you build one.')+'</div>');
   document.getElementById('extraLabelTxt').textContent=MKTXT().xl;
-  savedApply(xs.length+(pumpGone?0:1));
+  savedApply();
   mkBindCards();
   cardBind();
   syncPumpBtn();
@@ -14463,6 +14459,19 @@ function openWNow(wk,dk){
   // Then Reforge (v5.399), for lifts that came up well short last time. One question, never both.
   if(wk!==OLDW)setTimeout(function(){try{if(!backAsk(wk))rfStart(wk);}catch(e){}},650);
 }
+// A lift swapped in starts at the weight he last did it with, not the library's beginner number
+// (v5.440, his pick). A target he took for it since then (a level up, an ease in) is newer and stands.
+function swLast(id,d){
+  if(id.indexOf('p_')===0)return;
+  try{
+    var L=lastFor(id);if(!L)return;
+    var at=(DB.up&&DB.up[id]&&DB.upLib&&DB.upLib[id])||0;
+    if(at&&dayNoon(at)>=new Date(L.date+'T12:00:00').getTime())return;
+    var lw=forgeLastW(id);if(!(lw>0))return;
+    d.sets=String(d.sets).split('\n').map(function(l){var t=parseTarget(l);
+      return (t.type==='wr'&&t.w>0)?(Math.round(lw*100)/100)+'x'+t.r:l;}).join('\n');
+  }catch(e){}
+}
 function rowFor(swaps,row,wk){
   var base=typeof row==='string'?row:row[0];
   // The slot the row carries, written by slotWorkout when a lift repeats in the day. Absent -
@@ -14480,7 +14489,7 @@ function rowFor(swaps,row,wk){
   if(sw){
     // an override is filed against the slot, not the lift standing in it, or swapping
     // out and back would quietly drop the change
-    var d=R(sw,null);
+    var d=R(sw,null);swLast(sw,d);
     if(wk){var s=edGet(wk,base,'sets');if(s)d.sets=s;var r=edGet(wk,base,'rest');if(r!=null)d.rest=r;
       var cn=splitN(wk,slot);if(cn)d.sets=setsFit(d.sets,cn);}
     return {id:slot,baseId:base,exId:sw,swapId:sw,data:d};
@@ -14794,12 +14803,14 @@ function renderSession(){
         :(t0.type==='wr'&&!r.bw&&t0.w)?(fmtW(t0.w)+' '+wUnitName()+(t0.r?' × '+t0.r:''))
         :(t0.r?t0.r+(t0.r===1?' rep':' reps'):'');
       var planTxt=tg.length+(tg.length===1?' set':' sets')+(planAmt?' · '+planAmt:'');
-      html+='<div class="exc'+(allDone?' alldone':'')+'" id="exc-'+id+'" onclick="sfTap(\''+id+'\')">';
+      html+='<div class="exc'+(allDone?' alldone':'')+'" id="exc-'+id+'" onclick="sfTap(\''+id+'\')">'+
+        // Across the top of a swapped lift: which one it stands in for (v5.440, owner picked C).
+        (rf.swapId?'<div class="ex-swp"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7h11M12 4l3 3-3 3M16 13H5M8 10l-3 3 3 3"/></svg><span>Instead of '+esc(R(row,wk).name)+'</span></div>':'');
       // ex-body groups everything a press-and-hold actually acts on - the name and the
       // target/last/best under it - as one box. Ringing the name alone read
       // as "rename this"; the hold changes the exercise, not what it is called. It stops short of
       // the links row below on purpose: Instructions and Add note are not part of what a hold does.
-      html+='<div class="ex-h"><div class="ex-body"><div class="ex-nrow">'+DRAGSVG+'<div class="ex-n">'+esc(r.name)+(rf.swapId?' <span style="color:var(--gold);font-size:11px;font-weight:500">SWAPPED</span>':'')+'</div><span class="ex-mt" data-plan="'+esc(planTxt)+'">'+esc(planTxt)+'</span>'+
+      html+='<div class="ex-h"><div class="ex-body"><div class="ex-nrow">'+DRAGSVG+'<div class="ex-n">'+esc(r.name)+'</div><span class="ex-mt" data-plan="'+esc(planTxt)+'">'+esc(planTxt)+'</span>'+
             '<div class="ex-tools">'+((exInstrFor(rf.swapId||rf.exId)||figOf(rf.swapId||rf.exId)||refLink(rf.swapId||id,r.name))?'<div class="ex-more ex-how" onclick="event.stopPropagation();XMCUR=\''+id+'\';exMoreGo(\'how\')" title="How to do it" aria-label="How to do it">'+HOWI+'</div>':'')+'<div class="ex-more" onclick="event.stopPropagation();openExMore(\''+id+'\')" title="More" aria-label="More for this exercise"><svg viewBox="0 0 20 20"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg></div></div></div>';
       // Your own note on the exercise. Keyed on exId, so it follows the lift through a swap and
       // survives every session - machine seat height, a grip, a cue that only matters to you.
@@ -16877,10 +16888,7 @@ function savedTap(){savedShow();}
 // over you every time you take a workout off a day, so it only refreshes the shelf. The button
 // that did it already names the destination.
 function savedOpen(){savedApply();}
-function savedApply(n){
-  var t=document.getElementById('extraHint');
-  if(n===undefined)n=extraIds().length;
-  if(t)t.hidden=!(n>0);
+function savedApply(){
   scrapApply();
 }
 // The plus offers the three ways a workout appears, in the wizard's own cards (v5.237). Bring one
@@ -23765,7 +23773,7 @@ function wearSaved(){
   // screen - which left it on NO list the wrist could see. A whole workout was running
   // with the watch unable to name it. It rides at the foot of Saved: exactly the quick
   // bonus session this list exists for.
-  if(W['pump']&&!onDay['pump']){
+  if(W['pump']&&!onDay['pump']&&(pumpOn()||loggedCount('pump')>0)){
     var pn=0;try{pn=totalSets('pump');}catch(e){}
     out.push({id:'pump',n:(W['pump'].name||'Pump Day').replace('Optional: ',''),s:pn});
   }
@@ -25214,13 +25222,17 @@ var PUMP_LBL={upper:'Upper body',lower:'Lower body',full:'Full body'};
 var PUMP_HOW={upper:'four workouts that are mostly chest, back, shoulders or arms',lower:'four workouts that are mostly legs',full:'twelve finished workouts of any kind'};
 // A kind that has just been earned is said once (v5.308). DB.pumpSeen is seeded at launch with
 // whatever is already open, so nobody is told about something they have had for months.
+// Pump Day sits out release 1 (v5.440, his pick). Everything it logged stays, and one still under
+// way keeps its card until it is finished. Set PUMP_ON to true to bring it back.
+var PUMP_ON=false;
+function pumpOn(){return PUMP_ON&&!DB.pumpHide;}
 function pumpHello(seedOnly){
   if(SANDBOX)return;
   var u=pumpUnlock(),first=!DB.pumpSeen,fresh=[];
   DB.pumpSeen=DB.pumpSeen||{};
   ['upper','lower','full'].forEach(function(k){if(u[k].open&&!DB.pumpSeen[k]){DB.pumpSeen[k]=1;fresh.push(k);}});
   if(first||fresh.length)saveDB();
-  if(first||seedOnly||!fresh.length||DB.pumpHide)return;
+  if(first||seedOnly||!fresh.length||!pumpOn())return;
   var names=fresh.map(function(k){return PUMP_LBL[k].toLowerCase();}).join(' and ');
   askCrest('Unlocked');
   ask('Pump Day, '+names+', is in your Workout Vault. It is built from the exercises you have been doing.',
@@ -25296,7 +25308,7 @@ function pumpBack(){
   mkNote('Pump Day is back in your Workout Vault.','Put back');
 }
 function pumpBackDraw(){
-  var e=document.getElementById('pumpBackSec');if(e)e.hidden=!DB.pumpHide;
+  var e=document.getElementById('pumpBackSec');if(e)e.hidden=!PUMP_ON||!DB.pumpHide;
 }
 function pumpLockLine(){
   var u=pumpUnlock();
@@ -25418,33 +25430,89 @@ function pumpGo(){
   closeOvl('pumpOvl');
   openW('pump');
 }
-// The quick timer is one drag (v5.308). Fifteen seconds at the foot, five minutes at the top, in
-// steps of fifteen, which is also the plus and minus the rest pill already uses.
-var QT=15;
+// The quick timer is two barrels (v5.440, owner picked C of three): minutes 0 to 10, seconds in
+// fifteens like the rest pill's plus and minus. It moves the way the weight barrel does.
+var QT=90,QTB=null;
 function qtFmt(x){return Math.floor(x/60)+':'+('0'+(x%60)).slice(-2);}
-function qtSet(x){
-  x=Math.max(15,Math.min(300,Math.round(x/15)*15));
-  var ch=x!==QT;QT=x;
-  var f=document.getElementById('qtFill'),t=document.getElementById('qtTime'),g=document.getElementById('qtGo');
-  if(f)f.style.height=(x/3)+'%';if(t)t.textContent=qtFmt(x);if(g)g.textContent='Start '+qtFmt(x);
-  return ch;
-}
-function qtBind(){
-  var el=document.getElementById('qtCol');if(!el||el._qt)return;el._qt=1;
-  var on=false,mv=function(e){
-    if(!on)return;e.preventDefault();
-    var r=el.getBoundingClientRect();
-    if(qtSet((1-(e.clientY-r.top)/r.height)*300)){try{sfxTick&&sfxTick();}catch(x){}}
+function qtWheel(id,vals,txt,onset){
+  var el=document.getElementById(id),n=vals-1,pool=[],raf=0,prev=0,D={pos:0,vel:0,to:null,drag:null,tick:0};
+  for(var k=0;k<7;k++){var d=document.createElement('div');d.className='it';d.setAttribute('aria-hidden','true');el.appendChild(d);pool.push(d);}
+  el.setAttribute('aria-valuemin',txt(0));el.setAttribute('aria-valuemax',txt(n));
+  function lim(x){return Math.max(0,Math.min(n,x));}
+  D.at=function(){return lim(Math.round(D.to!==null?D.to:D.pos));};
+  function paint(){
+    var base=Math.round(D.pos);
+    pool.forEach(function(d,k){
+      var i=base+k-3,a=(i-D.pos)*24;
+      if(i<0||i>n){d.style.opacity=0;return;}
+      if(d._i!==i){d._i=i;d.textContent=txt(i);}
+      d.style.transform='translateZ(-108px) rotateX('+a+'deg) translateZ(108px)';
+      d.style.opacity=Math.pow(Math.max(0,Math.cos(a*Math.PI/180)),1.5);
+    });
+    var v=txt(D.at());el.setAttribute('aria-valuenow',v);el.setAttribute('aria-valuetext',v);
+  }
+  function loop(now){
+    raf=0;var dt=prev?Math.min(3,(now-prev)/16.7):1,busy=false;prev=now;
+    if(D.drag)busy=true;
+    else if(Math.abs(D.vel)>0.004){var p=D.pos+D.vel*dt;D.pos=lim(p);D.vel=p!==D.pos?0:D.vel*Math.pow(.95,dt);busy=true;}
+    else{var to=D.to!==null?D.to:Math.round(D.pos),dd=to-D.pos;
+      if(Math.abs(dd)<0.003){D.pos=to;D.to=null;D.vel=0;}else{D.pos+=dd*Math.min(1,.2*dt);busy=true;}}
+    var r=Math.round(D.pos);
+    if(r!==D.tick){D.tick=r;try{sfx(function(t){pt(t,1800,0.025,0.045,'square');});}catch(e){}vib(6);}
+    paint();onset(!busy);
+    if(busy)raf=requestAnimationFrame(loop);else prev=0;
+  }
+  function kick(){if(!raf){prev=0;raf=requestAnimationFrame(loop);}}
+  D.go=function(i){D.vel=0;D.to=lim(i);kick();};
+  D.put=function(i){D.drag=null;D.vel=0;D.to=null;D.pos=D.tick=lim(i);paint();};
+  el.onpointerdown=function(e){
+    if(D.drag||e.isPrimary===false)return;
+    initAudio();D.drag={y:e.clientY,y0:e.clientY,t0:performance.now(),far:0,h:[],spin:Math.abs(D.vel)>0.02};D.vel=0;D.to=null;
+    try{el.setPointerCapture(e.pointerId);}catch(x){}kick();
   };
-  el.addEventListener('pointerdown',function(e){on=true;try{el.setPointerCapture(e.pointerId);}catch(x){}mv(e);});
-  el.addEventListener('pointermove',mv);
-  el.addEventListener('pointerup',function(){on=false;});
-  el.addEventListener('pointercancel',function(){on=false;});
+  el.onpointermove=function(e){
+    var G=D.drag;if(!G||e.isPrimary===false)return;var now=performance.now(),d=(e.clientY-G.y)/42;
+    G.far=Math.max(G.far,Math.abs(e.clientY-G.y0));D.pos=lim(D.pos+d);
+    G.h.push({d:d,t:now});G.h=G.h.filter(function(q){return now-q.t<90;});G.y=e.clientY;kick();
+  };
+  el.onpointerup=el.onpointercancel=function(e){
+    var G=D.drag;if(!G||e.isPrimary===false)return;D.drag=null;var h=G.h;
+    // a tap on the number above or below rolls to it
+    if(e.type==='pointerup'&&G.far<7&&!G.spin&&performance.now()-G.t0<400){
+      var r=el.getBoundingClientRect(),off=r.top+r.height/2-e.clientY;
+      D.go(Math.round(D.pos)+(Math.abs(off)<25?0:off>0?1:-1));return;
+    }
+    if(e.type==='pointerup'&&h.length>1&&performance.now()-h[h.length-1].t<60)
+      D.vel=Math.max(-3,Math.min(3,h.reduce(function(a,x){return a+x.d;},0)/Math.max(16,h[h.length-1].t-h[0].t)*16));
+    kick();
+  };
+  el.onwheel=function(e){e.preventDefault();D.go(D.at()+(e.deltaY<0?1:-1));};
+  el.onkeydown=function(e){
+    if(e.key==='ArrowUp'||e.key==='ArrowRight')D.go(D.at()+1);
+    else if(e.key==='ArrowDown'||e.key==='ArrowLeft')D.go(D.at()-1);
+    else return;
+    e.preventDefault();e.stopPropagation();
+  };
+  return D;
 }
-function qtStart(){closeOvl('timerOvl');DB.qt=QT;saveDB();startTimer(QT);}
+// Never under 0:15 and never over 10:00: at rest the seconds barrel rolls to a time it can run.
+function qtRead(still){
+  if(!QTB)return;
+  var m=QTB[0].at(),s=QTB[1].at();
+  if(still&&m===0&&s===0&&!QTB[1].drag&&!QTB[0].drag)QTB[1].go(1);
+  if(still&&m===10&&s>0&&!QTB[1].drag&&!QTB[0].drag)QTB[1].go(0);
+  QT=Math.max(15,Math.min(600,m*60+s*15));
+  document.getElementById('qtGo').textContent='Start '+qtFmt(QT);
+}
+function qtSet(x){
+  if(!QTB)QTB=[qtWheel('qtMin',11,String,qtRead),qtWheel('qtSec',4,function(i){return ('0'+i*15).slice(-2);},qtRead)];
+  x=Math.max(15,Math.min(600,Math.round(x/15)*15));
+  QTB[0].put(Math.floor(x/60));QTB[1].put(x%60/15);qtRead();
+}
+function qtStart(){qtRead();closeOvl('timerOvl');DB.qt=QT;saveDB();startTimer(QT);}
 function openTimerSheet(){
   initAudio();
-  qtBind();qtSet(DB.qt||90);   // the last time he started, 1:30 until there is one (v5.439)
+  qtSet(DB.qt||90);   // the last time he started, 1:30 until there is one (v5.439)
   document.getElementById('timerOvl').classList.add('on');
 }
 function openSettings(){
@@ -25468,7 +25536,7 @@ function setSum(c,nm){
   // a copy that failed must not hide inside a shut part
   if(/could not be (written|sent)/i.test(c.textContent||''))return 'A backup could not be made. Open this to see.';
   var on=[].map.call(c.querySelectorAll('.preset.on'),function(p){return p.textContent.trim();}).slice(0,4);
-  try{if(DB.pumpHide&&c.querySelector('#pumpBackSec'))on.push('Pump Day removed');}catch(e){}
+  try{if(PUMP_ON&&DB.pumpHide&&c.querySelector('#pumpBackSec'))on.push('Pump Day removed');}catch(e){}
   try{if(/sound/i.test(nm)&&alertMuted())return 'Muted';}catch(e){}
   if(on.length)return on.join(' \u00b7 ');
   if(/data/i.test(nm))return 'Backups, history, and starting over';
