@@ -330,7 +330,6 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .card.carry{border-style:dashed;border-color:color-mix(in srgb,var(--match) 60%,transparent);}
 .cardgap{display:inline-flex;width:29px;padding:13px 4px 13px 13px;margin:-13px -4px -13px 6px;
   border-left:1px solid transparent;pointer-events:none;}
-.card.waiting .card-name{color:var(--txt2);}
 /* Level up: a lit arrow rather than a word. The old RISE/ASCEND/HEAT labels made you read
    four different nouns to find the one day that was ready. */
 .lvl{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:10px;
@@ -2542,6 +2541,66 @@ body.wkpast .pw-dots i.on::before{background:#9fb0c2;}
 .pw-back{display:block;margin:6px auto 4px;color:#ffb070;background:transparent;border:1px solid #7a4a2a;border-radius:999px;padding:11px 20px;min-height:42px;cursor:pointer;font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;}
 .pw-back[hidden]{display:none;}
 .pwc{cursor:pointer;}
+/* Skipped on a week that is over, and the hoist that moves it to this week (v5.435). */
+.pwskip{border-style:dashed;}.pwskip .card-name{color:#dcc0a6;}.pwskip .pill-wait{color:#c0a083;}
+.fwd-go{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:44px;margin-top:9px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #e0792c;border-radius:999px;background:linear-gradient(180deg,#57290f,#351708);color:#ffdcb8;font:600 15px var(--sans);box-shadow:inset 0 1px 0 rgba(255,210,160,.22),0 0 14px -5px rgba(255,122,26,.8);position:relative;z-index:1;transition:transform .12s;}
+.fwd-go:active{transform:scale(.975);}.fwd-go:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+/* The past week is drawn cold; the one thing to press on it stays warm. */
+body.forge.wkpast .fwd-go{filter:hue-rotate(-168deg) saturate(1.7);}
+.fwd-go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+#lookBody{max-height:46vh;overflow-y:auto;margin:6px 0 0;}
+.look-r{display:flex;align-items:center;gap:14px;min-height:54px;padding:8px 0;border-bottom:1px solid #2a1810;}.look-r:last-child{border:0;}
+.look-r b{flex:1;min-width:0;font:400 17px/1.2 Marcellus,serif;color:var(--txt);}
+.look-r span{flex:none;text-align:right;font-size:14px;line-height:1.3;color:var(--txt2);}.look-r i{display:block;font-style:normal;font-weight:600;font-size:17px;color:var(--txt);}
+#lookGo{flex:1.7;white-space:nowrap;}
+.pwmoved .pill-bonus{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 60%,transparent);}
+.card.landed{animation:fwdLand .75s cubic-bezier(.2,1.2,.35,1) .24s both;}
+@keyframes fwdLand{0%{transform:translateY(-34px) scale(1.06);opacity:0;box-shadow:0 26px 34px -12px rgba(255,122,26,.65);}55%{transform:none;opacity:1;box-shadow:0 0 26px 2px rgba(255,138,31,.6);}100%{transform:none;box-shadow:0 0 0 0 rgba(255,138,31,0);}}
+#hoist{position:fixed;inset:0;z-index:250;display:none;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;outline:none;transition:opacity .4s;}
+#hoist.on{display:block;}#hoist.out{opacity:0;}#hoist.shake{animation:hoShake .26s linear;}
+@keyframes hoShake{20%{transform:translateY(4px);}45%{transform:translateY(-3px);}70%{transform:translateY(2px);}}
+#hoSafe{position:absolute;visibility:hidden;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);}
+.ho-bg{position:absolute;inset:0;background:radial-gradient(120% 46% at 50% 108%,#6b2c0c 0,#2a1208 45%,rgba(8,5,4,0) 100%),#080504;opacity:0;transition:opacity .42s;}
+#hoist.on .ho-bg{opacity:.5;}#hoist.deep .ho-bg{opacity:1;}#hoist.out .ho-bg{opacity:0;}
+#hoAsk{position:absolute;left:16px;right:16px;text-align:center;opacity:0;transition:opacity .25s;}
+#hoAsk b{display:block;font:400 21px/1.2 var(--serif,Marcellus),Marcellus,serif;color:var(--txt);}
+#hoAsk span{display:block;font-size:14px;line-height:1.3;color:#d9bfa6;margin-top:1px;}
+#hoist.week #hoAsk{opacity:1;}#hoist.drag #hoAsk,#hoist.set #hoAsk{opacity:0;}
+#hoWeek{position:absolute;opacity:0;transform:translateY(46px);transition:opacity .42s,transform .55s cubic-bezier(.3,.7,.2,1);}
+#hoist.week #hoWeek{opacity:1;transform:none;}
+.ho-row{display:flex;gap:8px;margin-bottom:8px;transition:opacity .3s,transform .32s cubic-bezier(.2,1.2,.4,1);outline-offset:2px;}
+.ho-row.can{cursor:pointer;}.ho-row.gone{opacity:.26;}
+.ho-dh{flex:none;width:46px;border:1px solid #4a2c1c;border-radius:10px;background:#1a100b;box-shadow:inset 0 1px 0 rgba(255,190,130,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .25s,border-color .25s,box-shadow .25s;}
+.ho-dh b{font:400 10px/1.15 Marcellus,serif;letter-spacing:.14em;color:var(--txt2);}.ho-dh i{font:500 15px/1.1 "Share Tech Mono",ui-monospace,monospace;color:var(--txt);}
+.ho-row.today .ho-dh{background:#3a1d0c;border-color:#a0521c;}
+.ho-st{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;}
+.ho-card{position:relative;box-sizing:border-box;height:var(--rh,48px);display:flex;align-items:center;gap:8px;padding:0 12px 0 18px;border:1px solid #4a2c1c;border-radius:10px;background:#130c09;box-shadow:inset 0 1px 0 rgba(255,190,130,.14),inset 0 -1px 0 rgba(0,0,0,.5);color:var(--txt);}
+.ho-card::before{content:'';position:absolute;inset:0 auto 0 0;width:6px;border-radius:9px 0 0 9px;background:linear-gradient(#ffb35c,#ff7a1a 50%,#8a3f10);box-shadow:0 0 12px rgba(255,120,30,.5);}
+.ho-card span{flex:1;min-width:0;font:400 16px/1.15 Marcellus,serif;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ho-card em{font:500 13px/1 var(--sans);color:var(--txt2);}
+.ho-card u{text-decoration:none;font:400 10px/1.2 "Share Tech Mono",ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;padding:3px 6px;border-radius:6px;border:1px solid color-mix(in srgb,var(--match) 70%,transparent);color:#b79be6;}
+.ho-none{height:var(--rh,48px);box-sizing:border-box;border:1px solid #24150d;border-radius:10px;background:#0d0806;}
+.ho-slot{height:0;margin-bottom:-8px;border-radius:10px;transition:height .28s cubic-bezier(.3,.8,.2,1),margin .28s;}
+.ho-slot.open{height:var(--rh,48px);margin-bottom:0;box-shadow:inset 0 0 0 1px #a0521c,inset 0 0 22px rgba(255,122,26,.28);}.ho-slot.full{box-shadow:none;}
+.hang .can .ho-dh{animation:hoCall 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*.16s);}
+@keyframes hoCall{0%,60%,100%{border-color:#4a2c1c;box-shadow:inset 0 1px 0 rgba(255,190,130,.14);}25%{border-color:#ff8a1f;box-shadow:0 0 14px -2px rgba(255,130,30,.75);}}
+.ho-row.hot{transform:translateX(5px) scale(1.025);}.ho-row.far{opacity:.2;transform:scale(.975);}.ho-row.hot .ho-card{border-color:#ff8a1f;}
+.ho-row.hot .ho-dh,.ho-row.picked .ho-dh{animation:none;background:linear-gradient(180deg,#ffb35c,#ff7a1a 62%,#c85a14);border-color:#ff7a1a;box-shadow:0 0 18px -2px rgba(255,122,26,.8);}
+.ho-row.hot .ho-dh *,.ho-row.picked .ho-dh *{color:#1b0f06;}
+.ho-card.landed{animation:hoCool 1.5s ease-out both;}
+@keyframes hoCool{0%{box-shadow:0 0 40px 6px rgba(255,140,40,.95),inset 0 0 40px rgba(255,170,80,.75);border-color:#ffd08a;}100%{box-shadow:inset 0 1px 0 rgba(255,190,130,.14);}}
+.ho-chain{position:absolute;left:-6px;top:0;width:12px;height:0;pointer-events:none;transform-origin:50% 0;will-change:transform,height;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='26'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23e0b088'/%3E%3Cstop offset='.5' stop-color='%23926646'/%3E%3Cstop offset='1' stop-color='%23452a1a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='1' width='8' height='15' rx='4' fill='none' stroke='url(%23g)' stroke-width='2.6'/%3E%3Crect x='4.6' y='12.5' width='2.8' height='14' rx='1.4' fill='%23a67654'/%3E%3Crect x='4.6' y='-1' width='2.8' height='5' rx='1.4' fill='%23a67654'/%3E%3C/svg%3E") 0 bottom/12px 26px repeat-y;}
+.ho-chain::after{content:'';position:absolute;left:50%;bottom:-9px;box-sizing:border-box;width:14px;height:14px;margin-left:-7px;border:3px solid #d9a173;border-top-color:#f0cba6;border-radius:50%;box-shadow:0 1px 3px #000;}
+#hoHeld{position:absolute;left:0;top:0;touch-action:none;cursor:grab;will-change:transform;border-color:#c96a24;transition:box-shadow .4s;box-shadow:0 22px 30px -14px #000,0 0 34px -4px rgba(255,122,26,.7),inset 0 1px 0 rgba(255,220,180,.3);}
+#hoHeld.drag{cursor:grabbing;box-shadow:0 34px 40px -14px #000,0 0 46px 0 rgba(255,122,26,.85),inset 0 1px 0 rgba(255,220,180,.3);}
+#hoHeld.cold{filter:hue-rotate(168deg) saturate(.62);}#hoHeld.heat{animation:hoHeat .6s linear both;}#hoHeld.chill{animation:hoChill .5s linear both;}
+@keyframes hoHeat{0%{filter:hue-rotate(168deg) saturate(.62);}40%{filter:hue-rotate(168deg) saturate(0);}41%{filter:hue-rotate(0deg) saturate(0);}100%{filter:none;}}
+@keyframes hoChill{0%{filter:none;}59%{filter:hue-rotate(0deg) saturate(0);}60%{filter:hue-rotate(168deg) saturate(0);}100%{filter:hue-rotate(168deg) saturate(.62);}}
+#hoFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+#hoBack{position:absolute;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);min-height:46px;padding:0 24px;border-radius:999px;border:1px solid #7a4a2a;background:#130c09;color:#ffb070;font:500 16px var(--sans);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;}
+#hoist.hang #hoBack{opacity:1;pointer-events:auto;}
+.ho-row:focus-visible,#hoBack:focus-visible{outline:2px solid var(--gold);}
+@media (prefers-reduced-motion:reduce){.card.landed,.hang .can .ho-dh{animation:none;}}
 .dayempty.pwrest{cursor:default;pointer-events:none;min-height:30px;}
 body.forge.wkother #bg{filter:hue-rotate(168deg) saturate(.5);}
 /* the hearth glow is not in #bg: it is painted by body::before and #home::before (v5.141) */
@@ -4767,6 +4826,27 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     </div>
     <div id="dsBody"></div>
   </div>
+</div>
+
+<!-- What a skipped workout holds. Look only (v5.435). -->
+<div class="ovl" id="lookOvl">
+  <div class="sheet">
+    <div class="sheet-head"><h3 id="lookTtl">Workout</h3><button class="sheet-x" onclick="closeOvl('lookOvl')" aria-label="Close">&times;</button></div>
+    <p id="lookSub"></p>
+    <div id="lookBody"></div>
+    <div class="sheet-btns"><div class="btn" onclick="closeOvl('lookOvl')">Close</div><div class="btn btn-go" id="lookGo" onclick="lookMove()">Move to this week</div></div>
+  </div>
+</div>
+
+<!-- A skipped workout, hung over this week until it is given a day (v5.435). -->
+<div id="hoist" role="dialog" aria-label="Add to which day?" tabindex="-1">
+  <div id="hoSafe"></div><div class="ho-bg"></div>
+  <div id="hoAsk"><b>Add to which day?</b><span>Drag it there or tap a day</span></div>
+  <div id="hoWeek"></div>
+  <div class="ho-chain" id="hoC1"></div><div class="ho-chain" id="hoC2"></div>
+  <div class="ho-card" id="hoHeld"><span></span></div>
+  <canvas id="hoFx"></canvas>
+  <button type="button" id="hoBack" onclick="hoUndo()">Put it back</button>
 </div>
 
 <!-- The calendar's two sheets (v5.398): which workout, then all its days at once. -->
@@ -9140,7 +9220,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.434';
+var APPV='v5.435';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -11393,21 +11473,6 @@ function planIds(){
 }
 function onPlan(id){return !!dayKeyOf(id);}
 function dayFull(k){return ((DB.days||{})[k]||[]).length>=DAY_MAX;}
-// How many placed workouts on passed weekdays this week are still undone (the Waiting ones).
-function waitingCount(){
-  if(twoOff())return 0;
-  var lw=loggedThisWeek(),today=new Date().getDay(),n=0;
-  DAYS.forEach(function(d){
-    if(d.js>=today)return;
-    boardIds(d.k).forEach(function(id){
-      if(!W[id]||wkVar(id))return;
-      if(loggedCount(id)>0||lwOn(lw,id,d.k))return;
-      if(!wasThere(id,d.k,d.js))return;   // it landed after the day had gone by (v5.215)
-      n++;
-    });
-  });
-  return n;
-}
 // ============================================================
 // THE TWO WEEK PROGRAM (v5.110)
 // ============================================================
@@ -11522,20 +11587,14 @@ function planCard(id,i,nx,dk){
   var live=!offw&&loggedCount(id)>0,rdy=v?0:levelPlan(id).length;
   var sealed=!offw&&!live&&lwOn(loggedThisWeek(),id,dk);
   var up=!offw&&(id+'@'+dk===nx);
-  // A weekday that has already passed this week with its workout still undone. It is not
-  // skipped, it is waiting: open it any day before the week turns over (v5.108).
-  var dObj=null;DAYS.forEach(function(x){if(x.k===dk)dObj=x;});
-  var waiting=!offw&&!live&&!sealed&&!v&&dObj&&dObj.js<new Date().getDay()&&wasThere(id,dk,dObj.js);
-  // Three or more waiting days would tag most of the board: then the week carries one calm
-  // line instead (see renderHome) and the cards stay plain (v5.111).
-  if(waiting&&waitingCount()>=3)waiting=false;
+  // A day that has gone by says nothing this week (v5.435, owner): it can still be done any day.
+  // Skipped belongs to a week that is over, where it can be brought forward (pwApply).
   var pills='';
   if(live)pills+='<span class="pill pill-live">Resume '+loggedCount(id)+'/'+totalSets(id)+'</span>';
   else if(sealed){pills+='<span class="pill pill-done">'+TXT('done')+'</span>';
     // A finished day whose level ups were left for later still wears the arm (v5.386).
     if(rdy)pills+='<span class="lvl" title="Level up" onclick="event.stopPropagation();openLevel(\''+id+'\')">'+ARROW+'</span>';}
   else{
-    if(waiting)pills+='<span class="pill pill-wait" title="This day passed without it. Do it any day this week">Skipped</span>';
     if(rdy)pills+='<span class="lvl" title="Level up" onclick="event.stopPropagation();openLevel(\''+id+'\')">'+ARROW+'</span>';
   }
   // Compressed: the name sits on the top line, level with the grip, and the second line is just
@@ -11546,7 +11605,7 @@ function planCard(id,i,nx,dk){
   var meta=v==='rest'?(DB.restLabel||(e&&e.label)||'Rest'):(v==='opt'?'Optional':'');
   // "Rest Day" over "Rest day" said the same thing twice on the slim rest row (v5.192).
   if(v==='rest'&&meta&&meta.trim().toLowerCase()===String(w.name||'').trim().toLowerCase())meta='';
-  return '<div class="card'+(v?' '+v:'')+(sealed?' sealed':'')+(up?' upnext':'')+(waiting?' waiting':'')+'" data-base="'+id+'" style="--c:'+dayC(id)+';--gd:-'+(i*0.77).toFixed(2)+'s" onclick="mkTap(\''+id+'\',\''+dk+'\')">'+
+  return '<div class="card'+(v?' '+v:'')+(sealed?' sealed':'')+(up?' upnext':'')+'" data-base="'+id+'" style="--c:'+dayC(id)+';--gd:-'+(i*0.77).toFixed(2)+'s" onclick="mkTap(\''+id+'\',\''+dk+'\')">'+
     (sealed?'<svg class="seal" viewBox="0 0 100 100">'+ouroboros('var(--gold)','var(--surface)',false)+'</svg>':'')+
     '<div class="card-top"><span class="card-name">'+esc(w.name.replace('Optional: ',''))+'</span>'+
       '<span class="card-r">'+pills+CARDGRIP+'</span></div>'+
@@ -12009,8 +12068,8 @@ function calBind(){
 // left to come forward; the dots show where you are and can be tapped. A past week is cooled iron
 // (the two week program's cool), shows what was finished on each day with its sets, time and
 // records. Look only: nothing on it can be moved or edited, and a finished day opens that session
-// in Workouts finished. It shows what he did and nothing else: Missed is gone from every past week
-// (v5.426, owner: it only makes him feel worse). DB.wplan still keeps each week's board as it stood.
+// in Workouts finished. A planned workout that never happened says Skipped and can be moved to this week
+// (v5.435, owner's idea). Never Missed, and never on the week still running. DB.wplan still keeps each week's board as it stood.
 var PW={off:0,on:false,lock:null,sx:0,sy:0,dx:0,swiped:0,hid:0};
 function wplanSnap(){
   if(SANDBOX||twoOff())return;
@@ -12031,6 +12090,243 @@ function wplanSnap(){
   // half a year is plenty to look back on
   Object.keys(DB.wplan).forEach(function(k){if(+k<ws-26*7*864e5)delete DB.wplan[k];});
   saveDB();
+}
+// ---- Skipped, and bringing it forward (v5.435, owner's idea, 22 Dec) ----
+// What a finished week planned and never got. A session counts wherever in the week it landed, and
+// one brought over from the week before ('lw') belongs to that week, not this one.
+function pwSkips(ws,off){
+  var plan=(DB.wplan||{})[ws],out={};if(!plan)return out;
+  var we=pwStart(off-1).getTime(),wn=pwStart(off-2).getTime(),had={};
+  var inWk=function(a,b,id){return (DB.logs||[]).filter(function(L){
+    if(!L||L.day!==id||L.unsealed)return false;var t=new Date(L.date+'T12:00:00').getTime();return t>=a&&t<b;});};
+  DAYS.forEach(function(d){(plan[d.k]||[]).forEach(function(p){
+    var id=p[0];if(!W[id])return;
+    var end=new Date(ws);end.setDate(end.getDate()+d.js+1);
+    if((p[2]||0)>=end.getTime())return;               // it landed after that day had gone by
+    if(!had[id]){var L=inWk(ws,we,id).filter(function(x){return x.wk!=='lw';});had[id]={n:L.length,by:L.map(function(x){return x.wk;})};}
+    var h=had[id],at=h.by.indexOf(d.k),r={id:id,st:'skip'};
+    if(at>=0){h.by.splice(at,1);h.n--;return;}
+    if(h.n>h.by.filter(function(k){return DAYS.some(function(x){return x.k===k&&(plan[k]||[]).some(function(q){return q[0]===id;});});}).length){h.n--;return;}
+    // Done after the week ended: brought forward and finished, or simply done the week after.
+    var f=(DB.fwd||{})[ws+'@'+id],L2=null;
+    if(f){L2=inWk(f,f+7*864e5+36e5,id).filter(function(x){return x.wk==='lw';})[0];}
+    if(!L2){var nx=inWk(we,wn,id),pl=0,np=(DB.wplan||{})[we]||{};
+      Object.keys(np).forEach(function(k){np[k].forEach(function(q){if(q[0]===id)pl++;});});
+      L2=nx.filter(function(x){return x.wk==='lw';})[0]||(nx.length>pl?nx[0]:null);}
+    if(L2){r.st='later';r.li=DB.logs.indexOf(L2);}
+    else if(f===weekStartTs()&&DB.carry&&DB.carry.ws===f){
+      var c=(DB.carry.items||[]).filter(function(x){return x.id===id;})[0];if(c){r.st='moved';r.dk=c.dk;}}
+    (out[d.k]=out[d.k]||[]).push(r);
+  });});
+  return out;
+}
+function dayNm(k){var n='';DAYS.forEach(function(d){if(d.k===k)n=d.n;});return n;}
+function pwSkipCard(r,ws,dk){
+  var nm=esc(W[r.id].name.replace('Optional: ','')),c="--c:"+dayC(r.id);
+  if(r.st==='later')return '<div class="card pwc pwdone" style="'+c+'" onclick="pwOpen('+r.li+')"><div class="card-top"><span class="card-name">'+nm+'</span><span class="card-r"><span class="pill pill-done">'+TXT('done')+'</span></span></div><div class="card-meta">Done '+pretty(DB.logs[r.li].date)+'</div></div>';
+  if(r.st==='moved')return '<div class="card pwc pwmoved" style="'+c+'" onclick="if(Date.now()-PW.swiped>400)fwdShow(\''+r.id+'\')"><div class="card-top"><span class="card-name">'+nm+'</span><span class="card-r"><span class="pill pill-bonus">Moved</span></span></div><div class="card-meta">It is on '+dayNm(r.dk)+' this week</div></div>';
+  return '<div class="card pwc pwskip" style="'+c+'" data-skip="'+r.id+'" onclick="lookOpen(\''+r.id+'\','+ws+',\''+dk+'\',this)"><div class="card-top" role="button" tabindex="0" onkeydown="if(event.key===\'Enter\')this.click()"><span class="card-name">'+nm+'</span><span class="card-r"><span class="pill pill-wait">Skipped</span></span></div><button type="button" class="fwd-go" onclick="event.stopPropagation();fwdOpen(\''+r.id+'\','+ws+',this.closest(\'.card\'))">Move to this week<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5"/></svg></button></div>';
+}
+// ---------- the hoist (v5.435, owner: "This is perfect") ----------
+// Move to this week on a skipped card lifts it straight out of its old week, no question first:
+// nothing is saved until it lands, and Put it back or Back returns it. Two chains
+// drop, hook it and hang it over this week; drag it to a day or tap one and it is lowered in.
+// Days that have gone by are faded and cannot be picked.
+var HO={mode:'',P:[]};
+function hoEl(id){return document.getElementById(id);}
+function hoMix(a,b,k){return a+(b-a)*k;}
+function hoIO(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+function hoIn(t){return t*t*t;}
+function hoOut(t){var c=1.25;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2);}
+function hoTw(ms,f,then,e){
+  if(MOTION==='off'||document.hidden){f(1);then&&then();return;}
+  var s=performance.now();e=e||hoIO;
+  requestAnimationFrame(function g(n){var k=Math.max(0,Math.min(1,(n-s)/ms));f(e(k));if(k<1)requestAnimationFrame(g);else then&&then();});
+}
+function hoSpark(x,y,n,p){
+  if(MOTION==='off')return;
+  for(var i=0;i<n;i++){var a=-Math.PI*Math.random(),v=p*(.3+Math.random());HO.P.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v*.8,l:1,d:1.3+Math.random()*1.6,s:1+Math.random()*1.6,g:420});}
+}
+function hoFrame(now){
+  if(!HO.mode)return;
+  var dt=Math.min(.04,Math.max(0,(now-HO.last)/1000)),R=HO.R,air=HO.mode==='hang'||HO.mode==='drag',calm=MOTION==='off';HO.last=now;
+  var t=now/1000,th=calm?0:R.amp*Math.sin(t*1.75)+R.tilt,bob=!calm&&R.amp?Math.sin(t*1.1)*2.5*Math.min(1,R.amp/.02):0;
+  R.tilt*=Math.pow(.02,dt);
+  var y=R.y+bob,cx=R.x+R.w/2+Math.sin(th)*(y+R.h/2)*.55,cy=y+R.h/2,a=-th*.8,h=hoEl('hoHeld');
+  h.style.transform='translate('+(cx-R.w/2)+'px,'+(cy-R.h/2)+'px) rotate('+a+'rad)';h.style.width=R.w+'px';h.style.height=R.h+'px';
+  R.ax+=(R.x+R.w/2-R.ax)*(1-Math.pow(.004,dt));
+  [['hoC1',-1],['hoC2',1]].forEach(function(q){
+    var c=hoEl(q[0]),lx=q[1]*(R.w/2-26),ly=-R.h/2-7,tx=R.ax+lx,ty=-14;
+    var ex=hoMix(tx,cx+Math.cos(a)*lx-Math.sin(a)*ly,R.c),ey=hoMix(ty,cy+Math.sin(a)*lx+Math.cos(a)*ly,R.c);
+    c.style.height=Math.max(0,Math.hypot(ex-tx,ey-ty))+'px';c.style.opacity=R.c<.03?0:1;
+    c.style.transform='translate('+tx+'px,'+ty+'px) rotate('+(Math.atan2(ey-ty,ex-tx)-Math.PI/2)+'rad)';
+  });
+  var g=HO.g,P=HO.P;g.clearRect(0,0,HO.W,HO.H);
+  if(air&&!calm){
+    HO.emb+=dt*16;while(HO.emb>1){HO.emb--;P.push({x:Math.random()*HO.W,y:HO.H+4,vx:(Math.random()-.5)*16,vy:-40-Math.random()*70,l:1,d:.2+Math.random()*.2,s:.8+Math.random()*1.5,g:-6});}
+    var q=g.createRadialGradient(cx,cy,10,cx,cy,190);q.addColorStop(0,'rgba(255,120,30,.13)');q.addColorStop(1,'rgba(255,120,30,0)');g.fillStyle=q;g.fillRect(cx-190,cy-190,380,380);
+  }
+  g.globalCompositeOperation='lighter';g.lineCap='round';
+  for(var i=P.length-1;i>=0;i--){var p=P[i];p.l-=p.d*dt;if(p.l<=0||p.y<-10){P.splice(i,1);continue;}
+    p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+    g.strokeStyle='rgba(255,'+(120+110*p.l|0)+','+(40+120*p.l*p.l|0)+','+Math.min(1,p.l*1.3)+')';g.lineWidth=p.s;
+    g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x-p.vx*.022,p.y-p.vy*.022);g.stroke();}
+  g.globalCompositeOperation='source-over';
+  requestAnimationFrame(hoFrame);
+}
+// One card a day, however full the day is, so all seven always fit.
+function hoWeek(){
+  var js=new Date().getDay(),w0=pwStart(0);
+  hoEl('hoWeek').innerHTML=DAYS.map(function(d){
+    var ids=boardIds(d.k).filter(function(x){return W[x]&&wkVar(x)!=='rest';}).concat(carryOn(d.k)),can=d.js>=js;
+    var nm=ids.length?esc(W[ids[0]].name.replace('Optional: ','')):'';
+    return '<div class="ho-row '+(can?'can':'gone')+(d.js===js?' today':'')+'" style="--i:'+d.js+'" data-k="'+d.k+'"'+(can?' role="button" tabindex="0" aria-label="'+d.n+(d.js===js?', today':'')+(nm?', '+nm:'')+'" onclick="hoDrop(\''+d.k+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();hoDrop(\''+d.k+'\');}"':'')+'>'+
+      '<div class="ho-dh"><b>'+d.n.slice(0,3).toUpperCase()+'</b><i>'+new Date(w0.getFullYear(),w0.getMonth(),w0.getDate()+d.js).getDate()+'</i></div>'+
+      '<div class="ho-st"><div class="ho-slot"></div>'+(nm?'<div class="ho-card"><span>'+nm+'</span>'+(ids.length>1?'<em>+'+(ids.length-1)+'</em>':'')+'</div>':'<div class="ho-none"></div>')+'</div></div>';
+  }).join('');
+}
+function hoOpen(id,ws,el){
+  if(HO.mode)return;
+  if(twoOff()){twoSwapBoards();DB.two.view=1-DB.two.view;saveDB();}
+  var o=hoEl('hoist'),r=el.getBoundingClientRect(),b=hoEl('weekCards').getBoundingClientRect(),cv=hoEl('hoFx'),dpr=Math.min(2,devicePixelRatio||1);
+  HO.W=o.clientWidth||innerWidth;HO.H=o.clientHeight||innerHeight;
+  o.className='on';HO.W=o.clientWidth;HO.H=o.clientHeight;
+  cv.width=HO.W*dpr;cv.height=HO.H*dpr;HO.g=cv.getContext('2d');HO.g.setTransform(dpr,0,0,dpr,0,0);
+  // Everything sits by the height there is: the hang, the question, seven days, one gap, the button.
+  var sat=parseFloat(getComputedStyle(hoEl('hoSafe')).paddingTop)||0,sab=parseFloat(getComputedStyle(hoEl('hoSafe')).paddingBottom)||0,low=HO.H-sat-sab<680;
+  HO.hy=sat+(low?46:92);HO.top=HO.hy+(low?106:118);
+  HO.rh=Math.max(32,Math.min(48,Math.floor((HO.H-sab-HO.top-68)/8)-8));
+  o.style.setProperty('--rh',HO.rh+'px');o.style.setProperty('--gap','8px');
+  hoEl('hoAsk').style.top=(HO.hy+(low?54:62))+'px';
+  var w=hoEl('hoWeek');w.style.top=HO.top+'px';w.style.left=b.left+'px';w.style.width=b.width+'px';HO.bx=b.left+54;HO.bw=b.width-54;
+  hoWeek();
+  HO.id=id;HO.ws=ws;HO.src=el;HO.home={x:r.left,y:r.top,w:r.width,h:r.height};HO.P=[];HO.emb=0;HO.last=performance.now();
+  HO.R={x:r.left,y:r.top,w:r.width,h:r.height,c:0,amp:0,tilt:0,ax:r.left+r.width/2};
+  var h=hoEl('hoHeld');h.className='ho-card cold';h.style.visibility='';h.firstElementChild.textContent=W[id].name.replace('Optional: ','');
+  el.style.opacity='.2';HO.mode='busy';requestAnimationFrame(hoFrame);
+  var R=HO.R,H0=HO.home;
+  try{sfxTick&&sfxTick();}catch(e){}
+  hoTw(430,function(k){R.c=k;},function(){                          // the chains fall and catch it
+    hoSpark(H0.x+26,H0.y,9,150);hoSpark(H0.x+H0.w-26,H0.y,9,150);vib(14);try{sfxTick&&sfxTick(1);}catch(e){}
+    hoTw(110,function(k){R.y=H0.y+3*Math.sin(k*Math.PI);},function(){
+      o.classList.add('deep');
+      setTimeout(function(){if(HO.mode==='busy'){h.classList.remove('cold');h.classList.add('heat');o.classList.add('week');}},MOTION==='off'?0:200);
+      var w1=Math.min(300,HO.W-60),x1=(HO.W-w1)/2;
+      hoTw(880,function(k){R.x=hoMix(H0.x,x1,k);R.y=hoMix(H0.y,HO.hy,k);R.w=hoMix(H0.w,w1,k);R.h=hoMix(H0.h,48,Math.max(0,Math.min(1,k)));},function(){
+        R.amp=.055;HO.mode='hang';o.classList.add('hang');o.focus({preventScroll:true});
+        hoTw(1800,function(k){if(HO.mode==='hang'||HO.mode==='drag')R.amp=hoMix(.055,.024,k);});
+      },hoOut);
+    });
+  },hoIn);
+}
+function hoDrop(k){
+  if(HO.mode!=='hang'&&HO.mode!=='drag')return;
+  HO.mode='busy';
+  var o=hoEl('hoist'),h=hoEl('hoHeld'),R=HO.R,wk=hoEl('hoWeek'),row=wk.querySelector('[data-k="'+k+'"]'),slot=row.querySelector('.ho-slot');
+  o.classList.remove('hang','drag');o.classList.add('set');h.classList.remove('drag');
+  [].forEach.call(wk.children,function(r){r.classList.remove('hot');r.classList.toggle('far',r!==row);});
+  row.classList.add('picked');slot.classList.add('open');vib(8);
+  var ty=HO.top+row.offsetTop,s={x:R.x,y:R.y,w:R.w,h:R.h,amp:R.amp};
+  hoTw(620,function(q){R.x=hoMix(s.x,HO.bx,q);R.y=hoMix(s.y,ty-16,q);R.w=hoMix(s.w,HO.bw,q);R.h=hoMix(s.h,HO.rh,q);R.amp=hoMix(s.amp,0,q);},function(){
+    hoTw(90,function(){},function(){hoTw(120,function(q){R.y=hoMix(ty-16,ty,q);},function(){
+      fwdSave(HO.id,HO.ws,k);                                          // it is his the moment it lands
+      if(MOTION!=='off'){o.classList.add('shake');setTimeout(function(){o.classList.remove('shake');},300);}
+      vib([22,30,12]);try{sfxLog();}catch(e){}
+      for(var i=0;i<9;i++)hoSpark(HO.bx+HO.bw*i/8,ty+HO.rh-2,6,230);
+      slot.innerHTML='<div class="ho-card landed"><span></span><u>Moved</u></div>';slot.querySelector('span').textContent=W[HO.id].name.replace('Optional: ','');slot.classList.add('full');h.style.visibility='hidden';
+      // The real week is drawn underneath, lined up so the card stays put while the rest comes back.
+      PW.off=0;renderHome();
+      var c=document.querySelector('#weekCards .card.carry[data-carry="'+HO.id+'"]');
+      if(c)window.scrollTo({top:Math.max(0,scrollY+c.getBoundingClientRect().top-ty),behavior:'instant'});
+      hoTw(420,function(q){R.c=1-q;},function(){setTimeout(function(){o.classList.add('out');setTimeout(hoShut,MOTION==='off'?0:420);},MOTION==='off'?0:260);},hoIn);
+    },hoIn);});
+  });
+}
+function hoShut(){var o=hoEl('hoist');HO.mode='';HO.P=[];o.className='';if(HO.src)HO.src.style.opacity='';HO.src=null;hoEl('hoWeek').innerHTML='';}
+function hoUndo(){
+  if(HO.mode!=='hang')return;                                          // already on its way down, or up
+  HO.mode='busy';var o=hoEl('hoist'),h=hoEl('hoHeld'),R=HO.R,H0=HO.home,s={x:R.x,y:R.y,w:R.w,h:R.h,amp:R.amp};
+  o.classList.remove('hang','week','deep');h.classList.remove('heat');h.classList.add('chill');try{sfxTick&&sfxTick();}catch(e){}
+  hoTw(620,function(k){R.x=hoMix(s.x,H0.x,k);R.y=hoMix(s.y,H0.y,k);R.w=hoMix(s.w,H0.w,k);R.h=hoMix(s.h,H0.h,k);R.amp=hoMix(s.amp,0,k);},function(){
+    if(HO.src)HO.src.style.opacity='';h.style.visibility='hidden';
+    hoTw(300,function(k){R.c=1-k;},function(){o.classList.add('out');setTimeout(hoShut,MOTION==='off'?0:260);},hoIn);
+  });
+}
+function hoBind(){
+  var h=hoEl('hoHeld'),D=null;if(!h||h._b)return;h._b=1;
+  h.addEventListener('pointerdown',function(e){
+    if(HO.mode!=='hang')return;HO.mode='drag';D={dx:e.clientX-HO.R.x,dy:e.clientY-HO.R.y,k:null};
+    try{h.setPointerCapture(e.pointerId);}catch(x){}h.classList.add('drag');hoEl('hoist').classList.add('drag');});
+  h.addEventListener('pointermove',function(e){
+    if(!D||HO.mode!=='drag')return;var R=HO.R,nx=e.clientX-D.dx,k=null;
+    R.tilt=Math.max(-.16,Math.min(.16,R.tilt+(nx-R.x)*.0022));R.x=nx;R.y=Math.max(12,e.clientY-D.dy);
+    var y=R.y+R.h/2-HO.top,rows=hoEl('hoWeek').children;
+    [].forEach.call(rows,function(r){if(r.classList.contains('can')&&y>=r.offsetTop-4&&y<r.offsetTop+r.offsetHeight+4)k=r.dataset.k;});
+    if(k!==D.k){D.k=k;[].forEach.call(rows,function(r){r.classList.toggle('hot',r.dataset.k===k);});if(k)vib(6);}});
+  var up=function(e){
+    if(!D||HO.mode!=='drag')return;var k=e.type==='pointerup'?D.k:null;D=null;
+    h.classList.remove('drag');hoEl('hoist').classList.remove('drag');
+    if(k){hoDrop(k);return;}
+    [].forEach.call(hoEl('hoWeek').children,function(r){r.classList.remove('hot');});
+    HO.mode='hang';var R=HO.R,x0=R.x,y0=R.y,x1=(HO.W-R.w)/2;
+    hoTw(420,function(q){if(HO.mode==='hang'){R.x=hoMix(x0,x1,q);R.y=hoMix(y0,HO.hy,q);}},null,hoOut);};
+  h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up);
+}
+// A tap anywhere else on a skipped card shows what the workout holds. Look only: it starts nothing.
+var LOOK=null;
+function lookOpen(id,ws,dk,el){
+  if(Date.now()-PW.swiped<400||HO.mode||!W[id])return;
+  LOOK={id:id,ws:ws,el:el};
+  var js=0;DAYS.forEach(function(d){if(d.k===dk)js=d.js;});var day=new Date(ws);day.setDate(day.getDate()+js);
+  document.getElementById('lookTtl').textContent=W[id].name.replace('Optional: ','');
+  document.getElementById('lookSub').textContent='Skipped '+pretty(isoOf(day.getTime()));
+  document.getElementById('lookBody').innerHTML=lookRows(id);
+  openHeld('lookOvl');document.getElementById('lookBody').scrollTop=0;
+  try{sfxTick&&sfxTick();}catch(e){}
+}
+function lookRows(id){
+  var h='';
+  (W[id].sections||[]).forEach(function(S){(S.rows||[]).forEach(function(row){
+    var x=typeof row==='string'?row:row[0];if(!EX[x])return;
+    var r=R(row,id),T=String(r.sets||'').split('\n').filter(Boolean).map(parseTarget),n=T.length,a=T[0];if(!n)return;
+    var same=function(k){return T.every(function(t){return t[k]===a[k];});},ws=T.map(function(t){return t.w||0;}),lo=Math.min.apply(0,ws),hi=Math.max.apply(0,ws);
+    var reps=same('r')?n+(n===1?' set of ':' sets of ')+a.r:T.map(function(t){return t.r;}).join(', '),big=hi?(lo===hi?fmtW(hi):fmtW(lo)+' to '+fmtW(hi))+(UNIT_KG?' kg':' lb'):r.bw?'Body weight':'';
+    if(a.unit){big=a.r+' '+a.unit;reps=n+(n===1?' set':' sets');}
+    h+='<div class="look-r"><b>'+esc(r.name)+'</b><span>'+(big?'<i>'+big+'</i>':'')+reps+'</span></div>';
+  });});
+  return h||'<div class="look-r"><b>Nothing in it yet</b></div>';
+}
+function lookMove(){var L=LOOK;LOOK=null;closeOvl('lookOvl');if(!L)return;
+  var el=document.body.contains(L.el)?L.el:document.querySelector('[data-skip="'+L.id+'"]');
+  if(el)setTimeout(function(){fwdOpen(L.id,L.ws,el);},MOTION==='off'?0:220);}
+function fwdOpen(id,ws,el){
+  if(Date.now()-PW.swiped<400||!W[id]||HO.mode)return;
+  if(carryHas(id)){mkNote('It is already on this week from another week.',W[id].name.replace('Optional: ',''));return;}
+  hoOpen(id,ws,el);
+}
+function carryHas(id){return !!(DB.carry&&DB.carry.ws===weekStartTs()&&(DB.carry.items||[]).some(function(x){return x.id===id;}));}
+// It goes on this week as its own card. The week he built, that workout's own day and every log stay
+// as they are, and the past week remembers where it went (DB.fwd).
+function fwdSave(id,from,k){
+  var ws=weekStartTs();if(!W[id]||carryHas(id))return;
+  if(!DB.carry||DB.carry.ws!==ws)DB.carry={ws:ws,items:[]};
+  DB.carry.items.push({id:id,dk:k});
+  DB.fwd=DB.fwd||{};DB.fwd[from+'@'+id]=ws;
+  Object.keys(DB.fwd).forEach(function(q){if(parseInt(q,10)<ws-26*7*864e5)delete DB.fwd[q];});
+  saveDB();
+}
+// Turn the board to this week and let the card land where it was put.
+function fwdShow(id){
+  if(twoOff()){twoSwapBoards();DB.two.view=1-DB.two.view;saveDB();}
+  pwGo(0);
+  var still=MOTION==='off';
+  setTimeout(function(){
+    var c=document.querySelector('#weekCards .card.carry[data-carry="'+id+'"]');if(!c)return;
+    var r=c.getBoundingClientRect();
+    if(r.top<110||r.bottom>innerHeight-90)window.scrollTo({top:Math.max(0,scrollY+r.top-innerHeight*.38),behavior:still?'instant':'smooth'});
+    if(!still){c.classList.add('landed');setTimeout(function(){c.classList.remove('landed');},1700);}
+    try{vib(12);}catch(e){}
+  },still?0:170);
 }
 function pwStart(off){var d=new Date(weekStartTs());d.setDate(d.getDate()-7*off);return d;}
 // How far back there is anything to see: the week of the oldest session.
@@ -12064,6 +12360,7 @@ function pwApply(){
   var inWk=[];(DB.logs||[]).forEach(function(L,i){if(L.date>=first&&L.date<=last)inWk.push(i);});
   var sets=0,recs=0;
   var wl=document.getElementById('weekLabel');if(wl)wl.textContent=pwName(PW.off);
+  var skips=pwSkips(d0.getTime(),PW.off);
   var rows=DAYS.map(function(dy){
     var iso=isoAt(dy.js),h='',any=false;
     inWk.forEach(function(i){
@@ -12075,6 +12372,7 @@ function pwApply(){
       h+='<div class="card pwc pwdone" style="--c:'+col+'" onclick="pwOpen('+i+')">'+
         '<div class="card-top"><span class="card-name">'+esc(nm)+'</span><span class="card-r"><span class="pill pill-done">'+TXT('done')+'</span></span></div><div class="card-meta">'+meta+'</div></div>';
     });
+    (skips[dy.k]||[]).forEach(function(r){any=true;h+=pwSkipCard(r,d0.getTime(),dy.k);});
     if(!any)h='<div class="dayempty dayadd quiet pwrest"></div>';
     return '<div class="daybox'+(any?'':' empty')+'"><div class="dayhead"><span><b class="dh-n">'+dy.n.slice(0,3).toUpperCase()+'</b><b class="dh-d">'+new Date(y,m,dd+dy.js).getDate()+'</b></span></div>'+h+'</div>';
   }).join('');
@@ -12285,17 +12583,9 @@ function bonusDay(L){
   return d?d.k:null;
 }
 // ---- Carried over from last week (v5.296) ----
-// DO IT TODAY on the new week's question puts the workout on the day it was answered, for this
-// week only. It never enters DB.days, so the normal week is untouched, and its session is stamped
+// Moving a skipped workout forward (fwdSave) puts it on the day he picked, for this week only. It never enters DB.days, so the normal week is untouched, and its session is stamped
 // wk 'lw', which is no weekday: the workout's own day this week is still owed (lwOn asks for the
 // weekday), no bonus card is drawn for it, and bonusHeal leaves it alone.
-function carryAdd(id){
-  if(!W[id])return;
-  var ws=weekStartTs(),dk=DAYS[new Date().getDay()].k;
-  if(!DB.carry||DB.carry.ws!==ws)DB.carry={ws:ws,items:[]};
-  if(!DB.carry.items.some(function(x){return x.id===id;}))DB.carry.items.push({id:id,dk:dk});
-  saveDB();renderHome();
-}
 function carryOn(dk){
   if(twoOff()||!DB.carry||DB.carry.ws!==weekStartTs())return [];
   return (DB.carry.items||[]).filter(function(x){return x.dk===dk&&W[x.id];}).map(function(x){return x.id;});
@@ -12318,8 +12608,8 @@ function carryTap(id){
   var a=DB.active&&DB.active[id];
   if(a&&a.wk==='lw'&&loggedCount(id)>0){openW(id,'lw');return;}
   var w=W[id];if(!w)return;
-  askCrest('FROM LAST WEEK');
-  ask('You did not get to it last week.',function(){openW(id,'lw');},w.name.replace('Optional: ',''),'Start it',function(){carryLetGo(id);},null,'Let it go');
+  askCrest('MOVED HERE');
+  ask('You moved this here from a past week.',function(){openW(id,'lw');},w.name.replace('Optional: ',''),'Start it',function(){carryLetGo(id);},null,'Let it go');
 }
 // Only the extra copy goes. The workout's own day this week, the plan and every log stay as they are.
 // UNDO (v5.350) puts the same entry back where it was, same day and same place in the list, so
@@ -12355,7 +12645,7 @@ function carryCard(id){
   var done=carryDone(id);
   return '<div class="card carry'+(done?' sealed':'')+'" data-carry="'+id+'" style="--c:'+dayC(id)+'" onclick="carryTap(\''+id+'\')">'+
     '<div class="card-top"><span class="card-name">'+esc(w.name.replace('Optional: ',''))+'</span>'+
-      '<span class="card-r">'+(done?'<span class="pill pill-done">'+TXT('done')+'</span><span class="cardgap"></span>':'<span class="pill pill-bonus">Last week</span>'+CARDGRIP)+'</span></div></div>';
+      '<span class="card-r">'+(done?'<span class="pill pill-done">'+TXT('done')+'</span><span class="cardgap"></span>':'<span class="pill pill-bonus">Moved</span>'+CARDGRIP)+'</span></div></div>';
 }
 function bonusOn(dk){
   if(twoOff())return [];                       // the other week's board is a plan, not a record
@@ -13741,9 +14031,6 @@ function renderHome(){
   // since v5.260 turned the fold into a sheet. A whole week is forged from Saved workouts;
   // the + on a day only ever fills that one day.
   var hint=bare?'<div class="footnote" style="margin:0 2px 12px">Tap + on any day to fill it. Your Workout Vault, at the bottom, can forge you a whole week.</div>':'';
-  // A rough week gets one calm line, not a board full of Waiting pills (v5.111).
-  var wc=waitingCount();
-  if(!bare&&wc>=3)hint+='<div class="footnote" style="margin:0 2px 12px">'+(wc===3?'Three':wc===4?'Four':wc===5?'Five':wc===6?'Six':wc)+' workouts from earlier this week are still open. Any of them, any day.</div>';
   // Two week program: the label says which board this is, and a control under Saturday flips
   // to the other one or switches the program on and off (v5.110).
   var wl=document.getElementById('weekLabel');
@@ -13761,7 +14048,7 @@ function renderHome(){
     var h=dayBox(d,pnx,n0);n0+=(DB.days[d.k]||[]).length;return h;
   }).join('');
   try{wplanSnap();}catch(e){}
-  try{pwApply();pwBind();}catch(e){}
+  try{pwApply();pwBind();hoBind();}catch(e){}
   try{calApply();}catch(e){}
   // The wide new-workout bar is gone (Aug 22): every day carries its own + and so does
   // Saved workouts, and two pluses stacked at the foot of the page read as a mistake.
@@ -21400,6 +21687,7 @@ var BACK_RULES=[
   {n:'a night in the history',when:function(){return tops('histOvl')&&(HIST.sel!==null||HIST.mode==='ach'||HIST.mode==='walks');},act:function(){histUp();}},
   {n:'the lift list',when:function(){return tops('axOvl')&&document.getElementById('axOvl').classList.contains('inl');},act:function(){axBack();}},
   {n:'the sheet on top',when:function(){return !!topOvl();},                            act:function(){var id=topOvl().id;if(SHEET_LEAVE[id])sheetLeave(id);else backCloses(id);}},   // the note sheet redraws its card on back too (v5.414)
+  {n:'a workout on the hoist',when:function(){return onScr('hoist');},                  act:function(){hoUndo();}},
   {n:'a session',    when:function(){return sessionOpen();},                            act:function(){leaveSession();}},
   {n:'the builder',  when:function(){return onScr('make');},                            act:function(){mkBack();}},
   {n:'a move on the calendar',when:function(){return CAL.on&&!!CAL.mv;},                act:function(){CAL.mv=null;calDraw();}},
@@ -26850,7 +27138,7 @@ function sbStart(seed){
 // workout to test it". Every new screen he is asked to try gets a link like this. Reloading starts
 // it over, and Leave goes to the plain app.
 var SBDEMO='';
-function demoSeed(){
+function demoSeed(which){
   var d=sbSeed(),at=function(n){var x=new Date();x.setDate(x.getDate()-n);return x;};
   var mk=function(id,nm,col,rows){
     d.custom[id]={name:nm,custom:1,made:1,kind:'lift',tag:'Demo',time:'Anytime',color:col,sections:[{title:'Straight sets',ss:false,rows:rows.map(function(r){return [r[0],{sets:r[1],rest:'90 sec'}];})}]};
@@ -26873,16 +27161,23 @@ function demoSeed(){
   d.logs.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;});
   [1,6,8,9,12,16,20].forEach(function(n){d.walks.push({date:isoOf(at(n).getTime()),min:24+n,dist:1.2,steps:2600,kcal:140,bpm:104,ts:at(n).getTime()});});
   d.days[DAYS[new Date().getDay()].k]=['cusdemo1'];d.extra=['cusdemo2'];
+  if(which==='skipped')demoSkips(d,mk);
   return d;
 }
+// Last week planned five and got three; this week has one a day to drop between.
+function demoSkips(d,mk){
+  mk('cusdemo4','Demo shoulders','#ff8a1f',[['dblat','10x10\n10x10']]);mk('cusdemo5','Demo arms','#e0b667',[['dblat','10x10\n10x10']]);
+  d.days={sun:[],mon:['cusdemo3'],tue:['cusdemo2'],wed:[],thu:['cusdemo1'],fri:[],sat:['cusdemo5']};
+  d.wplan={};d.wplan[pwStart(1).getTime()]={mon:[['cusdemo3','',0]],tue:[['cusdemo4','',0]],wed:[['cusdemo2','',0]],thu:[['cusdemo5','',0]]};
+}
 function demoStart(which){
-  SBDEMO=which;STARTPEND=false;sbStart(demoSeed());STARTPEND=false;
+  SBDEMO=which;STARTPEND=false;sbStart(demoSeed(which));STARTPEND=false;
   document.getElementById('sbxTxt').textContent='DEMO \u00b7 nothing here is saved';
   splashTap();
   (function go(){
     if(!splashGone){setTimeout(go,100);return;}
     setTimeout(function(){if(which==='workout'){showHistory();histWeek(-1);setTimeout(function(){histOpen(DB.logs.map(function(L){return L.day;}).lastIndexOf('cusdemo1'));},900);}
-      else if(which==='finished'){showHistory();histWeek(-1);}else if(which==='vault')savedTap();else{openLevel('cusdemo1');if(which==='reps')setTimeout(function(){lvPick(LVLPLAN.map(function(x){return x.sugK;}).indexOf('r'));document.getElementById('edBig').value=16;lvIn();},500);}},350);
+      else if(which==='finished'){showHistory();histWeek(-1);}else if(which==='vault')savedTap();else if(which==='skipped')pwGo(1);else{openLevel('cusdemo1');if(which==='reps')setTimeout(function(){lvPick(LVLPLAN.map(function(x){return x.sugK;}).indexOf('r'));document.getElementById('edBig').value=16;lvIn();},500);}},350);
   })();
 }
 function sbEnd(){
@@ -26935,7 +27230,7 @@ function sbEnd(){
   }
   setTimeout(function(){autoRun(weekHello);},900);
   initBack();
-  try{var dm=/[?&]demo=(level|reps|finished|workout|vault)\b/.exec(location.search);if(dm)demoStart(dm[1]);}catch(e){}
+  try{var dm=/[?&]demo=(level|reps|finished|workout|vault|skipped)\b/.exec(location.search);if(dm)demoStart(dm[1]);}catch(e){}
   // Android 13 and up will not deliver a notification until the app has asked. That ask used to
   // happen here, a second into the very first launch, on top of the welcome: a permission box
   // before the app had said what it was for, which is the one moment somebody is most likely to

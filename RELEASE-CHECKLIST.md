@@ -80,11 +80,14 @@ How to get there: Home screen, Week selected.
 - Once any workout exists, empty days show only a quiet plus and a small REST button.
 - Tapping the plus on a day asks "What goes on it?" with I'll build it or Forge it for me (day builder popup is an overlay).
 - Tapping REST turns that empty day into a rest day with a short vibration and tick. The rest day then shows as a slim rest row with the rest label.
-- Three or more earlier workouts left open shows one calm line, "Three workouts from earlier this week are still open. Any of them, any day." and the Skipped tags are hidden.
 - A workout card shows its name, any pills, and a three line drag grip on the right.
 - Pill "Resume 3/12" shows on a workout with sets logged but not finished.
 - Pill "Done" (themed word) plus a stamped seal appears on a finished workout.
-- Pill "Skipped" appears on a past day's unfinished workout (still doable any day this week).
+- This week never says Skipped, however many days have gone by.
+- Swipe back to last week: a planned workout that was never done says Skipped with a Move to this week button. Done later says Complete with the date. Try it: ?demo=skipped
+- A tap on a skipped card, off the button, shows its lifts and starts nothing.
+- Move to this week: chains lift the workout, it hangs over this week, drag it to a day or tap one. Passed days cannot be picked. Put it back and the phone's Back return it. It shows on this week as Moved and the past week says Moved too.
+- With Motion Off the hoist jumps from step to step with no chains swinging.
 - A bicep (flexing arm) badge appears on a card when a level up is ready, and tapping it opens the level up sheet without opening the workout.
 - The next workout up gets a glow.
 - A workout marked Optional shows the word Optional under its name. A rest day card shows the user's rest label instead.
@@ -95,9 +98,9 @@ How to get there: Home screen, Week selected.
 - Pressing and holding the three line grip for about 0.4 seconds picks the card up (vibrates). Dragging then moves it between days or into the Vault (Saved only while that sheet is open). Releasing without moving does nothing.
 - While dragging, the target day lights up. A day that already has the maximum workouts, or a full Vault, refuses the drop with a message, and the card goes back. A placeholder slot shows where it will land and slides.
 - Dragging a card into a day above or below another sets its order within the day.
-- Dragging the "Last week" card moves it to another day for this week only. It cannot go to the Vault.
+- Dragging the "Moved" card moves it to another day for this week only. It cannot go to the Vault.
 - A "Pump Day, OPEN" card appears at the top of the board while a Pump Day session is in progress, with a Resume pill and tap to continue.
-- A "Last week" card (pill "Last week") appears on a day when "do it today" was chosen on the new week question. Tapping it asks Start it or Let it go. Let it go shows an Undo toast. A finished copy shows Done.
+- A moved workout (pill "Moved") sits on the day it was dropped on, for this week only. Tapping it asks Start it or Let it go. Let it go shows an Undo toast. A finished copy shows Done.
 - A "This week only" card (pill) shows a workout added just for one date from the calendar. Tapping it opens it, or, on next week's board, shows a note that it is planned for next week.
 - A "Bonus" card (pill) appears on a day when a workout was finished that the plan did not carry. Tapping it opens that session in Workouts finished. Holding it offers Open the session and Save this workout.
 - On a two week program the other week's board is a plan only. Check what tapping a card does there (progress and Skipped states are not shown).
@@ -844,8 +847,7 @@ Finish and sessions
 - "Already saved" note: set from a reopened workout cannot change. OK.
 - [Workout name] (reopen question for a finished day): "Finished today or [day], N of M sets." View workout / Do workout again / Cancel.
 - "Do workout again": start fresh this week, history stays. Do workout again / Cancel.
-- [Workout name] "You did not get to it last week": banner "FROM LAST WEEK". Start it / Let it go.
-- "You did not get to [name] last week": banner "NEW WEEK". Do it today / Let it go.
+- [Workout name] "You moved this here from a past week.": banner "MOVED HERE". Start it / Let it go.
 - "A new week": "Your week has been reset." plus lines about missed workouts. OK only.
 - "The whole week, complete": offered once per week after the last day. Go round again / Cancel.
 Levels and ease

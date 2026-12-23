@@ -11,6 +11,12 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 22 Dec 2026, computer chat: v5.435, the hoist (lead)
+
+- Owner on the playable mockup: "This is perfect." Skipped shows on past weeks only. Move to this week lifts the workout on chains, he drops it on a day.
+- His words: "Add to which day" for the question. "It wasn't obvious enough because I didn't even notice that it said move to this week. It didn't look like a button", so it is a real button now, and a tap on the rest of the card shows what the workout contains.
+- Demo link: ?demo=skipped. Details in CLAUDE.md.
+
 ### 22 Dec 2026, computer chat: v5.434, two things on Wednesday (lead)
 
 - Owner: "why do i have 2 things on my wednesday?" Last week's Wednesday workout, done on Sunday, showed as a Bonus on this Wednesday. It now stands on Sunday, the day he did it. No log was changed.
