@@ -11,6 +11,11 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 23 Dec 2026, computer chat: v5.446, a shorter up next line on the timer (lead)
+- Owner: "we should shorten a lot of that... of course it's going to be 1 of 4. And the amount of reps, why is that important on the up next?" He looks at it "to see what we have to do and by how much".
+- Now it is the lift and the weight. The rest notices use the same short line.
+- How he wants to see work: inside Claude, as one playable file with the change marked and a before and now switch. A bare demo link left him asking what he was looking at.
+
 ### 23 Dec 2026, computer chat: v5.445, the level up picker in two boxes (lead)
 - Owner on v5.444: "I love the level up." On the picker: "it does not seem organized... not sectioned off", and he asked for a box over You did and a box over the weight, the reps and the barrels.
 - He tried four looks on a tappable page with Replay and picked **Two boxes**. Built as picked, with the heading Next time on the second box.

@@ -857,7 +857,10 @@ body:has(.ovl.on) #undoNote.on{transform:translate(-50%,0);}
    sits above the buttons in room that is always kept, so the bar is one height with or without
    it and the buttons never move. */
 .timer-pill{padding-top:27px;}
-.tnext{position:absolute;left:34px;right:34px;top:9px;height:14px;line-height:14px;font-size:11px;color:var(--txt2);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none;}
+/* What is next, over the rest timer: the lift and the weight (v5.446, owner). The name gives way on a
+   narrow screen, never the weight. */
+.tnext{position:absolute;left:34px;right:34px;top:7px;height:17px;line-height:17px;font-size:13px;color:var(--txt2);display:flex;justify-content:center;gap:6px;white-space:nowrap;pointer-events:none;}
+.tnext span{min-width:0;overflow:hidden;text-overflow:ellipsis;}.tnext b{flex:none;font-weight:600;color:#fff6e6;}
 .timer-pill.ring2 .tnext{color:inherit;opacity:.8;}
 
 /* ---------- page turn ---------- */
@@ -9245,7 +9248,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.445';
+var APPV='v5.446';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -24661,13 +24664,27 @@ try{
 }catch(e){}
 // loud is decided by restAlert: silent when the app is in front of you and playing its own
 // phrase, sounding when it is not and this is the only thing that can be heard.
-// What is coming up, for the rest notices (v5.162): the lift, the set, and the numbers.
-function restNextLine(){
+// What is coming up, for the rest timer and its notices: the lift and how much (v5.446, owner: "there's
+// a lot of information that we don't actually need"). The set count and the reps are on the card. A lift
+// done for time still says how long; one with no weight is just its name.
+function restNextParts(){
   try{
-    var nx=wearNext();if(!nx||!nx.t)return '';
-    var t=nx.t,num=t.type==='wr'?(fmtW(t.w)+' '+wUnitName()+' × '+t.r):(t.unit==='sec'||t.unit==='min'||t.unit==='cal'?t.r+' '+t.unit:t.r+' reps');   // cardio reads in its own unit (v5.414)
-    return 'Up next: '+nx.name+' · set '+(nx.i+1)+' of '+nx.n+' · '+num;
-  }catch(e){return '';}
+    var nx=wearNext();if(!nx||!nx.t)return null;
+    var t=nx.t,m='';
+    if(t.type==='wr')m=parseFloat(t.w)?fmtW(t.w)+' '+wUnitName():'';
+    else if(t.unit==='sec'||t.unit==='min'||t.unit==='cal')m=t.r+' '+t.unit;   // cardio reads in its own unit (v5.414)
+    return {name:nx.name,much:m};
+  }catch(e){return null;}
+}
+function restNextLine(){
+  var p=restNextParts();
+  return p?'Next: '+p.name+(p.much?' · '+p.much:''):'';
+}
+function restNextPaint(){
+  var el=document.getElementById('tNext');if(!el)return;
+  var p=restNextParts();el.textContent='';if(!p)return;
+  var a=document.createElement('span');a.textContent='Next: '+p.name+' ';el.appendChild(a);
+  if(p.much){var b=document.createElement('b');b.textContent=p.much;el.appendChild(b);}
 }
 function restDoneNotif(loud){
   if(notifT){clearInterval(notifT);notifT=null;}
@@ -25132,7 +25149,7 @@ function startTimer(secs,exName){
     flFrac=Math.max(0,(timerEnd-Date.now())/span);
     var left=timerEnd-Date.now();
     var tx=fmtT(left);
-    if(lbl.textContent!==tx)try{document.getElementById('tNext').textContent=restNextLine();}catch(e){}
+    if(lbl.textContent!==tx)try{restNextPaint();}catch(e){}
     lbl.textContent=tx;
     if(left<=0){
       clearInterval(timerInt);timerInt=null;
@@ -25153,7 +25170,7 @@ function startTimer(secs,exName){
     }
   }
   restTick=tick;restEndedAt=0;clearTimeout(restHideT);restHideT=null;
-  try{document.getElementById('tNext').textContent=restNextLine();}catch(e){}
+  try{restNextPaint();}catch(e){}
   tick();pill.classList.add('on');pill.classList.remove('ring2');
   startRestNotif();
   timerInt=setInterval(tick,250);

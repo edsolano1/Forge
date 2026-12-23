@@ -203,7 +203,7 @@ How to get there: Tap a workout card on the board, Resume pill, a workout in the
 How to get there: Appears at the bottom of the session screen after logging a set that has a rest. It stays while you peek at the board. It is hidden when no session screen is open.
 - A flame animates in the pill and burns down as the rest runs out.
 - The pill shows a countdown like 1:30, a minus 15 button, a plus 15 button and a Skip button.
-- A line shows "Up next: Exercise, set 2 of 3, 135 lb × 8"; for cardio it reads the minutes or calories instead.
+- A line shows "Next: Exercise 135 lb"; for cardio it reads the minutes or calories instead, and a lift with no weight is just its name.
 - Minus 15 and plus 15 move the clock (minimum one second left) and also move the Android alarm and notification, and the watch. Plus 15 flares the flame and plays a higher tick.
 - Skip ends the rest at once and cancels the alarm, notification and watch chip. Logging the next set also ends the rest.
 - When the rest ends the pill shows GO, rings, plays the rest bell and vibrates, then repeats once shortly after. Backgrounded, a notification and a train of buzzes alert instead.
