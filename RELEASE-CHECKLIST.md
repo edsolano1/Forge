@@ -940,3 +940,5 @@ Gym review batch three (v5.441), not yet seen on the phone
 Gym review batch four (v5.442)
 - Settings, Your data has no Copy my history row. Settings, Preferences has no two weeks text.
 - What do you have has no line under the title. Workout settings says Which day.
+Start after moving the week (v5.443)
+- Move a workout onto a day that has passed. Start stays on the next workout from today on.

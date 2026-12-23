@@ -11,6 +11,10 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 23 Dec 2026, computer chat: v5.443, Start goes to the right workout (lead)
+- The owner moved his week one day later. The workout that landed on Sunday, already past, took Start. Now Start goes to the next one from today on.
+- Owner's idea, not built: offer the level up right after a lift is finished, while he is at the machine. Three versions are drawn and he is trying them before he picks. It stays an option, never a question.
+
 ### 23 Dec 2026, computer chat: v5.442, fourth gym review batch (lead)
 
 - Built: Copy my history row out, two helper lines out, Which day instead of Where it lives.

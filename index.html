@@ -9221,7 +9221,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.442';
+var APPV='v5.443';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -11567,6 +11567,10 @@ function nextUpDay(){
   for(i=0;i<pairs.length;i++){p=pairs[i];if(loggedCount(p[0])>0&&(DB.active[p[0]]||{}).wk===p[1])return p[0]+'@'+p[1];}
   for(i=0;i<pairs.length;i++){p=pairs[i];if(loggedCount(p[0])>0)return p[0]+'@'+p[1];}
   var lw=loggedThisWeek();
+  // A workout put on a weekday that had already gone by is for next week (v5.443). It took Start from
+  // the workout that is really next. It still gets Start when nothing else is left.
+  var js={},now=Date.now();DAYS.forEach(function(d){js[d.k]=d.js;});
+  for(i=0;i<pairs.length;i++){p=pairs[i];if(!lwOn(lw,p[0],p[1])&&wkVar(p[0])!=='rest'&&(twoOff()||now<dayEnded(js[p[1]])||wasThere(p[0],p[1],js[p[1]])))return p[0]+'@'+p[1];}
   for(i=0;i<pairs.length;i++){p=pairs[i];if(!lwOn(lw,p[0],p[1])&&wkVar(p[0])!=='rest')return p[0]+'@'+p[1];}
   return pairs.length?pairs[0][0]+'@'+pairs[0][1]:null;
 }
