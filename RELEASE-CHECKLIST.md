@@ -903,3 +903,10 @@ History and walks
 - "Not yet" (walk or weigh in missing date) and "Check the number" (bad body weight) notices.
 App exit
 - "Close Forge?": "Forge closes. Your session stays exactly where it is. Nothing is lost." Close / Cancel (Android back button on home screen; wording changes by theme).
+
+Watch 1.51 with the phone (v5.437, phone 1.15), not yet seen on the watch
+- Start today's workout on the phone: Forge opens on the watch at the set. Only looking at another day opens nothing.
+- Workout list on the watch: one box per set, filled when done, target at the right, gold anvil on a finished lift.
+- Set screen: "Last time 45×10" under the numbers, turning gold with "Beats last time" when the numbers beat it. No line for a lift with no history.
+- A new best: gold rim, "New best" and the set, gone in about 2 seconds.
+- Last set done: armor, "[workout] done", sets and records, up to three muscle bars. Closes by itself, on a tap, or when the wrist drops, and does not come back.

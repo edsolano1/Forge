@@ -9229,7 +9229,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.436';
+var APPV='v5.437';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -14449,6 +14449,7 @@ function openWNow(wk,dk){
   document.getElementById('sTitle').textContent=w.name.replace('Optional: ','');
   renderSession();
   try{wearPush();}catch(e){}
+  if(loggedCount(wk)===0&&wearPlannedToday(wk))wearLaunch(wk);
   // .on first: while the screen is display:none the scrollTop write is a no-op and
   // Chromium restores the previous session's offset the moment it becomes visible -
   // which is how a fresh day opened halfway down the page.
@@ -15384,8 +15385,9 @@ function toggleSet(id,i,rest,unit){
     if(!A.old)try{idleArm();}catch(e){}                     // still there? five minutes after the rest
     try{if(dayDone&&!A.old)lastSoon(gr);}catch(e){}         // that was your last set
     if(!A.old)try{rfSoon(id,i,exId,e,dayDone);}catch(err){}   // v5.362: two light sessions in a row
-    if(!A.old)WEARJUST={id:id,i:i,g:gr};   // v5.284: what this set graded, for the wrist's own cue
+    if(!A.old)WEARJUST={id:id,i:i,g:gr,t:wearSetText(e)};   // v5.284: what this set graded, for the wrist's own cue
     try{wearPush();}catch(e){}   // the wrist moves on with the phone
+    if(!A.old&&loggedCount(CUR)===1)wearLaunch(CUR);
     try{
       // The record cue is for beating something, and the first time you do a lift there is
       // nothing to have beaten - the grade is first, not pr. It still READS like a best,
@@ -18934,6 +18936,7 @@ function finishNow(){
     sum=summarize(wk,{entries:reNew(reF).entries,swaps:reF.swaps,start:reF.start,last:reF.last,date:reF.date});
     sum.miss=missedLifts(wk,reF);sum.planned=0;
   }else sum=summarize(wk,A);
+  if(!reF)WEARFIN={at:Date.now(),f:wearFinOf(sum)};
   if(reF){rc=reCommit(wk);if(rc&&rc.kind==='same')sum.mins=rc.log.mins||0;}
   if(rc){A=null;}
   var entries={};
@@ -23858,7 +23861,8 @@ function wearPush(detailId){
 function wearPushNow(detailId){
   var wr=WR();
   if(!wr||SANDBOX)return;      // never drive a wrist from borrowed data
-  var st={open:false,week:wearWeek(),saved:wearSaved()};
+  var st={open:false,week:wearWeek(),saved:wearSaved()},fin=wearFin();
+  if(fin)st.fin=fin;
   if(detailId){var d=wearDetail(detailId);if(d)st.detail=d;}
   var nx=wearNext();
   if(nx){
@@ -23896,6 +23900,7 @@ function wearPushNow(detailId){
         });
       });
     }catch(e){}
+    try{var lt=wearLast(nx.exId,t);if(lt)st.lt=lt;}catch(e){}
     if(detailId){var d2=wearDetail(detailId);if(d2)st.detail=d2;}
   }
   if(WEARSWAP){st.swap=WEARSWAP;WEARSWAP=null;}
@@ -23905,6 +23910,54 @@ function wearPushNow(detailId){
   // on Loading forever. A timestamp makes every deliberate push distinct.
   st.ts=Date.now();
   try{wr.push({json:JSON.stringify(st)}).catch(function(){});}catch(e){}
+}
+// What he did last time on the lift that is up (watch 1.51), and what beats it. The best set of
+// the last session is the one a set is graded against, so that is the one shown. The record rides
+// along (bw, br) because the wrist turns the line gold as the numbers are dialed, by setGrade's own
+// rule: a higher score, and never on a lighter set.
+function wearLast(exId,t){
+  var lb=lastBest(exId),be=bestEver(exId),e=lb&&lb.set;
+  if(!e||!be||!e.r||((t.unit||'')==='sec')!==(e.unit==='sec'))return null;
+  return {t:wearSetText(e),w:dspW(e.w||0),r:e.r,bw:dspW(be.w||0),br:be.r||0,inv:invEx(exId)?1:0};
+}
+function wearSetText(e){return e.w?fmtW(e.w)+'\u00d7'+e.r:(e.unit==='sec'?e.r+' sec':e.r+(e.unit?' '+e.unit:' reps'));}
+// The finish on the wrist (watch 1.51). It goes with the push that says the workout is over: when
+// the last set lands with the phone in a pocket, and again when it is finished here early. It is
+// kept for a minute after a finish because later pushes replace earlier ones before a watch reads.
+var WEARFIN=null;
+function wearFinOf(sum){
+  if(!sum||!sum.sets)return null;
+  var wk=sum.work||{},m=Object.keys(wk).filter(function(k){return FA_NM[k]&&wk[k]>=FA_MIN;})
+    .sort(function(a,b){return wk[b]-wk[a];}).slice(0,3)
+    .map(function(k){return [FA_NM[k],Math.round(Math.min(1,wk[k]/FA_FULL)*100)];});
+  var sub=sum.sets+(sum.sets===1?' set':' sets')+(sum.prs?', '+sum.prs+(sum.prs===1?' record':' records'):'');
+  if(!m.length&&sum.cmin)sub=sum.cmin+' min of cardio';
+  return {n:(sum.name||'Workout').replace('Optional: ',''),s:sub,m:m};
+}
+function wearFin(){
+  try{
+    var A=CUR&&DB.active[CUR];
+    if(A)return (!A.re&&!A.old&&loggedCount(CUR)>0)?wearFinOf(summarize(CUR,A)):null;
+    return WEARFIN&&Date.now()-WEARFIN.at<60000?WEARFIN.f:null;
+  }catch(e){return null;}
+}
+// Opens Forge on the watch when a workout starts on the phone (watch 1.51, phone 1.15). Looking at
+// a workout is not starting it, so it goes for a workout planned today or for a first logged set,
+// once per workout per day, and never for something the watch itself asked for.
+var WEARFROM=false;
+function wearLaunch(wk){
+  try{
+    var wr=WR(),A=DB.active[wk];
+    if(!wr||!wr.openWatch||SANDBOX||WEARFROM||!A||A.old||A.re||wearRun()!==wk)return;
+    var d=today(),seen=(localStorage.getItem('arc_wlaunch')||'').split('|');
+    if(seen[0]!==d)seen=[d];
+    if(seen.indexOf(wk)>0)return;
+    seen.push(wk);localStorage.setItem('arc_wlaunch',seen.join('|'));
+    var p=wr.openWatch({});if(p&&p.catch)p.catch(function(){});
+  }catch(e){}
+}
+function wearPlannedToday(wk){
+  try{return ((weekPlan()||{})[DAYS[new Date().getDay()].k]||[]).indexOf(wk)>=0&&!(loggedThisWeek()||{})[wk];}catch(e){return false;}
 }
 // The MOMENT the rest ends, not how long is left of it. A duration is only true at the
 // instant it is written, and this state is a stored item the watch may not read for
@@ -23992,6 +24045,7 @@ function wearBind(){
     wr.addListener('wear',function(e){
       if(!e)return;
       var b={};try{b=JSON.parse(e.body||'{}');}catch(err){}
+      WEARFROM=true;setTimeout(function(){WEARFROM=false;},0);   // the watch asked, so it is already open there
       if(e.path==='/forge/detail'){wearPush(b.id);return;}
       if(e.path==='/forge/open'){wearOpen(b.id);return;}
       if(e.path==='/forge/pick'||e.path==='/forge/swaplist'||e.path==='/forge/swap'||e.path==='/forge/log'){try{wearHome();}catch(err){}}
@@ -24046,7 +24100,7 @@ function wearDoLog(id,i,w,r){
       if(typeof w==='number'&&isFinite(w)&&w>=0)E.w=Math.round(inW(w)*100)/100;
       if(typeof r==='number'&&isFinite(r)&&r>0)E.r=r;
       // Re-grade the corrected set, as the phone's own edit pad does (v5.104).
-      try{var g=setGrade(nx.exId,E);E.g=g;if(g==='pr')E.pr=1;else delete E.pr;WEARJUST={id:nx.id,i:nx.i,g:g};}catch(e){}
+      try{var g=setGrade(nx.exId,E);E.g=g;if(g==='pr')E.pr=1;else delete E.pr;WEARJUST={id:nx.id,i:nx.i,g:g,t:wearSetText(E)};}catch(e){}
       saveDB();
       try{renderSession();}catch(e){}
     }

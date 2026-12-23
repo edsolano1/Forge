@@ -11,6 +11,13 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 22 Dec 2026, computer chat: five watch upgrades built, next batch up for picks (lead)
+
+- Owner picked five of six on "Forge watch upgrades": a finish on the wrist, set boxes in the workout list, last time, a gold moment for a new best, and opening when the phone starts a workout. He left notes on the watch off, so it is not built. Do not push it again.
+- Built as web v5.437, phone 1.15 (215) and watch 1.51 (251). The finish closes itself after 14 seconds, on a tap, on back and when the wrist drops, and is never shown more than a minute late, because he does not want Forge coming back on later wrist raises.
+- Checked on a copy of the data with a stand in for the watch. NOT seen on the watch yet: it was off Wi-Fi. Opening the watch from the phone is NOT proven until it is tried on the real pair.
+- He also said: "next batch while you build these and show me the before and after." Six more are on the page "Forge watch next batch" (db picks/watch2). Nothing there is built until he picks.
+
 ### 22 Dec 2026, computer chat: watch 1.50 and a batch of upgrades to pick (lead)
 
 - Owner said "Build it": the watch week now opens on today and lights it. Built, not seen on the watch yet because it was off Wi-Fi. The auto installer puts it on.
