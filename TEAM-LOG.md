@@ -11,6 +11,12 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 22 Dec 2026, computer chat: watch 1.50 and a batch of upgrades to pick (lead)
+
+- Owner said "Build it": the watch week now opens on today and lights it. Built, not seen on the watch yet because it was off Wi-Fi. The auto installer puts it on.
+- Then: "give me several upgrades here so we can determine a batch of them and you build it". Six are on the page "Forge watch upgrades" (db picks/watch): a finish, set boxes in the workout list, last time, notes, a gold moment for a best, opening when the phone starts a workout. Nothing from the six is built until he picks.
+- Opening from the phone is not proven. Google documents the call but not this exact use, so it needs a test on his watch first.
+
 ### 22 Dec 2026, computer chat: does the watch need a revamp (lead)
 
 - Owner asked. Compared watch 1.49 with the phone: same dark cards, orange edge, name font and set colors, so no revamp.
