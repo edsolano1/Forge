@@ -3896,6 +3896,16 @@ body.calon #home>.sec-row,body.calon #pwSum,body.calon #weekHint,body.calon #wee
 .ed-drumwrap[hidden]{display:none;}
 .edp-on .ed-hint{display:none;}
 @media (max-height:700px){.lvpick.lv2 .ed-big{font-size:48px;}.lvpick.lv2 .ed-pm{margin-top:-93px;padding-bottom:17px;}.ed-drum{height:168px;}.lvpick .ed-drum{height:128px;}.edp-on .ed-drum{height:132px;}}
+/* Two boxes (v5.445, owner: "a box over You did and then a box over the weight, the reps, and the
+   barrels. That way we can see that those 2 sections are separate"). */
+.lvsec{display:contents;}.lvsec>h4{display:none;}
+.lvpick .lvsec{display:block;}
+.lvpick.lv2 .lvsec{display:flex;flex-direction:column;flex:1 0 auto;}
+.lvpick #lvYd,.lvpick .lvsec{margin:10px 0 0;padding:11px 12px 12px;border:1px solid #6b422a;border-radius:16px;background:#120a06;}
+.lvpick .lvsec>h4{display:block;margin:0 0 8px;text-align:left;font:600 15px/20px var(--sans);letter-spacing:0;text-transform:none;color:var(--txt);}
+.lvpick .lv-two{margin:0;}.lvpick .ed-ctx{margin:10px 0 8px;}.lvpick .ed-drumwrap{margin:2px 0;}
+.lvpick .ed-warn{margin:0;}.lvpick.lv2 .ed-pm{padding-bottom:6px;}
+@media (max-width:400px){.lvpick .ed-drum{width:clamp(96px,32vw,128px);}.lvpick .ed-drum.half{width:clamp(58px,19vw,76px);}.lvpick .ed-dot{width:20px;}.lvpick .ed-lb{width:24px;padding-left:6px;}.lvpick .ed-pm{width:236px;}}
 .edp-pick #edPlates,.edp-pick .ed-drumwrap,.edp-pick .ed-big,.edp-pick .ed-unit,.edp-pick .ed-pm,.edp-pick .ed-hint{display:none!important;}
 .ed-type{all:unset;box-sizing:border-box;cursor:pointer;color:var(--txt2);border:1px solid #4a2c1c;border-radius:999px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;}
 .ed-type:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
@@ -4257,6 +4267,10 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div class="ed-set" id="edSet"></div>
     <!-- Picking a level up (v5.426): what was done, a tile a set, then weight and reps side by side. -->
     <div id="lvYd" hidden></div>
+    <!-- Two boxes (v5.445, owner): You did is one, everything about next time is the other. For a
+         set's own number this wrapper is display:contents, so that sheet is laid out as before. -->
+    <div class="lvsec">
+    <h4>Next time</h4>
     <div class="lv-two" id="lvTwo" role="group" aria-label="What to change" hidden></div>
     <div id="edPlates" hidden><div class="edp-art" id="edpArt"></div><div class="edp-say" id="edpSay"></div></div>
     <div class="ed-ctx" id="edCtxChips"></div>
@@ -4275,6 +4289,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div class="ed-pm"><button aria-label="Less" onclick="edStep(-1)">&minus;</button><button aria-label="More" onclick="edStep(1)">+</button></div>
     <div id="edpBar"></div>
     <div class="ed-warn" id="edWarnT" role="status" hidden></div>
+    </div>
     <div class="ed-hint" id="edHint"></div>
     <div class="sheet-btns">
       <div class="btn" id="edCancel" onclick="closeOvl('editOvl')">Cancel</div>
@@ -9230,7 +9245,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.444';
+var APPV='v5.445';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -10888,10 +10903,19 @@ function lvOpen(p,i){
   document.getElementById('editOvl').classList.add('on');
   if(k==='w'){
     var s=document.querySelector('#editOvl .edsheet');s.classList.add('lv2');
-    lvShow('w');s.style.minHeight=s.offsetHeight+'px';
+    LVW=innerWidth;lvShow('w');s.style.minHeight=s.offsetHeight+'px';
   }
   if(k!=='w'||p.sugK!=='w')lvShow('r');
 }
+// Folding or turning the phone changes how tall the barrels are, so the kept height is taken again.
+// Only when the width moves: the keyboard changes the height and must not.
+var LVW=0;
+addEventListener('resize',function(){
+  if(!LVP||LVP.k!=='w'||innerWidth===LVW)return;
+  LVW=innerWidth;
+  var s=document.querySelector('#editOvl .edsheet');s.style.minHeight='';
+  if(LVP.which==='w')s.style.minHeight=s.offsetHeight+'px';
+});
 function lvShow(which){
   var L=LVP;if(!L)return;
   if(EDD)EDD.land();

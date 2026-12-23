@@ -946,3 +946,8 @@ Start after moving the week (v5.443)
 Level up right after the lift (v5.444)
 - Finish a lift with every goal met: the button shows over the timer, the pick saves, Undo works, and the finish does not ask again.
 - Log the next set without tapping it: the button goes away and the finish still lists it.
+
+Level up picker in two boxes (v5.445)
+- Open the picker: You did in one box, Next time in the other, barrels inside the box, Done in view.
+- Switch Weight and Reps: the sheet does not jump. Fold or unfold with it open: no empty gap.
+- Tap a set's own weight: that sheet has no boxes and looks as it did.

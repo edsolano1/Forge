@@ -11,6 +11,12 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 23 Dec 2026, computer chat: v5.445, the level up picker in two boxes (lead)
+- Owner on v5.444: "I love the level up." On the picker: "it does not seem organized... not sectioned off", and he asked for a box over You did and a box over the weight, the reps and the barrels.
+- He tried four looks on a tappable page with Replay and picked **Two boxes**. Built as picked, with the heading Next time on the second box.
+- The button, the Heat look and what gets saved are unchanged. A set's own number sheet is unchanged.
+- Web only. No phone or watch build.
+
 ### 23 Dec 2026, computer chat: v5.444, level up right after the lift (lead)
 Built from the owner's picks on the tappable review. A Level up button with the Heat look appears when a lift is finished with
 every goal met. Week view has no marks on trained days, Machine steps left the lift menu, two lines of helper text are gone.
