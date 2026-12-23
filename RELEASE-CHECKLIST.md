@@ -917,3 +917,10 @@ Watch 1.52 with the phone (v5.438, phone 1.16), not yet seen on the watch
 - CHANGE TIME under the timer, or a tap on the number, opens the wheel.
 - Close Forge on the phone, open it on the watch: after five seconds "Your phone is not answering" and OPEN ON PHONE. Forge comes up on the phone and the watch carries on by itself.
 - A set with no weight: the bezel changes the reps.
+
+Gym review batch one (v5.439), not yet seen on the phone
+- Week: the next workout glows with Start. It moves on when that one is finished, and nothing glows once the week is done.
+- Swap an exercise: "You do these" is first, with your last set for each.
+- Tap the dark above any sheet: it closes. A question stays. A changed number asks first. With the keyboard up, the first tap only drops the keyboard.
+- Quick timer opens at the time you used last.
+- Superset partner list reads "160 lb × 8". Settings has a Credits link at the bottom. Delete Pump Day is under Start.

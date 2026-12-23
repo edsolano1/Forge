@@ -11,6 +11,15 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 23 Dec 2026, computer chat: v5.439, first gym review batch built (lead)
+
+- Reviews come in batches again: "Make sure that you're giving me a batch of reviews at a time. Not a single I can review a bit on my breaks." About eight on one page, one card at a time, saved as he taps.
+- Picked and built: next workout lit with Start, lifts he does first in the swap list, plain numbers for superset partners, credits behind a link, tap the dark to close any sheet, timer remembers, note line shorter, Delete Pump Day lower.
+- His words after: "I'm glad that we are finally getting rid of a lot of this straggler text that is not helpful in the app function."
+- Tap to close: he pointed out it already worked. True for the day sheet, which was the example shown. Ten others did not.
+- Still open, on the next batch page: a real badge for "Instead of" after a swap, a better quick timer design, and whether Pump Day stays in this release ("I don't know if we're going to keep this day in this release version").
+- Checked: 44 checks by tapping at 390 and 320 wide on sample data, back audit PASS. NOT seen on his phone.
+
 ### 23 Dec 2026, computer chat: superset partner, hold timer, open on phone (lead)
 
 - Owner picked three of six on "Forge watch next batch": both halves of a superset, a real hold timer, and opening Forge on the phone. Not picked, so not built: add more rest, undo a set, better swaps.

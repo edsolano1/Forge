@@ -948,6 +948,7 @@ body.forge:has(#make.on) .daybox.today .dayhead{animation-play-state:paused;}
 .swaphead{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--go);margin:16px 0 8px;}
 .swapitem{padding:13px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;font-size:15px;color:var(--txt);cursor:pointer;transition:.15s;}
 .swapitem:hover{border-color:#3d434a;background:var(--surface2);}
+.swapitem small.sw-last{color:#ffc65a;}
 .swapitem small{display:block;color:var(--txt3);font-family:var(--mono);font-size:11px;margin-top:4px;}
 
 /* ---------- the builder ---------- */
@@ -2122,6 +2123,9 @@ body.forge .daybox.today .card{border-color:#a0521c;border-top-color:#c06a30;
 body.forge .card .card-name{font-size:16px;white-space:normal;overflow:hidden;text-overflow:clip;line-height:1.15;padding-bottom:2px;margin-bottom:-2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word;}
 body.forge .card-r .pill{font-size:10px;letter-spacing:.04em;padding:3px 6px;}
 body.forge .card-r{gap:6px;}
+/* The next workout is lit and says Start (v5.439, owner picked C). The whole card is the button. */
+body.forge .card.upnext{border-color:#ff9a3c;background:linear-gradient(100deg,#3a1c0b,#1c100a 70%);box-shadow:0 0 0 1px #ff8a1f55,0 0 22px rgba(255,130,30,.42),inset 0 1px 0 rgba(255,200,140,.3);}
+.nxt{font-family:var(--sans);font-size:13px;font-weight:600;line-height:1;color:#1b0f06;background:linear-gradient(#ffb35c,#ff7a1a 55%,#d9651a);border-radius:999px;padding:9px 15px;white-space:nowrap;}
 body.forge .card-r .lvl{width:22px;height:22px;border-radius:8px;}
 /* Same small marks, a full thumb of room (v5.405): a near miss on the arrow started the workout,
    and one on REST opened Add a workout. */
@@ -4170,11 +4174,11 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div class="pk-kinds" id="pkKinds"></div>
     <div class="pk-lbl">What do you have today?</div>
     <div class="pk-kits" id="pkKits"></div>
-    <button class="hdel" style="margin-top:16px" onclick="pumpHideAsk()"><svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4.5h4V6M6.5 6l.7 10h5.6l.7-10M9 9v4M11 9v4"/></svg>Delete Pump Day</button>
     <div class="sheet-btns">
       <div class="btn" onclick="closeOvl('pumpOvl')">Not now</div>
       <div class="btn btn-go" onclick="pumpGo()">Start</div>
     </div>
+    <button class="hdel" style="margin-top:14px" onclick="pumpHideAsk()"><svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4.5h4V6M6.5 6l.7 10h5.6l.7-10M9 9v4M11 9v4"/></svg>Delete Pump Day</button>
   </div>
 </div>
 
@@ -4326,7 +4330,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 <div class="ovl" id="exNoteOvl">
   <div class="sheet" style="max-width:420px">
     <h3 id="exNoteName" data-ttl="Your note">Note</h3>
-    <div class="footnote" style="margin:0 2px 8px">Yours, not the app's. It stays on this exercise every time it comes around.</div>
+    <div class="footnote" style="margin:0 2px 8px">Shows every time you do this exercise.</div>
     <textarea id="exNoteBox" rows="5" placeholder="Seat 4, back pad 2. Keep elbows tucked." oninput="exNoteAuto()"></textarea>
     <!-- The one fact about an exercise the app cannot work out for itself, now settable on
          EVERY exercise rather than only at custom creation: on an assisted machine the
@@ -4505,7 +4509,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <clipPath id="fxHeatClip"><rect id="fxHeatRect" x="-20" y="-142" width="40" height="0"/></clipPath>
   </defs>
 </svg>
-<div class="ovl" id="lvlOvl" onclick="if(event.target===this)backCloses(this.id)">
+<div class="ovl" id="lvlOvl">
   <div class="sheet lvl-s" style="max-width:440px" onclick="lvlSkip(event)">
     <!-- Level up (crest v5.363; picking v5.421). Two swords slide in and clash behind the banner,
          then each lift lands with a clank. A row shows where the lift is and what is suggested, and
@@ -4784,9 +4788,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     </div>
     </div>
     
-    <div class="footnote" style="margin:16px 2px 0;text-align:center"><span id="setVer"></span> &middot; <a href="terms.html" style="color:inherit">Terms</a> &middot; <a href="privacy.html" style="color:inherit">Privacy</a></div>
-    <div class="footnote" style="margin:6px 2px 0;text-align:center;opacity:.7">Flexing arm icon adapted from Twemoji by Twitter, CC BY 4.0</div>
-    <div class="footnote" style="margin:4px 2px 0;text-align:center;opacity:.7">Muscle pictures adapted from react-native-body-highlighter by Hicham Elabbassi, MIT</div>
+    <div class="footnote" style="margin:16px 2px 0;text-align:center"><span id="setVer"></span> &middot; <a href="terms.html" style="color:inherit">Terms</a> &middot; <a href="privacy.html" style="color:inherit">Privacy</a> &middot; <a href="#" onclick="creditsShow();return false" style="color:inherit">Credits</a></div>
   </div>
 </div>
 
@@ -4825,7 +4827,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 </div>
 
 <!-- The day sheet (v5.234). Opened by the day column, or by holding a card on it. -->
-<div class="ovl" id="dayOvl" onclick="if(event.target===this)backCloses(this.id)">
+<div class="ovl" id="dayOvl">
   <div class="sheet" style="max-width:440px">
     <div class="dsh">
       <span class="dsd"><b id="dsDow"></b><i id="dsNum"></i></span>
@@ -9229,7 +9231,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.438';
+var APPV='v5.439';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -11597,7 +11599,9 @@ function planCard(id,i,nx,dk){
   var offw=twoOff();   // the other week's board: a plan, not this week's state
   var live=!offw&&loggedCount(id)>0,rdy=v?0:levelPlan(id).length;
   var sealed=!offw&&!live&&lwOn(loggedThisWeek(),id,dk);
-  var up=!offw&&(id+'@'+dk===nx);
+  // Lit only while there is something left to start: with the whole week done nx falls back to
+  // the first card, and a finished or rest card must never ask to be started (v5.439).
+  var up=!offw&&!sealed&&v!=='rest'&&(id+'@'+dk===nx);
   // A day that has gone by says nothing this week (v5.435, owner): it can still be done any day.
   // Skipped belongs to a week that is over, where it can be brought forward (pwApply).
   var pills='';
@@ -11619,7 +11623,7 @@ function planCard(id,i,nx,dk){
   return '<div class="card'+(v?' '+v:'')+(sealed?' sealed':'')+(up?' upnext':'')+'" data-base="'+id+'" style="--c:'+dayC(id)+';--gd:-'+(i*0.77).toFixed(2)+'s" onclick="mkTap(\''+id+'\',\''+dk+'\')">'+
     (sealed?'<svg class="seal" viewBox="0 0 100 100">'+ouroboros('var(--gold)','var(--surface)',false)+'</svg>':'')+
     '<div class="card-top"><span class="card-name">'+esc(w.name.replace('Optional: ',''))+'</span>'+
-      '<span class="card-r">'+pills+CARDGRIP+'</span></div>'+
+      '<span class="card-r">'+(up&&!live?'<span class="nxt">Start</span>':'')+pills+CARDGRIP+'</span></div>'+
     (meta?'<div class="card-meta">'+meta+'</div>':'')+'</div>';
 }
 // A day and whatever is in it. Empty is a legitimate state - that is a rest day - so it still
@@ -15816,9 +15820,17 @@ function figLive(c,L,k,box){
 }
 // the swap list's picture is 58px across; its canvas matches the screen's own pixels
 function swPx(){return Math.round(58*Math.min(3,window.devicePixelRatio||1));}
-function swapItem(k){
+// The set to show for a lift he has done: the weight most of its sets used, as the add list does.
+function swLastTxt(r){
+  var n={},best=null,cnt=0;
+  r.sets.forEach(function(x){var w=+x.w||0;n[w]=(n[w]||0)+1;});
+  r.sets.forEach(function(x){var w=+x.w||0;if(n[w]>cnt){cnt=n[w];best=x;}});
+  var x=best||r.sets[0];
+  return 'Last '+(x.w?fmtW(x.w)+' \u00d7 '+x.r:x.r+' '+(x.unit||'reps'));
+}
+function swapItem(k,rec){
   var w=swPx(),pic=figOf(k)?'<span class="swpic"><canvas width="'+w+'" height="'+w+'" data-fig="'+k+'"></canvas></span>':'';
-  return '<div class="swapitem'+(pic?' swf':'')+'" onclick="doSwap(\''+k+'\')">'+pic+'<span class="swtx">'+esc(EX[k].name)+'<small>'+esc(EX[k].sets.split('\n').map(fmtLine).join(', '))+'</small></span></div>';
+  return '<div class="swapitem'+(pic?' swf':'')+'" onclick="doSwap(\''+k+'\')">'+pic+'<span class="swtx">'+esc(EX[k].name)+(rec?'<small class="sw-last">'+esc(swLastTxt(rec))+'</small>':'<small>'+esc(EX[k].sets.split('\n').map(fmtLine).join(', '))+'</small>')+'</span></div>';
 }
 // How long one loop of a lift is, the same three cases kOf answers.
 // 3800 is the rig's own lift, squeeze, lower and pause added up; PACE is sealed inside FIGLIB.
@@ -15894,7 +15906,14 @@ function swapList(){
   });
   var by=function(a,b){return EX[a].name.toLowerCase()<EX[b].name.toLowerCase()?-1:1;};
   same.sort(by);other.sort(by);
+  // The comparable lifts he already does come first, latest first, with what he last did (v5.439).
+  var rec=axRecent(),mine=same.filter(function(k){return rec[k];}).sort(function(a,b){return rec[b].i-rec[a].i;});
+  same=same.filter(function(k){return !rec[k];});
   var html=q?'':'<div class="swapitem" onclick="doSwap(null)" style="border-color:#3a3a3c">Keep '+esc(EX[id].name)+'<small>remove any swap</small></div>';
+  if(mine.length){
+    html+='<div class="swaphead">You do these</div>';
+    mine.forEach(function(k){html+=swapItem(k,rec[k]);});
+  }
   if(same.length){
     html+='<div class="swaphead">Comparable · '+(GLABEL[g]||g)+'</div>';
     same.forEach(function(k){html+=swapItem(k);});
@@ -15903,7 +15922,7 @@ function swapList(){
     html+='<div class="swaphead">Everything else</div>';
     other.forEach(function(k){html+=swapItem(k);});
   }
-  if(!same.length&&!other.length)html+='<div class="pg-note" style="padding:14px 4px">Nothing matches that.</div>';
+  if(!mine.length&&!same.length&&!other.length)html+='<div class="pg-note" style="padding:14px 4px">Nothing matches that.</div>';
   document.getElementById('swapList').innerHTML=html;
   listTop('swapList',id+'|'+q);
   try{swFigs();}catch(e){}
@@ -16148,6 +16167,12 @@ function ownProgram(){
 function mkEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 // One set, written the way its unit is written. Reps-only goes out as 0xN because that is what
 // the shipped bodyweight entries are and what parseTarget already reads back as weightless.
+// A row's first set the way a person says it: 160 lb \u00d7 8, 10 reps, 45 sec (v5.439).
+function mkSay(r){
+  var t=mkLine(r),m=t.match(/^([\d.]+)x(\d+)$/);
+  if(!m)return t;
+  return +m[1]?fmtW(+m[1])+' '+wUnitName()+' \u00d7 '+m[2]:m[2]+(m[2]==='1'?' rep':' reps');
+}
 function mkLine(r){
   var u=(r.unit||(r.hold?'sec':'wr'));
   if(u==='sec')return (r.r||45)+' sec';
@@ -16170,6 +16195,8 @@ function mkParse(sets){
   return o;
 }
 // A note is a statement with one answer, so it never shows CANCEL beside OK (v5.316).
+// Both licenses ask for the credit to stay in the app, so it lives one tap away (v5.439).
+function creditsShow(){mkNote('Flexing arm icon adapted from Twemoji by Twitter, CC BY 4.0. Muscle pictures adapted from react-native-body-highlighter by Hicham Elabbassi, MIT.','Credits');}
 function mkNote(msg,title){ask(msg,function(){},title||'Hold on',"OK",false,null);}
 
 // ---------- open / close ----------
@@ -18188,7 +18215,7 @@ function mkJoinList(){
        (taken?'':' onclick="mkJoinToggle('+j+')"')+
        ' style="display:flex;align-items:center;gap:10px">'+
        '<span style="flex:1;min-width:0">'+mkEsc(nm)+
-       (taken?'<small>Already running with another</small>':'<small>'+mkEsc(mkLine(r))+'</small>')+'</span>'+
+       (taken?'<small>Already running with another</small>':'<small>'+mkEsc(mkSay(r))+'</small>')+'</span>'+
        (mkJoinSel[j]?'<span class="mk-tick">&#10003;</span>':'')+'</div>';
   });
   if(!any)h='<div class="mk-empty">Add another exercise first. There is nothing to run this with yet.</div>';
@@ -21616,7 +21643,7 @@ function ovlWatch(){
     var mo=new MutationObserver(function(ms){ms.forEach(function(m){
       var el=m.target,on=el.classList.contains('on');
       if(on&&!el._wasOn){
-        el._openSeq=++OVLSEQ;
+        el._openSeq=++OVLSEQ;el._openAt=Date.now();
         // v5.213: and it DRAWS on top. Two sheets on the same layer paint in file order, so Backup
         // opened from Settings sat hidden behind it and the button seemed to do nothing. A sheet
         // opened over another of its own layer steps just above it; it never climbs past a
@@ -21652,6 +21679,32 @@ function sheetLeave(id){
   if(f){try{f();}catch(e){}if(el&&!el.classList.contains('on'))return;}
   backCloses(id);
 }
+// A tap on the dark above a sheet closes it, the same way the bar and the X do (v5.439, owner:
+// only the day sheet and level up did, so it worked on one screen and not the next). It counts
+// only when the finger went down on the dark too, or a wheel dragged off the edge would close its
+// own sheet, and not in the first moment, or a double tap on the button that opened it would.
+// While the keyboard is up the tap only puts the keyboard away.
+// Questions wait for an answer, and picks not saved yet are never lost to a stray tap.
+var TAPDN=null,TAPKB=false,TAPASK={askOvl:1,exportOvl:1,rfOvl:1,backOvl:1,easeOvl:1,lastOvl:1,exEditOvl:1,calRepOvl:1};
+function tapStay(id){
+  if(TAPASK[id])return true;
+  try{
+    if(id==='mkSSOvl')return Object.keys(mkJoinSel||{}).length>0;
+    if(id==='bringOvl')return !!(document.getElementById('bringPasteV').style.display!=='none'&&document.getElementById('bringBox').value.trim());
+    if(id==='minsOvl'){var L=DB.logs[HIST.sel]||{};return String(document.getElementById('minsIn').value||'')!==String(L.mins||'');}
+  }catch(e){}
+  return false;
+}
+document.addEventListener('pointerdown',function(e){
+  TAPDN=e.target;var a=document.activeElement;
+  TAPKB=!!(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!/^(range|checkbox|radio|file|button)$/.test(a.type)&&a.closest('.ovl.on')&&a.getClientRects().length);
+},true);
+document.addEventListener('click',function(e){
+  var o=e.target;
+  if(!o||o!==TAPDN||!o.classList||!o.classList.contains('ovl')||!o.classList.contains('on')||o.hasAttribute('onclick'))return;
+  if(TAPKB||Date.now()-(o._openAt||0)<350||tapStay(o.id))return;
+  sheetLeave(o.id);
+});
 function sheetMotion(){try{return MOTION!=='off'&&!document.hidden;}catch(e){return false;}}
 function sheetClean(el){
   var sh=el.querySelector('.sheet');
@@ -25388,10 +25441,10 @@ function qtBind(){
   el.addEventListener('pointerup',function(){on=false;});
   el.addEventListener('pointercancel',function(){on=false;});
 }
-function qtStart(){closeOvl('timerOvl');startTimer(QT);}
+function qtStart(){closeOvl('timerOvl');DB.qt=QT;saveDB();startTimer(QT);}
 function openTimerSheet(){
   initAudio();
-  qtBind();qtSet(15);
+  qtBind();qtSet(DB.qt||90);   // the last time he started, 1:30 until there is one (v5.439)
   document.getElementById('timerOvl').classList.add('on');
 }
 function openSettings(){
