@@ -16,7 +16,7 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 - Owner: past weeks should feel like the active week, "I don't want it to feel blocked off". A tap brings a small pop-up with an icon: move it to this week, or open the workout and track, log or fix anything, and "it will change the records for that day". The button on the card is small now because the old one took "a huge chunk of the card".
 - On the first mockup: the pop-up was off his screen and the menu was "way too big". "We don't need to go over engineering this."
 - He asked if the Drive file should say a workout was changed later. It does: the log keeps an edited date, shown on the finished workout.
-- Demo link: ?demo=skipped. Details in CLAUDE.md. Not yet seen on his phone.
+- Demo link: ?demo=skipped. Details in CLAUDE.md. Owner tried it, 22 Dec: "Feels right".
 
 ### 22 Dec 2026, computer chat: v5.435, the hoist (lead)
 
