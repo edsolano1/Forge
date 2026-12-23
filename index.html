@@ -9229,7 +9229,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.437';
+var APPV='v5.438';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -23550,9 +23550,11 @@ function wearRows(){
   });
   return blocks;
 }
-function wearNext(){
+// `done` asks what comes after that set, as if it were logged already (see wearThen).
+function wearNext(done){
   if(!CUR||!DB.active[CUR])return null;
   var blocks=wearRows(),out=null,aimed=null;
+  if(done)blocks.forEach(function(b){b.mem.forEach(function(m){if(m.id===done.id){m.ent=m.ent.slice();m.ent[done.i]={};}});});
   function cand(m,i){var t0=m.tg[i],dr=draftOf(DB.active[CUR],m.id,i),t=(dr&&t0)?{type:t0.type,w:dr.w!=null?dr.w:t0.w,r:dr.r!=null?dr.r:t0.r,unit:t0.unit}:t0;
     return {id:m.id,exId:m.rf.exId,name:m.rf.data.name||'',i:i,n:m.tg.length,t:t,bw:!!m.rf.data.bw};}
   // A correction in progress comes first. The numbers shown are what was written down, and
@@ -23640,6 +23642,18 @@ function wearNext(){
   // the session was closed while the phone still had it open. It is not nagging: it comes up
   // once, at the very end, when there is nothing else to keep trucking on to.
   return aimed||out||back||walked;
+}
+// The other half of a superset (watch 1.52, owner's pick): the lift the wrist goes to once this set
+// is logged, asked of wearNext itself so the two can never disagree. Said only while it is the same
+// superset, and never for a correction. What the wrist is aimed at is put back afterwards.
+function wearThen(nx,grp){
+  if(!grp||nx.redo)return '';
+  var kr=WEARREDO,kf=WEARFOCUS,ks=WEARSET,n=null;
+  try{
+    if(ks!=null&&nx.id===kf&&nx.i===ks)WEARSET=null;
+    n=wearNext({id:nx.id,i:nx.i});
+  }finally{WEARREDO=kr;WEARFOCUS=kf;WEARSET=ks;}
+  return n&&n.id!==nx.id&&grp.some(function(g){return g.i===n.id;})?n.name:'';
 }
 // Every set of one lift as the wrist draws it: done sets carry what was logged and how it
 // graded (gold beat, violet matched), the rest their targets, all in the display unit.
@@ -23901,6 +23915,7 @@ function wearPushNow(detailId){
       });
     }catch(e){}
     try{var lt=wearLast(nx.exId,t);if(lt)st.lt=lt;}catch(e){}
+    try{var th=wearThen(nx,st.grp);if(th)st.then=th;}catch(e){}
     if(detailId){var d2=wearDetail(detailId);if(d2)st.detail=d2;}
   }
   if(WEARSWAP){st.swap=WEARSWAP;WEARSWAP=null;}

@@ -910,3 +910,10 @@ Watch 1.51 with the phone (v5.437, phone 1.15), not yet seen on the watch
 - Set screen: "Last time 45×10" under the numbers, turning gold with "Beats last time" when the numbers beat it. No line for a lift with no history.
 - A new best: gold rim, "New best" and the set, gone in about 2 seconds.
 - Last set done: armor, "[workout] done", sets and records, up to three muscle bars. Closes by itself, on a tap, or when the wrist drops, and does not come back.
+
+Watch 1.52 with the phone (v5.438, phone 1.16), not yet seen on the watch
+- Superset on the watch: "THEN" and the next lift under the numbers. Log the set and that lift comes up. Nothing on the last set of the pair or on a single lift.
+- A plank or other timed set: START, the rim fills, the count is big, a buzz and gold at the target, and it keeps counting. PAUSE, then KEEP GOING or LOG SET. The logged seconds match the count. The screen stays on while it runs.
+- CHANGE TIME under the timer, or a tap on the number, opens the wheel.
+- Close Forge on the phone, open it on the watch: after five seconds "Your phone is not answering" and OPEN ON PHONE. Forge comes up on the phone and the watch carries on by itself.
+- A set with no weight: the bezel changes the reps.

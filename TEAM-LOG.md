@@ -11,6 +11,13 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 23 Dec 2026, computer chat: superset partner, hold timer, open on phone (lead)
+
+- Owner picked three of six on "Forge watch next batch": both halves of a superset, a real hold timer, and opening Forge on the phone. Not picked, so not built: add more rest, undo a set, better swaps.
+- His note on better swaps: "how would the swap look? Do we wnat this much function on the watch?" Answered in chat. Nothing built.
+- Built as web v5.438, phone 1.16 (216) and watch 1.52 (252). Also fixed: on a lift with no weight, the bezel turned a hidden weight instead of the reps.
+- Checked: the superset line against what really comes next, on a copy of the data; a held time logs as held; the new watch screens laid out with the real fonts and sizes. NOT seen on the watch: it was off Wi-Fi. Opening the phone from the watch is NOT proven.
+
 ### 22 Dec 2026, computer chat: five watch upgrades built, next batch up for picks (lead)
 
 - Owner picked five of six on "Forge watch upgrades": a finish on the wrist, set boxes in the workout list, last time, a gold moment for a new best, and opening when the phone starts a workout. He left notes on the watch off, so it is not built. Do not push it again.
