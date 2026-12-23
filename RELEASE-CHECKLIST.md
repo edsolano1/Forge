@@ -936,3 +936,7 @@ Gym review batch three (v5.441), not yet seen on the phone
 - After the last set: Finish workout, Add a note, Add one more exercise. The X goes back to the workout.
 - Swap list: "Back to" the planned lift is there only when something is swapped.
 - What used to be called Scrap heap is Deleted workouts.
+
+Gym review batch four (v5.442)
+- Settings, Your data has no Copy my history row. Settings, Preferences has no two weeks text.
+- What do you have has no line under the title. Workout settings says Which day.

@@ -174,6 +174,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .ease-where{margin-top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);}
 /* The walks screen (v5.240, owner picked 1A). Hairline rules instead of boxes inside boxes: the
    clutter was the containers, not the content. */
+#dfSub:empty{display:none;}
 .wk-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
 .wk-h b{flex:1;font-family:'Marcellus',serif;font-weight:400;font-size:20px;color:var(--txt);}
 .wk-add{flex:none;width:32px;height:32px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);
@@ -4694,7 +4695,6 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div class="presets" style="grid-template-columns:1fr 1fr" id="icoRow"></div>
     <div class="sfx-lbl" style="margin-top:14px"><span>Week</span></div>
     <div class="presets" style="grid-template-columns:1fr 1fr" id="twoRow"></div>
-    <div class="footnote" style="margin:6px 2px 0">Two weeks take turns by the calendar, and you flip to the other one with the button at the top of the week.</div>
     <div id="pumpBackSec" hidden>
     <div class="sfx-lbl" style="margin-top:14px"><span>Pump Day</span></div>
     <div class="presets" style="grid-template-columns:1fr"><button class="preset sm" onclick="pumpBack()">Put it back in your Workout Vault</button></div>
@@ -4749,11 +4749,6 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
       <button class="yd" onclick="exportDest('text')">
         <svg viewBox="0 0 20 20"><path d="M4 5.5h12v11H4z"/><path d="M7 9h6M7 12h4"/></svg>
         <span class="ydw"><b>My history as text</b><span>Readable, for keeping or sending. Cannot be restored.</span></span>
-        <svg class="chv" viewBox="0 0 20 20"><path d="M8 5l5 5-5 5"/></svg>
-      </button>
-      <button class="yd" onclick="copyHistoryText()">
-        <svg viewBox="0 0 20 20"><rect x="7" y="7" width="9" height="9" rx="1.6"/><path d="M12 4H5a1 1 0 0 0-1 1v7"/></svg>
-        <span class="ydw"><b id="ydCopyLbl">Copy my history</b><span>Straight to the clipboard, to paste into a note or an email.</span></span>
         <svg class="chv" viewBox="0 0 20 20"><path d="M8 5l5 5-5 5"/></svg>
       </button>
     </div>
@@ -9226,7 +9221,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.441';
+var APPV='v5.442';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -16316,7 +16311,7 @@ function dfForge(){
   var T=[['gym','Gym','Everything a gym has'],['db','Dumbbells','A pair, and a bench if there is one'],
          ['none','Nothing','Your own bodyweight, anywhere']];
   document.getElementById('dfTtl').textContent='What do you have?';
-  dfSay('It decides what can go on the day.');
+  dfSay('');
   document.getElementById('dfPicks').innerHTML=T.map(function(t,i){
     return '<button class="ez-card'+(have===t[0]?' on':'')+'" style="--i:'+i+'" onclick="dfForgeGo(\''+t[0]+'\')">'+
       '<span class="ez-art">'+WZ.kit[i===0?0:i===1?3:4]+'</span><span><b>'+t[1]+'</b><small>'+t[2]+'</small></span></button>';
@@ -17653,13 +17648,13 @@ function mkRender(){
   // note, Aug 22). Only the wide bar under the week - no day chosen - opens the full grid,
   // and editing an existing workout always shows it.
   if(making&&(MK.fixDay||MK.fixBank)){
-    h+='<div class="mk-lbl">Where it lives</div>'+
+    h+='<div class="mk-lbl">Which day</div>'+
        '<div style="font-size:12px;color:var(--txt3);line-height:1.55;margin:-4px 0 4px">'+
        (MK.fixDay
          ?'It goes on '+daysName(MK.fixDay)+'. Move it any time by dragging, or here in Workout Settings.'
          :'It goes to your Workout Vault. Place it on a day whenever you want it.')+'</div>';
   }else{
-  h+='<div class="mk-lbl">Where it lives</div><div class="mk-slots" style="--mkc:'+MK.color+'">';
+  h+='<div class="mk-lbl">Which day</div><div class="mk-slots" style="--mkc:'+MK.color+'">';
   DAYS.forEach(function(d){
     var on=MK.slots.indexOf(d.k)>=0;
     var n=(DB.days&&DB.days[d.k]?DB.days[d.k].length:0),full=dayFull(d.k)&&!on;
@@ -20612,15 +20607,6 @@ function exportGo(kind,dest){
   if(!isText)try{localStorage.setItem('arc_lastbk',String(Date.now()));}catch(e){}
   if(dest==='save')saveToPhone(txt,name,isText);
   else sendOut(txt,name,isText);
-}
-// Plain English on the clipboard, never machine text (user note, Aug 23): the old button
-// copied raw JSON, which read as scary and was useful to nobody without the paste-restore
-// that is now retired. What lands here pastes cleanly into a note, a document, or an email.
-function copyHistoryText(){
-  if(!DB.logs.length){ask('Finish a session first.',null,'Nothing to copy');return;}
-  clipCopy(historyText());
-  var b=document.getElementById('ydCopyLbl');
-  if(b){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o;},1400);}
 }
 // Paste-restore is retired (user note, Aug 23): a person pasting plain words would have
 // been refused by a JSON parser they never heard of. Restore is a picked backup file,

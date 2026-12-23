@@ -11,6 +11,12 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 23 Dec 2026, computer chat: v5.442, fourth gym review batch (lead)
+
+- Built: Copy my history row out, two helper lines out, Which day instead of Where it lives.
+- Owner's notes on the other three: "Why are the finished days highlighted?", "The walk screen could be improved.", "I thought we removed these." (machine steps). New drawings on the review page.
+- Checked by tapping at 390 and 320 wide on sample data, back audit PASS.
+
 ### 23 Dec 2026, computer chat: v5.441, third gym review batch built (lead)
 
 - Picked and built: words under a folded swapped lift (B), Start on the day menu, no Not yet after the last set, the way back in the swap list only when something is swapped, Scrap heap renamed Deleted workouts.
