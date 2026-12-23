@@ -11,6 +11,12 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 22 Dec 2026, computer chat: does the watch need a revamp (lead)
+
+- Owner asked. Compared watch 1.49 with the phone: same dark cards, orange edge, name font and set colors, so no revamp.
+- One gap: the phone marks today, the watch starts at the top of the week with nothing marked. Playable mockup of the watch opening on today is waiting on his pick (page "Forge watch opens on today", db picks/today). Nothing built.
+- Also seen, not proposed yet: when a workout finishes, the watch app just closes, with no finish of its own.
+
 ### 22 Dec 2026, computer chat: v5.436, old workouts open and can be changed (lead)
 
 - Owner: past weeks should feel like the active week, "I don't want it to feel blocked off". A tap brings a small pop-up with an icon: move it to this week, or open the workout and track, log or fix anything, and "it will change the records for that day". The button on the card is small now because the old one took "a huge chunk of the card".
