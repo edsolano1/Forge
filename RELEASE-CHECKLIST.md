@@ -949,7 +949,8 @@ Level up picker in two boxes (v5.445)
 - Tap a set's own weight: that sheet has no boxes and looks as it did.
 
 Walks and workouts share one card (v5.447)
-- Workouts finished: a walk looks like a workout, icons line up three across, walks on two lines.
+- Workouts finished: a walk looks like a workout, icons line up three across, every card on one line (v5.448).
+- Open a walk: time, distance, pace, steps, heart, calories. A synced walk shows when it started, a typed one does not (v5.448).
 - Tap a day with only a walk: only that walk stays. Whole week brings the rest back.
 - Open a walk, go back with the arrow and with the phone's back button: same spot in the list.
 - Settings, Your data, Rewind to a day: the question names how many workouts and walks come off.

@@ -2268,10 +2268,10 @@ body.forge .daybox.quenched .dh-d{color:#84827f;}
 .hbs b small{font-family:var(--sans);font-size:14px;color:var(--txt2);margin-left:3px;}
 .hbs.r u i{background:linear-gradient(90deg,#e09a30,#ffe09a);}.hbs.r b{color:#ffd98f;}
 /* An opened walk: the workout's own bars, one for each fact. */
-.hwr{cursor:default;grid-template-columns:104px 1fr 76px;min-height:46px;}
+.hwr{cursor:default;grid-template-columns:104px 1fr 78px;min-height:44px;}
 .hwr>span{display:flex;align-items:center;gap:9px;font-size:16px;color:#fff6e6;white-space:nowrap;}.hwr svg{width:26px;height:26px;flex:none;}
 .hwr b{font:600 18px/1.1 var(--sans);white-space:nowrap;}.hbl .hwn{margin:10px 0 0;font-size:15px;line-height:1.35;color:#d9c4ad;}
-@media (max-width:350px){.hwr{grid-template-columns:88px 1fr 66px;gap:6px;}.hwr>span{gap:6px;font-size:15px;}.hwr svg{width:22px;height:22px;}.hwr b{font-size:16px;}}
+@media (max-width:350px){.hwr{grid-template-columns:86px 1fr 68px;gap:6px;}.hwr>span{gap:6px;font-size:15px;}.hwr svg{width:22px;height:22px;}.hwr b{font-size:16px;}}
 .hmeta button:focus-visible,.hbs:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px;}
 .hbe{display:flex;align-items:center;gap:8px;min-height:52px;font-size:15px;color:var(--txt2);}
 .hbe input::-webkit-inner-spin-button,.hbe input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}
@@ -9236,7 +9236,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.447';
+var APPV='v5.448';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -21312,6 +21312,7 @@ function histFirst(){
 var HFI=(function(){var v=function(p){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';};return {
   min:v('<circle cx="12" cy="12" r="10" fill="#3f8fd6"/><circle cx="12" cy="12" r="7.3" fill="#fff6e6"/><path d="M12 7.8V12l2.9 1.9" fill="none" stroke="#1d3348" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>'),
   dist:v('<ellipse cx="12" cy="20.8" rx="5.4" ry="1.9" fill="#ffc65a"/><path d="M12 1.6a7.2 7.2 0 0 0-7.2 7.2C4.8 14 12 21 12 21s7.2-7 7.2-12.2A7.2 7.2 0 0 0 12 1.6z" fill="#2fae7a"/><circle cx="12" cy="8.7" r="3" fill="#fff6e6"/>'),
+  pace:v('<g fill="none" stroke-width="4.4"><path d="M3.4 17A8.6 8.6 0 0 1 7.7 9.55" stroke="#58a9e8"/><path d="M7.7 9.55a8.6 8.6 0 0 1 8.6 0" stroke="#ffc65a"/><path d="M16.3 9.55A8.6 8.6 0 0 1 20.6 17" stroke="#ef5a4c"/></g><path d="M12 17l3.6-5.2" stroke="#fff6e6" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17" r="2.5" fill="#fff6e6"/>'),
   steps:v('<path d="M2 7.3c1.6 1.3 4.4 1 5.6-1.6L9.8 5l5 5.6c1.5 1.6 4.7 1.5 6.2 2.9.9.9 1 2 1 3.5H2z" fill="#8d7df2"/><path d="M10.4 9.7l2-1.6M12.5 12l2-1.6" stroke="#fff6e6" stroke-width="1.5" stroke-linecap="round"/><path d="M2 13.2h5.2" stroke="#ffc65a" stroke-width="1.8"/><rect x="1.5" y="16.4" width="21" height="3.4" rx="1.7" fill="#fff6e6"/>'),
   bpm:v('<path d="M12 21.3C5.4 16.6 1.8 13.2 1.8 8.7A5.4 5.4 0 0 1 12 6.1a5.4 5.4 0 0 1 10.2 2.6c0 4.5-3.6 7.9-10.2 12.6z" fill="#ef5a4c"/><path d="M4.8 12h3.4l1.7-3.3 2.5 5.8 1.8-2.5h5" fill="none" stroke="#fff6e6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'),
   kcal:v('<path d="M12.6 1.8c.8 4.2 6.6 6.3 6.6 12.3A7.1 7.1 0 0 1 12 22.2a7.1 7.1 0 0 1-7.2-7.7c0-2.8 1.3-4.7 2.8-6.2.3 1.5 1 2.4 2 2.9-.1-3.5.7-7 3-9.4z" fill="#ff8a2a"/><path d="M12.3 12.7c.4 2 2.9 2.8 2.9 5.3a3.2 3.2 0 0 1-6.4 0c0-2.3 2.5-3.1 3.5-5.3z" fill="#ffd566"/>'),
@@ -21320,6 +21321,8 @@ var HFI=(function(){var v=function(p){return '<svg viewBox="0 0 24 24" aria-hidd
 function hFact(k,v,u){return v?'<i>'+HFI[k]+'<strong>'+v+'</strong><small>'+u+'</small></i>':'';}
 function hNum(n){return Math.round(n||0).toLocaleString();}
 function hMiles(w){return w.dist?(Math.round(dspD(w.dist)*10)/10).toFixed(1):'';}
+// Minutes and seconds for each mile, or each km.
+function hPace(w){var d=w.dist?dspD(w.dist):0,t=d&&w.min?Math.round(w.min*60/d):0;return t?Math.floor(t/60)+':'+String(t%60).padStart(2,'0'):'';}
 function hCardHtml(name,date,open,body){
   return '<button type="button" class="hcd'+(HIST.day&&HIST.day!==date?' gone':'')+'" data-d="'+date+'" onclick="'+open+'"><span class="ht1"><b>'+esc(name)+'</b><i>'+pretty(date)+'</i></span>'+body+'</button>';
 }
@@ -21330,11 +21333,11 @@ function histCard(i){
     L.marked?'<span>Marked done</span>':L.extra?'<span>'+reExtraLine(L)+'</span>':
     '<span class="hfx">'+hFact('min',L.mins,'min')+hFact('sets',s.n,s.n===1?'set':'sets')+hFact('recs',s.pr,s.pr===1?'record':'records')+'</span>');
 }
-// One walk, on the same card. A number it never got is left out.
+// One walk, on the same card and the same single line: minutes, miles, calories (v5.448, owner: "Single line
+// is the idea so it matches with the lifts"). The rest waits on the page it opens. A number it never got is left out.
 function walkCard(i){
   var w=DB.walks[i];
-  return hCardHtml('Walk',w.date,'walkOpen('+i+')','<span class="hfx">'+hFact('min',w.min,'min')+hFact('dist',hMiles(w),DIST_KM?'km':'miles')+
-    hFact('steps',w.steps&&hNum(w.steps),'steps')+hFact('bpm',w.bpm&&hNum(w.bpm),'bpm')+hFact('kcal',w.kcal&&hNum(w.kcal),'cal')+'</span>');
+  return hCardHtml('Walk',w.date,'walkOpen('+i+')','<span class="hfx">'+hFact('min',w.min,'min')+hFact('dist',hMiles(w),DIST_KM?'km':'miles')+hFact('kcal',w.kcal&&hNum(w.kcal),'cal')+'</span>');
 }
 // Sessions and walks together, newest first, optionally inside [t0,t1).
 function histItems(t0,t1){
@@ -21382,16 +21385,21 @@ function histNav(t,fn,back,fwd){
 }
 // An opened walk is the page an opened workout is: the day, the bin, and a bar for each fact (v5.447,
 // owner: "If we're going to have bars for the workouts, then we should have bars for the walks as well").
-// Full is the highest of any walk he has. Gold is a new highest, never for heart rate, where more is not better.
+// Everything the walk has is here (v5.448, owner: "the granular can have more info"), pace and its start
+// time included. Full is the record of any walk he has: the most, or for pace the fastest. Gold is a new
+// record, never for heart rate, where more is not better.
 function walkPage(w){
   var all=DB.walks||[],row=function(k,nm,v,u){
-    if(!w[k]||!v)return '';
-    var top=all.reduce(function(a,x){return Math.max(a,Number(x[k])||0);},0)||1,hi=k!=='bpm'&&all.length>1&&w[k]>=top;
-    return '<div class="hbs hwr'+(hi?' r':'')+'"><span>'+HFI[k]+nm+'</span><u><i style="width:'+Math.round(w[k]/top*100)+'%"></i></u><b>'+v+(u?'<small>'+u+'</small>':'')+'</b></div>';
+    var of=function(x){return k==='pace'?(x.dist&&x.min?x.dist/x.min:0):Number(x[k])||0;},n=of(w);
+    if(!n||!v)return '';
+    var top=all.reduce(function(a,x){return Math.max(a,of(x));},0)||1,hi=k!=='bpm'&&all.length>1&&n>=top;
+    return '<div class="hbs hwr'+(hi?' r':'')+'"><span>'+HFI[k]+nm+'</span><u><i style="width:'+Math.round(n/top*100)+'%"></i></u><b>'+v+(u?'<small>'+u+'</small>':'')+'</b></div>';
   };
-  return '<div class="hmeta"><span>'+pretty(w.date)+'</span><button type="button" class="hbin" onclick="walkRm('+all.indexOf(w)+')" aria-label="Delete walk">'+HBIN+'</button></div>'+
-    '<div class="hscroll hbl"><div class="hbr">'+row('min','Time',w.min,'min')+row('dist','Distance',hMiles(w),dUnitName())+row('steps','Steps',hNum(w.steps),'')+
-    row('bpm','Heart',hNum(w.bpm),'bpm')+row('kcal','Calories',hNum(w.kcal),'')+'</div><p class="hwn">A full bar is your highest so far.</p></div>';
+  // Only a synced walk knows when it started. One typed in is stamped when it was saved.
+  var at=w.hc&&w.ts?', '+new Date(w.ts).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'';
+  return '<div class="hmeta"><span>'+pretty(w.date)+at+'</span><button type="button" class="hbin" onclick="walkRm('+all.indexOf(w)+')" aria-label="Delete walk">'+HBIN+'</button></div>'+
+    '<div class="hscroll hbl"><div class="hbr">'+row('min','Time',w.min,'min')+row('dist','Distance',hMiles(w),dUnitName())+row('pace','Pace',hPace(w),'/'+dUnitName())+
+    row('steps','Steps',hNum(w.steps),'')+row('bpm','Heart',hNum(w.bpm),'bpm')+row('kcal','Calories',hNum(w.kcal),'')+'</div><p class="hwn">A full bar is your record so far.</p></div>';
 }
 var HBIN='<svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4.5h4V6M6.5 6l.7 10h5.6l.7-10M9 9v4M11 9v4"/></svg>';
 // The How To mark on the exercise card (v5.258b). The dot is a FILLED CIRCLE: fill is set on the
@@ -27518,7 +27526,7 @@ function demoSeed(which){
   lw(1,'cusdemo3',{pullup:S(60,[8,8,7])},36);lw(3,'cusdemo2',{bench:S(135,[8,8,8],2),mbench:S(120,[10,10])},42);
   lw(3,'cusdemo3',{pullup:S(60,[8,8,8],1)},22);lw(5,'cusdemo3',{pullup:S(55,[8,7,7],0)},31);
   d.logs.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;});
-  for(var q=0;q<21;q++)if(q%4!==3){var wt=at(q),wm=[61,72,35,48,66][q%5]+q*7%11,wf=1+(q*5%7-3)/40;wt.setHours(8);d.walks.unshift({date:isoOf(wt.getTime()),min:wm,dist:Math.round(wm*.5*wf)/10,steps:Math.round(wm*104/wf),kcal:Math.round(wm*5.3*wf),bpm:104+wm%11,ts:wt.getTime()});}
+  for(var q=0;q<21;q++)if(q%4!==3){var wt=at(q),wm=[61,72,35,48,66][q%5]+q*7%11,wf=1+(q*5%7-3)/40;wt.setHours(8);d.walks.unshift({date:isoOf(wt.getTime()),min:wm,dist:Math.round(wm*.5*wf)/10,steps:Math.round(wm*104/wf),kcal:Math.round(wm*5.3*wf),bpm:104+wm%11,hc:'demo'+q,ts:wt.getTime()});}
   d.days[DAYS[new Date().getDay()].k]=['cusdemo1'];d.extra=['cusdemo2'];
   if(which==='skipped')demoSkips(d,mk);
   return d;

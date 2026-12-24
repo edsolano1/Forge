@@ -11,6 +11,13 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 23 Dec 2026, computer chat: v5.448, walks on one line (lead)
+- Owner on v5.447: "the walks should only have min miles and cals on the first page and then the granular can have more info... Single line is the idea so it matches with the lifts." Done. Every card in Workouts finished is now one line.
+- An opened walk has the rest: steps and heart rate, plus two new ones that come from what is already saved, pace and the time it started.
+- He asked what else belongs there. Highest heart rate is possible with the permission the app already has, but needs a phone build. My pick is to leave it off, since a wrist sensor can jump for a second. **Waits for his answer.** Hills and a map would need new permissions, left out.
+- Rewind to a day: "rewind to a day is fine". Settled.
+- Web only. No phone or watch build.
+
 ### 23 Dec 2026, computer chat: v5.447, walks and workouts share one card (lead)
 - Owner: "icons on both". Every workout and walk in Workouts finished is the same card with color icons. A walk shows five, none bigger than another, on two lines. He turned down walk pictures, a streak, a goal and a week total: "let's just keep it simple".
 - The old walks screen is gone. A tapped walk opens its own page with bars, from his "If we're going to have bars for the workouts, then we should have bars for the walks as well." He has not picked that page on a mockup yet.
