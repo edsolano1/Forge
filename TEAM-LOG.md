@@ -11,6 +11,13 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 23 Dec 2026, computer chat: v5.449 and the final check, part 1 of 3 (lead)
+- Owner on v5.448: "looks great! what's next". Highest heart rate stays off, he did not ask for it.
+- Next on the roadmap is the release check. The old checklist page is stale, so it is now slides on the real app, eight at a time: part 1 a day at the gym, part 2 building workouts, part 3 settings and a first run. He marks each Good or leaves a note.
+- Two of the eight ask for a pick: the home Week and Month switch matching the one in Workouts finished, and a finish button that says Level up 4 lifts in place of a label Pyro calls the pill.
+- Fixed while checking: Pyro came in late when the finish film was skipped, and a circuit was called a superset in the rest sheet.
+- Web only. No phone or watch build.
+
 ### 23 Dec 2026, computer chat: v5.448, walks on one line (lead)
 - Owner on v5.447: "the walks should only have min miles and cals on the first page and then the granular can have more info... Single line is the idea so it matches with the lifts." Done. Every card in Workouts finished is now one line.
 - An opened walk has the rest: steps and heart rate, plus two new ones that come from what is already saved, pace and the time it started.

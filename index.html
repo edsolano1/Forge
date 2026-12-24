@@ -9236,7 +9236,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.448';
+var APPV='v5.449';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -18941,7 +18941,8 @@ function finEPlay(){
   F.raf=requestAnimationFrame(f);
 }
 // a tap on the seal finishes the film at once
-function finESkip(){if(!FINE)return;FINE.t0=performance.now()-FINE.end-(FINE.tail||0)-1;FINE.ev.forEach(function(e,i){FINE.hits[i]=1;});if(FINE.wipe)FINE.wipe();FINE.draw(FINE.end);}
+function finESkip(){if(!FINE)return;FINE.t0=performance.now()-FINE.end-(FINE.tail||0)-1;FINE.ev.forEach(function(e,i){FINE.hits[i]=1;});if(FINE.wipe)FINE.wipe();FINE.draw(FINE.end);
+  var py=document.getElementById('finPy');if(py&&!py.hidden&&!py.classList.contains('on'))pyroFinIn(250);}   // Pyro does not wait out a film that was skipped (v5.449)
 // how long until the card is up, so the level up never lands on the film
 function finELeft(){if(!FINE||FINE.still||!FINE.t0)return 0;return Math.max(0,FINE.end-(performance.now()-FINE.t0));}
 var FINWK=null;
@@ -19013,8 +19014,11 @@ function pyroFin(s,name){
   else if(!pr)t+=(s&&s.planned&&s.sets<s.planned)?'Good work today.':'Every set counted. Good work.';
   e.classList.remove('on');e.innerHTML=pyroRow(t.trim());e.hidden=false;
   var wait=0;try{wait=finELeft()||0;}catch(x){}
+  pyroFinIn(wait+250);
+}
+function pyroFinIn(ms){
   clearTimeout(PYFIN_T);
-  PYFIN_T=setTimeout(function(){e.classList.add('on');pyroSpeak(e);},wait+250);
+  PYFIN_T=setTimeout(function(){var e=document.getElementById('finPy');e.classList.add('on');pyroSpeak(e);},ms);
 }
 // The level up sheet opens over the finish screen and the finish stays under it (v5.386).
 function finRaise(){if(FINWK)openLevel(FINWK);}
@@ -25735,7 +25739,7 @@ function drawExEdit(){
   document.getElementById('exEdRest').innerHTML=rh;
   document.getElementById('exEdSets').textContent=e.lines.length;
   document.getElementById('exEdSub').textContent=
-    (e.ids.length>1?'Rest and rounds apply to all '+e.ids.length+' exercises in this superset. ':'')+
+    (e.ids.length>1?'Rest and rounds apply to all '+e.ids.length+' exercises in this '+(e.ids.length>2?'circuit':'superset')+'. ':'')+
     'Target for each set: '+e.lines.map(fmtLine).join(', ')+'. A new set copies the last one.';
   var b=exBlockOf(e.wk,e.id),grp=document.getElementById('exEdGrp'),gh='';
   // Four sentences used to stand here - take out, break apart, move earlier, move later -

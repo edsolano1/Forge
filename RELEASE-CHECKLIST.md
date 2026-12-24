@@ -955,5 +955,9 @@ Walks and workouts share one card (v5.447)
 - Open a walk, go back with the arrow and with the phone's back button: same spot in the list.
 - Settings, Your data, Rewind to a day: the question names how many workouts and walks come off.
 
+Final check, part 1 (v5.449)
+- Finish a workout and tap the figure to skip the film: Pyro speaks right away.
+- Rest sheet on a group of three: it says circuit.
+
 Still to build, last on the release list
 - Pictures behind the workout cards, one for each workout, with the heart one for cardio. See them before they go in.
