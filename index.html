@@ -947,8 +947,13 @@ body.forge:has(#make.on) .daybox.today .dayhead{animation-play-state:paused;}
 .swaphead{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--go);margin:16px 0 8px;}
 .swapitem{padding:13px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;font-size:15px;color:var(--txt);cursor:pointer;transition:.15s;}
 .swapitem:hover{border-color:#3d434a;background:var(--surface2);}
-.swapitem small.sw-last{color:#ffc65a;}
 .swapitem small{display:block;color:var(--txt3);font-family:var(--mono);font-size:11px;margin-top:4px;}
+/* What a lift was last time, on a badge that hangs under its name (v5.458, owner picked the hook of three). */
+.ax-it small,.swapitem small.hk{position:relative;display:flex;align-items:center;min-height:25px;margin:7px 0 1px 25px;font-size:13px;letter-spacing:0;}
+.ax-it small::before,.swapitem small.hk::before{content:'';position:absolute;left:-20px;top:-6px;width:15px;height:19px;border-left:2px solid #6a4a22;border-bottom:2px solid #6a4a22;border-radius:0 0 0 9px;}
+.lastb{display:inline-flex;align-items:center;gap:6px;min-height:25px;box-sizing:border-box;padding:0 9px;border-radius:99px;border:1px solid #6a4a22;background:#1d1409;color:#ffc65a;font-style:normal;letter-spacing:-.01em;white-space:nowrap;}
+.lastb em{font-style:normal;color:#b9a48c;}
+@media(max-width:340px){.lastb{font-size:12px;}.lastb em{display:none;}}
 
 /* ---------- the builder ---------- */
 .mk-hint{font-size:11px;color:var(--txt3);margin:-6px 0 12px;letter-spacing:.02em;}
@@ -2785,11 +2790,10 @@ body.forge .ax-sh{box-sizing:border-box;height:min(84dvh,780px,calc(100dvh - 54p
 .ax-ch svg{width:60px;height:60px;display:block;}
 .ax-ch.on{background:#2a160b;border-color:var(--gold);color:#ffd9a8;box-shadow:0 0 0 1px var(--gold) inset;}
 .ax-h{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--txt3);padding:8px 2px 4px;}
-.ax-it{display:flex;align-items:center;gap:12px;min-height:52px;padding:7px 2px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);cursor:pointer;animation:axIn .3s both;}
+.ax-it{display:flex;align-items:center;gap:12px;min-height:52px;padding:9px 2px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);cursor:pointer;animation:axIn .3s both;}
 @keyframes axIn{from{opacity:0;transform:translateX(14px);}to{opacity:1;transform:none;}}
 .ax-it>div{flex:1;min-width:0;font-family:'Marcellus',serif;font-size:16px;color:var(--txt);}
-.ax-it small{display:block;font-family:var(--mono);font-size:11px;color:var(--txt3);margin-top:2px;}
-.ax-it small i{font-style:normal;color:var(--gold);}
+.ax-it small{font-family:var(--mono);color:var(--txt3);}
 .ax-it .swpic,.ax-it .swpic canvas{width:52px;height:52px;}
 .ax-it .own{border-radius:10px;background:#1d1915;border:1px solid #2a1810;box-sizing:border-box;padding:4px;}.ax-it .own svg{width:100%;height:100%;display:block;}
 .ax-it u{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--line);text-decoration:none;display:flex;align-items:center;justify-content:center;flex:none;transition:background .15s,transform .15s;}
@@ -9298,7 +9302,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.457';
+var APPV='v5.458';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -14295,8 +14299,7 @@ function renderHome(){
     // lives under the board, where a workout can be dragged out of it onto a day.
     '<div class="footbar">'+
       '<div class="fbtn" onclick="savedTap()">'+(fg
-        // a rack of kept pieces, the shelf the fold opens
-        ?'<svg viewBox="0 0 20 20"><path d="M2.6 4.5h14.8v4h-14.8zM2.6 11.5h14.8v4h-14.8zM6 4.5v4M13 11.5v4"/></svg>'
+        ?SV_VLT
         :'<svg viewBox="0 0 20 20"><path d="M3.5 4.5h13v4h-13zM3.5 11.5h13v4h-13z"/></svg>')+
         (fgw?'Kept<br>pieces':'Workout<br>Vault')+'</div>'+
       '<div class="fbtn" onclick="showHistory()">'+(fg
@@ -16064,18 +16067,19 @@ function figLive(c,L,k,box){
 }
 // the swap list's picture is 58px across; its canvas matches the screen's own pixels
 function swPx(){return Math.round(58*Math.min(3,window.devicePixelRatio||1));}
-// The set to show for a lift he has done: the weight most of its sets used, as the add list does.
-function swLastTxt(r){
-  var n={},best=null,cnt=0;
+// The last time he did a lift, on its badge: the weight most of its sets used, and the day. The add
+// list and the swap list wear the same one (v5.458), without the day where a row is short on room.
+function lastTag(r,noDay){
+  var n={},best=null,cnt=0,p=noDay?[]:String(r.date||'').split('-');
   r.sets.forEach(function(x){var w=+x.w||0;n[w]=(n[w]||0)+1;});
   r.sets.forEach(function(x){var w=+x.w||0;if(n[w]>cnt){cnt=n[w];best=x;}});
   var x=best||r.sets[0];
-  return 'Last '+(x.w?fmtW(x.w)+' \u00d7 '+x.r:x.r+' '+(x.unit||'reps'));
+  return '<i class="lastb">Last '+esc(x.w?fmtW(x.w)+' \u00d7 '+x.r:x.r+' '+(x.unit||'reps'))+(p.length===3?'<em>'+MO[+p[1]-1]+' '+(+p[2])+'</em>':'')+'</i>';
 }
 function swPic(k){var w=swPx();return figOf(k)?'<span class="swpic"><canvas width="'+w+'" height="'+w+'" data-fig="'+k+'"></canvas></span>':'';}
 function swapItem(k,rec){
   var pic=swPic(k);
-  return '<div class="swapitem'+(pic?' swf':'')+'" onclick="doSwap(\''+k+'\')">'+pic+'<span class="swtx">'+esc(EX[k].name)+(rec?'<small class="sw-last">'+esc(swLastTxt(rec))+'</small>':'<small>'+esc(EX[k].sets.split('\n').map(fmtLine).join(', '))+'</small>')+'</span></div>';
+  return '<div class="swapitem'+(pic?' swf':'')+'" onclick="doSwap(\''+k+'\')">'+pic+'<span class="swtx">'+esc(EX[k].name)+(rec?'<small class="hk">'+lastTag(rec,true)+'</small>':'<small>'+esc(EX[k].sets.split('\n').map(fmtLine).join(', '))+'</small>')+'</span></div>';
 }
 // How long one loop of a lift is, the same three cases kOf answers.
 // 3800 is the rig's own lift, squeeze, lower and pause added up; PACE is sealed inside FIGLIB.
@@ -16559,8 +16563,48 @@ function dfAsk(k){
     '<button class="ez-card" style="--i:0" onclick="dfBuild()"><span class="ez-art">'+WZ.fd[0]+'</span><span><b>I\'ll build it</b>'+
     '<small>Pick the exercises yourself</small></span></button>'+
     '<button class="ez-card" style="--i:1" onclick="dfForge()"><span class="ez-art">'+WZ.xp1[2]+'</span><span><b>Forge it for me</b>'+
-    '<small>The workout your week is missing</small></span></button>';
+    '<small>The workout your week is missing</small></span></button>'+dfVault();
   document.getElementById('dfOvl').classList.add('on');
+}
+// A workout he already has goes on the day from here (v5.458, owner picked it). It used to take
+// closing this, opening the Vault and dragging the card. Shown only when the Vault holds something.
+function dfVault(){
+  var n=extraIds().length;
+  return n?'<button class="ez-card" style="--i:2" onclick="dfSaved()"><span class="ez-art">'+SV_VLT+'</span><span><b>Use a saved one</b>'+
+    '<small>'+n+' in your Workout Vault</small></span></button>':'';
+}
+function dfSaved(){
+  dfSay('Which one do you want?');
+  document.getElementById('dfPicks').innerHTML=extraIds().map(function(id,i){
+    var f='';edAllRows(id).some(function(row){return (f=dfLift(typeof row==='string'?row:row[0]));});
+    return '<button class="ez-card" style="--i:'+i+'" onclick="dfUse(\''+id+'\')"><span class="ez-art'+(f?' df-art"><canvas data-df="'+f+'"></canvas>':'">'+SV_VLT)+'</span>'+
+      '<span><b>'+esc(W[id].name.replace('Optional: ',''))+'</b><small>'+dfSum(id)+'</small></span></button>';
+  }).join('');
+  dfFigs();
+}
+// The name the drawings know a lift by, or nothing for one that has no lifter.
+function dfLift(id){
+  var L=figOf(id);if(L)for(var k in FIGLIB.LIFTS)if(FIGLIB.LIFTS[k]===L)return k;
+  return '';
+}
+function dfSum(id){
+  var rows=edAllRows(id),n=rows.length,s=totalSets(id),one=n===1?rows[0]:null,e=one&&EX[typeof one==='string'?one:one[0]];
+  if(e&&e.cardio)return esc(fmtLine(R(one,id).sets.split('\n')[0]));      // a walk is its minutes
+  return n+(n===1?' lift, ':' lifts, ')+s+(s===1?' set':' sets');
+}
+function dfUse(id){
+  var k=DFDAY,back=wkSpot(id),nm=W[id].name.replace('Optional: ','');
+  cancelAnimationFrame(DFT);DFT=0;closeOvl('dfOvl');
+  planAdd(id,k);
+  if((DB.days[k]||[]).indexOf(id)<0)return;                 // the day filled up, and it said so
+  var c=document.querySelector('#weekCards .daybox[data-day="'+k+'"] .card[data-base="'+id+'"]');
+  if(c){
+    var r=c.getBoundingClientRect();
+    if(r.top<70||r.bottom>window.innerHeight-90)c.scrollIntoView({block:'center',behavior:'instant'});
+    c.classList.add('cset');setTimeout(function(){c.classList.remove('cset');},1500);
+    cardSpark(c.getBoundingClientRect());
+  }
+  undoOffer(nm+' is on '+daysName(k)+'.',back);
 }
 function dfBuild(){closeOvl('dfOvl');openNewDayNow(DFDAY);}
 // Forging asks one more thing, the only question that changes what it can build: what you have
@@ -16604,25 +16648,29 @@ function dfKind(kit){
   dfFigs();
 }
 function dfKindGo(f){cancelAnimationFrame(DFT);DFT=0;closeOvl('dfOvl');forgeDay(DFDAY,DFKIT,f,true);}
-// All four play at once, each a little apart in its rep. A lifter's crop is measured the first time
-// it is needed, one per refresh, so opening the sheet never waits on all four.
+// They play at once, each a little apart in its rep. A lifter's crop is measured the first time it is
+// needed, one per refresh, so opening the sheet never waits on them. A Vault can hold ten, so only the
+// ones in view are drawn, a few milliseconds of them a refresh (v5.458).
 function dfFigs(){
   cancelAnimationFrame(DFT);
-  var px=Math.round(58*Math.min(3,window.devicePixelRatio||1));
+  var px=Math.round(58*Math.min(3,window.devicePixelRatio||1)),rr=0;
   var cvs=[].slice.call(document.querySelectorAll('#dfPicks canvas[data-df]'));
-  cvs.forEach(function(c){c.width=c.height=px;});
+  cvs.forEach(function(c,i){c.width=c.height=px;c._i=i;});
   var t0=performance.now();
   var step=function(){
     DFT=0;
     var o=document.getElementById('dfOvl');
     if(!o||!o.classList.contains('on')||!cvs.length||!document.body.contains(cvs[0]))return;
-    if(!document.hidden){var measured=false;
-      cvs.forEach(function(c,i){
-        var id=DFK[c.getAttribute('data-df')].fig,L=FIGLIB.LIFTS[id];if(!L)return;
-        if(!(PKS[id]&&PKS[id].box)){if(measured)return;measured=true;}
-        var bx=pkBox(id);if(!bx)return;
-        try{figLive(c,L,FIGLIB.kOf(L,performance.now()-t0+bx.span/2+i*950),bx);}catch(e){}
-      });}
+    if(!document.hidden){
+      var now=performance.now(),measured=false,h=window.innerHeight,see=cvs.filter(function(c){var r=c.getBoundingClientRect();return r.bottom>0&&r.top<h;});
+      for(var j=0,n=see.length;j<n;j++){
+        var c=see[(rr+j)%n],id=c.getAttribute('data-df');if(DFK[id])id=DFK[id].fig;
+        var L=FIGLIB.LIFTS[id],bx=null;
+        if(L&&((PKS[id]&&PKS[id].box)||!measured)){if(!(PKS[id]&&PKS[id].box))measured=true;bx=pkBox(id);}
+        if(bx)try{figLive(c,L,FIGLIB.kOf(L,now-t0+bx.span/2+c._i*950),bx);}catch(e){}
+        if(performance.now()-now>6){rr=(rr+j+1)%n;break;}
+      }
+    }
     DFT=requestAnimationFrame(step);
   };
   DFT=requestAnimationFrame(step);
@@ -17184,6 +17232,10 @@ function svForgeDay(){
 }
 function svForgeOn(k){closeOvl('savedOvl');dfAsk(k);dfForge();}
 // drawn to the wizard's scale, 100 by 100 with the same weights: a workout coming down into the rack
+// The Vault as a safe door (v5.458). It is on the Vault's own button and on the card that opens it from a day.
+var SV_VLT='<svg class="mo-still" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+
+  '<rect x="9" y="11" width="82" height="74" rx="10" stroke-width="5"/><rect x="21" y="23" width="58" height="50" rx="5" stroke-width="3.5" opacity=".55"/>'+
+  '<circle cx="50" cy="48" r="13" stroke-width="5"/><path d="M50 28v40M30 48h40" stroke-width="5"/><path d="M25 86v6M75 86v6" stroke-width="6"/></svg>';
 var SV_IN='<svg class="mo-still" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+
   '<path d="M50 14V54" stroke-width="4"/><path d="M36 41L50 55L64 41" stroke-width="4"/>'+
   '<path d="M20 62V86H80V62" stroke-width="4" opacity=".55"/>'+
@@ -17471,6 +17523,7 @@ function openDay(k){
   if(!ids.length){
     h+=dsRows(dsRow('forge','Forge it for me','closeOvl(\'dayOvl\');DFDAY=\''+k+'\';dfAsk(\''+k+'\');dfForge()')+
        dsRow('build','I\'ll build it','closeOvl(\'dayOvl\');openNewDayNow(\''+k+'\')')+
+       (extraIds().length?dsRow('shelf','Use a saved one','closeOvl(\'dayOvl\');dfAsk(\''+k+'\');dfSaved()'):'')+
        dsRow('rest','This is a rest day','closeOvl(\'dayOvl\');markRest(\''+k+'\')'));
   }else if(ids.length<DAY_MAX&&k!=='rest'){
     h+=dsRows(dsRow('add','Add another workout','closeOvl(\'dayOvl\');openNewDay(\''+k+'\')'));
@@ -22702,6 +22755,7 @@ function fcKey(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt
 // A drawing made after the table was: give it the outline and its color twin (v5.453).
 function fcAdd(src,col){var d=document.createElement('div');d.innerHTML=/^<svg/.test(src)?src:'<svg>'+src+'</svg>';FCI[fcKey(d.firstChild.innerHTML)]=col;}
 fcAdd(DSI.forge,'<path d="M2.2 7.6H17.6V9.3C15.2 9.7 13.4 10.6 12.8 12.1C12.5 13 13.1 13.9 14.6 14.4V16.8H5.8V14.4C7.3 13.9 7.8 13 7.5 12.1C6.9 10.2 4.6 9.9 2.2 7.6z" style="fill:#8fa3b8;stroke:none"/><path d="M7 5.4H14.6" style="fill:none;stroke:#ff8a1f;stroke-width:2.3;stroke-linecap:round"/>');
+fcAdd(SV_VLT,'<path d="M20 84h14v8H20zM66 84h14v8H66z" style="fill:#5b6b7d;stroke:none"/><rect x="8" y="10" width="84" height="76" rx="10" style="fill:#8fa3b8;stroke:none"/><path d="M8 24V20A10 10 0 0 1 18 10H82A10 10 0 0 1 92 20V24z" style="fill:#c3d2e0;stroke:none"/><rect x="17" y="24" width="66" height="53" rx="6" style="fill:#2c3846;stroke:none"/><rect x="21" y="28" width="58" height="45" rx="4" style="fill:#4a5a6b;stroke:none"/><circle cx="50" cy="50.5" r="16" style="fill:#ffc65a;stroke:none"/><circle cx="50" cy="50.5" r="10.5" style="fill:#c9862a;stroke:none"/><path d="M50 31v39M30.5 50.5h39" style="fill:none;stroke:#ffc65a;stroke-width:5;stroke-linecap:round"/><circle cx="50" cy="50.5" r="4.5" style="fill:#fff1c9;stroke:none"/><path d="M13 36v10M13 56v10" style="fill:none;stroke:#ff8a1f;stroke-width:5;stroke-linecap:round"/>');
 fcAdd(DSI.rest,'<path d="M11.9 2.8A7.3 7.3 0 1 0 17.2 12.6A6 6 0 0 1 11.9 2.8z" style="fill:#ffc65a;stroke:none"/><path d="M15.6 3.6v3M14.1 5.1h3" style="fill:none;stroke:#8fc0ff;stroke-width:1.5;stroke-linecap:round"/>');
 function fcOne(s){if(s.__fc)return;s.__fc=1;var c;try{c=FCI[fcKey(s.innerHTML)];}catch(e){}if(c)s.innerHTML=c;}
 function fcScan(n){if(!n||n.nodeType!==1)return;if(n.closest&&n.closest('svg')){if(n.tagName&&n.tagName.toLowerCase()==='svg')fcOne(n);return;}var L=n.querySelectorAll?n.querySelectorAll('svg'):[];for(var i=0;i<L.length;i++)fcOne(L[i]);}
@@ -26397,14 +26451,6 @@ function axRecent(){
   }}catch(e){}
   return R;
 }
-function axLast(r){
-  var n={},best=null,cnt=0;
-  r.sets.forEach(function(x){var w=+x.w||0;n[w]=(n[w]||0)+1;});
-  r.sets.forEach(function(x){var w=+x.w||0;if(n[w]>cnt){cnt=n[w];best=x;}});
-  var s=best||r.sets[0],t=s.w?(fmtW(s.w)+' \u00d7 '+s.r):(s.r+(s.unit?' '+s.unit:' reps'));
-  var p=String(r.date||'').split('-'),d=p.length===3?(' \u00b7 '+MO[+p[1]-1]+' '+(+p[2])):'';
-  return '<i>LAST '+esc(t)+'</i>'+d;
-}
 // ctx: 'sess' a workout of his in progress, 'built' a built in day in progress, 'mk' the builder.
 function axOpen(ctx){
   axDefs();
@@ -26478,7 +26524,7 @@ function axDraw(keep){
   var n=0,CHK='<svg viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>';
   function it(k){
     var w=!!AX.here[k],lock=w&&AX.ctx!=='mk',s=AX.sel.indexOf(k)>=0,r=AX.rec[k];
-    var sm=w?'Already in this workout':r?axLast(r):('starts '+esc(fmtLine(String(EX[k].sets||'').split('\n')[0])));
+    var sm=w?'Already in this workout':r?lastTag(r):('Starts '+esc(fmtLine(String(EX[k].sets||'').split('\n')[0])));
     return '<div class="ax-it'+(s?' sel':'')+(lock?' inw':'')+'" onclick="axTog(\''+k+'\',this)"'+(keep?' style="animation:none"':' style="animation-delay:'+Math.min(n++,8)*25+'ms"')+'>'+
       (swPic(k)||'<span class="swpic own">'+(axFig(axMusOf(k))||logoSvg('',34))+'</span>')+'<div>'+esc(EX[k].name)+'<small>'+sm+'</small></div>'+
       (AX.ctx==='mk'&&DB.cex[k]?'<span class="ax-ed" onclick="event.stopPropagation();mkEditCex(\''+k+'\')" title="Edit" aria-label="Edit"><svg viewBox="0 0 20 20"><path d="M13.5 3.5l3 3-9 9H4.5v-3z"/></svg></span>':'')+
@@ -27126,7 +27172,7 @@ function wcSafetyDraw(){
       '<button class="wc-yn-b'+(v===true?' on':'')+'" data-k="'+k+'" data-v="1" onclick="wcSafeSet(\''+k+'\',true)">Yes</button>'+
       '</div>';
   }
-  wcStage('I’m Pyro, the heart of the forge.','Two quick questions before we start.',
+  wcStage('I’m Pyro, the Heart of the Forge.','Two quick questions before we start.',
     '<div class="wc-q">Any injury, pain, or medical condition that currently limits how you move or exercise?'+pair('q1')+'</div>'+
     '<div class="wc-q">Has a doctor ever told you to avoid or limit exercise?'+pair('q2')+'</div>'+
     '<div class="wc-note">Forge gives general fitness guidance, not medical advice. Exercise is your own decision and your own risk. By continuing you accept that, the <a href="terms.html" target="_blank" rel="noopener" style="color:inherit">terms of use</a> and the <a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">privacy policy</a>.</div>'+

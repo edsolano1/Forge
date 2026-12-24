@@ -955,6 +955,12 @@ Walks and workouts share one card (v5.447)
 - Open a walk, go back with the arrow and with the phone's back button: same spot in the list.
 - Settings, Your data, Rewind to a day: the question names how many workouts and walks come off.
 
+A saved workout from the plus, the last time on a hook (v5.458)
+- Tap the plus on a day with something in your Vault: three answers, the last one Use a saved one. Pick a workout: it is on that day, with Undo. With an empty Vault there are two answers.
+- Hold an empty day: Use a saved one is in that list too.
+- Add an exercise, pick a muscle: a lift you have done wears a badge under its name with the weight, the reps and the date. Swap a lift: the same badge, without the date.
+- First run: I'm Pyro, the Heart of the Forge.
+
 A weight barrel stays where you stop it (v5.457)
 - Tap a weight. Turn the barrel, hold still on a number, let go: it stays on that number. Flick it: it rolls on.
 - On a small phone, Done on the Weight sheet is in view without scrolling.

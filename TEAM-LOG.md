@@ -11,6 +11,12 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 24 Dec 2026, computer chat: v5.458, a saved workout from a day's plus, the last time on a hook (lead)
+- The plus on a day has a third answer when the Workout Vault holds something: Use a saved one. Pick it and it lands on the day with sparks and Undo. Holding an empty day offers it too.
+- In the add list and the swap list, what a lift was last time is a badge hung under its name.
+- Pyro's title has its capitals: I'm Pyro, the Heart of the Forge.
+- The Workout Vault button wears a safe door, the same picture as that new answer.
+
 ### 24 Dec 2026, computer chat: v5.457, a weight barrel stays where you stop it (lead)
 - Stop the weight barrel on a number, then let go, and it used to roll on another 3 or so. It stays there now. A flick still rolls.
 - On a short screen the Weight sheet cut Done off at the bottom. The bar picture and the barrels are a little smaller there, so Done stays in view.
