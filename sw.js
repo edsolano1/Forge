@@ -1,5 +1,5 @@
 // Arcanum offline shell
-var CACHE = 'arcanum-v807';
+var CACHE = 'arcanum-v808';
 var SHELL = [
   './',
   './index.html',

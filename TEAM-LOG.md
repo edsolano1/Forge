@@ -11,6 +11,14 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 24 Dec 2026, computer chat: v5.463 and watch 1.53, supersets on the watch (lead)
+- New best is said once per lift. A second set at the same numbers still feels gold, but it is not a second record. The finished list counts records the same way.
+- Watch: after each set of a superset it says which set went in, with that lift's boxes, before it goes to the partner. New best names the lift and the set.
+- One press sends the watch one message. It used to send two, and the first one was wrong for a blink.
+- Rest: extra sets added to only one half of a superset get a rest. Starting the next round early ends the old rest, so it no longer rings in the middle of a set.
+- A swapped in lift does as many sets as were planned.
+- Found by replaying supersets from a pretend watch, then about 9,500 random presses with none wrong.
+
 ### 24 Dec 2026, computer chat: v5.462, the picks from review round 19 (lead)
 - Tips: Pyro does the move himself with his own hands on the real screen, then it says Your turn.
 - The first week drops in one workout at a time, and it always starts on workout A.

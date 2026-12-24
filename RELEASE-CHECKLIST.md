@@ -954,6 +954,14 @@ Walks and workouts share one card (v5.447)
 - Open a walk, go back with the arrow and with the phone's back button: same spot in the list.
 - Settings, Your data, Rewind to a day: the question names how many workouts and walks come off.
 
+Supersets with the watch (v5.463, watch 1.53)
+- Log set 1 of the first lift on the watch. The watch shows that lift, its boxes and "Set 1 logged", then goes to the partner.
+- Beat a record on set 1 and do set 2 at the same numbers. New best shows once, for set 1. Set 2 still buzzes gold.
+- Start the next round while the rest is still counting. The rest ends, and the watch shows the partner's set and no countdown.
+- Hold a lift in a superset and add two sets to that one only. After the last shared round each extra set starts a rest.
+- Swap a lift that has 4 sets planned. The new one has 4 sets too, and the count at the top reaches the end.
+- Stand on the workout list on the watch and log a set on the phone. The box on the watch fills.
+
 The picks from review round 19 (v5.462)
 - Settings, Learn, Show them all again, then go to the week. Pyro leaves his bubble, lifts the workout by its three lines, carries it to another day and back, and the tip says YOUR TURN. Touch the screen while he is at it: everything is back at once.
 - Do the same for logging a set and for holding a lift.

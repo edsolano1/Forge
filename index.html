@@ -9298,7 +9298,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.462';
+var APPV='v5.463';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -9841,13 +9841,19 @@ function invEx(exId){
 }
 // A record means you expressed more strength than ever before - at ANY rep count - not
 // that you put a bigger number on the bar. Scored, not compared digit by digit.
-function setGrade(exId,set){
-  if(!OLDV&&CUR===OLDW&&oldIs())return oldView(function(){return setGrade(exId,set);});
+function setGrade(exId,set,top){
+  if(!OLDV&&CUR===OLDW&&oldIs())return oldView(function(){return setGrade(exId,set,top);});
   if(!set||(!set.w&&!set.r))return null;
   var b=bestEver(exId);
   if(!b)return 'first';                    // nothing to beat yet - set the baseline
   var s=setScore(exId,set),bs=setScore(exId,b);
-  if(s>bs+0.0001&&holdsWeight(exId,set,b))return 'pr';   // an all-time record, and rare by definition
+  // An all-time record, and rare by definition. It has to beat what this lift already did in the
+  // workout under way too (v5.463): the logs only hold finished workouts, so the second set at the
+  // same numbers was a record again and the watch said New best for both. It still reads gold.
+  if(s>bs+0.0001&&holdsWeight(exId,set,b)){
+    var d=top===undefined?recToday(exId,set):top;
+    return d&&!(s>setScore(exId,d)+0.0001&&holdsWeight(exId,set,d))?'up':'pr';
+  }
   // Beating your OWN LAST TIME is the thing training is actually made of, and it was going
   // unmarked - gold only ever fired on a lifetime best, so a year of steady progress could
   // pass without the app ever saying well done. 'up' reads gold too, but it is NOT recorded
@@ -9856,6 +9862,31 @@ function setGrade(exId,set){
   if(lb&&s>lb.score+0.0001&&holdsWeight(exId,set,lb.set))return 'up';
   if(Math.abs(s-bs)<=0.0001)return 'match';
   return 'under';                          // stored, never shown - see gradeClass
+}
+// The set of this lift that holds the record in the workout under way, the one being graded left out.
+function recToday(exId,not){
+  var A=CUR&&DB.active[CUR],b=null,bs=-1;
+  if(A)for(var k in A.entries||{})if(exOfKey(A,k)===exId)(A.entries[k]||[]).forEach(function(x){
+    if(!x||x===not||!x.pr)return;
+    var sc=setScore(exId,x);
+    if(!b||sc>bs){bs=sc;b=x;}
+  });
+  return b;
+}
+// The whole lift again, in its order, after one of its sets was corrected, taken back or swapped, so
+// the record sits on the set that holds it now.
+function gradeAgain(exId){
+  var A=CUR&&DB.active[CUR],top=null,all=DB.logs,me;if(!A)return;
+  // Finished and opened again today: it is a copy, and must not lose to its own finished entry.
+  me=A.re&&!A.re.late?reLog(A,CUR):null;
+  if(me)DB.logs=all.filter(function(x){return x!==me;});
+  try{
+    for(var k in A.entries||{})if(exOfKey(A,k)===exId)(A.entries[k]||[]).forEach(function(x){
+      if(!x||x._b)return;                    // _b: saved on an earlier day, its grade stays
+      var g=setGrade(exId,x,top);
+      x.g=g;if(g==='pr'){x.pr=1;top=x;}else delete x.pr;
+    });
+  }finally{DB.logs=all;}
 }
 // A first-ever set is the best you have ever done it, so it reads like one: gold, and the record
 // cue. It used to land grey, which is a grade, and there is nothing to grade it against yet.
@@ -14572,7 +14603,14 @@ function rowFor(swaps,row,wk){
   if(sw){
     // an override is filed against the slot, not the lift standing in it, or swapping
     // out and back would quietly drop the change
-    var d=R(sw,null);swLast(sw,d);
+    var d=R(sw,null),pl=R(row,wk),A=wk&&DB.active&&DB.active[wk],le=((A&&A.entries)||{})[slot]||[];swLast(sw,d);
+    // It does as many sets as were planned here (v5.463). It used to bring the library's number, while
+    // the count at the top and the end of the workout went by the plan: three planned, two brought, and
+    // the last set of the day started a rest because one still seemed to be left.
+    d.sets=setsFit(d.sets,Math.max(String(pl.sets||'').split('\n').length,le.length));
+    // And some lifts carry no rest, because they were written as the first half of a pair. Standing in
+    // for another one they took its rest away with it.
+    if(!parseRest(d.rest))d.rest=pl.rest;
     if(wk){var s=edGet(wk,base,'sets');if(s)d.sets=s;var r=edGet(wk,base,'rest');if(r!=null)d.rest=r;
       var cn=splitN(wk,slot);if(cn)d.sets=setsFit(d.sets,cn);}
     return {id:slot,baseId:base,exId:sw,swapId:sw,data:d};
@@ -14879,12 +14917,20 @@ function renderSession(){
       html+='<div class="sect-t">'+(sec.ss?CHAIN:'')+t+'</div>';lastT=t;
     }
     if(sec.ss)html+='<div class="ssgrp">';
+    var ssR=sec.ss?ssRounds(sec,wk):null;
     sec.rows.forEach(function(row,ri){
       var rf=rowFor(A.swaps,row,wk),r=rf.data,id=rf.id;
       // The builder promises a superset runs back to back on ONE shared rest, and until now
       // the timer disagreed: every member fired its own full rest. Inside a group only the
       // LAST exercise starts the clock; the ones before it hand straight to the next lift.
-      var ssMid=!!(sec.ss&&ri<sec.rows.length-1);
+      var ssMid=!!(ssR&&ri<sec.rows.length-1);
+      // Sets added to this lift and not to the ones after it are done alone at the end, so they
+      // rest like any other set (v5.463). Its own rest is usually zero: then it is the group's.
+      function restSet(i){
+        var own=restAt(r.rest,i);
+        if(ssMid)own=ssAfter(ssR,ri,i).length?'':parseRest(own)?own:restAt(ssR[ssR.length-1].rest,i);
+        return own.replace(/'/g,'');
+      }
       var tg=rf.swapId?r.sets.split('\n').map(parseTarget):targetsOf(row,wk);
       var ent=A.entries[id]||[];
       var allDone=tg.length>0&&tg.every(function(_,i){return ent[i];});
@@ -14978,9 +15024,9 @@ function renderSession(){
         }else{
           html+='<input class="inp wide'+(typedR?'':' ghost')+'" id="r-'+id+'-'+i+'" readonly value="'+(typedR?vr:'')+'" placeholder="'+vr+'" data-tgt="'+vr+'" onclick="openEdit(\''+id+'\','+i+',\'r\')">'+
                 '<span class="unit">'+(t.unit||(r.bw?'reps':''))+'</span><input type="hidden" id="w-'+id+'-'+i+'" value="0">';
-          if(t.unit==='sec')html+='<button class="hold" id="hb-'+id+'-'+i+'" title="Time this hold" data-ic onclick="toggleHold(\''+id+'\','+i+','+(t.r||0)+',\''+(ssMid?'':restAt(r.rest,i).replace(/'/g,''))+'\')"><svg viewBox="0 0 20 20"><path d="M6 3.5l10 6.5-10 6.5z"/></svg></button>';
+          if(t.unit==='sec')html+='<button class="hold" id="hb-'+id+'-'+i+'" title="Time this hold" data-ic onclick="toggleHold(\''+id+'\','+i+','+(t.r||0)+',\''+restSet(i)+'\')"><svg viewBox="0 0 20 20"><path d="M6 3.5l10 6.5-10 6.5z"/></svg></button>';
         }
-        html+='<button class="chk" aria-label="Log this set" onclick="toggleSet(\''+id+'\','+i+',\''+(ssMid?'':restAt(r.rest,i).replace(/'/g,''))+'\',\''+(t.unit||'')+'\')">'+chkSvg()+'</button></div>';
+        html+='<button class="chk" aria-label="Log this set" onclick="toggleSet(\''+id+'\','+i+',\''+restSet(i)+'\',\''+(t.unit||'')+'\')">'+chkSvg()+'</button></div>';
       });
       html+='</div>';
       // Mid-group rows say where the rest went instead of printing one they will not take.
@@ -15148,8 +15194,7 @@ function saveEdit(){
     try{
       var en=A.entries[edCtx.id][edCtx.i];
       var gx=(A.swaps||{})[edCtx.id]||(A.swaps||{})[slotBase(edCtx.id)]||slotBase(edCtx.id);
-      var gr=setGrade(gx,en);
-      en.g=gr;if(gr==='pr')en.pr=1;else delete en.pr;
+      gradeAgain(gx);var gr=en.g;
       var srow=document.getElementById('sr-'+edCtx.id+'-'+edCtx.i);
       if(srow){srow.classList.remove('ispr');srow.classList.remove('ismatch');
         if(gr&&gr!=='under')srow.classList.add(isTop(gr)?'ispr':'ismatch');}
@@ -15446,6 +15491,8 @@ function toggleSet(id,i,rest,unit){
   var row=document.getElementById('sr-'+key);
   if(A.entries[id][i]){
     A.entries[id][i]=null;
+    try{gradeAgain(exId);}catch(err){}
+    if(WEARJUST&&WEARJUST.id===id&&WEARJUST.i===i)WEARJUST=null;   // the watch is not told a set is in that is not
     // Back to the plan, unless something was typed here before it was logged.
     var dr0=draftOf(A,id,i),wU=document.getElementById('w-'+key),rU=document.getElementById('r-'+key);
     if(dr0&&dr0.w!=null&&wU){wU.dataset.lb=dr0.w;inpOwn(wU,fmtW(dr0.w));}else if(wU&&wU.type!=='hidden'){inpGhost(wU);}
@@ -15493,6 +15540,9 @@ function toggleSet(id,i,rest,unit){
     // of whoever built the workout: every day earns it, generated or hand-made.
     var dayDone=loggedCount(CUR)>=totalSets(CUR);
     if(secs>0&&!dayDone&&!A.old)startTimer(secs,(EX[exId]||{}).name);
+    // The next round of a superset began before the rest was over (v5.463): that rest is done. It used
+    // to count on and ring in the middle of the second lift, and hold the watch on the countdown.
+    else if(timerInt&&!A.old&&ssOpen(id,i))stopTimer();
     // The rest still counting from the set before is over too: no next set is left to be ready.
     if(dayDone&&timerInt&&!A.old)stopTimer();
     if(!A.old)try{idleArm();}catch(e){}                     // still there? five minutes after the rest
@@ -16231,10 +16281,7 @@ function doSwap(k){
   if(!k&&A.split&&A.split.n&&!splitSlot(swapTarget)&&!(A.split.rows||{})[swapTarget])delete A.split.n[swapTarget];
   // nothing is logged in this slot, so this only matters for a set unticked and left behind
   if(prev!==next&&A.entries[swapTarget]){
-    A.entries[swapTarget].forEach(function(e){
-      if(!e)return;
-      var g=setGrade(next,e);e.g=g;if(g==='pr')e.pr=1;else delete e.pr;
-    });
+    gradeAgain(next);
   }
   saveDB();closeOvl('swapOvl');renderSession();
 }
@@ -22073,7 +22120,8 @@ function histLatestMon(){
   if(!last)return {y:new Date().getFullYear(),m:new Date().getMonth()};
   var p=logParts(last);return {y:p.y,m:p.m};
 }
-function histSetsOf(L){var n=0,pr=0;for(var k in L.entries)L.entries[k].forEach(function(s){n++;if(s.pr)pr++;});return {n:n,pr:pr};}
+// A record is one per lift here too, the same count the finish screen gives (v5.414, v5.463).
+function histSetsOf(L){var n=0,by={},k;for(k in L.entries)L.entries[k].forEach(function(s){n++;if(s.pr)by[exOfKey(L,k)]=1;});return {n:n,pr:Object.keys(by).length};}
 function renderHist(){
   var seg=document.getElementById('histSeg'),body=document.getElementById('histBody'),ttl=document.getElementById('histTitle');
   if(!body)return;
@@ -24238,7 +24286,7 @@ var WEARSWAP=null;
 // works only while the next set belongs to the same lift - so the gold buzz was missing on the
 // LAST set of every lift, on both halves of every superset, and on the last set of the whole
 // session, which is exactly where a best usually happens.
-// Same shape as WEARSWAP above: set at the moment it is true, spent by the next push.
+// Set at the moment it is true, and carried by every push of the next few seconds (v5.463).
 var WEARJUST=null;
 function wearSwapList(rowId){
   if(!CUR||!DB.active[CUR]||SANDBOX)return;
@@ -24611,7 +24659,17 @@ document.addEventListener('visibilitychange',function(){
   widgetPush();widgetTapCheck();
 });
 window.addEventListener('load',function(){setTimeout(function(){widgetPush();widgetTapCheck();},2500);});
+// One press, one message (v5.463). Logging a set ends the old rest, starts a new one and says what was
+// logged, and each of those told the watch by itself, so for a blink it showed the next set with no
+// rest on it. They all happen in one go, so the message goes when that is over. A promise and never a
+// timer: a page in a pocket has its timers held back.
+var WEARDUE=null;
 function wearPush(detailId){
+  if(WEARDUE){if(detailId)WEARDUE.d=detailId;return;}
+  var D=WEARDUE={d:detailId||''};
+  Promise.resolve().then(function(){WEARDUE=null;try{wearTell(D.d);}catch(e){}});
+}
+function wearTell(detailId){
   try{widgetPush();}catch(e){}
   var keep=CUR,run=null;
   try{run=wearRun();}catch(e){}
@@ -24664,10 +24722,17 @@ function wearPushNow(detailId){
     }catch(e){}
     try{var lt=wearLast(nx.exId,t);if(lt)st.lt=lt;}catch(e){}
     try{var th=wearThen(nx,st.grp);if(th)st.then=th;}catch(e){}
-    if(detailId){var d2=wearDetail(detailId);if(d2)st.detail=d2;}
+    // The running workout's own list goes with every message (v5.463): a watch standing on it kept
+    // the sets it was sent when it asked, while the phone went on logging.
+    var d2=wearDetail(detailId||CUR);if(d2)st.detail=d2;
   }
   if(WEARSWAP){st.swap=WEARSWAP;WEARSWAP=null;}
-  if(WEARJUST){st.just=WEARJUST;WEARJUST=null;}   // v5.284: rides exactly one push, like the swap
+  // v5.284, and for a few seconds since v5.463: a message sent right behind it takes its place before
+  // the watch has read it, and the grade went with it. The watch answers to it once.
+  if(WEARJUST){
+    if(!WEARJUST.at)WEARJUST.at=Date.now();
+    if(Date.now()-WEARJUST.at<6000)st.just=WEARJUST;else WEARJUST=null;
+  }
   // The Data Layer drops an item identical to the one already standing - so a re-request
   // whose answer happened to match byte-for-byte was silently swallowed, and the watch sat
   // on Loading forever. A timestamp makes every deliberate push distinct.
@@ -24863,7 +24928,7 @@ function wearDoLog(id,i,w,r){
       if(typeof w==='number'&&isFinite(w)&&w>=0)E.w=Math.round(inW(w)*100)/100;
       if(typeof r==='number'&&isFinite(r)&&r>0)E.r=r;
       // Re-grade the corrected set, as the phone's own edit pad does (v5.104).
-      try{var g=setGrade(nx.exId,E);E.g=g;if(g==='pr')E.pr=1;else delete E.pr;WEARJUST={id:nx.id,i:nx.i,g:g,t:wearSetText(E)};}catch(e){}
+      try{gradeAgain(nx.exId);WEARJUST={id:nx.id,i:nx.i,g:E.g,t:wearSetText(E)};}catch(e){}
       saveDB();
       try{renderSession();}catch(e){}
     }
@@ -25399,6 +25464,30 @@ var timerInt=null;
 // One rest per set when the row carries a list, otherwise the single value for all of them.
 // Everything downstream - the pill, the notification, the tour - already takes a rest string, so
 // this is the only place that has to know a row can now hold several.
+// A superset's rounds (v5.463). Each of its lifts: the slot, its sets, its rest and the round its first
+// set falls in (a lift swapped in halfway starts later). ssAfter names the lifts still to come in the
+// round of one set, as [slot, set].
+function ssRounds(b,wk){
+  var A=DB.active[wk]||{};
+  return b.rows.map(function(row){
+    var rf=rowFor(A.swaps,row,wk);
+    return {id:rf.id,n:String(rf.data.sets||'').split('\n').length,off:splitOff(wk,rf.id),rest:rf.data.rest||''};
+  });
+}
+function ssAfter(R,ri,i){
+  var s=i+R[ri].off;
+  return R.slice(ri+1).filter(function(o){return s>=o.off&&s<o.off+o.n;}).map(function(o){return [o.id,s-o.off];});
+}
+// In the middle of a round: a lift after this one still has its set to do.
+function ssOpen(id,i){
+  var A=DB.active[CUR],on=false;
+  edBlocks(CUR).forEach(function(b){
+    if(!b.ss||on)return;
+    var R=ssRounds(b,CUR);
+    R.forEach(function(o,j){if(o.id===id)on=ssAfter(R,j,i).some(function(q){return !(A.entries[q[0]]||[])[q[1]];});});
+  });
+  return on;
+}
 function restAt(rest,i){
   var p=String(rest||'').split('\n');
   return p.length>1?(p[i]!==undefined?p[i]:p[p.length-1]):(p[0]||'');
