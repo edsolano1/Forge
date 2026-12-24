@@ -9273,7 +9273,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.451';
+var APPV='v5.452';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -22496,11 +22496,14 @@ function lvPref(on){
 // first workout. It takes its turn like any other notice (autoRun), never over a workout, a sheet,
 // a hint or another screen. Settings has the switch from then on.
 var LVF=0;
-function lvFirstDue(){
-  if(lvAsked())return null;
-  var d0='',hit=null;
+function lvFirstAge(){   // days since the first workout, -1 with none
+  var d0='';
   (DB.logs||[]).forEach(function(L){if(L&&L.date&&(!d0||L.date<d0))d0=L.date;});
-  if(!d0||Date.now()-new Date(d0+'T00:00:00').getTime()<7*864e5)return null;
+  return d0?(Date.now()-new Date(d0+'T00:00:00').getTime())/864e5:-1;
+}
+function lvFirstDue(){
+  if(lvAsked()||lvFirstAge()<7)return null;
+  var hit=null;
   planIds().concat(extraIds()).some(function(id){hit=wkVar(id)?null:levelPlan(id,false,null,true)[0];return !!hit;});
   return hit||null;
 }
@@ -22511,7 +22514,7 @@ function lvFirstSoon(){
 function lvFirst(){
   if(CAL.on||PW.off||twoOff()||HINTNOW||document.body.classList.contains('wcon')||onScr('make')||onScr('ez')||onScr('hoist'))return;
   var p=lvFirstDue(),b=document.getElementById('lvfBody');if(!p||!b)return;
-  b.innerHTML=pyroRow('Your first week is done! '+p.name+' is ready to go heavier.')+
+  b.innerHTML=pyroRow((lvFirstAge()<14?'Your first week is done! ':'')+p.name+' is ready to go heavier.')+
     '<h3>Should Forge tell you when a lift is ready?</h3>'+
     '<button class="ez-card" style="--i:0" onclick="lvFirstPick(1)"><span class="ez-art">'+BICEP+'</span><span><b>Yes, show me level ups</b><small>You pick the weight</small></span></button>'+
     '<button class="ez-card" style="--i:1" onclick="lvFirstPick(0)"><span class="ez-art">'+PLATEI+'</span><span><b>No thanks</b><small>I pick my own weights</small></span></button>'+

@@ -19,6 +19,7 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 - The calendar stays on the main screen, with the matching Week and Month switch.
 - 1 lb plates: almost no gym has them, people buy them and bring them. The barrel still stops on every pound, his pick.
 - Fixed while testing: with animation off, the level up button had a stray outline round it. The weight barrels ran past the edge on a very narrow phone. Three plate colors were too light for their numbers.
+- v5.452, same night: the question only says your first week is done in the second week. After that it just names the lift.
 - Asked next on four slides (round 16). Then part 2 of the final check: building workouts.
 - Web only. No phone or watch build.
 
