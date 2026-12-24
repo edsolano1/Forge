@@ -239,7 +239,7 @@ How to get there: Welcome start question, every wizard question, hint bar and fl
 How to get there: Appear over the screen.
 - Undo toast: a small bar with a message and an Undo button that lasts about five seconds with a shrinking line. Used after calendar changes, letting go a last week workout and similar. A new one replaces the old one. Tapping Undo reverts.
 - Sandbox banner: when the sandbox is open a bar at the top says "SANDBOX · nothing here is saved" with a Leave button. Leave throws away the sandbox and restores the real week and library, and closes any open welcome or wizard.
-- Most notes ("That day is full", "Your Workout Vault is full at N", "This workout has a session open with sets in it. Finish it first.") use a small popup with an OK button (overlay, covered by others).
+- Notices ("That day is full", "Your Workout Vault is full", "This workout is still open") use a small popup headed by the first sentence, with an OK button. Copied, moved to the Vault, put back and brought in are a note at the edge of the screen.
 - No in app "update available" prompt was found in the page code. The Health Connect note in Settings says the Health Connect app needs an update. Updates come from the install source.
 
 ## Phone back button, overall
@@ -499,7 +499,7 @@ How to get there: the plus in Workout Vault; the plus on an empty or non full da
 - Heading is "Add a workout" with "Where does it come from?" (from the Vault) or the weekday name with "What goes on it?" (from a day), plus a close X.
 - Card "I'll build it" opens the new workout builder (to the Vault, or onto that day).
 - Card "Forge me a week" (Vault version only) closes this and opens the week forge wizard.
-- Card "Forge me a workout" (Vault version only) asks "Which day?" with seven day buttons.
+- Card "Forge me a workout" (Vault version only) asks "Which day?" on seven tiles that say Free, 1 on it, Rest or Full.
 - In the day picker, full days show "full" and are greyed and dead; a free day closes the shelf and goes to the forge steps.
 - Card "Bring one in" (Vault version only) opens Bring a workout in.
 - Day version has two cards: "I'll build it" and "Forge it for me".
@@ -517,7 +517,7 @@ How to get there: the "Scrap heap (n)" button inside Workout Vault (only visible
 - Heading "Scrap heap" with a close X and the hint "Workouts you deleted. Put one back and it lands in Workout Vault." (hold)
 - Empty state: "Nothing in it. A workout you delete waits here."
 - Each entry shows the workout name, "Deleted today / yesterday / n days ago / date", and how many exercises it had.
-- "Put it back" returns the workout to Workout Vault (never straight onto a day), closes the heap and shows "[name] is back in Workout Vault. Hold the lines on it, then drag it to a day."
+- "Put it back" returns the workout to Workout Vault (never straight onto a day), closes the heap and leaves a short note "[name] is back in your Vault."
 - "Put it back" when the Vault is full shows "No room for it" and changes nothing.
 - A restored workout should keep its exercises and not clash with an existing one.
 - "Delete for good" asks "Gone for good", then removes it and offers a 5 second UNDO bar that puts it back in the same spot.
@@ -554,7 +554,7 @@ How to get there: "I'll build it" from a chooser or an empty day, the plus in Wo
 - Weekday tiles show "Free", "n on it" or "Full"; a full day says "That day is full. Move something off it first." and cannot be selected.
 - Tapping weekday tiles toggles several days; tapping SAVED clears them all.
 - On an existing workout, tapping a day tile places it right away (refused if a session is open on it), and tapping SAVED takes it off its days at once.
-- "Create this workout" with no name shows "Name the workout first. It goes on the card."
+- "Create this workout" with no name lights the name field and puts the cursor in it. No box.
 - After Create the screen moves to the work list and the workout is already saved.
 - Back arrow before creating, with a typed name, asks "Leave without creating?"; after creating it just leaves, since changes save as you go.
 - Back arrow from Workout settings returns to the work list.
@@ -593,7 +593,7 @@ How to get there: "Add an exercise" in the builder, in a session's edit mode, or
 - Lifts you have not done show "starts [first set]"; lifts already in the workout show "Already in this workout".
 - Tapping a lift ticks it; tapping again unticks; several can be ticked at once. In the builder, lifts already in the workout can still be ticked again; in other modes they are locked.
 - Custom exercises show a pencil that opens them for editing, without ticking the row (builder only).
-- Bottom bar reads "Tap lifts to add" (greyed) until something is ticked, then "Add N".
+- Bottom bar reads "Pick a muscle" on the first page and "Tap lifts to add" in a list (greyed) until something is ticked, then "Add N". Nothing found: no bar.
 - Adding in the builder appends each lift with its usual targets (your last weight if known) and scrolls to the new one.
 - Adding to a live session day asks "Add it permanently?" with "Add permanently", "Just today" and Cancel; adding to a session in edit mode adds directly.
 - Newly added exercises in a session flash briefly.
@@ -611,7 +611,7 @@ How to get there: "New exercise of your own" in the picker; also the pencil besi
 - Explanatory text: "It joins the library and can be used on any day. Progress and personal bests track it like any other exercise."
 - Fields: "Exercise name", "Setup note (optional)", "Link to a demo (optional)" (a web address; "https://" is added if missing).
 - Toggle "Assisted machine" with an "Info" button that explains that a lower number means less help and grading runs backwards.
-- A folded "ADVANCED muscle and equipment, both optional" row with a caret; opening shows a Muscle row of chips (pick one, tap again to clear) and a "What it needs" row of equipment chips (pick several), plus a footnote about tagging.
+- A folded "Muscle and equipment, Optional" row with a caret; opening shows a Muscle row of chips (pick one, tap again to clear) and a "What it needs" row of equipment chips (pick several), plus one short line.
 - In edit mode the Advanced fold opens by itself if tags are set.
 - "Add" with an empty name shows "Give it a name first."
 - A saved lifting exercise starts as 3 sets of 10 with 60 sec rest; cardio starts as 20 min.
@@ -623,7 +623,7 @@ How to get there: "New exercise of your own" in the picker; also the pencil besi
 
 ## Superset picker (mkSSOvl)
 How to get there: the "Superset" button on an exercise in the builder.
-- Title "Run [exercise] with", plus the line "They run back to back, sharing one rest at the end. Pick as many as go round before you are back at the start."
+- Title is the exercise, with "Superset it with" under it.
 - Lists every other exercise in the workout with its first set line; ones already in another group are greyed with "Already running with another".
 - Tapping a row ticks it with a check mark; tapping again unticks.
 - Empty state: "Add another exercise first. There is nothing to run this with yet."
@@ -891,7 +891,7 @@ Workouts, plan and builder
 - "Delete Pump Day?": Delete / Cancel (Settings can put it back).
 - "You earned a Pump Day": banner "Unlocked". Show me / Later; the three Pump kinds melt under it.
 - "Your week is forged": after the first run builder. Show me the week only.
-- "Hold on" notes (generic, OK only) for things like Workout Vault full, a day full, Hints back, Targets rounded, Copied, Saved, Backup on, Backup not saved, Not disconnected.
+- Notices (OK only, headed by their first sentence) for things like Workout Vault full, a day full, Hints back, Targets rounded, Saved, Backup on, Backup not saved, Not disconnected.
 History and walks
 - "No history yet": "Finish a session and it will show up here." OK.
 - "Delete [workout]?" in history detail: erases N sets from [date], 5 seconds to undo. Delete (red) / Cancel.
@@ -954,6 +954,15 @@ Walks and workouts share one card (v5.447)
 - Tap a day with only a walk: only that walk stays. Whole week brings the rest back.
 - Open a walk, go back with the arrow and with the phone's back button: same spot in the list.
 - Settings, Your data, Rewind to a day: the question names how many workouts and walks come off.
+
+Building a workout, tidied (v5.453)
+- Plus on an empty day, I'll build it: the cursor is in the name. Create with no name: the field lights up. Type a name, press Enter: it opens with Add an exercise in orange.
+- Add an exercise, search for something that is not there: New exercise carries your words into the name.
+- Superset two lifts: the sheet is headed by the lift. The purple label sits right beside the lines.
+- Duplicate, then Undo: the copy is gone. Move to Workout Vault, then Undo: it is back on the same day and place.
+- Fill the Vault to 10 and move one more off the week: it says the Vault is full and the workout stays where it was.
+- Vault, plus: Forge me a week and Forge me a workout have different pictures. Forge me a workout asks the day on seven tiles.
+- Vault, Forge me a week, finish: it says how many workouts and Open the Vault opens it.
 
 Plates on the lift, a button that empties, one question (v5.451)
 - Open a barbell or plate machine lift: the bar sits over the sets. Log a set at another weight: the plates change. Tap the bar: that set's weight opens.

@@ -283,7 +283,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
   min-width:62px;min-height:58px;padding:8px 6px;border:1px solid #3a2214;border-radius:12px;
   background:#130c09;color:var(--txt2);cursor:pointer;}
 .dsb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
-.dsb b{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;font-weight:500;}
+.dsb b{font-family:var(--sans);font-size:13px;letter-spacing:0;font-weight:500;}   /* plain words (v5.453) */
 @media (hover:hover){.dsb:hover{color:var(--gold);border-color:#6a3f26;}}
 .dsb:active{transform:scale(.97);}
 /* .dsb.bad wore red until v5.316. The bin is calm everywhere now: deleting is recoverable (the
@@ -291,7 +291,6 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
    that asks if you are sure. */
 .dsx{min-width:38px;min-height:38px;border:0;background:transparent;padding:0;}
 .dswide{width:100%;flex-direction:row;gap:9px;min-height:44px;}
-.dswide b{font-size:10px;}
 .dsnone{color:var(--txt3);font-size:13px;text-align:center;padding:12px 0 2px;}
 /* A finished bonus: the same card, stepped back, wearing the violet of a matched set rather than
    the gold of the plan. The gap holds the grip's place so BONUS sits under DONE (v5.222). */
@@ -1070,7 +1069,7 @@ body.light .dayact.del{--bad:#b1332c;}
 .mk-grp{border:1px solid color-mix(in srgb,var(--go) 34%,var(--line));border-radius:12px;
   background:color-mix(in srgb,var(--go) 5%,transparent);padding:9px 9px 1px;margin-bottom:11px;}
 .mk-grp-h{display:flex;align-items:center;gap:8px;padding:0 3px 8px;}
-.mk-grp-h span:first-child{flex:1;font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+.mk-grp-h .mk-grip+span{flex:1;font-family:var(--mono);font-size:10px;letter-spacing:.12em;
   text-transform:uppercase;color:var(--go);}
 .mk-unlink{font-family:var(--mono);font-size:13px;letter-spacing:.1em;color:var(--txt3);
   cursor:pointer;padding:3px 7px;border-radius:6px;border:1px solid var(--line);}
@@ -2412,7 +2411,7 @@ body.forge .mk-foot .mk-link{padding:0 12px;border-radius:999px;border:1px solid
 body.forge #exEditOvl .mk-link{padding:0 14px;border-radius:999px;border:1px solid #4a3a6a;color:var(--match);background:rgba(143,111,190,.06);font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;height:44px;}   /* v5.414: was a 23px white pill */
 body.forge #exEditOvl .mk-link svg{width:16px;height:16px;}
 body.forge .mk-grp{border:0;border-left:3px solid var(--match);border-radius:0;background:transparent;padding:0 0 0 8px;}
-body.forge .mk-grp-h span:first-child{color:var(--match);}
+body.forge .mk-grp-h .mk-grip+span{color:var(--match);}
 body.forge .mk-unlink{border-radius:999px;border-color:#4a3a6a;color:var(--match);font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:13px;min-height:40px;display:inline-flex;align-items:center;}
 
 /* ---- Every other sheet, v5.170: the seal, carried through. ----
@@ -2465,7 +2464,26 @@ body.forge .mk-head-b{border-radius:999px;border:1px solid #4a2c1c;background:#1
 body.forge .mk-lbl{font-family:var(--mono);font-weight:600;letter-spacing:.16em;color:var(--txt3);}
 body.forge .finishbtn{background:linear-gradient(180deg,#ffb35c,#ff7a1a 62%,#c85a14);color:#1b0f06;border-radius:14px;font-family:var(--sans);font-weight:600;font-size:16px;letter-spacing:0;text-transform:none;
   box-shadow:inset 0 1px 0 rgba(255,240,210,.5),0 0 28px -10px rgba(255,122,26,.8);}
-body.forge .mk-adv{color:var(--txt2);}
+body.forge .mk-adv{display:flex;align-items:center;gap:8px;min-height:46px;box-sizing:border-box;padding:0 14px;border-color:#4a2c1c;border-radius:14px;background:#130c09;color:var(--txt);font-family:var(--sans);font-size:15px;letter-spacing:0;text-transform:none;}
+body.forge .mk-adv small{margin:0 0 0 auto;}
+/* ---- building a workout, tidied (v5.453) ---- */
+body.forge .mk-meas{margin:0;}
+body.forge .mk-meas .mk-sel.auto{flex:0 0 auto;}
+body.forge .mk-meas .mk-inv{flex:1;min-width:0;font:500 13px/1.25 var(--sans);letter-spacing:0;text-transform:none;opacity:1;}
+body.forge .mk-perset,body.forge .mk-ps-list{margin-top:0;}
+body.forge .mk-foot .mk-link svg{width:16px;height:16px;stroke-width:1.9;}
+.mk-goes{margin:14px 2px 0;font-size:15px;color:var(--txt2);}.mk-goes b{font-weight:600;color:var(--txt);}
+button.mk-slot{appearance:none;font:inherit;color:inherit;min-width:0;min-height:52px;}
+#dfPicks .mk-slot{min-height:58px;}
+.mk-in.need{border-color:#ff8a1f!important;box-shadow:0 0 0 3px rgba(255,138,31,.28);animation:fldNeed .34s ease-out;}
+@keyframes fldNeed{0%,100%{transform:none;}22%{transform:translateX(-6px);}48%{transform:translateX(5px);}74%{transform:translateX(-3px);}}
+html.mo-off .mk-in.need,html.mo-calm .mk-in.need{animation:none;}
+@media (prefers-reduced-motion:reduce){.mk-in.need{animation:none;}}
+/* with nothing in it yet, adding is the loud button and Done waits */
+body.forge .mk-add.go{min-height:56px;border-color:#ff7a1a;border-radius:999px;background:linear-gradient(180deg,#ffb35c,#ff7a1a 62%,#c85a14);color:#1b0f06;font-size:16px;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,240,210,.5),0 0 28px -10px rgba(255,122,26,.8);}
+body.forge .mk-add.go svg,body.forge .mk-add.go svg *{stroke:#1b0f06!important;}
+#scrapLine{margin-top:12px;}#scrapLine .sv-btn{height:44px;padding:0 14px;border-radius:999px;font-size:14px;}
+#undoNote.plain{padding-right:16px;min-height:52px;}#undoNote.plain button{display:none;}
 /* Settings: the sections as dark plates, the headings in the sheet's own voice */
 body.forge .set-card{background:#0e0806;border:1px solid #3a2214;border-radius:12px;}
 body.forge .set-sec{font-family:'Marcellus',serif;font-weight:400;font-size:16px;letter-spacing:.02em;color:#fff6e6;border-bottom-color:#2a1810;}
@@ -2523,9 +2541,10 @@ body.forge .srow .inp{border-radius:999px;border-color:#3a2214;}   /* D1 round: 
 body.forge .srow .hold,body.forge .srow .chk{border-radius:999px;}
 body.forge .timer-pill{border-radius:999px;}
 body.forge .finishbtn{border-radius:999px;}
+body.forge .finishbtn.quiet{background:#130c09;color:var(--txt2);border:1px solid #4a2c1c;box-shadow:none;}
 /* D5: the last two blurs. The plates are opaque; a smeared ground behind them is the old era. */
 body.forge .ovl{backdrop-filter:none;background:rgba(10,6,4,.86);}
-body.forge .s-head{backdrop-filter:none;background:rgba(12,7,5,.96);}
+body.forge .s-head{backdrop-filter:none;background:rgb(12,7,5);}
 
 /* X1 (v5.179, owner's pick): a fine grain on the sheets and the big plates. Static, one tiny SVG noise
    tile at low opacity, blended over the fill; small chips and cells stay smooth so numbers stay crisp. */
@@ -3178,6 +3197,7 @@ body.sbx #home{padding-top:calc(52px + env(safe-area-inset-top,0px));}
    straight over the top of it: in the sandbox the only way out of the builder was the phone's own
    back gesture. The banner is fixed over everything, so everything with a head has to duck. */
 body.sbx .s-head{padding-top:calc(52px + env(safe-area-inset-top,0px));}
+body.sbx #ez{padding-top:calc(58px + env(safe-area-inset-top,0px));}
 @media(prefers-reduced-motion:reduce){.sbx-dot{animation:none;opacity:.85;}}
 
 /* ---------- launch ---------- */
@@ -4434,8 +4454,8 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
      circuit is a list, not a pair, and asking twice for a triset is asking twice. -->
 <div class="ovl" id="mkSSOvl">
   <div class="sheet">
-    <h3 id="mkSSTtl">Run it with</h3>
-    <p>Pick one or more.</p>
+    <h3 id="mkSSTtl"></h3>
+    <p>Superset it with</p>
     <div class="swaplist" id="mkSSList" style="margin-top:12px"></div>
     <div class="sheet-btns">
       <div class="btn" onclick="closeOvl('mkSSOvl')">Cancel</div>
@@ -4446,8 +4466,8 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 
 <div class="ovl" id="exJoinOvl">
   <div class="sheet">
-    <div class="sheet-head"><h3>Superset it with</h3><button class="sheet-x" onclick="closeOvl('exJoinOvl')" aria-label="Close">&times;</button></div>
-    <p>The two run back to back, sharing one rest. It lands straight after the exercise you held.</p>
+    <div class="sheet-head"><h3 id="exJoinTtl"></h3><button class="sheet-x" onclick="closeOvl('exJoinOvl')" aria-label="Close">&times;</button></div>
+    <p>Superset it with</p>
     <div class="swaplist" id="exJoinList" style="margin-top:12px"></div>
   </div>
 </div>
@@ -4484,7 +4504,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
          it: edit, duplicate, send, delete. The gesture that really carries a workout to the
          board is a hold on the GRIP and then a drag, which is what the grip hint teaches, so
          the tip now says the same thing in the same words (v5.280). -->
-    <div class="sv-tip">Hold the lines on one, then drag it to a day.</div>
+    <div class="sv-tip" id="svTip">Hold the lines on one, then drag it to a day.</div>
   </div>
 </div>
 
@@ -4981,14 +5001,14 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
          never open. Untagged is a legitimate answer: the filter lets those through rather than
          hiding them. -->
     <div class="mk-adv" id="mkCexAdvRow" onclick="mkCexAdvToggle()">
-      <span id="mkCexAdvCaret">▸</span> ADVANCED <small>muscle and equipment, both optional</small>
+      <span id="mkCexAdvCaret">▸</span> Muscle and equipment <small>Optional</small>
     </div>
     <div id="mkCexAdv" style="display:none">
-      <div class="mk-lbl" style="margin-top:10px">Muscle</div>
+      <div class="mk-lbl" style="margin-top:16px">Muscle</div>
       <div class="mfilt" id="mkCexGrpRow"></div>
-      <div class="mk-lbl" style="margin-top:10px">What it needs</div>
+      <div class="mk-lbl" style="margin-top:16px">What it needs</div>
       <div class="mfilt" id="mkCexKitRow"></div>
-      <div class="footnote" style="margin:8px 2px 0">Tag it and it shows up under that muscle in the picker, and the app knows whether you can do it with what you own. Leave it blank and it simply shows everywhere.</div>
+      <div class="footnote" style="margin:8px 2px 0">It shows up under that muscle when you add an exercise.</div>
     </div>
     <div class="sheet-btns">
       <div class="btn" onclick="closeOvl('mkCexOvl')">Cancel</div>
@@ -9273,7 +9293,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.452';
+var APPV='v5.453';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -11325,6 +11345,7 @@ var DAYS=[
   {k:'sat',n:'Saturday',js:6}
 ];
 var DAY_MAX=3,BANK_MAX=10;
+var VAULT_FULL='Your Workout Vault is full. It holds '+BANK_MAX+', so delete one first.';
 function dayKeyOf(id){
   var m=DB.days||{},k;
   for(k in m)if((m[k]||[]).indexOf(id)>-1)return k;
@@ -11968,7 +11989,7 @@ function calOff(id,one){
   ask('',function(){calChange(nm+' taken off '+calWhen(ts)+'.',function(){calPut(iso,'off',id);});},
     'Take '+nm+' off '+calWhen(ts)+'?','Just this one',null,
     {label:'Every '+DAYS[new Date(ts).getDay()].n,fn:function(){
-      if((DB.extra||[]).length>=BANK_MAX&&calSpots(id)===calSpots(id,dk)){mkNote('Your Workout Vault is full at '+BANK_MAX+'. Delete one first.');return;}
+      if((DB.extra||[]).length>=BANK_MAX&&calSpots(id)===calSpots(id,dk)){mkNote(VAULT_FULL);return;}
       calChange(nm+' taken off every '+DAYS[new Date(ts).getDay()].n+'.',function(){
         calBoards().forEach(function(b){b[dk]=(b[dk]||[]).filter(function(x){return x!==id;});});
         calForget(id);
@@ -11990,13 +12011,13 @@ function calMoveTo(iso){
   var v=CAL.mv,id=v.id,from=v.from,ts=calTs(iso),f=calTs(from),nm=calNm(id);
   if(iso===from){CAL.mv=null;calDraw();return;}
   var there=calPlan(ts);
-  if(there.some(function(x){return x.id===id;})){mkNote(nm+' is already on that day.');return;}
+  if(there.some(function(x){return x.id===id;})){mkNote('',nm+' is already on that day');return;}
   if(there.length>=DAY_MAX){mkNote('That day already has '+DAY_MAX+' workouts. Move one off first.');return;}
   var one=function(){
     // its own day again: the change is simply undone
     var home=(calBoard(calWs(ts))[calKey(ts)]||[]).indexOf(id)>=0;
     var same=v.one&&calWs(ts)===calWs(f);
-    if(!home&&!same&&calWeekHas(id,calWs(ts))){mkNote(nm+' was already moved into that week once.');return;}
+    if(!home&&!same&&calWeekHas(id,calWs(ts))){mkNote('',nm+' was already moved into that week once');return;}
     CAL.mv=null;CAL.sel=iso;
     calChange(nm+' moved to '+calWhen(ts)+'.',function(){
       if(v.one)calPull(from,'add',id);else calPut(from,'off',id);
@@ -12772,10 +12793,11 @@ function carryLetGo(id){
   });
 }
 // One note at a time: a new one replaces the last, and its UNDO goes with it.
+// With nothing to take back it is just the note (v5.453).
 var UNDO={t:0,fn:null};
 function undoOffer(msg,fn){
   var n=document.getElementById('undoNote');if(!n)return;
-  clearTimeout(UNDO.t);UNDO.fn=fn;
+  clearTimeout(UNDO.t);UNDO.fn=fn||null;n.classList.toggle('plain',!fn);
   document.getElementById('undoMsg').textContent=msg;
   n.classList.remove('on');void n.offsetWidth;n.classList.add('on');   // restart the line
   UNDO.t=setTimeout(undoHide,5000);
@@ -12955,7 +12977,7 @@ function markDayDone(id){
   if(!id||!W[id])return;
   if(loggedThisWeek()[id])return;              // already done this week, nothing to do
   // A session with sets in it is not "done", it is in progress. Marking over it deleted them.
-  if(openHere(id)){mkNote('This workout has a session open with sets in it. Finish it first.');return;}
+  if(openHere(id)){mkNote('This workout is still open. Finish it first.');return;}
   // No confirm. It is a tick you can press again, and asking first put a dialog in front of a
   // decision that undoes itself.
   DB.logs.push({day:id,name:(W[id]||{}).name||'',date:today(),entries:{},note:'',swaps:{},sealed:1,marked:1});
@@ -14226,10 +14248,11 @@ function renderHome(){
     '<div class="card-meta">'+(po?'Still open. Pick up where you left off':'Bonus, 35 to 45 minutes. Any day')+'</div></div>';
   document.getElementById('extraCards').innerHTML=pumpCard+(xs.length?xs.map(xcard).join('')
     :'<button class="ez-card" style="--i:0;width:100%;margin-bottom:6px" onclick="closeOvl(\'savedOvl\');ezOpen(\'saved\')">'+
-       '<span class="ez-art">'+WZ.xp1[2]+'</span><span><b>Forge me a week</b>'+
+       '<span class="ez-art">'+WZ.week+'</span><span><b>Forge me a week</b>'+
        '<small>A balanced week, built for you</small></span></button>'+
-     '<div class="bank-empty">'+(pumpGone?'Your own workouts sit here once you build one.':'Your own workouts sit here too, once you build one.')+'</div>');
+     '<div class="bank-empty">'+(pumpGone?'Workouts you build show up here.':'Workouts you build show up here too.')+'</div>');
   document.getElementById('extraLabelTxt').textContent=MKTXT().xl;
+  document.getElementById('svTip').hidden=!xs.length;
   savedApply();
   mkBindCards();
   cardBind();
@@ -15850,7 +15873,7 @@ function openExMore(id){
     hist:'<svg viewBox="0 0 20 20"><path d="M3 15V9M7.3 15V5M11.6 15v-4M16 15V7"/></svg>',
     note:'<svg viewBox="0 0 20 20"><path d="M4 3.5h9l3 3v10h-12z"/><path d="M7 8.5h6M7 12h4"/></svg>',
     swap:'<svg viewBox="0 0 20 20"><path d="M3 7h11l-2.6-2.6M17 13H6l2.6 2.6"/></svg>',
-    edit:'<svg viewBox="0 0 20 20"><path d="M4 6h12M4 10h12M4 14h12"/></svg>'};
+    edit:'<svg viewBox="0 0 20 20">'+DSI.edit+'</svg>'};   // the pencil; three lines mean drag (v5.453)
   function row(k,label,small){
     return '<button class="xm-row" onclick="exMoreGo(\''+k+'\')">'+I[k]+'<span>'+label+'</span>'+(small?'<small>'+small+'</small>':'')+'</button>';
   }
@@ -16411,7 +16434,11 @@ function mkParse(sets){
 // A note is a statement with one answer, so it never shows CANCEL beside OK (v5.316).
 // Both licenses ask for the credit to stay in the app, so it lives one tap away (v5.439).
 function creditsShow(){mkNote('Flexing arm icon adapted from Twemoji by Twitter, CC BY 4.0. Muscle pictures adapted from react-native-body-highlighter by Hicham Elabbassi, MIT.','Credits');}
-function mkNote(msg,title){ask(msg,function(){},title||'Hold on',"OK",false,null);}
+// With no title of its own, its first sentence is the headline (v5.453): "Hold on" said nothing.
+function mkNote(msg,title){
+  if(!title){var m=/^(.+?[.!?])\s+(\S.*)$/.exec(msg);title=(m?m[1]:msg).replace(/\.$/,'');msg=m?m[2]:'';}
+  ask(msg,function(){},title,"OK",false,null);
+}
 
 // ---------- open / close ----------
 // A workout already finished this week opens the page of what was done, in Workouts finished,
@@ -17073,7 +17100,7 @@ function openNewDayNow(k){
   openMake(null,null,false,k);
   // A day's own + fixes the destination; the wide bar passes no day and keeps the chooser.
   MK.fixDay=k||null;MK.fixBank=0;
-  MK.shellOpen=true;mkRender();
+  MK.shellOpen=true;mkRender();mkNameGo();
 }
 // The + inside Saved workouts: same minimal making screen, destination the bank.
 // Saved workouts is a SHEET (v5.260, owner picked A of three). The fold under the board had its
@@ -17100,11 +17127,11 @@ function dfSay(t){var e=document.getElementById('dfSub');if(e)e.textContent=t;}
 function svAdd(){
   DFDAY=null;
   document.getElementById('dfTtl').textContent='Add a workout';
-  dfSay('Where does it come from?');
+  dfSay('');
   document.getElementById('dfPicks').innerHTML=
     '<button class="ez-card" style="--i:0" onclick="closeOvl(\'dfOvl\');openNewSaved()"><span class="ez-art">'+WZ.fd[0]+'</span><span><b>I\'ll build it</b>'+
     '<small>Pick the exercises yourself</small></span></button>'+
-    '<button class="ez-card" style="--i:1" onclick="closeOvl(\'dfOvl\');ezOpen(\'saved\')"><span class="ez-art">'+WZ.xp1[2]+'</span><span><b>Forge me a week</b>'+
+    '<button class="ez-card" style="--i:1" onclick="closeOvl(\'dfOvl\');ezOpen(\'saved\')"><span class="ez-art">'+WZ.week+'</span><span><b>Forge me a week</b>'+
     '<small>A balanced week, built for you</small></span></button>'+
     // Forging one day lived only on each day's plus, so somebody looking here for it found a week
     // or nothing (v5.308, owner). Same forge, it just asks which day first.
@@ -17114,13 +17141,23 @@ function svAdd(){
     '<small>A file or a code somebody sent you</small></span></button>';
   document.getElementById('dfOvl').classList.add('on');
 }
+// What a day holds, in the word its tile wears.
+function daySay(k){
+  var n=((DB.days||{})[k]||[]).filter(function(x){return x!=='rest';}).length;
+  return dayFull(k)?'Full':n?n+' on it':((DB.days||{})[k]||[]).length?'Rest':'Free';
+}
+// Seven days to tap, the same tiles Workout settings picks a day with (v5.453).
+function dayTiles(fn){
+  return '<div class="mk-slots">'+DAYS.map(function(d){
+    var full=dayFull(d.k);
+    return '<button type="button" class="mk-slot'+(full?' full':'')+'"'+(full?' disabled':' onclick="'+fn+'(\''+d.k+'\')"')+' aria-label="'+d.n+', '+daySay(d.k)+'">'+
+      '<b>'+d.n.slice(0,3).toUpperCase()+'</b><small>'+daySay(d.k)+'</small></button>';
+  }).join('')+'</div>';
+}
 function svForgeDay(){
   document.getElementById('dfTtl').textContent='Which day?';
-  dfSay('It goes straight onto that day.');
-  document.getElementById('dfPicks').innerHTML='<div class="presets" style="grid-template-columns:1fr 1fr">'+DAYS.map(function(d){
-    var full=dayFull(d.k);
-    return '<button class="preset sm"'+(full?' disabled style="opacity:.4"':' onclick="svForgeOn(\''+d.k+'\')"')+'>'+d.n+(full?' &middot; full':'')+'</button>';
-  }).join('')+'</div>';
+  dfSay('');
+  document.getElementById('dfPicks').innerHTML=dayTiles('svForgeOn');
 }
 function svForgeOn(k){closeOvl('savedOvl');dfAsk(k);dfForge();}
 // drawn to the wizard's scale, 100 by 100 with the same weights: a workout coming down into the rack
@@ -17169,7 +17206,7 @@ function openNewSaved(){
   savedOpen();
   openMake(null,null,false,null);
   MK.fixDay=null;MK.fixBank=1;
-  MK.shellOpen=true;mkRender();
+  MK.shellOpen=true;mkRender();mkNameGo();
 }
 // Lands in the first day with room. Without a free day there is nowhere to put it, and saying so
 // beats silently dropping it back on the rack.
@@ -17255,12 +17292,12 @@ function planOnBoard(id){
 function planDrop(id){
   planDropSilent(id);
   DB.extra=DB.extra||[];
-  if(DB.extra.length>=BANK_MAX){mkNote('Your Workout Vault is full at '+BANK_MAX+'. Delete one first.');return false;}
+  if(DB.extra.length>=BANK_MAX){mkNote(VAULT_FULL);return false;}
   DB.extra.push(id);
   return true;
 }
 // A day with a session open cannot move: the workout is anchored to the day it was started on.
-var MOVE_BUSY='This workout has a session open, so it cannot move. Finish it first.';
+var MOVE_BUSY='This workout is still open. Finish it first, then move it.';
 // Every change from here is an edit to a day that exists, so it is written straight through.
 // Debounced, because this fires on every keystroke in a weight field; persistNow is a full
 // serialise and doing it per character would be felt.
@@ -17291,7 +17328,7 @@ function mkFlush(){
 function mkDuplicate(id){
   var src=DB.custom[id]||W[id];
   if(!src){mkNote('There is nothing here to copy yet.');return;}
-  if((DB.extra||[]).length>=BANK_MAX){mkNote('Your Workout Vault is full at '+BANK_MAX+'. Delete one first.');return;}
+  if((DB.extra||[]).length>=BANK_MAX){mkNote(VAULT_FULL);return;}
   var copy;
   try{copy=JSON.parse(JSON.stringify(src));}catch(e){mkNote('That workout could not be copied.');return;}
   copy.name=(copy.name||'Workout').replace(/^Optional: /,'')+' copy';
@@ -17305,7 +17342,34 @@ function mkDuplicate(id){
   if(DB.extra.indexOf(nid)<0)DB.extra.push(nid);
   saveDB();renderHome();
   openMake(null,nid);
-  mkNote('Copied. It waits in your Workout Vault until you put it on a day.','Copy made');
+  undoOffer('Copy made. It is in your Vault.',function(){
+    if(!DB.custom||!DB.custom[nid])return;
+    if(MK&&MK.id===nid&&document.getElementById('make').classList.contains('on')){
+      clearTimeout(mkT);mkPend=false;                       // nothing left to save into a copy that is going
+      document.getElementById('make').classList.remove('on');syncPumpBtn();
+    }
+    planDropSilent(nid);delete DB.custom[nid];
+    if(DB.active)delete DB.active[nid];
+    saveDB();mergeCustom();renderHome();
+  });
+}
+// Where one workout stands right now, its days and its place in the Vault, as a way back to it (v5.453).
+function wkSpot(id){
+  try{dayMap();}catch(e){}
+  var at=(DB.extra||[]).indexOf(id),on={},v=twoOn()?DB.two.view:0;
+  DAYS.forEach(function(d){var i=(DB.days[d.k]||[]).indexOf(id);if(i>=0)on[d.k]=i;});
+  return function(){
+    if(!W[id]||(twoOn()?DB.two.view:0)!==v)return;           // gone, or the other week is showing
+    planDropSilent(id);
+    Object.keys(on).forEach(function(k){var a=DB.days[k];if(a.length<DAY_MAX)a.splice(Math.min(on[k],a.length),0,id);});
+    if(at>=0)DB.extra.splice(Math.min(at,DB.extra.length),0,id);
+    if(!onPlan(id))shelve(id);
+    saveDB();mergeCustom();renderHome();
+  };
+}
+function wkMoved(id,back){
+  if(onPlan(id))return;                                     // still on another day
+  undoOffer((DB.extra||[]).indexOf(id)>=0?'Moved to your Vault.':'Taken off the week.',back);
 }
 // A hold used to jump straight into the editor, which buried Delete two screens deep
 // behind WORKOUT SETTINGS - deleting a workout was "tricky" in exactly those words. The
@@ -17323,9 +17387,9 @@ var DSI={
   send:'<path d="M10 14V4M10 4L6.6 7.4M10 4l3.4 3.4M4 14.5v2h12v-2"/>',
   unlock:'<rect x="5" y="9.5" width="10" height="7" rx="2"/><path d="M7.5 9.5V6.8A2.5 2.5 0 0 1 12 5.4"/>',
   again:'<path d="M16 10a6 6 0 1 1-2.2-4.6"/><path d="M16.2 3.6v3h-3"/>',
-  forge:'<path d="M3.5 15.5h13"/><path d="M6 15.5c0-3 1.6-4.4 4-4.4s4 1.4 4 4.4"/><path d="M10 10.6V4.5M7.6 6.3L10 4.5l2.4 1.8"/>',
+  forge:'<path d="M2.5 8H17.3C15 8.8 13.2 10 12.7 12C12.5 13 13.2 13.9 14.5 14.3V16.5H5.9V14.3C7.2 13.9 7.8 13 7.5 12C6.9 10 4.6 9.9 2.5 8z"/><path d="M7 5.2H14.5"/>',
   build:'<path d="M4 16l4.5-4.5"/><path d="M11 3.5l5.5 5.5-2.2 2.2-5.5-5.5z"/><path d="M8.8 5.7l2.2-2.2"/>',
-  rest:'<path d="M5 15.5h10"/><path d="M6.5 15.5c0-2.6 1.6-4 3.5-4s3.5 1.4 3.5 4"/><path d="M10 8.5V4.6"/>'
+  rest:'<path d="M11.5 3.2A7 7 0 1 0 16.9 12.3A5.9 5.9 0 0 1 11.5 3.2z"/><path d="M15.6 3.8v2.8M14.2 5.2h2.8"/>'
 };
 function dsBtn(icon,label,call,cls){
   return '<button class="dsb'+(cls?' '+cls:'')+'" onclick="'+call+'"><svg viewBox="0 0 20 20">'+DSI[icon]+'</svg><b>'+label+'</b></button>';
@@ -17350,15 +17414,12 @@ function dsActions(id,dk){
   h+=dsRow('edit','Edit','closeOvl(\'dayOvl\');openMake(\''+id+'\',\''+(mine?id:'')+'\')');
   h+=dsRow('copy','Duplicate','closeOvl(\'dayOvl\');mkDuplicate(\''+id+'\')');
   h+=dsRow('send','Send','closeOvl(\'dayOvl\');shareOne(\''+id+'\')');
-  h+=dsRow('shelf',mine?'Move to Workout Vault':'Off the week','closeOvl(\'dayOvl\');savedOpen();planDropDay(\''+id+'\',\''+dk+'\');dsMoved(\''+id+'\')');
+  h+=dsRow('shelf',mine?'Move to Workout Vault':'Off the week','closeOvl(\'dayOvl\');savedOpen();planDropDay(\''+id+'\',\''+dk+'\')');
   if(mine)h+=dsRow('bin','Delete','dsDelete(\''+id+'\')');
   return dsRows(h);
 }
 // The day sheet stays up behind the question, so Cancel lands back on it (v5.405).
 function dsDelete(id){mkDelete(id);}
-// Says so only when it really landed in Saved workouts: not when it was refused, and not when
-// it still sits on another day.
-function dsMoved(id){if(!onPlan(id)&&(DB.extra||[]).indexOf(id)>=0)mkNote('Moved to your Workout Vault.','Moved');}
 // A card inside the sheet reads like the card on the board and does the same thing: it opens the
 // workout. Nothing here is a second way to start a session, it IS the session.
 function dsCard(id,dk){
@@ -17385,8 +17446,7 @@ function openDay(k){
   ids.forEach(function(id){if(W[id]){h+=dsCard(id,k);h+=dsActions(id,k);}});
   bonusOn(k).forEach(function(id){h+=bonusCard(id,k);});
   if(!ids.length){
-    h+='<div class="dsnone">Nothing on this day yet.</div>'+
-       dsRows(dsRow('forge','Forge it for me','closeOvl(\'dayOvl\');DFDAY=\''+k+'\';dfAsk(\''+k+'\');dfForge()')+
+    h+=dsRows(dsRow('forge','Forge it for me','closeOvl(\'dayOvl\');DFDAY=\''+k+'\';dfAsk(\''+k+'\');dfForge()')+
        dsRow('build','I\'ll build it','closeOvl(\'dayOvl\');openNewDayNow(\''+k+'\')')+
        dsRow('rest','This is a rest day','closeOvl(\'dayOvl\');markRest(\''+k+'\')'));
   }else if(ids.length<DAY_MAX&&k!=='rest'){
@@ -17432,17 +17492,18 @@ function mkActions(id,dk){
 // shelf like anything else that leaves the week, so there is always a card and a way back.
 function planDropDay(id,dk){
   if(openHere(id)){closeOvl('mkActOvl');mkNote(MOVE_BUSY);return;}
-  var arr=DB.days[dk]||[];
+  var back=wkSpot(id),arr=DB.days[dk]||[];
   var i=arr.indexOf(id);
   if(i>=0)arr.splice(i,1);
   // Saved workouts has a limit and this way in used to walk past it (v5.327).
   if(!onPlan(id)&&(DB.extra||[]).indexOf(id)<0&&(DB.extra||[]).length>=BANK_MAX){
     if(i>=0)arr.splice(i,0,id);
-    closeOvl('savedOvl');mkNote('Your Workout Vault is full at '+BANK_MAX+'. Delete one first.');return;
+    closeOvl('savedOvl');mkNote(VAULT_FULL);return;
   }
   if(!onPlan(id))shelve(id);
   saveDB();mergeCustom();
   closeOvl('mkActOvl');renderHome();
+  wkMoved(id,back);
   try{sfxLog();}catch(e){}
 }
 function mkActionsX(id){
@@ -17529,7 +17590,7 @@ function scrapBack(i){
   var e=(DB.scrap||[])[i];if(!e)return;
   DB.custom=DB.custom||{};DB.extra=DB.extra||[];
   if(DB.extra.length>=BANK_MAX){
-    ask('Your Workout Vault is full at '+BANK_MAX+'. Delete one of those first, then come back.',null,'No room for it',"OK",false);
+    mkNote(VAULT_FULL);
     return;
   }
   var id=e.id;
@@ -17546,7 +17607,7 @@ function scrapBack(i){
   savedOpen();renderHome();scrapApply();
   try{sfxLog();}catch(err){}
   var nm=String((e.w&&e.w.name)||'It').replace('Optional: ','');
-  ask(nm+' is back in your Workout Vault. Hold the lines on it, then drag it to a day.',null,'Back from the heap',"OK",false);
+  undoOffer(nm+' is back in your Vault.');
 }
 function scrapBurn(i){
   var e=(DB.scrap||[])[i];if(!e)return;
@@ -17584,7 +17645,7 @@ function wkUndo(id){
   };
 }
 function mkDeleteX(id){
-  if(openHere(id)){closeOvl('mkActOvl');mkNote('This workout has a session open. Finish it first.');return;}
+  if(openHere(id)){closeOvl('mkActOvl');mkNote('This workout is still open. Finish it first.');return;}
   var nm=(W[id]&&W[id].name.replace('Optional: ',''))||'this workout';
   closeOvl('mkActOvl');
   ask('Delete '+nm+'? It goes to Deleted workouts, and sessions you already logged stay in your history.',function(){
@@ -17598,9 +17659,11 @@ function mkDeleteX(id){
 }
 function mkRestore(id){
   if(openHere(id)){closeOvl('mkActOvl');mkNote(MOVE_BUSY);return;}
-  planDrop(id);                            // it keeps existing, just not on the plan
+  var back=wkSpot(id);
+  if(planDrop(id)===false){back();closeOvl('mkActOvl');return;}   // a full Vault used to lose its place on the week
   saveDB();mergeCustom();
   closeOvl('mkActOvl');renderHome();
+  wkMoved(id,back);
   try{sfxLog();}catch(e){}
 }
 // Anything that comes off the plan lands in the bank. Without this a day taken off had no card
@@ -17624,7 +17687,7 @@ function mkSetVar(v){
   try{sfxLog();}catch(err){}
 }
 function mkDelete(id){
-  if(openHere(id)){mkNote('There is an open session on this day. Finish it first.');return;}
+  if(openHere(id)){mkNote('This workout is still open. Finish it first.');return;}
   var nm=(W[id]&&W[id].name.replace('Optional: ',''))||'this workout';
   closeOvl('mkActOvl');
   // Day-to-day model: a workout stands on one day, so a delete can only ever take the day
@@ -17807,7 +17870,7 @@ function mkRender(){
   document.getElementById('mkSet').hidden=shell;
   if(shell){
   h+='<div class="mk-lbl">Name</div>'+
-     '<input class="mk-in" placeholder="Name this workout" value="'+mkEsc(MK.name)+'" oninput="MK.name=this.value;mkTouch()">';
+     '<input class="mk-in" id="mkName" placeholder="Name this workout" value="'+mkEsc(MK.name)+'" oninput="MK.name=this.value;mkTouch();if(MK.id)document.getElementById(\'mkTitle\').textContent=this.value.trim()||MKTXT().t" enterkeyhint="done" onkeydown="if(event.key===\'Enter\'){event.preventDefault();if(MK.id)this.blur();else mkCreate();}">';
   // The "What kind" chooser is gone (Aug 22): with measures living on each ROW, a workout
   // has no kind to declare - one build flow, no factions. MK.kind survives as an inferred
   // flavor (mkKindOf reads it off the rows) that only orders the picker and defaults new
@@ -17854,19 +17917,15 @@ function mkRender(){
   // note, Aug 22). Only the wide bar under the week - no day chosen - opens the full grid,
   // and editing an existing workout always shows it.
   if(making&&(MK.fixDay||MK.fixBank)){
-    h+='<div class="mk-lbl">Which day</div>'+
-       '<div style="font-size:12px;color:var(--txt3);line-height:1.55;margin:-4px 0 4px">'+
-       (MK.fixDay
-         ?'It goes on '+daysName(MK.fixDay)+'. Move it any time by dragging, or here in Workout Settings.'
-         :'It goes to your Workout Vault. Place it on a day whenever you want it.')+'</div>';
+    h+='<div class="mk-goes">Goes '+(MK.fixDay?'on <b>'+daysName(MK.fixDay)+'</b>':'in your <b>Workout Vault</b>')+'</div>';
   }else{
   h+='<div class="mk-lbl">Which day</div><div class="mk-slots" style="--mkc:'+MK.color+'">';
   DAYS.forEach(function(d){
     var on=MK.slots.indexOf(d.k)>=0;
-    var n=(DB.days&&DB.days[d.k]?DB.days[d.k].length:0),full=dayFull(d.k)&&!on;
+    var full=dayFull(d.k)&&!on;
     h+='<div class="mk-slot'+(on?' sel':'')+(full?' full':'')+'" '+
        'onclick="'+(full?'mkNote(\'That day is full. Move something off it first.\')':'mkSlotTog(\''+d.k+'\')')+'">'+
-       '<b>'+d.n.slice(0,3).toUpperCase()+'</b><small>'+(full?'Full':(n?n+' on it':'Free'))+'</small></div>';
+       '<b>'+d.n.slice(0,3).toUpperCase()+'</b><small>'+(full||!dayFull(d.k)?daySay(d.k):DAY_MAX+' on it')+'</small></div>';
   });
   h+='<div class="mk-slot'+(MK.slots.length?'':' sel')+'" onclick="mkSlotClear()"><b>VAULT</b><small>'+(GENERIC?'No day yet':T.xl)+'</small></div>';
   h+='</div>';
@@ -17890,7 +17949,7 @@ function mkRender(){
     document.getElementById('mkBody').innerHTML=h;
     return;
   }
-  h+='<div class="mk-lbl">The work</div><div class="mk-work" style="--mkc:'+MK.color+'">';
+  h+=(MK.rows.length?'<div class="mk-lbl">The work</div>':'')+'<div class="mk-work" style="--mkc:'+MK.color+'">';
   // ---------- the work: one flat list ----------
   // Blocks are gone. They were a container you had to create before you could put anything in it,
   // and the first one arrived pre-made - so the obvious reading was "this is where the exercises
@@ -17900,7 +17959,8 @@ function mkRender(){
   // So: exercises in order, and a group is a RELATIONSHIP between them rather than a box they sit
   // in. Every builder worth copying works this way. Grouping is applied after the fact, from the
   // exercise you are looking at, which is also the only moment you know what you want to group.
-  if(!MK.rows.length)h+='<div class="mk-empty">Nothing here yet. Add your first exercise.</div>';
+  var none=!MK.rows.length;       // the loud button is the one there is to press (v5.453)
+
   MK.rows.forEach(function(r,i){
     var g=r.g||null, prev=i>0?(MK.rows[i-1].g||null):null, next=i<MK.rows.length-1?(MK.rows[i+1].g||null):null;
     var head=g&&g!==prev, tail=g&&g!==next;
@@ -17934,12 +17994,12 @@ function mkRender(){
        mkSetsUI(r,i)+'</div>';
     if(tail)h+='</div>';
   });
-  h+='<div class="mk-add" onclick="mkPick()">'+PLUS+'Add an exercise</div></div>';
+  h+='<div class="mk-add'+(none?' go':'')+'" onclick="mkPick()">'+PLUS+'Add an exercise</div></div>';
   // Not "save" any more. The day has been written continuously since it was created, so a button
   // promising to save it is telling you the work is at risk until you press it - which is exactly
   // backwards, and the reason people press save twice and still worry. It closes; that is all it
   // has done since the fold, and now it says so.
-  h+='<button class="finishbtn" style="margin-top:20px" onclick="mkSave()">'+(MK.id?'Done':T.save)+'</button>';
+  h+='<button class="finishbtn'+(none?' quiet':'')+'" style="margin-top:20px" onclick="mkSave()">'+(MK.id?'Done':T.save)+'</button>';
   // Everything the hold menu used to carry lives down here now, with the rest of the day's
   // settings, where you can see what you are changing. Only for a day that already exists - there
   // is nothing to mark optional or delete about one you have not saved yet.
@@ -18034,7 +18094,7 @@ function mkMeasureUI(r,i){
       }).join('')+
     '</select>'+
     (invEx(r.id)
-      ? '<span class="mk-inv" title="An assisted machine: the number is how much help you are taking, so less of it means you did more of the work">assisted &middot; less is more</span>'
+      ? '<span class="mk-inv" title="An assisted machine: the number is how much help you are taking, so less of it means you did more of the work">Less is harder</span>'
       : '')+
     '</div>';
 }
@@ -18428,13 +18488,13 @@ function mkJoinList(){
        (taken?'':' onclick="mkJoinToggle('+j+')"')+
        ' style="display:flex;align-items:center;gap:10px">'+
        '<span style="flex:1;min-width:0">'+mkEsc(nm)+
-       (taken?'<small>Already running with another</small>':'<small>'+mkEsc(mkSay(r))+'</small>')+'</span>'+
+       (taken?'<small>Already in a superset</small>':'<small>'+mkEsc(mkSay(r))+'</small>')+'</span>'+
        (mkJoinSel[j]?'<span class="mk-tick">&#10003;</span>':'')+'</div>';
   });
-  if(!any)h='<div class="mk-empty">Add another exercise first. There is nothing to run this with yet.</div>';
+  if(!any)h='<div class="mk-empty">Add another exercise first.</div>';
   document.getElementById('mkSSList').innerHTML=h;
   var n=1+Object.keys(mkJoinSel).length;
-  document.getElementById('mkSSTtl').textContent='Run '+(EX[a.id]?EX[a.id].name:a.id)+' with';
+  document.getElementById('mkSSTtl').textContent=EX[a.id]?EX[a.id].name:a.id;
   document.getElementById('mkSSDone').textContent=n>2?('Make a circuit of '+n):'Superset them';
   document.getElementById('mkSSDone').style.display=Object.keys(mkJoinSel).length?'':'none';
 }
@@ -18658,7 +18718,7 @@ function mkCexInvToggle(){
 }
 function mkSaveCex(){
   var n=document.getElementById('mkCexName').value.trim();
-  if(!n){mkNote('Give it a name first.');return;}
+  if(!n){fldNeed('mkCexName');return;}
   var link=document.getElementById('mkCexLink').value.trim();
   if(link&&!/^https?:\/\//i.test(link))link='https://'+link;
   var note=document.getElementById('mkCexNote').value.trim();
@@ -18733,8 +18793,18 @@ function mkBuild(){
     })()
   };
 }
+// A field that has to be filled takes the cursor and lights up; there is no box to close first (v5.453).
+function fldNeed(id){
+  var e=document.getElementById(id);if(!e)return;
+  e.classList.remove('need');void e.offsetWidth;e.classList.add('need');e.setAttribute('aria-invalid','true');
+  e.addEventListener('input',function f(){e.removeEventListener('input',f);e.classList.remove('need');e.removeAttribute('aria-invalid');});
+  try{e.focus();}catch(x){}
+  vib(14);
+}
+// A new workout opens with the cursor already in its name.
+function mkNameGo(){var e=document.getElementById('mkName');if(e)try{e.focus({preventScroll:true});}catch(x){}}
 function mkSave(){
-  if(!MK.name.trim()){mkNote('Name the workout first. It goes on the card.');return;}
+  if(!MK.name.trim()){mkShell(true);fldNeed('mkName');return;}
   var w=mkBuild();
   // An empty day is legal under the fold - see mkCreate. It is what a day IS for the seconds
   // between naming it and filling it, and refusing to save one would strand exactly that state.
@@ -18754,7 +18824,7 @@ function mkShell(open){MK.shellOpen=!!open;mkRender();document.getElementById('m
 // Making the workout is its own step, and it ends by writing an EMPTY one. That is a legitimate
 // state here: it is what a workout is for the seconds between naming it and filling it.
 function mkCreate(){
-  if(!MK.name.trim()){mkNote('Name the workout first. It goes on the card.');return;}
+  if(!MK.name.trim()){fldNeed('mkName');return;}
   mkCommit(true);
   MK.shellOpen=false;
   mkRender();
@@ -19247,7 +19317,7 @@ function quenchAnvil(cb){
   }
   var reduce=false;
   try{reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
-  if(reduce){fin();return;}
+  if(reduce||MOTION==='off'){fin();return;}   // Animation Off sat through it (v5.453)
   ov=document.createElement('div');
   ov.style.cssText='position:fixed;inset:0;z-index:120;pointer-events:none;background:rgba(8,6,4,0);transition:background .3s ease';
   var cv=document.createElement('canvas');
@@ -19866,7 +19936,7 @@ function weekConsider(d){
 // v5.182: a week file from someone else is data, never markup. Everything is copied field by field:
 // strings only, sets and rest only in the shapes the builder itself writes, links only http(s),
 // and colours are the app's own. A crafted file used to be able to run code inside the app.
-function wkStr(v,max){return typeof v==='string'?v.slice(0,max||120):'';}
+function wkStr(v,max){return typeof v==='string'?v.replace(/[<>]/g,'').slice(0,max||120):'';}
 function wkSets(v,dflt){var t=wkStr(v,400);return /^[0-9a-zA-Z .:,\n-]*$/.test(t)&&t?t:dflt;}
 function wkClean(src,xmap){
   var o={name:wkStr(src.name,80)||'Shared workout',sections:[]};
@@ -19917,7 +19987,7 @@ function weekAdd(d){
   }
   easeArm();                       // same for a week somebody sent (v5.251)
   mergeCustom();dayMap();saveDB();renderHome();
-  ask(added+' workout'+(added===1?' is':'s are')+' in your Workout Vault. Hold the lines on one, then drag it to a day.',null,'Added');
+  undoOffer(added+' workout'+(added===1?'':'s')+' added to your Vault.');
 }
 function historyText(){
   return APPNAME()+' \u00b7 full history\n'+DB.logs.length+' session'+(DB.logs.length===1?'':'s')+'\n\n'+
@@ -22603,6 +22673,10 @@ function unitSnap(){
 var FCI={"693_bm495e":"<rect x=\"8\" y=\"14\" width=\"84\" height=\"72\" rx=\"7\" style=\"fill:#f3e6d0;stroke:none\"/><path d=\"M8 33V21a7 7 0 0 1 7-7h70a7 7 0 0 1 7 7v12z\" style=\"fill:#4f8dff;stroke:none\"/><path d=\"M17 23.500H31M38 23.500H46M53 23.500H61\" style=\"fill:none;stroke:#ffffff;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round\"/><rect x=\"15\" y=\"40\" width=\"16\" height=\"17\" rx=\"3\" style=\"fill:#b9a889;stroke:none\"/><rect x=\"35\" y=\"40\" width=\"16\" height=\"17\" rx=\"3\" style=\"fill:#b9a889;stroke:none\"/><rect x=\"55\" y=\"40\" width=\"16\" height=\"17\" rx=\"3\" style=\"fill:#b9a889;stroke:none\"/><rect x=\"75\" y=\"40\" width=\"11\" height=\"17\" rx=\"3\" style=\"fill:#b9a889;stroke:none\"/><rect x=\"15\" y=\"62\" width=\"16\" height=\"17\" rx=\"3\" style=\"fill:#b9a889;stroke:none\"/><rect x=\"35\" y=\"62\" width=\"16\" height=\"17\" rx=\"3\" style=\"fill:#b9a889;stroke:none\"/><rect x=\"55\" y=\"62\" width=\"16\" height=\"17\" rx=\"3\" style=\"fill:#b9a889;stroke:none\"/><rect x=\"75\" y=\"62\" width=\"11\" height=\"17\" rx=\"3\" style=\"fill:#b9a889;stroke:none\"/>","567_8xstu":"<g filter=\"url(#afShadow)\"><g transform=\"translate(2 14) scale(.92)\"><path d=\"M37 32.4L97 32.4L97 37.4Q97 39 95.4 39.1L79 39.5Q68.5 42 67 52Q67 61 80 66.2L86 69L86 75L63 75Q55.5 69.8 48 75L25 75L25 69L31 66.2Q44 61 44 52Q43.6 44.2 37.6 41.4Q21 40.4 7.4 36.4Q5.6 35.6 7.6 34.8Q20 33.8 32 34.4L37 34.4Z\" style=\"fill:url(#afg8fa3b8)\"/><path d=\"M37 32.4H97V35H37Z\" style=\"fill:url(#afgf0761c)\"/><path d=\"M50 32.4H72L71 34H51Z\" style=\"fill:url(#afgffc56e)\"/><\/g><g transform=\"translate(40 29) rotate(-30) scale(0.92)\"><rect x=\"5\" y=\"-2.6\" width=\"44\" height=\"5.2\" rx=\"2.6\" style=\"fill:url(#afg7a4a26)\"/><rect x=\"5\" y=\"-1.2\" width=\"44\" height=\"1.4\" rx=\".7\" style=\"fill:url(#afga8703e)\"/><path d=\"M-6 -8 L-2.4 -15.5 L2.4 -15.5 L6 -8 L6 9 L7 10 L7 13.5 L-7 13.5 L-7 10 L-6 9Z\" style=\"fill:url(#afg8fc0ff)\"/><path d=\"M-6 -8 L-2.4 -15.5 L0 -15.5 L0 13.5 L-7 13.5 L-7 10 L-6 9Z\" style=\"fill:url(#afg6f9fd8)\"/><rect x=\"-6.6\" y=\"-4\" width=\"13.2\" height=\"3.2\" style=\"fill:url(#afge0a03c)\"/><rect x=\"-6.6\" y=\"6\" width=\"13.2\" height=\"2.4\" style=\"fill:url(#afge0a03c)\"/><rect x=\"5.5\" y=\"-3.6\" width=\"4\" height=\"7.2\" rx=\"1\" style=\"fill:url(#afge0a03c)\"/><\/g><\/g>","1009_fdjo8j":"<path d=\"M21 12H54L74 32V83a5 5 0 0 1-5 5H21a5 5 0 0 1-5-5V17a5 5 0 0 1 5-5z\" style=\"fill:#ffb648;stroke:none\"/><path d=\"M54 12L74 32H57a3 3 0 0 1-3-3z\" style=\"fill:#e08a12;stroke:none\"/><path d=\"M27 44H61M27 55H48M27 66H42\" style=\"fill:none;stroke:#2a1206;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round\"/><ellipse cx=\"70\" cy=\"71\" rx=\"23\" ry=\"23\" style=\"fill:#34c77b;stroke:none\"/><circle cx=\"70\" cy=\"71\" r=\"17\" style=\"fill:none;stroke:#a8f3c8;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M31.6 29.0L92.0 29.0L92.0 30.2L86.8 36.5L81.6 37.6L70.1 43.4L69.0 46.3L65.5 46.8L60.9 50.3L59.8 52.6L59.8 56.6L64.4 62.4L71.3 65.2L71.3 71.0L59.2 71.0L57.5 68.1L52.3 65.8L45.4 66.4L40.2 71.0L28.1 71.0L28.1 65.2L35.0 62.4L38.5 58.9L39.6 56.6L39.1 52.0L36.8 49.7L31.0 48.0L31.0 46.3L29.9 45.7L23.5 45.1L15.5 41.7L10.3 37.1L8.0 32.5L31.0 32.5Z\" style=\"fill:#ffffff;stroke:none\" transform=\"rotate(-12 70 71) translate(53.5 54.5) scale(0.33)\"/>","39_1anyd8g":"<path d=\"M16 10H4M9 5l-5 5 5 5\" style=\"fill:none;stroke:#f3e6d0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round\"/>","408_1id22ls":"<g filter=\"url(#afShadow)\"><g transform=\"translate(2 14) scale(.92)\"><path d=\"M37 32.4L97 32.4L97 37.4Q97 39 95.4 39.1L79 39.5Q68.5 42 67 52Q67 61 80 66.2L86 69L86 75L63 75Q55.5 69.8 48 75L25 75L25 69L31 66.2Q44 61 44 52Q43.6 44.2 37.6 41.4Q21 40.4 7.4 36.4Q5.6 35.6 7.6 34.8Q20 33.8 32 34.4L37 34.4Z\" style=\"fill:url(#afg8fa3b8)\"/><path d=\"M37 32.4H97V35H37Z\" style=\"fill:url(#afgf0761c)\"/><\/g><g transform=\"translate(42 30.3) rotate(0) scale(1)\"><rect x=\"5\" y=\"-2.6\" width=\"44\" height=\"5.2\" rx=\"2.6\" style=\"fill:url(#afg7a4a26)\"/><rect x=\"5\" y=\"-1.2\" width=\"44\" height=\"1.4\" rx=\".7\" style=\"fill:url(#afga8703e)\"/><path d=\"M-6 -8 L-2.4 -15.5 L2.4 -15.5 L6 -8 L6 9 L7 10 L7 13.5 L-7 13.5 L-7 10 L-6 9Z\" style=\"fill:url(#afg8fc0ff)\"/><path d=\"M-6 -8 L-2.4 -15.5 L0 -15.5 L0 13.5 L-7 13.5 L-7 10 L-6 9Z\" style=\"fill:url(#afg6f9fd8)\"/><rect x=\"-6.6\" y=\"-4\" width=\"13.2\" height=\"3.2\" style=\"fill:url(#afge0a03c)\"/><rect x=\"-6.6\" y=\"6\" width=\"13.2\" height=\"2.4\" style=\"fill:url(#afge0a03c)\"/><rect x=\"5.5\" y=\"-3.6\" width=\"4\" height=\"7.2\" rx=\"1\" style=\"fill:url(#afge0a03c)\"/><\/g><\/g>","812_1ntbxfr":"<g filter=\"url(#afShadow)\"><g transform=\"translate(2 14) scale(.92)\"><path d=\"M37 32.4L97 32.4L97 37.4Q97 39 95.4 39.1L79 39.5Q68.5 42 67 52Q67 61 80 66.2L86 69L86 75L63 75Q55.5 69.8 48 75L25 75L25 69L31 66.2Q44 61 44 52Q43.6 44.2 37.6 41.4Q21 40.4 7.4 36.4Q5.6 35.6 7.6 34.8Q20 33.8 32 34.4L37 34.4Z\" style=\"fill:url(#afg8fa3b8)\"/><path d=\"M37 32.4H97V35H37Z\" style=\"fill:url(#afgf0761c)\"/><path d=\"M50 32.4H72L71 34H51Z\" style=\"fill:url(#afgffc56e)\"/><\/g><path d=\"M24 26L37 40.5L28 37ZM62 33L57 41L55.5 38.5ZM13 37L26 41.5L36 44.5L22 45.5ZM74 37.5L61 45.5L58 44.5Z\" style=\"fill:url(#afgffc53d);stroke:url(#afuffc53d);stroke-width:1.4;stroke-linejoin:round\"/><g transform=\"translate(46 29.6) rotate(-8) scale(1)\"><rect x=\"5\" y=\"-2.6\" width=\"44\" height=\"5.2\" rx=\"2.6\" style=\"fill:url(#afg7a4a26)\"/><rect x=\"5\" y=\"-1.2\" width=\"44\" height=\"1.4\" rx=\".7\" style=\"fill:url(#afga8703e)\"/><path d=\"M-6 -8 L-2.4 -15.5 L2.4 -15.5 L6 -8 L6 9 L7 10 L7 13.5 L-7 13.5 L-7 10 L-6 9Z\" style=\"fill:url(#afg8fc0ff)\"/><path d=\"M-6 -8 L-2.4 -15.5 L0 -15.5 L0 13.5 L-7 13.5 L-7 10 L-6 9Z\" style=\"fill:url(#afg6f9fd8)\"/><rect x=\"-6.6\" y=\"-4\" width=\"13.2\" height=\"3.2\" style=\"fill:url(#afge0a03c)\"/><rect x=\"-6.6\" y=\"6\" width=\"13.2\" height=\"2.4\" style=\"fill:url(#afge0a03c)\"/><rect x=\"5.5\" y=\"-3.6\" width=\"4\" height=\"7.2\" rx=\"1\" style=\"fill:url(#afge0a03c)\"/><rect x=\"-7\" y=\"12\" width=\"14\" height=\"1.8\" style=\"fill:url(#afgffc56e)\"/><\/g><\/g>","433_nifca7":"<g filter=\"url(#afShadow)\"><rect x=\"15.5\" y=\"8.5\" width=\"69\" height=\"83\" rx=\"6\" style=\"fill:url(#afg4f8dff);stroke:none\"/><path d=\"M21.500 8.500H28V91.500H21.500a6 6 0 0 1-6-6V14.500a6 6 0 0 1 6-6z\" style=\"fill:url(#afg8fc0ff);stroke:none\"/><rect x=\"67.5\" y=\"8.5\" width=\"6.5\" height=\"83\" rx=\"0\" style=\"fill:url(#afgffc53d);stroke:none\"/><\/g>","505_lidt7o":"<path d=\"M13 31V81Q32 77 50 85Q68 77 87 81V31Z\" style=\"fill:#4f8dff;stroke:#4f8dff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M50 30Q32 22 14 26V72Q32 68 50 76Z\" style=\"fill:#f3e6d0;stroke:#f3e6d0;stroke-width:2;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M50 30Q68 22 86 26V72Q68 68 50 76Z\" style=\"fill:#f3e6d0;stroke:#f3e6d0;stroke-width:2;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M50 30V76\" style=\"fill:none;stroke:#b9a889;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M42 39L23 36.800M42 46.500L23 44.300M58 39L77 36.800M58 46.500L77 44.300\" style=\"fill:none;stroke:#1d3f73;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round\"/>","709_1h9urpn":"<path d=\"M13 31V81Q32 77 50 85Q68 77 87 81V31Z\" style=\"fill:#4f8dff;stroke:#4f8dff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M50 30Q32 22 14 26V72Q32 68 50 76Z\" style=\"fill:#f3e6d0;stroke:#f3e6d0;stroke-width:2;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M50 30Q68 22 86 26V72Q68 68 50 76Z\" style=\"fill:#f3e6d0;stroke:#f3e6d0;stroke-width:2;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M50 30V76\" style=\"fill:none;stroke:#b9a889;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M42 39L23 36.800M42 46.500L23 44.300M42 54L23 51.800M42 61.500L31 59.300M58 39L77 36.800M58 46.500L77 44.300M58 54L77 51.800M58 61.500L69 59.300\" style=\"fill:none;stroke:#1d3f73;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round\"/>","184_9qfsqs":"<g filter=\"url(#afShadow)\"><rect x=\"-20.4\" y=\"-11.9\" width=\"40.8\" height=\"23.8\" rx=\"11.9\" transform=\"translate(50 50) rotate(-18)\" style=\"fill:none;stroke:url(#afu8fa3b8);stroke-width:7.6;stroke-linecap:round;stroke-linejoin:round\"/><\/g>","506_1sdusrg":"<g filter=\"url(#afShadow)\"><rect x=\"-15.6\" y=\"-9.1\" width=\"31.2\" height=\"18.2\" rx=\"9.1\" transform=\"translate(35.9 48.2) rotate(-15.7)\" style=\"fill:none;stroke:url(#afu8fa3b8);stroke-width:6.6;stroke-linecap:round;stroke-linejoin:round\"/><rect x=\"-15.6\" y=\"-9.1\" width=\"31.2\" height=\"18.2\" rx=\"9.1\" transform=\"translate(64.2 48.2) rotate(15.8)\" style=\"fill:none;stroke:url(#afuf0761c);stroke-width:6.6;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M-8.6 0H8.6\" transform=\"translate(50 46) rotate(0)\" style=\"fill:none;stroke:url(#afuffc56e);stroke-width:7.2;stroke-linecap:round;stroke-linejoin:round\"/><\/g>","1767_eadjno":"<g filter=\"url(#afShadow)\"><rect x=\"-8.5\" y=\"-5.3\" width=\"17\" height=\"10.6\" rx=\"5.3\" transform=\"translate(13.1 48.2) rotate(25.3)\" style=\"fill:none;stroke:url(#afu8fa3b8);stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round\"/><rect x=\"-8.5\" y=\"-5.3\" width=\"17\" height=\"10.6\" rx=\"5.3\" transform=\"translate(27.4 54.6) rotate(17.7)\" style=\"fill:none;stroke:url(#afuf0761c);stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round\"/><rect x=\"-8.5\" y=\"-5.3\" width=\"17\" height=\"10.6\" rx=\"5.3\" transform=\"translate(42.8 55) rotate(-15.1)\" style=\"fill:none;stroke:url(#afu8fa3b8);stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round\"/><rect x=\"-8.5\" y=\"-5.3\" width=\"17\" height=\"10.6\" rx=\"5.3\" transform=\"translate(57.2 48.8) rotate(-25.9)\" style=\"fill:none;stroke:url(#afuf0761c);stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round\"/><rect x=\"-8.5\" y=\"-5.3\" width=\"17\" height=\"10.6\" rx=\"5.3\" transform=\"translate(71.8 44.1) rotate(-4.6)\" style=\"fill:none;stroke:url(#afu8fa3b8);stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round\"/><rect x=\"-8.5\" y=\"-5.3\" width=\"17\" height=\"10.6\" rx=\"5.3\" transform=\"translate(87 47.2) rotate(23.8)\" style=\"fill:none;stroke:url(#afuf0761c);stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M-4.3 0H4.3\" transform=\"translate(20.2 51.6) rotate(25.5)\" style=\"fill:none;stroke:url(#afuffc56e);stroke-width:4.8;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M-4.3 0H4.3\" transform=\"translate(35 56) rotate(2)\" style=\"fill:none;stroke:url(#afuffc56e);stroke-width:4.8;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M-4.3 0H4.3\" transform=\"translate(50 52.3) rotate(-24.6)\" style=\"fill:none;stroke:url(#afuffc56e);stroke-width:4.8;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M-4.3 0H4.3\" transform=\"translate(64.3 45.8) rotate(-19.5)\" style=\"fill:none;stroke:url(#afuffc56e);stroke-width:4.8;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M-4.3 0H4.3\" transform=\"translate(79.6 44.7) rotate(12.9)\" style=\"fill:none;stroke:url(#afuffc56e);stroke-width:4.8;stroke-linecap:round;stroke-linejoin:round\"/><\/g>","246_1b08gun":"<path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:#ffc56e;stroke:none\" transform=\"translate(33.5 28.9) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:#c94f12;stroke:none\" transform=\"translate(33.5 28.9) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:#f0761c;stroke:none\" transform=\"translate(33.5 28.9) scale(0.33)\"/>","492_3vssog":"<path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:#ffc56e;stroke:none\" transform=\"translate(17 28.9) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:#c94f12;stroke:none\" transform=\"translate(17 28.9) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:#f0761c;stroke:none\" transform=\"translate(17 28.9) scale(0.33)\"/><path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:#ffc56e;stroke:none\" transform=\"translate(50 28.9) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:#c94f12;stroke:none\" transform=\"translate(50 28.9) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:#f0761c;stroke:none\" transform=\"translate(50 28.9) scale(0.33)\"/>","738_15c9v9d":"<path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:#ffc56e;stroke:none\" transform=\"translate(17 40.8) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:#c94f12;stroke:none\" transform=\"translate(17 40.8) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:#f0761c;stroke:none\" transform=\"translate(17 40.8) scale(0.33)\"/><path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:#ffc56e;stroke:none\" transform=\"translate(50 40.8) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:#c94f12;stroke:none\" transform=\"translate(50 40.8) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:#f0761c;stroke:none\" transform=\"translate(50 40.8) scale(0.33)\"/><path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:#ffc56e;stroke:none\" transform=\"translate(33.5 17) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:#c94f12;stroke:none\" transform=\"translate(33.5 17) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:#f0761c;stroke:none\" transform=\"translate(33.5 17) scale(0.33)\"/>","983_2z646y":"<path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:#ffc56e;stroke:none\" transform=\"translate(0.5 40.8) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:#c94f12;stroke:none\" transform=\"translate(0.5 40.8) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:#f0761c;stroke:none\" transform=\"translate(0.5 40.8) scale(0.33)\"/><path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:#ffc56e;stroke:none\" transform=\"translate(33.5 40.8) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:#c94f12;stroke:none\" transform=\"translate(33.5 40.8) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:#f0761c;stroke:none\" transform=\"translate(33.5 40.8) scale(0.33)\"/><path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:#ffc56e;stroke:none\" transform=\"translate(66.5 40.8) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:#c94f12;stroke:none\" transform=\"translate(66.5 40.8) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:#f0761c;stroke:none\" transform=\"translate(66.5 40.8) scale(0.33)\"/><path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:#ffc56e;stroke:none\" transform=\"translate(17 17) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:#c94f12;stroke:none\" transform=\"translate(17 17) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:#f0761c;stroke:none\" transform=\"translate(17 17) scale(0.33)\"/>","1229_1ikx6hf":"<path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:#ffc56e;stroke:none\" transform=\"translate(0.5 40.8) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:#c94f12;stroke:none\" transform=\"translate(0.5 40.8) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:#f0761c;stroke:none\" transform=\"translate(0.5 40.8) scale(0.33)\"/><path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:#ffc56e;stroke:none\" transform=\"translate(33.5 40.8) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:#c94f12;stroke:none\" transform=\"translate(33.5 40.8) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:#f0761c;stroke:none\" transform=\"translate(33.5 40.8) scale(0.33)\"/><path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:#ffc56e;stroke:none\" transform=\"translate(66.5 40.8) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:#c94f12;stroke:none\" transform=\"translate(66.5 40.8) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:#f0761c;stroke:none\" transform=\"translate(66.5 40.8) scale(0.33)\"/><path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:#ffc56e;stroke:none\" transform=\"translate(17 17) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:#c94f12;stroke:none\" transform=\"translate(17 17) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:#f0761c;stroke:none\" transform=\"translate(17 17) scale(0.33)\"/><path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:#ffc56e;stroke:none\" transform=\"translate(50 17) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:#c94f12;stroke:none\" transform=\"translate(50 17) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:#f0761c;stroke:none\" transform=\"translate(50 17) scale(0.33)\"/>","615_1fq2jll":"<g filter=\"url(#afShadow)\"><path d=\"M44.6 9.1L56.5 9.1L57.5 18.8L66.2 23.1L72.6 17.7L78.0 18.8L83.4 25.2L83.4 28.5L78.0 33.8L81.2 42.5L92.0 43.5L92.0 56.5L81.2 58.6L78.0 66.2L83.4 72.6L83.4 75.8L75.8 83.4L72.6 83.4L67.2 78.0L58.6 81.2L56.5 90.9L43.5 90.9L42.5 81.2L33.8 78.0L27.4 83.4L24.2 83.4L16.6 75.8L16.6 72.6L22.0 67.2L18.8 58.6L8.0 56.5L8.0 44.6L18.8 42.5L22.0 34.9L16.6 28.5L16.6 25.2L24.2 17.7L27.4 17.7L32.8 23.1L41.4 19.8L42.5 11.2L44.6 9.1ZM45.7 32.8L37.1 37.1L33.8 41.4L31.7 53.2L33.8 59.7L40.3 66.2L45.7 68.3L54.3 68.3L64.0 62.9L67.2 57.5L68.3 47.8L61.8 36.0L55.4 32.8L45.7 32.8Z\" fill-rule=\"evenodd\" style=\"fill:url(#afg8fa3b8);stroke:none\"/><ellipse cx=\"50\" cy=\"50.5\" rx=\"9\" ry=\"9\" style=\"fill:url(#afgf0761c);stroke:none\"/><\/g>","1152_18ta0p4":"<path d=\"M26.5 24.5L32.5 24.5L33.1 29.8L36.4 30.5L37.1 31.8L39.1 31.8L41.1 29.2L43.1 29.2L47.0 33.1L46.4 35.8L44.4 37.1L45.7 41.7L51.0 43.1L51.0 49.7L45.7 50.3L44.4 53.6L47.0 58.9L42.4 63.6L38.4 60.3L33.1 62.2L32.5 67.5L25.9 67.5L25.2 62.2L20.6 60.3L17.3 63.6L15.3 62.9L12.0 59.6L12.0 57.6L14.6 55.0L13.3 51.0L8.0 49.7L8.0 42.4L12.6 42.4L14.6 38.4L12.0 35.1L12.0 33.1L15.9 29.2L17.9 29.2L19.9 31.8L24.5 30.5L26.5 24.5ZM27.2 36.4L23.9 37.8L20.6 41.1L19.2 44.4L19.9 50.3L25.9 55.6L32.5 55.6L37.8 51.7L39.1 43.7L35.1 37.8L27.2 36.4Z\" fill-rule=\"evenodd\" style=\"fill:#8fa3b8;stroke:none\"/><ellipse cx=\"29.2\" cy=\"46\" rx=\"4.8\" ry=\"4.8\" style=\"fill:#f0761c;stroke:none\"/><path d=\"M66.9 33.1L74.1 33.1L74.1 37.8L78.1 39.7L80.1 39.7L84.1 37.1L88.0 41.1L88.0 43.1L85.4 45.0L86.7 50.3L92.0 51.0L92.0 57.6L87.4 58.3L85.4 61.6L85.4 63.6L88.0 65.5L88.0 67.5L84.1 71.5L82.1 71.5L80.1 68.9L74.8 70.2L74.1 75.5L66.9 75.5L66.2 70.8L62.2 68.9L56.9 71.5L53.0 67.5L53.0 65.5L55.6 63.6L54.3 58.9L49.0 58.3L49.0 51.0L54.3 50.3L55.6 47.0L55.6 45.7L53.0 43.7L53.0 41.7L56.9 37.8L58.9 37.8L60.9 40.4L66.2 38.4L66.9 33.1ZM68.9 44.4L64.9 45.7L61.6 49.0L60.3 55.6L61.6 59.6L64.9 62.9L72.2 64.2L76.8 62.2L79.4 58.9L80.1 51.0L74.8 45.0L68.9 44.4Z\" fill-rule=\"evenodd\" style=\"fill:#f0761c;stroke:none\"/><ellipse cx=\"70.3\" cy=\"54.3\" rx=\"4.8\" ry=\"4.8\" style=\"fill:#8fa3b8;stroke:none\"/>","1257_1vfxfj0":"<path d=\"M26 16H74C74 42 62 45 53 49H47C38 45 26 42 26 16Z\" style=\"fill:#6a5acd;stroke:#6a5acd;stroke-width:5;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M47 51H53C62 55 74 58 74 84H26C26 58 38 55 47 51Z\" style=\"fill:#6a5acd;stroke:#6a5acd;stroke-width:5;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M29.83 36L38 36Q50 45 62 36L70.17 36C65.9 44.24 58.82 46.41 53 49H47C41.18 46.41 34.1 44.24 29.83 36Z\" style=\"fill:#ffc53d;stroke:none\"/><path d=\"M26 84Q50 66 74 84Z\" style=\"fill:#ffc53d;stroke:none\"/><path d=\"M50 49V58\" style=\"fill:none;stroke:#ffc53d;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M21 13H79M21 87H79\" style=\"fill:none;stroke:#a99bff;stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round\"/>","1257_18ouswj":"<path d=\"M26 16H74C74 42 62 45 53 49H47C38 45 26 42 26 16Z\" style=\"fill:#6a5acd;stroke:#6a5acd;stroke-width:5;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M47 51H53C62 55 74 58 74 84H26C26 58 38 55 47 51Z\" style=\"fill:#6a5acd;stroke:#6a5acd;stroke-width:5;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M27.09 28L38 28Q50 37 62 28L72.91 28C69.75 43.12 60.37 45.72 53 49H47C39.63 45.72 30.25 43.12 27.09 28Z\" style=\"fill:#ffc53d;stroke:none\"/><path d=\"M26 84Q50 52 74 84Z\" style=\"fill:#ffc53d;stroke:none\"/><path d=\"M50 49V58\" style=\"fill:none;stroke:#ffc53d;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M21 13H79M21 87H79\" style=\"fill:none;stroke:#a99bff;stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round\"/>","1257_g2qay1":"<path d=\"M26 16H74C74 42 62 45 53 49H47C38 45 26 42 26 16Z\" style=\"fill:#6a5acd;stroke:#6a5acd;stroke-width:5;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M47 51H53C62 55 74 58 74 84H26C26 58 38 55 47 51Z\" style=\"fill:#6a5acd;stroke:#6a5acd;stroke-width:5;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M26.06 19L38 19Q50 28 62 19L73.94 19C73.05 42.24 61.64 45.16 53 49H47C38.36 45.16 26.95 42.24 26.06 19Z\" style=\"fill:#ffc53d;stroke:none\"/><path d=\"M26 84Q50 36 74 84Z\" style=\"fill:#ffc53d;stroke:none\"/><path d=\"M50 49V58\" style=\"fill:none;stroke:#ffc53d;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M21 13H79M21 87H79\" style=\"fill:none;stroke:#a99bff;stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round\"/>","2285_1mqxgzf":"<g filter=\"url(#afShadow)\"><path style=\"fill:url(#afg8fa3b8);stroke:none\" fill-rule=\"evenodd\" d=\"M32.7 8.0L67.3 8.0L66.9 21.7L64.1 21.3L63.7 10.4L52.0 10.4L52.0 13.6L50.8 14.8L48.0 13.6L48.0 10.4L36.3 10.4L35.9 21.3L34.7 21.7L48.0 21.7L49.6 19.3L49.6 15.2L50.4 15.2L50.4 19.3L52.0 21.7L65.7 21.7L77.3 26.5L77.3 27.7L75.3 28.1L68.1 24.1L65.3 23.3L52.0 23.3L52.0 24.1L48.4 24.1L48.0 23.3L34.7 23.3L24.7 28.1L23.1 28.1L22.7 26.9L23.5 26.1L31.5 22.5L34.3 22.1L33.1 21.7L32.7 8.0ZM34.7 8.8L33.9 9.2L34.3 10.0L35.1 9.6L34.7 8.8ZM65.3 8.8L64.9 9.6L65.7 10.0L66.1 8.8L65.3 8.8ZM47.2 11.2L47.6 21.3L46.8 21.3L47.2 11.2ZM52.4 11.2L53.2 12.4L53.2 21.3L52.4 21.3L52.4 11.2ZM34.7 23.7L35.9 23.7L35.9 84.8L48.0 85.2L48.0 87.2L35.5 87.2L35.5 89.2L31.5 89.2L32.3 85.2L33.1 85.2L33.1 24.1L34.7 23.7ZM65.3 23.7L66.9 24.1L66.9 85.2L67.7 85.2L68.5 89.2L64.5 89.2L64.5 87.2L52.0 87.2L52.0 85.2L64.1 85.2L64.1 23.7L65.3 23.7ZM46.8 23.7L48.0 24.1L48.0 61.9L46.8 61.9L46.8 23.7ZM52.0 24.1L53.2 24.1L53.2 61.9L52.0 61.9L52.0 24.1ZM46.8 62.3L48.0 62.3L48.0 63.9L46.4 63.5L46.8 62.3ZM52.0 62.3L53.6 62.3L53.6 63.5L52.0 63.9L52.0 62.3ZM39.1 64.3L48.0 64.3L48.0 68.7L47.2 68.7L47.6 71.5L46.8 71.5L46.8 69.1L39.1 68.7L39.1 64.3ZM52.0 64.3L60.9 64.3L60.9 68.7L53.2 69.1L53.2 71.5L52.4 71.5L52.8 68.7L52.0 68.7L52.0 64.3ZM38.3 65.5L38.7 67.5L37.9 67.5L38.3 65.5ZM49.2 65.5L50.8 65.5L51.2 71.5L48.8 71.5L49.2 65.5ZM61.3 65.5L62.1 65.5L62.1 67.5L61.3 67.5L61.3 65.5ZM41.6 71.9L58.4 71.9L59.6 73.1L59.2 76.7L54.4 77.1L54.4 77.9L56.4 77.9L56.8 80.3L52.0 80.3L52.0 79.1L52.8 79.1L52.0 78.3L53.6 78.3L54.0 77.1L51.6 77.1L51.6 90.0L52.8 90.4L52.8 92.0L47.2 92.0L47.2 90.4L48.4 90.4L48.4 77.1L46.0 77.1L46.4 78.3L48.0 78.3L47.2 78.7L48.0 79.1L48.0 80.3L43.2 80.3L43.2 79.1L44.4 79.1L43.6 77.9L45.6 77.9L45.6 77.1L41.2 77.1L40.4 76.3L40.4 73.1L41.6 71.9ZM42.4 73.9L42.0 74.3L58.8 74.3L42.4 73.9ZM45.6 78.7L45.2 79.1L46.8 79.1L45.6 78.7ZM53.6 78.7L53.2 79.1L54.8 79.1L53.6 78.7ZM43.2 80.7L48.0 80.7L48.0 82.0L43.2 82.0L43.2 80.7ZM52.0 80.7L56.8 80.7L56.8 82.0L52.0 82.0L52.0 80.7ZM43.2 82.4L48.0 82.4L48.0 83.6L43.2 83.6L43.2 82.4ZM52.0 82.4L56.8 82.4L56.8 83.6L52.0 83.6L52.0 82.4ZM43.2 84.0L48.0 84.0L48.0 84.8L43.2 84.8L43.2 84.0ZM52.0 84.0L56.8 84.0L56.8 84.8L52.0 84.8L52.0 84.0ZM33.9 86.0L33.5 87.2L34.3 87.2L33.9 86.0ZM66.5 86.0L65.7 87.2L66.9 86.8L66.5 86.0Z\"/><path style=\"fill:url(#afgf3e6d0);stroke:none\" fill-rule=\"evenodd\" d=\"M47.2 11.2L47.6 21.3L46.8 21.3L47.2 11.2Z\"/><path style=\"fill:url(#afgf3e6d0);stroke:none\" fill-rule=\"evenodd\" d=\"M52.4 11.2L53.2 12.4L53.2 21.3L52.4 21.3L52.4 11.2Z\"/><path style=\"fill:url(#afgf3e6d0);stroke:none\" fill-rule=\"evenodd\" d=\"M46.8 23.7L48.0 24.1L48.0 61.9L46.8 61.9L46.8 23.7Z\"/><path style=\"fill:url(#afgf3e6d0);stroke:none\" fill-rule=\"evenodd\" d=\"M52.0 24.1L53.2 24.1L53.2 61.9L52.0 61.9L52.0 24.1Z\"/><path style=\"fill:url(#afgf0761c);stroke:none\" fill-rule=\"evenodd\" d=\"M39.1 64.3L48.0 64.3L48.0 68.7L47.2 68.7L47.6 71.5L46.8 71.5L46.8 69.1L39.1 68.7L39.1 64.3Z\"/><path style=\"fill:url(#afgf0761c);stroke:none\" fill-rule=\"evenodd\" d=\"M52.0 64.3L60.9 64.3L60.9 68.7L53.2 69.1L53.2 71.5L52.4 71.5L52.8 68.7L52.0 68.7L52.0 64.3Z\"/><path style=\"fill:url(#afg2f6fd0);stroke:none\" fill-rule=\"evenodd\" d=\"M41.6 71.9L58.4 71.9L59.6 73.1L59.2 76.7L54.4 77.1L54.4 77.9L56.4 77.9L56.8 80.3L52.0 80.3L52.0 79.1L52.8 79.1L52.0 78.3L53.6 78.3L54.0 77.1L51.6 77.1L51.6 90.0L52.8 90.4L52.8 92.0L47.2 92.0L47.2 90.4L48.4 90.4L48.4 77.1L46.0 77.1L46.4 78.3L48.0 78.3L47.2 78.7L48.0 79.1L48.0 80.3L43.2 80.3L43.2 79.1L44.4 79.1L43.6 77.9L45.6 77.9L45.6 77.1L41.2 77.1L40.4 76.3L40.4 73.1L41.6 71.9ZM42.4 73.9L42.0 74.3L58.8 74.3L42.4 73.9ZM45.6 78.7L45.2 79.1L46.8 79.1L45.6 78.7ZM53.6 78.7L53.2 79.1L54.8 79.1L53.6 78.7ZM43.2 80.7L48.0 80.7L48.0 82.0L43.2 82.0L43.2 80.7ZM52.0 80.7L56.8 80.7L56.8 82.0L52.0 82.0L52.0 80.7ZM43.2 82.4L48.0 82.4L48.0 83.6L43.2 83.6L43.2 82.4ZM52.0 82.4L56.8 82.4L56.8 83.6L52.0 83.6L52.0 82.4ZM43.2 84.0L48.0 84.0L48.0 84.8L43.2 84.8L43.2 84.0ZM52.0 84.0L56.8 84.0L56.8 84.8L52.0 84.8L52.0 84.0Z\"/><\/g>","2513_1p3yb7l":"<g filter=\"url(#afShadow)\"><path style=\"fill:url(#afg8fa3b8);stroke:none\" fill-rule=\"evenodd\" d=\"M27.0 14.5L31.2 14.5L31.2 36.5L28.5 36.9L27.8 35.7L28.1 39.9L31.2 39.9L31.2 77.6L68.4 77.2L68.4 80.2L31.2 79.8L31.2 82.9L35.4 82.9L36.5 84.0L36.5 85.5L21.7 85.5L21.7 83.6L22.4 82.9L27.0 82.9L27.0 43.7L27.8 43.3L26.6 43.3L26.6 38.4L26.2 39.5L24.0 39.2L24.0 37.3L26.6 37.3L26.6 36.1L27.4 36.1L27.0 14.5ZM68.8 14.5L73.0 14.5L72.6 36.1L73.4 36.1L73.4 37.3L75.7 37.3L75.7 39.5L73.0 39.9L73.4 43.0L72.6 43.3L72.6 82.5L77.2 82.9L78.3 84.0L77.9 85.5L63.5 85.5L63.5 83.6L64.3 82.9L68.8 82.9L69.2 43.3L68.4 43.0L68.4 40.3L71.5 39.9L71.9 38.8L71.1 39.5L28.5 39.5L28.5 37.3L71.9 37.3L71.9 36.5L68.8 36.9L68.8 14.5ZM28.9 16.0L28.1 16.7L29.7 17.1L29.7 16.0L28.9 16.0ZM70.7 16.0L70.0 16.7L71.5 17.1L71.5 16.0L70.7 16.0ZM28.9 22.4L28.1 23.2L29.7 23.6L29.7 22.4L28.9 22.4ZM70.7 22.4L70.0 23.2L71.5 23.6L71.5 22.4L70.7 22.4ZM28.9 25.9L28.1 26.6L29.7 27.0L29.7 25.9L28.9 25.9ZM70.7 25.9L70.0 26.6L71.5 27.0L71.5 25.9L70.7 25.9ZM18.6 28.5L21.7 28.9L22.1 47.1L21.3 47.9L19.0 47.9L18.3 47.1L18.6 28.5ZM78.3 28.5L81.4 28.9L81.0 47.9L77.9 47.5L78.3 28.5ZM28.9 29.3L28.1 30.0L29.7 30.4L29.7 29.3L28.9 29.3ZM70.7 29.3L70.0 30.0L71.5 30.4L71.5 29.3L70.7 29.3ZM15.2 30.4L17.9 30.4L17.9 46.0L15.2 46.0L15.2 30.4ZM82.1 30.4L84.8 30.8L84.4 46.0L81.7 45.6L82.1 30.4ZM12.6 32.3L14.5 32.3L14.5 44.1L12.2 43.7L12.6 32.3ZM28.9 32.7L28.1 33.5L29.7 33.8L29.7 32.7L28.9 32.7ZM70.7 32.7L70.0 33.5L71.5 33.8L71.5 32.7L70.7 32.7ZM85.5 32.3L87.4 32.3L87.4 44.1L85.2 43.7L85.5 32.3ZM22.4 36.1L23.6 36.1L23.6 40.3L22.4 40.3L22.4 36.1ZM76.0 36.1L77.6 36.5L77.6 40.3L76.0 40.3L76.0 36.1ZM8.0 37.3L11.8 37.3L11.8 39.5L8.0 39.5L8.0 37.3ZM73.4 37.6L73.0 39.2L73.4 37.6ZM87.8 37.3L91.6 37.3L92.0 38.8L91.6 39.5L87.8 39.5L87.8 37.3ZM70.3 43.3L70.0 43.7L71.9 43.7L70.3 43.3ZM28.9 45.2L28.1 46.0L29.7 46.4L29.7 45.2L28.9 45.2ZM70.7 45.2L70.0 46.0L71.5 46.4L71.5 45.2L70.7 45.2ZM29.3 48.3L28.1 49.0L28.5 49.8L29.7 49.8L29.3 48.3ZM70.7 48.7L70.0 49.4L71.5 49.8L71.5 48.7L70.7 48.7ZM28.9 52.1L28.1 52.9L29.3 53.6L29.7 52.1L28.9 52.1ZM70.7 52.1L70.0 53.2L71.5 53.2L71.5 52.1L70.7 52.1ZM28.9 55.5L28.1 55.9L28.5 57.0L29.7 56.7L29.7 55.5L28.9 55.5ZM70.7 55.5L70.0 55.9L70.3 57.0L71.5 56.7L70.7 55.5ZM28.9 58.9L28.1 59.7L28.5 60.5L29.7 60.1L28.9 58.9ZM70.7 58.9L70.0 59.3L70.3 60.5L71.5 60.1L70.7 58.9ZM28.9 62.4L28.1 63.1L28.5 63.9L29.7 63.5L29.7 62.4L28.9 62.4ZM70.7 62.4L70.0 62.7L70.3 63.9L71.5 63.5L70.7 62.4ZM29.3 79.8L28.1 80.6L28.5 81.4L29.7 81.4L29.3 79.8ZM71.1 79.8L70.0 80.2L70.3 81.4L71.5 81.4L71.1 79.8Z\"/><path style=\"fill:url(#afg2f6fd0);stroke:none\" fill-rule=\"evenodd\" d=\"M18.6 28.5L21.7 28.9L22.1 47.1L21.3 47.9L19.0 47.9L18.3 47.1L18.6 28.5Z\"/><path style=\"fill:url(#afg2f6fd0);stroke:none\" fill-rule=\"evenodd\" d=\"M78.3 28.5L81.4 28.9L81.0 47.9L77.9 47.5L78.3 28.5Z\"/><path style=\"fill:url(#afgd8a41c);stroke:none\" fill-rule=\"evenodd\" d=\"M15.2 30.4L17.9 30.4L17.9 46.0L15.2 46.0L15.2 30.4Z\"/><path style=\"fill:url(#afgd8a41c);stroke:none\" fill-rule=\"evenodd\" d=\"M82.1 30.4L84.8 30.8L84.4 46.0L81.7 45.6L82.1 30.4Z\"/><path style=\"fill:url(#afg2e8b45);stroke:none\" fill-rule=\"evenodd\" d=\"M12.6 32.3L14.5 32.3L14.5 44.1L12.2 43.7L12.6 32.3Z\"/><path style=\"fill:url(#afg2e8b45);stroke:none\" fill-rule=\"evenodd\" d=\"M85.5 32.3L87.4 32.3L87.4 44.1L85.2 43.7L85.5 32.3Z\"/><path style=\"fill:url(#afgb7bec9);stroke:none\" fill-rule=\"evenodd\" d=\"M22.4 36.1L23.6 36.1L23.6 40.3L22.4 40.3L22.4 36.1Z\"/><path style=\"fill:url(#afgb7bec9);stroke:none\" fill-rule=\"evenodd\" d=\"M76.0 36.1L77.6 36.5L77.6 40.3L76.0 40.3L76.0 36.1Z\"/><path style=\"fill:url(#afgb7bec9);stroke:none\" fill-rule=\"evenodd\" d=\"M8.0 37.3L11.8 37.3L11.8 39.5L8.0 39.5L8.0 37.3Z\"/><path style=\"fill:url(#afgb7bec9);stroke:none\" fill-rule=\"evenodd\" d=\"M87.8 37.3L91.6 37.3L92.0 38.8L91.6 39.5L87.8 39.5L87.8 37.3Z\"/><\/g>","709_9kmouy":"<g filter=\"url(#afShadow)\"><rect x=\"8\" y=\"40.5\" width=\"84\" height=\"8\" rx=\"3\" style=\"fill:url(#afg4f8dff);stroke:none\"/><rect x=\"12.5\" y=\"49\" width=\"75\" height=\"3.6\" rx=\"0\" style=\"fill:url(#afg8fa3b8);stroke:none\"/><rect x=\"15\" y=\"52\" width=\"6.4\" height=\"19\" rx=\"0\" style=\"fill:url(#afg8fa3b8);stroke:none\"/><rect x=\"78.6\" y=\"52\" width=\"6.4\" height=\"19\" rx=\"0\" style=\"fill:url(#afg8fa3b8);stroke:none\"/><rect x=\"8\" y=\"69.5\" width=\"21\" height=\"4.8\" rx=\"2\" style=\"fill:url(#afg8fa3b8);stroke:none\"/><rect x=\"71\" y=\"69.5\" width=\"21\" height=\"4.8\" rx=\"2\" style=\"fill:url(#afg8fa3b8);stroke:none\"/><rect x=\"43\" y=\"30.6\" width=\"14\" height=\"4.2\" rx=\"0\" style=\"fill:url(#afgf3e6d0);stroke:none\"/><rect x=\"36.6\" y=\"25\" width=\"6\" height=\"14.8\" rx=\"2\" style=\"fill:url(#afgf0761c);stroke:none\"/><rect x=\"57.4\" y=\"25\" width=\"6\" height=\"14.8\" rx=\"2\" style=\"fill:url(#afgf0761c);stroke:none\"/><rect x=\"43\" y=\"28.6\" width=\"2.6\" height=\"8.2\" rx=\"1\" style=\"fill:url(#afgc94f12);stroke:none\"/><rect x=\"54.4\" y=\"28.6\" width=\"2.6\" height=\"8.2\" rx=\"1\" style=\"fill:url(#afgc94f12);stroke:none\"/><\/g>","1685_1mb7wbk":"<g filter=\"url(#afShadow)\"><path style=\"fill:url(#afgb7bec9);stroke:none\" fill-rule=\"evenodd\" d=\"M45.7 19.1L49.3 19.1L49.8 20.0L48.0 20.5L44.8 23.7L41.1 30.9L39.8 38.6L40.2 43.2L42.1 46.4L41.1 46.8L39.3 46.4L37.1 44.1L35.7 40.9L35.2 35.0L38.9 24.6L41.6 21.4L45.7 19.1ZM51.1 20.5L55.2 20.5L57.5 22.8L58.9 27.3L58.9 30.5L58.4 32.3L55.2 31.8L53.9 30.5L52.0 30.5L50.2 31.8L48.9 34.6L48.9 38.6L49.8 40.0L53.9 40.5L55.2 40.9L55.2 41.8L49.8 47.7L45.7 48.2L43.4 46.4L42.5 44.1L42.1 35.9L44.8 27.3L47.5 23.2L51.1 20.5ZM80.6 28.7L83.8 29.1L84.7 30.0L82.9 30.5L80.2 33.2L77.5 38.2L75.2 46.4L75.2 53.6L77.0 56.8L75.7 57.3L73.4 56.4L71.1 53.6L70.2 49.5L70.7 43.2L72.5 37.3L75.2 32.3L77.5 30.0L80.6 28.7ZM86.6 30.5L89.7 30.9L91.5 33.7L92.0 42.7L90.2 49.1L87.0 55.0L82.9 58.2L80.2 58.2L77.5 54.1L77.9 43.6L81.6 35.0L84.7 31.4L86.6 30.5ZM52.5 32.3L71.1 37.3L69.8 43.2L68.4 43.6L51.1 38.6L50.2 37.7L50.2 35.5L51.1 33.2L52.5 32.3ZM19.4 38.2L24.3 38.2L24.3 39.1L23.0 39.1L18.9 42.7L14.4 51.4L13.0 57.7L13.0 62.3L13.9 65.9L15.7 68.2L14.8 68.6L10.3 65.9L8.5 61.8L8.0 55.0L9.8 48.2L12.5 43.2L15.7 40.0L19.4 38.2ZM27.5 39.1L30.7 39.6L33.0 41.4L34.8 45.9L34.8 51.8L34.3 52.7L32.5 52.7L28.4 50.5L25.3 51.8L23.4 55.4L23.4 59.5L25.3 61.4L27.5 60.9L30.7 61.8L30.7 63.2L25.7 69.1L20.7 70.4L17.1 68.2L15.7 65.0L15.7 55.4L17.1 50.5L21.2 43.2L24.8 40.0L27.5 39.1ZM55.7 48.6L59.8 48.6L61.6 49.1L61.6 50.0L57.5 52.3L53.0 60.0L50.7 70.0L51.1 75.9L53.0 79.5L51.1 79.5L48.9 78.6L46.1 74.5L45.7 65.4L49.3 55.0L51.1 52.3L55.7 48.6ZM63.8 50.5L66.1 50.5L69.3 53.2L70.2 56.4L69.8 66.3L67.5 72.7L63.8 78.2L59.8 80.9L57.0 80.9L54.3 78.2L53.4 75.4L53.9 65.4L57.5 56.4L61.1 51.8L63.8 50.5ZM27.1 52.7L29.3 52.7L46.6 57.7L44.8 64.5L26.2 59.5L25.3 58.6L25.3 55.0L27.1 52.7Z\"/><path style=\"fill:url(#afg2f6fd0);stroke:none\" fill-rule=\"evenodd\" d=\"M45.7 19.1L49.3 19.1L49.8 20.0L48.0 20.5L44.8 23.7L41.1 30.9L39.8 38.6L40.2 43.2L42.1 46.4L41.1 46.8L39.3 46.4L37.1 44.1L35.7 40.9L35.2 35.0L38.9 24.6L41.6 21.4L45.7 19.1Z\"/><path style=\"fill:url(#afg5a94e6);stroke:none\" fill-rule=\"evenodd\" d=\"M51.1 20.5L55.2 20.5L57.5 22.8L58.9 27.3L58.9 30.5L58.4 32.3L55.2 31.8L53.9 30.5L52.0 30.5L50.2 31.8L48.9 34.6L48.9 38.6L49.8 40.0L53.9 40.5L55.2 40.9L55.2 41.8L49.8 47.7L45.7 48.2L43.4 46.4L42.5 44.1L42.1 35.9L44.8 27.3L47.5 23.2L51.1 20.5Z\"/><path style=\"fill:url(#afg2f6fd0);stroke:none\" fill-rule=\"evenodd\" d=\"M80.6 28.7L83.8 29.1L84.7 30.0L82.9 30.5L80.2 33.2L77.5 38.2L75.2 46.4L75.2 53.6L77.0 56.8L75.7 57.3L73.4 56.4L71.1 53.6L70.2 49.5L70.7 43.2L72.5 37.3L75.2 32.3L77.5 30.0L80.6 28.7Z\"/><path style=\"fill:url(#afg5a94e6);stroke:none\" fill-rule=\"evenodd\" d=\"M86.6 30.5L89.7 30.9L91.5 33.7L92.0 42.7L90.2 49.1L87.0 55.0L82.9 58.2L80.2 58.2L77.5 54.1L77.9 43.6L81.6 35.0L84.7 31.4L86.6 30.5Z\"/><path style=\"fill:url(#afg2e8b45);stroke:none\" fill-rule=\"evenodd\" d=\"M19.4 38.2L24.3 38.2L24.3 39.1L23.0 39.1L18.9 42.7L14.4 51.4L13.0 57.7L13.0 62.3L13.9 65.9L15.7 68.2L14.8 68.6L10.3 65.9L8.5 61.8L8.0 55.0L9.8 48.2L12.5 43.2L15.7 40.0L19.4 38.2Z\"/><path style=\"fill:url(#afg4fae68);stroke:none\" fill-rule=\"evenodd\" d=\"M27.5 39.1L30.7 39.6L33.0 41.4L34.8 45.9L34.8 51.8L34.3 52.7L32.5 52.7L28.4 50.5L25.3 51.8L23.4 55.4L23.4 59.5L25.3 61.4L27.5 60.9L30.7 61.8L30.7 63.2L25.7 69.1L20.7 70.4L17.1 68.2L15.7 65.0L15.7 55.4L17.1 50.5L21.2 43.2L24.8 40.0L27.5 39.1Z\"/><path style=\"fill:url(#afg2e8b45);stroke:none\" fill-rule=\"evenodd\" d=\"M55.7 48.6L59.8 48.6L61.6 49.1L61.6 50.0L57.5 52.3L53.0 60.0L50.7 70.0L51.1 75.9L53.0 79.5L51.1 79.5L48.9 78.6L46.1 74.5L45.7 65.4L49.3 55.0L51.1 52.3L55.7 48.6Z\"/><path style=\"fill:url(#afg4fae68);stroke:none\" fill-rule=\"evenodd\" d=\"M63.8 50.5L66.1 50.5L69.3 53.2L70.2 56.4L69.8 66.3L67.5 72.7L63.8 78.2L59.8 80.9L57.0 80.9L54.3 78.2L53.4 75.4L53.9 65.4L57.5 56.4L61.1 51.8L63.8 50.5Z\"/><\/g>","689_jcxnwb":"<g filter=\"url(#afShadow)\"><path style=\"fill:url(#afgb9a889);stroke:none\" fill-rule=\"evenodd\" d=\"M25.5 30.2L32.1 30.2L34.0 31.6L34.4 30.2L48.6 30.2L49.1 45.3L18.9 45.8L18.4 43.9L19.3 41.5L23.6 39.6L21.2 39.6L21.2 37.7L25.5 30.2ZM51.9 30.2L64.2 30.2L64.6 31.6L67.5 30.2L75.5 30.7L78.3 36.3L77.4 40.6L78.8 39.1L79.7 39.6L81.6 45.3L80.7 46.2L52.4 45.8L50.9 43.9L50.9 31.1L51.9 30.2ZM26.4 47.2L48.6 47.6L48.6 68.4L40.1 68.9L40.1 67.9L38.2 67.0L36.3 68.9L8.9 69.8L8.0 66.0L9.9 62.7L12.7 63.7L14.6 66.0L14.6 64.2L10.8 61.3L10.8 59.4L14.1 54.2L16.0 48.6L17.4 47.6L26.4 47.2ZM51.9 47.2L83.5 48.1L85.9 53.3L85.9 55.2L84.4 56.1L87.8 56.6L92.0 66.0L91.5 69.3L75.5 69.3L74.1 67.0L71.7 67.0L72.2 68.9L52.8 68.9L50.9 66.5L50.9 48.1L51.9 47.2Z\"/><path style=\"fill:url(#afg8f7a5e);stroke:none\" fill-rule=\"evenodd\" d=\"M51.9 30.2L64.2 30.2L64.6 31.6L67.5 30.2L75.5 30.7L78.3 36.3L77.4 40.6L78.8 39.1L79.7 39.6L81.6 45.3L80.7 46.2L52.4 45.8L50.9 43.9L50.9 31.1L51.9 30.2Z\"/><path style=\"fill:url(#afga08a6c);stroke:none\" fill-rule=\"evenodd\" d=\"M26.4 47.2L48.6 47.6L48.6 68.4L40.1 68.9L40.1 67.9L38.2 67.0L36.3 68.9L8.9 69.8L8.0 66.0L9.9 62.7L12.7 63.7L14.6 66.0L14.6 64.2L10.8 61.3L10.8 59.4L14.1 54.2L16.0 48.6L17.4 47.6L26.4 47.2Z\"/><path style=\"fill:url(#afgc9b89a);stroke:none\" fill-rule=\"evenodd\" d=\"M51.9 47.2L83.5 48.1L85.9 53.3L85.9 55.2L84.4 56.1L87.8 56.6L92.0 66.0L91.5 69.3L75.5 69.3L74.1 67.0L71.7 67.0L72.2 68.9L52.8 68.9L50.9 66.5L50.9 48.1L51.9 47.2Z\"/><\/g>","601_w32efj":"<g filter=\"url(#afShadow)\"><path d=\"M50 7L41.500 18L42.700 62H50Z\" style=\"fill:url(#afg8fa3b8);stroke:none\"/><path d=\"M50 7L58.500 18L57.300 62H50Z\" style=\"fill:url(#afg8fc0ff);stroke:none\"/><rect x=\"46\" y=\"66\" width=\"8\" height=\"17\" rx=\"0\" style=\"fill:url(#afgc94f12);stroke:none\"/><path d=\"M46.800 72L53.200 70M46.800 77.500L53.200 75.500\" style=\"fill:none;stroke:url(#afuffc56e);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round\"/><rect x=\"30.5\" y=\"60.5\" width=\"39\" height=\"7.6\" rx=\"3.8\" style=\"fill:url(#afgffb648);stroke:none\"/><ellipse cx=\"50\" cy=\"86.6\" rx=\"5.6\" ry=\"5.6\" style=\"fill:url(#afgffb648);stroke:none\"/><\/g>","4955_1kzmr38":"<g filter=\"url(#afShadow)\"><path style=\"fill:url(#afg4f6078);stroke:none\" fill-rule=\"evenodd\" d=\"M35.6 9.9L40.6 16.0L47.8 18.8L52.2 18.8L58.8 16.6L62.7 13.2L64.4 9.9L68.8 12.7L66.0 18.8L56.1 23.2L48.9 24.3L39.5 21.5L32.9 17.7L31.8 12.1L35.6 9.9ZM27.9 13.2L30.1 13.2L32.3 22.1L32.3 24.3L29.0 25.4L26.8 24.9L24.6 16.0L25.1 14.4L27.9 13.2ZM70.4 13.2L75.4 14.4L73.2 25.4L67.7 24.3L70.4 13.2ZM22.4 15.5L23.5 16.0L25.7 26.0L21.8 34.8L16.3 33.7L9.7 30.4L9.7 28.7L13.5 22.1L17.9 17.7L22.4 15.5ZM77.1 15.5L82.1 17.1L86.5 21.5L90.3 28.2L90.3 30.4L80.4 34.8L78.2 34.3L74.9 27.1L74.9 23.2L77.1 15.5ZM28.4 19.9L27.3 21.0L27.9 22.6L30.1 22.6L30.1 19.9L28.4 19.9ZM71.0 19.9L69.9 20.4L69.9 22.1L72.1 22.6L72.7 20.4L71.0 19.9ZM33.4 20.4L41.7 24.3L48.9 26.0L49.4 27.1L48.9 40.9L43.9 44.2L35.6 46.4L31.2 46.4L27.9 44.8L23.5 38.1L26.2 28.2L27.3 27.1L34.5 25.4L33.4 20.4ZM65.5 20.4L66.6 20.4L65.5 24.9L72.7 27.1L76.5 35.9L76.5 38.7L74.9 42.0L68.8 46.4L64.4 46.4L56.1 44.2L52.8 42.5L51.1 40.3L51.1 26.5L61.1 23.2L65.5 20.4ZM10.2 32.6L20.7 37.0L17.9 43.6L13.0 42.0L8.0 38.1L10.2 32.6ZM89.2 32.6L90.9 34.3L92.0 38.1L87.0 42.0L82.1 43.6L79.3 37.0L89.2 32.6ZM32.3 39.8L31.8 42.5L34.0 42.5L34.5 40.3L32.3 39.8ZM66.6 39.8L65.5 40.3L65.5 42.0L68.2 42.5L68.2 39.8L66.6 39.8ZM51.7 43.6L58.8 47.0L67.7 48.1L67.7 53.6L66.6 54.7L59.9 54.7L51.7 52.5L51.7 43.6ZM25.1 44.2L27.3 46.4L30.7 47.5L30.1 51.4L31.2 54.7L28.4 54.1L26.2 51.9L25.1 44.2ZM46.7 44.2L49.4 44.8L48.9 52.5L40.1 54.7L32.9 54.1L31.8 51.9L32.9 48.1L39.5 47.5L46.7 44.2ZM74.3 44.2L74.9 49.2L73.2 53.0L68.8 54.7L69.9 52.5L69.3 48.1L72.1 47.0L74.3 44.2ZM46.1 54.7L49.4 55.3L49.4 62.4L47.8 64.1L36.7 63.5L33.4 60.2L34.0 56.9L46.1 54.7ZM51.1 54.7L66.6 56.9L66.6 60.8L63.3 63.5L52.2 64.1L51.1 63.5L51.1 54.7ZM29.0 55.8L31.8 56.9L31.8 60.8L34.0 63.5L33.4 68.0L30.1 66.9L29.0 55.8ZM71.0 55.8L71.6 58.0L69.9 66.9L67.1 68.5L66.0 63.5L68.2 60.8L68.2 56.9L71.0 55.8ZM35.6 64.6L40.6 65.8L48.9 65.8L48.9 74.0L42.3 72.9L35.6 70.2L35.6 64.6ZM63.3 64.6L65.5 66.3L65.5 68.5L63.8 70.7L56.1 73.5L51.1 74.0L51.7 65.8L59.4 65.8L63.3 64.6ZM30.1 69.1L38.4 73.5L48.3 75.7L49.4 77.4L49.4 81.8L42.8 81.8L32.9 76.8L29.0 73.5L30.1 69.1ZM68.8 69.1L70.4 69.6L71.6 72.4L68.8 75.7L58.8 81.2L51.1 82.3L51.7 75.7L61.6 73.5L68.8 69.1ZM27.3 74.6L39.5 82.3L50.0 84.5L62.2 81.8L69.3 77.4L71.6 74.6L73.2 74.6L74.9 77.9L68.8 84.0L61.6 87.9L56.1 89.5L48.3 90.1L37.3 87.3L32.3 84.5L25.7 78.5L27.3 74.6Z\"/><path style=\"fill:url(#afge08a12);stroke:none\" fill-rule=\"evenodd\" d=\"M35.6 9.9L40.6 16.0L47.8 18.8L52.2 18.8L58.8 16.6L62.7 13.2L64.4 9.9L68.8 12.7L66.0 18.8L56.1 23.2L48.9 24.3L39.5 21.5L32.9 17.7L31.8 12.1L35.6 9.9Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M22.4 15.5L23.5 16.0L25.7 26.0L21.8 34.8L16.3 33.7L9.7 30.4L9.7 28.7L13.5 22.1L17.9 17.7L22.4 15.5Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M77.1 15.5L82.1 17.1L86.5 21.5L90.3 28.2L90.3 30.4L80.4 34.8L78.2 34.3L74.9 27.1L74.9 23.2L77.1 15.5Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M10.2 32.6L20.7 37.0L17.9 43.6L13.0 42.0L8.0 38.1L10.2 32.6Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M89.2 32.6L90.9 34.3L92.0 38.1L87.0 42.0L82.1 43.6L79.3 37.0L89.2 32.6Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M51.7 43.6L58.8 47.0L67.7 48.1L67.7 53.6L66.6 54.7L59.9 54.7L51.7 52.5L51.7 43.6Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M46.7 44.2L49.4 44.8L48.9 52.5L40.1 54.7L32.9 54.1L31.8 51.9L32.9 48.1L39.5 47.5L46.7 44.2Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M46.1 54.7L49.4 55.3L49.4 62.4L47.8 64.1L36.7 63.5L33.4 60.2L34.0 56.9L46.1 54.7Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M51.1 54.7L66.6 56.9L66.6 60.8L63.3 63.5L52.2 64.1L51.1 63.5L51.1 54.7Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M35.6 64.6L40.6 65.8L48.9 65.8L48.9 74.0L42.3 72.9L35.6 70.2L35.6 64.6Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M63.3 64.6L65.5 66.3L65.5 68.5L63.8 70.7L56.1 73.5L51.1 74.0L51.7 65.8L59.4 65.8L63.3 64.6Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M30.1 69.1L38.4 73.5L48.3 75.7L49.4 77.4L49.4 81.8L42.8 81.8L32.9 76.8L29.0 73.5L30.1 69.1Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M68.8 69.1L70.4 69.6L71.6 72.4L68.8 75.7L58.8 81.2L51.1 82.3L51.7 75.7L61.6 73.5L68.8 69.1Z\"/><path style=\"fill:url(#afge08a12);stroke:none\" fill-rule=\"evenodd\" d=\"M27.3 74.6L39.5 82.3L50.0 84.5L62.2 81.8L69.3 77.4L71.6 74.6L73.2 74.6L74.9 77.9L68.8 84.0L61.6 87.9L56.1 89.5L48.3 90.1L37.3 87.3L32.3 84.5L25.7 78.5L27.3 74.6Z\"/><\/g>","921_1ewzodn":"<g filter=\"url(#afShadow)\"><path d=\"M41.6 32.2L61.4 32.2L79.2 34.7L88.5 38.1L90.5 40.1L90.5 42.1L86.6 44.1L85.1 41.6L76.2 38.6L55.9 36.7L27.3 38.1L17.4 40.6L13.9 42.6L13.4 44.1L12.0 44.1L9.5 42.1L9.5 40.1L12.0 38.1L19.9 35.2Z\" style=\"fill:url(#afgc94f12);stroke:none\"/><path d=\"M8.0 43.6L11.0 45.6L16.9 47.5L37 49.5L37 63.3L20.4 62.4L9.5 58.9L8.0 57.4Z\" style=\"fill:url(#afgf0761c);stroke:none\"/><path d=\"M91.5 43.1L92.0 57.4L90.5 58.9L78.2 62.4L59 63.3L59 49.5L85.6 46.5L90.5 44.6Z\" style=\"fill:url(#afgf0761c);stroke:none\"/><rect x=\"35.5\" y=\"45.3\" width=\"25.6\" height=\"22.6\" rx=\"3.5\" style=\"fill:url(#afgffc53d);stroke:none\"/><rect x=\"40.5\" y=\"50\" width=\"15.6\" height=\"13.2\" rx=\"1.5\" style=\"fill:url(#afgf0761c);stroke:none\"/><path d=\"M38 56.600H49.500\" style=\"fill:none;stroke:url(#afuffc53d);stroke-width:4;stroke-linecap:round;stroke-linejoin:round\"/><ellipse cx=\"84.3\" cy=\"53.6\" rx=\"2.1\" ry=\"2.1\" style=\"fill:url(#afg2a1206);stroke:none\"/><ellipse cx=\"76.1\" cy=\"55.3\" rx=\"2.1\" ry=\"2.1\" style=\"fill:url(#afg2a1206);stroke:none\"/><ellipse cx=\"67.8\" cy=\"56\" rx=\"2.1\" ry=\"2.1\" style=\"fill:url(#afg2a1206);stroke:none\"/><\/g>","1944_9by8h5":"<g filter=\"url(#afShadow)\"><path style=\"fill:url(#afg4f6078);stroke:none\" fill-rule=\"evenodd\" d=\"M26.2 15.9L28.2 15.9L41.6 22.2L42.1 27.0L39.7 26.5L27.7 20.2L25.8 20.2L18.6 25.0L18.6 21.2L26.2 15.9ZM72.3 15.9L74.2 15.9L78.1 19.3L80.5 20.2L81.9 21.7L81.4 25.0L75.2 20.7L72.3 20.2L58.4 27.0L57.9 22.6L72.3 15.9ZM25.8 22.2L27.7 22.2L42.1 29.4L41.6 35.1L36.8 40.4L34.9 58.2L29.6 55.8L25.3 55.8L24.8 54.3L23.8 45.2L19.0 27.0L25.8 22.2ZM72.3 22.2L74.2 22.2L80.0 26.0L81.0 27.0L81.0 28.9L77.1 41.4L75.2 55.3L70.4 55.8L65.6 58.2L63.7 41.8L62.7 39.4L58.4 35.1L58.4 29.4L72.3 22.2ZM42.1 36.6L42.6 43.3L40.2 48.1L39.2 59.6L36.8 60.1L36.3 57.7L38.2 41.4L42.1 36.6ZM57.4 36.6L61.8 40.9L63.7 56.2L63.2 60.1L60.8 59.6L60.3 49.5L57.4 42.8L57.4 36.6ZM24.8 57.2L29.1 57.2L35.8 60.6L36.3 62.0L35.4 63.0L35.4 66.8L29.1 63.0L23.4 63.0L24.8 57.2ZM71.4 57.2L75.2 57.2L76.6 63.0L70.9 63.0L64.6 66.8L64.6 63.0L63.7 61.0L68.0 58.2L71.4 57.2ZM38.2 61.0L39.7 61.0L41.1 63.0L41.1 67.3L40.2 69.2L38.2 69.2L36.8 66.3L38.2 61.0ZM60.3 61.0L61.8 61.0L63.2 63.4L63.2 66.8L61.8 69.2L60.3 69.2L58.9 66.8L58.9 63.4L60.3 61.0ZM24.3 63.9L30.1 64.9L35.8 69.7L33.4 72.6L33.0 76.4L29.6 78.3L26.2 72.6L21.9 70.2L18.6 70.2L24.3 63.9ZM73.3 63.9L76.6 64.4L77.1 65.8L80.5 69.2L81.4 69.2L81.4 70.2L78.1 70.2L75.2 71.6L71.8 75.0L70.4 78.3L67.5 76.9L67.0 73.5L64.2 69.7L68.5 65.8L73.3 63.9ZM41.6 68.7L42.6 73.5L34.4 75.9L34.9 73.0L37.3 70.6L39.2 71.1L41.1 70.2L41.6 68.7ZM57.9 69.2L60.8 71.1L62.7 70.6L65.6 73.5L66.1 75.9L57.9 73.5L57.9 69.2ZM17.6 71.1L21.9 71.6L24.3 73.0L27.2 76.4L27.7 78.8L23.4 80.2L9.0 79.8L9.4 76.4L17.6 71.1ZM80.0 71.1L83.8 71.6L88.6 74.5L90.6 76.4L91.5 79.3L87.7 80.2L76.6 80.2L72.8 79.3L72.3 77.8L73.8 75.0L77.1 72.1L80.0 71.1ZM41.6 75.0L42.6 75.0L43.0 76.9L42.6 79.8L35.4 81.7L35.4 77.4L41.6 75.0ZM57.4 75.0L65.1 77.4L65.1 81.7L57.9 80.2L57.4 75.0ZM32.0 78.3L32.5 80.7L26.2 83.6L11.4 84.1L8.0 83.1L8.0 81.2L23.8 81.7L32.0 78.3ZM67.5 78.3L76.2 81.7L88.2 81.7L92.0 80.7L92.0 83.6L73.8 83.6L67.5 80.7L67.5 78.3Z\"/><path style=\"fill:url(#afge08a12);stroke:none\" fill-rule=\"evenodd\" d=\"M26.2 15.9L28.2 15.9L41.6 22.2L42.1 27.0L39.7 26.5L27.7 20.2L25.8 20.2L18.6 25.0L18.6 21.2L26.2 15.9Z\"/><path style=\"fill:url(#afge08a12);stroke:none\" fill-rule=\"evenodd\" d=\"M72.3 15.9L74.2 15.9L78.1 19.3L80.5 20.2L81.9 21.7L81.4 25.0L75.2 20.7L72.3 20.2L58.4 27.0L57.9 22.6L72.3 15.9Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M42.1 36.6L42.6 43.3L40.2 48.1L39.2 59.6L36.8 60.1L36.3 57.7L38.2 41.4L42.1 36.6Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M57.4 36.6L61.8 40.9L63.7 56.2L63.2 60.1L60.8 59.6L60.3 49.5L57.4 42.8L57.4 36.6Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M38.2 61.0L39.7 61.0L41.1 63.0L41.1 67.3L40.2 69.2L38.2 69.2L36.8 66.3L38.2 61.0Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M60.3 61.0L61.8 61.0L63.2 63.4L63.2 66.8L61.8 69.2L60.3 69.2L58.9 66.8L58.9 63.4L60.3 61.0Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M41.6 68.7L42.6 73.5L34.4 75.9L34.9 73.0L37.3 70.6L39.2 71.1L41.1 70.2L41.6 68.7Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M57.9 69.2L60.8 71.1L62.7 70.6L65.6 73.5L66.1 75.9L57.9 73.5L57.9 69.2Z\"/><path style=\"fill:url(#afgc94f12);stroke:none\" fill-rule=\"evenodd\" d=\"M17.6 71.1L21.9 71.6L24.3 73.0L27.2 76.4L27.7 78.8L23.4 80.2L9.0 79.8L9.4 76.4L17.6 71.1Z\"/><path style=\"fill:url(#afgc94f12);stroke:none\" fill-rule=\"evenodd\" d=\"M80.0 71.1L83.8 71.6L88.6 74.5L90.6 76.4L91.5 79.3L87.7 80.2L76.6 80.2L72.8 79.3L72.3 77.8L73.8 75.0L77.1 72.1L80.0 71.1Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M41.6 75.0L42.6 75.0L43.0 76.9L42.6 79.8L35.4 81.7L35.4 77.4L41.6 75.0Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M57.4 75.0L65.1 77.4L65.1 81.7L57.9 80.2L57.4 75.0Z\"/><path style=\"fill:url(#afgc94f12);stroke:none\" fill-rule=\"evenodd\" d=\"M32.0 78.3L32.5 80.7L26.2 83.6L11.4 84.1L8.0 83.1L8.0 81.2L23.8 81.7L32.0 78.3Z\"/><path style=\"fill:url(#afgc94f12);stroke:none\" fill-rule=\"evenodd\" d=\"M67.5 78.3L76.2 81.7L88.2 81.7L92.0 80.7L92.0 83.6L73.8 83.6L67.5 80.7L67.5 78.3Z\"/><\/g>","412_1bgdy4p":"<path d=\"M16.38 8.30L18.29 8.66L18.29 11.34L16.38 11.70L15.71 13.31L16.81 14.92L14.92 16.81L13.31 15.71L11.70 16.38L11.34 18.29L8.66 18.29L8.30 16.38L6.69 15.71L5.08 16.81L3.19 14.92L4.29 13.31L3.62 11.70L1.71 11.34L1.71 8.66L3.62 8.30L4.29 6.69L3.19 5.08L5.08 3.19L6.69 4.29L8.30 3.62L8.66 1.71L11.34 1.71L11.70 3.62L13.31 4.29L14.92 3.19L16.81 5.08L15.71 6.69Z\" style=\"fill:#8fa3b8;stroke:none\"/><circle cx=\"10\" cy=\"10\" r=\"3\" style=\"fill:#3a4a63;stroke:none\"/>","42_7i3zj0":"<path d=\"M4 7.6h11M12 4.4l3.2 3.2\" style=\"fill:none;stroke:#4f8dff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M16 12.4H5M8 15.6l-3.2-3.2\" style=\"fill:none;stroke:#8fc0ff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round\"/>","38_1pb67jn":"<path d=\"M10 4.5v11M4.5 10h11\" style=\"fill:none;stroke:#34c77b;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round\"/>","104_2xfyd5":"<path d=\"M7 9V6.6a3 3 0 0 1 6 0V9\" style=\"fill:none;stroke:#8fa3b8;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round\"/><rect x=\"4.2\" y=\"8.4\" width=\"11.6\" height=\"8.8\" rx=\"2.2\" style=\"fill:#ffb648;stroke:none\"/><circle cx=\"10\" cy=\"12.8\" r=\"1.5\" style=\"fill:#2a1206;stroke:none\"/>","41_nhdqp3":"<path d=\"M4 6h12M4 10h12M4 14h12\" style=\"fill:none;stroke:#f3e6d0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round\"/>","81_do69p7":"<rect x=\"2.2\" y=\"3.6\" width=\"15.6\" height=\"5.4\" rx=\"1.4\" style=\"fill:#ffb648;stroke:none\"/><rect x=\"2.2\" y=\"11\" width=\"15.6\" height=\"5.4\" rx=\"1.4\" style=\"fill:#e08a12;stroke:none\"/><path d=\"M6.4 5.2v2.2\" style=\"fill:none;stroke:#2a1206;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M13.2 12.6v2.2\" style=\"fill:none;stroke:#2a1206;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round\"/>","187_is5h5i":"<rect x=\"2.4\" y=\"2.4\" width=\"15.2\" height=\"15.2\" rx=\"2.2\" style=\"fill:#f3e6d0;stroke:none\"/><path d=\"M5.4 6.4h9.2M5.4 10h4\" style=\"fill:none;stroke:#b9a889;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M8 12.6l2.6 2.8 4.8-6.4\" style=\"fill:none;stroke:#156b3d;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round\"/>","84_17f4mhb":"<path d=\"M7.4 2.6h5.2\" style=\"fill:none;stroke:#a99bff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M10 2.8v2\" style=\"fill:none;stroke:#a99bff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round\"/><circle cx=\"10\" cy=\"11.2\" r=\"6.8\" style=\"fill:#6a5acd;stroke:none\"/><path d=\"M10 7.6v3.6l2.4 1.8\" style=\"fill:none;stroke:#ffc53d;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round\"/>","170_1khuy6":"<path d=\"M8.4 11.6a3.4 3.4 0 0 0 5 .3l2.2-2.2a3.4 3.4 0 0 0-4.8-4.8l-1.2 1.2\" style=\"fill:none;stroke:#6a5acd;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M11.6 8.4a3.4 3.4 0 0 0-5-.3L4.4 10.3a3.4 3.4 0 0 0 4.8 4.8l1.2-1.2\" style=\"fill:none;stroke:#a99bff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round\"/>","55_9luq2c":"<path d=\"M10 15.8V5.2M10 4.6L5.2 9.4M10 4.6l4.8 4.8\" style=\"fill:none;stroke:#34c77b;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round\"/>","126_n9330h":"<circle cx=\"4.5\" cy=\"10\" r=\"1.7\" style=\"fill:#f3e6d0;stroke:none\"/><circle cx=\"10\" cy=\"10\" r=\"1.7\" style=\"fill:#f3e6d0;stroke:none\"/><circle cx=\"15.5\" cy=\"10\" r=\"1.7\" style=\"fill:#f3e6d0;stroke:none\"/>","39_1uizinb":"<path d=\"M6.6 4.2l9 5.8-9 5.8z\" style=\"fill:#34c77b;stroke:#34c77b;stroke-width:1.8;stroke-linejoin:round\"/>","57_156gzlp":"<rect x=\"4.6\" y=\"4.6\" width=\"10.8\" height=\"10.8\" rx=\"2.2\" style=\"fill:#ff6f61;stroke:none\"/>","107_uuzpu5":"<circle cx=\"10\" cy=\"11\" r=\"6.1\" style=\"fill:none;stroke:#a99bff;stroke-width:2\"/><path style=\"fill:none;stroke:#ffc53d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round\" d=\"M10 7.8V11l2.2 1.6\"/><path style=\"fill:none;stroke:#a99bff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round\" d=\"M7.6 2.8h4.8\"/>","201_1np08mn":"<path d=\"M6.2 4.4H4.2v1a3 3 0 0 0 2.2 2.8\" style=\"fill:none;stroke:#e08a12;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M13.8 4.4h2v1a3 3 0 0 1-2.2 2.8\" style=\"fill:none;stroke:#e08a12;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M10 11v3.6\" style=\"fill:none;stroke:#e08a12;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M5.8 2.8h8.4v4.4a4.2 4.2 0 0 1-8.4 0z\" style=\"fill:#ffc53d;stroke:none\"/><path d=\"M6.8 16.8h6.4\" style=\"fill:none;stroke:#ffb648;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round\"/>","142_921ogq":"<circle cx=\"10\" cy=\"10\" r=\"8.2\" style=\"fill:#4f8dff;stroke:none\"/><path d=\"M10 9.2v5\" style=\"fill:none;stroke:#ffffff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round\"/><circle cx=\"10\" cy=\"5.9\" r=\"1.35\" style=\"fill:#ffffff;stroke:none\"/>","80_vwxgff":"<path style=\"fill:none;stroke:#b7bec9;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round\" d=\"M1.6 10h16.8\"/><path style=\"fill:none;stroke:#2e8b45;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round\" d=\"M4.9 6.6v6.8M15.1 6.6v6.8\"/><path style=\"fill:none;stroke:#2f6fd0;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round\" d=\"M7.6 4.8v10.4M12.4 4.8v10.4\"/>","53_8v6b61":"<path style=\"fill:none;stroke:#4f8dff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round\" d=\"M3.4 15V9.4\"/><path style=\"fill:none;stroke:#34c77b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round\" d=\"M7.6 15V5\"/><path style=\"fill:none;stroke:#4f8dff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round\" d=\"M11.8 15v-3.8\"/><path style=\"fill:none;stroke:#4f8dff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round\" d=\"M16 15V7.2\"/>","71_18i4csc":"<path d=\"M5 2.8h7.6l3.9 3.9v9.3a1.4 1.4 0 0 1-1.4 1.4H5a1.4 1.4 0 0 1-1.4-1.4V4.2A1.4 1.4 0 0 1 5 2.8z\" style=\"fill:#8fc0ff;stroke:none\"/><path d=\"M12.6 2.8v3.9h3.9z\" style=\"fill:#4f8dff;stroke:none\"/><path d=\"M6.8 9.6h6.4M6.8 13h4\" style=\"fill:none;stroke:#1d3f73;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round\"/>","50_nzlu15":"<path d=\"M3.4 7h12M12.4 3.9L15.6 7\" style=\"fill:none;stroke:#4f8dff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M16.6 13h-12M7.6 16.1L4.4 13\" style=\"fill:none;stroke:#8fc0ff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round\"/>","105_1vx1k4":"<path d=\"M6.2 4.4H4.2v1a3 3 0 0 0 2.2 2.8\" style=\"fill:none;stroke:#e08a12;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M13.8 4.4h2v1a3 3 0 0 1-2.2 2.8\" style=\"fill:none;stroke:#e08a12;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M10 11v3.6\" style=\"fill:none;stroke:#e08a12;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M5.8 2.8h8.4v4.4a4.2 4.2 0 0 1-8.4 0z\" style=\"fill:#ffc53d;stroke:none\"/><path d=\"M6.8 16.8h6.4\" style=\"fill:none;stroke:#ffb648;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round\"/>","38_ptsl7u":"<path d=\"M10 4.4v11.4M5 9.2l5-5 5 5\" style=\"fill:none;stroke:#34c77b;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round\"/>","26_1bwgl1w":"<path d=\"M4 10h12\" style=\"fill:none;stroke:#a99bff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round\"/>","59_v5bu2s":"<rect x=\"3.5\" y=\"3.5\" width=\"13\" height=\"13\" rx=\"3\" style=\"fill:none;stroke:#b9a889;stroke-width:1.9;stroke-linejoin:round\"/>","76_uc2gpy":"<circle cx=\"10\" cy=\"10\" r=\"8.2\" style=\"fill:#4f8dff;stroke:none\"/><path d=\"M10 9.2v5\" style=\"fill:none;stroke:#ffffff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round\"/><circle cx=\"10\" cy=\"5.9\" r=\"1.35\" style=\"fill:#ffffff;stroke:none\"/>","50_gkhi9y":"<path d=\"M10 15.5v-11M5.5 9L10 4.5 14.5 9\" style=\"fill:none;stroke:#f3e6d0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round\"/>","51_jtb9mo":"<path d=\"M10 4.5v11M5.5 11l4.5 4.5 4.5-4.5\" style=\"fill:none;stroke:#f3e6d0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round\"/>","130_19prab2":"<path d=\"M8.2 11.8a3 3 0 0 1 0-4.2l2.1-2.1a3 3 0 1 1 4.2 4.2l-1 1\" style=\"fill:none;stroke:#6a5acd;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M11.8 8.2a3 3 0 0 1 0 4.2l-2.1 2.1a3 3 0 1 1-4.2-4.2l1-1\" style=\"fill:none;stroke:#a99bff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round\"/>","100_you16l":"<rect x=\"2.6\" y=\"2.6\" width=\"14.8\" height=\"14.8\" rx=\"3.4\" style=\"fill:#34c77b;stroke:none\"/><path d=\"M6.3 10.3l2.7 2.7 4.7-5.4\" style=\"fill:none;stroke:#ffffff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round\"/>","54_1lph7bd":"<rect x=\"6.8\" y=\"2.6\" width=\"10.6\" height=\"10.6\" rx=\"2\" style=\"fill:#34c77b;stroke:none\"/><rect x=\"2.6\" y=\"6.8\" width=\"10.6\" height=\"10.6\" rx=\"2\" style=\"fill:#a8f3c8;stroke:none\"/><path d=\"M5.4 10.6h5M5.4 13.8h3.2\" style=\"fill:none;stroke:#156b3d;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round\"/>","43_tez4i9":"<path d=\"M11.6 4.6l3.8 3.8-7.6 7.6-3.8-3.8z\" style=\"fill:#ffc53d;stroke:none\"/><path d=\"M13.4 2.8l3.8 3.8-1.8 1.8-3.8-3.8z\" style=\"fill:#ff6f61;stroke:none\"/><path d=\"M4 12.2l3.8 3.8H4z\" style=\"fill:#f3e6d0;stroke:none\"/><path d=\"M4 14.4l1.6 1.6H4z\" style=\"fill:#2a1206;stroke:none\"/>","34_1cstbm7":"<path style=\"fill:none;stroke:#34c77b;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round\" d=\"M10 4v12M4 10h12\"/>","278_jq6scg":"<path style=\"fill:none;stroke:#b9a889;stroke-width:7;stroke-linecap:round;stroke-linejoin:round\" d=\"M18 62v20a5 5 0 0 0 5 5h54a5 5 0 0 0 5-5V62\"/><path style=\"fill:none;stroke:#ffb648;stroke-width:6;stroke-linecap:round;stroke-linejoin:round\" d=\"M35 73H65\"/><path style=\"fill:none;stroke:#34c77b;stroke-width:8;stroke-linecap:round;stroke-linejoin:round\" d=\"M50 12V52M33 36L50 53L67 36\"/>","58_10apr00":"<path style=\"fill:#ffb648;stroke:none\" d=\"M5 1.7h6.7l4.1 4.1v10.9a1.6 1.6 0 0 1-1.6 1.6H5a1.6 1.6 0 0 1-1.6-1.6V3.3A1.6 1.6 0 0 1 5 1.7z\"/><path style=\"fill:#e08a12;stroke:none\" d=\"M11.7 1.7v4.1h4.1z\"/><path style=\"fill:none;stroke:#2a1206;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round\" d=\"M6.7 10.4h5.8M6.7 13.6h3.6\"/>","70_xz6l7i":"<path style=\"fill:#ffb648;stroke:none\" d=\"M5 1.7h6.7l4.1 4.1v10.9a1.6 1.6 0 0 1-1.6 1.6H5a1.6 1.6 0 0 1-1.6-1.6V3.3A1.6 1.6 0 0 1 5 1.7z\"/><path style=\"fill:#e08a12;stroke:none\" d=\"M11.7 1.7v4.1h4.1z\"/><path style=\"fill:none;stroke:#2a1206;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round\" d=\"M6.7 10.4h5.8M6.7 13.6h3.6\"/>","41_540cqc":"<path style=\"fill:#e08a12;stroke:none\" d=\"M2.5 5.2a1.3 1.3 0 0 1 1.3-1.3h4.1a1.3 1.3 0 0 1 1 .5l1.3 1.6h6a1.3 1.3 0 0 1 1.3 1.3V10h-15z\"/><rect style=\"fill:#ffc53d;stroke:none\" x=\"2.5\" y=\"7.6\" width=\"15\" height=\"9.4\" rx=\"1.5\"/>","92_wg4ni9":"<rect style=\"fill:#b9a889;stroke:none\" x=\"3.6\" y=\"3.2\" width=\"12.8\" height=\"15\" rx=\"1.8\"/><rect style=\"fill:#f3e6d0;stroke:none\" x=\"5.4\" y=\"5.6\" width=\"9.2\" height=\"10.8\" rx=\"0.8\"/><rect style=\"fill:#8fa3b8;stroke:none\" x=\"7\" y=\"1.8\" width=\"6\" height=\"3.4\" rx=\"1.2\"/><path style=\"fill:none;stroke:#4f8dff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round\" d=\"M7.4 10.2h5.2M7.4 13.2h3.4\"/>","30_1tu26ku":"<path style=\"fill:none;stroke:#f3e6d0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round\" d=\"M8 5l5 5-5 5\"/>","83_1tg569s":"<path style=\"fill:none;stroke:#ff6f61;stroke-width:2;stroke-linecap:round;stroke-linejoin:round\" d=\"M3.6 5.6h12.8\"/><path style=\"fill:none;stroke:#ff6f61;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round\" d=\"M8 5.2V3.6h4v1.6\"/><path style=\"fill:#ff6f61;stroke:none\" d=\"M5.3 6.6h9.4l-.75 9.5a1.4 1.4 0 0 1-1.4 1.3H7.45a1.4 1.4 0 0 1-1.4-1.3z\"/><path style=\"fill:none;stroke:#b93a2e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round\" d=\"M8.5 9.3v5M11.5 9.3v5\"/>","144_18yyn6a":"<path style=\"fill:#f0761c;stroke:none\" d=\"M10 18c3.3 0 5.6-2.2 5.6-5.2 0-3.9-3.9-5.4-3.9-9.3-2.4 1.2-3.6 3-3.6 4.7-1.1 0-1.8-.9-2-2.1C4.9 7.5 4.2 9.4 4.2 11.6 4.2 15.2 6.6 18 10 18z\"/><path style=\"fill:#ffc53d;stroke:none\" d=\"M10 16.6c1.5 0 2.6-1 2.6-2.5 0-1.7-1.6-2.5-2-4.2-1.5 1-2.9 2.4-2.9 4.2 0 1.5 1 2.5 2.3 2.5z\"/>","214_dtnior":"<ellipse style=\"fill:#f3e6d0;stroke:none\" cx=\"11.6\" cy=\"3.5\" rx=\"2\" ry=\"2\"/><path style=\"fill:none;stroke:#f3e6d0;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round\" d=\"M10.6 7.2l3.2 2.2M10.4 7.4L7.2 8.8\"/><path style=\"fill:none;stroke:#4f8dff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round\" d=\"M11.1 6.9L9.7 10.3\"/><path style=\"fill:none;stroke:#f3e6d0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round\" d=\"M9.5 10.8l2.4 2.5.4 4M9.3 10.9L7 13.5l-1.4 3.2\"/>","62_awficv":"<rect style=\"fill:#3a4a63;stroke:none\" x=\"4.8\" y=\"1.7\" width=\"10.4\" height=\"16.6\" rx=\"2.1\"/><rect style=\"fill:#8fc0ff;stroke:none\" x=\"6\" y=\"3.6\" width=\"8\" height=\"11.6\" rx=\"0.8\"/><path style=\"fill:none;stroke:#156b3d;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round\" d=\"M12.2 8.5a2.6 2.6 0 1 0 .5 2.4\"/><path style=\"fill:none;stroke:#156b3d;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round\" d=\"M12.7 6.3v2.4h-2.4\"/>","74_1ld3ke5":"<rect style=\"fill:#3a4a63;stroke:none\" x=\"4.8\" y=\"1.7\" width=\"10.4\" height=\"16.6\" rx=\"2.1\"/><rect style=\"fill:#8fc0ff;stroke:none\" x=\"6\" y=\"3.6\" width=\"8\" height=\"11.6\" rx=\"0.8\"/><path style=\"fill:none;stroke:#156b3d;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round\" d=\"M12.2 8.5a2.6 2.6 0 1 0 .5 2.4\"/><path style=\"fill:none;stroke:#156b3d;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round\" d=\"M12.7 6.3v2.4h-2.4\"/>","78_a9352a":"<path style=\"fill:none;stroke:#ffc53d;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round\" d=\"M4 10a6 6 0 1 0 1.9-4.4\"/><path style=\"fill:none;stroke:#ffc53d;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round\" d=\"M3.6 3v3.1h3.1\"/><path style=\"fill:#6a5acd;stroke:none\" d=\"M6.83 8.9v2.67c0 .69 1.42 1.25 3.17 1.25s3.17-.56 3.17-1.25V8.9z\"/><ellipse style=\"fill:#a99bff;stroke:none\" cx=\"10\" cy=\"8.9\" rx=\"3.17\" ry=\"1.25\"/>","71_14ed56u":"<path style=\"fill:#ffb648;stroke:none\" d=\"M5 1.7h6.7l4.1 4.1v10.9a1.6 1.6 0 0 1-1.6 1.6H5a1.6 1.6 0 0 1-1.6-1.6V3.3A1.6 1.6 0 0 1 5 1.7z\"/><path style=\"fill:#e08a12;stroke:none\" d=\"M11.7 1.7v4.1h4.1z\"/><path style=\"fill:none;stroke:#2a1206;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round\" d=\"M9.6 8.75v5M9.6 13.75L7.5 11.7M9.6 13.75l2.1-2.05\"/>","64_1sffmgp":"<path style=\"fill:#8fc0ff;stroke:none\" d=\"M5 1.7h6.7l4.1 4.1v10.9a1.6 1.6 0 0 1-1.6 1.6H5a1.6 1.6 0 0 1-1.6-1.6V3.3A1.6 1.6 0 0 1 5 1.7z\"/><path style=\"fill:#4f8dff;stroke:none\" d=\"M11.7 1.7v4.1h4.1z\"/><path style=\"fill:none;stroke:#1d3f73;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round\" d=\"M6.7 9.6h5.8M6.7 12.1h5.8M6.7 14.6h3.3\"/>","69_e44d01":"<path style=\"fill:none;stroke:#b9a889;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round\" d=\"M2.8 12.6v3a1.7 1.7 0 0 0 1.7 1.7h11a1.7 1.7 0 0 0 1.7-1.7v-3\"/><path style=\"fill:none;stroke:#ff6f61;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round\" d=\"M10 13.2V3.6M10 3.6L6.3 7.3M10 3.6l3.7 3.7\"/>","44_w34ioq":"<path style=\"fill:none;stroke:#f3e6d0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round\" d=\"M5.5 5.5l9 9M14.5 5.5l-9 9\"/>","107_3p67np":"<path style=\"fill:none;stroke:#8fa3b8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round\" d=\"M7.3 9.6V6.6A2.7 2.7 0 0 1 12.3 5.2\"/><rect style=\"fill:#ffc53d;stroke:none\" x=\"4.4\" y=\"9\" width=\"11.2\" height=\"8.4\" rx=\"2\"/><ellipse style=\"fill:#2a1206;stroke:none\" cx=\"10\" cy=\"12.6\" rx=\"1.3\" ry=\"1.3\"/><path style=\"fill:none;stroke:#2a1206;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round\" d=\"M10 13v1.9\"/>","55_1m6n1ns":"<path style=\"fill:none;stroke:#34c77b;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round\" d=\"M10 15.5V5M10 5l-4.3 4.3M10 5l4.3 4.3\"/>","51_1ceqfj0":"<path style=\"fill:none;stroke:#ffb648;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round\" d=\"M10 4.5V15M10 15l-4.3-4.3M10 15l4.3-4.3\"/>","57_19iojab":"<path style=\"fill:none;stroke:#ffb648;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round\" d=\"M10 4.5V15M10 15l-4.3-4.3M10 15l4.3-4.3\"/>","65_1ec426f":"<path d=\"M11.6 4.6l3.8 3.8-7.6 7.6-3.8-3.8z\" style=\"fill:#ffc53d;stroke:none\"/><path d=\"M13.4 2.8l3.8 3.8-1.8 1.8-3.8-3.8z\" style=\"fill:#ff6f61;stroke:none\"/><path d=\"M4 12.2l3.8 3.8H4z\" style=\"fill:#f3e6d0;stroke:none\"/><path d=\"M4 14.4l1.6 1.6H4z\" style=\"fill:#2a1206;stroke:none\"/>","96_11agqw4":"<rect style=\"fill:#34c77b;stroke:none\" x=\"3.4\" y=\"3.4\" width=\"10\" height=\"10\" rx=\"2\"/><rect style=\"fill:#a8f3c8;stroke:none\" x=\"6.8\" y=\"6.8\" width=\"10\" height=\"10\" rx=\"2\"/><path style=\"fill:none;stroke:#156b3d;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round\" d=\"M9.4 10.6h4.8M9.4 13.4h4.8\"/>","67_1tw4czy":"<path style=\"fill:none;stroke:#b9a889;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round\" d=\"M2.8 12.6v3a1.7 1.7 0 0 0 1.7 1.7h11a1.7 1.7 0 0 0 1.7-1.7v-3\"/><path style=\"fill:none;stroke:#4f8dff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round\" d=\"M10 13.2V3.6M10 3.6L6.3 7.3M10 3.6l3.7 3.7\"/>","80_spcmbu":"<rect style=\"fill:#4f8dff;stroke:none\" x=\"3.4\" y=\"3.8\" width=\"3.6\" height=\"5.6\" rx=\"0.8\"/><rect style=\"fill:#8fc0ff;stroke:none\" x=\"7.8\" y=\"3.8\" width=\"8.8\" height=\"5.6\" rx=\"0.8\"/><rect style=\"fill:#ffb648;stroke:none\" x=\"3.4\" y=\"12.2\" width=\"8\" height=\"3.6\" rx=\"0.8\"/><path style=\"fill:none;stroke:#b9a889;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round\" d=\"M2.8 10.2h14.4M2.8 16.6h14.4\"/>","72_1idk4zm":"<path style=\"fill:none;stroke:#ff6f61;stroke-width:2;stroke-linecap:round;stroke-linejoin:round\" d=\"M3.6 5.6h12.8\"/><path style=\"fill:none;stroke:#ff6f61;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round\" d=\"M8 5.2V3.6h4v1.6\"/><path style=\"fill:#ff6f61;stroke:none\" d=\"M5.3 6.6h9.4l-.75 9.5a1.4 1.4 0 0 1-1.4 1.3H7.45a1.4 1.4 0 0 1-1.4-1.3z\"/><path style=\"fill:none;stroke:#b93a2e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round\" d=\"M8.5 9.3v5M11.5 9.3v5\"/>","115_2iwbaq":"<path style=\"fill:none;stroke:#f0761c;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round\" d=\"M4 16l6.4-6.4\"/><path style=\"fill:#8fa3b8;stroke:none\" d=\"M10.6 2.9a.9.9 0 0 1 1.3 0l5.2 5.2a.9.9 0 0 1 0 1.3l-2 2a.9.9 0 0 1-1.3 0L8.6 6.2a.9.9 0 0 1 0-1.3z\"/><path style=\"fill:none;stroke:#ffffff;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round\" d=\"M11.4 4.8l1.6 1.6\"/>","138_13y9m0f":"<path style=\"fill:#f0761c;stroke:none\" d=\"M5.2 15.4c0-3.4 2-5.2 4.8-5.2s4.8 1.8 4.8 5.2z\"/><path style=\"fill:#ffc56e;stroke:none\" d=\"M7.6 15.4c0-1.7 1-2.6 2.4-2.6s2.4.9 2.4 2.6z\"/><path style=\"fill:none;stroke:#8fa3b8;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round\" d=\"M3.4 16h13.2\"/><path style=\"fill:none;stroke:#ffc53d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round\" d=\"M10 8.4V3.6M7.5 5.6L10 3.6l2.5 2\"/>","116_tbbrji":"<path style=\"fill:#a99bff;stroke:none\" d=\"M5.6 15.4c0-3.2 1.9-4.9 4.4-4.9s4.4 1.7 4.4 4.9z\"/><path style=\"fill:none;stroke:#8fa3b8;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round\" d=\"M4.4 16h11.2\"/><path style=\"fill:none;stroke:#ffc53d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round\" d=\"M10 8.2V4.6\"/>","572_3bbtz3":"<rect style=\"fill:#8fc0ff;stroke:none\" x=\"16\" y=\"8\" width=\"68\" height=\"84\" rx=\"7\"/><path style=\"fill:#4f8dff;stroke:none\" d=\"M16 28V15a7 7 0 0 1 7-7h54a7 7 0 0 1 7 7v13z\"/><path style=\"fill:none;stroke:#ffffff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round\" d=\"M27 18.5H48\"/><rect style=\"fill:#ffffff;stroke:none\" x=\"26\" y=\"35\" width=\"13\" height=\"11\" rx=\"3\"/><rect style=\"fill:#ffffff;stroke:none\" x=\"26\" y=\"50\" width=\"13\" height=\"11\" rx=\"3\"/><rect style=\"fill:#ffffff;stroke:none\" x=\"26\" y=\"65\" width=\"13\" height=\"11\" rx=\"3\"/><path style=\"fill:none;stroke:#1d3f73;stroke-width:5;stroke-linecap:round;stroke-linejoin:round\" d=\"M46 40.5H72M46 55.5H66M46 70.5H70\"/><ellipse style=\"fill:#1d3f73;stroke:none\" cx=\"46\" cy=\"82\" rx=\"2.4\" ry=\"2.4\"/><ellipse style=\"fill:#1d3f73;stroke:none\" cx=\"54\" cy=\"82\" rx=\"2.4\" ry=\"2.4\"/><ellipse style=\"fill:#1d3f73;stroke:none\" cx=\"62\" cy=\"82\" rx=\"2.4\" ry=\"2.4\"/>","264_1c18v4x":"<g filter=\"url(#afShadow)\"><g class=\"ig ig-1-0\"><path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:url(#afgffc56e);stroke:none\" transform=\"translate(33.5 28.9) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:url(#afgc94f12);stroke:none\" transform=\"translate(33.5 28.9) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:url(#afgf0761c);stroke:none\" transform=\"translate(33.5 28.9) scale(0.33)\"/><\/g><\/g>","528_51i7kn":"<g filter=\"url(#afShadow)\"><g class=\"ig ig-2-0\"><path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:url(#afgffc56e);stroke:none\" transform=\"translate(17 28.9) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:url(#afgc94f12);stroke:none\" transform=\"translate(17 28.9) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:url(#afgf0761c);stroke:none\" transform=\"translate(17 28.9) scale(0.33)\"/><\/g><g class=\"ig ig-2-1\"><path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:url(#afgffc56e);stroke:none\" transform=\"translate(50 28.9) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:url(#afgc94f12);stroke:none\" transform=\"translate(50 28.9) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:url(#afgf0761c);stroke:none\" transform=\"translate(50 28.9) scale(0.33)\"/><\/g><\/g>","792_kbdrb4":"<g filter=\"url(#afShadow)\"><g class=\"ig ig-3-0\"><path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:url(#afgffc56e);stroke:none\" transform=\"translate(17 40.8) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:url(#afgc94f12);stroke:none\" transform=\"translate(17 40.8) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:url(#afgf0761c);stroke:none\" transform=\"translate(17 40.8) scale(0.33)\"/><\/g><g class=\"ig ig-3-1\"><path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:url(#afgffc56e);stroke:none\" transform=\"translate(50 40.8) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:url(#afgc94f12);stroke:none\" transform=\"translate(50 40.8) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:url(#afgf0761c);stroke:none\" transform=\"translate(50 40.8) scale(0.33)\"/><\/g><g class=\"ig ig-3-2\"><path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:url(#afgffc56e);stroke:none\" transform=\"translate(33.5 17) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:url(#afgc94f12);stroke:none\" transform=\"translate(33.5 17) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:url(#afgf0761c);stroke:none\" transform=\"translate(33.5 17) scale(0.33)\"/><\/g><\/g>","1055_ke4q5w":"<g filter=\"url(#afShadow)\"><g class=\"ig ig-4-0\"><path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:url(#afgffc56e);stroke:none\" transform=\"translate(0.5 40.8) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:url(#afgc94f12);stroke:none\" transform=\"translate(0.5 40.8) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:url(#afgf0761c);stroke:none\" transform=\"translate(0.5 40.8) scale(0.33)\"/><\/g><g class=\"ig ig-4-1\"><path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:url(#afgffc56e);stroke:none\" transform=\"translate(33.5 40.8) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:url(#afgc94f12);stroke:none\" transform=\"translate(33.5 40.8) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:url(#afgf0761c);stroke:none\" transform=\"translate(33.5 40.8) scale(0.33)\"/><\/g><g class=\"ig ig-4-2\"><path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:url(#afgffc56e);stroke:none\" transform=\"translate(66.5 40.8) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:url(#afgc94f12);stroke:none\" transform=\"translate(66.5 40.8) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:url(#afgf0761c);stroke:none\" transform=\"translate(66.5 40.8) scale(0.33)\"/><\/g><g class=\"ig ig-4-3\"><path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:url(#afgffc56e);stroke:none\" transform=\"translate(17 17) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:url(#afgc94f12);stroke:none\" transform=\"translate(17 17) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:url(#afgf0761c);stroke:none\" transform=\"translate(17 17) scale(0.33)\"/><\/g><\/g>","1319_socevf":"<g filter=\"url(#afShadow)\"><g class=\"ig ig-5-0\"><path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:url(#afgffc56e);stroke:none\" transform=\"translate(0.5 40.8) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:url(#afgc94f12);stroke:none\" transform=\"translate(0.5 40.8) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:url(#afgf0761c);stroke:none\" transform=\"translate(0.5 40.8) scale(0.33)\"/><\/g><g class=\"ig ig-5-1\"><path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:url(#afgffc56e);stroke:none\" transform=\"translate(33.5 40.8) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:url(#afgc94f12);stroke:none\" transform=\"translate(33.5 40.8) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:url(#afgf0761c);stroke:none\" transform=\"translate(33.5 40.8) scale(0.33)\"/><\/g><g class=\"ig ig-5-2\"><path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:url(#afgffc56e);stroke:none\" transform=\"translate(66.5 40.8) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:url(#afgc94f12);stroke:none\" transform=\"translate(66.5 40.8) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:url(#afgf0761c);stroke:none\" transform=\"translate(66.5 40.8) scale(0.33)\"/><\/g><g class=\"ig ig-5-3\"><path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:url(#afgffc56e);stroke:none\" transform=\"translate(17 17) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:url(#afgc94f12);stroke:none\" transform=\"translate(17 17) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:url(#afgf0761c);stroke:none\" transform=\"translate(17 17) scale(0.33)\"/><\/g><g class=\"ig ig-5-4\"><path d=\"M41.9 26.3L75.7 26.3L75.7 29.0L56.8 42.5L24.3 41.2Z\" style=\"fill:url(#afgffc56e);stroke:none\" transform=\"translate(50 17) scale(0.33)\"/><path d=\"M79.8 30.4L82.5 30.4L92.0 56.1L74.4 71.0L69.0 72.4L60.8 45.3Z\" style=\"fill:url(#afgc94f12);stroke:none\" transform=\"translate(50 17) scale(0.33)\"/><path d=\"M20.2 45.3L56.8 46.6L64.9 73.7L8.0 73.7Z\" style=\"fill:url(#afgf0761c);stroke:none\" transform=\"translate(50 17) scale(0.33)\"/><\/g><\/g>","1184_1vymd4w":"<g filter=\"url(#afShadow)\"><g class=\"gear gl\"><path d=\"M26.5 24.5L32.5 24.5L33.1 29.8L36.4 30.5L37.1 31.8L39.1 31.8L41.1 29.2L43.1 29.2L47.0 33.1L46.4 35.8L44.4 37.1L45.7 41.7L51.0 43.1L51.0 49.7L45.7 50.3L44.4 53.6L47.0 58.9L42.4 63.6L38.4 60.3L33.1 62.2L32.5 67.5L25.9 67.5L25.2 62.2L20.6 60.3L17.3 63.6L15.3 62.9L12.0 59.6L12.0 57.6L14.6 55.0L13.3 51.0L8.0 49.7L8.0 42.4L12.6 42.4L14.6 38.4L12.0 35.1L12.0 33.1L15.9 29.2L17.9 29.2L19.9 31.8L24.5 30.5L26.5 24.5ZM27.2 36.4L23.9 37.8L20.6 41.1L19.2 44.4L19.9 50.3L25.9 55.6L32.5 55.6L37.8 51.7L39.1 43.7L35.1 37.8L27.2 36.4Z\" fill-rule=\"evenodd\" style=\"fill:url(#afg8fa3b8);stroke:none\"/><ellipse cx=\"29.2\" cy=\"46\" rx=\"4.8\" ry=\"4.8\" style=\"fill:url(#afgf0761c);stroke:none\"/><\/g><g class=\"gear gr\"><path d=\"M66.9 33.1L74.1 33.1L74.1 37.8L78.1 39.7L80.1 39.7L84.1 37.1L88.0 41.1L88.0 43.1L85.4 45.0L86.7 50.3L92.0 51.0L92.0 57.6L87.4 58.3L85.4 61.6L85.4 63.6L88.0 65.5L88.0 67.5L84.1 71.5L82.1 71.5L80.1 68.9L74.8 70.2L74.1 75.5L66.9 75.5L66.2 70.8L62.2 68.9L56.9 71.5L53.0 67.5L53.0 65.5L55.6 63.6L54.3 58.9L49.0 58.3L49.0 51.0L54.3 50.3L55.6 47.0L55.6 45.7L53.0 43.7L53.0 41.7L56.9 37.8L58.9 37.8L60.9 40.4L66.2 38.4L66.9 33.1ZM68.9 44.4L64.9 45.7L61.6 49.0L60.3 55.6L61.6 59.6L64.9 62.9L72.2 64.2L76.8 62.2L79.4 58.9L80.1 51.0L74.8 45.0L68.9 44.4Z\" fill-rule=\"evenodd\" style=\"fill:url(#afgf0761c);stroke:none\"/><ellipse cx=\"70.3\" cy=\"54.3\" rx=\"4.8\" ry=\"4.8\" style=\"fill:url(#afg8fa3b8);stroke:none\"/><\/g><\/g>","521_1a0k3n1":"<g filter=\"url(#afShadow)\"><path d=\"M13 31V81Q32 77 50 85Q68 77 87 81V31Z\" style=\"fill:url(#afg4f8dff);stroke:url(#afu4f8dff);stroke-width:5;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M50 30Q32 22 14 26V72Q32 68 50 76Z\" style=\"fill:url(#afgf3e6d0);stroke:url(#afuf3e6d0);stroke-width:2;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M50 30Q68 22 86 26V72Q68 68 50 76Z\" style=\"fill:url(#afgf3e6d0);stroke:url(#afuf3e6d0);stroke-width:2;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M50 30V76\" style=\"fill:none;stroke:url(#afub9a889);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M42 39L23 36.800M42 46.500L23 44.300M58 39L77 36.800M58 46.500L77 44.300\" style=\"fill:none;stroke:url(#afu1d3f73);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round\"/><g class=\"bk-leaf\"><path d=\"M50 30Q68 22 86 26V72Q68 68 50 76Z\" style=\"fill:url(#afgf3e6d0);stroke:url(#afuf3e6d0);stroke-width:2;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M58 39L77 36.800M58 46.500L77 44.300\" style=\"fill:none;stroke:url(#afu1d3f73);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round\"/><\/g><\/g>","725_1os68pg":"<g filter=\"url(#afShadow)\"><path d=\"M13 31V81Q32 77 50 85Q68 77 87 81V31Z\" style=\"fill:url(#afg4f8dff);stroke:url(#afu4f8dff);stroke-width:5;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M50 30Q32 22 14 26V72Q32 68 50 76Z\" style=\"fill:url(#afgf3e6d0);stroke:url(#afuf3e6d0);stroke-width:2;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M50 30Q68 22 86 26V72Q68 68 50 76Z\" style=\"fill:url(#afgf3e6d0);stroke:url(#afuf3e6d0);stroke-width:2;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M50 30V76\" style=\"fill:none;stroke:url(#afub9a889);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M42 39L23 36.800M42 46.500L23 44.300M42 54L23 51.800M42 61.500L31 59.300M58 39L77 36.800M58 46.500L77 44.300M58 54L77 51.800M58 61.500L69 59.300\" style=\"fill:none;stroke:url(#afu1d3f73);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round\"/><g class=\"bk-leaf\"><path d=\"M50 30Q68 22 86 26V72Q68 68 50 76Z\" style=\"fill:url(#afgf3e6d0);stroke:url(#afuf3e6d0);stroke-width:2;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M58 39L77 36.800M58 46.500L77 44.300M58 54L77 51.800M58 61.500L69 59.300\" style=\"fill:none;stroke:url(#afu1d3f73);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round\"/><\/g><\/g>","1435_9ajl7a":"<g filter=\"url(#afShadow)\"><defs><clipPath id=\"hgt30\"><path d=\"M26 16 H74 C74 42 62 45 53 49 H47 C38 45 26 42 26 16 Z\"><\/path><\/clipPath><clipPath id=\"hgb30\"><path d=\"M47 51 H53 C62 55 74 58 74 84 H26 C26 58 38 55 47 51 Z\"><\/path><\/clipPath><\/defs><path d=\"M26 16H74C74 42 62 45 53 49H47C38 45 26 42 26 16Z\" style=\"fill:url(#afg6a5acd);stroke:url(#afu6a5acd);stroke-width:5;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M47 51H53C62 55 74 58 74 84H26C26 58 38 55 47 51Z\" style=\"fill:url(#afg6a5acd);stroke:url(#afu6a5acd);stroke-width:5;stroke-linecap:round;stroke-linejoin:round\"/><g clip-path=\"url(#hgt30)\"><g class=\"hg-top hg-top-30\"><path d=\"M15 36 H85 V60 H15 Z\" style=\"fill:url(#afgffc53d);stroke:none\"><\/path><path class=\"hg-dip hg-dip-30\" d=\"M38 36 Q50 45 62 36 Z\" style=\"fill:url(#afg6a5acd);stroke:none\"><\/path><\/g><\/g><g clip-path=\"url(#hgb30)\"><path class=\"hg-bot hg-bot-30\" d=\"M22 86 Q50 64 78 86 Z\" style=\"fill:url(#afgffc53d);stroke:none\"><\/path><\/g><g class=\"hg-stream\"><circle class=\"hg-grain\" cx=\"49.0\" cy=\"52\" r=\"1.9\" style=\"fill:url(#afgffc53d);stroke:none;animation-delay:-0.00s\"><\/circle><circle class=\"hg-grain\" cx=\"51.0\" cy=\"52\" r=\"1.9\" style=\"fill:url(#afgffc53d);stroke:none;animation-delay:-0.36s\"><\/circle><circle class=\"hg-grain\" cx=\"49.0\" cy=\"52\" r=\"1.9\" style=\"fill:url(#afgffc53d);stroke:none;animation-delay:-0.72s\"><\/circle><circle class=\"hg-grain\" cx=\"51.6\" cy=\"52\" r=\"1.9\" style=\"fill:url(#afgffc53d);stroke:none;animation-delay:-1.08s\"><\/circle><circle class=\"hg-grain\" cx=\"48.4\" cy=\"52\" r=\"1.9\" style=\"fill:url(#afgffc53d);stroke:none;animation-delay:-1.44s\"><\/circle><\/g><path d=\"M21 13H79M21 87H79\" style=\"fill:none;stroke:url(#afua99bff);stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round\"/><\/g>","1435_10af4fz":"<g filter=\"url(#afShadow)\"><defs><clipPath id=\"hgt45\"><path d=\"M26 16 H74 C74 42 62 45 53 49 H47 C38 45 26 42 26 16 Z\"><\/path><\/clipPath><clipPath id=\"hgb45\"><path d=\"M47 51 H53 C62 55 74 58 74 84 H26 C26 58 38 55 47 51 Z\"><\/path><\/clipPath><\/defs><path d=\"M26 16H74C74 42 62 45 53 49H47C38 45 26 42 26 16Z\" style=\"fill:url(#afg6a5acd);stroke:url(#afu6a5acd);stroke-width:5;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M47 51H53C62 55 74 58 74 84H26C26 58 38 55 47 51Z\" style=\"fill:url(#afg6a5acd);stroke:url(#afu6a5acd);stroke-width:5;stroke-linecap:round;stroke-linejoin:round\"/><g clip-path=\"url(#hgt45)\"><g class=\"hg-top hg-top-45\"><path d=\"M15 28 H85 V60 H15 Z\" style=\"fill:url(#afgffc53d);stroke:none\"><\/path><path class=\"hg-dip hg-dip-45\" d=\"M38 28 Q50 37 62 28 Z\" style=\"fill:url(#afg6a5acd);stroke:none\"><\/path><\/g><\/g><g clip-path=\"url(#hgb45)\"><path class=\"hg-bot hg-bot-45\" d=\"M22 86 Q50 50 78 86 Z\" style=\"fill:url(#afgffc53d);stroke:none\"><\/path><\/g><g class=\"hg-stream\"><circle class=\"hg-grain\" cx=\"49.0\" cy=\"52\" r=\"1.9\" style=\"fill:url(#afgffc53d);stroke:none;animation-delay:-0.00s\"><\/circle><circle class=\"hg-grain\" cx=\"51.0\" cy=\"52\" r=\"1.9\" style=\"fill:url(#afgffc53d);stroke:none;animation-delay:-0.36s\"><\/circle><circle class=\"hg-grain\" cx=\"49.0\" cy=\"52\" r=\"1.9\" style=\"fill:url(#afgffc53d);stroke:none;animation-delay:-0.72s\"><\/circle><circle class=\"hg-grain\" cx=\"51.6\" cy=\"52\" r=\"1.9\" style=\"fill:url(#afgffc53d);stroke:none;animation-delay:-1.08s\"><\/circle><circle class=\"hg-grain\" cx=\"48.4\" cy=\"52\" r=\"1.9\" style=\"fill:url(#afgffc53d);stroke:none;animation-delay:-1.44s\"><\/circle><\/g><path d=\"M21 13H79M21 87H79\" style=\"fill:none;stroke:url(#afua99bff);stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round\"/><\/g>","1435_joka4s":"<g filter=\"url(#afShadow)\"><defs><clipPath id=\"hgt60\"><path d=\"M26 16 H74 C74 42 62 45 53 49 H47 C38 45 26 42 26 16 Z\"><\/path><\/clipPath><clipPath id=\"hgb60\"><path d=\"M47 51 H53 C62 55 74 58 74 84 H26 C26 58 38 55 47 51 Z\"><\/path><\/clipPath><\/defs><path d=\"M26 16H74C74 42 62 45 53 49H47C38 45 26 42 26 16Z\" style=\"fill:url(#afg6a5acd);stroke:url(#afu6a5acd);stroke-width:5;stroke-linecap:round;stroke-linejoin:round\"/><path d=\"M47 51H53C62 55 74 58 74 84H26C26 58 38 55 47 51Z\" style=\"fill:url(#afg6a5acd);stroke:url(#afu6a5acd);stroke-width:5;stroke-linecap:round;stroke-linejoin:round\"/><g clip-path=\"url(#hgt60)\"><g class=\"hg-top hg-top-60\"><path d=\"M15 19 H85 V60 H15 Z\" style=\"fill:url(#afgffc53d);stroke:none\"><\/path><path class=\"hg-dip hg-dip-60\" d=\"M38 19 Q50 28 62 19 Z\" style=\"fill:url(#afg6a5acd);stroke:none\"><\/path><\/g><\/g><g clip-path=\"url(#hgb60)\"><path class=\"hg-bot hg-bot-60\" d=\"M22 86 Q50 34 78 86 Z\" style=\"fill:url(#afgffc53d);stroke:none\"><\/path><\/g><g class=\"hg-stream\"><circle class=\"hg-grain\" cx=\"49.0\" cy=\"52\" r=\"1.9\" style=\"fill:url(#afgffc53d);stroke:none;animation-delay:-0.00s\"><\/circle><circle class=\"hg-grain\" cx=\"51.0\" cy=\"52\" r=\"1.9\" style=\"fill:url(#afgffc53d);stroke:none;animation-delay:-0.36s\"><\/circle><circle class=\"hg-grain\" cx=\"49.0\" cy=\"52\" r=\"1.9\" style=\"fill:url(#afgffc53d);stroke:none;animation-delay:-0.72s\"><\/circle><circle class=\"hg-grain\" cx=\"51.6\" cy=\"52\" r=\"1.9\" style=\"fill:url(#afgffc53d);stroke:none;animation-delay:-1.08s\"><\/circle><circle class=\"hg-grain\" cx=\"48.4\" cy=\"52\" r=\"1.9\" style=\"fill:url(#afgffc53d);stroke:none;animation-delay:-1.44s\"><\/circle><\/g><path d=\"M21 13H79M21 87H79\" style=\"fill:none;stroke:url(#afua99bff);stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round\"/><\/g>","38_7jr6t7":"<path style=\"fill:none;stroke:#f3e6d0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round\" d=\"M5 5l10 10M15 5L5 15\"/>","36_1pbs3nx":"<path style=\"fill:none;stroke:#f3e6d0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round\" d=\"M6 6l8 8M14 6l-8 8\"/>","4973_1vbtsqj":"<g filter=\"url(#afShadow)\"><path style=\"fill:url(#afg4f6078);stroke:none\" fill-rule=\"evenodd\" d=\"M35.6 9.9L40.6 16.0L47.8 18.8L52.2 18.8L58.8 16.6L62.7 13.2L64.4 9.9L68.8 12.7L66.0 18.8L56.1 23.2L48.9 24.3L39.5 21.5L32.9 17.7L31.8 12.1L35.6 9.9ZM27.9 13.2L30.1 13.2L32.3 22.1L32.3 24.3L29.0 25.4L26.8 24.9L24.6 16.0L25.1 14.4L27.9 13.2ZM70.4 13.2L75.4 14.4L73.2 25.4L67.7 24.3L70.4 13.2ZM22.4 15.5L23.5 16.0L25.7 26.0L21.8 34.8L16.3 33.7L9.7 30.4L9.7 28.7L13.5 22.1L17.9 17.7L22.4 15.5ZM77.1 15.5L82.1 17.1L86.5 21.5L90.3 28.2L90.3 30.4L80.4 34.8L78.2 34.3L74.9 27.1L74.9 23.2L77.1 15.5ZM28.4 19.9L27.3 21.0L27.9 22.6L30.1 22.6L30.1 19.9L28.4 19.9ZM71.0 19.9L69.9 20.4L69.9 22.1L72.1 22.6L72.7 20.4L71.0 19.9ZM33.4 20.4L41.7 24.3L48.9 26.0L49.4 27.1L48.9 40.9L43.9 44.2L35.6 46.4L31.2 46.4L27.9 44.8L23.5 38.1L26.2 28.2L27.3 27.1L34.5 25.4L33.4 20.4ZM65.5 20.4L66.6 20.4L65.5 24.9L72.7 27.1L76.5 35.9L76.5 38.7L74.9 42.0L68.8 46.4L64.4 46.4L56.1 44.2L52.8 42.5L51.1 40.3L51.1 26.5L61.1 23.2L65.5 20.4ZM10.2 32.6L20.7 37.0L17.9 43.6L13.0 42.0L8.0 38.1L10.2 32.6ZM89.2 32.6L90.9 34.3L92.0 38.1L87.0 42.0L82.1 43.6L79.3 37.0L89.2 32.6ZM32.3 39.8L31.8 42.5L34.0 42.5L34.5 40.3L32.3 39.8ZM66.6 39.8L65.5 40.3L65.5 42.0L68.2 42.5L68.2 39.8L66.6 39.8ZM51.7 43.6L58.8 47.0L67.7 48.1L67.7 53.6L66.6 54.7L59.9 54.7L51.7 52.5L51.7 43.6ZM25.1 44.2L27.3 46.4L30.7 47.5L30.1 51.4L31.2 54.7L28.4 54.1L26.2 51.9L25.1 44.2ZM46.7 44.2L49.4 44.8L48.9 52.5L40.1 54.7L32.9 54.1L31.8 51.9L32.9 48.1L39.5 47.5L46.7 44.2ZM74.3 44.2L74.9 49.2L73.2 53.0L68.8 54.7L69.9 52.5L69.3 48.1L72.1 47.0L74.3 44.2ZM46.1 54.7L49.4 55.3L49.4 62.4L47.8 64.1L36.7 63.5L33.4 60.2L34.0 56.9L46.1 54.7ZM51.1 54.7L66.6 56.9L66.6 60.8L63.3 63.5L52.2 64.1L51.1 63.5L51.1 54.7ZM29.0 55.8L31.8 56.9L31.8 60.8L34.0 63.5L33.4 68.0L30.1 66.9L29.0 55.8ZM71.0 55.8L71.6 58.0L69.9 66.9L67.1 68.5L66.0 63.5L68.2 60.8L68.2 56.9L71.0 55.8ZM35.6 64.6L40.6 65.8L48.9 65.8L48.9 74.0L42.3 72.9L35.6 70.2L35.6 64.6ZM63.3 64.6L65.5 66.3L65.5 68.5L63.8 70.7L56.1 73.5L51.1 74.0L51.7 65.8L59.4 65.8L63.3 64.6ZM30.1 69.1L38.4 73.5L48.3 75.7L49.4 77.4L49.4 81.8L42.8 81.8L32.9 76.8L29.0 73.5L30.1 69.1ZM68.8 69.1L70.4 69.6L71.6 72.4L68.8 75.7L58.8 81.2L51.1 82.3L51.7 75.7L61.6 73.5L68.8 69.1ZM27.3 74.6L39.5 82.3L50.0 84.5L62.2 81.8L69.3 77.4L71.6 74.6L73.2 74.6L74.9 77.9L68.8 84.0L61.6 87.9L56.1 89.5L48.3 90.1L37.3 87.3L32.3 84.5L25.7 78.5L27.3 74.6Z\"/><path style=\"fill:url(#afge08a12);stroke:none\" fill-rule=\"evenodd\" d=\"M35.6 9.9L40.6 16.0L47.8 18.8L52.2 18.8L58.8 16.6L62.7 13.2L64.4 9.9L68.8 12.7L66.0 18.8L56.1 23.2L48.9 24.3L39.5 21.5L32.9 17.7L31.8 12.1L35.6 9.9Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M22.4 15.5L23.5 16.0L25.7 26.0L21.8 34.8L16.3 33.7L9.7 30.4L9.7 28.7L13.5 22.1L17.9 17.7L22.4 15.5Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M77.1 15.5L82.1 17.1L86.5 21.5L90.3 28.2L90.3 30.4L80.4 34.8L78.2 34.3L74.9 27.1L74.9 23.2L77.1 15.5Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M10.2 32.6L20.7 37.0L17.9 43.6L13.0 42.0L8.0 38.1L10.2 32.6Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M89.2 32.6L90.9 34.3L92.0 38.1L87.0 42.0L82.1 43.6L79.3 37.0L89.2 32.6Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M51.7 43.6L58.8 47.0L67.7 48.1L67.7 53.6L66.6 54.7L59.9 54.7L51.7 52.5L51.7 43.6Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M46.7 44.2L49.4 44.8L48.9 52.5L40.1 54.7L32.9 54.1L31.8 51.9L32.9 48.1L39.5 47.5L46.7 44.2Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M46.1 54.7L49.4 55.3L49.4 62.4L47.8 64.1L36.7 63.5L33.4 60.2L34.0 56.9L46.1 54.7Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M51.1 54.7L66.6 56.9L66.6 60.8L63.3 63.5L52.2 64.1L51.1 63.5L51.1 54.7Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M35.6 64.6L40.6 65.8L48.9 65.8L48.9 74.0L42.3 72.9L35.6 70.2L35.6 64.6Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M63.3 64.6L65.5 66.3L65.5 68.5L63.8 70.7L56.1 73.5L51.1 74.0L51.7 65.8L59.4 65.8L63.3 64.6Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M30.1 69.1L38.4 73.5L48.3 75.7L49.4 77.4L49.4 81.8L42.8 81.8L32.9 76.8L29.0 73.5L30.1 69.1Z\"/><path style=\"fill:url(#afg6f8299);stroke:none\" fill-rule=\"evenodd\" d=\"M68.8 69.1L70.4 69.6L71.6 72.4L68.8 75.7L58.8 81.2L51.1 82.3L51.7 75.7L61.6 73.5L68.8 69.1Z\"/><path style=\"fill:url(#afge08a12);stroke:none\" fill-rule=\"evenodd\" d=\"M27.3 74.6L39.5 82.3L50.0 84.5L62.2 81.8L69.3 77.4L71.6 74.6L73.2 74.6L74.9 77.9L68.8 84.0L61.6 87.9L56.1 89.5L48.3 90.1L37.3 87.3L32.3 84.5L25.7 78.5L27.3 74.6Z\"/><\/g>"};
 var ICO_FC=(function(){try{return localStorage.getItem('arc_fc')!=='0';}catch(e){return true;}})();
 function fcKey(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return s.length+'_'+(h>>>0).toString(36);}
+// A drawing made after the table was: give it the outline and its color twin (v5.453).
+function fcAdd(src,col){var d=document.createElement('div');d.innerHTML=/^<svg/.test(src)?src:'<svg>'+src+'</svg>';FCI[fcKey(d.firstChild.innerHTML)]=col;}
+fcAdd(DSI.forge,'<path d="M2.2 7.6H17.6V9.3C15.2 9.7 13.4 10.6 12.8 12.1C12.5 13 13.1 13.9 14.6 14.4V16.8H5.8V14.4C7.3 13.9 7.8 13 7.5 12.1C6.9 10.2 4.6 9.9 2.2 7.6z" style="fill:#8fa3b8;stroke:none"/><path d="M7 5.4H14.6" style="fill:none;stroke:#ff8a1f;stroke-width:2.3;stroke-linecap:round"/>');
+fcAdd(DSI.rest,'<path d="M11.9 2.8A7.3 7.3 0 1 0 17.2 12.6A6 6 0 0 1 11.9 2.8z" style="fill:#ffc65a;stroke:none"/><path d="M15.6 3.6v3M14.1 5.1h3" style="fill:none;stroke:#8fc0ff;stroke-width:1.5;stroke-linecap:round"/>');
 function fcOne(s){if(s.__fc)return;s.__fc=1;var c;try{c=FCI[fcKey(s.innerHTML)];}catch(e){}if(c)s.innerHTML=c;}
 function fcScan(n){if(!n||n.nodeType!==1)return;if(n.closest&&n.closest('svg')){if(n.tagName&&n.tagName.toLowerCase()==='svg')fcOne(n);return;}var L=n.querySelectorAll?n.querySelectorAll('svg'):[];for(var i=0;i<L.length;i++)fcOne(L[i]);}
 if(ICO_FC){try{fcScan(document.documentElement);new MutationObserver(function(R){for(var i=0;i<R.length;i++){var A=R[i].addedNodes;for(var j=0;j<A.length;j++){try{fcScan(A[j]);}catch(e){}}}}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}}
@@ -26165,9 +26239,10 @@ function exEdJoinPick(){
   b.blocks.forEach(function(x,n){
     if(n===b.at)return;
     var names=x.ids.map(function(id){return rowFor(DB.active[e.wk].swaps,exRef(e.wk,id)||id,e.wk).data.name;});
-    h+='<div class="swapitem" onclick="exEdJoinWith('+n+')">'+names[0]+
-       '<small>'+(names.length>1?'superset \u00b7 '+names.slice(1).join(', '):x.title)+'</small></div>';
+    h+='<div class="swapitem" onclick="exEdJoinWith('+n+')">'+esc(names[0])+
+       (names.length>1?'<small>Superset \u00b7 '+esc(names.slice(1).join(', '))+'</small>':'')+'</div>';
   });
+  document.getElementById('exJoinTtl').textContent=rowFor(DB.active[e.wk].swaps,exRef(e.wk,e.id)||e.id,e.wk).data.name;
   document.getElementById('exJoinList').innerHTML=h;
   document.getElementById('exJoinOvl').classList.add('on');
 }
@@ -26309,13 +26384,14 @@ function axBack(){
   o.classList.remove('inl');AX.q='';AX.mus=null;AX.sub=null;AX.bySearch=false;
   document.getElementById('axQ').value='';
   document.getElementById('axTtl').textContent='Add an exercise';
+  axGoSay();
 }
 function axMus(m){
   AX.mus=m;AX.sub=null;AX.bySearch=false;
   var x=m?mkFiltOf(m):null;
   document.getElementById('axTtl').textContent=x?x.n:(AX.q?'Search':'All lifts');
   axDraw();
-  document.getElementById('axOvl').classList.add('inl');
+  document.getElementById('axOvl').classList.add('inl');axGoSay();
   document.getElementById('axP2').scrollTop=0;
   try{sfxTick&&sfxTick();}catch(e){}
 }
@@ -26360,7 +26436,7 @@ function axDraw(keep){
   var h=(mine.length?'<div class="ax-h">YOUR RECENT LIFTS</div>'+mine.map(it).join(''):'')+
         (rest.length?'<div class="ax-h">'+(mine.length?'EVERYTHING ELSE \u00b7 A TO Z':'A TO Z')+'</div>'+rest.map(it).join(''):'');
   if(!h)h='<div class="ax-h">NOTHING MATCHES</div>';
-  if(AX.ctx!=='built')h+='<div class="ax-mk" onclick="axNew()">'+PLUS+'New exercise of your own</div>';
+  if(AX.ctx!=='built')h+='<div class="ax-mk" onclick="axNew()">'+PLUS+'<span>'+(axName()?'New exercise: '+esc(axName()):'New exercise of your own')+'</span></div>';
   var p=document.getElementById('axP2'),st=p.scrollTop;
   el.innerHTML=h;
   if(keep)p.scrollTop=st;
@@ -26369,15 +26445,21 @@ function axDraw(keep){
   sb.innerHTML=subs?'<div class="ax-ch'+(AX.sub?'':' on')+'" onclick="axSubSet(\'\')">All</div>'+subs.map(function(d){
     return '<div class="ax-ch'+(AX.sub===d[0]?' on':'')+'" onclick="axSubSet(\''+d[0]+'\')">'+axFig(d[0])+d[0]+'</div>';}).join(''):'';
   sb.scrollLeft=sl;
-  var c=AX.sel.length,go=document.getElementById('axGo');
-  go.textContent=c?('Add '+c):'Tap lifts to add';
-  go.classList.toggle('off',!c);
+  axGoSay();
 }
+// The first page has muscles on it and no lifts (v5.453).
+function axGoSay(){
+  var c=AX.sel.length,go=document.getElementById('axGo');
+  go.textContent=c?('Add '+c):document.getElementById('axOvl').classList.contains('inl')?'Tap lifts to add':'Pick a muscle';
+  go.classList.toggle('off',!c);
+  go.style.visibility=!c&&document.getElementById('axOvl').classList.contains('inl')&&!document.querySelector('#axList .ax-it')?'hidden':'';   // nothing found, nothing to tap
+}
+function axName(){var q=(AX.q||'').trim();return q.charAt(0).toUpperCase()+q.slice(1);}
 function axNew(){
-  var ctx=AX.ctx;
+  var ctx=AX.ctx,nm=axName();
   axClose();
   if(ctx==='sess')sessionEdit(null);       // a lift of his own is made in the builder, which then hands back
-  if(ctx==='sess'||ctx==='mk')mkNewEx();
+  if(ctx==='sess'||ctx==='mk'){mkNewEx();if(nm)document.getElementById('mkCexName').value=nm;}   // what he searched for is its name (v5.453)
 }
 function axAdd(){
   var ids=AX.sel.slice(),ctx=AX.ctx;
@@ -26704,7 +26786,7 @@ function cardEnd(){
     renderHome();return;
   }
   if(d.mv&&d.overFull){
-    mkNote(d.overFull==='bank'?'Your Workout Vault is full at '+BANK_MAX+'. Delete one first.':daysName(d.overFull)+' already holds '+DAY_MAX+' workouts.');
+    mkNote(d.overFull==='bank'?VAULT_FULL:daysName(d.overFull)+' already holds '+DAY_MAX+' workouts.');
     if(!d.from&&!bank)savedShow();
     renderHome();return;
   }
@@ -26712,7 +26794,7 @@ function cardEnd(){
     var here=(key&&key===d.from);
     if(bank){
       if((DB.extra||[]).length>=BANK_MAX&&(DB.extra||[]).indexOf(d.id)<0){
-        mkNote('Your Workout Vault is full at '+BANK_MAX+'. Delete one first.');
+        mkNote(VAULT_FULL);
       }else{
         planDropFrom(d.id,d.from||null);
         DB.extra=DB.extra||[];
@@ -27108,6 +27190,11 @@ var EZ_ART={
 // One per answer; the cold anvil carries its own muted colour. EZ_ART, ezScale and ezClock stay for
 // anything else that still draws with them.
 var WZ={
+  // The week being made (v5.453): it wore the same hammer and anvil as one workout, two cards apart.
+  week:'<svg class="mo-still" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">'+
+    '<path d="M60 82H12a8 8 0 0 1-8-8V20a8 8 0 0 1 8-8H80a8 8 0 0 1 8 8V52" opacity=".5"/><path d="M4 31H88" opacity=".5"/>'+
+    '<path d="M13 40H25V53H13zM32 40H44V53H32zM51 40H63V53H51zM13 60H25V73H13zM32 60H44V73H32z"/>'+
+    '<path d="M54 60L69 45L83 59L68 74zM75 67L94 86"/></svg>',
   // The welcome's picture (v5.169): a blueprint of the week, seven boxes ruled out with nothing in
   // them yet. Its partner, the raised hammer, is xp1[2] below.
   wc:[
@@ -27240,6 +27327,7 @@ function ezDays(){
 // The line under each question went in v5.314 (owner: bloat for somebody who has just opened the
 // app). Two stay, because each explains a term the question cannot be answered without: what
 // working weights are, and what alternating weeks means. An empty s draws nothing.
+fcAdd(WZ.week,'<rect x="4" y="12" width="84" height="70" rx="8" style="fill:#f3e6d0;stroke:none"/><path d="M4 31V20a8 8 0 0 1 8-8H80a8 8 0 0 1 8 8v11z" style="fill:#4f8dff;stroke:none"/><path d="M14 21.5H27M35 21.5H48M56 21.5H69" style="fill:none;stroke:#ffffff;stroke-width:3.8;stroke-linecap:round"/><path d="M15 39h8a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3zM52.2 39h8a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3zM70.8 39h8a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3zM33.6 58.5h8a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3z" style="fill:#ff8a1f;stroke:none"/><path d="M33.6 39h8a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3zM15 58.5h8a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3zM52.2 58.5h8a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3z" style="fill:#d8c6a6;stroke:none"/><g transform="translate(71 66) rotate(-45) scale(.88)"><rect x="-6" y="-2" width="12" height="46" rx="5" style="fill:#140c08;stroke:none"/><rect x="-21" y="-21" width="42" height="25" rx="6" style="fill:#140c08;stroke:none"/><rect x="-3.6" y="0" width="7.2" height="41" rx="3.6" style="fill:#b8713a;stroke:none"/><rect x="-3.6" y="0" width="2.6" height="41" rx="1.3" style="fill:#d99a5c;stroke:none"/><rect x="-18" y="-18" width="36" height="19" rx="4" style="fill:#8fa3b8;stroke:none"/><rect x="-18" y="-18" width="36" height="7" rx="3.5" style="fill:#c3d2e0;stroke:none"/><rect x="-5.4" y="-1" width="10.8" height="5" rx="2" style="fill:#ffc65a;stroke:none"/></g>');
 var EZ_STEPS=[
   {t:'Have you followed a training plan before?',s:'',
    p:'No wrong answers here. I just need to know where you’re starting from.',
@@ -27696,11 +27784,19 @@ function ezForge(){
     lean:'The lifting stays heavy on purpose. It keeps your muscle while the weight comes off.',
     move:'This week will not maximize any one thing. It makes almost everything better at once, and it is the easiest plan to keep for years, which is the whole trick.'};
   var saved=(EZ.into==='saved');
-  var lead=saved?'It is waiting in your Workout Vault. Hold the lines on one, then drag it to a day. ':'';
+  var lead='';
   if(two&&!saved)lead+='Week 2 is behind this one. Flip to it with the button at the top of the week. ';
   // 900ms, so the line that says what the plan believes is not landed on by the next thing.
   // There used to BE a next thing: the tour offer arrived as a second dialog, then as a second
   // button here (v5.100), and the tour itself went in v5.273. One box, one way on.
+  if(saved){
+    // How many and the way there; the rest of the talk is for a first week (v5.453).
+    var made=order.filter(function(x,i){return order.indexOf(x)===i;}).length+(wid?1:0);
+    setTimeout(function(){
+      ask(made+(made===1?' workout is':' workouts are')+' in your Workout Vault.'+(EZ.xp1===0?' The weights are a starting guess. If one feels too heavy, tap it and lower it.':''),savedShow,'Your week is forged','Open the Vault',false);
+    },900);
+    return;
+  }
   if(EZ_WHY[goal]){
     setTimeout(function(){
       // No CANCEL: the week is already written, so a cancel promised an undo that did not exist.

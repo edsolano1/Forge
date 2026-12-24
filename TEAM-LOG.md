@@ -11,6 +11,15 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 24 Dec 2026, computer chat: v5.453, building a workout, tidied (lead)
+- Final check, part 2. Went through every building screen at four phone sizes and fixed what was off. Looks that are a real choice are on the review page, not in the app.
+- Round 16 came back: all four good. Plates stay on the lift, no small window.
+- Notices are headed by what they say. "Hold on" is gone. Copied, moved, put back and brought in are a note at the edge of the screen, with Undo where there is something to undo.
+- A new workout opens in its name, Enter makes it, and the orange button on an empty one is Add an exercise.
+- Forge me a week has its own picture. It wore the same hammer and anvil as Forge me a workout.
+- Which day is the same seven tiles everywhere.
+- Fixed while looking: the superset header had the lines and the label pushed apart. Moving a workout to a full Vault lost its place on the week. The words on assisted lifts were cut off. The top of the forge questions sat under the demo bar. Numbers scrolling under the header showed through it.
+
 ### 24 Dec 2026, computer chat: v5.451, his answers to round 15 (lead)
 - Both ends of the bar on the Weight sheet, much smaller than the mockup. Heavy loads always fit: plates get slimmer, then the biggest pile becomes one stack with a count.
 - Plates sit on the lift for the set he is on. A Plates button hides or shows them and Forge remembers. A tap on them opens the weight. A small window is mocked as the other look.
