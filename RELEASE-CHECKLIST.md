@@ -49,7 +49,7 @@ How to get there: Welcome choice two, or Workout Vault then "Forge me a week" (b
 - Question 7 "What do you train with?" Answers: A gym, A barbell at home, Dumbbells and a bench, Just dumbbells, Nothing but a floor.
 - Question 8 "What is it for?" Answers: Get strong, Build muscle, Lose weight (paired exercises, cardio finisher, daily walk), Just get moving (lighter, shorter, daily walk). Pyro says "Last one. Tap it and I'll forge your week."
 - Tapping the last answer builds the week. The wizard closes, the board shows the new workouts on the right days, and a forging sound plays.
-- No separate forging animation or film was found in the wizard code. The only thing that follows is the sound and the "Your week is forged" popup after about a second (the popup is an overlay, covered by others). The owner should confirm whether a film was expected here.
+- No separate forging animation or film was found in the wizard code. Since v5.462 each workout drops into its day, then Pyro says "Your week is ready".
 - Building twice (double tap, or tapping a different goal quickly) must not create duplicate workouts.
 - A one day week, Lose weight and Just get moving each also add a "Power Walk" workout into Workout Vault.
 - Choosing Two weeks creates a second board, and the board shows a "Flip to week 2" button.
@@ -889,7 +889,7 @@ Workouts, plan and builder
 - "Keep the change?": unsaved edit on a sheet. Save / Discard.
 - "Delete Pump Day?": Delete / Cancel (Settings can put it back).
 - "You earned a Pump Day": banner "Unlocked". Show me / Later; the three Pump kinds melt under it.
-- "Your week is forged": after the first run builder. Show me the week only.
+- "Your week is ready": Pyro's bubble after the first week has landed. Got it only (v5.462, was a box called "Your week is forged").
 - Notices (OK only, headed by their first sentence) for things like Workout Vault full, a day full, Targets rounded, Saved, Backup on, Backup not saved, Not disconnected.
 History and walks
 - "No history yet": "Finish a session and it will show up here." OK.
@@ -953,6 +953,17 @@ Walks and workouts share one card (v5.447)
 - Tap a day with only a walk: only that walk stays. Whole week brings the rest back.
 - Open a walk, go back with the arrow and with the phone's back button: same spot in the list.
 - Settings, Your data, Rewind to a day: the question names how many workouts and walks come off.
+
+The picks from review round 19 (v5.462)
+- Settings, Learn, Show them all again, then go to the week. Pyro leaves his bubble, lifts the workout by its three lines, carries it to another day and back, and the tip says YOUR TURN. Touch the screen while he is at it: everything is back at once.
+- Do the same for logging a set and for holding a lift.
+- Replay the first run on a Thursday or later. The workouts drop in one by one, the first one up is A, and Pyro says the week is ready.
+- Builder: tap a weight. Only that lift is lit. Tap Done and they all are.
+- Plates button on a 135 lb barbell and on a 1,000 lb leg press: tall thin plates, and both ends of the bar can be seen.
+- Settings, Your data, Rewind to a day: pick a day with a light. It goes back in about a second, says which day, and Undo brings today back.
+- Settings, Your data: turn a switch on. Saving, then a check with the time. In airplane mode the Drive one says Not saved and Try again.
+- Finish a workout and close the finish screen. One line says where it was saved.
+- Add a walk: roll the minutes, or tap a number to type it. The card on top changes with it.
 
 Adding a set in the middle of a workout (v5.461)
 - Finish every set of a lift. When the next lift opens, hold the finished one. The builder opens on it, with no fire over it.

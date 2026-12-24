@@ -225,31 +225,45 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .ydw span{display:block;font-size:13px;line-height:1.5;color:var(--txt3);margin-top:2px;}
 @media (hover:hover){.yd:hover .ydw b{color:var(--gold);}}
 .yd:active{background:rgba(255,255,255,.03);}
-/* the one that replaces everything never looks like the ones that do not */
-.yd.bad>svg{stroke:#e2705b;}
-.yd.bad .ydw b{color:#e2705b;}
-.ydlbl{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--txt3);margin:16px 2px 0;}
 .ydstat{display:flex;align-items:center;gap:12px;padding:13px 14px;margin-top:10px;border-radius:14px;
   border:1px solid color-mix(in srgb,var(--go) 40%,transparent);
   background:color-mix(in srgb,var(--go) 7%,transparent);}
 .ydstat[hidden]{display:none;}
-.ydstat[onclick]{cursor:pointer;-webkit-tap-highlight-color:transparent;}
-.ydstat[onclick]:active{filter:brightness(1.25);}
-.ydstat>.ydlogo{flex:none;width:24px;height:24px;display:block;}
 .ydstat>svg{flex:none;width:23px;height:23px;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
-#ydVault>svg{width:30px;height:30px;stroke:none;}
-/* What going back means, above the days (v5.447). */
-.vex{display:grid;gap:12px;margin:2px 0 14px;padding:13px 12px;border:1px solid #4a2f1c;border-radius:14px;background:#120a06;}
-.vex div{display:grid;grid-template-columns:30px 1fr;column-gap:12px;align-items:center;}.vex svg{width:30px;height:30px;}
-.vex b{font:600 16px/1.25 var(--sans);color:#fff6e6;}.vex small{grid-column:2;font:500 15px/1.3 var(--sans);color:#d9c4ad;}
-.vex .two svg{grid-row:1/3;}.vpk{font:400 18px/1.2 Marcellus,serif;color:#fff6e6;margin:0 2px 10px;}
+/* Rewind to a day, on a calendar: the days that are kept are lit (v5.462, owner's pick). */
+.calg.rwg .cc{height:46px;padding-top:6px;gap:4px;}.calg.rwg span.cc{color:#7d6656;}.calg.rwg .f{border-color:#5a3621;background:#1d1209;color:#fff6e6;}.calg.rwg .f small{color:#7fe0a8;}
+.calg.rwg .now{color:#fff6e6;}.calg.rwg .now small{color:var(--gold);}
+.calg.rwg .f.s{background:#3a1d0c;border-color:#ff9a3c;box-shadow:inset 0 0 0 1px #ff9a3c,0 0 14px rgba(255,138,31,.45);}.calg.rwg .f.s small{color:#ffd9b0;}
+.rw-p{margin-top:12px;border:1px solid #4a2f1c;border-radius:14px;background:#120a06;padding:12px 13px;}
+.rw-p>b{display:block;font:400 18px/1.2 Marcellus,serif;color:#fff6e6;}
+.rw-p>p{margin:10px 0 0;font:500 14px/1.3 var(--sans);color:#d9c4ad;}
+.rw-p .cals{margin:10px 0 2px;}.rw-p .cals button{min-height:40px;}
+.rw-f{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:4px;margin-top:10px;}
+.rw-f i{display:grid;grid-template-columns:22px auto;justify-content:start;align-items:center;column-gap:6px;font-style:normal;white-space:nowrap;}
+.rw-f svg{width:22px;height:22px;grid-row:1/3;}.rw-f strong{font:600 17px/1.2 var(--sans);color:#fff6e6;}.rw-f small{font:500 14px/1.15 var(--sans);color:#d9c4ad;}
+@media(max-width:350px){.rw-f i{grid-template-columns:18px auto;column-gap:4px;}.rw-f svg{width:18px;height:18px;}.rw-f strong{font-size:15px;}.rw-f small{font-size:13px;}}
+@media(max-height:620px){#vaultOvl .calh{margin:0 0 4px!important;}#vaultOvl .caln{width:38px;height:38px;}#vaultOvl .sheet{padding-top:14px;padding-bottom:14px;}#vaultOvl h3{margin:0 0 4px;font-size:18px;}
+  .calg.rwg .cc{height:38px;padding-top:5px;gap:2px;font-size:14px;}.calg.rwg .cw{padding-bottom:0;}.calg.rwg .cc small{font-size:10.5px;}.rw-p{margin-top:8px;padding:9px 12px;}.rw-f{margin-top:6px;}#vaultOvl .sheet-btns{margin-top:10px;}}
+@media(max-height:540px){body.forge #vaultOvl{padding-top:8px;padding-bottom:8px;}#vaultOvl .calg.rwg .cc{height:34px;padding-top:4px;gap:1px;}#vaultOvl .caln{height:34px;}#vaultOvl .calh b{font-size:18px;}}
 .ydstat .ydw b{font-family:'Marcellus',serif;font-size:16px;font-weight:400;}
 .ydstat .ydw span{color:var(--txt2);}
-/* In Settings they are rows across the whole card (v5.460), not boxes in a box in a box. */
-.ydc .ydstat,.ydc .ydg{margin:0 -14px;border:0;border-radius:0;background:none;}
-.ydc .ydstat{padding:12px 14px;border-top:1px solid #2a1810;}.ydc .set-sec+.set-body>.ydstat:first-child{border-top:0;}
-.ydc .ydstat>svg,.ydc .ydstat>.ydlogo{width:28px;height:28px;}.ydc .ydstat .ydw span{font-size:14px;line-height:1.3;}
-.ydc .ydg{border-top:1px solid #2a1810;margin-top:8px;}.ydc .yd>svg:first-child{width:28px;height:28px;}.ydc .ydlbl{margin-top:18px;}
+/* Your data (v5.462, owner's pick): is it safe, the two places it can be, and a check when it lands. */
+.yd-top{display:flex;align-items:center;gap:13px;margin:12px 0 10px;padding:14px;border-radius:14px;border:1.5px solid #8a4b1c;background:#1c0f07;transition:background .3s,border-color .3s;}
+.yd-top.ok{border-color:#2f6b50;background:#0c1712;}.yd-top>span{flex:none;width:46px;height:46px;}.yd-top svg{display:block;width:46px;height:46px;}
+.yd-top>div{min-width:0;}.yd-top b{display:block;font:400 18px/1.2 Marcellus,serif;color:#fff6e6;text-wrap:balance;}.yd-top small{display:block;margin-top:3px;font:500 15px/1.3 var(--sans);color:#d9c4ad;}.yd-top .set-do{margin-top:10px;}.yd-top .set-do[hidden]{display:none;}
+.yd-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;}
+.yd-two button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;gap:9px;padding:13px 6px 11px;border:1px solid #3a2214;border-radius:14px;background:#130c09;transition:border-color .2s,background .2s;-webkit-tap-highlight-color:transparent;}
+.yd-two button[hidden]{display:none;}.yd-two button[aria-checked=true]{border-color:#ff9a3c;background:#1f1109;}.yd-two button:focus-visible,.yd-r:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.yd-two svg.ic,.yd-two img{width:32px;height:32px;display:block;}.yd-two b{font:500 15px/1.2 var(--sans);color:#fff6e6;}
+.yd-st{display:flex;align-items:center;justify-content:center;gap:5px;min-height:20px;font:500 14px/1.2 var(--sans);color:#c5ad97;white-space:nowrap;}.yd-st svg{width:17px;height:17px;flex:none;}
+.yd-two [data-s=ok] .yd-st{color:#7fe0a8;}.yd-two [data-s=bad] .yd-st{color:#ff9d8f;}.yd-two [data-s=busy] .yd-st{color:#ffd9b0;}
+.yd-st i{width:13px;height:13px;box-sizing:border-box;border-radius:50%;border:2px solid #6a3f26;border-top-color:#ffc65a;animation:ydSpin .8s linear infinite;}@keyframes ydSpin{to{transform:rotate(1turn);}}
+.yd-pop{animation:ydPop .5s cubic-bezier(.2,1.5,.4,1);}@keyframes ydPop{from{transform:scale(.4) rotate(-16deg);}}
+html.mo-off .yd-st i,html.mo-off .yd-pop{animation:none;}
+.yd-r{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:0 2px;border-top:1px solid #2a1810;font:500 15px/1.2 var(--sans);color:#fff6e6;-webkit-tap-highlight-color:transparent;}
+.yd-two+.yd-r{margin-top:12px;}.yd-r:active{filter:brightness(1.25);}.yd-r>svg{flex:none;width:28px;height:28px;}.yd-r>svg[viewBox="0 0 20 20"]{fill:none;stroke:var(--go);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}.yd-r span{flex:1;}
+.yd-r i{flex:none;width:7px;height:7px;margin-right:6px;border-right:1.8px solid #b39a86;border-bottom:1.8px solid #b39a86;transform:rotate(-45deg);transition:transform .2s;}.yd-r[aria-expanded=true] i{transform:rotate(45deg);}html.mo-off .yd-r i{transition:none;}
+#ydFiles .yd-r{padding-left:14px;}
 /* The scrap heap (v5.236): one plate per deleted workout, its name, when it went and how big it
    was, with the two answers underneath. Same plate as the day sheet, because it is the same kind
    of thing: a workout and what you can do with it. */
@@ -259,15 +273,6 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .scr-m{font:500 14px/1.3 var(--sans);color:var(--txt2);}
 .scr .dsrow{margin:11px 0 0;}
 .scr .dsb{flex:1;}
-/* Going back to a day (v5.285). A date and what it held, with the action beside it rather than
-   under it: there is one action, and a row of one button with a word under it reads as a card
-   that lost its other buttons. */
-.vrow{display:flex;align-items:center;gap:12px;border:1px solid #3a2214;border-radius:12px;
-  background:#130c09;padding:11px 12px;margin-bottom:9px;}
-.vrw{flex:1;min-width:0;}
-.vrd{font-family:'Marcellus',serif;font-size:16px;color:var(--txt);margin-bottom:2px;}
-.vrm{font:500 14px/1.3 var(--sans);color:var(--txt2);}
-.vrow .dsb{flex:none;}
 
 /* The day sheet (v5.234, owner picked A): the day on a plate, its workouts, and under each one the
    actions as labelled icons. Icons alone were rejected as a guessing game; the word under each
@@ -2174,6 +2179,14 @@ body.forge .daybox.quenched .dh-d{color:#84827f;}
 .hall[hidden]{display:none;}
 .hall:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;}
 .hcd:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;}
+/* A walk by hand, on barrels: the card on top is the one the list is about to get (v5.462, owner). */
+#waCard .hcd{margin:2px 0 12px;cursor:default;}
+#walkAddOvl .cals{position:relative;margin-bottom:0;}
+#waDate{position:absolute;right:0;top:0;width:33.3%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;z-index:2;}
+#walkAddOvl .cals:has(#waDate:focus-visible) button:nth-of-type(3){outline:2px solid var(--gold);outline-offset:-2px;}
+#waB{margin-bottom:2px;--dh:clamp(112px,17vh,150px);}
+#waB .dk-l svg{stroke:none;width:19px;height:19px;}#waB .dk-w{flex:1;}#waB .ed-drum .it{font-size:24px;}
+.hcd.nu{animation:hcdNu 1.6s ease-out;}@keyframes hcdNu{from{box-shadow:0 0 0 2px #ff9a3c,0 0 26px rgba(255,138,31,.75);}}
 /* The walk buttons under the week. */
 .hadd.hwb{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin-top:6px;}
 .hwb button{all:unset;box-sizing:border-box;cursor:pointer;min-height:48px;border-radius:99px;border:1.5px solid #8a5230;background:#2a170c;color:#ffd9b0;font:600 15px/1.2 var(--sans);display:grid;place-items:center;text-align:center;padding:0 8px;}
@@ -2313,6 +2326,11 @@ body.forge .mk-rn{font-family:'Marcellus',serif;font-weight:400;font-size:17px;c
 .mkt-add svg{width:16px;height:16px;fill:none;stroke:#3ecf8e;stroke-width:2.4;stroke-linecap:round;}
 .mkt-add:active{color:#fff6e6;transform:scale(.98);}
 .mkt.full{padding-bottom:10px;}
+/* While a set is on the barrels, only its lift is lit (v5.462, owner: "let's dim the other ones so they
+   can't get confused"). The rest can still be tapped, and the light moves to the one he taps. */
+#mkBody .mk-row,#mkBody .mk-grp-h,#mkBody .mk-add,#mkBody .finishbtn{transition:opacity .28s ease;}
+#mkBody.one .mk-row:not(.me),#mkBody.one .mk-grp-h,#mkBody.one .mk-add,#mkBody.one .finishbtn{opacity:.28;}
+html.mo-off #mkBody .mk-row,html.mo-off #mkBody .mk-grp-h,html.mo-off #mkBody .mk-add,html.mo-off #mkBody .finishbtn{transition:none;}
 .mkt-c:focus-visible,.mkt-add:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 #mkMoreU{margin-bottom:16px;}#mkMoreU .preset{min-height:52px;padding:6px;border-radius:16px;line-height:1.15;}
 #mkMoreL .sslink{width:20px;height:20px;margin:0;}#mkMoreL .xm-row.red{color:#ff8b80;}#mkMoreL .xm-row.red svg{stroke:#ff8b80;}
@@ -2395,7 +2413,8 @@ html.mo-off .mk-in.need,html.mo-calm .mk-in.need{animation:none;}
 body.forge .mk-add.go{min-height:56px;border-color:#ff7a1a;border-radius:999px;background:linear-gradient(180deg,#ffb35c,#ff7a1a 62%,#c85a14);color:#1b0f06;font-size:16px;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,240,210,.5),0 0 28px -10px rgba(255,122,26,.8);}
 body.forge .mk-add.go svg,body.forge .mk-add.go svg *{stroke:#1b0f06!important;}
 #scrapLine{margin-top:12px;}#scrapLine .sv-btn{height:44px;padding:0 14px;border-radius:999px;font-size:14px;}
-#undoNote.plain{padding-right:16px;min-height:52px;}#undoNote.plain button{display:none;}
+#undoNote.plain{padding-right:16px;min-height:52px;}#undoNote.plain button{display:none;}#undoNote.plain span{white-space:normal;line-height:1.3;}
+#undoNote>svg{display:none;flex:none;width:24px;height:24px;}#undoNote.ok>svg{display:block;}#undoNote.ok{padding-left:12px;}
 /* Settings: the sections as dark plates, the headings in the sheet's own voice */
 body.forge .set-card{background:#0e0806;border:1px solid #3a2214;border-radius:12px;}
 body.forge .set-sec{font-family:'Marcellus',serif;font-weight:400;font-size:16px;letter-spacing:.02em;color:#fff6e6;border-bottom-color:#2a1810;}
@@ -3089,6 +3108,39 @@ html.mo-off .lvl-py .pyro{animation:none!important;}
 #exportOvl .fin-py[hidden]{display:none;}
 html.mo-off #exportOvl .fin-py{transition:none;}
 #hintBar .hint-ok{background:var(--gold);border-color:var(--gold);color:#1a0d05;font-weight:500;}
+/* the first week has landed, and Pyro says so (v5.462) */
+#wkPy{position:fixed;left:10px;right:10px;z-index:138;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:500px;margin:auto;display:flex;align-items:center;gap:12px;
+  padding:13px 12px 13px 13px;border:1.5px solid var(--gold);border-radius:18px;background:linear-gradient(180deg,#2a170c,#160c07);box-shadow:0 14px 34px rgba(0,0,0,.7),0 0 22px rgba(255,138,31,.2);
+  transform:translateY(130%);visibility:hidden;transition:transform .34s cubic-bezier(.2,1.1,.3,1),visibility 0s .34s;}
+#wkPy.on{transform:none;visibility:visible;transition:transform .34s cubic-bezier(.2,1.1,.3,1);}
+#wkPy .lvl-py{flex:none;width:52px;height:54px;}#wkPy>div{flex:1;min-width:0;}
+#wkPy b{display:block;font:400 18px/1.2 Marcellus,serif;color:#fff6e6;}#wkPy small{display:block;margin-top:4px;font:500 15px/1.32 var(--sans);color:#d9c4ad;}
+#wkPy .wk-ok{all:unset;box-sizing:border-box;flex:none;min-height:44px;padding:0 17px;border-radius:999px;background:var(--gold);color:#1a0d05;font:500 15px/44px var(--sans);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+#wkPy .wk-ok:active{transform:scale(.96);}
+html.mo-off #wkPy{transition:none;}
+/* PYRO ACTS, styles */
+#pyAct{position:fixed;inset:0;z-index:242;pointer-events:none;overflow:hidden;}
+#pyAct>*{position:absolute;left:0;top:0;will-change:transform;}
+#pyAct .pa-b{width:64px;height:66.56px;transform-origin:50% 88.46%;}
+#pyAct .pa-b.hot{filter:drop-shadow(0 0 9px rgba(255,176,72,.95));}
+#pyAct .pyro{display:block;width:100%;height:100%;overflow:visible;}
+#pyAct .pyro .py-h{display:none;}
+#pyAct .pyro .py-all,#pyAct .pyro .py-ey{animation:none;}
+#pyAct .pyro .py-fk{animation:pySway .62s ease-in-out infinite;}#pyAct .pyro .py-fk.b{animation-duration:.44s;}
+#pyAct .pa-h{width:25.6px;height:25.6px;transform-origin:50% 60%;}
+#pyAct .pa-h svg{display:block;width:100%;height:100%;overflow:visible;}
+#pyAct .pa-h .f,#pyAct .pa-h.fist .o{display:none;}#pyAct .pa-h.fist .f{display:block;}
+#pyAct .pa-t{width:40px;height:60px;transform-origin:50% 90%;}#pyAct .pa-t svg{display:block;width:100%;height:100%;overflow:visible;}
+#pyAct .pa-r{width:64px;height:64px;}#pyAct .pa-r svg{display:block;width:100%;height:100%;transform:rotate(-90deg);}
+#pyAct .pa-c{display:flex;gap:7px;padding:6px 7px;border-radius:15px;border:2px solid var(--gold);background:linear-gradient(#2a160a,#170d07);box-shadow:0 14px 26px -10px #000,0 0 22px -4px rgba(255,138,31,.6);transform-origin:50% 100%;}
+#pyAct .pa-c span{display:flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 8px;border-radius:10px;background:#120a06;font:600 15px/1 var(--sans);color:#fff6e6;white-space:nowrap;}
+#pyAct .pa-c svg{width:19px;height:19px;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+#pyAct .pa-p{border-radius:50%;}
+#pyAct .pa-k{width:2.4px;height:9px;margin:-9px 0 0 -1.2px;border-radius:2px;background:linear-gradient(#ffe6b4,#ff7a1a);box-shadow:0 0 6px rgba(255,140,40,.8);transform-origin:50% 100%;}
+.carddrag svg.pa-lit{color:var(--gold);filter:drop-shadow(0 0 5px rgba(255,150,50,.9));}
+#hintBar.up{bottom:auto!important;top:calc(10px + env(safe-area-inset-top,0px));}
+#hintBar .hint-tip.go{width:fit-content;padding:4px 8px 3px;border-radius:7px;background:var(--gold);color:#1a0d05;letter-spacing:.12em;}
+/* PYRO ACTS, styles end */
 #sbxBar{display:none;position:fixed;left:0;right:0;top:0;z-index:215;
   align-items:center;gap:9px;padding:calc(7px + env(safe-area-inset-top,0px)) 14px 7px;
   background:color-mix(in srgb,var(--gold) 16%,#120a05);
@@ -4142,6 +4194,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 <div id="hintBar">
   <span class="hint-w"><span class="hint-py" id="hintPy"></span><span class="hint-wt"><i class="hint-tip">PYRO</i><span id="hintTxt"></span></span></span>
   <button class="hint-no" id="hintNo" onclick="hintsStop()" hidden>No hints</button>
+  <button class="hint-no" id="hintAgain" onclick="hintAgain()" hidden>Replay</button>
   <button class="hint-ok" onclick="hintGot()">Got it</button>
 </div>
 <div id="sbxBar">
@@ -4538,7 +4591,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
   </div>
 </div>
 
-<div id="undoNote" role="status" aria-live="polite"><span id="undoMsg"></span><button type="button" onclick="undoNow()">Undo</button><i></i></div>
+<div id="undoNote" role="status" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2fae7a"/><path d="M7.500 12.300l3.100 3.100 5.900-6.500" fill="none" stroke="#fff6e6" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="undoMsg"></span><button type="button" onclick="undoNow()">Undo</button><i></i></div>
 <!-- The SVG parts the Level up and Reforge crests share (v5.363, owner picked them from the
      Forge crests mockup, 8 Dec): a thick sword, its steel and bronze, the heat that climbs a
      blade from the tip, and a coal. Prefixed fx so nothing else in the page can collide. -->
@@ -4766,51 +4819,27 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <!-- Backup came back onto this sheet in v5.192 (R3), off the home footer: it is a utility you
          touch twice a year, and Settings is where anybody goes looking for it. -->
     <input type="file" id="restoreFile" accept="application/json,.json" style="display:none" onchange="doRestore(this)">
-    <!-- Your data (v5.237): the state first, then what you can do, with the one that replaces
-         everything set apart at the bottom. A tile could carry none of that. -->
+    <!-- Your data (v5.462, owner's pick): one card that says whether it is safe, a switch for each
+         place a copy can go, and everything else folded away under Backup files. -->
     <div class="set-card ydc">
     <div class="set-sec">Your data</div>
-    <div class="ydstat" id="ydAuto" onclick="ydTile(event,this)" hidden>
-      <svg viewBox="0 0 20 20"><path d="M16 10a6 6 0 1 1-2.2-4.6"/><path d="M16.2 3.6v3h-3"/></svg>
-      <span class="ydw"><b>Automatic backup</b><span id="ydAutoSt"></span></span>
-      <button class="swt" id="ydAutoTog" role="switch" aria-checked="false" aria-label="Automatic backup" onclick="autoBkToggle()"><i></i></button>
+    <div class="yd-top" id="ydTop" role="status"><span id="ydSh"></span><div><b id="ydT"></b><small id="ydS"></small><button type="button" class="set-do sm" id="ydAgain" onclick="bkNow()" hidden></button></div></div>
+    <div class="yd-two">
+      <button type="button" role="switch" aria-checked="false" id="ydAuto" onclick="bkTap('ph')" hidden>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1.200" width="14" height="21.600" rx="3.200" fill="#4a86c8"/><rect x="6.900" y="3.800" width="10.200" height="15" rx="1.300" fill="#fff1d8"/><path d="M12 6.200v5.600M9.400 9.500l2.600 2.600 2.600-2.600" fill="none" stroke="#2fae7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.200 15.800h5.600" stroke="#e8772a" stroke-width="1.900" stroke-linecap="round"/><circle cx="12" cy="20.700" r=".9" fill="#ffd27a"/></svg>
+        <b>This phone</b><span class="swt" aria-hidden="true"><i></i></span><span class="yd-st" id="ydAutoSt"></span></button>
+      <!-- The copy that is NOT on this phone (v5.286). Hidden entirely until the platform can
+           actually sign in, because a switch that cannot work is worse than no switch. -->
+      <button type="button" role="switch" aria-checked="false" id="ydDrive" onclick="bkTap('dr')" hidden>
+        <img alt="" width="32" height="32" src="data:image/png;base64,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">
+        <b>Google Drive</b><span class="swt" aria-hidden="true"><i></i></span><span class="yd-st" id="ydDriveSt"></span></button>
     </div>
-    <!-- The copy that is NOT on this phone (v5.286). Hidden entirely until a Google client id
-         exists and the platform can actually sign in, because a switch that cannot work is
-         worse than no switch. -->
-    <div class="ydstat" id="ydDrive" onclick="ydTile(event,this)" hidden>
-      <img class="ydlogo" alt="Google Drive" width="24" height="24" src="data:image/png;base64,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">
-      <span class="ydw"><b>Google Drive</b><span id="ydDriveSt"></span></span>
-      <button class="swt" id="ydDriveTog" role="switch" aria-checked="false" aria-label="Backup in your Google Drive" onclick="driveToggle()"><i></i></button>
-    </div>
-    <!-- The app's own history (v5.285). Always here, on the web as well as the phone, because it
-         writes to the app's own storage and needs nothing from the device. No switch: it is the
-         same promise the scrap heap makes about a deleted workout, kept about every day. -->
-    <div class="ydstat" id="ydVault" onclick="ydTile(event,this)">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.6" width="19" height="18" rx="3.6" fill="#fff1d8"/><path d="M2.5 8.6V7.2a3.6 3.6 0 0 1 3.6-3.6h11.8a3.6 3.6 0 0 1 3.6 3.6v1.4z" fill="#ef5a4c"/><path d="M7.6 1.9v3.4M16.4 1.9v3.4" fill="none" stroke="#ffc65a" stroke-width="2" stroke-linecap="round"/><path d="M9.2 13h5.1a2.6 2.6 0 0 1 0 5.2h-3.7" fill="none" stroke="#2f7fd0" stroke-width="2" stroke-linecap="round"/><path d="M5.4 13l4.2-2.9v5.8z" fill="#2f7fd0"/></svg>
-      <span class="ydw"><b>Rewind to a day</b><span>The whole app goes back</span></span>
-      <button class="set-do sm" onclick="openVault()">Open</button>
-    </div>
-    <div class="ydlbl">A BACKUP YOU KEEP</div>
-    <div class="ydg">
-      <button class="yd" onclick="exportDest('backup')">
-        <svg viewBox="0 0 20 20"><path d="M10 3v9M10 12l-3.4-3.4M10 12l3.4-3.4M3.5 14v2.5h13V14"/></svg>
-        <span class="ydw"><b>Make a backup</b><span>Everything you logged, in one file</span></span>
-        <svg class="chv" viewBox="0 0 20 20"><path d="M8 5l5 5-5 5"/></svg>
-      </button>
-      <button class="yd" onclick="exportDest('text')">
-        <svg viewBox="0 0 20 20"><path d="M4 5.5h12v11H4z"/><path d="M7 9h6M7 12h4"/></svg>
-        <span class="ydw"><b>My history as text</b><span>To read or send. It cannot be restored</span></span>
-        <svg class="chv" viewBox="0 0 20 20"><path d="M8 5l5 5-5 5"/></svg>
-      </button>
-    </div>
-    <div class="ydlbl">STARTING OVER</div>
-    <div class="ydg">
-      <button class="yd bad" onclick="restoreAsk()">
-        <svg viewBox="0 0 20 20"><path d="M10 12V3M10 3L6.6 6.4M10 3l3.4 3.4M3.5 14v2.5h13V14"/></svg>
-        <span class="ydw"><b>Restore a backup</b><span>The file replaces everything on this phone</span></span>
-        <svg class="chv" viewBox="0 0 20 20"><path d="M8 5l5 5-5 5"/></svg>
-      </button>
+    <button type="button" class="yd-r" onclick="openVault()" id="ydVault"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.6" width="19" height="18" rx="3.6" fill="#fff1d8"/><path d="M2.5 8.6V7.2a3.6 3.6 0 0 1 3.6-3.6h11.8a3.6 3.6 0 0 1 3.6 3.6v1.4z" fill="#ef5a4c"/><path d="M7.6 1.9v3.4M16.4 1.9v3.4" fill="none" stroke="#ffc65a" stroke-width="2" stroke-linecap="round"/><path d="M9.2 13h5.1a2.6 2.6 0 0 1 0 5.2h-3.7" fill="none" stroke="#2f7fd0" stroke-width="2" stroke-linecap="round"/><path d="M5.4 13l4.2-2.9v5.8z" fill="#2f7fd0"/></svg><span>Rewind to a day</span><i></i></button>
+    <button type="button" class="yd-r" onclick="ydMore()" id="ydMore" aria-expanded="false" aria-controls="ydFiles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 6.500a2 2 0 0 1 2-2h5l2.200 2.600h7.800a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z" fill="#ffb03a"/><path d="M2.500 10.500h19V18a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z" fill="#ffd27a"/></svg><span>Backup files</span><i></i></button>
+    <div id="ydFiles" class="svfold shut" data-open="0" hidden>
+    <button type="button" class="yd-r" onclick="exportDest('backup')"><svg viewBox="0 0 20 20"><path d="M10 3v9M10 12l-3.4-3.4M10 12l3.4-3.4M3.5 14v2.5h13V14"/></svg><span>Make a backup</span><i></i></button>
+    <button type="button" class="yd-r" onclick="exportDest('text')"><svg viewBox="0 0 20 20"><path d="M4 5.5h12v11H4z"/><path d="M7 9h6M7 12h4"/></svg><span>My history as text</span><i></i></button>
+    <button type="button" class="yd-r" onclick="restoreAsk()"><svg viewBox="0 0 20 20"><path d="M10 12V3M10 3L6.6 6.4M10 3l3.4 3.4M3.5 14v2.5h13V14"/></svg><span>Restore a backup</span><i></i></button>
     </div>
     </div>
     <div class="set-card">
@@ -4854,20 +4883,15 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 </div>
 
 <!-- Going back to a day (v5.285). The app's own version history, which it keeps without being
-     asked and which never leaves the phone. A date, what it held, and one way back. -->
+     asked and which never leaves the phone. A calendar of the days it has since v5.462. -->
 <div class="ovl" id="vaultOvl">
   <div class="sheet" style="max-width:440px">
-    <div class="dsh">
-      <span class="dst">Rewind to a day</span>
-      <button class="dsb dsx" onclick="closeOvl('vaultOvl')" title="Close"><svg viewBox="0 0 20 20"><path d="M6 6l8 8M14 6l-8 8"/></svg></button>
-    </div>
-    <div class="vex">
-      <div class="two"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.6" width="19" height="18" rx="3.6" fill="#fff1d8"/><path d="M2.5 8.6V7.2a3.6 3.6 0 0 1 3.6-3.6h11.8a3.6 3.6 0 0 1 3.6 3.6v1.4z" fill="#ef5a4c"/><path d="M7.6 1.9v3.4M16.4 1.9v3.4" fill="none" stroke="#ffc65a" stroke-width="2" stroke-linecap="round"/><path d="M9.2 13h5.1a2.6 2.6 0 0 1 0 5.2h-3.7" fill="none" stroke="#2f7fd0" stroke-width="2" stroke-linecap="round"/><path d="M5.4 13l4.2-2.9v5.8z" fill="#2f7fd0"/></svg><b>The whole app goes back</b><small>Workouts, walks, plan and weights</small></div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="#ef5a4c"/><path d="M7.5 12h9" stroke="#fff6e6" stroke-width="2.6" stroke-linecap="round"/></svg><b>Anything newer comes off</b></div>
-      <div class="two"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l8.5 3.2v6.3c0 5.3-3.6 9-8.5 11-4.9-2-8.5-5.7-8.5-11V5z" fill="#2fae7a"/><path d="M7.8 12l3 3 5.4-6" fill="none" stroke="#fff6e6" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Today is saved first</b><small>So you can come back</small></div>
-    </div>
-    <div class="vpk">Pick a day</div>
+    <h3>Rewind to a day</h3>
     <div id="vaultBody"></div>
+    <div class="sheet-btns">
+      <div class="btn" onclick="closeOvl('vaultOvl')">Cancel</div>
+      <div class="btn btn-go" onclick="rwGo()">Rewind</div>
+    </div>
   </div>
 </div>
 
@@ -5039,11 +5063,11 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 <!-- A walk written in by hand, for the ones the phone never recorded. Stacks over the
      history sheet, which is where its button lives. -->
 <div class="ovl" id="walkAddOvl" style="z-index:300">
-  <div class="sheet" style="max-width:400px">
+  <div class="sheet" style="max-width:440px">
     <h3>Add a walk</h3>
-    <input class="mk-in" id="waDate" type="date">
-    <input class="mk-in" id="waMin" type="number" inputmode="numeric" placeholder="Minutes" style="margin-top:9px">
-    <input class="mk-in" id="waSteps" type="number" inputmode="numeric" placeholder="Steps (optional)" style="margin-top:9px">
+    <div id="waCard"></div>
+    <div class="cals" role="group" aria-label="Which day"><button type="button" onclick="waDay(0)">Today</button><button type="button" onclick="waDay(1)">Yesterday</button><button type="button" tabindex="-1" aria-hidden="true">Pick a day</button><input type="date" id="waDate" aria-label="Pick a day"></div>
+    <div class="dk-b" id="waB"></div>
     <div class="sheet-btns">
       <div class="btn" onclick="closeOvl('walkAddOvl')">Cancel</div>
       <div class="btn btn-go" onclick="walkAddSave()">Add</div>
@@ -9274,7 +9298,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.461';
+var APPV='v5.462';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -12439,7 +12463,7 @@ function oldEnd(quiet){
   if(quiet)return;
   if(told){setTimeout(function(){mkNote(told,'No change made');},260);return;}
   if(!L)return;
-  try{autoBk();}catch(e){}try{vaultPut();}catch(e){}try{drivePush();}catch(e){}
+  keepAll();
   undoOffer('Saved to '+pretty(L.date)+'.',function(){
     var j=DB.logs.indexOf(L);if(j<0)return;
     if(made)DB.logs.splice(j,1);else DB.logs[j]=JSON.parse(was);
@@ -12779,7 +12803,7 @@ function carryLetGo(id){
 var UNDO={t:0,fn:null};
 function undoOffer(msg,fn,mk){
   var n=document.getElementById('undoNote');if(!n)return;
-  clearTimeout(UNDO.t);UNDO.fn=fn||null;UNDO.mk=mk;n.classList.toggle('plain',!fn);
+  clearTimeout(UNDO.t);UNDO.fn=fn||null;UNDO.mk=mk;n.classList.toggle('plain',!fn);n.classList.remove('ok');
   document.getElementById('undoMsg').textContent=msg;
   n.classList.remove('on');void n.offsetWidth;n.classList.add('on');   // restart the line
   UNDO.t=setTimeout(undoHide,5000);
@@ -12964,7 +12988,7 @@ function markDayDone(id){
   // decision that undoes itself.
   DB.logs.push({day:id,name:(W[id]||{}).name||'',date:today(),entries:{},note:'',swaps:{},sealed:1,marked:1});
   delete DB.active[id];
-  saveDB();try{autoBk();}catch(e){}try{vaultPut();}catch(e){}try{drivePush();}catch(e){}renderHome();
+  saveDB();keepAll();renderHome();
   if(typeof mkRender==='function'&&document.getElementById('make').classList.contains('on'))mkRender();
   offerReopen();                                 // marking the last open day locks the week too
 }
@@ -13185,7 +13209,9 @@ document.documentElement.style.background=                 // no pale gutter if 
 // Whatever this is set to, dismissSplash has to end the launch - both of its exits clear
 // body.booting. The 0 path did not, and that is what held the whole ground at opacity 0 for
 // three builds. See the comment in dismissSplash.
-var SPLASH_ON=/[?&]demo=/.test(location.search)?0:1;   // a demo link goes straight to its screen
+// Neither does the start after a rewind: that is one move, not a launch (v5.462).
+var RWBACK=(function(){try{var x=JSON.parse(localStorage.getItem('arc_rw')||'null');localStorage.removeItem('arc_rw');return x&&Date.now()-x.at<20000?x:null;}catch(e){return null;}})();
+var SPLASH_ON=RWBACK||/[?&]demo=/.test(location.search)?0:1;   // a demo link goes straight to its screen
 // A tap skips the film to its last frame, holds it half a second so the word is seen, and hands
 // over (v5.414). It used to call dismissSplash, which waits for the film to end, so a tap did nothing.
 function splashTap(){
@@ -14675,13 +14701,14 @@ var HINT_TGT={log:'#session .exc:not(.shut) .srow.next .chk',exhold:'#session .e
 var HINT_HIT={grip:'.carddrag'};
 // Nothing is taught in the minutes after a workout is finished: that is a moment for the result.
 var HINT_FIN=(function(){try{return +localStorage.getItem('arc_hintfin')||0;}catch(e){return 0;}})(),HINT_REST=10*60*1000;
-var HINTIV=null,HINTQUIET={},HINTDARK=false,HINTDT=null,HINTONCE={},HINTDIM={};
+var HINTIV=null,HINTQUIET={},HINTDARK=false,HINTDT=null,HINTONCE={},HINTDIM={},HINTACT=null,HINTSTL=null;
 function hintSpotOff(){
+  pyaStop();
   if(HINTIV){clearInterval(HINTIV);HINTIV=null;}
   clearTimeout(HINTDT);HINTDARK=false;
   var sp=document.getElementById('hintSpot'),e=document.getElementById('hintBar');
   if(sp)sp.classList.remove('on','dark');
-  if(e){e.style.top='';e.style.bottom='';e.classList.remove('away');}
+  if(e){e.style.top='';e.style.bottom='';e.classList.remove('away','up');}
   try{hintFlyOff();}catch(x){}
 }
 // The dark goes and does not come back for this showing (v5.318). What is left is the ring.
@@ -14692,7 +14719,7 @@ function hintRelax(){
 }
 function hintAim(){
   var sp=document.getElementById('hintSpot'),e=document.getElementById('hintBar');
-  if(!HINTNOW||!sp||!e)return;
+  if(!HINTNOW||!sp||!e||(PYA&&PYA.held))return;      // the thing itself is in Pyro's hands
   // A hint belongs to the screen that raised it. The builder and the wizard are full screens,
   // not sheets, and the ring used to pulse over them at the place of a card underneath (v5.323).
   var ssOn=sessionOpen(),fullOn=onScr('make')||onScr('ez');
@@ -14709,11 +14736,18 @@ function hintAim(){
   }
   e.classList.remove('away');
   var pad=HINTNOW==='exhold'?7:HINTNOW==='grip'?4:5;
+  // On a short phone the foot is where the thing itself stands, so the tip goes to the top (v5.462).
+  if(!PYA){e.classList.remove('up');e.classList.toggle('up',r.bottom+pad+4>e.getBoundingClientRect().top&&r.top>e.offsetHeight+24);}
   sp.style.left=(r.left-pad)+'px';sp.style.top=(r.top-pad)+'px';
   sp.style.width=(r.width+pad*2)+'px';sp.style.height=(r.height+pad*2)+'px';
   sp.style.borderRadius=HINTNOW==='exhold'?'10px':HINTNOW==='grip'?'9px':'999px';
   sp.classList.add('on');sp.classList.toggle('dark',HINTDARK);
-  hintFly(r);
+  // Pyro does the move himself the first time, once the thing has stood still for a moment (v5.462).
+  if(HINTACT){
+    if(!HINTSTL||HINTSTL.x!==r.left||HINTSTL.y!==r.top)HINTSTL={x:r.left,y:r.top,t:Date.now()};
+    else if(Date.now()-HINTSTL.t>420){HINTACT=null;pyaPlay(HINTNOW);}
+  }
+  if(!pyaCan())hintFly(r);
 }
 // Pyro's flight. He starts where he stands in the bar and glides to the top left corner of the lit
 // thing, kept inside the screen. Called on every aim, so he follows a scroll like the ring does.
@@ -14746,6 +14780,7 @@ document.addEventListener('scroll',function(){if(HINTNOW)hintAim();},true);
 // next launch, so an ignored hint never dims the screen twice in one sitting. Touching the lit
 // thing is doing what the hint says: that one is learned for good.
 document.addEventListener('pointerdown',function(ev){
+  if(PYA)pyaStop();          // the first touch is the lifter's, wherever it lands
   if(!HINTNOW)return;
   var sp=document.getElementById('hintSpot');if(!sp||!sp.classList.contains('on'))return;
   if(ev.target.closest&&ev.target.closest('#hintBar'))return;
@@ -14781,7 +14816,7 @@ function hintGot(){
 // NOT called hint(): renderHome has a local `var hint=` for the empty board's footnote,
 // which shadowed this and made the call throw silently into its own catch (v5.273).
 function showHint(k,scr){
-  if(hintsOff()||SANDBOX||!HINTS[k]||hintSeen(k)||HINTNOW||HINTQUIET[k])return;
+  if(hintsOff()||SANDBOX||!HINTS[k]||hintSeen(k)||HINTNOW||HINTQUIET[k]||WKLAND)return;
   if(k==='grip'&&HINT_FIN&&Date.now()-HINT_FIN<HINT_REST)return;
   // Not during the arrival. renderHome runs behind the splash and behind the welcome, so the
   // very first hint appeared over a man who had not answered the safety questions yet. Nothing
@@ -14812,6 +14847,7 @@ function showHint(k,scr){
   HINTIV=setInterval(hintAim,150);
   // and the dark once a launch: after that the hint comes back as the ring alone
   clearTimeout(HINTDT);HINTDARK=!HINTDIM[k];HINTDIM[k]=1;if(HINTDARK)HINTDT=setTimeout(hintRelax,1700);
+  HINTACT=HINTDARK&&pyaCan()?k:null;HINTSTL=null;hintTurn(false);
   requestAnimationFrame(hintAim);
 }
 function renderSession(){
@@ -18058,7 +18094,7 @@ function mkRender(){
   // the set whose barrels are up stays lit through a redraw, and they leave with it
   if(MKS){
     var lit=MK.rows.indexOf(MKS.r)>=0&&mkRowAt(MKS.r,MKS.k);
-    if(lit)lit.classList.add('on');else mkDockOff();
+    if(lit)mkLit(lit);else mkDockOff();
   }
 }
 // ---------- how a set is counted ----------
@@ -18261,11 +18297,17 @@ function mkDockDraw(){
   N.className='';if(N.scrollWidth>N.clientWidth)N.className='long';      // two small lines before any dots
   document.getElementById('dkS').innerHTML='<span>Set '+(k+1)+' of '+n+'</span>'+(l?'<span>Last '+esc(l)+'</span>':'');
   var X=document.getElementById('dkX');X.disabled=n<2;X.setAttribute('aria-label','Remove set '+(k+1));
-  [].forEach.call(document.querySelectorAll('#mkBody .mkt-r.on'),function(e){e.classList.remove('on');});
-  var e=mkRowAt(r,k);if(e)e.classList.add('on');
+  mkLit(mkRowAt(r,k));
   if(!was)d.style.setProperty('--dh',Math.max(112,Math.min(150,Math.round(window.innerHeight*.18)))+'px');
   d.classList.add('on');
   mkDockFit();
+}
+// The set on the barrels is outlined and its lift stays lit. Every other lift steps back.
+function mkLit(e){
+  var B=document.getElementById('mkBody'),c=e&&e.closest('.mk-row');
+  [].forEach.call(B.querySelectorAll('.mkt-r.on,.mk-row.me'),function(x){x.classList.remove('on','me');});
+  if(e)e.classList.add('on');if(c)c.classList.add('me');
+  B.classList.toggle('one',!!c);
 }
 // Where the panel starts, and room to scroll the last set clear of it, however short the workout is.
 function mkDockTop(){
@@ -18292,8 +18334,7 @@ window.addEventListener('resize',mkDockStay);
 function mkDockLand(){if(MKS&&DKB)DKB.all.forEach(function(D){var t=D.typing();if(t)t.blur();});}
 function mkDockOff(keep){
   if(!MKS)return;
-  mkDockLand();MKS=null;DKB.all.forEach(function(D){D.halt();});
-  [].forEach.call(document.querySelectorAll('#mkBody .mkt-r.on'),function(e){e.classList.remove('on');});
+  mkDockLand();MKS=null;DKB.all.forEach(function(D){D.halt();});mkLit(null);
   document.getElementById('mkDock').classList.remove('on');
   if(!keep)mkDockRoom();                  // a drag keeps the room until the row is down (mkDragStart)
 }
@@ -19374,9 +19415,7 @@ function finishNow(){
   }
   delete DB.active[wk];
   saveDB();
-  try{autoBk();}catch(e){}
-  try{vaultPut();}catch(e){}
-  try{drivePush();}catch(e){}
+  keepAll(1);
   syncPumpBtn();
   renderSummary(sum);
   document.getElementById('session').classList.remove('on');
@@ -20166,33 +20205,19 @@ function autoBkAvail(){
   var C=window.Capacitor;
   try{return !!(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.Filesystem);}catch(e){return false;}
 }
-// v5.237: the switch and how it is doing are one line at the head of Your data, because whether a
-// copy exists is the thing you came to find out.
-function autoBkDraw(){
-  var box=document.getElementById('ydAuto');
-  if(!box)return;
-  box.hidden=!autoBkAvail();
-  var on=autoBkOn(),tg=document.getElementById('ydAutoTog'),st=document.getElementById('ydAutoSt');
-  swtSet(tg,on);
-  if(st){
-    var okT=0,failT=0;try{okT=+localStorage.getItem('arc_autobk_ok')||0;failT=+localStorage.getItem('arc_autobk_fail')||0;}catch(e){}
-    st.textContent=!on?'A file on this phone after every workout':
-      (failT>okT?'The last one could not be written. Make a backup below and send it off the phone.':
-      (okT?'Saved '+pretty(new Date(okT).toISOString().slice(0,10))+', in Documents, Forge':
-           'Starts after your next workout'));
-    st.style.color=(on&&failT>okT)?'#f0645a':'';
-  }
-}
 function autoBkToggle(){
   var on=!autoBkOn();
   try{localStorage.setItem('arc_autobk',on?'1':'0');}catch(e){}
-  autoBkDraw();
-  if(on)autoBk(true);
+  if(on)autoBk(true);else bkDraw();
 }
 function autoBk(first){
-  if(SANDBOX)return;   // never write borrowed data over a real safety copy
-  if(!autoBkOn()||!autoBkAvail())return;
-  var slot='a';
+  // Never write borrowed data over a real safety copy. The answer is whether it landed (v5.462).
+  if(SANDBOX||!autoBkOn()||!autoBkAvail())return Promise.resolve(false);
+  var slot='a',t0=Date.now(),told;
+  var said=new Promise(function(r){told=r;});
+  BKP.n++;bkDraw();
+  // A file takes a few hundredths of a second. After his own tap Saving stays up long enough to read.
+  function done(v){setTimeout(function(){BKP.n--;bkDraw();told(v);},first?Math.max(0,550-(Date.now()-t0)):0);}
   try{slot=localStorage.getItem('arc_autobk_slot')==='a'?'b':'a';localStorage.setItem('arc_autobk_slot',slot);}catch(e){}
   // v5.182: after a reinstall Android no longer lets the app overwrite the old pair of files, and the
   // write failed in silence while the switch still read ON. A failed write now retries once under a
@@ -20203,12 +20228,13 @@ function autoBk(first){
   function write(t){return window.Capacitor.Plugins.Filesystem.writeFile({path:nameFor(t),data:data,directory:'DOCUMENTS',encoding:'utf8',recursive:true});}
   function ok(){
     try{localStorage.setItem('arc_lastbk',String(Date.now()));localStorage.setItem('arc_autobk_ok',String(Date.now()));localStorage.removeItem('arc_autobk_warned');}catch(e){}
-    autoBkDraw();   // the row in Settings says it, so a box says it only from anywhere else
+    done(true);   // Settings shows it, so a box says it only from anywhere else
     if(first&&!onScr('settingsOvl'))mkNote('It saves itself after every workout, in My Files, Documents, Forge.','Backup on');
   }
   function fail(){
     var warned=false;try{localStorage.setItem('arc_autobk_fail',String(Date.now()));warned=!!localStorage.getItem('arc_autobk_warned');localStorage.setItem('arc_autobk_warned','1');}catch(e){}
-    if(!warned)mkNote('Make one yourself in Settings, under Your data, and send it off the phone.','Backup not saved');
+    done(false);
+    if(!warned&&!onScr('settingsOvl'))mkNote('Make one yourself in Settings, under Your data, and send it off the phone.','Backup not saved');
   }
   try{
     write(tag).then(ok).catch(function(){
@@ -20217,6 +20243,104 @@ function autoBk(first){
       write(nt).then(function(){try{localStorage.setItem('arc_autobk_tag',nt);}catch(e){}ok();}).catch(fail);
     });
   }catch(e){fail();}
+  return said;
+}
+// ---------- is it safe (v5.462) ----------
+// Two copies leave the app: a file on this phone and one in his Drive. One function answers for both:
+// can it, is it on, is it saving, when did it last land, did the last try miss.
+var BKP={n:0},BKS=null;   // BKS: the sample app's own switches, so a practice run never turns a real one
+var BKSAY=null,BKHOLD=0,BKWAS={};
+function bkSt(k){
+  if(SANDBOX)return (BKS=BKS||{ph:{can:1},dr:{can:1}})[k];
+  var d=k==='dr',g=function(n){try{return localStorage.getItem(n)||'';}catch(e){return '';}},
+      s={can:d?driveAvail():autoBkAvail(),on:d?driveOn():autoBkOn(),busy:d?DRV.busy:BKP.n>0,
+         ok:+g(d?'arc_drive_ok':'arc_autobk_ok')||0,bad:+g(d?'arc_drive_fail':'arc_autobk_fail')||0,why:d?g('arc_drive_why'):''},
+      go=d?+g('arc_drive_try')||0:0;
+  if(go>s.ok&&go>s.bad&&!s.busy){s.bad=go;s.why='cut off';}   // the app was closed before it got there
+  s.no=s.on&&s.bad>s.ok;
+  return s;
+}
+function bkAt(t){var d=isoOf(t);return d===today()?'today, '+rwTime(t):rwLong(d);}
+// The card: safe or not, its two lines, and what the button does when there is something to do.
+function bkCard(){
+  var p=bkSt('ph'),d=bkSt('dr'),pok=p.on&&p.ok&&!p.no,dok=d.on&&d.ok&&!d.no,at=Math.max(pok?p.ok:0,dok?d.ok:0);
+  if((p.on&&p.busy)||(d.on&&d.busy))return [dok||pok?1:0,'Saving','One moment',''];
+  if(d.on&&d.no)return [0,'Not in your Drive yet',driveWhy(d.why),'Try again'];
+  if(p.on&&p.no)return dok?[1,'Safe in your Drive','The file on this phone was not written','Try again']:[0,'Not saved on this phone','The file could not be written','Try again'];
+  if(dok||(pok&&!d.on&&!d.can))return [1,'Your workouts are safe','Saved '+bkAt(at),''];
+  if(d.on||(p.on&&!p.ok))return [0,'Not saved yet','Starts after your next workout','Save now'];
+  if(pok)return [0,'Saved on this phone','Add Drive in case you lose the phone',''];
+  return [0,'Only in this app',p.can&&d.can?'Turn one on so nothing gets lost':d.can?'Turn on Drive so nothing gets lost':'Turn it on so nothing gets lost',''];
+}
+function bkSum(){var v=bkCard();return v[1]==='Your workouts are safe'?v[2]:v[1];}
+var BK_CK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2fae7a"/><path d="M7.500 12.300l3.100 3.100 5.900-6.500" fill="none" stroke="#fff6e6" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function bkDraw(){
+  var top=document.getElementById('ydTop');if(!top)return;
+  // Capacitor registers its plugins AFTER the page is already running, so a sheet drawn in that first
+  // instant would hide a switch that is perfectly fine. Look again once.
+  if(driveNative()&&!drivePlug()&&!DRV.late){DRV.late=1;setTimeout(bkDraw,1500);}
+  var landed=false;
+  [['ph','ydAuto'],['dr','ydDrive']].forEach(function(x){
+    var s=bkSt(x[0]),b=document.getElementById(x[1]),st=document.getElementById(x[1]+'St');
+    b.hidden=!s.can;if(!s.can)return;
+    swtSet(b,s.on);swtSet(b.querySelector('.swt'),s.on);
+    var w=!s.on?'off':s.busy?'busy':s.no?'bad':s.ok?'ok':'wait',now=w==='ok'&&BKWAS[x[0]]==='busy',d=new Date(s.ok||0);
+    st.innerHTML=w==='off'?'Off':w==='busy'?'<i></i>Saving':w==='bad'?'Not saved':w==='wait'?'Next workout':BK_CK+(isoOf(s.ok)===today()?rwTime(s.ok):MO[d.getMonth()]+' '+d.getDate());
+    if(now){landed=true;st.firstChild.classList.add('yd-pop');}
+    b.dataset.s=BKWAS[x[0]]=w;
+  });
+  var v=bkCard(),sh=document.getElementById('ydSh'),ag=document.getElementById('ydAgain');
+  top.classList.toggle('ok',!!v[0]);
+  sh.innerHTML=shieldIc(v[0]);if(landed)sh.firstChild.classList.add('yd-pop');
+  document.getElementById('ydT').textContent=v[1];document.getElementById('ydS').textContent=v[2];
+  ag.hidden=!v[3];ag.textContent=v[3];
+  var sm=document.querySelector('.ydc .set-sec small');if(sm)sm.textContent=bkSum();
+  if(landed&&onScr('settingsOvl'))vib(12);
+}
+// One save, whichever place it goes to. In the sample app it is pretend, and lands a moment later.
+function bkSave(k,tap){
+  if(!SANDBOX)return k==='dr'?drivePush(tap):autoBk(tap);
+  var s=bkSt(k);if(!s.on)return Promise.resolve(false);
+  s.busy=1;bkDraw();
+  return new Promise(function(r){setTimeout(function(){s.busy=0;s.ok=Date.now();bkDraw();r(true);},k==='dr'?1300:650);});
+}
+function bkTap(k){
+  vib(8);
+  if(!SANDBOX){if(k==='dr')driveToggle();else autoBkToggle();return;}
+  var s=bkSt(k);s.on=!s.on;if(s.on)bkSave(k,true);else bkDraw();
+}
+function bkNow(){['ph','dr'].forEach(function(k){var s=bkSt(k);if(s.can&&s.on&&!s.busy&&(s.no||!s.ok))bkSave(k,true);});}
+function ydMore(shut){
+  var b=document.getElementById('ydMore'),f=document.getElementById('ydFiles'),o=!shut&&b.getAttribute('aria-expanded')!=='true';
+  b.setAttribute('aria-expanded',String(o));svFold(f,o);
+  if(o)setTimeout(function(){f.scrollIntoView({block:'nearest',behavior:MOTION==='off'?'auto':'smooth'});},MOTION==='off'?0:250);
+}
+// Every finished workout goes to all three at once: the app's own days, the phone's file, his Drive.
+// Back on the week, one line says it landed. A save nobody sees is a save he has to wonder about.
+function keepAll(say){
+  var on=['ph','dr'].map(function(k){var s=bkSt(k);return !!(s.can&&s.on);}),a=null,b=null;
+  try{a=bkSave('ph');}catch(e){}
+  try{vaultPut();}catch(e){}
+  try{b=bkSave('dr');}catch(e){}
+  if(!say||!(on[0]||on[1]))return;
+  BKHOLD=1;BKSAY=null;
+  Promise.all([a,b]).then(function(r){
+    var p=on[0]&&r[0],d=on[1]&&r[1];
+    BKSAY={t:Date.now(),ok:!!((p||!on[0])&&(d||!on[1])),m:p&&d?'Saved on this phone and in your Drive.':d?(on[0]?'Saved in your Drive, but not on this phone.':'Saved in your Drive.'):
+      p?(on[1]?'Saved on this phone. Not in your Drive yet.':'Saved on this phone.'):on[1]?'Not in your Drive yet. It tries again by itself.':'The file on this phone was not written.'};
+    bkSaid();
+  }).catch(function(){});
+}
+function bkSaid(){
+  var m=BKSAY;if(!m||BKHOLD||document.querySelector('.ovl.on,#session.on,#make.on'))return;   // it waits for the week
+  BKSAY=null;if(Date.now()-m.t>6e5)return;
+  undoOffer(m.m);document.getElementById('undoNote').classList.toggle('ok',m.ok);
+}
+// A copy that missed at the gym goes up when the app next opens, not after the next workout.
+function bkRetry(){
+  if(SANDBOX||!driveNative())return;
+  if(bkSt('ph').no)autoBk();
+  if(bkSt('dr').no)drivePush();
 }
 // ---------- Google Drive: the copy that is not on this phone (v5.286) ----------
 // The vault keeps every day, and it keeps them ON THE PHONE. A phone that is lost, stolen,
@@ -20277,11 +20401,6 @@ function drivePlug(){
   try{var C=window.Capacitor;return (C&&C.Plugins&&C.Plugins.Drive)||null;}catch(e){return null;}
 }
 function driveAvail(){return driveNative()?!!drivePlug():!!DRIVE_CID;}
-function driveWhy(){
-  if(driveNative())return drivePlug()?'':'app';
-  if(!DRIVE_CID)return 'setup';
-  return '';
-}
 function driveGis(){
   return new Promise(function(res,rej){
     try{if(window.google&&google.accounts&&google.accounts.oauth2)return res(true);}catch(e){}
@@ -20507,10 +20626,19 @@ async function drivePut(body,interactive){
 }
 // Called after every sealed session, and by hand from Settings. Never in the sandbox, never
 // twice at once, and never when it is switched off.
-async function drivePush(interactive,quiet){
-  if(SANDBOX||!driveAvail()||!driveOn())return false;
-  if(DRV.busy)return false;
-  DRV.busy=true;
+// One that is asked for while another is going up runs right after it (v5.462). It used to be dropped,
+// and the first one's copy, made before the second workout, was then called saved.
+function drivePush(interactive){
+  if(SANDBOX||!driveAvail()||!driveOn())return Promise.resolve(false);
+  if(DRV.busy){DRV.again=1;return DRV.run;}
+  return DRV.run=driveGo(interactive).then(function(ok){
+    if(!DRV.again)return ok;
+    DRV.again=0;return drivePush();
+  });
+}
+async function driveGo(interactive){
+  DRV.busy=true;bkDraw();
+  try{localStorage.setItem('arc_drive_try',String(Date.now()));}catch(e){}
   try{
     await drivePut(backupBlob(),interactive);
     try{
@@ -20518,39 +20646,35 @@ async function drivePush(interactive,quiet){
       localStorage.setItem('arc_lastbk',String(Date.now()));
       localStorage.removeItem('arc_drive_fail');localStorage.removeItem('arc_drive_why');
     }catch(e){}
-    driveDraw();
-    if(interactive&&!quiet)mkNote('It is in the Forge folder in your Drive, and saves itself after every workout.','Backed up to Drive');
+    if(interactive&&!onScr('settingsOvl'))mkNote('It is in the Forge folder in your Drive, and saves itself after every workout.','Backed up to Drive');
     return true;
   }catch(e){
     // Why, in Google's or the phone's own words (v5.422). It went nineteen days without a copy and
     // nothing on the phone said what had gone wrong.
     DRV.why=String((e&&(e.message||e.type||e.error))||e||'').slice(0,160);
     try{localStorage.setItem('arc_drive_fail',String(Date.now()));localStorage.setItem('arc_drive_why',DRV.why);}catch(e2){}
-    driveDraw();
-    // An automatic copy that failed says so ONCE, in Settings, and never interrupts. The usual
-    // reason is no signal, which fixes itself by the next workout.
-    if(interactive&&!quiet){
+    // An automatic copy that failed never interrupts. The usual reason is no signal, and it tries
+    // again when the app next opens. In Settings the card says why and holds the button.
+    if(interactive&&!onScr('settingsOvl')){
       if(driveNo(DRV.why)&&driveNever())return false;   // he closed Google's window: that is his answer
-      ask(driveWhy(DRV.why)+' It tries again after your next workout.',
+      ask(driveWhy(DRV.why)+'. It tries again after your next workout.',
         null,'Not backed up yet','OK',false,{label:'Turn it off',fn:function(){driveOffNow(false);}});
     }
     return false;
-  }finally{DRV.busy=false;}
+  }finally{DRV.busy=false;bkDraw();}
 }
 // Closing Google's own window is a no. Everything else is a fault, and a fault keeps trying.
 function driveNo(w){return /no thanks|popup_closed|access_denied|cancel/i.test(w||'');}
 function driveNever(){try{return !localStorage.getItem('arc_drive_ok');}catch(e){return true;}}
 function driveWhy(w){
-  if(/consent/i.test(w)||driveNo(w))return 'Google needs your OK again before Forge can send your backup.';
-  if(/failed to fetch|network|timeout|offline/i.test(w))return 'Forge could not reach the internet.';
-  if(/40[13]/.test(w))return 'Google turned the backup away.';
-  return 'Your Drive did not take the backup.';
+  if(/consent/i.test(w)||driveNo(w))return 'Google needs your OK again';
+  if(/failed to fetch|network|timeout|offline/i.test(w))return 'No internet just now';
+  if(/40[13]/.test(w))return 'Google turned it away';
+  if(/cut off/.test(w))return 'The last one was cut off';
+  return 'Your Drive did not take it';
 }
 function driveToggle(){
   if(!driveAvail())return;
-  // On but failing: a tap tries again right now, with Google's window if it needs one (v5.422).
-  var w0=driveWhen();
-  if(driveOn()&&w0.bad>w0.ok){if(!DRV.busy){driveSay('Trying now\u2026');drivePush(true);}return;}
   if(driveOn()){
     // Off is a question since v5.333 (owner): PAUSE keeps Google's permission so ON is one tap
     // again, DISCONNECT also withdraws it. Neither touches the file already in the Drive.
@@ -20561,20 +20685,12 @@ function driveToggle(){
   driveStart();
 }
 function swtSet(b,on){if(b)b.setAttribute('aria-checked',String(!!on));}
-// The whole tile is the control (owner, v5.334): the switch or OPEN is the indicator, and
-// a tap anywhere on the tile does what that button does. A tap on the button itself is left
-// to the button so it never fires twice.
-function ydTile(e,el){
-  var b=el.querySelector('button');
-  if(!b||(e&&e.target&&e.target.closest&&e.target.closest('button')))return;
-  b.click();
-}
 function driveOffNow(revoke){
   var tok=(DRV.tok&&Date.now()<DRV.exp)?DRV.tok:'';
   // Switched off by him: no failure left behind to nag about.
-  try{localStorage.setItem('arc_drive','0');localStorage.removeItem('arc_drive_fail');localStorage.removeItem('arc_drive_why');}catch(e){}
+  try{localStorage.setItem('arc_drive','0');localStorage.removeItem('arc_drive_fail');localStorage.removeItem('arc_drive_why');localStorage.removeItem('arc_drive_try');}catch(e){}
   DRV.tok=null;DRV.exp=0;
-  driveDraw();
+  bkDraw();
   if(!revoke)return;
   // Google's revoke endpoint takes any live token and withdraws the whole grant. Silent only:
   // a sign in window to sign somebody out would be absurd. Play Services caches tokens, so the
@@ -20595,43 +20711,13 @@ function driveOffNow(revoke){
 function driveStart(){
   if(!driveAvail())return;
   try{localStorage.setItem('arc_drive','1');}catch(e){}
-  driveDraw();
   drivePush(true).then(function(ok){
     if(ok)return;
     // Only a no switches it off (v5.422). A failed try used to switch it off too, right after saying
     // it would try again after the next workout, so it never did.
-    if(driveNo(DRV.why)&&driveNever()){try{localStorage.setItem('arc_drive','0');localStorage.removeItem('arc_drive_fail');}catch(e){}}
-    driveDraw();
+    if(driveNo(DRV.why)&&driveNever()){try{localStorage.setItem('arc_drive','0');localStorage.removeItem('arc_drive_fail');localStorage.removeItem('arc_drive_try');}catch(e){}}
+    bkDraw();
   });
-}
-function driveWhen(){
-  var ok=0,bad=0;
-  try{ok=+localStorage.getItem('arc_drive_ok')||0;bad=+localStorage.getItem('arc_drive_fail')||0;}catch(e){}
-  return {ok:ok,bad:bad};
-}
-function driveSay(t){var e=document.getElementById('ydDriveSt');if(e){e.textContent=t;e.style.color='';}}
-function driveDraw(){
-  var box=document.getElementById('ydDrive');
-  if(!box)return;
-  // Capacitor registers its plugins AFTER the page is already running, which is the same race
-  // that left the watch deaf for a whole launch in v5.283. Nothing here is bound once, so this
-  // heals itself - but a Settings sheet drawn in that first instant would hide a row that is
-  // perfectly fine, so look again once rather than making him close Settings and open it afresh.
-  if(driveNative()&&!drivePlug()&&!DRV.late){DRV.late=1;setTimeout(driveDraw,1500);}
-  box.hidden=!driveAvail();
-  if(!driveAvail())return;
-  var on=driveOn(),tg=document.getElementById('ydDriveTog'),st=document.getElementById('ydDriveSt');
-  swtSet(tg,on);
-  if(!st)return;
-  var w=driveWhen();
-  var day=function(t){return pretty(new Date(t-new Date(t).getTimezoneOffset()*60000).toISOString().slice(0,10));};
-  var why='';try{why=localStorage.getItem('arc_drive_why')||'';}catch(e){}
-  // Off after a failure is not the same as off because he turned it off, and says so.
-  st.textContent=!on?(w.bad>w.ok&&w.ok?'Last copy '+day(w.ok)+'. Tap to turn it back on':'A copy in your own Drive after every workout'):
-    (w.bad>w.ok?driveWhy(why)+' Tap to try now.'+(w.ok?' Last copy: '+day(w.ok)+'.':''):
-    (w.ok?'Sent '+day(w.ok)+', in your Forge folder':
-          'Starts after your next workout'));
-  st.style.color=(w.bad>w.ok&&(on||w.ok))?'#f0645a':'';
 }
 // The question, asked once ever and only when there is a real yes behind it. It waits for a
 // finished workout rather than meeting somebody at the door, because "keep what you have done so
@@ -20741,19 +20827,6 @@ function vAt(i){
   }
   return st;
 }
-// How many sessions stood on each entry, in ONE forward pass. Calling vAt per row instead was
-// quadratic: four hundred entries each replaying a hundred diffs, with a clone inside every one.
-function vCounts(){
-  var L=((VAULT&&VAULT.e)||[]),out=new Array(L.length),st=null;
-  for(var i=0;i<L.length;i++){
-    var e=L[i];
-    if(e.db)st=vClone(e.db)||{};
-    else if(st){for(var key in (e.k||{}))vApply(st,key,e.k[key]);}
-    out[i]=(st&&Array.isArray(st.logs))?st.logs.length:0;
-  }
-  return out;
-}
-function vCount(st){return st&&Array.isArray(st.logs)?st.logs.length:0;}
 function vLen(){return ((VAULT&&VAULT.e)||[]).length;}
 
 // GFS, on the snapshots only. The diffs are never thinned: a decade of them is about three
@@ -20819,7 +20892,7 @@ async function vaultLoad(){
 // keeps the promise that a year of training is about 365 entries rather than one per time the
 // app was opened.
 //
-// mark is set only by vaultGo, and it means: this entry is a BOUNDARY, leave it alone. Without
+// mark is set only by rwGo, and it means: this entry is a BOUNDARY, leave it alone. Without
 // it, going back to an older day and then writing anything later the SAME day coalesced over the
 // entry holding the state you left - so the way forward was destroyed by the very step that was
 // supposed to preserve it, and the dialog's promise that you can come back was false. Measured:
@@ -20828,7 +20901,7 @@ function vaultPut(mark){
   try{
     if(SANDBOX)return;        // a borrowed DB never reaches the real history
     var V=VAULT;if(!V||!V.e)return;
-    // The stamp is the KEY the list hands back to vaultGo, so it has to be unique. Date.now()
+    // The stamp is the KEY the calendar hands back to rwGo, so it has to be unique. Date.now()
     // alone is not: two writes in the same millisecond gave two entries the same stamp, the
     // lookup found the earlier one, and tapping Tue Nov 3 offered to restore Sun Nov 1. Days
     // apart in real use, but a key that is only usually unique is not a key.
@@ -20871,75 +20944,150 @@ function vaultPut(mark){
 }
 
 // ---------- going back to a day ----------
+// The days that are kept, on a calendar (v5.462, owner's pick over a list that asked twice). Tap a day
+// to see what it held and what comes off, and Rewind goes at once: today is kept first, and the note
+// that follows takes it back. A day somebody rewound FROM holds two copies, so its times are offered.
+var RWD={d:{},sel:null,k:0,m:0,n:0,w:0};
+var RW_IC={minus:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="#ef5a4c"/><path d="M7.5 12h9" stroke="#fff6e6" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="#2fae7a"/><path d="M7.5 12h9M12 7.5v9" stroke="#fff6e6" stroke-width="2.6" stroke-linecap="round"/></svg>'};
+// The shield: green with a check when it is safe, orange when something wants doing.
+function shieldIc(ok){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l8.5 3.2v6.3c0 5.3-3.6 9-8.5 11-4.9-2-8.5-5.7-8.5-11V5z" fill="'+(ok?'#2fae7a':'#e8772a')+'"/>'+(ok?'<path d="M7.8 12l3 3 5.4-6" fill="none" stroke="#fff6e6" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M12 6.8v6.4" stroke="#fff6e6" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="17" r="1.6" fill="#fff6e6"/>')+'</svg>';}
+function rwLong(d){var x=new Date(d+'T12:00:00'),y=x.getFullYear();return DW[x.getDay()]+', '+MO[x.getMonth()]+' '+x.getDate()+(y===new Date().getFullYear()?'':', '+y);}
+function rwTime(t){return new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});}
+// Walks typed in by hand. One the phone counted itself is brought back by the next sync.
+function rwHand(st){return (st.walks||[]).filter(function(w){return !w.hc;}).length;}
+// Alike, whatever empty drawer one of them has and the other does not.
+function rwSame(a,b){
+  var none=function(v){return v==null||(typeof v==='object'&&!Object.keys(v).length);};
+  return Object.keys(Object.assign({},a,b)).every(function(k){return (none(a[k])&&none(b[k]))||vJson(a[k])===vJson(b[k]);});
+}
+// Every kept day with what stood on it, in ONE forward pass over the diffs.
+function rwRead(){
+  var L=(VAULT&&VAULT.e)||[],st=null,by={},t=today();
+  for(var i=0;i<L.length;i++){
+    var e=L[i];
+    if(e.db)st=vClone(e.db)||{};
+    else if(st){for(var key in (e.k||{}))vApply(st,key,e.k[key]);}
+    if(!st||!Array.isArray(st.logs))continue;
+    var l=st.logs.filter(function(x){return x.date===e.d;})[0],w=l&&((st.custom||{})[l.day]||W[l.day]),a=by[e.d]=by[e.d]||[];
+    if(a.length&&!a[a.length-1].r)a.pop();       // the day's last word, and whatever was rewound from
+    a.push({t:e.t,r:!!e.r,n:st.logs.length,w:rwHand(st),nm:w?calShort(String(w.name||'').replace('Optional: ','')).split(' ')[0].slice(0,5):''});
+  }
+  // Today as it stands is not somewhere to go back to. Today before a rewind is. And going there and
+  // back leaves the same day kept twice over: only the newest of two that are alike is offered.
+  var at={};L.forEach(function(x,n){at[x.t]=n;});
+  Object.keys(by).forEach(function(d){
+    var a=by[d],seen=d===t?[vClone(DB)]:[],out=[];if(a.length<2&&d!==t)return;
+    for(var j=a.length-1;j>=0;j--){
+      if(d===t&&!a[j].r)continue;
+      var s=vAt(at[a[j].t]);
+      if(seen.some(function(x){return rwSame(x,s);}))continue;
+      seen.push(s);out.unshift(a[j]);
+    }
+    if(out.length)by[d]=out;else delete by[d];
+  });
+  RWD.d=by;RWD.n=(DB.logs||[]).length;RWD.w=rwHand(DB);
+}
+// The sample app keeps no days of its own, so it gets one for each day in its list.
+function vaultSample(){
+  var seen={};(DB.logs||[]).forEach(function(l){seen[l.date]=1;});
+  VAULT={v:1,rolled:0,e:Object.keys(seen).sort().map(function(d){
+    var c=vClone(DB);c.logs=c.logs.filter(function(l){return l.date<=d;});c.walks=(c.walks||[]).filter(function(w){return w.date<=d;});
+    return {t:new Date(d+'T20:00:00').getTime(),d:d,f:1,db:c};
+  })};
+}
 function openVault(){
-  if(!vLen()){
-    ask('Finish a workout and its day shows up here.',null,'Nothing to rewind to yet',"OK",false);
+  if(SANDBOX&&!vLen())vaultSample();
+  rwRead();
+  var L=Object.keys(RWD.d).sort().reverse(),t=today();
+  if(!L.length){ask('Finish a workout and its day shows up here.',null,'Nothing to rewind to yet',"OK",false);return;}
+  // what was just rewound from, or the last day that held less than now
+  rwSel(RWD.d[t]&&RWD.d[t].some(function(c){return c.n>RWD.n;})?t:L.filter(function(d){return RWD.d[d][RWD.d[d].length-1].n<RWD.n;})[0]||L[0]);
+  var x=new Date(RWD.sel+'T12:00:00');RWD.m=x.getFullYear()*12+x.getMonth();
+  rwDraw();
+  var o=document.getElementById('vaultOvl');openHeld('vaultOvl');o.scrollTop=o.querySelector('.sheet').scrollTop=0;
+}
+function rwSel(d){RWD.sel=d;RWD.k=RWD.d[d].length-1;}
+function rwFacts(c){
+  var off=RWD.n-c.n,wo=RWD.w-c.w,f=function(ic,b,s){return '<i>'+ic+'<strong>'+b+'</strong><small>'+s+'</small></i>';};
+  return '<div class="rw-f">'+f(HFI.sets,c.n,c.n===1?'workout':'workouts')+
+    (off<0?f(RW_IC.plus,-off,off===-1?'comes back':'come back'):f(RW_IC.minus,off,off===1?'comes off':'come off'))+f(shieldIc(1),'Today','is kept')+'</div>'+
+    (wo?'<p>'+Math.abs(wo)+(Math.abs(wo)===1?' walk comes ':' walks come ')+(wo<0?'back':'off')+' too</p>':'');
+}
+function rwDraw(focus){
+  var y=Math.floor(RWD.m/12),mo=RWD.m%12,T=new Date(),t=today(),ds=Object.keys(RWD.d).sort(),mi=function(x){return x.getFullYear()*12+x.getMonth();},
+      last=new Date(y,mo+1,0).getDate(),n=RWD.m===mi(T)?Math.min(last,T.getDate()+6-T.getDay()):last,h=DW.map(function(d){return '<span class="cw">'+d.charAt(0)+'</span>';}).join('');
+  for(var i=new Date(y,mo,1).getDay();i>0;i--)h+='<span></span>';
+  for(var d=1;d<=n;d++){
+    var id=isoOf(new Date(y,mo,d,12).getTime()),k=RWD.d[id],c=k&&k[k.length-1];
+    h+=k?'<button type="button" class="cc f'+(id===RWD.sel?' s':'')+'" data-d="'+id+'" aria-pressed="'+(id===RWD.sel)+'" aria-label="'+(id===t?'Earlier today':rwLong(id))+'">'+d+'<small>'+esc(id===t?'Now':c.nm||'Kept')+'</small></button>'
+      :id===t?'<span class="cc now">'+d+'<small>Now</small></span>':'<span class="cc">'+d+'</span>';
+  }
+  var cs=RWD.d[RWD.sel],s=cs[RWD.k],b=document.getElementById('vaultBody'),nm=RWD.sel===t?'Today':rwLong(RWD.sel),
+      ar=function(v,lab,off,p){return '<button type="button" class="caln" data-m="'+v+'" aria-label="'+lab+'"'+(off?' disabled':'')+'><svg viewBox="0 0 20 20"><path d="'+p+'"/></svg></button>';};
+  b.innerHTML='<div class="calh" style="margin-top:4px">'+ar(-1,'Month before',RWD.m<=mi(new Date(ds[0]+'T12:00:00')),'M12.5 4.5L7 10l5.5 5.5')+'<b>'+MOF[mo]+' '+y+'</b>'+ar(1,'Next month',RWD.m>=mi(T),'M7.5 4.5L13 10l-5.5 5.5')+'</div>'+
+    '<div class="calg rwg">'+h+'</div><div class="rw-p" aria-live="polite"><b>'+nm+(RWD.sel===t&&cs.length===1?', '+rwTime(s.t):'')+'</b>'+
+    (cs.length>1?'<div class="cals" role="group" aria-label="Which copy">'+cs.slice(-3).map(function(c){var k=cs.indexOf(c);return '<button type="button" data-k="'+k+'" class="'+(k===RWD.k?'on':'')+'" aria-pressed="'+(k===RWD.k)+'">'+rwTime(c.t)+'</button>';}).join('')+'</div>':'')+rwFacts(s)+'</div>';
+  var tick=function(){try{sfxTick();}catch(e){}};
+  b.querySelectorAll('[data-m]').forEach(function(x){x.onclick=function(){RWD.m+=+x.dataset.m;tick();rwDraw('[data-m="'+x.dataset.m+'"]');};});
+  b.querySelectorAll('[data-d]').forEach(function(x){x.onclick=function(){rwSel(x.dataset.d);tick();rwDraw('[data-d="'+x.dataset.d+'"]');
+    if(MOTION!=='off'&&b.animate)b.querySelector('.rw-p').animate([{transform:'scale(.98)',borderColor:'#ff9a3c'},{}],{duration:260});};});
+  b.querySelectorAll('[data-k]').forEach(function(x){x.onclick=function(){RWD.k=+x.dataset.k;tick();rwDraw('[data-k="'+x.dataset.k+'"]');};});
+  var f=focus&&b.querySelector(focus);if(f&&!f.disabled)f.focus({preventScroll:true});
+}
+// It takes the copy's OWN stamp, never its position: vThin removes checkpoints and the launch writes
+// an entry four seconds in, so a position read when the sheet was drawn can point at another day.
+function rwState(t){
+  var L=(VAULT&&VAULT.e)||[],i=-1;for(var n=0;n<L.length;n++)if(L[n].t===t){i=n;break;}
+  var st=i<0?null:vAt(i);
+  if(st&&Array.isArray(st.logs))return st;
+  ask('Try the day before it, or restore a backup.',null,'That day could not be read',"OK",false);return null;
+}
+function rwGo(){
+  var st=rwState(RWD.d[RWD.sel][RWD.k].t),nm=RWD.sel===today()?'today':rwLong(RWD.sel);if(!st)return;
+  if(SANDBOX){
+    var was=vClone(DB);
+    rwShut();rwSwap(st);undoOffer(rwSaid(nm),function(){rwSwap(was);});
     return;
   }
-  vaultDrawList();
-  openHeld('vaultOvl');
+  // Today goes in first, as a boundary nothing may write over. If it cannot be kept, nothing moves.
+  var no=function(){ask('Today could not be kept first, so nothing changed. The storage this app is allowed may be full.',null,'Not rewound',"OK",false);};
+  try{vaultPut(1);}catch(err){}
+  var n=vLen()-1,b=n<0?null:VAULT.e[n];
+  if(!b||vDiff(vAt(n),vClone(DB))){no();return;}
+  Store.set(VKEY,VAULT).then(function(ok){if(ok===false&&Store.mode!=='memory'){no();return;}rwLeave(st,{t:b.t,d:nm});});
 }
-// Both halves read the entry's DAY, never the instant it happened to be written. They agree in
-// normal use and come apart at the edges - a set logged either side of midnight, a phone whose
-// clock moved - and a row that says Today above a date from last week is worse than either.
-function vaultWhen(e){
-  var p=String(e.d||'').split('-'),ms=e.t;
-  if(p.length===3)ms=new Date(+p[0],+p[1]-1,+p[2],12,0,0,0).getTime();
-  var days=Math.round((dayNoon(Date.now())-ms)/864e5);
-  if(days<=0)return 'Today';
-  if(days===1)return 'Yesterday';
-  return pretty(String(e.d));
+function rwShut(){document.querySelectorAll('.ovl.on').forEach(function(o){o._instant=1;closeOvl(o.id);});window.scrollTo({top:0,behavior:'instant'});}
+// The app starts over on that day's copy, straight to the week with no film, and says where it is.
+function rwLeave(st,note){
+  DB=st;
+  if(!DB.active)DB.active={};if(!DB.up)DB.up={};if(!DB.upSkip)DB.upSkip={};
+  if(!DB.extra)DB.extra=[];if(!DB.plan)DB.plan=[];if(!DB.walks)DB.walks=[];
+  if(!DB.days)DB.days={};if(!DB.custom)DB.custom={};if(!DB.cex)DB.cex={};
+  if(!DB.slots)DB.slots={};if(!DB.exNotes)DB.exNotes={};
+  if(!DB.dayEdit)DB.dayEdit={};if(!DB.vOvr)DB.vOvr={};if(!DB.bw)DB.bw=[];
+  if(!DB.exBar)DB.exBar={};
+  if(DB.walkRun===undefined)DB.walkRun=null;
+  // The spare copy is believed when it holds more workouts, and after a rewind it must not.
+  try{localStorage.removeItem(KEY+':bak');}catch(e){}
+  mergeCustom();persistNow();
+  note.at=Date.now();try{localStorage.setItem('arc_rw',JSON.stringify(note));}catch(e){}
+  rwShut();
+  var w=document.getElementById('weekCards'),mv=cardMoves()&&w;
+  if(mv)w.animate([{},{opacity:0,filter:'blur(6px)',transform:'translateX('+(note.t?-26:26)+'px)'}],{duration:300,easing:'ease-in',fill:'forwards'});
+  setTimeout(function(){location.reload();},mv?330:120);
 }
-function vaultDrawList(){
-  var b=document.getElementById('vaultBody');if(!b)return;
-  var L=VAULT.e,h='',n=0;
-  // Newest first, because the day you want is nearly always a recent one. The count beside each
-  // date is how many sessions existed on that day, which is what tells you whether you are
-  // looking far enough back.
-  var cnt=vCounts();
-  for(var i=L.length-1;i>=0;i--){
-    var e=L[i],c=cnt[i];
-    h+='<div class="vrow"><div class="vrw"><div class="vrd">'+esc(vaultWhen(e))+'</div>'+
-       '<div class="vrm">'+c+' workout'+(c===1?'':'s')+'</div></div>'+
-       '<button class="dsb" onclick="vaultGo('+e.t+')"><svg viewBox="0 0 20 20"><path d="M7.5 7.5h5.3a3.4 3.4 0 0 1 0 6.8H8.6"/><path d="M3.4 7.5l4.1-2.9v5.8z" fill="currentColor"/>'+
-       '</svg><b>Rewind</b></button></div>';
-    if(++n>=400)break;
-  }
-  if(VAULT.rolled)h+='<div class="footnote" style="margin:12px 2px 0">Your '+(VAULT.rolled===1?'oldest day is':VAULT.rolled+' oldest days are')+' no longer listed. Nothing you have now was lost.</div>';
-  b.innerHTML=h;
+function rwIn(back){
+  var w=document.getElementById('weekCards');
+  if(cardMoves()&&w)w.animate([{opacity:.15,filter:'blur(5px)',transform:'translateX('+(back?-26:26)+'px)'},{opacity:1,filter:'none',transform:'none'}],{duration:480,easing:'cubic-bezier(.2,.8,.3,1)'});
 }
-// It asks twice, like the file restore does, because there is no undo in front of it - and then
-// it writes TODAY into the vault first, so there is one behind it. Going back is reversible here
-// in a way that putting a file back never was.
-// It takes the entry's OWN stamp, never its position in the list. vThin removes checkpoints and
-// the launch writes an entry four seconds in, so a position read when the sheet was drawn can
-// point at a different day by the time it is tapped - which would silently restore the wrong one.
-function vaultGo(t){
-  var i=-1,L=(VAULT&&VAULT.e)||[];
-  for(var n=0;n<L.length;n++)if(L[n].t===t){i=n;break;}
-  if(i<0){vaultDrawList();ask('That day moved while the list was open. It is listed again now.',null,'Try it again',"OK",false);return;}
-  var st=vAt(i);
-  if(!st||!Array.isArray(st.logs)){
-    ask('Try the day before it, or restore a backup.',null,'That day could not be read',"OK",false);
-    return;
-  }
-  var e=VAULT.e[i],when=vaultWhen(e),many=function(n,w){return n+' '+w+(n===1?'':'s');};
-  // Only what there is more of now than there was then: that is what comes off.
-  var off=[];[['logs','workout'],['walks','walk']].forEach(function(k){var n=(DB[k[0]]||[]).length-(st[k[0]]||[]).length;if(n>0)off.push(many(n,k[1]));});
-  ask((off.length?'The '+off.join(' and ')+' since then come'+(off.length===1&&off[0].slice(0,2)==='1 '?'s':'')+' off. ':'')+'Today is saved first, so you can come back.',
-    function(){
-      try{vaultPut(1);}catch(err){}              // a boundary, so this state cannot be coalesced away
-      DB=st;
-      if(!DB.active)DB.active={};if(!DB.up)DB.up={};if(!DB.upSkip)DB.upSkip={};
-      if(!DB.extra)DB.extra=[];if(!DB.plan)DB.plan=[];if(!DB.walks)DB.walks=[];
-      if(!DB.days)DB.days={};if(!DB.custom)DB.custom={};if(!DB.cex)DB.cex={};
-      if(!DB.slots)DB.slots={};if(!DB.exNotes)DB.exNotes={};
-      if(!DB.dayEdit)DB.dayEdit={};if(!DB.vOvr)DB.vOvr={};if(!DB.bw)DB.bw=[];
-      if(!DB.exBar)DB.exBar={};
-      if(DB.walkRun===undefined)DB.walkRun=null;
-      mergeCustom();persistNow();
-      setTimeout(function(){location.reload();},400);
-    },'Rewind to '+(when==='Today'?'earlier today':when==='Yesterday'?'yesterday':when)+'?','Rewind');
+// In the sample app nothing is stored, so the copy goes in where it stands.
+function rwSwap(st){libSwap({W:W0,EX:EX0,NOREF:NOREF0,GRP:GRP0});DB=st;mergeCustom();dayMap();renderHome();rwIn();try{sfxLog();}catch(e){}}
+function rwSaid(d){return !d||d==='today'?'Back to today.':'Back on '+d+'.';}
+// The first thing said after it. Nothing else asks for a word on that launch.
+function rwHello(){
+  var b=RWBACK;if(!b)return;AUTOSAID=true;rwIn(!b.t);
+  setTimeout(function(){undoOffer(rwSaid(b.t?b.d:''),b.t?function(){var st=rwState(b.t);if(st)rwLeave(st,{t:0,d:''});}:null);},420);
 }
 // One nudge, once ever: real history, no backup of any kind, and this phone the only place
 // it exists. Whatever is answered, it never comes back - Settings holds the door open.
@@ -20964,7 +21112,7 @@ function bkNudge(){
 // RESTORE says what is about to happen before the system's own file browser opens, so
 // the picker never appears unexplained.
 function restoreAsk(){
-  ask('Pick your forge-backup file. It replaces everything in the app, and you are asked once more before it does.',
+  ask('Pick your forge-backup file, from Documents, Forge or from your Drive. It replaces everything in the app, and you are asked once more before it does.',
     function(){pickRestore();},
     'Restore a backup?','Choose a file');
 }
@@ -21108,64 +21256,75 @@ function plLoad(v,k){
 }
 // Both ends of the bar, the way it looks in front of you (v5.451, owner: "it's just easier to read
 // when it's both sides", and the plates "don't need to be that massive"). It is drawn at the width
-// it is given, so a number is the same size on every phone: 74 tall on the Weight sheet, 46 on the
-// lift itself. And it never runs out of room, which was his worry about heavy days: the plates slim
+// it is given, so a number is the same size on every phone: 88 tall on the Weight sheet, 60 on the
+// lift itself. Tall, thin plates with a lip, and a bar whose two tips can be seen (v5.462, owner:
+// "They don't look tall. They look like blocks", and "part of the side is cut off"). The grip in the
+// middle is long on a light day and gives way as the plates need the room.
+// And it never runs out of room, which was his worry about heavy days: the plates slim
 // down first, and when slim is not enough the biggest pile closes up into one stack that says how
 // many (8×45), so a 1,000 lb leg press still fits. One peg, or plates in the hand, stay one pile,
 // because nothing is doubled there.
 var EDPN=0;
 function edpArt(on,k,H,W){
-  H=H||74;W=Math.max(220,Math.min(440,Math.round(W||328)));
-  var b=plBarDef(k),two=!b.solo,loose=b.solo&&!b.horn,horn=!!b.horn||k==='mac',m=H/2,cx=W/2,q='ep'+(++EDPN),s='',
-      steel='url(#'+q+'s)',sleeve=H*(b.std?.09:.15),G=1.5,gs=[],nat=0,min=0,big=null,room,x0,x,f=1,np=0;
-  var HT=UNIT_KG?{'25':1,'20':.94,'15':.86,'10':.74,'5':.6,'2.5':.52,'1.25':.46}
-                :{'45':1,'35':.88,'25':.76,'10':.64,'5':.56,'2.5':.5,'1.25':.46};
+  H=H||88;W=Math.max(220,Math.min(440,Math.round(W||328)));
+  var b=plBarDef(k),two=!b.solo,loose=b.solo&&!b.horn,horn=!!b.horn||k==='mac',m=H/2,cx=W/2,q='ep'+(++EDPN),s='',big1=H>70,
+      steel='url(#'+q+'s)',sleeve=H*(b.std?.075:.115),G=1.5,E=12,gs=[],nat=0,min=0,big=null,room,x0,x,f=1,np=0,j;
+  // how tall each plate stands, next to the biggest
+  var HT=UNIT_KG?{'25':1,'20':.94,'15':.86,'10':.74,'5':.62,'2.5':.55,'1.25':.5}
+                :{'45':1,'35':.89,'25':.78,'10':.67,'5':.58,'2.5':.52,'1.25':.48};
   on.forEach(function(p){var l=gs[gs.length-1];if(l&&l.p===p)l.n++;else gs.push({p:p,n:1});});
   gs.forEach(function(g){
     g.t=plNum(g.p);var L=g.t.length;
-    g.w0=L>3?25:L>2?21:p2(g.p)?21:18;g.w1=L>3?23:L>2?18:L>1?16:12;
+    g.w0=big1?(L>3?22:L>2?20:L>1?19:15):(L>3?20:L>2?17:L>1?16:13);g.w1=L>3?19:L>2?16:L>1?15:11;
     nat+=g.n*(g.w0+G);min+=g.n*(g.w1+G);if(!big||g.n>big.n)big=g;
   });
-  function p2(p){return p>=(UNIT_KG?15:25);}
-  // where the plates start (from the middle, or from the left when nothing is doubled) and the sleeve they get
-  x0=two?(horn?20:Math.max(24,W*.1)+5):(loose?0:20);
-  room=two?W/2-x0-(horn?8:13):(loose?W-16:W-x0-10);
+  // The whole bar shows, tips and all. The grip in the middle gives way when a heavy day needs the room.
+  var end=W/2-E,sx=horn?16:Math.max(W*.09,Math.min(W*.21,end-nat-26));
+  x0=two?sx+(horn?4:6):(loose?0:19);
+  room=two?end-x0-(horn?9:17):(loose?W-16:W-x0-24);
   gs.forEach(function(g){g.w=nat<=room?g.w0:min<=room?g.w1+(g.w0-g.w1)*(room-min)/(nat-min):g.w1;});
   if(min>room&&big.n>2)big.pile=Math.max(big.n>9?40:36,Math.min(big.n*9,room-(min-big.n*(big.w1+G))-G));
-  else if(min>room){f=room/min;gs.forEach(function(g){g.w*=f;});}          // many small ones on a narrow phone
-  else f=1;
+  else if(min>room){f=room/min;gs.forEach(function(g){g.w*=f;});}
+  var sum=gs.reduce(function(a,g){return a+(g.pile?g.pile+G:g.n*(g.w+G));},0);
   function r(a,y,w,h,rx,c){return '<rect x="'+a.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="'+rx+'" fill="'+c+'"/>';}
-  function both(a,y,w,h,rx,c){return r(a,y,w,h,rx,c)+(two?r(W-a-w,y,w,h,rx,c):'');}   // and the same on the other end
+  function both(a,y,w,h,rx,c){return r(a,y,w,h,rx,c)+(two?r(W-a-w,y,w,h,rx,c):'');}
   function word(a,t,fs,dark){return '<text x="'+a.toFixed(1)+'" y="'+(m+fs*.36).toFixed(1)+'" text-anchor="middle" font-weight="600" font-size="'+fs+'" fill="'+(dark?'#14100c':'#fff')+'">'+t+'</text>';}
   if(two&&!horn){
-    var sh=H*(b.std?.055:.08),sx=x0-5;
-    s+=k==='ez'?'<path d="M'+(cx-sx)+' '+m+'h'+(sx*.3).toFixed(1)+'l'+(sx*.35).toFixed(1)+' '+(H*.1).toFixed(1)+'l'+(sx*.35).toFixed(1)+' '+(-H*.1).toFixed(1)+'l'+(sx*.35).toFixed(1)+' '+(H*.1).toFixed(1)+'l'+(sx*.35).toFixed(1)+' '+(-H*.1).toFixed(1)+'H'+(cx+sx)+'" fill="none" stroke="#8a9099" stroke-width="'+(sh*.9).toFixed(1)+'" stroke-linejoin="round"/>'
+    var sh=H*(b.std?.05:.065);
+    s+=k==='ez'?'<path d="M'+(cx-sx)+' '+m+'h'+(sx*.3).toFixed(1)+'l'+(sx*.35).toFixed(1)+' '+(H*.09).toFixed(1)+'l'+(sx*.35).toFixed(1)+' '+(-H*.09).toFixed(1)+'l'+(sx*.35).toFixed(1)+' '+(H*.09).toFixed(1)+'l'+(sx*.35).toFixed(1)+' '+(-H*.09).toFixed(1)+'H'+(cx+sx)+'" fill="none" stroke="#8a9099" stroke-width="'+(sh*.95).toFixed(1)+'" stroke-linejoin="round"/>'
       :r(cx-sx-2,m-sh/2,2*sx+4,sh,1,steel);
-    s+=both(cx+sx,m-sleeve/2,W/2-sx-3,sleeve,2.5,steel)+both(cx+sx-3,m-H*.16,6,H*.32,2,steel);
+    s+=both(cx+sx,m-sleeve/2,end-sx,sleeve,2,steel)+both(cx+end-3,m-sleeve/2-1,4,sleeve+2,1.6,steel)+both(cx+sx-1,m-H*.13,5,H*.26,2,steel);
   }else if(two){
-    s+=both(cx+12,m-sleeve/2,W/2-15,sleeve,sleeve/2,steel)+r(cx-16,m-H*.31,32,H*.62,6,'#3a3634')+r(cx-16,m-H*.31,32,H*.62,6,'url(#'+q+'h)');
-  }else if(!loose)s+=r(12,m-sleeve/2,W-15,sleeve,sleeve/2,steel)+r(0,m-H*.31,15,H*.62,4,'#3a3634')+r(0,m-H*.31,15,H*.62,4,'url(#'+q+'h)');
+    s+=both(cx+12,m-sleeve/2,end-12,sleeve,sleeve/2,steel)+r(cx-16,m-H*.27,32,H*.54,6,'#3a3634')+r(cx-16,m-H*.27,32,H*.54,6,'url(#'+q+'h)');
+  }else if(!loose){
+    // one peg: only as long as the pile needs, in the middle
+    var pw=Math.min(W-16,19+sum+38),pl=(W-pw)/2;x0=pl+19;
+    s+=r(pl+10,m-sleeve/2,pw-10,sleeve,sleeve/2,steel)+r(pl,m-H*.27,15,H*.54,4,'#3a3634')+r(pl,m-H*.27,15,H*.54,4,'url(#'+q+'h)');
+  }
   x=two?cx+x0:x0;
-  if(loose)x=(W-gs.reduce(function(a,g){return a+(g.pile?g.pile+G:g.n*(g.w+G));},-G))/2;
+  if(loose)x=(W-sum+G)/2;
   gs.forEach(function(g){
-    var h=(H-4)*(HT[g.t]||.5),c=PL_COL[g.t]||'#656d78',dark=c==='#b7bec9'||c==='#d8a41c',big1=H>60,j,w=g.w;
-    // one plate, or one pile with the edges of its plates clear of the number
+    var h=(H-2)*(HT[g.t]||.5),c=PL_COL[g.t]||'#656d78',dark=c==='#b7bec9'||c==='#d8a41c',w=g.w;
     function face(a,w,t,fs,cls){
-      var o='<g class="ep-p'+cls+'" style="--i:'+(np)+'">'+r(a,m-h/2,w,h,4,c)+r(a,m-h/2,w,h,4,'url(#'+q+'h)'),d='';
+      var y0=m-h/2,rx=Math.min(5,w*.3),o='<g class="ep-p'+cls+'" style="--i:'+np+'">'+r(a,y0,w,h,rx,c)+r(a,y0,w,h,rx,'url(#'+q+'h)'),d='',n=g.pile?g.n:1,j,z;
       if(g.pile){
-        for(var j=1;j<g.n;j++){var z=(a+j*w/g.n).toFixed(1);d+='M'+z+' '+(m-h/2+1.5).toFixed(1)+'V'+(m-fs*.72).toFixed(1)+'M'+z+' '+(m+fs*.72).toFixed(1)+'V'+(m+h/2-1.5).toFixed(1);}
+        for(j=1;j<g.n;j++){z=(a+j*w/g.n).toFixed(1);d+='M'+z+' '+(y0+1.5).toFixed(1)+'V'+(m-fs*.72).toFixed(1)+'M'+z+' '+(m+fs*.72).toFixed(1)+'V'+(m+h/2-1.5).toFixed(1);}
         o+='<path d="'+d+'" stroke="#0b0604" stroke-opacity=".5" stroke-width="1.2" fill="none"/>';
+      }else{
+        // the raised lip every plate has, above and below its number
+        var i=w*.2,t0=(y0+4).toFixed(1),t1=(m-fs*.62).toFixed(1),b0=(m+fs*.62).toFixed(1),b1=(m+h/2-4).toFixed(1);
+        if(t1-t0>3)o+='<path d="M'+(a+i).toFixed(1)+' '+t0+'V'+t1+'M'+(a+i).toFixed(1)+' '+b0+'V'+b1+'" stroke="#fff" stroke-opacity="'+(dark?.55:.28)+'" stroke-width="1" stroke-linecap="round"/><path d="M'+(a+w-i).toFixed(1)+' '+t0+'V'+t1+'M'+(a+w-i).toFixed(1)+' '+b0+'V'+b1+'" stroke="#000" stroke-opacity=".28" stroke-width="1" stroke-linecap="round"/>';
       }
       return o+word(a+w/2,t,fs,dark)+'</g>';
     }
     function plate(w,t,fs){s+=face(x,w,t,fs,'')+(two?face(W-x-w,w,t,fs,' l'):'');np++;x+=w+G;}
-    if(g.pile)plate(g.pile,g.n+'×'+g.t,big1?14:13);
-    else for(j=0;j<g.n;j++)plate(w,g.t,(g.t.length>3?10.5:g.t.length>2?(w<20?11:12):w<18?12:big1?14:13)*f);
+    if(g.pile)plate(g.pile,g.n+'×'+g.t,big1?15:13);
+    else for(j=0;j<g.n;j++)plate(w,g.t,(g.t.length>3?(big1?10.5:9.5):g.t.length>2?(big1?12.5:11):w<16?12:big1?15:13)*f);
   });
-  if(on.length&&two&&!horn)s+=both(x,m-H*.13,6,H*.26,2,steel);   // the clip
+  if(on.length&&two&&!horn)s+=both(x+.5,m-H*.11,5,H*.22,1.8,steel);   // the clip
   return '<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><defs>'+
     '<linearGradient id="'+q+'s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d4d9e0"/><stop offset=".5" stop-color="#8a9099"/><stop offset="1" stop-color="#4c525a"/></linearGradient>'+
-    '<linearGradient id="'+q+'h" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".3"/><stop offset=".2" stop-color="#fff" stop-opacity=".04"/><stop offset=".7" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient></defs>'+s+'</svg>';
+    '<linearGradient id="'+q+'h" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".34"/><stop offset=".16" stop-color="#fff" stop-opacity=".05"/><stop offset=".72" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient></defs>'+s+'</svg>';
 }
 function edpWords(v,k){
   var b=plBarDef(k),q=plLoad(v,k),bw=plBarW(k),u=wUnitName(),c=[];
@@ -21219,7 +21378,7 @@ function edPlates(v){
   if(v===undefined)v=edCtx.lb!==undefined?dspW(edCtx.lb):edRead();
   var a=document.getElementById('edpArt');
   if(!edCtx.aw)edCtx.aw=a.clientWidth;          // nothing until the sheet is up, then its real width, once
-  a.innerHTML=edpArt(plLoad(v,edCtx.bar).on,edCtx.bar,74,edCtx.aw||Math.min(488,innerWidth-32)-46);
+  a.innerHTML=edpArt(plLoad(v,edCtx.bar).on,edCtx.bar,innerHeight<600?70:88,edCtx.aw||Math.min(488,innerWidth-32)-46);
   document.getElementById('edpSay').innerHTML=edpWords(v,edCtx.bar);
 }
 function edpOpen(){
@@ -21264,7 +21423,7 @@ function plCards(){
     var q=plLoad(c.v,c.k),u=' '+wUnitName(),key=c.k+'|'+c.v+u;
     if(s._k===key)return;
     s._k=key;s.classList.toggle('ep-in',PLSEEN[c.id]!==key);PLSEEN[c.id]=key;   // they slide on when the load is new
-    s.innerHTML=edpArt(q.on,c.k,46,(ex.clientWidth||innerWidth-34)-26)+
+    s.innerHTML=edpArt(q.on,c.k,60,(ex.clientWidth||innerWidth-34)-26)+
       (q.light?'<small>The bar alone is '+plNum(plBarW(c.k))+u+'</small>':q.short>.01?'<small>'+(c.v-q.short>.01?'Closest with plates: '+plNum(c.v-q.short)+u:'Too light for plates')+'</small>':'');
     s.setAttribute('aria-label','Plates for '+plNum(c.v)+u+': '+edpWords(c.v,c.k).replace(/<em>.*/,'').replace(/&times;/g,'times').replace(/<[^>]+>/g,'')+'. Change the weight');
   });
@@ -21719,10 +21878,10 @@ function histCard(i){
 }
 // One walk, on the same card and the same single line: minutes, miles, calories (v5.448, owner: "Single line
 // is the idea so it matches with the lifts"). The rest waits on the page it opens. A number it never got is left out.
-function walkCard(i){
-  var w=DB.walks[i];
-  return hCardHtml('Walk',w.date,'walkOpen('+i+')','<span class="hfx">'+hFact('min',w.min,'min')+hFact('dist',hMiles(w),DIST_KM?'km':'miles')+hFact('kcal',w.kcal&&hNum(w.kcal),'cal')+'</span>');
+function walkFace(w,open){
+  return hCardHtml('Walk',w.date,open,'<span class="hfx">'+hFact('min',w.min,'min')+hFact('dist',hMiles(w),DIST_KM?'km':'miles')+hFact('kcal',w.kcal&&hNum(w.kcal),'cal')+'</span>');
 }
+function walkCard(i){return walkFace(DB.walks[i],'walkOpen('+i+')');}
 // Sessions and walks together, newest first, optionally inside [t0,t1).
 function histItems(t0,t1){
   var items=[];
@@ -22066,7 +22225,7 @@ function askNow(msg,onYes,title,yesLabel,onNo,alt,noLabel,info,crest,danger){
 var UNSAVED={
   editOvl:{dirty:function(){return !!edCtx&&(edCtx.lv?lvDirty():edRead()!==edCtx.open||edCtx.bar!==edCtx.bar0);},save:function(){saveEdit();}},
   bwOvl:{dirty:function(){return !!document.getElementById('bwW').value;},save:function(){bwSave();}},
-  walkAddOvl:{dirty:function(){return !!document.getElementById('waMin').value;},save:function(){walkAddSave();}},
+  walkAddOvl:{dirty:function(){waTyped();return waSig()!==WKA.sig;},save:function(){walkAddSave();}},
   mkCexOvl:{dirty:function(){return !!document.getElementById('mkCexName').value.trim();},save:function(){mkSaveCex();}}
 };
 function backCloses(id){
@@ -22081,6 +22240,8 @@ function closeOvl(id){
   if(id==='rfOvl')rfStop();
   if(id==='editOvl'&&LVN.pick)lvnBack();
   document.getElementById(id).classList.remove('on');
+  if(id==='exportOvl')BKHOLD=0;
+  if(BKSAY)setTimeout(bkSaid,600);
   if(id==='askOvl')askDrain();   // whatever was asked while this one was up gets its turn
 }
 
@@ -24788,22 +24949,61 @@ function hcConnect(){
   }).catch(function(){});
 }
 // ---------- walks by hand ----------
+// Minutes, distance and calories on three barrels, a tap on a number types it (v5.462, owner's pick).
+// The card above them is the real one, so what he adds is what he already sees. Steps are for the
+// walks the phone counted itself.
+var WKA={b:null,day:null,sig:''};
+function waOpt(a,b,s){var o=[];for(;a<=b;a+=s)o.push(a);return o;}
+function waRead(k,max){return function(t){var v=parseFloat(String(t).replace(',','.'));return v>=0?Math.min(max,Math.round(v*k)):null;};}
+function waBuild(){
+  var win=function(k,w){return '<div class="dk-w"><div class="dk-l">'+HFI[k]+'<span>'+w+'</span></div><div class="dk-r"><div class="win"></div><div class="ed-drum" id="wa-'+k+'" tabindex="0" role="slider" aria-label="'+w+'"></div></div></div>';},
+      mk=function(k,o){var e=document.getElementById('wa-'+k);o.box=e.parentNode;o.on=waDraw;return barrel(e,o);},
+      none=function(f){return function(v){return v?f(v):'None';};},tenth=function(v){return (v/10).toFixed(1);};
+  document.getElementById('waB').innerHTML=win('min','Minutes')+win('dist','Miles')+win('kcal','Calories');
+  var B=WKA.b={};
+  B.min=mk('min',{v:waOpt(1,300,1),txt:String,len:3,read:function(t){var v=waRead(1,600)(t);return v===null?null:Math.max(1,v);}});
+  B.dist=mk('dist',{v:waOpt(0,200,1),txt:none(tenth),len:4,dec:1,read:waRead(10,600),raw:function(){var v=B.dist.val();return v?tenth(v):'';}});
+  B.kcal=mk('kcal',{v:waOpt(0,2000,10),txt:none(String),len:4,read:waRead(1,5000),raw:function(){return B.kcal.val()?String(B.kcal.val()):'';}});
+  var D=document.getElementById('waDate');
+  D.onchange=function(){if(D.value&&D.value<=iso(new Date())){WKA.day=D.value;try{sfxTick();}catch(e){}}waDayDraw();};
+  // a mouse on a computer only opens the calendar from its tiny icon, which is not on show here
+  D.onclick=function(e){if(e.pointerType==='mouse')try{D.showPicker();}catch(x){}};
+}
+function waAgo(n){var d=new Date();return iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()-n));}
+function waDay(n){WKA.day=waAgo(n);try{sfxTick();}catch(e){}waDayDraw();}
+function waDayDraw(){
+  var i=WKA.day===waAgo(0)?0:WKA.day===waAgo(1)?1:2,D=document.getElementById('waDate'),d=new Date(WKA.day+'T12:00:00');
+  [].forEach.call(document.querySelectorAll('#walkAddOvl .cals button'),function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',String(k===i));if(k===2)b.textContent=i===2?DW[d.getDay()].slice(0,3)+', '+MO[d.getMonth()].slice(0,3)+' '+d.getDate():'Pick a day';});
+  D.max=waAgo(0);D.value=WKA.day;waDraw();
+}
+// What the barrels say, as a walk. Distance is kept in miles however it is read.
+function waWalk(){
+  var B=WKA.b,v=B.dist.val()/10;
+  return {date:WKA.day,min:B.min.val(),dist:v?Math.round((DIST_KM?v*MI_PER_KM:v)*1e4)/1e4:null,steps:null,feel:null,kcal:B.kcal.val()||null,ts:new Date(WKA.day+'T12:00:00').getTime()};
+}
+function waDraw(){
+  var h=walkFace(waWalk(),'').replace(/^<button type="button"/,'<div').replace(/<\/button>$/,'</div>').replace(' gone',''),e=document.getElementById('waCard');
+  if(e._h!==h){e._h=h;e.innerHTML=h;}
+}
+function waTyped(){var B=WKA.b;for(var k in B){var t=B[k].typing();if(t)t.blur();}}
+function waSig(){var B=WKA.b;return [WKA.day,B.min.val(),B.dist.val(),B.kcal.val()].join();}
 function openWalkAdd(){
-  var d=document.getElementById('waDate');d.value=d.max=iso(new Date());   // a walk that has happened
-  document.getElementById('waMin').value='';
-  document.getElementById('waSteps').value='';
+  if(!WKA.b)waBuild();
+  var u=DIST_KM?'Km':'Miles',e=document.getElementById('wa-dist'),B=WKA.b;
+  e.setAttribute('aria-label',u);document.querySelectorAll('#waB .dk-l span')[1].textContent=u;
+  WKA.day=waAgo(0);B.min.set(30);B.dist.set(0);B.kcal.set(0);waDayDraw();WKA.sig=waSig();
   document.getElementById('walkAddOvl').classList.add('on');
 }
 function walkAddSave(){
-  var d=document.getElementById('waDate').value,
-      m=parseInt(document.getElementById('waMin').value,10)||0,
-      s=parseInt(document.getElementById('waSteps').value,10)||0;
-  if(!d||d>iso(new Date())){fldNeed('waDate');return;}
-  if(m<1){fldNeed('waMin');return;}
-  (DB.walks=DB.walks||[]).push({date:d,min:m,dist:null,steps:s||null,feel:null,
-    ts:new Date(d+'T12:00:00').getTime()});
+  waTyped();
+  var w=waWalk();
+  (DB.walks=DB.walks||[]).push(w);
   DB.walks.sort(function(a,b){return (a.ts||0)-(b.ts||0);});
-  saveDB();closeOvl('walkAddOvl');renderHist();
+  saveDB();closeOvl('walkAddOvl');try{sfxLog();}catch(e){}
+  // the week it belongs to, with the new card lit for a moment
+  HIST.mode='week';HIST.wk0=calWs(w.ts);HIST.day=null;renderHist();
+  var c=document.querySelector('#histBody .hcd[onclick="walkOpen('+DB.walks.indexOf(w)+')"]');
+  if(c){c.scrollIntoView({block:'nearest'});if(MOTION!=='off')c.classList.add('nu');}
 }
 // Removing a synced walk leaves a tombstone (DB.walkGone), or the next sync would put it
 // straight back and the removal would look ignored.
@@ -26098,7 +26298,7 @@ function openTimerSheet(){
 }
 function openSettings(){
   initAudio();
-  drawAlertLvl();drawThemePick();drawMotion();drawSfxKeys();drawUnitRow();drawDistRow();drawIcoRow();drawTwoRow();drawLvRow();drawHintRow();ntDraw();hcDraw();autoBkDraw();driveDraw();
+  drawAlertLvl();drawThemePick();drawMotion();drawSfxKeys();drawUnitRow();drawDistRow();drawIcoRow();drawTwoRow();drawLvRow();drawHintRow();ntDraw();hcDraw();ydMore(1);bkDraw();
   scrapApply();pumpBackDraw();
   var ts=document.getElementById('themeSet');
   if(ts)ts.style.display=THEMES_ON?'':'none';
@@ -26114,15 +26314,13 @@ function setCards(){
   });
 }
 function setSum(c,nm){
-  // a copy that failed must not hide inside a shut part
-  if(/could not be (written|sent)/i.test(c.textContent||''))return 'A backup could not be made. Open this to see.';
+  if(/data/i.test(nm))return bkSum();   // safe or not, without opening it
   var on=[].map.call(c.querySelectorAll('.preset.on'),function(p){return p.textContent.trim();}).slice(0,4);
   try{if(PUMP_ON&&DB.pumpHide&&c.querySelector('#pumpBackSec'))on.push('Pump Day removed');}catch(e){}
   try{if(/sound/i.test(nm)&&alertMuted())return 'Muted';}catch(e){}
   if(/learn/i.test(nm)){try{return hintsOff()?'Hints are off':'Hints are on';}catch(e){}}
   if(on.length)return on.join(' \u00b7 ');
   if(/walk/i.test(nm))return 'Not connected';   // the part goes once it is
-  if(/data/i.test(nm))return 'Backups, history, and starting over';
   return '';
 }
 function setFold(){
@@ -26869,7 +27067,7 @@ function cardView(){
   else if(w.top>up&&w.bottom>low)y=Math.min(w.top-up,w.bottom-low);
   if(y)window.scrollTo({top:window.pageYOffset+y,behavior:'instant'});
 }
-function cardStart(el,sx,sy){
+function cardStart(el,sx,sy,show){
   var id=el.getAttribute('data-base')||el.getAttribute('data-extra')||el.getAttribute('data-carry');
   // Last week's copy (v5.342) is not in DB.days: it moves its own entry in DB.carry, and the same
   // workout may stand on its planned day too, so where it leaves from is read off the board.
@@ -26878,7 +27076,7 @@ function cardStart(el,sx,sy){
   // and a running session was anchored to that name; days are containers now, so the session
   // belongs to the workout and travels with it.
   dayMap();
-  var r=el.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight,x=r.left+(r.width-w)/2,y=r.top+(r.height-h)/2;
+  var r=el.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight,x=r.left+(r.width-w)/2,y=r.top+(r.height-h)/2,css=el.style.cssText;
   // Its place stays open while it is away, exactly its size, so nothing closes up behind it.
   var hole=document.createElement('div'),cs=null;hole.className='dropslot';
   try{cs=getComputedStyle(el);}catch(e){}
@@ -26890,9 +27088,9 @@ function cardStart(el,sx,sy){
   el.style.transformOrigin=(sx-x)+'px '+(sy-y)+'px';
   CDRAG={el:el,id:id,carry:carry,hole:hole,from:box?box.getAttribute('data-day'):dayKeyOf(id),w:w,h:h,
          dx:sx-x,dy:sy-y,cx:sx,cy:sy,cx0:sx,cy0:sy,py:sy,line:null,idx:0,
-         mv:false,zone:null,lean:0,scale:1,t0:0,pid:null,at:0};
+         mv:false,zone:null,lean:0,scale:1,t0:0,pid:show?-7:null,at:0,show:show,css:css};
   el.classList.add('cdrag');
-  try{vib(12);sfxTick&&sfxTick();}catch(e){}
+  if(!show)try{vib(12);sfxTick&&sfxTick();}catch(e){}
   cardApply();requestAnimationFrame(cardFrame);
   document.addEventListener('pointermove',cardMove);
   document.addEventListener('pointerup',cardEnd);
@@ -26910,13 +27108,13 @@ function cardFrame(now){
   if(cardMoves()){
     var t=Math.min(1,(now-d.t0)/300),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
     d.scale=1-.1*e+.075*Math.sin(Math.PI*Math.min(1,t*1.15));
-    var want=MOTION==='full'&&dt?Math.max(-5,Math.min(5,(d.cy-d.py)/dt*5))-1*e:0;
+    var want=(MOTION==='full'||d.show)&&dt?Math.max(-5,Math.min(5,(d.cy-d.py)/dt*5))-1*e:0;
     d.py=d.cy;d.lean+=(want-d.lean)*(1-Math.pow(.004,dt/1000*3));
     d.el.style.transform='scale('+d.scale.toFixed(4)+') rotate('+d.lean.toFixed(3)+'deg)';
   }
   var band=96,vh=window.innerHeight,v=d.cy<band?(d.cy-band)/band:d.cy>vh-band?(d.cy-vh+band)/band:0;
   if(!v){d.free=true;d.run=0;return;}
-  if(!d.mv||!d.free)return;
+  if(!d.mv||!d.free||d.show)return;
   // It starts when a day is really cut off and stops once all of it shows. A slot opening on a week
   // that already fits used to nudge the board, and the day under the finger became the next one.
   var w=document.getElementById('weekCards').getBoundingClientRect();
@@ -26941,7 +27139,7 @@ function cardApply(){
   }
   var z=zoneAt(d.cy);
   if(d.zone&&(!z||z.el!==d.zone.el))d.zone.el.classList.remove('dropok','dropfull');
-  if(z&&(!d.zone||z.el!==d.zone.el))try{vib(6);}catch(e){}
+  if(z&&!d.show&&(!d.zone||z.el!==d.zone.el))try{vib(6);}catch(e){}
   d.zone=z;d.overFull=null;d.hole.classList.remove('on');
   if(!z){cardLine(null);return;}
   // Same day means no new occupant, so the cap does not apply to reordering within one.
@@ -27089,6 +27287,21 @@ function cardEnd(ev){
       ex.style.visibility='hidden';cardLand(d.el,hand,false,gone);
     }
   }
+}
+// Where Pyro's own lift ends (v5.462). The very same card goes back into the place it left, so nothing
+// is redrawn under a finger that has just come down on something else.
+function cardHome(){
+  var d=CDRAG;if(!d)return;
+  document.removeEventListener('pointermove',cardMove);
+  document.removeEventListener('pointerup',cardEnd);
+  document.removeEventListener('pointercancel',cardEnd);
+  cardLine(null);CDRAG=null;
+  var el=d.el,r=el.getBoundingClientRect(),hand={x:r.left+r.width/2,y:r.top+r.height/2,w:d.w*d.scale,a:d.lean};
+  if(d.zone)d.zone.el.classList.remove('dropok','dropfull');
+  document.getElementById('weekCards').classList.remove('cdragging');
+  el.classList.remove('cdrag');el.style.cssText=d.css;
+  if(d.hole.isConnected){d.hole.parentNode.replaceChild(el,d.hole);cardLand(el,hand,false);}
+  else el.remove();
 }
 function daysName(k){
   for(var i=0;i<DAYS.length;i++)if(DAYS[i].k===k)return DAYS[i].n;
@@ -27379,11 +27592,12 @@ function ownChosen(){try{localStorage.setItem(OWNKEY,'1');}catch(e){}}
 // start, the part not yet said hidden, so the screen never shifts as he talks. Motion Off says
 // the line at once and stays quiet.
 var PYRO_W='M50 92C32 92 20 82 20 68C20 60 23 55 17 45C25 47 29 52 31 58C30 44 36 36 44 28C48 22 48 14 45 5C56 12 62 22 62 34C62 40 61 44 64 48C67 44 68 40 67 33C76 42 80 54 80 68C80 82 68 92 50 92Z';
+var PYRO_H='M0 -11C3 -6 8 -3 8 3C8 8 4 10 0 10C-4 10 -8 8 -8 3C-8 0 -5 -2 -4 -6C-2 -4 -1 -6 0 -11Z';
 var PYRO_SMILE='<path d="M45.5 79.5Q50 83 54.5 79.5" fill="none" stroke="#1a0b04" stroke-width="1.9" stroke-linecap="round"/>';
 var PYRO_OPEN='<ellipse cx="50" cy="80" rx="2.6" ry="3.2" fill="#1a0b04"/><ellipse cx="50" cy="81.5" rx="1.5" ry="1.2" fill="#e8607a"/>';
 function pyroSvg(){
   function lay(by,sc,c,cls){return '<g transform="translate(50 '+by+') scale('+sc+') translate(-50 '+(-by)+')"><g class="py-fk'+cls+'"><path d="'+PYRO_W+'" fill="'+c+'"/></g></g>';}
-  function hand(x,y,c){var d='M0 -11C3 -6 8 -3 8 3C8 8 4 10 0 10C-4 10 -8 8 -8 3C-8 0 -5 -2 -4 -6C-2 -4 -1 -6 0 -11Z';
+  function hand(x,y,c){var d=PYRO_H;
     return '<g transform="translate('+x+' '+y+')"><g class="py-h py-h'+c+'"><path d="'+d+'" fill="none" stroke="#fff6e6" stroke-width="6.5" stroke-linejoin="round"/><path d="'+d+'" fill="#f0761c" stroke="#1a0b04" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="0" cy="4" rx="3.2" ry="3.6" fill="#ffc94d"/></g></g>';}
   function eye(x){return '<circle cx="'+x+'" cy="71" r="3.4" fill="#1a0b04"/><circle cx="'+(x+1.1)+'" cy="69.8" r="1.15" fill="#fff6e6"/>';}
   return '<svg class="pyro" viewBox="0 0 100 104" aria-hidden="true"><g class="py-all">'+
@@ -27440,6 +27654,344 @@ function pyroSpeak(root){
     if(i>=tip.length){clearInterval(PYRO_T);if(mo)mo.innerHTML=PYRO_SMILE;done();}
   },say.parentNode.classList.contains('ask')?21:30);
 }
+// ---------- PYRO ACTS (v5.462) ----------
+// Owner: "he should be animated, not just a moving guy. You should actually make it look like he's
+// interacting with the app." So a tip is a short act. He jumps out of his bubble, gets both hands on
+// the real thing, does the move, puts it all back and hops home, and then it is your turn.
+// He is three pieces: a body that squashes, stretches and leans with how fast it is going, and two
+// hands that trail behind it. A hand that has hold of something stays exactly on it while the body
+// works around it, which is what makes it a grip and not a drawing passing by.
+// Nothing he does is kept: the workout he carries is the real card, set back in the place it left.
+// The first touch anywhere ends the act. With animations off he stands by the thing and points, as
+// before. On Low, which is what a new phone starts on, he does play: this is the lesson, not the ground.
+var PYA=null,PYK=.62;
+var PYA_M={
+  smile:PYRO_SMILE,grin:PYRO_GRIN,open:PYRO_OPEN,
+  grit:'<rect x="42" y="76.6" width="16" height="6.6" rx="2" fill="#fff6e6" stroke="#1a0b04" stroke-width="1.7"/><path d="M46 77V83M50 77V83M54 77V83M42.6 79.9H57.4" stroke="#1a0b04" stroke-width=".9"/>',
+  oops:'<path d="M44.6 81.4Q47.3 77.8 50 80.4T55.4 79.6" fill="none" stroke="#1a0b04" stroke-width="1.9" stroke-linecap="round"/>',
+  firm:'<path d="M45.6 80H54.4" fill="none" stroke="#1a0b04" stroke-width="2" stroke-linecap="round"/>'
+};
+var PYA_E=(function(){
+  var d=function(x,r){return '<circle cx="'+x+'" cy="71" r="'+r+'" fill="#1a0b04"/><circle cx="'+(x+1.1)+'" cy="69.8" r="'+(r*.34)+'" fill="#fff6e6"/>';},
+      l=function(p,w){return '<path d="'+p+'" fill="none" stroke="#1a0b04" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';};
+  return {dot:d(42,3.4)+d(58,3.4),wide:d(42,4.5)+d(58,4.5),
+    shut:l('M38.6 68.2L45 71.2L38.8 74',2.1)+l('M61.4 68.2L55 71.2L61.2 74',2.1),
+    joy:l('M38.4 72.6Q42 67.4 45.6 72.6',2.2)+l('M54.4 72.6Q58 67.4 61.6 72.6',2.2),
+    brow:d(42,3.3)+d(58,3.3)+l('M37 64.6L45.6 67.2',2)+l('M63 64.6L54.4 67.2',2)};
+})();
+var PYA_HAND='<svg viewBox="-20 -24 40 40"><g class="o">'+[['#fff6e6',6.5,'none'],['#1a0b04',2.6,'#f0761c']].map(function(p){return '<path d="'+PYRO_H+'" fill="'+p[2]+'" stroke="'+p[0]+'" stroke-width="'+p[1]+'" stroke-linejoin="round"/>';}).join('')+'<ellipse cx="0" cy="4" rx="3.2" ry="3.6" fill="#ffc94d"/></g>'+
+  '<g class="f">'+[['#fff6e6',6.5,'none'],['#1a0b04',2.6,'#f0761c']].map(function(p){return '<path d="M-9.4 -1C-9.8 -6 -6.6 -8.6 -3 -8.2C-2 -11.6 .6 -13 -.4 -17C4.8 -14.6 5.8 -11.2 5 -8.2C8 -7.8 9.8 -5 9.8 -1.4C9.8 5.4 6 9.4 0 9.4C-6 9.4 -9.4 5.4 -9.4 -1Z" fill="'+p[2]+'" stroke="'+p[0]+'" stroke-width="'+p[1]+'" stroke-linejoin="round"/>';}).join('')+
+  '<path d="M-4.6 1.4V8.4M0 1V9M4.8 1.4V8.4M-8.6 1.2Q0 -2.4 8.8 1.2" fill="none" stroke="#1a0b04" stroke-width="1.7" stroke-linecap="round"/></g></svg>';
+var PYA_HAM='<svg viewBox="-20 -54 40 60"><path d="M0 4V-34" stroke="#fff6e6" stroke-width="13.5" stroke-linecap="round"/><path d="M-13 -49.5H9L14.5 -46V-38L9 -34.5H-13Z" fill="none" stroke="#fff6e6" stroke-width="8" stroke-linejoin="round"/><path d="M0 4V-34" stroke="#1a0b04" stroke-width="8.4" stroke-linecap="round"/><path d="M0 4V-34" stroke="#b8743c" stroke-width="4.4" stroke-linecap="round"/><path d="M-13 -49.5H9L14.5 -46V-38L9 -34.5H-13Z" fill="#aeb4bd" stroke="#1a0b04" stroke-width="2.4" stroke-linejoin="round"/><path d="M-11.4 -47H8" stroke="#eef2f6" stroke-width="2" stroke-linecap="round"/></svg>';
+function pyaIo(u){return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;}
+function pyaOut(u){return 1-Math.pow(1-u,3);}
+function pyaIn(u){return u*u*u;}
+function pyaBack(u){var c=1.9;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2);}
+function pyaMix(a,b,u){return a+(b-a)*u;}
+function pyaCan(){return MOTION!=='off'&&cardMoves();}
+// Him, on a layer of his own over everything, standing where the small one in the bubble stands.
+function pyaMake(b){
+  var st=document.createElement('div');st.id='pyAct';st.setAttribute('aria-hidden','true');
+  st.innerHTML='<div class="pa-b">'+pyroSvg()+'</div><div class="pa-h">'+PYA_HAND+'</div><div class="pa-h">'+PYA_HAND+'</div>';
+  document.body.appendChild(st);
+  var bd=st.children[0],mo=bd.querySelector('.py-mo'),ey=bd.querySelector('.py-ey'),
+      A={st:st,bd:bd,jobs:[],x:b.left+b.width/2,y:b.top+b.height*.885,k:b.width/100,q:1,qv:0,qT:1,r:0,rv:0,rB:0,s:0,sv:0,lx:0,ly:0,lxT:0,lyT:0,vx:0,vy:0,blk:0,nb:0,air:false,step:null,draw:[]};
+  A.h=[0,1].map(function(i){return {i:i,el:st.children[i+1],x:A.x+(i?43:-43)*A.k,y:A.y-22*A.k,m:0,to:null,r:0,rT:0,ox:0,oy:0,s:1};});
+  // Everything that takes time goes through here, on one clock, so ending the act ends all of it.
+  A.tw=function(ms,f,e){return new Promise(function(ok){A.jobs.push({ms:ms,f:f,e:e,ok:ok,t0:0});});};
+  A.face=function(m,e){if(m&&A.mw!==m){A.mw=m;mo.innerHTML=PYA_M[m];}if(e&&A.ew!==e){A.ew=e;ey.innerHTML=PYA_E[e];}};
+  A.look=function(x,y){var dx=x-A.x,dy=y-(A.y-18*A.k),d=Math.max(1,Math.sqrt(dx*dx+dy*dy));A.lxT=dx/d*4.2;A.lyT=dy/d*3.2;};
+  A.you=function(){A.lxT=A.lyT=0;};
+  A.grab=function(i,to,r){var h=A.h[i];h.to=to;h.rT=r||0;h.fx=h.x;h.fy=h.y;h.m=0;};
+  A.let=function(){A.h.forEach(function(h){h.to=null;h.rT=0;h.m=0;h.el.classList.remove('fist');});};
+  A.arms=function(lx,ly,rx,ry){A.h[0].ox=lx||0;A.h[0].oy=ly||0;A.h[1].ox=rx||0;A.h[1].oy=ry||0;};
+  A.bit=function(c,x,y,k,o){var e=document.createElement('i');e.className=c;if(o.css)e.style.cssText=o.css;st.appendChild(e);
+    e.animate(k.map(function(f){var g=Object.assign({},f);g.transform='translate('+(x+(f.x||0)).toFixed(1)+'px,'+(y+(f.y||0)).toFixed(1)+'px) '+(f.t||'');delete g.x;delete g.y;delete g.t;return g;}),{duration:o.ms,easing:o.e||'ease-out',fill:'both'}).onfinish=function(){e.remove();};};
+  A.puff=function(x,y,n,w){for(var i=0;i<n;i++){var a=(i/(n-1||1)-.5)*2,z=5+Math.random()*5;
+    A.bit('pa-p',x-z/2,y-z/2,[{t:'scale(.4)',opacity:.75},{x:a*(w||20)+(Math.random()-.5)*5,y:-3-Math.random()*8,t:'scale(1.5)',opacity:0}],{ms:300+Math.random()*170,css:'width:'+z+'px;height:'+z+'px;background:#d9bfa2'});}};
+  A.steam=function(){[-1,1].forEach(function(s){for(var i=0;i<3;i++){var z=6+i*1.5,x=A.x+s*21*A.k/.62,y=A.y-28*A.k/.62-i*2;
+    A.bit('pa-p',x-z/2,y-z/2,[{t:'scale(.4)',opacity:0},{x:s*(9+i*3),y:-5-i*3,t:'scale(1)',opacity:.85,offset:.35},{x:s*(20+i*7),y:-18-i*7,t:'scale(1.9)',opacity:0}],{ms:430+i*70,css:'width:'+z+'px;height:'+z+'px;background:#fff1de'});}});};
+  A.spark=function(x,y,n,up){for(var i=0;i<n;i++){var a=((i+.5)/n-.5)*2.7+(Math.random()-.5)*.3,d=(up||34)*(.55+Math.random()*.7),ex=Math.sin(a)*d,ey=-Math.cos(a)*d,t=a*57.3;
+    A.bit('pa-k',x,y,[{t:'rotate('+t+'deg) scaleY(.6)',opacity:1},{x:ex*.8,y:ey*.9,t:'rotate('+t+'deg) scaleY(1.5)',opacity:1,offset:.5},{x:ex*1.1,y:ey*.6+7,t:'rotate('+(180-t)+'deg) scaleY(.5)',opacity:0}],{ms:320+Math.random()*240,e:'cubic-bezier(.12,.7,.5,1)'});}};
+  A.wave=function(x,y,z){A.bit('pa-p',x-z/2,y-z/2,[{t:'scale(.35)',opacity:1},{t:'scale(1.5)',opacity:0}],{ms:380,css:'width:'+z+'px;height:'+z+'px;border:3px solid #ffc65a;box-shadow:0 0 14px rgba(255,150,50,.8)'});};
+  // A jump is a real one: up fast, over the top, and down on to the spot. o.k is how big he is when he lands.
+  A.leap=async function(x,y,o){
+    o=o||{};
+    var x0=A.x,y0=A.y,k0=A.k,k1=o.k||A.k,top=Math.min(y0,y)-(o.up||24),a=Math.sqrt(y0-top),b=Math.sqrt(y-top),up=a/(a+b),em=0;
+    A.look(x,y);A.qT=.68;A.arms(-3,10,3,10);
+    await A.tw(o.pre||150);
+    A.qT=1;A.qv=7;A.air=true;A.arms(4,16,-4,16);
+    await A.tw(o.ms||170+(a+b)*13.5,function(u){
+      A.x=pyaMix(x0,x,u);A.y=top+Math.pow((u-up)*(a+b),2);A.k=pyaMix(k0,k1,pyaOut(u));
+      if(u>up)A.arms(-4,-20,4,-20);
+      if((em+=1)%3===0)A.bit('pa-p',A.x-2,A.y-12,[{t:'scale(1)',opacity:.95},{x:(Math.random()-.5)*14,y:16,t:'scale(.2)',opacity:0}],{ms:380,css:'width:4.5px;height:4.5px;background:#ffb347'});
+    });
+    A.air=false;A.q=.66;A.qv=-1;A.arms();A.puff(A.x,A.y-1,7);
+  };
+  A.home=async function(){
+    var p=document.querySelector('#hintPy svg'),r=p&&p.getBoundingClientRect();
+    if(!r||!r.width){await A.tw(180,function(u){st.style.opacity=1-u;});return;}
+    A.face('grin','dot');A.let();
+    await A.leap(r.left+r.width/2,r.top+r.height*.885,{k:r.width/100,up:30,pre:130});
+    A.face('grin','joy');A.you();
+    await A.tw(260);
+  };
+  function fr(now){
+    if(PYA!==A)return;
+    var dt=Math.min(.034,(now-(A.at||now))/1000);A.at=now;
+    A.jobs.slice().forEach(function(j){
+      if(!j.t0)j.t0=now;
+      var u=Math.min(1,(now-j.t0)/j.ms);if(j.f)j.f(j.e?j.e(u):u);
+      if(u>=1){A.jobs.splice(A.jobs.indexOf(j),1);j.ok();}
+    });
+    if(dt){
+      var ex=A.px===undefined?0:(A.x-A.px)/dt,ev=A.py===undefined?0:(A.y-A.py)/dt,w=1-Math.exp(-dt*22);
+      A.vx+=(ex-A.vx)*w;A.vy+=(ev-A.vy)*w;A.px=A.x;A.py=A.y;
+      var qT=A.qT+(A.air?Math.min(.3,Math.abs(A.vy)*.00042):0),rT=A.rB+Math.max(-20,Math.min(20,A.vx*.05)),sT=Math.max(-16,Math.min(16,-A.vx*.045));
+      for(var n=0;n<2;n++){var h2=dt/2;
+        A.qv+=((qT-A.q)*430-A.qv*16)*h2;A.q+=A.qv*h2;
+        A.rv+=((rT-A.r)*250-A.rv*17)*h2;A.r+=A.rv*h2;
+        A.sv+=((sT-A.s)*120-A.sv*9)*h2;A.s+=A.sv*h2;}
+      A.lx+=(A.lxT-A.lx)*(1-Math.exp(-dt*17));A.ly+=(A.lyT-A.ly)*(1-Math.exp(-dt*17));
+      if(now>A.nb){A.blk=now+95;A.nb=now+1500+Math.random()*2200;}
+      if(A.step)A.step(dt,now);
+      var c=Math.cos(A.r/57.3),s=Math.sin(A.r/57.3),f=1-Math.exp(-dt*(A.air?15:25));
+      A.h.forEach(function(h){
+        var lx=((h.i?43:-43)+h.ox)*A.k/Math.sqrt(A.q),ly=(-22+h.oy)*A.k*A.q+Math.sin(now/290+h.i*2.1)*1.7,tx=A.x+lx*c-ly*s,ty=A.y+lx*s+ly*c;
+        if(h.to){
+          var t=h.to();h.m=Math.min(1,h.m+dt/.15);var u=pyaIo(h.m);
+          h.x=pyaMix(h.fx,t.x,u);h.y=pyaMix(h.fy,t.y,u)-Math.sin(Math.PI*u)*5;
+          if(h.m>.82&&!t.flat)h.el.classList.add('fist');
+        }else{h.x+=(tx-h.x)*f;h.y+=(ty-h.y)*f;}
+        h.r+=((h.to?h.rT:A.r*.6+(h.i?9:-9))-h.r)*(1-Math.exp(-dt*18));
+      });
+    }
+    var z=A.k/.64,q=Math.max(.42,Math.min(1.6,A.q));
+    bd.style.transform='translate('+(A.x-32).toFixed(2)+'px,'+(A.y-58.88).toFixed(2)+'px) rotate('+A.r.toFixed(2)+'deg) skewX('+A.s.toFixed(2)+'deg) scale('+(z/Math.sqrt(q)).toFixed(4)+','+(z*q).toFixed(4)+')';
+    ey.style.transform='translate('+A.lx.toFixed(2)+'px,'+A.ly.toFixed(2)+'px) scaleY('+(now<A.blk&&(A.ew==='dot'||A.ew==='brow')?.12:1)+')';
+    mo.style.transform='translate('+(A.lx*.6).toFixed(2)+'px,'+(A.ly*.6).toFixed(2)+'px)';
+    A.h.forEach(function(h){h.el.style.transform='translate('+(h.x-12.8).toFixed(2)+'px,'+(h.y-15.36).toFixed(2)+'px) rotate('+h.r.toFixed(1)+'deg) scale('+(z*h.s).toFixed(3)+')';});
+    A.draw.forEach(function(f){f(now);});
+    requestAnimationFrame(fr);
+  }
+  A.go=function(){A.face('smile','dot');requestAnimationFrame(fr);};
+  return A;
+}
+// The free day he carries a workout to: whole and in sight, about two rows away.
+function pyaDay(el){
+  var c=el.getBoundingClientRect(),y=c.top+c.height/2,bar=document.getElementById('hintBar').getBoundingClientRect(),
+      hi=Math.max(96,bar.height&&bar.top<y?bar.bottom+c.height*.5:0),low=(bar.height&&bar.top>y?bar.top:window.innerHeight-6)-c.height*.5,own=el.closest('.daybox'),best=null,far=1e9;
+  [].forEach.call(document.querySelectorAll('#weekCards .daybox[data-day]'),function(b){
+    if(b===own||(DB.days[b.getAttribute('data-day')]||[]).length)return;
+    var r=b.getBoundingClientRect(),m=r.top+r.height/2,d=Math.abs(Math.abs(m-y)-96);
+    if(m>low||m<hi||Math.abs(m-y)<32)return;
+    if(d<far){far=d;best=m;}
+  });
+  return best;
+}
+// The three lines. He gets both hands on them, the first pull goes nowhere, and then up it comes.
+async function pyaGrip(A,el){
+  var ln=el.querySelector('.carddrag svg'),g=ln.getBoundingClientRect(),c=el.getBoundingClientRect(),gx=g.left+g.width/2,gy=g.top+g.height/2,
+      day=pyaDay(el),up=c.top>92,sx=Math.min(window.innerWidth-24,gx-5),sy=up?c.top+5:c.bottom+46,H={x:gx,y:gy,vx:0,vy:0},d=null,og=el.style.transformOrigin;
+  if(day===null)return false;
+  function hold(i){return function(){var a=d?d.lean/57.3:0,o=(i?8.5:-8.5)*(d?d.scale:1);return {x:H.x+o*Math.cos(a),y:H.y+o*Math.sin(a)};};}
+  A.off=function(){ln.classList.remove('pa-lit');el.style.transformOrigin=og;if(d&&CDRAG===d)cardHome();};
+  await A.leap(sx,sy,{k:PYK});
+  if(up)el.animate([{transform:'none'},{transform:'translateY(3px)'},{transform:'none'}],{duration:230,easing:'ease-out'});
+  await A.tw(150);
+  A.look(gx,gy+40);ln.classList.add('pa-lit');A.grab(0,hold(0),-6);A.grab(1,hold(1),6);
+  await A.tw(330);
+  // the first pull does not move it
+  A.face('grit','shut');A.qT=1.24;A.steam();el.style.transformOrigin=(gx-c.left)+'px '+(gy-c.top)+'px';
+  el.animate([{transform:'none'},{transform:'translateY(-3.5px) rotate(-.9deg)',offset:.4},{transform:'translateY(-2.5px) rotate(-.6deg)',offset:.72},{transform:'none'}],{duration:420,easing:'ease-out'});
+  await A.tw(300,function(u){A.y=sy-7*u;H.y=gy-3*u;},pyaOut);
+  H.y=gy;A.let();A.face('oops','wide');A.qT=1;A.q=1.1;A.rv=-420;A.arms(-6,-26,6,-26);
+  await A.tw(190,function(u){A.y=sy-7-9*Math.sin(Math.PI*u)+7*u;A.x=sx-7*u;});
+  A.q=.74;A.puff(A.x,A.y-1,5);A.arms();
+  await A.tw(200);
+  // a breath, a better hold, and up it comes
+  A.face('firm','brow');A.look(gx,gy+30);A.qT=.76;
+  await A.tw(260,function(u){A.x=sx-7+7*u;},pyaIo);
+  A.grab(0,hold(0),-8);A.grab(1,hold(1),8);
+  await A.tw(190);
+  A.face('grit','shut');A.bd.classList.add('hot');A.steam();A.qT=1.26;
+  hintRelax();A.held=true;document.getElementById('hintSpot').classList.remove('on');
+  el.style.transformOrigin=og;cardStart(el,gx,gy,true);d=CDRAG;try{if(audioLive())sfxPyro();}catch(e){}
+  A.step=function(dt){
+    // the workout hangs from his hands, a little behind him, because it is heavy
+    var tx=A.x-sx+gx,ty=A.y-sy+gy+(up?5:-3),n;
+    for(n=0;n<2;n++){H.vx+=((tx-H.x)*300-H.vx*24)*dt/2;H.x+=H.vx*dt/2;H.vy+=((ty-H.y)*300-H.vy*24)*dt/2;H.y+=H.vy*dt/2;}
+    if(CDRAG!==d)return;
+    d.cx=H.x;d.cy=H.y;cardApply();
+  };
+  await A.tw(320,function(u){A.y=sy-22*u;},pyaBack);
+  A.face('grin','dot');A.qT=1.04;A.bd.classList.remove('hot');
+  await A.tw(130);
+  function carry(y0,y1,ms){
+    var n=Math.max(2,Math.round(Math.abs(y1-y0)/36)),l=0;
+    return A.tw(ms,function(u){
+      A.y=pyaMix(y0,y1,u)-Math.abs(Math.sin(n*Math.PI*u))*7;A.x=sx-5+Math.sin(n*Math.PI*u)*5;
+      if(Math.floor(n*u)!==l){l=Math.floor(n*u);A.q=.8;A.qv=0;}
+    },pyaIo);
+  }
+  var far=day-gy+sy;
+  A.look(sx-60,day+40);
+  await carry(sy-22,far-9,420+Math.abs(day-gy)*3.1);
+  A.face('grin','joy');A.you();A.qv=3;
+  await A.tw(520,function(u){A.y=far-9+Math.sin(u*Math.PI*2)*2.5;});
+  A.face('smile','dot');A.look(sx-60,gy);
+  await carry(far-9,sy-13,340+Math.abs(day-gy)*2.2);
+  // and back exactly where it was
+  A.step=null;A.let();cardHome();d=null;ln.classList.remove('pa-lit');A.face('grin','joy');
+  await A.tw(190,function(u){A.y=sy-13+13*u;},pyaIn);
+  A.q=.7;A.puff(A.x,A.y-1,7);A.held=false;
+  await A.tw(130);
+  // dusts his hands
+  var cl=0;
+  [0,1].forEach(function(i){A.grab(i,function(){var w=Math.abs(Math.sin(cl*Math.PI*2.5))*9;return {x:A.x+(i?1:-1)*(5+w),y:A.y-15+(i?-1:1)*w*.3,flat:1};},i?-24:24);});
+  A.face('smile','joy');
+  await A.tw(480,function(u){var o=Math.floor(cl*2.5);cl=u;if(Math.floor(u*2.5)!==o)A.puff(A.x,A.y-17,4,13);});
+  A.let();
+  await A.tw(60);
+  return true;
+}
+// The anvil. A tap to find the spot, then he puts his back into it, and the set lights the way it does
+// when it is logged. Nothing is logged.
+async function pyaLog(A,b){
+  var r=b.getBoundingClientRect(),px=r.left+r.width/2+1,py=r.top+r.height/2-5,sx=r.left-11,sy=r.top+7,HIT=125,L=30,T={ox:0,oy:-20,a:-210,s:0},
+      el=document.createElement('div');
+  el.className='pa-t';el.innerHTML=PYA_HAM;A.st.insertBefore(el,A.h[0].el);
+  // where the handle's end is when the head sits on the anvil
+  var hx=px+6.3-L*Math.sin(HIT/57.3)-sx,hy=py-9+L*Math.cos(HIT/57.3)-sy;
+  function at(p){return function(){var a=T.a/57.3;return {x:A.x+T.ox+p*T.s*Math.sin(a),y:A.y+T.oy-p*T.s*Math.cos(a)};};}
+  A.draw.push(function(){el.style.transform='translate('+(A.x+T.ox-20).toFixed(2)+'px,'+(A.y+T.oy-54).toFixed(2)+'px) rotate('+T.a.toFixed(1)+'deg) scale('+(T.s*.72).toFixed(3)+')';});
+  await A.leap(sx,sy,{k:PYK});
+  A.look(px,py);
+  await A.tw(170);
+  // out from behind his back
+  A.grab(0,at(1),0);A.grab(1,at(9),0);A.face('grin','dot');
+  await A.tw(300,function(u){T.s=u;T.a=pyaMix(-210,-28,u);T.ox=10*u;T.oy=-20-6*u;},pyaBack);
+  await A.tw(150);
+  async function blow(back,big){
+    var a0=T.a,x0=T.ox,y0=T.oy,bx=big?-3:6,by=big?-42:-32;
+    A.look(px,py);A.face(big?'grit':'firm','brow');A.rB=big?-15:-7;A.qT=big?1.2:1.06;
+    await A.tw(big?380:230,function(u){T.a=pyaMix(a0,back,u);T.ox=pyaMix(x0,bx,u);T.oy=pyaMix(y0,by,u);},pyaOut);
+    if(big){A.steam();A.bd.classList.add('hot');}
+    await A.tw(big?150:40);
+    A.rB=big?17:9;A.qT=.84;
+    await A.tw(big?100:110,function(u){T.a=pyaMix(back,HIT,u);T.ox=pyaMix(bx,hx,pyaOut(u));T.oy=pyaMix(by,hy,u);},pyaIn);
+    A.q=big?.62:.8;A.bd.classList.remove('hot');
+    A.spark(px,py,big?17:6,big?46:22);
+    b.animate([{transform:'none'},{transform:big?'translateY(4px) scale(1.14,.8)':'translateY(2px) scale(1.05,.92)'},{transform:'none'}],{duration:big?300:200,easing:'cubic-bezier(.2,1.6,.4,1)'});
+    if(big)struck();
+    a0=T.a;
+    await A.tw(big?190:150,function(u){T.a=pyaMix(HIT,big?74:58,u);T.oy=hy-(big?10:7)*u;},pyaOut);
+    A.rB=0;A.qT=1;
+  }
+  function struck(){
+    A.wave(px-1,py+5,62);
+    try{if(audioLive())sfxLog();}catch(e){}
+    var k=[{backgroundColor:'#ffd27a',borderColor:'#ffe9c0',boxShadow:'0 0 30px 4px rgba(255,170,60,.95)'},{backgroundColor:'#ff9a3c',borderColor:'#ff9a3c',boxShadow:'0 0 22px 0 rgba(255,140,40,.75)',offset:.25},{backgroundColor:'#ff9a3c',borderColor:'#ff9a3c',boxShadow:'0 0 18px -2px rgba(255,140,40,.6)',offset:.78},{}];
+    A.anims=[b.animate(k,{duration:1250,easing:'ease-out'}),b.querySelector('svg').animate([{color:'#1a0d05'},{color:'#1a0d05',offset:.78},{}],{duration:1250})];
+    [].forEach.call(b.parentNode.querySelectorAll('.inp'),function(i){A.anims.push(i.animate([{borderColor:'#ffc65a',boxShadow:'0 0 16px -2px rgba(255,160,60,.8)'},{borderColor:'#ffc65a',boxShadow:'0 0 12px -4px rgba(255,160,60,.6)',offset:.7},{}],{duration:1250,easing:'ease-out'}));});
+  }
+  A.off=function(){(A.anims||[]).forEach(function(a){try{a.cancel();}catch(e){}});};
+  await blow(-24,false);
+  await A.tw(90);
+  await blow(-112,true);
+  A.face('grin','joy');A.you();A.qv=4;
+  await A.tw(620,function(u){T.a=pyaMix(74,-34,pyaOut(Math.min(1,u*2.2)));T.ox=pyaMix(hx,11,pyaOut(Math.min(1,u*2.2)));T.oy=pyaMix(hy-10,-23,pyaOut(Math.min(1,u*2.2)));});
+  A.face('smile','dot');
+  await A.tw(200,function(u){T.s=1-u;T.a=-34-190*u;},pyaIn);
+  A.let();
+  return true;
+}
+// A press that is held. He leans on the name with both hands while the ring fills, and what was
+// behind it comes up: the sets and the rest.
+async function pyaHold(A,nm){
+  var rg=document.createRange(),r;rg.selectNodeContents(nm.firstChild);r=rg.getBoundingClientRect();
+  var cx=Math.max(92,r.left+Math.min(r.width,150)/2),cy=r.top+r.height/2,sx=cx,sy=r.top+1,E=nm.closest('.exc'),sets=E.querySelectorAll('.srow').length,
+      rs=((E.querySelector('.ex-rest')||{}).textContent||'').match(/(\d+)\s*(sec|min)/i),
+      el=document.createElement('div'),sg=document.createElement('div'),C={x:cx,y:cy,s:0,r:0},w=0;
+  el.className='pa-r';el.innerHTML='<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="rgba(255,138,31,.12)" stroke="#3a1d0c" stroke-width="6"/><circle cx="32" cy="32" r="26" fill="none" stroke="#ff9a3c" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg>';
+  sg.className='pa-c';sg.innerHTML='<span><svg viewBox="0 0 24 24"><path d="M3 9v6M6 6.5v11M18 6.5v11M21 9v6M6 12h12"/></svg>'+sets+(sets===1?' set':' sets')+'</span>'+(rs?'<span><svg viewBox="0 0 20 20"><circle cx="10" cy="11" r="6.2"/><path d="M10 7.6V11l2.3 1.7M7.6 2.8h4.8"/></svg>'+rs[1]+' '+rs[2].toLowerCase()+'</span>':'');
+  sg.style.visibility='hidden';
+  A.st.insertBefore(el,A.bd);A.st.insertBefore(sg,A.h[0].el);
+  var arc=el.querySelectorAll('circle')[1],G={s:0},W=sg.offsetWidth,Z=sg.offsetHeight;
+  A.draw.push(function(){
+    el.style.transform='translate('+(cx-32)+'px,'+(cy-32)+'px) scale('+G.s.toFixed(3)+')';
+    sg.style.transform='translate('+(C.x-W/2).toFixed(1)+'px,'+(C.y-Z).toFixed(1)+'px) rotate('+C.r.toFixed(1)+'deg) scale('+C.s.toFixed(3)+')';
+  });
+  await A.leap(sx,sy,{k:PYK});
+  A.look(cx,cy+40);
+  await A.tw(170);
+  // both hands down on the name, and lean
+  [0,1].forEach(function(i){A.grab(i,function(){return {x:cx+(i?11:-11)+w,y:cy+1,flat:1};},i?168:-168);});
+  await A.tw(170);
+  A.face('grit','brow');A.qT=.82;
+  var pr=nm.animate([{transform:'none',color:'#fff6e6'},{transform:'scale(.95)',color:'#ffc65a'}],{duration:160,fill:'forwards',easing:'ease-out'});
+  A.off=function(){try{pr.cancel();}catch(e){}};
+  await A.tw(140,function(u){G.s=u;A.y=sy+2*u;},pyaBack);
+  await A.tw(980,function(u){
+    arc.setAttribute('stroke-dasharray',(u*100).toFixed(1)+' 100');
+    w=u>.35?Math.sin(u*150)*.8*u:0;A.x=sx+w;
+    if(u>.45&&!A.st1){A.st1=1;A.steam();A.face('grit','shut');A.bd.classList.add('hot');}
+  });
+  w=0;A.x=sx;A.bd.classList.remove('hot');
+  // and up it comes
+  A.wave(cx,cy,64);A.spark(cx,cy-4,13,40);try{if(audioLive())sfxLog();}catch(e){}
+  pr.cancel();
+  G.s=0;sg.style.visibility='';C.y=cy+8;
+  [0,1].forEach(function(i){A.grab(i,function(){return {x:C.x+(i?1:-1)*Math.min(W/2-10,46)*C.s,y:C.y-3};},i?14:-14);});
+  A.face('grin','dot');A.qT=1.14;A.qv=6;A.lxT=0;A.lyT=-3.4;
+  var top=sy-Math.min(41,Math.max(20,sy-Z-6));
+  await A.tw(340,function(u){C.s=Math.max(.2,u);C.y=pyaMix(cy+8,top,u);A.y=sy+2-2*u;},pyaBack);
+  A.you();A.face('grin','joy');A.qT=1.04;
+  await A.tw(1050,function(u){C.r=Math.sin(u*Math.PI*4)*2.4;C.y=top-Math.abs(Math.sin(u*Math.PI*4))*3;A.y=sy-Math.abs(Math.sin(u*Math.PI*4))*3;});
+  A.face('smile','dot');A.look(cx,cy+30);A.qT=.9;
+  await A.tw(230,function(u){C.s=1-.85*u;C.y=pyaMix(top,cy+8,u);},pyaIn);
+  sg.remove();el.remove();A.draw=[];A.let();A.qT=1;
+  nm.animate([{color:'#ffc65a'},{}],{duration:300});
+  await A.tw(110);
+  return true;
+}
+var PYA_DO={grip:pyaGrip,log:pyaLog,exhold:pyaHold};
+function pyaPlay(k){
+  var t=null,p=document.querySelector('#hintPy svg'),e=document.getElementById('hintBar');
+  try{t=document.querySelector(HINT_TGT[k]);}catch(x){}
+  if(PYA||!t||!p||!pyaCan())return false;
+  clearTimeout(HINTDT);
+  var A=PYA=pyaMake(p.getBoundingClientRect());A.k0=k;
+  e.classList.add('fly','act');
+  A.go();
+  (async function(){
+    A.face('open','wide');A.qv=4;
+    await A.tw(240);
+    A.face('grin','dot');
+    if(await PYA_DO[k](A,t))await A.home();
+    if(PYA===A)pyaStop(true);
+  })();
+  return true;
+}
+// Over: the real things are let go of, and he is back in his bubble. told is an act that ran to its end.
+function pyaStop(told){
+  var A=PYA;if(!A)return;
+  PYA=null;
+  try{if(A.off)A.off();}catch(e){}
+  if(told)A.st.remove();else{A.st.style.transition='opacity .14s';A.st.style.opacity=0;setTimeout(function(){A.st.remove();},160);}
+  var e=document.getElementById('hintBar');e.classList.remove('fly','act');
+  hintRelax();hintTurn(told);
+}
+function hintTurn(on){
+  var t=document.querySelector('#hintBar .hint-tip'),b=document.getElementById('hintAgain');
+  if(t){t.textContent=on?'YOUR TURN':'PYRO';t.classList.toggle('go',!!on);
+    if(on&&t.animate&&pyaCan())t.animate([{transform:'scale(.6)'},{transform:'scale(1.14)',offset:.55},{transform:'none'}],{duration:320,easing:'ease-out'});}
+  if(b)b.hidden=!HINTNOW||!pyaCan()||!!PYA;
+}
+function hintAgain(){if(HINTNOW){hintTurn(false);if(!pyaPlay(HINTNOW))hintTurn(false);document.getElementById('hintAgain').hidden=!!PYA;}}
+document.addEventListener('visibilitychange',function(){if(document.hidden)pyaStop();});
+window.addEventListener('resize',function(){pyaStop();});
+// ---------- PYRO ACTS end ----------
 var EZ={step:0,level:null,days:null,goal:null,kit:null};
 // The art: raw ore, a worked ingot, a finished blade - how far along the metal is, which
 // is what "beginner / intermediate / advanced" actually means in this world.
@@ -28018,15 +28570,23 @@ function ezForge(){
       order=[A,B,A];order2=[B,A,B];
       if(C&&C!==A&&C!==B)delete DB.custom[C];
     }else if(two)order2=order.slice();
+    // The first workout goes on the first day still ahead, and the rest follow it round the week
+    // (v5.462). Set up on a Thursday, Monday and Wednesday are gone, so the app used to start somebody
+    // on workout C. Two weeks of three days already alternate, so there the weeks trade places instead.
+    var n=slots.length,at=0,js={};DAYS.forEach(function(d){js[d.k]=d.js;});
+    while(at<n&&Date.now()>=dayEnded(js[slots[at]]))at++;
+    at=at%n;
+    if(two&&EZ.days===3&&order.length===3){if(at===1){var o1=order;order=order2;order2=o1;}at=0;}
+    var on=function(day,i,list){var id=list[(i-at+n)%n];return id;};
     slots.forEach(function(day,i){
-      var id=order[i];
+      var id=on(day,i,order);
       DB.days[day]=DB.days[day]||[];
-      if(DB.days[day].indexOf(id)<0)DB.days[day].push(id);
+      if(id&&DB.days[day].indexOf(id)<0)DB.days[day].push(id);
     });
     if(two){
       DB.two={on:1,anchor:weekStartTs(),live:0,view:0,other:{}};
       DAYS.forEach(function(d){DB.two.other[d.k]=[];});
-      slots.forEach(function(day,i){var id=order2[i];if(id&&DB.two.other[day].indexOf(id)<0)DB.two.other[day].push(id);});
+      slots.forEach(function(day,i){var id=on(day,i,order2);if(id&&DB.two.other[day].indexOf(id)<0)DB.two.other[day].push(id);});
     }
   }
   // Both cardio-leaning goals carry the walk: the cheapest habit with the longest reach. So does
@@ -28043,16 +28603,11 @@ function ezForge(){
   renderHome();window.scrollTo(0,0);
   try{sfxIgnite();}catch(e){}
   var EZ_WHY={
-    strong:'Some weeks will feel easy. That is on purpose: the weight goes up a little at a time.',
-    muscle:'Take the long rests on the big lifts. That is where the growth comes from.',
-    lean:'The lifting stays heavy, so you keep your muscle while the weight comes off.',
-    move:'A bit of everything, and easy to keep up for years.'};
+    strong:'The weight goes up a little at a time.',
+    muscle:'Take the long rests on the big lifts.',
+    lean:'Heavy lifts keep your muscle while the weight comes off.',
+    move:'A bit of everything, and easy to keep up.'};
   var saved=(EZ.into==='saved');
-  var lead='';
-  if(two&&!saved)lead+='Week 2 is behind this one, on the button at the top. ';
-  // 900ms, so the line that says what the plan believes is not landed on by the next thing.
-  // There used to BE a next thing: the tour offer arrived as a second dialog, then as a second
-  // button here (v5.100), and the tour itself went in v5.273. One box, one way on.
   if(saved){
     // How many and the way there; the rest of the talk is for a first week (v5.453).
     var made=order.filter(function(x,i){return order.indexOf(x)===i;}).length+(wid?1:0);
@@ -28061,13 +28616,42 @@ function ezForge(){
     },900);
     return;
   }
-  if(EZ_WHY[goal]){
-    setTimeout(function(){
-      // No CANCEL: the week is already written, so a cancel promised an undo that did not exist.
-      ask(lead+(EZ.xp1===0?'The weights are a starting guess. If one feels too heavy, tap it and lower it.':EZ_WHY[goal])+(wid?' Your walk is in your Workout Vault.':''),function(){},'Your week is forged','Show me the week',false);
-    },900);
-  }
+  // The week itself is the news, so it lands where it lives and Pyro says the one thing worth knowing
+  // under it (v5.462, owner picked it over the box that said the week was forged).
+  wkLand([EZ.xp1===0?'The weights are a guess. Too heavy? Tap it and lower it.':EZ_WHY[goal]||'',wid?'Your walk is in the Vault.':'']);
 }
+// Each workout drops into its day from a little above, top to bottom. It never grows past the edge of
+// the screen on the way, and the next one up is always clear of what Pyro says.
+var WKLAND=false;   // from the first card to Got it: no tip talks over him
+function wkLand(say){
+  WKLAND=true;hintHide();
+  var c=[].slice.call(document.querySelectorAll('#weekCards .card[data-base]')),mv=cardMoves(),t0=240,gap=c.length>4?300:400;
+  if(window.innerHeight<700)window.scrollTo({top:document.getElementById('weekCards').getBoundingClientRect().top+window.pageYOffset-34,behavior:'instant'});
+  if(mv)c.forEach(function(e,i){
+    e.animate([{transform:'translateY(-58px) rotate(-1.4deg)',opacity:0},{transform:'translateY(-34px) rotate(-.8deg)',opacity:1,offset:.42,easing:'cubic-bezier(.7,0,.9,.6)'},{transform:'translateY(2px) scale(1,.95)',offset:.84},{transform:'none',opacity:1}],{duration:520,delay:t0+i*gap,fill:'backwards'});
+    setTimeout(function(){if(e.isConnected&&!onScr('session')&&!onScr('make')){cardSpark(e.getBoundingClientRect());try{vib(14);sfxLog();}catch(x){}}},t0+i*gap+430);
+  });
+  setTimeout(function(){wkSay(say);},mv?t0+c.length*gap+420:250);
+}
+function wkSay(say){
+  if(onScr('session')||onScr('make')||document.querySelector('.ovl.on')){WKLAND=false;return;}
+  var e=document.getElementById('wkPy'),u=document.querySelector('#weekCards .card.upnext');
+  if(!e){e=document.createElement('div');e.id='wkPy';e.setAttribute('role','status');document.body.appendChild(e);}
+  e.innerHTML='<span class="lvl-py" id="wkPyP">'+pyroSvg()+'</span><div><b>Your week is ready</b>'+say.filter(Boolean).map(function(s){return '<small>'+esc(s)+'</small>';}).join('')+'</div><button class="wk-ok" onclick="wkSayOff()">Got it</button>';
+  void e.offsetWidth;e.classList.add('on');
+  setTimeout(function(){pyroAct('wkPyP','party',1250);},cardMoves()?240:0);
+  // the next workout stays above him, however short the screen
+  var n=u?u.getBoundingClientRect().bottom-(window.innerHeight-e.offsetHeight-26):0;
+  if(n>0)window.scrollBy({top:n,behavior:cardMoves()?'smooth':'instant'});
+  document.addEventListener('click',wkSayTap,true);
+}
+function wkSayOff(){
+  WKLAND=false;
+  var e=document.getElementById('wkPy');if(e)e.classList.remove('on');
+  document.removeEventListener('click',wkSayTap,true);
+}
+// Tapping anything else is getting on with it. Scrolling is not a tap.
+function wkSayTap(ev){if(!ev.target.closest('#wkPy'))wkSayOff();}
 
 // ---------- sandbox ----------
 // A whole working app with nothing real in it. The tour already proved the shape - swap DB out,
@@ -28083,7 +28667,7 @@ function ezForge(){
 // in the real DB, so it would not survive a reload, but until then it would sit in the picker
 // on the real week looking like something you own. The key sets are noted on the way in and
 // anything new is dropped on the way out.
-var SANDBOX=false,SBDB=null,SBLIB=null;
+var SANDBOX=false,SBDB=null,SBLIB=null,SBVLT=null;
 function sbSeed(){
   return {logs:[],days:{},extra:[],active:{},custom:{},slots:{},plan:[],cex:{},
           up:{},upSkip:{},dayEdit:{},vOvr:{},exNotes:{},walks:[],walkRun:null};
@@ -28110,6 +28694,7 @@ function sbStart(seed){
          NOREF:Object.assign({},NOREF),GRP:Object.assign({},GRP)};
   libSwap({W:W0,EX:EX0,NOREF:NOREF0,GRP:GRP0});
   SBDB=DB;DB=seed||sbSeed();SANDBOX=true;   // set the flag AFTER the swap: persistNow above must land
+  SBVLT=VAULT;VAULT={v:1,e:[],rolled:0};BKS=null;
   document.body.classList.add('sbx');
   if(CUR){document.getElementById('session').classList.remove('on');CUR=null;}
   stopTimer();stopHold();resetHoldState();
@@ -28201,7 +28786,7 @@ function sbEnd(){
   if(document.getElementById('ez'))document.getElementById('ez').classList.remove('on');
   STARTPEND=false;
   CUR=null;stopTimer();stopHold();resetHoldState();
-  DB=SBDB;SBDB=null;
+  DB=SBDB;SBDB=null;VAULT=SBVLT;SBVLT=null;BKS=null;
   if(SBLIB){libSwap(SBLIB);SBLIB=null;}   // your library back, whole, exactly as it went in
   mergeCustom();renderHome();window.scrollTo(0,0);
 }
@@ -28229,6 +28814,7 @@ function sbEnd(){
     DB.walks.push({date:iso(new Date()),min:Math.max(1,Math.round((Date.now()-DB.walkRun.start)/60000)),dist:null,steps:null,feel:null,ts:Date.now()});
     DB.walkRun=null;try{saveDB();}catch(e){}
   }
+  try{rwHello();}catch(e){}
   setTimeout(function(){autoRun(weekHello);},900);
   initBack();
   try{var dm=/[?&]demo=(levelup|level|reps|finished|workout|vault|skipped|firstweek)\b/.exec(location.search);if(dm)demoStart(dm[1]);}catch(e){}
@@ -28251,6 +28837,7 @@ function sbEnd(){
   setTimeout(function(){try{wearPush();}catch(e){}},1500);
   // The one-time backup nudge waits for the app to settle; it refuses to fire inside the
   // sandbox, a tour, or any life that already has a backup.
+  setTimeout(bkRetry,5000);
   setTimeout(function(){autoRun(bkNudge);},6000);
   // And the targets check (v5.225). It runs on its own, says nothing at all when every target is
   // reachable, and asks only once for any given list.

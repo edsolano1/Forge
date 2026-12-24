@@ -11,6 +11,15 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 24 Dec 2026, computer chat: v5.462, the picks from review round 19 (lead)
+- Tips: Pyro does the move himself with his own hands on the real screen, then it says Your turn.
+- The first week drops in one workout at a time, and it always starts on workout A.
+- Builder: while one lift is being changed the others dim. Plates are tall and thin, and both ends of the bar show.
+- Rewind to a day is a calendar. The kept days are lit, and there is an Undo after.
+- Your data: one card says safe or not, with a switch for the phone and one for Drive. It says Saving, then Saved with a check, only once it really landed. The same line shows after a workout.
+- Add a walk uses barrels for minutes, miles and calories.
+- Next: heart health as a goal, a simpler month, a simpler week.
+
 ### 24 Dec 2026, computer chat: v5.461, adding a set in the middle of a workout (lead)
 - Holding a lift opens the builder right on that lift. It used to show the top of the list and jump.
 - Coming back opens the lift that got the new set, with that set lit and at the weight in use today. It used to land on the next lift with the new set folded away.
