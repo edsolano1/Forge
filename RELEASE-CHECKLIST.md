@@ -955,6 +955,9 @@ Walks and workouts share one card (v5.447)
 - Open a walk, go back with the arrow and with the phone's back button: same spot in the list.
 - Settings, Your data, Rewind to a day: the question names how many workouts and walks come off.
 
+Moving a skipped workout with animations off (v5.454)
+- Settings, Animation, Off. Go back a week, Move to this week on a skipped card: the seven days and Add to which day? are there. Tap a day and it lands.
+
 Building a workout, tidied (v5.453)
 - Plus on an empty day, I'll build it: the cursor is in the name. Create with no name: the field lights up. Type a name, press Enter: it opens with Add an exercise in orange.
 - Add an exercise, search for something that is not there: New exercise carries your words into the name.

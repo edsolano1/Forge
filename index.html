@@ -9293,7 +9293,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.453';
+var APPV='v5.454';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -12292,7 +12292,8 @@ function hoOpen(id,ws,el){
     hoSpark(H0.x+26,H0.y,9,150);hoSpark(H0.x+H0.w-26,H0.y,9,150);vib(14);try{sfxTick&&sfxTick(1);}catch(e){}
     hoTw(110,function(k){R.y=H0.y+3*Math.sin(k*Math.PI);},function(){
       o.classList.add('deep');
-      setTimeout(function(){if(HO.mode==='busy'){h.classList.remove('cold');h.classList.add('heat');o.classList.add('week');}},MOTION==='off'?0:200);
+      // 'deep' and not the mode: with animations off the rise is already over when this runs (v5.454)
+      setTimeout(function(){if(o.classList.contains('deep')){h.classList.remove('cold');h.classList.add('heat');o.classList.add('week');}},MOTION==='off'?0:200);
       var w1=Math.min(300,HO.W-60),x1=(HO.W-w1)/2;
       hoTw(880,function(k){R.x=hoMix(H0.x,x1,k);R.y=hoMix(H0.y,HO.hy,k);R.w=hoMix(H0.w,w1,k);R.h=hoMix(H0.h,48,Math.max(0,Math.min(1,k)));},function(){
         R.amp=.055;HO.mode='hang';o.classList.add('hang');o.focus({preventScroll:true});

@@ -11,6 +11,9 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 24 Dec 2026, computer chat: v5.454, moving a skipped workout with animations off (lead)
+- Found while testing the next review page. With animations off, in the app or on the phone, Move to this week lifted the card and then showed an empty screen: no days, no question. It shows them now, and the card heats up as it should.
+
 ### 24 Dec 2026, computer chat: v5.453, building a workout, tidied (lead)
 - Final check, part 2. Went through every building screen at four phone sizes and fixed what was off. Looks that are a real choice are on the review page, not in the app.
 - Round 16 came back: all four good. Plates stay on the lift, no small window.
