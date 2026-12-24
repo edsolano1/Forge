@@ -311,6 +311,9 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .lv-tag svg{width:21px;height:21px;flex:none;}
 .lv-tag:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .exc.shut .lv-tag{display:none;}
+.exc.shut .lv-tag.now{display:inline-flex;position:relative;flex:none;min-height:34px;margin:-8px -2px -8px 8px;padding:0 13px 0 8px;gap:6px;font-size:14px;}
+.exc.shut .lv-tag.now::before{content:'';position:absolute;inset:-7px 0;}
+body.forge .exc.shut .ex-nrow:has(.lv-tag.now) .ex-mt{display:none;}
 .ed-warn{font-size:15px;font-weight:600;line-height:1.35;color:#ffb0a0;margin-top:10px;text-align:center;}
 #editOvl .ed-type.sg{border-color:#4fd68a;color:#7fe0a8;}
 /* position + z-index: the pulsing ::after below is absolutely positioned and paints AFTER the
@@ -791,11 +794,17 @@ html.mo-off body.forge #bg > .bg-light{animation:none;opacity:.7;}
 /* Level up right after the lift (v5.444). Over the rest timer, under every sheet. */
 #lvNow{position:fixed;z-index:130;left:0;right:0;display:flex;justify-content:center;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(26px) scale(.94);transition:opacity .25s,transform .42s cubic-bezier(.2,1.5,.4,1),bottom .3s,visibility 0s .3s;}
 #lvNow.on{opacity:1;visibility:visible;transform:none;transition-delay:0s;}
-#lvNow button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;max-width:calc(100% - 32px);min-height:54px;padding:0 24px 0 14px;border-radius:99px;font:600 17px/1 var(--sans);color:#1c0f07;background:linear-gradient(180deg,#ffc061,#ff7a1a);box-shadow:0 8px 20px #000,0 0 18px rgba(255,140,40,.45);animation:lvnGlow 2.6s ease-in-out 1.6s infinite;-webkit-tap-highlight-color:transparent;}
+#lvNow button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;max-width:calc(100% - 32px);min-height:54px;padding:0 24px 0 9px;border-radius:99px;font:600 17px/1 var(--sans);color:#1c0f07;background:linear-gradient(180deg,#ffc061,#ff7a1a);box-shadow:0 8px 20px #000,0 0 18px rgba(255,140,40,.45);animation:lvnGlow 2.6s ease-in-out 1.6s infinite;-webkit-tap-highlight-color:transparent;}
 #lvNow.on button{pointer-events:auto;}
 #lvNow button:active{transform:scale(.95);}
 #lvNow button:focus-visible{outline:3px solid #ffd98a;outline-offset:2px;}
-#lvNow svg{width:27px;height:27px;flex:none;}
+#lvNow .bcp,.lvn-fly .bcp{width:24px;height:24px;flex:none;}
+.lvn-i{position:relative;width:38px;height:38px;flex:none;display:flex;align-items:center;justify-content:center;}
+.lvn-r{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);}
+.lvn-r circle{fill:none;stroke:rgba(28,15,7,.2);stroke-width:4;}
+.lvn-r circle+circle{stroke:#1c0f07;stroke-dasharray:100;stroke-dashoffset:0;stroke-linecap:round;transition:stroke-dashoffset .25s linear;}
+.lvn-fly{all:unset;box-sizing:border-box;position:fixed;z-index:131;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 24px 0 9px;border-radius:99px;font:600 17px/1 var(--sans);color:#1c0f07;background:linear-gradient(180deg,#ffc061,#ff7a1a);pointer-events:none;white-space:nowrap;overflow:hidden;}
+#lvNow.calm .lvn-r circle{transition:none;}
 #lvNow span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3;}
 #lvNow.calm,#lvNow.calm button{transition:none;animation:none;}
 @keyframes lvnGlow{50%{box-shadow:0 8px 20px #000,0 0 30px rgba(255,160,60,.85);}}
@@ -4707,6 +4716,8 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div class="presets" style="grid-template-columns:1fr 1fr" id="icoRow"></div>
     <div class="sfx-lbl" style="margin-top:14px"><span>Week</span></div>
     <div class="presets" style="grid-template-columns:1fr 1fr" id="twoRow"></div>
+    <div class="sfx-lbl" style="margin-top:14px"><span>Level ups</span></div>
+    <div class="presets" style="grid-template-columns:1fr 1fr" id="lvRow"></div>
     <div id="pumpBackSec" hidden>
     <div class="sfx-lbl" style="margin-top:14px"><span>Pump Day</span></div>
     <div class="presets" style="grid-template-columns:1fr"><button class="preset sm" onclick="pumpBack()">Put it back in your Workout Vault</button></div>
@@ -9236,7 +9247,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.449';
+var APPV='v5.450';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -10199,7 +10210,7 @@ function isReady(exId,tgts,slot,live){
 // The level up badge is a flexing arm (v5.386, owner picked B). The shape follows the Twemoji flexed
 // biceps (Twitter, CC BY 4.0), recoloured; credited in Settings beside the version.
 var BICEP_M='M12.804 22.277c-.057-.349-.124-.679-.206-.973-.62-2.223-1.14-3.164-.918-5.494.29-1.584.273-4.763 4.483-4.268 1.112.131 2.843.927 3.834.91.567-.01.98-1.157 1.017-1.539.051-.526-.865-1.42-1.248-1.554-.383-.134-2.012-.631-2.681-.824-1.039-.301-.985-1.705-1.051-2.205-.031-.235.084-.467.294-.591.21-.124.375-.008.579.125l.885.648c.497.426-.874 1.24-.503 1.376 0 0 1.755.659 2.507.796.412.075 1.834-1.529 1.917-2.47.065-.74-3.398-4.083-5.867-5.381-.868-.456-1.377-.721-1.949-.694-.683.032-.898.302-1.748 1.03C8.302 4.46 4.568 11.577 4.02 13.152c-2.246 6.461-2.597 9.865-2.677 11.788-.049.59-.076 1.177-.076 1.758.065 0-1 5 0 6s5.326 1 5.326 1c10 3.989 28.57 2.948 28.57-7.233 0-12.172-18.813-10.557-22.359-4.188z';
-var BICEP='<svg class="bcp" viewBox="-1 -2 38 38"><path d="'+BICEP_M+'" style="fill:#f0c39a;stroke:#2a1608;stroke-width:2.4;stroke-linejoin:round"/><path d="M15.977 9.36h3.789c.114-.191.147-.439.058-.673l-3.846-4.705V9.36z" style="fill:#d2936a;stroke:none"/><path d="'+BICEP_M+'" style="fill:#f0c39a;stroke:none"/><path d="M20.63 32.078c-3.16-.332-5.628-1.881-5.767-1.97-.465-.297-.601-.913-.305-1.379s.913-.603 1.38-.308c.04.025 4.003 2.492 7.846 1.467 2.125-.566 3.867-2.115 5.177-4.601.258-.49.866-.676 1.351-.419.488.257.676.862.419 1.351-1.585 3.006-3.754 4.893-6.447 5.606-1.257.332-2.502.374-3.654.253z" style="fill:#d2936a;stroke:none"/></svg>';
+var BICEP='<svg class="bcp" viewBox="-1.6 -2.2 39.4 39.4"><path d="'+BICEP_M+'" style="fill:#f0c39a;stroke:#2a1608;stroke-width:2.4;stroke-linejoin:round"/><path d="M15.977 9.36h3.789c.114-.191.147-.439.058-.673l-3.846-4.705V9.36z" style="fill:#d2936a;stroke:none"/><path d="'+BICEP_M+'" style="fill:#f0c39a;stroke:none"/><path d="M20.63 32.078c-3.16-.332-5.628-1.881-5.767-1.97-.465-.297-.601-.913-.305-1.379s.913-.603 1.38-.308c.04.025 4.003 2.492 7.846 1.467 2.125-.566 3.867-2.115 5.177-4.601.258-.49.866-.676 1.351-.419.488.257.676.862.419 1.351-1.585 3.006-3.754 4.893-6.447 5.606-1.257.332-2.502.374-3.654.253z" style="fill:#d2936a;stroke:none"/></svg>';
 var ARROW=BICEP;
 // The closed padlock a locked-in day wears, so LOCKED IN and UNLOCK teach each other by
 // picture before anyone reads a word.
@@ -10456,7 +10467,7 @@ function lvSuggest(id,name,w,reps,down){
 // not by the last saved workout (v5.444).
 function levelPlan(wk,showAll,now){
   var w=W[wk],out=[];
-  if(!w)return out;
+  if(!w||DB.lvOff)return out;   // Settings, Level ups, Off (v5.450)
   var A=DB.active[wk];
   edAllRows(wk).forEach(function(row){
     // resolve through any swap: readiness and the raise both belong to the lift actually
@@ -10846,9 +10857,11 @@ function lvPrep(p){
 }
 // The tag on the open lift in a workout.
 function lvTag(slot){
-  var p=levelPlan(CUR).filter(function(x){return x.slot===slot;})[0];
+  // A lift finished today is judged on today's sets, one not started yet on last time's.
+  var ex=document.getElementById('exc-'+slot),now=ex&&ex.querySelector('.lv-tag.now'),
+      p=now?lvnPlan(slot):levelPlan(CUR).filter(function(x){return x.slot===slot;})[0];
   if(!p)return;
-  LVLWK=CUR;lvOpen(lvPrep(p),null);
+  LVLWK=CUR;lvOpen(now?p:lvPrep(p),null);
 }
 function lvPick(i){var p=(LVLPLAN||[])[i];if(p)lvOpen(p,i);}
 // The line whose number is shown: the heaviest (the lightest when assisted), and its reps.
@@ -15442,7 +15455,11 @@ function toggleSet(id,i,rest,unit){
 // the finish screen still lists it. A superset waits until all its halves are done and offers them
 // one at a time. The last lift of the day does not offer, the finish screen is a tap away. Judged
 // from the open workout (levelPlan's now), so nothing is written until he picks.
-var LVN={t:null,iv:null,q:[],p:null,wk:null,pick:null};
+// It stays ten seconds (v5.450, owner: a little timer, then it goes away). The ring round the arm
+// runs down only while he can see it, so a phone in a pocket spends nothing. Then the offer moves
+// onto the finished lift as Ready to level up (lvnTags), where it waits as long as he likes.
+var LVN_MS=10000;
+var LVN={t:null,iv:null,q:[],p:null,wk:null,pick:null,left:0,at:0};
 function lvnBox(){
   var b=document.getElementById('lvNow');
   if(!b){b=document.createElement('div');b.id='lvNow';b.setAttribute('role','status');document.body.appendChild(b);}
@@ -15471,12 +15488,55 @@ function lvnNext(fx){
 }
 function lvnShow(fx){
   var p=LVN.p,b=lvnBox(),calm=lvlCalm()||document.hidden;
-  b.innerHTML='<button type="button" onclick="lvnGo()">'+BICEP+'<span></span></button>';
+  b.innerHTML='<button type="button" onclick="lvnGo()"><i class="lvn-i"><svg class="lvn-r" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19.5"/><circle cx="22" cy="22" r="19.5" pathLength="100"/></svg>'+BICEP+'</i><span></span></button>';
   b.querySelector('span').textContent='Level up '+p.name;
   b.classList.toggle('calm',calm);
-  lvnPlace();clearInterval(LVN.iv);LVN.iv=setInterval(lvnPlace,250);
+  LVN.left=LVN_MS;LVN.at=Date.now();lvnTags();
+  lvnPlace();clearInterval(LVN.iv);LVN.iv=setInterval(lvnTick,250);
   if(fx&&!calm&&!topOvl())lvnHeat();
   setTimeout(function(){if(LVN.p===p)b.classList.add('on');},calm?20:240);
+}
+function lvnTick(){
+  var now=Date.now(),dt=Math.min(1000,now-LVN.at),b=lvnBox(),c;
+  LVN.at=now;lvnPlace();
+  if(!LVN.p||document.hidden||topOvl()||!sessionOpen()||!b.classList.contains('on'))return;
+  LVN.left-=dt;c=b.querySelector('.lvn-r circle+circle');
+  if(c)c.style.strokeDashoffset=String(100-100*Math.max(0,LVN.left/LVN_MS));
+  if(LVN.left<=0)lvnRest();
+}
+// Time is up: the button goes to the lift it was about, and the offer stays there.
+function lvnRest(){
+  var p=LVN.p,bt=lvnBox().querySelector('button'),a=bt&&bt.getBoundingClientRect(),sb=document.getElementById('sBody');
+  LVN.p=null;lvnHide();lvnTags();
+  var tg=p&&document.querySelector('#exc-'+p.slot+' .lv-tag.now'),z=tg&&tg.getBoundingClientRect();
+  if(z&&a&&!lvlCalm()&&bt.animate&&z.bottom>0&&z.top<innerHeight){
+    var g=bt.cloneNode(true);g.className='lvn-fly';g.removeAttribute('onclick');g.setAttribute('aria-hidden','true');
+    g.style.cssText='left:'+a.left+'px;top:'+a.top+'px;width:'+a.width+'px;height:'+a.height+'px';document.body.appendChild(g);
+    g.animate([{transform:'none',opacity:1},{opacity:1,offset:.7},{transform:'translate('+(z.left+z.width/2-a.left-a.width/2)+'px,'+(z.top+z.height/2-a.top-a.height/2)+'px) scale('+Math.min(1,z.width/a.width)+')',opacity:0}],{duration:520,easing:'cubic-bezier(.5,0,.2,1)',fill:'both'});
+    setTimeout(function(){g.remove();},540);
+    tg.animate([{transform:'scale(.6)',opacity:0},{transform:'scale(.6)',opacity:0,offset:.55},{transform:'scale(1.08)',opacity:1,offset:.85},{transform:'none',opacity:1}],{duration:760,easing:'ease-out'});
+  }
+  if(LVN.q.length)LVN.t=setTimeout(function(){lvnNext(false);},700);
+}
+// Ready to level up on every finished lift that earned it, except the one the button is about.
+// The lift he is on never moves for it: the list gives up the height, so no set slides under his thumb.
+function lvnTags(){
+  var A=DB.active[CUR],op=document.querySelector('#sBody .exc:not(.shut)'),y=op?op.getBoundingClientRect().top:0,ch=false;
+  [].forEach.call(document.querySelectorAll('#sBody .exc'),function(ex){
+    var id=ex.id.slice(4),g=ex.closest('.ssgrp')||ex,done=!!ex.querySelector('.srow')&&!g.querySelector('.srow:not(.done)'),
+        now=ex.querySelector('.lv-tag.now'),old=ex.querySelector('.lv-tag:not(.now)'),
+        want=done&&A&&!A.old&&!A.re&&!(LVN.wk===CUR&&(LVN.q.indexOf(id)>=0||(LVN.p&&LVN.p.slot===id)))&&!!lvnPlan(id);
+    if(old&&done&&(want||ex.classList.contains('shut')))old.remove();   // last time's, answered by today's sets
+    if(want&&!now){
+      now=document.createElement('button');now.type='button';now.className='lv-tag now';now.innerHTML=BICEP+'Ready to level up';
+      now.onclick=function(e){e.stopPropagation();lvTag(id);};
+      ch=true;
+    }else if(!want&&now){now.remove();now=null;ch=true;}
+    // folded, it sits beside the name in place of Done, so the name and the offer read as one line
+    var at=now&&ex.querySelector(ex.classList.contains('shut')?'.ex-nrow':'.ex-h');
+    if(at&&now.parentNode!==at)at.appendChild(now);
+  });
+  if(ch&&op){y=op.getBoundingClientRect().top-y;if(Math.abs(y)>.5)document.getElementById('session').scrollBy({top:y,behavior:'instant'});}
 }
 // Over the rest timer, or over an Undo, or at the foot when neither is up.
 function lvnPlace(){
@@ -15609,6 +15669,7 @@ function sfApply(fresh){
       }
     });
   });
+  try{lvnTags();}catch(e){}
 }
 // The move to the next lift is SHOWN (v5.293, owner picked 2B and asked for it slow): the
 // finished card folds to its line, then the next one opens and is lit round its edge, so the
@@ -19009,7 +19070,7 @@ function pyroFin(s,name){
   var n=0,pr=(s&&s.prs)||0;try{n=FINWK?levelPlan(FINWK).length:0;}catch(x){}
   var t=(name?name+' is done. ':'Workout done. ');
   if(pr)t+=(pr===1?'One new record. ':pr+' new records. ');
-  if(n)t+=(n===1?'One lift is':n+' lifts are')+' ready to go up. Tap the pill to pick '+(n===1?'the weight.':'the weights.');
+  if(n)t+=(n===1?'One lift is':n+' lifts are')+' ready to go up. Tap the button to pick '+(n===1?'the weight.':'the weights.');
   // He only says every set counted when every set did (v5.414).
   else if(!pr)t+=(s&&s.planned&&s.sets<s.planned)?'Good work today.':'Every set counted. Good work.';
   e.classList.remove('on');e.innerHTML=pyroRow(t.trim());e.hidden=false;
@@ -22274,6 +22335,20 @@ function drawTwoRow(){
 }
 // The switch still asks before it acts (twoToggle); the row just redraws once the answer lands.
 function twoPick(want){if(!!want===twoOn())return;twoToggle();}   // Settings closes on the yes, so Cancel stays in it (v5.405)
+// Level ups can be turned off (v5.450, owner). Off hides every offer: the button after a lift, the
+// tag, the arm on the week, the finish. Nothing he logged and no weight he picked is touched.
+function drawLvRow(){
+  var e=document.getElementById('lvRow');if(!e)return;
+  var off=!!DB.lvOff;
+  e.innerHTML='<button class="preset sm'+(off?'':' on')+'" aria-pressed="'+!off+'" onclick="lvPref(true)">On</button><button class="preset sm'+(off?' on':'')+'" aria-pressed="'+off+'" onclick="lvPref(false)">Off</button>';
+}
+function lvPref(on){
+  if(!!on===!DB.lvOff)return;
+  if(on)delete DB.lvOff;else DB.lvOff=1;
+  saveDB();lvnOff();drawLvRow();
+  renderHome();if(sessionOpen())renderSession();
+  try{sfxLog();}catch(e){}
+}
 // The hints row says what it will DO, not what state it is in, because the state is only ever
 // one of two things and the button already implies it (v5.273).
 function drawHintRow(){
@@ -25598,7 +25673,7 @@ function openTimerSheet(){
 }
 function openSettings(){
   initAudio();
-  drawAlertLvl();drawThemePick();drawMotion();drawSfxKeys();drawUnitRow();drawDistRow();drawIcoRow();drawTwoRow();drawHintRow();ntDraw();hcDraw();autoBkDraw();driveDraw();
+  drawAlertLvl();drawThemePick();drawMotion();drawSfxKeys();drawUnitRow();drawDistRow();drawIcoRow();drawTwoRow();drawLvRow();drawHintRow();ntDraw();hcDraw();autoBkDraw();driveDraw();
   scrapApply();pumpBackDraw();
   var ts=document.getElementById('themeSet');
   if(ts)ts.style.display=THEMES_ON?'':'none';

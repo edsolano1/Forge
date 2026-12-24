@@ -955,6 +955,11 @@ Walks and workouts share one card (v5.447)
 - Open a walk, go back with the arrow and with the phone's back button: same spot in the list.
 - Settings, Your data, Rewind to a day: the question names how many workouts and walks come off.
 
+Level up button and the off switch (v5.450)
+- Hit every goal on a lift: the button shows with a ring round the arm. Wait ten seconds: it moves to the finished lift as Ready to level up. The lift you are on does not move.
+- Lock the phone while it is up: the ring stops and goes on when you come back.
+- Settings, Preferences, Level ups, Off: no arm on the week, no tag, no button, nothing at the finish. On brings them back.
+
 Final check, part 1 (v5.449)
 - Finish a workout and tap the figure to skip the film: Pyro speaks right away.
 - Rest sheet on a group of three: it says circuit.

@@ -11,6 +11,13 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 23 Dec 2026, computer chat: v5.450, part 1 of the final check answered (lead)
+- Owner marked six of eight Good. Finish: he kept the dark button and Pyro's longer line, but nobody calls it a pill, so Pyro says button.
+- Built: the level up button leaves after ten seconds with a ring that runs down, then waits on the finished lift as Ready to level up. Level ups On or Off in Settings, Preferences. The arm icon was cut off at the bottom, fixed.
+- Asked on six slides (round 15): where the calendar lives (he expects only the week on the main screen), both ends of the bar, plates when you get to a lift, a barrel that only stops on weights the plates can make, 10 or 5 seconds, and whether setup should ask about level ups.
+- Settled: no 1 lb or 0.5 lb plate. 2.5 is the smallest.
+- Web only. No phone or watch build.
+
 ### 23 Dec 2026, computer chat: v5.449 and the final check, part 1 of 3 (lead)
 - Owner on v5.448: "looks great! what's next". Highest heart rate stays off, he did not ask for it.
 - Next on the roadmap is the release check. The old checklist page is stale, so it is now slides on the real app, eight at a time: part 1 a day at the gym, part 2 building workouts, part 3 settings and a first run. He marks each Good or leaves a note.
