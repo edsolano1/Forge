@@ -9298,7 +9298,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.463';
+var APPV='v5.464';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -9329,6 +9329,7 @@ function persistNow(){
   if(typeof OLDV!=='undefined'&&OLDV){setTimeout(persistNow,0);return;}   // never while history is narrowed (oldView)
   clearTimeout(saveT);saveT=null;
   if(SANDBOX)return;   // both run on a swapped-in DB; nothing they do may reach storage
+  try{wearLive();}catch(e){}   // what is saved here shows on the watch too (v5.464)
   var sv=null;
   try{sv=Store.set(KEY,DB);}catch(e){}
   try{localStorage.setItem(KEY+':bak',JSON.stringify({t:Date.now(),db:DB}));}catch(e){}
@@ -15164,6 +15165,15 @@ function draftOf(A,id,i){return (A&&A.draft&&A.draft[id]&&A.draft[id][i])||null;
 // One place decides whether a box shows its own number or the plan behind it.
 function inpOwn(el,v){if(!el)return;el.value=v;el.classList.remove('ghost');}
 function inpGhost(el){if(!el||el.type==='hidden')return;el.value='';el.classList.add('ghost');}
+// A box drawn while its set was in has that set's numbers behind it, and so has one the watch logged.
+// Taken back, it showed those as the plan and logged them again, while the watch had the plan (v5.464).
+function boxPlan(id,i,wU,rU){
+  var A=DB.active[CUR],t=null;
+  edAllRows(CUR).forEach(function(row){var rf=rowFor(A.swaps,row,CUR);if(rf.id===id)t=parseTarget((rf.data.sets.split('\n')[i]||'').trim());});
+  if(!t)return;
+  if(wU&&wU.type!=='hidden'&&t.type==='wr'){wU.placeholder=fmtW(t.w);wU.dataset.lb=t.w;}
+  if(rU){rU.placeholder=t.r;rU.dataset.tgt=t.r;}
+}
 function saveEdit(){
   if(!edCtx)return;
   if(EDD)EDD.land();                       // Done while it still spins takes what is under the line
@@ -15495,6 +15505,7 @@ function toggleSet(id,i,rest,unit){
     if(WEARJUST&&WEARJUST.id===id&&WEARJUST.i===i)WEARJUST=null;   // the watch is not told a set is in that is not
     // Back to the plan, unless something was typed here before it was logged.
     var dr0=draftOf(A,id,i),wU=document.getElementById('w-'+key),rU=document.getElementById('r-'+key);
+    boxPlan(id,i,wU,rU);
     if(dr0&&dr0.w!=null&&wU){wU.dataset.lb=dr0.w;inpOwn(wU,fmtW(dr0.w));}else if(wU&&wU.type!=='hidden'){inpGhost(wU);}
     if(dr0&&dr0.r!=null){inpOwn(rU,dr0.r);}else{inpGhost(rU);}
     row.classList.remove('done');row.classList.remove('ispr');
@@ -15521,7 +15532,7 @@ function toggleSet(id,i,rest,unit){
     if(gr==='pr')e.pr=1;
     // Save and mark done FIRST. Nothing decorative may stand between a tapped set
     // and it being logged - a throw in the flare/sound path used to eat the whole set.
-    A.entries[id][i]=e;LASTROW=id;
+    A.entries[id][i]=e;LASTROW=id;LASTSET={id:id,i:i};
     var wL=document.getElementById('w-'+key);
     if(wL&&wL.type!=='hidden')inpOwn(wL,fmtW(e.w));
     inpOwn(rEl,e.r);
@@ -24174,7 +24185,7 @@ function nativeTimer(secs){
 }
 // Is the set that is coming a different lift from the one just logged? Decides what the watch's
 // rest screen makes big and which words the notification uses. LASTROW is the row last logged.
-var LASTROW=null;
+var LASTROW=null,LASTSET=null;
 function nextFresh(nx){return LASTROW?nx.id!==LASTROW:nx.i===0;}
 // ---------- logging from the notification (v5.404, phone app 1.12, owner picked plus and minus) ----------
 // The page says what the next set is; the phone app draws it with plus, minus and LOG SET, and
@@ -24346,30 +24357,16 @@ function wearRows(){
   });
   return blocks;
 }
-// `done` asks what comes after that set, as if it were logged already (see wearThen).
-function wearNext(done){
-  if(!CUR||!DB.active[CUR])return null;
-  var blocks=wearRows(),out=null,aimed=null;
-  if(done)blocks.forEach(function(b){b.mem.forEach(function(m){if(m.id===done.id){m.ent=m.ent.slice();m.ent[done.i]={};}});});
-  function cand(m,i){var t0=m.tg[i],dr=draftOf(DB.active[CUR],m.id,i),t=(dr&&t0)?{type:t0.type,w:dr.w!=null?dr.w:t0.w,r:dr.r!=null?dr.r:t0.r,unit:t0.unit}:t0;
-    return {id:m.id,exId:m.rf.exId,name:m.rf.data.name||'',i:i,n:m.tg.length,t:t,bw:!!m.rf.data.bw};}
-  // A correction in progress comes first. The numbers shown are what was written down, and
-  // saving overwrites that entry the same way the phone's own edit pad does.
-  if(WEARREDO){
-    var hit=null;
-    blocks.forEach(function(b){b.mem.forEach(function(m){if(!hit&&m.id===WEARREDO.i&&m.tg[WEARREDO.s]&&m.ent[WEARREDO.s])hit=m;});});
-    if(hit){
-      var e=hit.ent[WEARREDO.s],t0=hit.tg[WEARREDO.s],c0=cand(hit,WEARREDO.s);
-      c0.t={type:t0.type,w:(e.w!=null?e.w:t0.w),r:(e.r!=null?e.r:t0.r),unit:t0.unit};
-      c0.redo=true;
-      return c0;
-    }
-    WEARREDO=null;
-  }
-  // Inside a superset the members alternate - A1, B1, A2, B2 - which is how the phone runs
-  // them. Walking row by row sent the wrist through all of A before any of B (v5.104).
-  // One running order for the whole workout, blocks in order, a superset alternating inside
-  // its own block.
+// The numbers a coming set will have: the plan, or what was typed here before it was logged.
+function wearTg(id,i,t){
+  var d=draftOf(DB.active[CUR],id,i);
+  return d&&t?{type:t.type,w:d.w!=null?d.w:t.w,r:d.r!=null?d.r:t.r,unit:t.unit}:t;
+}
+// Inside a superset the members alternate - A1, B1, A2, B2 - which is how the phone runs
+// them. Walking row by row sent the wrist through all of A before any of B (v5.104).
+// One running order for the whole workout, blocks in order, a superset alternating inside
+// its own block.
+function wearOrder(blocks){
   var all=[];
   blocks.forEach(function(b){
     var order=[];
@@ -24383,6 +24380,28 @@ function wearNext(done){
     var blockAimed=!!(WEARFOCUS&&b.ss&&b.mem.some(function(m){return m.id===WEARFOCUS;}));
     order.forEach(function(p){all.push({m:p[0],s:p[1],ba:blockAimed});});
   });
+  return all;
+}
+// `done` asks what comes after that set, as if it were logged already (see wearThen).
+function wearNext(done){
+  if(!CUR||!DB.active[CUR])return null;
+  var blocks=wearRows(),out=null,aimed=null;
+  if(done)blocks.forEach(function(b){b.mem.forEach(function(m){if(m.id===done.id){m.ent=m.ent.slice();m.ent[done.i]={};}});});
+  function cand(m,i){return {id:m.id,exId:m.rf.exId,name:m.rf.data.name||'',i:i,n:m.tg.length,t:wearTg(m.id,i,m.tg[i]),bw:!!m.rf.data.bw};}
+  // A correction in progress comes first. The numbers shown are what was written down, and
+  // saving overwrites that entry the same way the phone's own edit pad does.
+  if(WEARREDO){
+    var hit=null;
+    blocks.forEach(function(b){b.mem.forEach(function(m){if(!hit&&m.id===WEARREDO.i&&m.tg[WEARREDO.s]&&m.ent[WEARREDO.s])hit=m;});});
+    if(hit){
+      var e=hit.ent[WEARREDO.s],t0=hit.tg[WEARREDO.s],c0=cand(hit,WEARREDO.s);
+      c0.t={type:t0.type,w:(e.w!=null?e.w:t0.w),r:(e.r!=null?e.r:t0.r),unit:t0.unit};
+      c0.redo=true;
+      return c0;
+    }
+    WEARREDO=null;
+  }
+  var all=wearOrder(blocks);
   // The high water mark: the furthest point in that order anything has actually been logged at.
   // Nothing BEFORE it is offered again (v5.261, owner's rule). A lift you walked past was walked
   // past for a reason, usually somebody else on the machine, and the wrist used to put you back
@@ -24456,10 +24475,32 @@ function wearThen(nx,grp){
 function wearLadder(m,curIdx){
   return m.tg.map(function(t2,j){
     var e2=m.ent[j];
-    var o={t:e2?(e2.w?fmtW(e2.w)+'×'+e2.r:String(e2.r)):wearTargetText(t2),d:!!e2,c:(j===curIdx)};
+    var o={t:e2?(e2.w?fmtW(e2.w)+'×'+e2.r:String(e2.r)):wearTargetText(wearTg(m.id,j,t2)),d:!!e2,c:(j===curIdx)};
     if(e2){var g=e2.g||(e2.pr?'pr':'');if(g&&g!=='under')o.g=g;}
     return o;
   });
+}
+// Every set already in, in the order the workout runs, with its real numbers (watch 1.54). Owner, in the
+// gym: "I can't go back and change reps just weight." The wrist only knew the sets of the lift that is
+// up next, as text, so a set of the lift before it could not be reached at all. `at` is the one logged
+// last. A set saved on an earlier day (_b) is history and is not offered.
+function wearKind(t,bw){return t.type==='wr'&&!bw?'wr':(t.unit==='sec'?'sec':'reps');}
+function wearStep(exId,w){return mStep(exId)?mStepDsp(mStep(exId)):(UNIT_KG?2.5:(w>=40?5:2.5));}
+function wearIn(blocks,nx){
+  var out=[],at=-1,was='',pos=-1;       // pos: how many of them come before the set that is up
+  wearOrder(blocks).forEach(function(p){
+    var m=p.m,e=m.ent[p.s],t=m.tg[p.s],o;
+    if(nx&&m.id===nx.id&&p.s===nx.i)pos=out.length;
+    if(!e||e._b||!t)return;
+    o={i:m.id,s:p.s,k:wearKind(t,m.rf.data.bw),w:dspW(e.w||0),r:e.r};
+    if(o.k==='wr')o.st=wearStep(m.rf.exId,o.w);else if(t.unit&&t.unit!=='sec')o.u=t.unit;
+    if(m.id!==was)o.n=m.rf.data.name||'';   // said once for a run of sets of one lift
+    was=m.id;
+    if(e.g&&e.g!=='under')o.g=e.g;
+    if(LASTSET&&LASTSET.id===m.id&&LASTSET.i===p.s)at=out.length;
+    out.push(o);
+  });
+  return {l:out,at:at<0?out.length-1:at,pos:pos<0?out.length:pos};
 }
 function wearTargetText(t){
   if(!t)return '';
@@ -24572,8 +24613,10 @@ function wearDetail(id){
       lines=String(rf.data.sets||'').split(String.fromCharCode(10));
       d={name:rf.data.name,sets:rf.data.sets};
     }
-    var baseId=(typeof row==='string'?row:row[0]);
-    rows.push({i:rid,n:(d.name||rid),s:lines.length,t:fmtLine(lines[0]||''),
+    var baseId=(typeof row==='string'?row:row[0]),en=A&&A.entries[rid]||[],k0=0;
+    while(A&&k0<lines.length-1&&en[k0])k0++;
+    var typed=A&&draftOf(A,rid,k0)?wearTargetText(wearTg(rid,k0,parseTarget(lines[k0]))):'';   // the set that is up has numbers of its own
+    rows.push({i:rid,n:(d.name||rid),s:lines.length,t:typed||fmtLine(lines[0]||''),
                l:(lines.length>1?lines.map(function(x){return fmtLine(x);}):undefined),
                d:done,c:!!(nx&&nx.id===rid),
                g:(grpOf[baseId]!==undefined?grpOf[baseId]:(grpOf[rid]!==undefined?grpOf[rid]:undefined))});
@@ -24669,23 +24712,41 @@ function wearPush(detailId){
   var D=WEARDUE={d:detailId||''};
   Promise.resolve().then(function(){WEARDUE=null;try{wearTell(D.d);}catch(e){}});
 }
-function wearTell(detailId){
+// What changes here shows there (v5.464). Owner, in the gym, 24 Dec: "When I make a change on the phone
+// it doesn't usually reflect immediately on the watch." The watch was told about a logged set and about
+// the rest, and about little else: a weight typed here, a set corrected here, a swap, a workout moved on
+// the week all waited for whatever message came next. Every change is saved, so the save asks now. What
+// the watch would show is worked out and goes only when it differs from the last message. The first
+// change goes at once, a run of them goes every 400 ms at most, and the last one always goes.
+var WEARLV={t:null,at:0,sig:''};
+function wearLive(){
+  if(WEARLV.t||SANDBOX||!WR())return;
+  WEARLV.t=setTimeout(function(){
+    WEARLV.t=null;WEARLV.at=Date.now();
+    try{wearTell('',true);}catch(e){}
+  },Math.max(60,WEARLV.at+400-Date.now()));
+}
+function wearTell(detailId,live){
   try{widgetPush();}catch(e){}
   var keep=CUR,run=null;
   try{run=wearRun();}catch(e){}
   if(run&&run!==CUR)CUR=run;
   else if(CUR===OLDW)CUR=null;   // a past workout is never shown on the wrist
   try{shadePush();}catch(e){}
-  try{wearPushNow(detailId);}finally{CUR=keep;}
+  try{wearPushNow(detailId,live);}finally{CUR=keep;}
 }
-function wearPushNow(detailId){
+var WEARASK=null;   // the workout the watch is looking at, when none is running
+function wearPushNow(detailId,live){
   var wr=WR();
   if(!wr||SANDBOX)return;      // never drive a wrist from borrowed data
-  var st={open:false,week:wearWeek(),saved:wearSaved()},fin=wearFin();
-  if(fin)st.fin=fin;
-  if(detailId){var d=wearDetail(detailId);if(d)st.detail=d;}
-  var nx=wearNext();
-  if(nx){
+  var nx=wearNext(),st;
+  if(!nx){
+    st={open:false,week:wearWeek(),saved:wearSaved()};
+    var fin=wearFin();if(fin)st.fin=fin;
+    // It is still on the watch's screen, so a change to it here goes along for a while.
+    if(!detailId&&WEARASK&&Date.now()-WEARASK.at<900000)detailId=WEARASK.id;
+    if(detailId){var d=wearDetail(detailId);if(d)st.detail=d;}
+  }else{
     var t=nx.t||{};
     // Weight goes across in the DISPLAY unit and comes back the same way - the watch
     // never sees pounds-under-kilograms, and the phone converts once on the way in,
@@ -24696,13 +24757,13 @@ function wearPushNow(detailId){
     // one to know whether the overview it is looking at is the live one, the other to log.
     st={open:true,wk:CUR,week:wearWeek(),saved:wearSaved(),id:nx.id,ex:nx.name,setIdx:nx.i,setsTotal:nx.n,
         target:wearTargetText(t),restEnd:wearRestEnd(),restLen:wearRestLen(),
-        editable:true,kind:(t.type==='wr'&&!nx.bw)?'wr':(t.unit==='sec'?'sec':'reps'),rstep:(t.unit==='sec'?5:1),runit:(t.unit==='sec'?'sec':'reps'),redo:!!nx.redo,nf:nextFresh(nx),
+        editable:true,kind:wearKind(t,nx.bw),rstep:(t.unit==='sec'?5:1),runit:t.unit||'reps',redo:!!nx.redo,nf:nextFresh(nx),
         w:dspW(wLb),r:(t.r||0),unit:wUnitName(),
         // The smallest honest jump IN THE DISPLAY UNIT. Differencing plateNext against the
         // current weight looked cleverer and produced 4 kg - a number no gym owns - because
         // the pounds it started from do not sit on the kilogram lattice. Two of the smallest
         // plate is what a bar actually moves by, and that is a constant per unit.
-        step:(mStep(nx.exId)?mStepDsp(mStep(nx.exId)):(UNIT_KG?2.5:(dspW(wLb)>=40?5:2.5)))};
+        step:wearStep(nx.exId,dspW(wLb))};
     // Every set of the CURRENT lift, not just the one you are on. "Set 1 of 3" answered
     // where you are but never what the whole climb looks like - a pyramid reads as a
     // mystery one rung at a time. Done sets carry what was actually logged, the rest
@@ -24711,7 +24772,9 @@ function wearPushNow(detailId){
     // member with its own ladder, so the wrist can show the pair together and a wrong weight
     // on the other half is one tap away instead of a trip back through the overview (v5.104).
     try{
-      wearRows().forEach(function(b){
+      var B=wearRows(),dn=wearIn(B,nx);
+      st.dn=dn.l;st.da=dn.at;st.dp=dn.pos;
+      B.forEach(function(b){
         if(st.sets)return;
         b.mem.forEach(function(m){
           if(st.sets||m.id!==nx.id)return;
@@ -24726,6 +24789,9 @@ function wearPushNow(detailId){
     // the sets it was sent when it asked, while the phone went on logging.
     var d2=wearDetail(detailId||CUR);if(d2)st.detail=d2;
   }
+  var sig=JSON.stringify(st);            // before the parts that differ every time
+  if(live&&sig===WEARLV.sig)return;
+  WEARLV.sig=sig;
   if(WEARSWAP){st.swap=WEARSWAP;WEARSWAP=null;}
   // v5.284, and for a few seconds since v5.463: a message sent right behind it takes its place before
   // the watch has read it, and the grade went with it. The watch answers to it once.
@@ -24874,14 +24940,15 @@ function wearBind(){
       if(!e)return;
       var b={};try{b=JSON.parse(e.body||'{}');}catch(err){}
       WEARFROM=true;setTimeout(function(){WEARFROM=false;},0);   // the watch asked, so it is already open there
-      if(e.path==='/forge/detail'){wearPush(b.id);return;}
+      if(e.path==='/forge/detail'){WEARASK=b.id?{id:b.id,at:Date.now()}:null;wearPush(b.id);return;}
       if(e.path==='/forge/open'){wearOpen(b.id);return;}
-      if(e.path==='/forge/pick'||e.path==='/forge/swaplist'||e.path==='/forge/swap'||e.path==='/forge/log'){try{wearHome();}catch(err){}}
+      if(e.path==='/forge/pick'||e.path==='/forge/swaplist'||e.path==='/forge/swap'||e.path==='/forge/log'||e.path==='/forge/fix'){try{wearHome();}catch(err){}}
       if(e.path==='/forge/pick'){wearPick(b.i,(typeof b.s==='number'?b.s:null));return;}
       if(e.path==='/forge/skiprest'){wearSkipRest();return;}
       if(e.path==='/forge/swaplist'){wearSwapList(b.i);return;}
       if(e.path==='/forge/swap'){wearSwap(b.i,b.k);return;}
       if(e.path==='/forge/startat'){wearStartAt(b.id,b.i,(typeof b.s==='number'?b.s:null),(typeof b.w==='number'?b.w:undefined),(typeof b.r==='number'?b.r:undefined));return;}
+      if(e.path==='/forge/fix'){wearFix(b.i,b.s,b.w,b.r);return;}
       if(e.path!=='/forge/log')return;
       wearDoLog(b.id,b.setIdx,(typeof b.w==='number'?b.w:undefined),(typeof b.r==='number'?b.r:undefined));
     });
@@ -24910,6 +24977,47 @@ function wearStartAt(id,rowId,setIdx,w,r){
   if(nx)wearDoLog(nx.id,nx.i,(typeof w==='number'?w:undefined),(typeof r==='number'?r:undefined));
   else wearPush();
 }
+// The weight the watch says, in pounds. The one it was shown comes back as the exact pounds behind it.
+function wearLb(w,was){return dspW(was)===w?was:Math.round(inW(w)*100)/100;}
+// You load the bar once, not once per set: a weight changed on the watch goes down the rest of the lift,
+// as one typed on the phone does. Only to the sets that had the same weight, so a pyramid keeps its steps.
+function wearCarry(id,i,was,lb){
+  if(Math.abs(lb-was)<.001)return;
+  wearRows().forEach(function(b){b.mem.forEach(function(m){
+    if(m.id!==id||m.rf.data.bw)return;
+    for(var j=i+1;j<m.tg.length;j++){
+      var t=wearTg(id,j,m.tg[j]),el;
+      if(m.ent[j]||t.type!=='wr'||Math.abs(t.w-was)>.001)continue;
+      draftSet(id,j,'w',lb);
+      el=document.getElementById('w-'+id+'-'+j);
+      if(el&&el.type!=='hidden'){inpOwn(el,fmtW(lb));el.dataset.lb=lb;}
+    }
+  });});
+}
+// A set put right from the wrist (watch 1.54): one already in, or the one coming up. Whichever of the
+// two numbers he changed comes along. It moves no aim and starts no rest, so the wrist stays where it
+// was. A set that is not there any more is answered with 'none', or the watch would wait for nothing.
+function wearFix(id,i,w,r){
+  var A=CUR&&DB.active[CUR],m=null,E,t,was,lb;
+  if(A&&!A.old&&!SANDBOX)wearRows().forEach(function(b){b.mem.forEach(function(x){if(x.id===id&&x.tg[i])m=x;});});
+  E=m&&m.ent[i];
+  if(m&&!(E&&E._b)){
+    t=wearTg(id,i,m.tg[i]);was=(E?E.w:t.w)||0;
+    lb=wearKind(t,m.rf.data.bw)==='wr'&&typeof w==='number'&&isFinite(w)&&w>=0?wearLb(w,was):was;
+    if(!(typeof r==='number'&&isFinite(r)&&r>0))r=0;
+    if(E){
+      E.w=lb;if(r)E.r=r;
+      try{gradeAgain(m.rf.exId);WEARJUST={id:id,i:i,g:E.g,t:wearSetText(E)};}catch(e){}
+    }else{
+      if(lb!==was)draftSet(id,i,'w',lb);
+      if(r&&r!==t.r)draftSet(id,i,'r',r);
+    }
+    wearCarry(id,i,was,lb);
+    saveDB();
+    try{renderSession();}catch(e){}
+  }else WEARJUST={id:id,i:i,g:'none',t:''};
+  wearPush();
+}
 function wearDoLog(id,i,w,r){
   // v5.358: every way out answers the watch. Since 1.29 the wrist waits for the phone to
   // reply after a press and says "Your phone did not answer" when nothing comes; a stale or
@@ -24925,7 +25033,7 @@ function wearDoLog(id,i,w,r){
   if(nx.redo){
     var E=(DB.active[CUR].entries[nx.id]||[])[nx.i];
     if(E){
-      if(typeof w==='number'&&isFinite(w)&&w>=0)E.w=Math.round(inW(w)*100)/100;
+      if(typeof w==='number'&&isFinite(w)&&w>=0)E.w=wearLb(w,E.w||0);
       if(typeof r==='number'&&isFinite(r)&&r>0)E.r=r;
       // Re-grade the corrected set, as the phone's own edit pad does (v5.104).
       try{gradeAgain(nx.exId);WEARJUST={id:nx.id,i:nx.i,g:E.g,t:wearSetText(E)};}catch(e){}
@@ -24953,7 +25061,11 @@ function wearDoLog(id,i,w,r){
   if(row&&(typeof w==='number'||typeof r==='number')){
     if(typeof w==='number'&&isFinite(w)&&w>=0){
       var wEl=document.getElementById('w-'+nx.id+'-'+nx.i);
-      if(wEl){var lb=Math.round(inW(w)*100)/100;wEl.value=fmtW(lb);wEl.dataset.lb=lb;}
+      if(wEl){
+        var was=nx.t&&nx.t.w||0,lb=wearLb(w,was);
+        wEl.value=fmtW(lb);wEl.dataset.lb=lb;
+        wearCarry(nx.id,nx.i,was,lb);
+      }
     }
     if(typeof r==='number'&&isFinite(r)&&r>0){
       var rEl=document.getElementById('r-'+nx.id+'-'+nx.i);

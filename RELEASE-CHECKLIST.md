@@ -954,6 +954,12 @@ Walks and workouts share one card (v5.447)
 - Open a walk, go back with the arrow and with the phone's back button: same spot in the list.
 - Settings, Your data, Rewind to a day: the question names how many workouts and walks come off.
 
+The watch follows the phone (v5.464, watch 1.52 or later)
+- With a workout open on both, type a new weight for the next set on the phone. The watch shows it within a second. The same for reps.
+- Correct a set already logged on the phone, swap a lift, and add a set in the builder. Each shows on the watch without logging anything.
+- On the watch open the workout list, then move a workout to another day on the phone. The week on the watch has it on the new day.
+- Change the weight of set 1 on the watch and log it. The sets after it show the new weight on both.
+
 Supersets with the watch (v5.463, watch 1.53)
 - Log set 1 of the first lift on the watch. The watch shows that lift, its boxes and "Set 1 logged", then goes to the partner.
 - Beat a record on set 1 and do set 2 at the same numbers. New best shows once, for set 1. Set 2 still buzzes gold.

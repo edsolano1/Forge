@@ -11,6 +11,13 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 24 Dec 2026, computer chat: v5.464, the watch follows the phone (lead)
+- Anything changed on the phone now shows on the watch right away: a typed weight or reps, a corrected set, a swap, a set added in the builder, a workout moved on the week. The watch used to hear about a logged set and the rest, and the other changes waited for the next one.
+- The phone can put any set right when the watch asks, weight and reps both (watch 1.54 has the screen for it).
+- A weight changed on the watch carries down to the sets after it, as on the phone.
+- A set taken back shows the plan's numbers again.
+- Checked with about 1,500 random changes and 1,100 watch presses. After each one, what the watch had was what the phone had.
+
 ### 24 Dec 2026, computer chat: v5.463 and watch 1.53, supersets on the watch (lead)
 - New best is said once per lift. A second set at the same numbers still feels gold, but it is not a second record. The finished list counts records the same way.
 - Watch: after each set of a superset it says which set went in, with that lift's boxes, before it goes to the partner. New best names the lift and the set.
