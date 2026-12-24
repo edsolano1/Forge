@@ -955,6 +955,10 @@ Walks and workouts share one card (v5.447)
 - Open a walk, go back with the arrow and with the phone's back button: same spot in the list.
 - Settings, Your data, Rewind to a day: the question names how many workouts and walks come off.
 
+A weight barrel stays where you stop it (v5.457)
+- Tap a weight. Turn the barrel, hold still on a number, let go: it stays on that number. Flick it: it rolls on.
+- On a small phone, Done on the Weight sheet is in view without scrolling.
+
 Drag with a plain pull, Pyro asks, lifters, exact timer (v5.456)
 - Workout Vault: put a finger on a workout's three lines and pull right away, no waiting. It lifts, the Vault slides away, the day under it lights up. Let go on a day: it lands with sparks and says which day, with Undo.
 - Pull one between two workouts on the same day: a lit line shows where it will go. Over a day with 3 workouts: red, and it goes back.

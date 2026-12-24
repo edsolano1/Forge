@@ -11,6 +11,10 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 24 Dec 2026, computer chat: v5.457, a weight barrel stays where you stop it (lead)
+- Stop the weight barrel on a number, then let go, and it used to roll on another 3 or so. It stays there now. A flick still rolls.
+- On a short screen the Weight sheet cut Done off at the bottom. The bar picture and the barrels are a little smaller there, so Done stays in view.
+
 ### 24 Dec 2026, computer chat: v5.456, drag with a plain pull, Pyro asks, lifters in the add list, exact timer (lead)
 - Dragging a workout by its lines did nothing unless the finger was held still first. A plain pull lifts it now. The day under it lights up, the week stays still until it is let go, then the card lands with sparks. It works from the Workout Vault, between days, and by holding anywhere on a card and moving.
 - Pyro asks every setup question himself, at the top, with the answers under him: the first run, Forge me a week, and the plus on a day. The question for a day is How do you want to make this workout?

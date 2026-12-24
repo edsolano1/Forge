@@ -3937,6 +3937,8 @@ html.mo-calm .ep-in .ep-p,html.mo-off .ep-in .ep-p{animation:none;}
 .edp-row:focus-visible,.edp-list button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;}
 .ed-drumwrap[hidden]{display:none;}
 .edp-on .ed-hint{display:none;}
+/* A short screen keeps Done in view: a smaller bar picture and shorter barrels (v5.457). */
+@media (max-height:590px){body.forge #editOvl{padding-top:calc(10px + env(safe-area-inset-top,0px));}#editOvl .edp-art{padding:4px 0;}#editOvl .edp-art svg{max-width:215px;}#editOvl .edp-say{min-height:22px;margin-top:4px;}#editOvl .ed-ctx{min-height:0;}#editOvl .ed-drum{height:112px;}#editOvl .edp-row{min-height:44px;margin-top:8px;}}
 @media (max-height:700px){.lvpick.lv2 .ed-big{font-size:48px;}.lvpick.lv2 .ed-pm{margin-top:-93px;padding-bottom:17px;}.ed-drum{height:168px;}.lvpick .ed-drum{height:128px;}.edp-on .ed-drum{height:132px;}}
 /* Two boxes (v5.445, owner: "a box over You did and then a box over the weight, the reps, and the
    barrels. That way we can see that those 2 sections are separate"). */
@@ -9296,7 +9298,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.456';
+var APPV='v5.457';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -15289,8 +15291,11 @@ function edDrumOpen(curEl){
         if(five===hfive)D.to=(D.at()+1)%(n+1);else{D.pos=D.at();edTypeOn(D);}
         kick();return;
       }
-      var dt=h.length>1?Math.max(16,h[h.length-1].t-h[0].t):16;
-      D.vel=Math.max(-3,Math.min(3,h.reduce(function(a,x){return a+x.d;},0)/dt*16));kick();
+      // Stop on a number, then let go: it stays there. Only a flick rolls on (v5.457). It used the
+      // speed from before the pause, so a barrel stopped on 140 could end on 144.
+      if(e.type==='pointerup'&&h.length&&performance.now()-h[h.length-1].t<60)
+        D.vel=Math.max(-3,Math.min(3,h.reduce(function(a,x){return a+x.d;},0)/(h.length>1?Math.max(16,h[h.length-1].t-h[0].t):16)*16));
+      kick();
     }
     el.onpointerup=end;el.onpointercancel=end;
     function nudge(d){S.goal=null;D.an=null;D.vel=0;D.to=D.lim((D.to!==null?D.to:Math.round(D.pos))+d);kick();}
