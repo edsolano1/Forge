@@ -954,6 +954,13 @@ Walks and workouts share one card (v5.447)
 - Open a walk, go back with the arrow and with the phone's back button: same spot in the list.
 - Settings, Your data, Rewind to a day: the question names how many workouts and walks come off.
 
+Adding a set in the middle of a workout (v5.461)
+- Finish every set of a lift. When the next lift opens, hold the finished one. The builder opens on it, with no fire over it.
+- Tap Add a set, Done, then the back arrow. The same lift is open, the new set glows and is the lit one, and the rest timer names the same lift.
+- Change today's weight on a lift, log it, then add a set. The new set has today's weight.
+- Swap a lift, log one set, hold it, add a set. The builder card says which lift stands in today, and the workout shows one more set.
+- Hold a lift with your finger over where a set will be, then let go. No barrels open.
+
 Settings and your data, tidied (v5.460)
 - Settings, Your data: plain rows, no boxes inside boxes. Tap the words "Automatic backup": the switch slides and the row says when it saved.
 - Settings, Learn: On and Off for hints. After a hint has been seen, "Show them all again" is there too.

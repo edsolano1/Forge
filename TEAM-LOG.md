@@ -11,6 +11,13 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 24 Dec 2026, computer chat: v5.461, adding a set in the middle of a workout (lead)
+- Holding a lift opens the builder right on that lift. It used to show the top of the list and jump.
+- Coming back opens the lift that got the new set, with that set lit and at the weight in use today. It used to land on the next lift with the new set folded away.
+- The level up fire no longer plays over the builder, and no level up is offered on a lift that has sets left.
+- Letting go after a hold no longer taps a set by accident.
+- A set added to a swapped lift shows up. It did nothing before. The builder also names the lift standing in today.
+
 ### 24 Dec 2026, computer chat: v5.460, Settings and your data, tidied (lead)
 - Your data is a plain list now. The two backups have a switch that slides, and the row says when it last saved.
 - Things you press in Settings look like buttons. They looked like a choice you had not picked.

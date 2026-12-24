@@ -9274,7 +9274,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.460';
+var APPV='v5.461';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -16191,6 +16191,8 @@ function doSwap(k){
   if(k)A.swaps[swapTarget]=k;
   else if(splitSlot(swapTarget))A.swaps[swapTarget]=slotBase(swapTarget);
   else delete A.swaps[swapTarget];
+  // Back to the lift as planned, so its number of sets is the plan's again (see sessionBack).
+  if(!k&&A.split&&A.split.n&&!splitSlot(swapTarget)&&!(A.split.rows||{})[swapTarget])delete A.split.n[swapTarget];
   // nothing is logged in this slot, so this only matters for a set unticked and left behind
   if(prev!==next&&A.entries[swapTarget]){
     A.entries[swapTarget].forEach(function(e){
@@ -17360,7 +17362,7 @@ function mkTouch(){
     if(!MK.id)return;
     mkPend=false;
     DB.custom[MK.id]=mkBuild();
-    mergeCustom();saveDB();renderHome();
+    mergeCustom();saveDB();mkHome();
   },500);
 }
 // The debounce is for typing, not for leaving. Backing out of the builder within half a
@@ -17370,8 +17372,11 @@ function mkFlush(){
   if(!mkPend||!MK||!MK.id||!DB.custom[MK.id])return;
   clearTimeout(mkT);mkPend=false;
   DB.custom[MK.id]=mkBuild();
-  mergeCustom();saveDB();renderHome();
+  mergeCustom();saveDB();mkHome();
 }
+// Opened from a workout, the week waits: leaving the workout draws it (leaveSession), and drawing it
+// half a second after every tap was a stutter in the middle of a set (v5.461).
+function mkHome(){if(!(SESSEDIT&&SESSEDIT.on))renderHome();}
 function mkDuplicate(id){
   var src=DB.custom[id]||W[id];
   if(!src){mkNote('There is nothing here to copy yet.');return;}
@@ -17846,9 +17851,7 @@ function closeMake(){
   // deleted in there, in which case the week is the only honest place to land.)
   if(SESSEDIT&&SESSEDIT.on&&CUR===SESSEDIT.wk&&DB.active[CUR]&&W[CUR]&&DB.custom[CUR]){
     SESSEDIT.on=false;
-    renderSession();
-    var sv=document.getElementById('session');
-    sv.classList.add('on');sv.scrollTop=0;
+    sessionBack();
     // v5.385: the wrist hears about the new shape now, not at the next logged set (owner: the
     // lifts he added never reached the watch, which stayed on the workout as it was).
     // v5.389: the workout's own list rides along, so a watch sitting on the overview redraws
@@ -18025,10 +18028,11 @@ function mkRender(){
          '<div class="mk-grp-h">'+mkGripSvg()+'<span>'+CHAIN+(n>2?'Circuit':'Superset')+'</span>'+
          '<button type="button" class="mk-unlink" onclick="mkUnlink(\''+g+'\')">Unlink</button></div>';
     }
-    var nm=EX[r.id]?EX[r.id].name:r.id;
+    var nm=EX[r.id]?EX[r.id].name:r.id,td=mkToday(r);
     // The workout screen's own card (v5.459): the handle, the name, how to do it, and the three dots
     // for what is needed once a lift at most (mkMore). Then a row a set.
     h+='<div class="mk-row'+(g?' ing':'')+'"'+((!g||head)?' data-k="'+mkKey(r)+'"':'')+'>'+
+       (td?'<div class="ex-swp"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7h11M12 4l3 3-3 3M16 13H5M8 10l-3 3 3 3"/></svg><span>'+mkEsc(td)+' today</span></div>':'')+
        '<div class="mk-rt">'+
          // Left, matching the session exercise list. The week cards put theirs on the right and
          // the two have disagreed for as long as both have existed; the item list is a list of
@@ -18302,6 +18306,7 @@ function mkDockRoom(){
 // The new set opens in the barrels, and the button stays under the thumb for the one after it.
 function mkSetAdd(i){
   var r=MK.rows[i],k=r?(r.n||1):12;if(k>11)return;
+  if(SESSEDIT&&SESSEDIT.on&&mkFam(SESSEDIT.at)!==mkSlotOf(r))SESSEDIT.at=mkSlotOf(r);   // the lift the workout comes back on
   function btn(){var e=mkRowAt(r,0);return e&&e.parentNode.querySelector('.mkt-add');}
   initAudio();mkDockLand();undoHide();       // a note from the bin stands right where the button goes
   var y=btn().getBoundingClientRect().top;
@@ -26185,17 +26190,76 @@ function sessionEdit(id){
   try{var A0=DB.active[CUR];if(A0&&!A0.esnap){A0.esnap=SESSEDIT.snap;saveDB();}}catch(e){}
   SESSEDIT.on=true;
   stopHold();
-  document.getElementById('session').classList.remove('on');
+  // Where he stood, how many sets each lift had, and which lift he is about to change (v5.461).
+  var E=SESSEDIT,sv=document.getElementById('session'),el=null,ri=-1,r0;
+  E.at=id||'';E.top=sv.scrollTop;E.n={};E.p={};
+  [].forEach.call(document.querySelectorAll('#sBody .exc'),function(x){E.n[x.id.slice(4)]=x.querySelectorAll('.srow').length;});
+  lvnOff();                                  // a level up button and its fire stay behind
+  sv.classList.remove('on');
   openMake(CUR,CUR);
-  // land the eye where the hold happened - or on the ADD button when that was the intent
-  setTimeout(function(){
-    var el=null;
-    if(id){
-      var ri=-1;MK.rows.forEach(function(r,i){if(ri<0&&r.id===id)ri=i;});
-      if(ri>=0)el=document.querySelectorAll('#mkBody .mk-row')[ri];
-    }else el=document.querySelector('#make .mk-new');
-    if(el)el.scrollIntoView({block:'center'});
-  },80);
+  if(LP.fired)openHeld('make');              // letting go is not a tap on the set that is now under the finger
+  MK.rows.forEach(function(r){E.p[mkSlotOf(r)]=r.n||1;});
+  // Opens ON the lift that was held, or on Add an exercise when that was the intent. It used to show
+  // the top of the list first and jump a moment later.
+  if(id){ri=mkRowOf(id);if(ri>=0)el=document.querySelectorAll('#mkBody .mk-row')[ri];}
+  else el=document.querySelector('#make .mk-new');
+  if(el)el.scrollIntoView({block:'center'});
+  // The barrels are made before they are needed, so the first Add a set answers at once.
+  r0=MK.rows[ri<0?0:ri];
+  if(r0)setTimeout(function(){if(!MKS&&document.getElementById('make').classList.contains('on'))mkDockBuild(mkUnitOf(r0));},350);
+}
+// The workout screen files a lift that comes twice under its slot, "bench~2", and the lift that takes
+// over from it after a swap under "bench~x1" (see splitOf). The builder has rows.
+function mkFam(s){return String(s==null?'':s).replace(/(~x\d+)+$/,'');}
+function mkRowOf(slot){
+  var b=slotBase(slot),n=+(mkFam(slot).split('~')[1]||1)||1,at=-1;
+  MK.rows.some(function(r,i){if(r.id===b&&!--n){at=i;return true;}return false;});
+  return at;
+}
+function mkSlotOf(r){
+  var n=0;MK.rows.some(function(x){if(x.id===r.id)n++;return x===r;});
+  return n>1?r.id+'~'+n:r.id;
+}
+// The lift standing in for this row today, named on its card in the builder.
+function mkToday(r){
+  var A=SESSEDIT&&SESSEDIT.on&&DB.active[SESSEDIT.wk],w=(A&&A.swaps)||{},s=A?mkSlotOf(r):'',k,x=w[s]||w[r.id]||'';
+  if(!A)return '';
+  for(k in w)if(k!==s&&mkFam(k)===s)x=w[k];
+  return x&&x!==r.id&&EX[x]?EX[x].name:'';
+}
+// Back from the builder ON the lift that got another set, with that set lit and at the weight he is on
+// today. Until v5.461 a lift he had finished stayed folded with the new set inside it, the next lift
+// stood open, and a level up was offered on the one that was not finished any more.
+function sessionBack(){
+  var E=SESSEDIT,A=DB.active[CUR],n={},fam={},was=E.n||{},plan=E.p||{},k,at,i,row,sv=document.getElementById('session'),top=E.n?E.top:sv.scrollTop;
+  // A lift swapped today, or cut in two by a swap, keeps a number of sets of its own for today. A set
+  // added to its row, or taken out, has to be added or taken out there too, or nothing happens.
+  for(k in was)(fam[mkFam(k)]=fam[mkFam(k)]||[]).push(k);
+  MK.rows.forEach(function(r){
+    var s=mkSlotOf(r),d=plan[s]?(r.n||1)-plan[s]:0,L=fam[s]||[],to=L.indexOf(E.at)>=0?E.at:L[L.length-1],w=A.swaps||{};
+    if(!d||!to||(L.length<2&&!w[s]&&!w[r.id]))return;
+    A.split=A.split||{};A.split.n=A.split.n||{};
+    A.split.n[to]=Math.max(1,(A.entries[to]||[]).length,was[to]+d);
+  });
+  edBlocks(CUR).forEach(function(b){b.rows.forEach(function(x){
+    var rf=rowFor(A.swaps,x,CUR),t=rf.data.sets.split('\n').map(parseTarget),n0=was[rf.id],
+        did=((A.entries||{})[rf.id]||[]).filter(function(y){return y;}),last=did[did.length-1];
+    if(!n0||!last||t.length<=n0)return;       // only one he has started, and only when it grew
+    n[rf.id]=[n0,t.length];
+    for(i=n0;i<t.length;i++)if(t[i].type==='wr'&&last.w>0&&t[i].w===t[n0-1].w&&t[i].w!==last.w)draftSet(rf.id,i,'w',last.w);
+  });});
+  at=n[E.at]?E.at:Object.keys(n).pop();
+  E.n=E.p=null;E.at='';
+  if(at){clearTimeout(SF.t);SF.wk=CUR;SF.id=at;SF.was=false;WEARREDO=null;WEARFOCUS=at;WEARSET=null;}
+  saveDB();
+  renderSession();
+  sv.classList.add('on');sv.scrollTop=top||0;
+  var ex=document.querySelector('#sBody .exc:not(.shut)'),nx=ex&&(ex.querySelector('.srow.next')||ex),r=nx&&nx.getBoundingClientRect();
+  if(r&&(r.top<120||r.bottom>innerHeight-150))nx.scrollIntoView({block:'center'});
+  if(at&&MOTION!=='off')for(i=n[at][0];i<n[at][1];i++){
+    row=document.getElementById('sr-'+at+'-'+i);
+    if(row&&row.animate)row.animate([{background:'rgba(255,138,31,.42)'},{background:'rgba(255,138,31,0)'}],{duration:900,delay:120+(i-n[at][0])*90,easing:'ease-out',fill:'backwards'});
+  }
 }
 function openExEdit(id){
   if(!CUR)return;
