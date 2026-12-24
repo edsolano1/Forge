@@ -955,6 +955,10 @@ Walks and workouts share one card (v5.447)
 - Open a walk, go back with the arrow and with the phone's back button: same spot in the list.
 - Settings, Your data, Rewind to a day: the question names how many workouts and walks come off.
 
+Drag a workout to a day under the edge (v5.455)
+- On a small phone, or with two workouts on a few days: hold a workout by its lines and take it to the bottom edge. The week comes up and Saturday can be reached. The top edge does the same the other way.
+- On a phone where the whole week shows, nothing scrolls.
+
 Moving a skipped workout with animations off (v5.454)
 - Settings, Animation, Off. Go back a week, Move to this week on a skipped card: the seven days and Add to which day? are there. Tap a day and it lands.
 

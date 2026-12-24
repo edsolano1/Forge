@@ -11,6 +11,9 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 24 Dec 2026, computer chat: v5.455, drag a workout to a day under the edge (lead)
+- The days open up while a workout is being dragged, which pushed Friday and Saturday off the bottom of a short screen with no way to reach them. Holding the card near the edge scrolls the week now, up or down.
+
 ### 24 Dec 2026, computer chat: v5.454, moving a skipped workout with animations off (lead)
 - Found while testing the next review page. With animations off, in the app or on the phone, Move to this week lifted the card and then showed an empty screen: no days, no question. It shows them now, and the card heats up as it should.
 

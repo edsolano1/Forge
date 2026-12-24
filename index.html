@@ -9293,7 +9293,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.454';
+var APPV='v5.455';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -26659,10 +26659,25 @@ function cardStart(el,sx,sy){
   // and hold. cardApply adds it when the drag actually goes live.
   el.classList.add('cdrag');
   try{if(navigator.vibrate)navigator.vibrate(12);}catch(e){}
-  cardApply();
+  cardApply();requestAnimationFrame(cardAuto);
   document.addEventListener('pointermove',cardMove);
   document.addEventListener('pointerup',cardEnd);
   document.addEventListener('pointercancel',cardEnd);
+}
+// Every day opens up to receive the card, so on a short screen or a full week the last days are
+// under the edge. Holding the card near it brings them up, as it does with the lifts in a workout
+// (v5.455). Only while there is more week that way, and never from the spot it was picked up in.
+function cardAuto(now){
+  var d=CDRAG;if(!d)return;
+  requestAnimationFrame(cardAuto);
+  var band=96,vh=window.innerHeight,v=d.cy<band?(d.cy-band)/band:d.cy>vh-band?(d.cy-vh+band)/band:0,dt=Math.min(40,now-(d.at||now));d.at=now;
+  if(!v){d.free=true;return;}
+  if(!d.mv||!d.free)return;
+  var w=document.getElementById('weekCards').getBoundingClientRect();
+  if(v>0?w.bottom<=vh-24:w.top>=48)return;
+  var y=window.pageYOffset,s=v*dt*.7;
+  window.scrollTo({top:y+(s<0?Math.min(-1,s):Math.max(1,s)),behavior:'instant'});
+  if(window.pageYOffset!==y)cardApply();
 }
 function cardApply(){
   var d=CDRAG;if(!d)return;
