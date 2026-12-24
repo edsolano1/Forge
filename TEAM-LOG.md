@@ -11,6 +11,13 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 23 Dec 2026, computer chat: v5.447, walks and workouts share one card (lead)
+- Owner: "icons on both". Every workout and walk in Workouts finished is the same card with color icons. A walk shows five, none bigger than another, on two lines. He turned down walk pictures, a streak, a goal and a week total: "let's just keep it simple".
+- The old walks screen is gone. A tapped walk opens its own page with bars, from his "If we're going to have bars for the workouts, then we should have bars for the walks as well." He has not picked that page on a mockup yet.
+- Its own history is now Rewind to a day, with what happens spelled out above the days. **The name is my pick and still waits for his answer** (others offered: Restore to a day, Restore). Time Machine is out, it is Apple's trademark.
+- RELEASE LIST, last item: pictures behind the workout cards. His words: "we will create the transparent backgrounds soonish for the workouts, i think it would give good flavor, this is last on the release list, but i think there is value in this to not add to backlog and potentially add it to release." This replaces the backlog note from 22 Dec. Show him the pictures before any go in.
+- Web only. No phone or watch build.
+
 ### 23 Dec 2026, computer chat: v5.446, a shorter up next line on the timer (lead)
 - Owner: "we should shorten a lot of that... of course it's going to be 1 of 4. And the amount of reps, why is that important on the up next?" He looks at it "to see what we have to do and by how much".
 - Now it is the lift and the weight. The rest notices use the same short line.

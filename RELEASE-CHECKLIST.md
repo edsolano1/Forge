@@ -439,7 +439,7 @@ How to get there: From "Lower targets" in the day sheet or the workout menu, or 
 - The sheet does not open when nothing needs attention.
 
 ## Walk entry (walkAddOvl)
-How to get there: In History, tap "Add a walk" (the plus row in the walks area or the plus button on the walks heading).
+How to get there: In History, tap "Add a walk" (the button under the week).
 - The title is "Add a walk" with a line "For a walk the phone did not record."
 - A date field starts on today.
 - A minutes field starts empty.
@@ -761,12 +761,12 @@ How to get there: appears by itself before the first set of a workout when some 
 How to get there: "Workouts finished" button in the home footer (reads "Pieces finished" on the Forge look). Also opened by tapping a finished workout card. If no logs exist, a question "No history yet" appears instead (see Questions).
 - One fixed size. The title, buttons and days never move, whatever day, week or month is on screen.
 - Two tabs: Week and Month. The picked one is cream. No marks button (parked in v5.430).
-- Back (top left) shows in an open workout and the walks, and returns to where he was.
+- Back (top left) shows in an open workout or walk, and returns to where he was.
 - Tapping a day fades the other workouts and that day's float to the top. Whole week, or the same day again, fades the rest back in. Fast taps never leave a gap or a stuck card.
 - Week: arrows, the week's name, seven days (lit where he trained, today underlined). Tapping a lit day turns it cream and outlines its workout in the list.
-- Each workout is a name, then day, sets, time and records on one line. Tapping it opens it.
-- All the week's walks are one line with their total time, which opens the walks. With none, "Add a walk".
-- Month: days he trained are lit, and tapping one opens its week with that day lit.
+- Workouts and walks share one card, newest first: name, day, then icons with numbers. A workout shows minutes, sets and records. A walk shows minutes, miles, steps, bpm and cal. A number it does not have is left out. Tapping a card opens it.
+- Under the list: Add a walk, and Sync walks where Health Connect is connected.
+- Month: days he trained are lit, days with only a walk have a quieter edge, and tapping either opens its week with that day lit.
 - The arrows stop at the first workout or walk and at this week or month.
 - Share shows only on an open workout. Nothing says Missed or Not done.
 MARKS: parked, nothing on screen opens it.
@@ -778,12 +778,9 @@ SESSION DETAIL page (tap a session):
 - Tapping a set turns it into number boxes with a Save button, and the list stays where it was; editing removes its gold.
 - The session note shows if one was saved.
 - The small bin under the X asks "Delete [name]?" (see Questions), then 5 seconds to undo.
-WALKS view (from week tab):
-- Title is the week name or "All time". Shows an ember pill with the walking streak (when above 0), a plus button to add a walk, a big minutes number with a progress bar toward the weekly target, and "N WALKS . LONGEST N . N% OF N MIN".
-- Walk rows show a walker icon, short day, "N minutes", and distance, steps, calories, heart rate when known. Tapping a row asks to remove it.
-- "Sync walks now" row appears only where Health Connect is connected; shows "SYNCING..." then a result question.
-- "Every walk" button switches to all time (hours when over 90 min); then it reads "[week name] only" to go back.
-- Empty: "No walks yet this week.", "No walks that week.", or "No walks logged yet."
+WALK page (tap a walk):
+- Titled Walk, with the day and a small bin. One bar for each number it has. A full bar is the highest of any walk. A new highest is gold, except heart rate.
+- The bin asks "Delete this walk?", then goes back to the week with 5 seconds to undo.
 
 ## Progress (progOvl) (may be retired: nothing opens it)
 How to get there: no current entry point; the Progress button was shelved. It would also open after saving a weigh in.
@@ -816,7 +813,7 @@ WALKS part (Android only, hidden until Health Connect plugin exists; hides itsel
 - "Connect to Health Connect" button (or "Health Connect not available" with a note about update needed or not installed). Note explains walks from Samsung Health or a watch flow in and nothing leaves the phone. Tapping asks Android for permission, then syncs.
 YOUR DATA part (summary "Backups, history, and starting over"; shows "A backup could not be made. Open this to see." if the last write failed):
 - "Automatic backup" tile (Android app only): status line (Off, On after next workout, "Saved [date], in Documents under a Forge folder", or red "could not be written last time") and an On/Off button. Tapping anywhere on the tile toggles it. Turning on writes one at once and shows a "Backup on" note.
-- "Its own history" tile (always): status line ("It starts keeping one as soon as you log something", "One day in it so far...", or "N days kept, back to [date]") and "Open" button. Opens the Go back to a day sheet.
+- "Rewind to a day" tile (always), "The whole app goes back", with an Open button. Opens the Rewind to a day sheet.
 - "A backup in your Drive" tile (only where Google sign in works): On/Off with status ("Off. Nothing is sent anywhere.", "On. It goes up after your next workout.", "Sent [date], to a Forge folder in your Drive.", or red failure line). Turning on starts Google sign in; turning off asks Pause or Disconnect.
 - "A BACKUP YOU KEEP" group: "Make a backup" (everything in one file), "My history as text" (readable, cannot be restored), "Copy my history" (to clipboard, button says "Copied" briefly). Each asks "Where should it go?" or says "Nothing to export" or "Nothing to copy" if no sessions. Make a backup on a phone with no sessions still works.
 - "STARTING OVER" group: red "Restore a backup" (replaces everything). Footnote "New phone, or something went wrong. It asks you twice." Flow: explain question, then phone file picker, then count and replace confirmation, then the app reloads.
@@ -830,13 +827,12 @@ How to get there: CHANGE on the Settings Theme row, which is hidden in this rele
 - Title "Choose a theme" and line "Each one is its own place, and changes everything: palette, lettering, and the sounds it makes."
 - Four cards with icon, name and description: Obsidian, Tundra, Forge, Moonwell. Tapping one applies it; the current one shows "CURRENT".
 
-## Go back to a day (vaultOvl)
-How to get there: Settings, Your data, "Its own history" tile, "Open" button. If empty, shows a "Nothing kept yet" question instead.
-- Title "Go back to a day" with X button (closes).
-- Explainer: every day you logged something is kept by the app; going back asks first and writes today down first.
-- A row per day, newest first (max 400): "Today", "Yesterday" or the date; a CHECKPOINT tag where relevant; "N sessions" count; and a "Go back" button.
+## Rewind to a day (vaultOvl)
+How to get there: Settings, Your data, "Rewind to a day" tile, "Open" button. If empty, shows a "Nothing kept yet" question instead.
+- Title "Rewind to a day" with X button (closes). A box says the whole app goes back, anything newer comes off, and today is saved first.
+- A row per day, newest first (max 400): "Today", "Yesterday" or the date; a CHECKPOINT tag where relevant; "N workouts" count; and a "Rewind" button.
 - Footnote when old days were merged: "The N oldest days were folded into the first entry to save room. Nothing you have now was lost."
-- Go back asks a confirm question (see Questions); on yes the app reloads on that day.
+- Rewind asks a confirm question (see Questions); on yes the app reloads on that day.
 
 ## Shared question box (askOvl)
 How to get there: any confirmation, notice or choice in the app. It has a title, message, optional banner strip above the title, optional "i" info button that reveals a longer line, a main button (default "Confirm", or "OK" alone when it is just a notice), an optional alternate button, and Cancel (or a custom label; hidden for pure statements). Delete style questions use a red outline main button. Questions asked while another is open queue behind it; an identical one already waiting is dropped. Back button on the sheet cancels.
@@ -871,7 +867,7 @@ Backups, files and restore
 - "Restore a backup?": Choose a file / Cancel.
 - "Could not read it": file is not a Forge backup. OK. (Same title is reused for a wrong week file, a bad pasted workout, and a vault day that cannot be rebuilt.)
 - "Restore N sessions?": shows the backup's session count and date, replaces current data, cannot be undone. Restore (red) / Cancel.
-- "Go back to [date]?": Go back / Cancel (vault). Also "Nothing kept yet" (empty vault, OK), "Try it again" (day moved while list was open, OK).
+- "Rewind to [date]?": how many workouts and walks come off. Rewind / Cancel. Also "Nothing kept yet" (empty vault, OK), "Try it again" (day moved while list was open, OK).
 - "Let the rest alert reach you?": Android is holding notifications back. Open the setting / Cancel.
 - "Walks synced": result of manual sync. OK. "Could not sync": Health Connect did not answer. OK.
 Sharing and importing workouts
@@ -899,7 +895,7 @@ Workouts, plan and builder
 History and walks
 - "No history yet": "Finish a session and it will show up here." OK.
 - "Delete [workout]?" in history detail: erases N sets from [date], 5 seconds to undo. Delete (red) / Cancel.
-- "Remove this walk?": date and minutes, sessions untouched. Remove / Cancel (5 second undo).
+- "Delete this walk?": date and minutes, your workouts stay. Delete / Cancel (5 second undo).
 - "Not yet" (walk or weigh in missing date) and "Check the number" (bad body weight) notices.
 App exit
 - "Close Forge?": "Forge closes. Your session stays exactly where it is. Nothing is lost." Close / Cancel (Android back button on home screen; wording changes by theme).
@@ -951,3 +947,12 @@ Level up picker in two boxes (v5.445)
 - Open the picker: You did in one box, Next time in the other, barrels inside the box, Done in view.
 - Switch Weight and Reps: the sheet does not jump. Fold or unfold with it open: no empty gap.
 - Tap a set's own weight: that sheet has no boxes and looks as it did.
+
+Walks and workouts share one card (v5.447)
+- Workouts finished: a walk looks like a workout, icons line up three across, walks on two lines.
+- Tap a day with only a walk: only that walk stays. Whole week brings the rest back.
+- Open a walk, go back with the arrow and with the phone's back button: same spot in the list.
+- Settings, Your data, Rewind to a day: the question names how many workouts and walks come off.
+
+Still to build, last on the release list
+- Pictures behind the workout cards, one for each workout, with the heart one for cardio. See them before they go in.

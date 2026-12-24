@@ -172,43 +172,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .ease-nums b{color:var(--txt2);font-weight:600;}
 .ease-nums b.up{color:var(--go);}
 .ease-where{margin-top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);}
-/* The walks screen (v5.240, owner picked 1A). Hairline rules instead of boxes inside boxes: the
-   clutter was the containers, not the content. */
 #dfSub:empty{display:none;}
-.wk-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
-.wk-h b{flex:1;font-family:'Marcellus',serif;font-weight:400;font-size:20px;color:var(--txt);}
-.wk-add{flex:none;width:32px;height:32px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);
-  color:var(--txt2);display:flex;align-items:center;justify-content:center;cursor:pointer;}
-.wk-add svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;}
-/* The ember: a bonus you notice, never a scoreboard you can fail. Dim early, lit at seven, gone
-   at nothing, and a missed day only takes the glow away. */
-.wk-emb{flex:none;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);
-  border-radius:20px;padding:4px 9px;font-family:var(--mono);font-size:10px;color:var(--txt3);}
-.wk-emb svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
-.wk-emb.warm{border-color:color-mix(in srgb,var(--go) 45%,transparent);color:var(--go);
-  background:color-mix(in srgb,var(--go) 8%,transparent);}
-.wk-emb.lit{border-color:var(--gold);color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,transparent);
-  box-shadow:0 0 14px -4px rgba(255,138,31,.7);}
-.wk-big{display:flex;align-items:flex-end;gap:9px;}
-.wk-big i{font-style:normal;font-family:'Marcellus',serif;font-size:40px;line-height:1;color:var(--gold);}
-.wk-big u{text-decoration:none;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--txt3);padding-bottom:5px;}
-.wk-met{height:4px;border-radius:3px;background:#241510;overflow:hidden;margin:10px 0 5px;}
-.wk-met i{display:block;height:100%;background:linear-gradient(90deg,var(--go),var(--gold));}
-.wk-sub{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--txt3);}
-.wk-rule{height:1px;background:var(--line);opacity:.75;margin-top:14px;}
-.wk-row{display:flex;align-items:center;gap:12px;padding:13px 2px;}
-.wk-mk{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#130c09;
-  display:flex;align-items:center;justify-content:center;color:var(--go);}
-.wk-mk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
-.wk-b{flex:1;min-width:0;}
-.wk-b span{display:block;}
-.wk-b .d{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--txt3);}
-.wk-b .n{font-family:'Marcellus',serif;font-size:16px;color:var(--txt);margin:2px 0 3px;}
-.wk-b .m{font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--txt3);overflow-wrap:anywhere;}
-.wk-every{display:block;width:100%;text-align:center;margin-top:6px;padding:14px 0;border:0;border-top:1px solid var(--line);
-  background:none;color:var(--txt2);font-family:var(--sans);font-size:15px;cursor:pointer;}
-@media (hover:hover){.wk-every:hover,.wk-add:hover{color:var(--gold);}}
-.wk-none{color:var(--txt3);font-size:13px;text-align:center;padding:18px 0;}
 /* The history of one lift (v5.238): every session you have logged it in, newest first, with the
    best you have ever done at the head. The arrow says how that session stood against the one
    before it, in the app's own colours: gold beat it, violet matched it, nothing means under. */
@@ -274,6 +238,12 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .ydstat[onclick]:active{filter:brightness(1.25);}
 .ydstat>.ydlogo{flex:none;width:24px;height:24px;display:block;}
 .ydstat>svg{flex:none;width:23px;height:23px;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+#ydVault>svg{width:30px;height:30px;stroke:none;}
+/* What going back means, above the days (v5.447). */
+.vex{display:grid;gap:12px;margin:2px 0 14px;padding:13px 12px;border:1px solid #4a2f1c;border-radius:14px;background:#120a06;}
+.vex div{display:grid;grid-template-columns:30px 1fr;column-gap:12px;align-items:center;}.vex svg{width:30px;height:30px;}
+.vex b{font:600 16px/1.25 var(--sans);color:#fff6e6;}.vex small{grid-column:2;font:500 15px/1.3 var(--sans);color:#d9c4ad;}
+.vex .two svg{grid-row:1/3;}.vpk{font:400 18px/1.2 Marcellus,serif;color:#fff6e6;margin:0 2px 10px;}
 .ydstat .ydw b{font-family:'Marcellus',serif;font-size:16px;font-weight:400;}
 .ydstat .ydw span{color:var(--txt2);}
 /* The scrap heap (v5.236): one plate per deleted workout, its name, when it went and how big it
@@ -2259,19 +2229,27 @@ body.forge .daybox.quenched .dh-d{color:#84827f;}
 #histShareBtn[hidden]{display:none;}
 .hsegb:focus-visible,.hwk-c:focus-visible,.hcell:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .hcd{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;border:1px solid #3a2214;border-left:4px solid #ff8a1f;border-radius:4px 12px 12px 4px;background:#120b08;padding:11px 13px;margin-bottom:8px;}
+/* Name and day on one line, then the facts as icons: a workout and a walk are the same card (v5.447, owner). */
+.hcd .ht1{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0;color:inherit;}
+.hcd .ht1 b{min-width:0;}.hcd .ht1 i{flex:none;font-style:normal;font-size:15px;color:var(--txt2);}
+.hcd .hfx{display:grid;grid-template-columns:.92fr 1fr 1.14fr;gap:9px 4px;margin-top:10px;}
+.hfx i{display:grid;grid-template-columns:27px auto;justify-content:start;align-items:center;column-gap:8px;font-style:normal;white-space:nowrap;}
+.hfx svg{width:27px;height:27px;grid-row:1/3;}
+.hfx strong{font:600 17px/1.2 var(--sans);color:#fff6e6;}.hfx small{font:500 14px/1.15 var(--sans);color:#d9c4ad;}
+@media (max-width:350px){.hfx i{grid-template-columns:20px auto;column-gap:4px;}.hfx svg{width:20px;height:20px;}.hfx strong{font-size:15px;}.hfx small{font-size:13px;}}
 .hcd b{display:block;font-family:'Marcellus',serif;font-weight:400;font-size:18px;line-height:1.2;color:#fff6e6;}
 .hcd span{display:block;margin-top:4px;font-size:15px;line-height:1.35;color:var(--txt2);}
-.hcd em{font-style:normal;color:#ffb866;}
-.hcd.gone,.hwl.gone,.hadd.gone{display:none!important;}
-.hcd.out,.hwl.out,.hadd.out{position:absolute!important;margin:0!important;pointer-events:none;}
+.hcd.gone,.hadd.gone{display:none!important;}
+.hcd.out,.hadd.out{position:absolute!important;margin:0!important;pointer-events:none;}
 #histBody>.hscroll{position:relative;}
 .hall{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:4px;border-radius:14px;border:1px solid #6a3f26;background:#130c09;color:#fff6e6;font-size:15px;}
 .hall[hidden]{display:none;}
 .hall:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;}
-.hcd:focus-visible,.hwl:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;}
-.hwl{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 4px;border-top:1px solid #35210f;font-size:15px;color:var(--txt2);}
-.hwl svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
-.hwl span{flex:1;}
+.hcd:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;}
+/* The walk buttons under the week. */
+.hadd.hwb{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin-top:6px;}
+.hwb button{all:unset;box-sizing:border-box;cursor:pointer;min-height:48px;border-radius:99px;border:1.5px solid #8a5230;background:#2a170c;color:#ffd9b0;font:600 15px/1.2 var(--sans);display:grid;place-items:center;text-align:center;padding:0 8px;}
+.hwb button:active{transform:scale(.97);}.hwb button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 /* An opened workout is bars (v5.431, owner: "Bars is the way. Some visual is help faster than hella
    numbers"). Length is reps against that lift's own best set of the day, gold is a record. */
 .hmeta{display:flex;align-items:center;gap:8px;margin:-8px 0 8px;font-size:15px;color:var(--txt2);}
@@ -2289,6 +2267,11 @@ body.forge .daybox.quenched .dh-d{color:#84827f;}
 .hbs b{font-family:var(--mono);font-weight:400;font-size:19px;line-height:1;text-align:right;color:#fff6e6;}
 .hbs b small{font-family:var(--sans);font-size:14px;color:var(--txt2);margin-left:3px;}
 .hbs.r u i{background:linear-gradient(90deg,#e09a30,#ffe09a);}.hbs.r b{color:#ffd98f;}
+/* An opened walk: the workout's own bars, one for each fact. */
+.hwr{cursor:default;grid-template-columns:104px 1fr 76px;min-height:46px;}
+.hwr>span{display:flex;align-items:center;gap:9px;font-size:16px;color:#fff6e6;white-space:nowrap;}.hwr svg{width:26px;height:26px;flex:none;}
+.hwr b{font:600 18px/1.1 var(--sans);white-space:nowrap;}.hbl .hwn{margin:10px 0 0;font-size:15px;line-height:1.35;color:#d9c4ad;}
+@media (max-width:350px){.hwr{grid-template-columns:88px 1fr 66px;gap:6px;}.hwr>span{gap:6px;font-size:15px;}.hwr svg{width:22px;height:22px;}.hwr b{font-size:16px;}}
 .hmeta button:focus-visible,.hbs:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px;}
 .hbe{display:flex;align-items:center;gap:8px;min-height:52px;font-size:15px;color:var(--txt2);}
 .hbe input::-webkit-inner-spin-button,.hbe input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}
@@ -3024,7 +3007,7 @@ body.light #wcover{background:linear-gradient(180deg,#04322f 0%,#021c1b 42%,#010
 .hwk-c{min-height:52px;transition:transform .3s cubic-bezier(.2,1.6,.4,1),border-color .2s,background .2s,box-shadow .2s;}
 .hwk-c i{font-style:normal;font-size:13px;line-height:1.1;}
 .hwk-c b{font-weight:500;font-size:16px;line-height:1.1;}
-.hwk-c.has{cursor:pointer;}.hcell.has{border-color:#b86a2a;background:#2c180b;color:#ffe6c8;cursor:pointer;}
+.hwk-c.has{cursor:pointer;}.hcell.has{border-color:#b86a2a;background:#2c180b;color:#ffe6c8;cursor:pointer;}.hcell.wlk{border-color:#4a2f1c;color:#fff6e6;cursor:pointer;}
 .hwk-c.now{border-color:#6b4a30;color:#fff6e6;}
 .hcell.now{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px;}
 .hwk-c.sel{background:#24110a;border-color:#ff9a3c;color:#fff6e6;box-shadow:0 0 14px rgba(255,130,30,.45);transform:translateY(-2px) scale(1.04);}.hwk-c.sel b{font-weight:700;}
@@ -4756,8 +4739,8 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
          writes to the app's own storage and needs nothing from the device. No switch: it is the
          same promise the scrap heap makes about a deleted workout, kept about every day. -->
     <div class="ydstat" id="ydVault" onclick="ydTile(event,this)">
-      <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.6"/><path d="M10 6.1v3.9l2.7 1.7"/></svg>
-      <span class="ydw"><b>Its own history</b><span id="ydVaultSt"></span></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.6" width="19" height="18" rx="3.6" fill="#fff1d8"/><path d="M2.5 8.6V7.2a3.6 3.6 0 0 1 3.6-3.6h11.8a3.6 3.6 0 0 1 3.6 3.6v1.4z" fill="#ef5a4c"/><path d="M7.6 1.9v3.4M16.4 1.9v3.4" fill="none" stroke="#ffc65a" stroke-width="2" stroke-linecap="round"/><path d="M9.2 13h5.1a2.6 2.6 0 0 1 0 5.2h-3.7" fill="none" stroke="#2f7fd0" stroke-width="2" stroke-linecap="round"/><path d="M5.4 13l4.2-2.9v5.8z" fill="#2f7fd0"/></svg>
+      <span class="ydw"><b>Rewind to a day</b><span>The whole app goes back</span></span>
       <button class="sfx-tog" onclick="openVault()">Open</button>
     </div>
     <!-- The copy that is NOT on this phone (v5.286). Hidden entirely until a Google client id
@@ -4836,10 +4819,15 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 <div class="ovl" id="vaultOvl">
   <div class="sheet" style="max-width:440px">
     <div class="dsh">
-      <span class="dst">Go back to a day</span>
+      <span class="dst">Rewind to a day</span>
       <button class="dsb dsx" onclick="closeOvl('vaultOvl')" title="Close"><svg viewBox="0 0 20 20"><path d="M6 6l8 8M14 6l-8 8"/></svg></button>
     </div>
-    <div class="mk-hint" style="margin:0 0 12px">Every day you logged something, kept by the app itself. Going back asks you first, and writes today down before it does.</div>
+    <div class="vex">
+      <div class="two"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.6" width="19" height="18" rx="3.6" fill="#fff1d8"/><path d="M2.5 8.6V7.2a3.6 3.6 0 0 1 3.6-3.6h11.8a3.6 3.6 0 0 1 3.6 3.6v1.4z" fill="#ef5a4c"/><path d="M7.6 1.9v3.4M16.4 1.9v3.4" fill="none" stroke="#ffc65a" stroke-width="2" stroke-linecap="round"/><path d="M9.2 13h5.1a2.6 2.6 0 0 1 0 5.2h-3.7" fill="none" stroke="#2f7fd0" stroke-width="2" stroke-linecap="round"/><path d="M5.4 13l4.2-2.9v5.8z" fill="#2f7fd0"/></svg><b>The whole app goes back</b><small>Workouts, walks, plan and weights</small></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="#ef5a4c"/><path d="M7.5 12h9" stroke="#fff6e6" stroke-width="2.6" stroke-linecap="round"/></svg><b>Anything newer comes off</b></div>
+      <div class="two"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l8.5 3.2v6.3c0 5.3-3.6 9-8.5 11-4.9-2-8.5-5.7-8.5-11V5z" fill="#2fae7a"/><path d="M7.8 12l3 3 5.4-6" fill="none" stroke="#fff6e6" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Today is saved first</b><small>So you can come back</small></div>
+    </div>
+    <div class="vpk">Pick a day</div>
     <div id="vaultBody"></div>
   </div>
 </div>
@@ -9248,7 +9236,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.446';
+var APPV='v5.447';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -11893,7 +11881,7 @@ function calPanel(){
 function calOpenLog(i){
   if(!DB.logs[i])return;
   var t=new Date(DB.logs[i].date+'T12:00:00').getTime();
-  HIST.mode='week';HIST.wk0=calWs(t);HIST.day=DB.logs[i].date;HIST.mon=null;HIST.wkAll=false;HIST.ed=null;HIST.sel=i;
+  HIST.mode='week';HIST.wk0=calWs(t);HIST.day=DB.logs[i].date;HIST.mon=null;HIST.walk=null;HIST.ed=null;HIST.sel=i;
   HIST.ly=0;renderHist();document.getElementById('histOvl').classList.add('on');histRise();
 }
 // ---- one change, with a way back ----
@@ -20588,16 +20576,6 @@ function vaultPut(mark){
 }
 
 // ---------- going back to a day ----------
-function vaultLine(){
-  var n=vLen();
-  if(!n)return 'It starts keeping one as soon as you log something.';
-  if(n===1)return 'One day in it so far. Every day you train joins it.';
-  return n+' days kept, back to '+pretty(String(VAULT.e[0].d))+'.';
-}
-function vaultDraw(){
-  var st=document.getElementById('ydVaultSt');
-  if(st)st.textContent=vaultLine();
-}
 function openVault(){
   if(!vLen()){
     ask('Nothing is in it yet. The app writes a day into its own history every time you finish a workout, and the list opens here once there is one.',
@@ -20629,9 +20607,9 @@ function vaultDrawList(){
     var e=L[i],c=cnt[i];
     h+='<div class="vrow"><div class="vrw"><div class="vrd">'+esc(vaultWhen(e))+
        (e.db?' <i class="vck">CHECKPOINT</i>':'')+'</div>'+
-       '<div class="vrm">'+c+' session'+(c===1?'':'s')+'</div></div>'+
-       '<button class="dsb" onclick="vaultGo('+e.t+')"><svg viewBox="0 0 20 20">'+DSI.up+
-       '</svg><b>Go back</b></button></div>';
+       '<div class="vrm">'+c+' workout'+(c===1?'':'s')+'</div></div>'+
+       '<button class="dsb" onclick="vaultGo('+e.t+')"><svg viewBox="0 0 20 20"><path d="M7.5 7.5h5.3a3.4 3.4 0 0 1 0 6.8H8.6"/><path d="M3.4 7.5l4.1-2.9v5.8z" fill="currentColor"/>'+
+       '</svg><b>Rewind</b></button></div>';
     if(++n>=400)break;
   }
   if(VAULT.rolled)h+='<div class="footnote" style="margin:12px 2px 0">The '+VAULT.rolled+
@@ -20654,11 +20632,10 @@ function vaultGo(t){
     ask('That day could not be rebuilt. Try a checkpoint instead, or restore a backup.',null,'Could not read it',"OK",false);
     return;
   }
-  var e=VAULT.e[i],inN=st.logs.length,haveN=(DB.logs||[]).length;
-  ask('Everything in the app goes back to how it stood on '+pretty(String(e.d))+': '+inN+
-      ' logged session'+(inN===1?'':'s')+', and the week as it was that day'+
-      (haveN>inN?'. The '+(haveN-inN)+' session'+(haveN-inN===1?'':'s')+' logged since then '+
-       'will not be in it':'')+'. Today is written into the history first, so you can come back.',
+  var e=VAULT.e[i],when=vaultWhen(e),many=function(n,w){return n+' '+w+(n===1?'':'s');};
+  // Only what there is more of now than there was then: that is what comes off.
+  var off=[];[['logs','workout'],['walks','walk']].forEach(function(k){var n=(DB[k[0]]||[]).length-(st[k[0]]||[]).length;if(n>0)off.push(many(n,k[1]));});
+  ask((off.length?'The '+off.join(' and ')+' since then come'+(off.length===1&&off[0].slice(0,2)==='1 '?'s':'')+' off. ':'')+'Today is saved first, so you can come back.',
     function(){
       try{vaultPut(1);}catch(err){}              // a boundary, so this state cannot be coalesced away
       DB=st;
@@ -20671,7 +20648,7 @@ function vaultGo(t){
       if(DB.walkRun===undefined)DB.walkRun=null;
       mergeCustom();persistNow();
       setTimeout(function(){location.reload();},400);
-    },'Go back to '+pretty(String(e.d))+'?','Go back');
+    },'Rewind to '+(when==='Today'?'earlier today':when==='Yesterday'?'yesterday':when)+'?','Rewind');
 }
 // One nudge, once ever: real history, no backup of any kind, and this phone the only place
 // it exists. Whatever is answered, it never comes back - Settings holds the door open.
@@ -21227,19 +21204,17 @@ function showProgress(){
   document.getElementById('progOvl').classList.add('on');
 }
 function showHistory(){
-  if(!DB.logs.length){ask('Finish a session and it will show up here.',null,'No history yet');return;}
-  HIST.sel=null;HIST.mon=null;HIST.wk0=null;HIST.day=null;HIST.wkAll=false;
-  if(HIST.mode==='walks')HIST.mode='week';
+  if(!DB.logs.length&&!(DB.walks||[]).length){ask('Finish a session and it will show up here.',null,'No history yet');return;}
+  HIST.sel=null;HIST.mon=null;HIST.wk0=null;HIST.day=null;HIST.walk=null;
   try{hcSyncProbe();}catch(e){}
   renderHist();
   document.getElementById('histOvl').classList.add('on');
 }
-// Week and Month, two ways to look at the same days (v5.426). Walks sit behind the one line under
-// the week's workouts, with a Back to where he was.
-var HIST={mode:'week',mon:null,sel:null,wk0:null,day:null,from:'week'};
+// Week and Month, two ways to look at the same days (v5.426).
+var HIST={mode:'week',mon:null,sel:null,walk:null,wk0:null,day:null,from:'week'};
 function histMode(m){
-  if((m==='ach'||m==='walks')&&(HIST.mode==='week'||HIST.mode==='cal'))HIST.from=HIST.mode;
-  HIST.mode=m;HIST.sel=null;HIST.ed=null;if(m!=='week')HIST.day=null;renderHist();
+  if(m==='ach'&&(HIST.mode==='week'||HIST.mode==='cal'))HIST.from=HIST.mode;
+  HIST.mode=m;HIST.sel=null;HIST.walk=null;HIST.ed=null;if(m!=='week')HIST.day=null;renderHist();
 }
 // ---- Achievements (v5.377, owner picked A, hallmarks, from the backlog mockup) ----
 // PARKED v5.430, owner 22 Dec: it will not be polished this year, so nothing on screen opens it.
@@ -21290,7 +21265,7 @@ function histDay(iso){
 }
 function histFocus(day){
   var b=document.querySelector('#histBody .hscroll');if(!b)return;
-  var all=[].slice.call(b.querySelectorAll('.hcd,.hwl,.hadd')),btn=b.querySelector('.hall'),calm=lvlCalm()||!b.animate;
+  var all=[].slice.call(b.querySelectorAll('.hcd,.hadd')),btn=b.querySelector('.hall'),calm=lvlCalm()||!b.animate;
   var was=HIST.day,by=b.getBoundingClientRect().top,sy=b.scrollTop;
   var old=all.map(function(e){
     if(e.classList.contains('gone'))return null;
@@ -21332,11 +21307,34 @@ function histFirst(){
   var a=null;[DB.logs,DB.walks].forEach(function(l){(l||[]).forEach(function(x){if(x.date&&(!a||x.date<a))a=x.date;});});
   return a?new Date(a+'T12:00:00').getTime():Date.now();
 }
-// One finished workout: its name, then the day, sets, time and records on one line.
+// The facts of a workout or a walk, each an icon with its number, none bigger than another (v5.447,
+// owner: "one metric isnt bigger than the others"). Three across, so the two kinds line up.
+var HFI=(function(){var v=function(p){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';};return {
+  min:v('<circle cx="12" cy="12" r="10" fill="#3f8fd6"/><circle cx="12" cy="12" r="7.3" fill="#fff6e6"/><path d="M12 7.8V12l2.9 1.9" fill="none" stroke="#1d3348" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>'),
+  dist:v('<ellipse cx="12" cy="20.8" rx="5.4" ry="1.9" fill="#ffc65a"/><path d="M12 1.6a7.2 7.2 0 0 0-7.2 7.2C4.8 14 12 21 12 21s7.2-7 7.2-12.2A7.2 7.2 0 0 0 12 1.6z" fill="#2fae7a"/><circle cx="12" cy="8.7" r="3" fill="#fff6e6"/>'),
+  steps:v('<path d="M2 7.3c1.6 1.3 4.4 1 5.6-1.6L9.8 5l5 5.6c1.5 1.6 4.7 1.5 6.2 2.9.9.9 1 2 1 3.5H2z" fill="#8d7df2"/><path d="M10.4 9.7l2-1.6M12.5 12l2-1.6" stroke="#fff6e6" stroke-width="1.5" stroke-linecap="round"/><path d="M2 13.2h5.2" stroke="#ffc65a" stroke-width="1.8"/><rect x="1.5" y="16.4" width="21" height="3.4" rx="1.7" fill="#fff6e6"/>'),
+  bpm:v('<path d="M12 21.3C5.4 16.6 1.8 13.2 1.8 8.7A5.4 5.4 0 0 1 12 6.1a5.4 5.4 0 0 1 10.2 2.6c0 4.5-3.6 7.9-10.2 12.6z" fill="#ef5a4c"/><path d="M4.8 12h3.4l1.7-3.3 2.5 5.8 1.8-2.5h5" fill="none" stroke="#fff6e6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'),
+  kcal:v('<path d="M12.6 1.8c.8 4.2 6.6 6.3 6.6 12.3A7.1 7.1 0 0 1 12 22.2a7.1 7.1 0 0 1-7.2-7.7c0-2.8 1.3-4.7 2.8-6.2.3 1.5 1 2.4 2 2.9-.1-3.5.7-7 3-9.4z" fill="#ff8a2a"/><path d="M12.3 12.7c.4 2 2.9 2.8 2.9 5.3a3.2 3.2 0 0 1-6.4 0c0-2.3 2.5-3.1 3.5-5.3z" fill="#ffd566"/>'),
+  sets:v('<path d="M7 12h10" stroke="#ffc65a" stroke-width="2.6"/><rect x="4.6" y="5.2" width="4" height="13.6" rx="1.6" fill="#9fb4c9"/><rect x="15.4" y="5.2" width="4" height="13.6" rx="1.6" fill="#9fb4c9"/><rect x="1.4" y="8" width="3" height="8" rx="1.3" fill="#e3ebf3"/><rect x="19.6" y="8" width="3" height="8" rx="1.3" fill="#e3ebf3"/>'),
+  recs:v('<path d="M7 5.5H3.6c0 3.4 1.4 5.3 4.2 5.6M17 5.5h3.4c0 3.4-1.4 5.3-4.2 5.6" fill="none" stroke="#e09a30" stroke-width="1.8" stroke-linecap="round"/><path d="M6.6 2.6h10.8v5.8a5.4 5.4 0 0 1-10.8 0z" fill="#ffc83d"/><path d="M10.7 13.4h2.6v3.8h-2.6z" fill="#e09a30"/><rect x="7.2" y="17" width="9.6" height="4.2" rx="1.4" fill="#b5651d"/>')};})();
+function hFact(k,v,u){return v?'<i>'+HFI[k]+'<strong>'+v+'</strong><small>'+u+'</small></i>':'';}
+function hNum(n){return Math.round(n||0).toLocaleString();}
+function hMiles(w){return w.dist?(Math.round(dspD(w.dist)*10)/10).toFixed(1):'';}
+function hCardHtml(name,date,open,body){
+  return '<button type="button" class="hcd'+(HIST.day&&HIST.day!==date?' gone':'')+'" data-d="'+date+'" onclick="'+open+'"><span class="ht1"><b>'+esc(name)+'</b><i>'+pretty(date)+'</i></span>'+body+'</button>';
+}
+// One finished workout: its time, sets and records.
 function histCard(i){
   var L=DB.logs[i],w=W[L.day],s=histSetsOf(L);
-  var m=L.marked?'Marked done':L.extra?reExtraLine(L):s.n+(s.n===1?' set':' sets')+(L.mins?' &middot; '+fmtMins(L.mins):'')+(s.pr?' &middot; <em>'+s.pr+' record'+(s.pr>1?'s':'')+'</em>':'');
-  return '<button type="button" class="hcd'+(HIST.day&&HIST.day!==L.date?' gone':'')+'" data-d="'+L.date+'" onclick="histOpen('+i+')"><b>'+esc(w?w.name.replace('Optional: ',''):(L.name||'A deleted workout'))+'</b><span>'+pretty(L.date)+' &middot; '+m+'</span></button>';
+  return hCardHtml(w?w.name.replace('Optional: ',''):(L.name||'A deleted workout'),L.date,'histOpen('+i+')',
+    L.marked?'<span>Marked done</span>':L.extra?'<span>'+reExtraLine(L)+'</span>':
+    '<span class="hfx">'+hFact('min',L.mins,'min')+hFact('sets',s.n,s.n===1?'set':'sets')+hFact('recs',s.pr,s.pr===1?'record':'records')+'</span>');
+}
+// One walk, on the same card. A number it never got is left out.
+function walkCard(i){
+  var w=DB.walks[i];
+  return hCardHtml('Walk',w.date,'walkOpen('+i+')','<span class="hfx">'+hFact('min',w.min,'min')+hFact('dist',hMiles(w),DIST_KM?'km':'miles')+
+    hFact('steps',w.steps&&hNum(w.steps),'steps')+hFact('bpm',w.bpm&&hNum(w.bpm),'bpm')+hFact('kcal',w.kcal&&hNum(w.kcal),'cal')+'</span>');
 }
 // Sessions and walks together, newest first, optionally inside [t0,t1).
 function histItems(t0,t1){
@@ -21362,86 +21360,50 @@ function histWeekName(wk0){
     (MO[new Date(wk0).getMonth()]+' '+new Date(wk0).getDate()+' to '+MO[new Date(wk1-day).getMonth()]+' '+new Date(wk1-day).getDate());
 }
 // The week: seven days across the top, what you did under them.
-// The week: its days, what he finished, and all its walks as one line.
+// The week: its days, then every workout and walk in it, newest first.
 function histWeekHtml(){
   var ws=weekStartTs(),d0=new Date(HIST.wk0||ws),wk0=d0.getTime(),todayIso=isoOf(Date.now());
   var at=function(n){return new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+n).getTime();},wk1=at(7);
   var items=histItems(wk0,wk1),on={},strip='';
-  items.forEach(function(it){if(it.log!==undefined)on[DB.logs[it.log].date]=1;});
+  items.forEach(function(it){var d=it.walk?it.walk.date:DB.logs[it.log].date;on[d]=it.walk?on[d]||'walk':'workout finished';});
   for(var i=0;i<7;i++){
     var iso=isoOf(at(i)),sel=HIST.day===iso,js=new Date(at(i)).getDay();
-    strip+='<button type="button" class="hwk-c'+(on[iso]?' has':'')+(iso===todayIso?' now':'')+(sel?' sel':'')+'" data-d="'+iso+'" aria-label="'+pretty(iso)+(on[iso]?', workout finished':'')+'" aria-pressed="'+sel+'"'+
+    strip+='<button type="button" class="hwk-c'+(on[iso]?' has':'')+(iso===todayIso?' now':'')+(sel?' sel':'')+'" data-d="'+iso+'" aria-label="'+pretty(iso)+(on[iso]?', '+on[iso]:'')+'" aria-pressed="'+sel+'"'+
       (on[iso]?' onclick="histDay(\''+iso+'\')"':' disabled')+'><i>'+DW[js].slice(0,3)+'</i><b>'+new Date(at(i)).getDate()+'</b></button>';
   }
-  var walks=items.filter(function(it){return it.walk;}),mins=walks.reduce(function(a,it){return a+(it.walk.min||0);},0);
-  var ses=items.filter(function(it){return it.log!==undefined;});
   return histNav(histWeekName(wk0),'histWeek',wk0>histFirst(),wk0<ws)+'<div class="hwk">'+strip+'</div>'+
-    '<div class="hscroll">'+(ses.length?ses.map(function(it){return histCard(it.log);}).join(''):'<div class="hnone">'+(wk0>=ws?'Nothing finished yet this week.':'Nothing finished this week.')+'</div>')+
-    (walks.length?'<button type="button" class="hwl'+(HIST.day?' gone':'')+'" onclick="histMode(\'walks\')">'+WALKI+'<span>'+walks.length+(walks.length===1?' walk':' walks')+' &middot; '+fmtMins(mins)+'</span><i aria-hidden="true">&rsaquo;</i></button>':
-      '<div class="hrow hwalk hadd'+(HIST.day?' gone':'')+'" onclick="openWalkAdd()">'+PLUS+'Add a walk</div>')+
+    '<div class="hscroll">'+(items.length?items.map(function(it){return it.walk?walkCard(it.wi):histCard(it.log);}).join(''):'<div class="hnone">'+(wk0>=ws?'Nothing finished yet this week.':'Nothing finished this week.')+'</div>')+
+    '<div class="hadd hwb'+(HIST.day?' gone':'')+'">'+(HCSYNCOK?'<button type="button" id="hcSyncBtn" onclick="hcSyncNow()">Sync walks</button>':'')+'<button type="button" onclick="openWalkAdd()">Add a walk</button></div>'+
     '<button type="button" class="hall" onclick="histDay(HIST.day)"'+(HIST.day?'':' hidden')+'>Whole week</button></div>';
 }
 function histNav(t,fn,back,fwd){
   var b=function(n,ok,lb,ch){return '<button type="button" class="hnav'+(ok?'':' off')+'" aria-label="'+lb+'"'+(ok?' onclick="'+fn+'('+n+')"':' disabled')+'>'+ch+'</button>';};
   return '<div class="hcal-h">'+b(-1,back,'Earlier','&lsaquo;')+'<div class="hcal-t" aria-live="polite">'+t+'</div>'+b(1,fwd,'Later','&rsaquo;')+'</div>';
 }
-// The walks of the week on screen (v5.240, owner picked 1A). One number, a bar, a quiet line,
-// then the walks themselves on rules.
-function walksHtml(){
-  var day=86400000,wk0=HIST.wk0||weekStartTs(),wk1=wk0+7*day,all=!!HIST.wkAll;
-  var wl=(all?histItems():histItems(wk0,wk1)).filter(function(it){return it.walk;});
-  var mins=0,longest=0;
-  wl.forEach(function(it){var m=it.walk.min||0;mins+=m;if(m>longest)longest=m;});
-  var tgt=WALK_TGT*7,pct=all?0:Math.max(0,Math.min(100,Math.round(mins/tgt*100)));
-  var h='<div class="hscroll">'+
-    '<div class="wk-h"><b>Walks</b>'+emberPill()+
-      '<button class="wk-add" onclick="openWalkAdd()" title="Add a walk" aria-label="Add a walk"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></button></div>'+
-    '<div class="wk-big"><i>'+((all&&mins>=90)?Math.round(mins/60):mins)+'</i><u>'+(all?(mins>=90?'HOURS, ALL TIME':'MIN, ALL TIME'):'MIN')+'</u></div>'+
-    (all?'':'<div class="wk-met"><i style="width:'+pct+'%"></i></div>')+
-    '<div class="wk-sub">'+wl.length+(wl.length===1?' WALK':' WALKS')+(longest?' \u00b7 LONGEST '+longest:'')+
-      (all?'':' \u00b7 '+pct+'% OF '+tgt+' MIN')+'</div>'+
-    hcSyncRow();
-  h+=wl.length?wl.map(walkRowHtml).join('')
-    :'<div class="wk-none">'+(all?'No walks logged yet.':'No walks '+(histWeekName(wk0)==='This week'?'yet this week':'that week')+'.')+'</div>';
-  if((DB.walks||[]).length)
-    h+='<button class="wk-every" onclick="walkAllTog()">'+(all?histWeekName(wk0)+' only':'Every walk')+'</button>';
-  return h+'</div>';
+// An opened walk is the page an opened workout is: the day, the bin, and a bar for each fact (v5.447,
+// owner: "If we're going to have bars for the workouts, then we should have bars for the walks as well").
+// Full is the highest of any walk he has. Gold is a new highest, never for heart rate, where more is not better.
+function walkPage(w){
+  var all=DB.walks||[],row=function(k,nm,v,u){
+    if(!w[k]||!v)return '';
+    var top=all.reduce(function(a,x){return Math.max(a,Number(x[k])||0);},0)||1,hi=k!=='bpm'&&all.length>1&&w[k]>=top;
+    return '<div class="hbs hwr'+(hi?' r':'')+'"><span>'+HFI[k]+nm+'</span><u><i style="width:'+Math.round(w[k]/top*100)+'%"></i></u><b>'+v+(u?'<small>'+u+'</small>':'')+'</b></div>';
+  };
+  return '<div class="hmeta"><span>'+pretty(w.date)+'</span><button type="button" class="hbin" onclick="walkRm('+all.indexOf(w)+')" aria-label="Delete walk">'+HBIN+'</button></div>'+
+    '<div class="hscroll hbl"><div class="hbr">'+row('min','Time',w.min,'min')+row('dist','Distance',hMiles(w),dUnitName())+row('steps','Steps',hNum(w.steps),'')+
+    row('bpm','Heart',hNum(w.bpm),'bpm')+row('kcal','Calories',hNum(w.kcal),'')+'</div><p class="hwn">A full bar is your highest so far.</p></div>';
 }
-// One walk. The minutes are the name: "Walk" three times down a screen of walks said nothing.
-function walkRowHtml(it){
-  var w=it.walk;
-  var meta=[];
-  if(w.dist)meta.push(fmtDist(w.dist));
-  if(w.steps)meta.push(Math.round(w.steps).toLocaleString()+' steps');
-  if(w.kcal)meta.push(Math.round(w.kcal)+' cal');
-  if(w.bpm)meta.push(Math.round(w.bpm)+' bpm');
-  return '<div class="wk-rule"></div><div class="wk-row" onclick="walkRm('+it.wi+')">'+
-    '<span class="wk-mk">'+WALKI+'</span>'+
-    '<span class="wk-b"><span class="d">'+shortDay(w.date)+'</span>'+
-    '<span class="n">'+(w.min||0)+' minute'+((w.min||0)===1?'':'s')+'</span>'+
-    (meta.length?'<span class="m">'+meta.join(' \u00b7 ')+'</span>':'')+'</span></div>';
-}
-// A person mid stride (owner picked 1 of three marks).
+var HBIN='<svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4.5h4V6M6.5 6l.7 10h5.6l.7-10M9 9v4M11 9v4"/></svg>';
 // The How To mark on the exercise card (v5.258b). The dot is a FILLED CIRCLE: fill is set on the
 // circle itself, which beats the fill:none inherited from the svg, because that rule matches the
 // svg element and not its children.
 var HOWI='<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 8.8v5.4"/>'+
   '<circle cx="10" cy="6.1" r="1" fill="currentColor" stroke="none"/></svg>';
-var WALKI='<svg viewBox="0 0 20 20"><circle cx="11.6" cy="3.6" r="1.7"/><path d="M11.2 5.8L9.4 10.6"/>'+
-  '<path d="M9.4 10.6l2.4 2.6.4 4"/><path d="M9.4 10.6L7 13.4l-1.4 3.2"/>'+
-  '<path d="M10.6 7.2l3.2 2.2M10.4 7.4L7.2 8.8"/></svg>';
-// Nothing at zero: a badge that says 0 is a scoreboard again.
-function emberPill(){
-  var n=0;try{n=walkStreak();}catch(e){}
-  if(!n)return '';
-  var cls=n>=WALK_WK?' lit':(n>=3?' warm':'');
-  return '<span class="wk-emb'+cls+'" title="'+n+' day'+(n===1?'':'s')+' at '+WALK_TGT+' minutes or more">'+
-    '<svg viewBox="0 0 20 20"><path d="M10 17c2.8 0 4.6-1.8 4.6-4.2 0-3.4-3.4-4.6-3.4-7.8-2 1-3 2.6-3 4-1 0-1.6-.8-1.8-1.8-1 1.2-1.6 2.8-1.6 4.6C4.8 14.6 7 17 10 17z"/></svg>'+n+'</span>';
-}
-var WALK_WK=7;
 // The card he taps becomes the title, the rest fades, and the lifts come up with their bars growing.
-function histOpen(i){
-  var body=document.getElementById('histBody'),ls=body.querySelector('.hscroll'),c=ls&&ls.querySelector('.hcd[onclick="histOpen('+i+')"]');
+function histOpen(i){histInto('histOpen('+i+')',function(){HIST.sel=i;});}
+function walkOpen(i){histInto('walkOpen('+i+')',function(){HIST.walk=DB.walks[i];});}
+function histInto(tap,set){
+  var body=document.getElementById('histBody'),ls=body.querySelector('.hscroll'),c=ls&&ls.querySelector('.hcd[onclick="'+tap+'"]');
   var t=c&&c.querySelector('b'),from=t&&t.getBoundingClientRect(),calm=lvlCalm()||!body.animate,g=null;
   HIST.ly=ls?ls.scrollTop:0;
   if(from&&!calm){
@@ -21449,17 +21411,17 @@ function histOpen(i){
     g=body.cloneNode(true);g.removeAttribute('id');g.setAttribute('aria-hidden','true');g.className='hghost';
     g.style.cssText='position:absolute;z-index:1;pointer-events:none;overflow:hidden;left:'+(r.left-q.left-sh.clientLeft)+'px;top:'+(r.top-q.top-sh.clientTop+sh.scrollTop)+'px;width:'+r.width+'px;height:'+r.height+'px';
     var gs=g.querySelector('.hscroll');gs.style.cssText='position:relative;overflow:hidden;max-height:none;height:'+lh+'px';
-    g.querySelector('.hcd[onclick="histOpen('+i+')"] b').style.visibility='hidden';
+    g.querySelector('.hcd[onclick="'+tap+'"] b').style.visibility='hidden';
     sh.appendChild(g);gs.scrollTop=y;
     var a=g.animate([{opacity:1},{opacity:0}],{duration:200,easing:'ease-out',fill:'forwards'});
     a.onfinish=a.oncancel=function(){g.remove();};setTimeout(function(){g.remove();},400);
   }
-  HIST.sel=i;HIST.ed=null;renderHist();
+  set();HIST.ed=null;renderHist();
   histRise(from);
 }
 function histRise(from){
   var body=document.getElementById('histBody'),h=document.getElementById('histTitle');
-  if(lvlCalm()||!body.animate||HIST.sel===null)return;
+  if(lvlCalm()||!body.animate||(HIST.sel===null&&!HIST.walk))return;
   var E='cubic-bezier(.3,.75,.2,1)',to=h.getBoundingClientRect(),soft=[body.querySelector('.hmeta')];
   if(from){
     h.animate([{transformOrigin:'0 0',transform:'translate('+(from.left-to.left)+'px,'+(from.top-to.top)+'px) scale(.82)'},{transformOrigin:'0 0',transform:'none'}],{duration:480,easing:E});
@@ -21469,7 +21431,6 @@ function histRise(from){
   [].forEach.call(body.querySelectorAll('.hbr'),function(e,i){e.animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:380,delay:160+Math.min(i,7)*55,easing:E,fill:'backwards'});});
   [].forEach.call(body.querySelectorAll('.hbs u i'),function(e,i){e.animate([{transform:'scaleX(0)'},{transform:'none'}],{duration:480,delay:280+Math.min(i,16)*40,easing:E,fill:'backwards'});});
 }
-function walkAllTog(){HIST.wkAll=!HIST.wkAll;renderHist();try{sfxTick&&sfxTick();}catch(e){}}
 // ---------- correcting a sealed set ----------
 function histEditSet(key,si){
   var L=DB.logs[HIST.sel];if(!L||!L.entries[key]||!L.entries[key][si])return;
@@ -21518,9 +21479,9 @@ function deleteLog(i){
     renderHist();renderHome();
   },'Delete '+(w?w.name.replace('Optional: ',''):(L.name||'A deleted workout'))+'?','Delete');
 }
-function histUp(){if(HIST.sel!==null)histBack();else histMode(HIST.from||'week');}
+function histUp(){if(HIST.sel!==null||HIST.walk)histBack();else histMode(HIST.from||'week');}
 function histBack(){
-  HIST.sel=null;HIST.ed=null;renderHist();
+  HIST.sel=null;HIST.walk=null;HIST.ed=null;renderHist();
   var b=document.getElementById('histBody'),l=b.querySelector('.hscroll');if(l)l.scrollTop=HIST.ly||0;
   if(b.animate&&!lvlCalm())b.animate([{opacity:0},{opacity:1}],{duration:240,easing:'ease-out'});
 }
@@ -21591,27 +21552,29 @@ function renderHist(){
         }).join('')+'</div>';
     }
     body.innerHTML='<div class="hmeta"><span>'+pretty(L.date)+(L.marked?' &middot; Marked done':' &middot; <button type="button" class="ht" onclick="histMinsEdit()">'+(L.mins?fmtMins(L.mins):'Add the time')+'</button> &middot; '+sn+(L.extra?' extra':'')+(sn===1?' set':' sets'))+'</span>'+
-      '<button type="button" class="hbin" onclick="deleteLog('+HIST.sel+')" aria-label="Delete workout"><svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4.5h4V6M6.5 6l.7 10h5.6l.7-10M9 9v4M11 9v4"/></svg></button></div>'+
+      '<button type="button" class="hbin" onclick="deleteLog('+HIST.sel+')" aria-label="Delete workout">'+HBIN+'</button></div>'+
       '<div class="hscroll hbl">'+rows+(L.note?'<div class="hnote">'+esc(L.note)+'</div>':'')+(L.ed?'<div class="hed">Edited '+pretty(L.ed)+'</div>':'')+'</div>';
     if(y)body.querySelector('.hbl').scrollTop=y;
     return;
   }
   share.hidden=true;
-  var sub=HIST.mode==='walks'||HIST.mode==='ach';
+  if(HIST.walk&&DB.walks.indexOf(HIST.walk)>=0){seg.parentNode.classList.add('sub');ttl.textContent='Walk';body.innerHTML=walkPage(HIST.walk);return;}
+  HIST.walk=null;
+  var sub=HIST.mode==='ach';
   seg.parentNode.classList.toggle('sub',sub);
-  ttl.textContent=!sub?'Workouts finished':HIST.mode==='ach'?'Marks':HIST.wkAll?'All time':histWeekName(HIST.wk0||weekStartTs());
+  ttl.textContent=sub?'Marks':'Workouts finished';
   if(HIST.mode==='ach'){body.innerHTML=achHtml();return;}
-  if(HIST.mode==='walks'){body.innerHTML=walksHtml();return;}
   [['hsegWeek','week'],['hsegCal','cal']].forEach(function(t){var b=document.getElementById(t[0]),o=HIST.mode===t[1];b.classList.toggle('on',o);b.setAttribute('aria-pressed',String(o));});
   if(HIST.mode==='week'){body.innerHTML=histWeekHtml();return;}
   var m=HIST.mon||(HIST.mon=histLatestMon()),now=new Date(),f=new Date(histFirst()),on={};
-  DB.logs.forEach(function(L){on[L.date]=1;});
+  (DB.walks||[]).forEach(function(w){on[w.date]=['wlk','walk'];});
+  DB.logs.forEach(function(L){on[L.date]=['has','workout finished'];});
   var lead=new Date(m.y,m.m,1).getDay(),days=new Date(m.y,m.m+1,0).getDate(),mo=m.y*12+m.m;
   var cells=DW.map(function(d){return '<div class="hdow">'+d.slice(0,3)+'</div>';}).join('');
   for(var i=0;i<lead;i++)cells+='<span></span>';
   for(var d=1;d<=days;d++){
     var iso=isoOf(new Date(m.y,m.m,d).getTime());
-    cells+='<button type="button" class="hcell'+(on[iso]?' has':'')+(iso===isoOf(Date.now())?' now':'')+'" aria-label="'+pretty(iso)+(on[iso]?', workout finished':'')+'"'+(on[iso]?' onclick="histGo(\''+iso+'\')"':' disabled')+'>'+d+'</button>';
+    cells+='<button type="button" class="hcell'+(on[iso]?' '+on[iso][0]:'')+(iso===isoOf(Date.now())?' now':'')+'" aria-label="'+pretty(iso)+(on[iso]?', '+on[iso][1]:'')+'"'+(on[iso]?' onclick="histGo(\''+iso+'\')"':' disabled')+'>'+d+'</button>';
   }
   body.innerHTML=histNav(MO[m.m]+' '+m.y,'histMon',mo>f.getFullYear()*12+f.getMonth(),mo<now.getFullYear()*12+now.getMonth())+'<div class="hgrid">'+cells+'</div>';
 }
@@ -21944,7 +21907,7 @@ var BACK_RULES=[
   {n:'splash',       when:function(){return !splashGone;},                              act:function(){splashTap();}},
   {n:'the ritual',   when:function(){return onScr('ez');},                              act:function(){ezBack();}},
   {n:'the welcome',  when:function(){return onScr('welcome')&&!topOvl();},                         act:function(){wcBack();}},
-  {n:'a night in the history',when:function(){return tops('histOvl')&&(HIST.sel!==null||HIST.mode==='ach'||HIST.mode==='walks');},act:function(){histUp();}},
+  {n:'a night in the history',when:function(){return tops('histOvl')&&(HIST.sel!==null||HIST.walk||HIST.mode==='ach');},act:function(){histUp();}},
   {n:'the lift list',when:function(){return tops('axOvl')&&document.getElementById('axOvl').classList.contains('inl');},act:function(){axBack();}},
   {n:'the sheet on top',when:function(){return !!topOvl();},                            act:function(){var id=topOvl().id;if(SHEET_LEAVE[id])sheetLeave(id);else backCloses(id);}},   // the note sheet redraws its card on back too (v5.414)
   {n:'a workout on the hoist',when:function(){return onScr('hoist');},                  act:function(){hoUndo();}},
@@ -24383,31 +24346,27 @@ function walkAddSave(){
 function walkRm(i){
   var w=(DB.walks||[])[i];if(!w)return;
   askDanger();
-  ask(pretty(w.date)+', '+(w.min||0)+' min. Sessions are untouched; only this walk goes.',function(){
+  ask(pretty(w.date)+', '+(w.min||0)+' min. Your workouts stay.',function(){
     // The tombstone keeps its time window now, not just its id: with two apps writing,
     // the same outing can come back later under a different id, and a removal has to
     // hold against the twin too.
     if(DB.walks[i]!==w)return;
     var had=(w.hc&&DB.walkGone)?DB.walkGone[w.hc]:undefined;
     if(w.hc){DB.walkGone=DB.walkGone||{};DB.walkGone[w.hc]=(w.ts?{t:w.ts,m:(w.min||0)}:1);}
-    DB.walks.splice(i,1);saveDB();renderHist();
-    undoOffer('Walk removed.',function(){
+    DB.walks.splice(i,1);saveDB();if(HIST.walk===w)histBack();else renderHist();
+    undoOffer('Walk deleted.',function(){
       DB.walks=DB.walks||[];if(DB.walks.indexOf(w)>=0)return;
       if(w.hc&&DB.walkGone){if(had===undefined)delete DB.walkGone[w.hc];else DB.walkGone[w.hc]=had;}
       DB.walks.splice(Math.min(i,DB.walks.length),0,w);
       saveDB();renderHist();renderHome();
     });
-  },'Remove this walk?','Remove');
+  },'Delete this walk?','Delete');
 }
 // SYNC WALKS NOW, where the walks are. In Settings it was a button that described a
 // result on another screen; here the list it fills in is directly underneath, so pressing
 // it shows its own work. Drawn only once Health Connect is actually connected - before
 // that the Settings row is still the place, because that is a permission, not a refresh.
 var HCSYNCOK=false;
-function hcSyncRow(){
-  if(!HCSYNCOK)return '';
-  return '<div class="hrow hwalk hadd" id="hcSyncBtn" onclick="hcSyncNow()">&#8635; Sync walks now</div>';
-}
 // Cheap and cached: renderHist runs on every keystroke of history navigation, and asking
 // Android about permissions on each pass would be silly. The answer only changes when the
 // user grants it, which reopens the sheet anyway.
@@ -24422,15 +24381,11 @@ function hcSyncProbe(){
 }
 function hcSyncNow(){
   var b=document.getElementById('hcSyncBtn');
-  if(b)b.textContent='\u21bb SYNCING\u2026';
-  var before=(DB.walks||[]).length;
+  if(b)b.textContent='Syncing\u2026';
   hcSync(true);
   // hcSync owns the dialog and the saving; this only puts the list back in front of you.
   setTimeout(function(){
     renderHist();
-    var after=(DB.walks||[]).length;
-    var nb=document.getElementById('hcSyncBtn');
-    if(nb&&after===before)nb.textContent='\u21bb Sync walks now';
   },2500);
 }
 function hcSync(manual){
@@ -25631,7 +25586,7 @@ function openTimerSheet(){
 }
 function openSettings(){
   initAudio();
-  drawAlertLvl();drawThemePick();drawMotion();drawSfxKeys();drawUnitRow();drawDistRow();drawIcoRow();drawTwoRow();drawHintRow();ntDraw();hcDraw();autoBkDraw();vaultDraw();driveDraw();
+  drawAlertLvl();drawThemePick();drawMotion();drawSfxKeys();drawUnitRow();drawDistRow();drawIcoRow();drawTwoRow();drawHintRow();ntDraw();hcDraw();autoBkDraw();driveDraw();
   scrapApply();pumpBackDraw();
   var ts=document.getElementById('themeSet');
   if(ts)ts.style.display=THEMES_ON?'':'none';
@@ -27563,7 +27518,7 @@ function demoSeed(which){
   lw(1,'cusdemo3',{pullup:S(60,[8,8,7])},36);lw(3,'cusdemo2',{bench:S(135,[8,8,8],2),mbench:S(120,[10,10])},42);
   lw(3,'cusdemo3',{pullup:S(60,[8,8,8],1)},22);lw(5,'cusdemo3',{pullup:S(55,[8,7,7],0)},31);
   d.logs.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;});
-  [1,6,8,9,12,16,20].forEach(function(n){d.walks.push({date:isoOf(at(n).getTime()),min:24+n,dist:1.2,steps:2600,kcal:140,bpm:104,ts:at(n).getTime()});});
+  for(var q=0;q<21;q++)if(q%4!==3){var wt=at(q),wm=[61,72,35,48,66][q%5]+q*7%11,wf=1+(q*5%7-3)/40;wt.setHours(8);d.walks.unshift({date:isoOf(wt.getTime()),min:wm,dist:Math.round(wm*.5*wf)/10,steps:Math.round(wm*104/wf),kcal:Math.round(wm*5.3*wf),bpm:104+wm%11,ts:wt.getTime()});}
   d.days[DAYS[new Date().getDay()].k]=['cusdemo1'];d.extra=['cusdemo2'];
   if(which==='skipped')demoSkips(d,mk);
   return d;
