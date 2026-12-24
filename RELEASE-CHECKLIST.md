@@ -955,6 +955,15 @@ Walks and workouts share one card (v5.447)
 - Open a walk, go back with the arrow and with the phone's back button: same spot in the list.
 - Settings, Your data, Rewind to a day: the question names how many workouts and walks come off.
 
+Drag with a plain pull, Pyro asks, lifters, exact timer (v5.456)
+- Workout Vault: put a finger on a workout's three lines and pull right away, no waiting. It lifts, the Vault slides away, the day under it lights up. Let go on a day: it lands with sparks and says which day, with Undo.
+- Pull one between two workouts on the same day: a lit line shows where it will go. Over a day with 3 workouts: red, and it goes back.
+- Hold anywhere on a workout until its menu opens, then move: the menu closes and the workout comes along. Let go without moving: the menu stays.
+- Tap the lines: the workout hops and nothing opens.
+- First run, Forge me a week, the plus on an empty day: Pyro asks at the top, answers under him, the phone's back button goes one question back.
+- Add an exercise, Chest: every row has a lifter moving. Tap a few: no blinking. Type curl: OTHER MUSCLES.
+- Quick timer: tap the seconds, type 25, Start says 1:25. Open it again: still 1:25. Spin a barrel: it goes back to 15, 30, 45.
+
 Drag a workout to a day under the edge (v5.455)
 - On a small phone, or with two workouts on a few days: hold a workout by its lines and take it to the bottom edge. The week comes up and Saturday can be reached. The top edge does the same the other way.
 - On a phone where the whole week shows, nothing scrolls.

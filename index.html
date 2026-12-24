@@ -172,7 +172,6 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .ease-nums b{color:var(--txt2);font-weight:600;}
 .ease-nums b.up{color:var(--go);}
 .ease-where{margin-top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);}
-#dfSub:empty{display:none;}
 /* The history of one lift (v5.238): every session you have logged it in, newest first, with the
    best you have ever done at the head. The arrow says how that session stood against the one
    before it, in the app's own colours: gold beat it, violet matched it, nothing means under. */
@@ -374,43 +373,42 @@ body.forge .exc.shut .ex-nrow:has(.lv-tag.now) .ex-mt{display:none;}
 .carddrag{display:inline-flex;align-items:center;padding:13px 4px 13px 13px;margin:-13px -4px -13px 6px;
   border-left:1px solid var(--line);color:var(--txt2);opacity:.6;touch-action:none;cursor:grab;}
 .carddrag:active{opacity:1;color:var(--go);}
+/* The lines are 18px, the room to grab them is a full thumb, out to the edge of the card (v5.456). */
+.carddrag{position:relative;}
+.carddrag::before{content:'';position:absolute;inset:-8px -14px -8px -7px;}
 .carddrag svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;pointer-events:none;}
-.card.cdrag{z-index:60;opacity:.96;transition:none;box-shadow:0 20px 44px -14px rgba(0,0,0,.6);pointer-events:none;
-  animation:cdPick .14s ease-out both;}
-/* The card answers the grab (v5.243): a card that lifts off the board is the only thing telling
-   you the press became a drag. */
-@keyframes cdPick{from{transform:scale(1);}to{transform:scale(1.03);}}
-html.mo-off .card.cdrag{animation:none;}
-/* While a card is in the air (v5.242): the day it came from holds its own height, set inline at
-   the start, and every other day keeps a band deep enough to drop onto. Without the first the
-   board lurches upward the instant the slot leaves; without the second an empty day is a 30px
-   sliver.
-   This used to be applied on the GRAB, and it is why press and hold jerked (v5.254). Measured
-   on a seeded board: every empty day gains 28px at once, the board gains 166px, and the day
-   under the finger drops 120px in a single frame while the card itself is position:fixed and
-   stays put. It is added when the drag goes LIVE now, past CDRAG_SLOP, and the daybox carries a
-   min-height transition so the board OPENS to receive the card rather than snapping open. */
-#weekCards.cdragging .daybox{min-height:62px;}
+/* In the hand (v5.456): a hot plate, over everything but a notice. cardFrame moves it. */
+.card.cdrag{position:fixed;z-index:240;margin:0 !important;opacity:1;pointer-events:none;will-change:transform;transition:box-shadow .22s,border-color .22s;animation:none;
+  box-shadow:0 26px 44px -14px #000,0 0 38px -2px rgba(255,122,26,.7);}
+body.forge .card.cdrag.cdrag{border-color:#ff9a3c;background:linear-gradient(100deg,#3a1c0b,#1c100a 70%);
+  box-shadow:0 30px 40px -14px #000,0 0 42px -2px rgba(255,122,26,.8),inset 0 1px 0 rgba(255,220,180,.32);}
+/* While a card is in the air every empty day is a place to put it: the plus and Rest step out and the
+   row is dashed. Nothing changes size, so what the finger is aiming at stays where it is. */
+#weekCards.cdragging .dayempty{border-style:dashed !important;border-color:#7a4a2c !important;transition:border-color .16s,background .16s,box-shadow .16s;}
+#weekCards.cdragging .dayempty>*{opacity:0;transition:opacity .16s linear;}
+body.forge #weekCards.cdragging .daybox.dropok .dayempty,.dropslot.on{border:1px solid #ff9a3c !important;background:rgba(255,122,26,.17);box-shadow:inset 0 0 22px rgba(255,122,26,.34),0 0 16px -4px rgba(255,122,26,.7);}
+#weekCards .daybox{transition:transform .2s cubic-bezier(.2,1.3,.4,1),border-color .15s,background .15s;}
+#weekCards.cdragging .daybox.dropok{transform:translateX(3px) scale(1.018);}
+/* the seam it would go in, on a day that already has one */
+.dropline{position:absolute;left:52px;right:-2px;height:4px;border-radius:3px;background:linear-gradient(90deg,#ffd08a,#ff7a1a);box-shadow:0 0 14px 1px rgba(255,122,26,.9);pointer-events:none;z-index:3;animation:dlIn .16s ease-out;}
+@keyframes dlIn{from{transform:scaleX(.6);opacity:0;}}
+body.forge #weekCards .daybox.dropok,body.forge #weekCards .daybox.dropfull{background:transparent;}
+body.forge #weekCards .daybox.dropok .dayhead{animation:none;background:linear-gradient(180deg,#ffb35c,#ff7a1a 62%,#c85a14);border-color:#ff7a1a;box-shadow:0 0 18px -2px rgba(255,122,26,.8);}
+body.forge #weekCards .daybox.dropok .dayhead *{color:#1b0f06;}
+body.forge #weekCards .daybox.dropfull .dayhead{border-color:#d2604f;background:#3a1410;}
+.card.cset{animation:hoCool 1.5s ease-out;}
+.cspk{position:fixed;height:0;z-index:241;pointer-events:none;}
+.cspk i{position:absolute;top:0;width:2px;height:7px;margin-left:-1px;border-radius:2px;background:linear-gradient(#ffe6b4,#ff7a1a);box-shadow:0 0 6px rgba(255,140,40,.8);}
+html.mo-off .card.cdrag,html.mo-off #weekCards.cdragging .dayempty,html.mo-off #weekCards .daybox{transition:none !important;}html.mo-off .dropline{animation:none;}
 html.mo-off .daybox{transition:border-color .15s,background .15s;}
-/* The space the card will drop into. It is a real element in the list, so everything below it
-   moves down to make room - which is the animation, without animating anything. */
-.dropslot{border:1px dashed color-mix(in srgb,var(--go) 60%,var(--line));border-radius:var(--r);
-  background:color-mix(in srgb,var(--go) 12%,transparent);margin-bottom:9px;
-  box-sizing:border-box;overflow:hidden;
-  transition:height .22s cubic-bezier(.2,.7,.2,1),margin .22s cubic-bezier(.2,.7,.2,1),opacity .22s linear;}
-/* The space it is leaving, closing as the new one opens, so the two days trade height over the
-   same curve and everything between them slides (v5.243). 170ms was quick enough to read as a
-   snap rather than a move: the owner said the days expanded really quickly and it felt like
-   being shoved. 260ms at the same easing (v5.253). The ghost removal in slotTo has to outlast
-   this, so it moved with it. */
-.dropslot.shut{opacity:0;}
+/* The place it left, held open at its own size until it is put down (v5.456). */
+.dropslot{border:1px dashed #7a4a2c;border-radius:10px;box-sizing:border-box;transition:border-color .16s,background .16s,box-shadow .16s;}
 /* Saved workouts opens (v5.245). It was hidden, which happens between two frames and reads as
    a redraw rather than as a thing opening. Height is animated in pixels, because auto does not
    interpolate, and handed back to the content at the end so a card added later is never cut. */
 .svfold{overflow:hidden;transition:height .22s cubic-bezier(.2,.7,.2,1),opacity .18s linear;}
 .svfold.shut{height:0 !important;opacity:0;}
 html.mo-off .svfold{transition:none;}
-html.mo-off .dropslot{transition:none;}
 /* A day is a container: header, then whatever is in it, growing and shrinking to fit. An empty
    one keeps its header and offers somewhere to drop, because empty is a real answer - it is a
    rest day - not an absence. */
@@ -2142,7 +2140,6 @@ body.forge .card .card-meta{color:var(--txt2);}
 body.forge .dayempty.dayadd,body.forge .dayempty.dayadd.quiet{border:1px solid #2a1810;border-radius:10px;background:#0e0806;
   box-shadow:inset 0 2px 6px rgba(0,0,0,.9);color:#9d7c62;padding:10px 4px;}
 body.forge .dayempty.dayadd:hover{background:#130b07;border-color:#3a2214;}
-body.forge .daybox.dropok .dayempty.dayadd,body.forge .daybox.dropok{background:color-mix(in srgb,var(--go) 12%,#0e0806);}
 
 /* ---- The ground, v5.141: the hearth (owner picked H, 14 Sep). ----
    Near black. One hearth sits low behind the board and its light rises to catch the plates'
@@ -2517,8 +2514,6 @@ body.forge .ez-card{position:relative;overflow:hidden;background:#130c09;border:
 /* no bright edge here: that is a workout and nothing else (v5.395, owner) */
 body.forge .ez-card.picked{border-color:var(--gold);}
 body.forge .ez-card b{font-family:'Marcellus',serif;font-weight:400;font-size:16px;color:#fff6e6;}
-/* the wizard's question shares the sheet-heading face; the rule that owns .ez-t lives with the wizard motion. */
-body.forge #ez .ez-t{font-family:'Marcellus',serif;font-weight:400;color:#fff6e6;}
 /* S5: the round icon buttons in the headers. */
 body.forge .iconbtn{border-radius:12px;border:1px solid #4a2c1c;border-top-color:#6a3f26;background:#130c09;color:var(--txt2);
   box-shadow:inset 0 1px 0 rgba(255,215,170,.1);}
@@ -2790,11 +2785,13 @@ body.forge .ax-sh{box-sizing:border-box;height:min(84dvh,780px,calc(100dvh - 54p
 .ax-ch svg{width:60px;height:60px;display:block;}
 .ax-ch.on{background:#2a160b;border-color:var(--gold);color:#ffd9a8;box-shadow:0 0 0 1px var(--gold) inset;}
 .ax-h{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--txt3);padding:8px 2px 4px;}
-.ax-it{display:flex;align-items:center;gap:10px;min-height:52px;padding:9px 2px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);cursor:pointer;animation:axIn .3s both;}
+.ax-it{display:flex;align-items:center;gap:12px;min-height:52px;padding:7px 2px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);cursor:pointer;animation:axIn .3s both;}
 @keyframes axIn{from{opacity:0;transform:translateX(14px);}to{opacity:1;transform:none;}}
 .ax-it>div{flex:1;min-width:0;font-family:'Marcellus',serif;font-size:16px;color:var(--txt);}
 .ax-it small{display:block;font-family:var(--mono);font-size:11px;color:var(--txt3);margin-top:2px;}
 .ax-it small i{font-style:normal;color:var(--gold);}
+.ax-it .swpic,.ax-it .swpic canvas{width:52px;height:52px;}
+.ax-it .own{border-radius:10px;background:#1d1915;border:1px solid #2a1810;box-sizing:border-box;padding:4px;}.ax-it .own svg{width:100%;height:100%;display:block;}
 .ax-it u{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--line);text-decoration:none;display:flex;align-items:center;justify-content:center;flex:none;transition:background .15s,transform .15s;}
 .ax-it u svg{width:16px;height:16px;fill:none;stroke:#1a0c05;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0;}
 .ax-it.sel u{background:var(--gold);border-color:var(--gold);transform:scale(1.1);}
@@ -3492,9 +3489,6 @@ html.light .sp-mark .cut,body.light .sp-mark .cut{fill:#e9eef5;}
 .ez-dots{display:flex;gap:7px;margin-left:auto;margin-right:4px;}
 .ez-dots i{width:7px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--txt3) 40%,transparent);transition:.22s;}
 .ez-dots i.on{background:var(--gold);box-shadow:0 0 8px -1px color-mix(in srgb,var(--gold) 70%,transparent);}
-.ez-t{font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--txt);margin:14px 2px 4px;}
-body.forge .ez-t{letter-spacing:.01em;text-transform:none;font-size:20px;}   /* v5.178: the question reads as written */
-.ez-s{font-size:13px;color:var(--txt2);margin:0 2px 18px;line-height:1.5;}
 /* ===== PYRO (v5.408) ===== the mascot: a small three layer flame who rides along on setup with one
    short tip per screen (owner picked intro B, 18 Dec). Sticker look: dark outline, cream keyline,
    flat color. He bobs, his inner flames sway and he blinks; Low motion keeps him still but lets him
@@ -3504,6 +3498,17 @@ body.forge .ez-t{letter-spacing:.01em;text-transform:none;font-size:20px;}   /* 
 .pyro-say{flex:1;min-width:0;border:1px solid var(--line);border-radius:14px 14px 14px 4px;background:var(--surface);
   padding:8px 12px;font-size:13px;line-height:1.45;color:var(--txt);}
 .pyro-say .py-rest{visibility:hidden;}
+/* asking: he is bigger, and the bubble holds the question itself */
+.pyro-row.ask{gap:12px;margin:12px 0 18px;}
+.pyro-row.ask .pyro{flex:0 0 66px;width:66px;height:69px;}
+.pyro-row.ask .pyro-say{position:relative;border-color:#6a3f26;background:#1a100b;border-radius:16px 16px 16px 5px;padding:12px 15px 13px;box-shadow:0 0 22px -10px rgba(255,138,31,.55);}
+.pyro-row.ask .pyro-say::before{content:'';position:absolute;left:-7px;bottom:15px;width:12px;height:12px;background:#1a100b;border:solid #6a3f26;border-width:0 0 1px 1px;transform:rotate(45deg) skew(12deg,12deg);}
+.pyro-row.ask b{display:block;font-family:'Marcellus',serif;font-weight:400;font-size:20px;line-height:1.25;color:#fff6e6;text-wrap:balance;}
+.pyro-row.ask small{display:block;margin-top:6px;font-size:14px;line-height:1.42;color:var(--txt2);opacity:0;transform:translateY(3px);transition:opacity .25s,transform .25s;}
+.pyro-row.ask .done small{opacity:1;transform:none;}
+#wcPy .pyro-row.ask,#dfPy .pyro-row.ask{margin-bottom:0;}#dfPy .pyro-row.ask{margin-top:8px;}
+#wcPy{width:100%;margin-top:12px;}#wcPy b,#dfPy b{font-size:18px;}#dfPy .pyro{flex-basis:56px;width:56px;height:58px;}
+html.mo-off .pyro-row.ask small{transition:none;}
 .pyro .py-all,.pyro .py-fk,.pyro .py-ey{transform-box:fill-box;}
 .pyro .py-all{transform-origin:50% 100%;animation:pyBob 2.6s ease-in-out infinite;}
 .pyro .py-fk{transform-origin:50% 100%;animation:pySway 1.3s ease-in-out infinite;}
@@ -3646,15 +3651,15 @@ html.mo-off .ez-card,html.mo-off .ez-art svg,html.mo-off .ez-card.picked .ez-art
 #welcome{display:none;position:fixed;inset:0;z-index:210;background:var(--bg);
   padding:calc(28px + env(safe-area-inset-top,0px)) 22px calc(28px + env(safe-area-inset-bottom,0px));
   overflow-y:auto;-webkit-overflow-scrolling:touch;}
-#welcome.on{display:flex;align-items:center;justify-content:center;}
+#welcome.on{display:flex;}   /* centered by its margins, so a short screen starts at the top and scrolls (v5.456) */
 /* the week is behind this and must not scroll under it while the question is up */
 body.wcon{overflow:hidden;}
-.wc-in{display:flex;flex-direction:column;align-items:center;width:100%;max-width:340px;text-align:center;}
+.wc-in{display:flex;flex-direction:column;align-items:center;width:100%;max-width:340px;margin:auto;text-align:center;}
 #welcome.on .wc-in > *{animation:wcRise .62s cubic-bezier(.22,.72,.3,1) both;}
 #welcome.on .wc-mark{animation-delay:.05s;}
 #welcome.on .wc-rule{animation-delay:.16s;}
 #welcome.on .wc-t{animation-delay:.24s;}
-#welcome.on .wc-s{animation-delay:.34s;}
+#welcome.on #wcPy{animation-delay:.34s;}
 #welcome.on .wc-picks{animation-delay:.44s;}
 @keyframes wcRise{from{opacity:0;transform:translateY(11px);}to{opacity:1;transform:none;}}
 .wc-mark{color:var(--gold);line-height:0;filter:drop-shadow(0 0 16px color-mix(in srgb,var(--gold) 45%,transparent));}
@@ -3662,8 +3667,7 @@ body.wcon{overflow:hidden;}
   background:linear-gradient(90deg,transparent,var(--gold),transparent);}
 .wc-t{font-family:'Big Shoulders Display','Barlow Condensed',var(--sans);font-weight:800;
   font-size:32px;line-height:1.15;letter-spacing:.13em;text-transform:uppercase;color:var(--txt);}
-.wc-s{margin-top:11px;font-size:13px;line-height:1.5;color:var(--txt2);}
-.wc-picks{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:27px;}
+.wc-picks{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:18px;}
 .wc-picks .ez-card,#dfPicks .ez-card{margin-bottom:0;}
 #dfPicks{display:grid;gap:8px;margin-top:12px;}
 /* Two answers, weighted the same. Neither is the recommended one - somebody walking into a gym
@@ -4504,7 +4508,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
          it: edit, duplicate, send, delete. The gesture that really carries a workout to the
          board is a hold on the GRIP and then a drag, which is what the grip hint teaches, so
          the tip now says the same thing in the same words (v5.280). -->
-    <div class="sv-tip" id="svTip">Hold the lines on one, then drag it to a day.</div>
+    <div class="sv-tip" id="svTip">Drag a workout by its lines onto a day.</div>
   </div>
 </div>
 
@@ -4693,8 +4697,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div class="wc-mark" id="wcMark"></div>
     <div class="wc-rule"></div>
     <h1 class="wc-t">Welcome to Forge</h1>
-    <p class="wc-s" id="wcIntro"></p>
-    <p class="wc-s" id="wcS"></p>
+    <div id="wcPy"></div>
     <div class="wc-picks" id="wcPicks"></div>
   </div>
 </div>
@@ -5101,7 +5104,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 <div class="ovl" id="dfOvl">
   <div class="sheet" style="max-width:420px">
     <div class="sheet-head"><h3 id="dfTtl">This day</h3><button class="sheet-x" onclick="closeOvl('dfOvl')" aria-label="Close">&times;</button></div>
-    <p id="dfSub">What goes on it?</p>
+    <div id="dfPy"></div>
     <div id="dfPicks"></div>
   </div>
 </div>
@@ -9293,7 +9296,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.455';
+var APPV='v5.456';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -14639,7 +14642,7 @@ var CHAIN='<svg class="sslink" viewBox="0 0 20 20"><path d="M8.4 11.6a3.4 3.4 0 
 // Anything else a person can work out by looking at it, and they do.
 var HINTS={
   log:   'Tap the anvil to log a set.',
-  grip:  'Hold the three lines on a workout and drag it to another day.',
+  grip:  'Drag a workout by its three lines to move it to another day.',
   exhold:'Press and hold an exercise\'s name to change its sets or rest.'
 };
 function hintsOff(){try{return localStorage.getItem('arc_hints')==='0';}catch(e){return false;}}
@@ -16064,8 +16067,9 @@ function swLastTxt(r){
   var x=best||r.sets[0];
   return 'Last '+(x.w?fmtW(x.w)+' \u00d7 '+x.r:x.r+' '+(x.unit||'reps'));
 }
+function swPic(k){var w=swPx();return figOf(k)?'<span class="swpic"><canvas width="'+w+'" height="'+w+'" data-fig="'+k+'"></canvas></span>':'';}
 function swapItem(k,rec){
-  var w=swPx(),pic=figOf(k)?'<span class="swpic"><canvas width="'+w+'" height="'+w+'" data-fig="'+k+'"></canvas></span>':'';
+  var pic=swPic(k);
   return '<div class="swapitem'+(pic?' swf':'')+'" onclick="doSwap(\''+k+'\')">'+pic+'<span class="swtx">'+esc(EX[k].name)+(rec?'<small class="sw-last">'+esc(swLastTxt(rec))+'</small>':'<small>'+esc(EX[k].sets.split('\n').map(fmtLine).join(', '))+'</small>')+'</span></div>';
 }
 // How long one loop of a lift is, the same three cases kOf answers.
@@ -16077,9 +16081,15 @@ function swMoves(){return true;}
 // still the moment it comes near, so nothing is ever blank, and the rows in view move.
 // It is a measurement of where the rows are, not an IntersectionObserver: that does not fire in a
 // page that is not being painted, and the first version came out blank in the preview.
+// Two lists play them: the swap sheet, and since v5.456 the one lifts are added from (owner).
+function swWho(){
+  var ax=document.getElementById('axOvl'),sw=document.getElementById('swapOvl');
+  if(ax&&ax.classList.contains('on')&&ax.classList.contains('inl'))return document.getElementById('axP2');
+  return sw&&sw.classList.contains('on')?document.getElementById('swapList'):null;
+}
 function swSee(){
   SWP.t=0;
-  var list=document.getElementById('swapList');if(!list)return;
+  var list=swWho();if(!list)return;
   var lr=list.getBoundingClientRect(),cvs=list.querySelectorAll('canvas[data-fig]');
   if(!lr.height)return;
   var vis=[];
@@ -16088,7 +16098,7 @@ function swSee(){
     if(r.bottom<lr.top-200)continue;
     if(r.top>lr.bottom+200)break;
     var L=figOf(c.getAttribute('data-fig'));if(!L)continue;
-    if(!c.hasAttribute('data-done')){c.setAttribute('data-done','1');try{figLive(c,L,.5);}catch(e){}}
+    if(!c.hasAttribute('data-done')){c.setAttribute('data-done','1');try{figLive(c,L,FIGLIB.kOf(L,performance.now()));}catch(e){}}
     if(r.bottom>lr.top&&r.top<lr.bottom)vis.push(c);
   }
   SWP.vis=vis;
@@ -16099,7 +16109,7 @@ function swSee(){
 // Less time while a finger is moving the list, so the scroll stays first.
 function swPlay(){
   SWP.raf=0;
-  var ov=document.getElementById('swapOvl');if(!ov||!ov.classList.contains('on')){SWP.vis=[];return;}
+  if(!swWho()){SWP.vis=[];return;}
   var n=SWP.vis.length;
   if(!document.hidden&&n){
     var t0=performance.now(),cap=Date.now()-SWP.scr<160?3:6;
@@ -16113,7 +16123,7 @@ function swPlay(){
   SWP.raf=requestAnimationFrame(swPlay);
 }
 function swFigs(){
-  var list=document.getElementById('swapList');if(!list)return;
+  var list=swWho();if(!list)return;
   if(!list._sw){list._sw=1;list.addEventListener('scroll',function(){SWP.scr=Date.now();if(!SWP.t)SWP.t=setTimeout(swSee,60);},{passive:true});}
   swSee();
 }
@@ -16466,7 +16476,7 @@ function mkTap(wk,dk){
   if(li>=0){doneTap(wk,dk,li);return;}   // complete, not locked: View workout or Do workout again
   openW(wk,dk);
 }
-var LP={t:null,fired:false,x:0,y:0};
+var LP={t:null,fired:false,x:0,y:0,el:null,at:0};
 function mkBindCards(){
   [].forEach.call(document.querySelectorAll('#weekCards .card,#extraCards .card'),function(el){
     var base=el.getAttribute('data-base'),xid=el.getAttribute('data-extra'),bon=el.getAttribute('data-bonus');
@@ -16481,10 +16491,10 @@ function mkBindCards(){
       for(var t=ev.target;t&&t!==el;t=t.parentNode){
         if(t.classList&&t.classList.contains('carddrag'))return;
       }
-      LP.fired=false;LP.x=ev.clientX;LP.y=ev.clientY;
+      LP.fired=false;LP.x=ev.clientX;LP.y=ev.clientY;LP.el=null;LP.at=Date.now();
       clearTimeout(LP.t);
       LP.t=setTimeout(function(){
-        LP.fired=true;
+        LP.fired=true;LP.el=bon?null:el;
         try{if(navigator.vibrate)navigator.vibrate(14);}catch(e){}
         // belt and braces: drop any selection the press already started before the sheet lands
         try{var s=window.getSelection();if(s&&s.removeAllRanges)s.removeAllRanges();}catch(e){}
@@ -16502,11 +16512,21 @@ function mkBindCards(){
       },520);
     });
     el.addEventListener('pointermove',function(ev){
-      if(Math.abs(ev.clientX-LP.x)>8||Math.abs(ev.clientY-LP.y)>8)clearTimeout(LP.t);
+      var far=Math.max(Math.abs(ev.clientX-LP.x),Math.abs(ev.clientY-LP.y));
+      if(far>8)clearTimeout(LP.t);
+      // Holding it anywhere and then moving carries it too (v5.456), the way icons move on a phone's
+      // own home screen: the menu the hold brought up steps aside for the card.
+      if(far>22&&LP.el===el&&!CDRAG){
+        LP.el=null;closeOvl('dayOvl');closeOvl('mkActOvl');
+        cardGrab(el,LP.x,LP.y,ev,LP.at);
+      }
     });
-    ['pointerup','pointerleave','pointercancel'].forEach(function(n){
-      el.addEventListener(n,function(){clearTimeout(LP.t);});
+    // Once the hold has gone off the finger belongs to the card, so the page must not scroll with it.
+    el.addEventListener('touchmove',function(ev){if((LP.el===el||CDRAG)&&ev.cancelable)ev.preventDefault();},{passive:false});
+    ['pointerup','pointercancel'].forEach(function(n){
+      el.addEventListener(n,function(){clearTimeout(LP.t);LP.el=null;setTimeout(function(){LP.fired=false;},90);});
     });
+    el.addEventListener('pointerleave',function(){clearTimeout(LP.t);});
     el.addEventListener('contextmenu',function(ev){ev.preventDefault();});
   });
 }
@@ -16529,7 +16549,7 @@ function dfAsk(k){
   DFDAY=k;
   var d=null;DAYS.forEach(function(x){if(x.k===k)d=x;});
   document.getElementById('dfTtl').textContent=d?d.n:'This day';
-  dfSay('What goes on it?');
+  dfSay('How do you want to make this workout?');
   document.getElementById('dfPicks').innerHTML=
     '<button class="ez-card" style="--i:0" onclick="dfBuild()"><span class="ez-art">'+WZ.fd[0]+'</span><span><b>I\'ll build it</b>'+
     '<small>Pick the exercises yourself</small></span></button>'+
@@ -16544,8 +16564,7 @@ function dfForge(){
   var have=DFKIT||ezKitShort((DB.ez||{}).kit);
   var T=[['gym','Gym','Everything a gym has'],['db','Dumbbells','A pair, and a bench if there is one'],
          ['none','Nothing','Your own bodyweight, anywhere']];
-  document.getElementById('dfTtl').textContent='What do you have?';
-  dfSay('');
+  dfSay('What do you have to train with?');
   document.getElementById('dfPicks').innerHTML=T.map(function(t,i){
     return '<button class="ez-card'+(have===t[0]?' on':'')+'" style="--i:'+i+'" onclick="dfForgeGo(\''+t[0]+'\')">'+
       '<span class="ez-art">'+WZ.kit[i===0?0:i===1?3:4]+'</span><span><b>'+t[1]+'</b><small>'+t[2]+'</small></span></button>';
@@ -16568,9 +16587,7 @@ var DFK={push:{n:'Push day',d:'Chest, shoulders and triceps',fig:'bench'},pull:{
   legs:{n:'Leg day',d:'Quads, glutes, hamstrings and calves',fig:'squat'},full:{n:'Full body day',d:'Every major muscle, a little of each',fig:'dead'}};
 var DFT=0;
 function dfKind(kit){
-  var d=null;DAYS.forEach(function(x){if(x.k===DFDAY)d=x;});
-  document.getElementById('dfTtl').textContent='What kind of day?';
-  dfSay('Built on '+(d?d.n:'this day')+', '+(kit==='db'?'with dumbbells':'for a gym')+'.');
+  dfSay('What kind of day do you want?');
   var f=forgeFocus();
   document.getElementById('dfPicks').innerHTML=
     '<button class="ez-card df-me" style="--i:0" onclick="dfKindGo(\''+f+'\')"><span class="ez-art">'+WZ.xp1[2]+'</span>'+
@@ -17124,7 +17141,7 @@ function savedApply(){
 }
 // The plus offers the three ways a workout appears, in the wizard's own cards (v5.237). Bring one
 // in used to be four taps down inside Backup & restore, where nobody would ever have found it.
-function dfSay(t){var e=document.getElementById('dfSub');if(e)e.textContent=t;}
+function dfSay(q,tip){var e=document.getElementById('dfPy');if(!e)return;e.innerHTML=q?pyroAsk(q,tip):'';if(q)pyroSpeak(e);}
 function svAdd(){
   DFDAY=null;
   document.getElementById('dfTtl').textContent='Add a workout';
@@ -17156,8 +17173,8 @@ function dayTiles(fn){
   }).join('')+'</div>';
 }
 function svForgeDay(){
-  document.getElementById('dfTtl').textContent='Which day?';
-  dfSay('');
+  document.getElementById('dfTtl').textContent='Forge me a workout';
+  dfSay('Which day is it for?');
   document.getElementById('dfPicks').innerHTML=dayTiles('svForgeOn');
 }
 function svForgeOn(k){closeOvl('savedOvl');dfAsk(k);dfForge();}
@@ -17527,9 +17544,12 @@ function mkActionsX(id){
 function openHeld(id){
   var o=document.getElementById(id);
   o.classList.add('on','fresh');
+  // Letting go can count as a tap on whatever the sheet put under the finger: the workout in the day
+  // sheet took it as its own and shut the sheet again (v5.456). While fresh, no tap counts.
+  if(!o._held){o._held=true;o.addEventListener('click',function(ev){if(o.classList.contains('fresh')){ev.stopPropagation();ev.preventDefault();}},true);}
   var clear=function(){o.classList.remove('fresh');};
-  setTimeout(clear,420);
-  ['pointerup','touchend','mouseup'].forEach(function(n){
+  if(!LP.fired)setTimeout(clear,420);
+  ['pointerup','touchend','mouseup','pointercancel','touchcancel'].forEach(function(n){
     document.addEventListener(n,function h(){document.removeEventListener(n,h);setTimeout(clear,60);});
   });
 }
@@ -25847,25 +25867,44 @@ function pumpGo(){
   openW('pump');
 }
 // The quick timer is two barrels (v5.440, owner picked C of three): minutes 0 to 10, seconds in
-// fifteens like the rest pill's plus and minus. It moves the way the weight barrel does.
+// fifteens like the rest pill's plus and minus. It moves the way the weight barrel does, and a tap
+// on the number in the middle types it, for an exact 1:25 (v5.456). A typed number that is not one
+// of the barrel's own gets a stop of its own there, as a weight that is not a half does.
 var QT=90,QTB=null;
 function qtFmt(x){return Math.floor(x/60)+':'+('0'+(x%60)).slice(-2);}
-function qtWheel(id,vals,txt,onset){
-  var el=document.getElementById(id),n=vals-1,pool=[],raf=0,prev=0,D={pos:0,vel:0,to:null,drag:null,tick:0};
+function qtWheel(id,stops,cap,txt,onset){
+  var el=document.getElementById(id),V=stops.slice(),n=V.length-1,pool=[],raf=0,prev=0,D={pos:0,vel:0,to:null,drag:null,tick:0};
   for(var k=0;k<7;k++){var d=document.createElement('div');d.className='it';d.setAttribute('aria-hidden','true');el.appendChild(d);pool.push(d);}
-  el.setAttribute('aria-valuemin',txt(0));el.setAttribute('aria-valuemax',txt(n));
+  el.setAttribute('aria-valuemin',txt(0));el.setAttribute('aria-valuemax',txt(cap));
   function lim(x){return Math.max(0,Math.min(n,x));}
   D.at=function(){return lim(Math.round(D.to!==null?D.to:D.pos));};
+  D.val=function(){var t=D.typing(),v=t?parseInt(t.value,10):NaN;return v>=0?Math.min(cap,v):V[D.at()];};   // the button follows the typing
+  // The stops with v among them; the barrel stays on the number it was showing.
+  function stop(v){
+    var was=V[D.at()];
+    V=stops.concat(stops.indexOf(v)<0?[v]:[],stops.indexOf(was)<0&&was!==v?[was]:[]).sort(function(a,b){return a-b;});
+    n=V.length-1;D.drag=null;D.vel=0;D.to=null;D.pos=D.tick=V.indexOf(was);
+  }
+  D.typing=function(){return el.querySelector('.ed-typein');};
+  D.type=function(){
+    if(D.typing())return;
+    var t=document.createElement('input'),done=false;
+    t.className='ed-typein';t.inputMode='numeric';t.maxLength=2;t.enterKeyHint='done';t.setAttribute('aria-label','Type the '+el.getAttribute('aria-label').toLowerCase());t.value=txt(D.val());
+    el.appendChild(t);t.focus();t.select();
+    t.oninput=function(){t.value=t.value.replace(/\D/g,'');onset(false);};
+    t.onblur=function(){if(done)return;done=true;var v=parseInt(t.value,10);t.remove();if(v>=0)D.roll(Math.min(cap,v));};
+    t.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();e.stopPropagation();t.blur();}};
+  };
   function paint(){
     var base=Math.round(D.pos);
     pool.forEach(function(d,k){
       var i=base+k-3,a=(i-D.pos)*24;
       if(i<0||i>n){d.style.opacity=0;return;}
-      if(d._i!==i){d._i=i;d.textContent=txt(i);}
+      if(d._i!==V[i]){d._i=V[i];d.textContent=txt(V[i]);}
       d.style.transform='translateZ(-108px) rotateX('+a+'deg) translateZ(108px)';
       d.style.opacity=Math.pow(Math.max(0,Math.cos(a*Math.PI/180)),1.5);
     });
-    var v=txt(D.at());el.setAttribute('aria-valuenow',v);el.setAttribute('aria-valuetext',v);
+    var v=txt(D.val());el.setAttribute('aria-valuenow',v);el.setAttribute('aria-valuetext',v);
   }
   function loop(now){
     raf=0;var dt=prev?Math.min(3,(now-prev)/16.7):1,busy=false;prev=now;
@@ -25880,9 +25919,10 @@ function qtWheel(id,vals,txt,onset){
   }
   function kick(){if(!raf){prev=0;raf=requestAnimationFrame(loop);}}
   D.go=function(i){D.vel=0;D.to=lim(i);kick();};
-  D.put=function(i){D.drag=null;D.vel=0;D.to=null;D.pos=D.tick=lim(i);paint();};
+  D.roll=function(v){stop(v);D.go(V.indexOf(v));};
+  D.put=function(v){stop(v);D.pos=D.tick=V.indexOf(v);stop(v);paint();};
   el.onpointerdown=function(e){
-    if(D.drag||e.isPrimary===false)return;
+    if(D.drag||e.isPrimary===false||e.target.className==='ed-typein')return;
     initAudio();D.drag={y:e.clientY,y0:e.clientY,t0:performance.now(),far:0,h:[],spin:Math.abs(D.vel)>0.02};D.vel=0;D.to=null;
     try{el.setPointerCapture(e.pointerId);}catch(x){}kick();
   };
@@ -25893,10 +25933,10 @@ function qtWheel(id,vals,txt,onset){
   };
   el.onpointerup=el.onpointercancel=function(e){
     var G=D.drag;if(!G||e.isPrimary===false)return;D.drag=null;var h=G.h;
-    // a tap on the number above or below rolls to it
+    // a tap on the number above or below rolls to it, on the one in the middle types it
     if(e.type==='pointerup'&&G.far<7&&!G.spin&&performance.now()-G.t0<400){
-      var r=el.getBoundingClientRect(),off=r.top+r.height/2-e.clientY;
-      D.go(Math.round(D.pos)+(Math.abs(off)<25?0:off>0?1:-1));return;
+      var r=el.getBoundingClientRect(),off=r.top+r.height/2-e.clientY,mid=Math.abs(off)<25;
+      D.go(Math.round(D.pos)+(mid?0:off>0?1:-1));if(mid)D.type();return;
     }
     if(e.type==='pointerup'&&h.length>1&&performance.now()-h[h.length-1].t<60)
       D.vel=Math.max(-3,Math.min(3,h.reduce(function(a,x){return a+x.d;},0)/Math.max(16,h[h.length-1].t-h[0].t)*16));
@@ -25904,28 +25944,30 @@ function qtWheel(id,vals,txt,onset){
   };
   el.onwheel=function(e){e.preventDefault();D.go(D.at()+(e.deltaY<0?1:-1));};
   el.onkeydown=function(e){
+    if(e.target!==el)return;
     if(e.key==='ArrowUp'||e.key==='ArrowRight')D.go(D.at()+1);
     else if(e.key==='ArrowDown'||e.key==='ArrowLeft')D.go(D.at()-1);
+    else if(e.key==='Enter'||e.key===' ')D.type();
     else return;
     e.preventDefault();e.stopPropagation();
   };
   return D;
 }
-// Never under 0:15 and never over 10:00: at rest the seconds barrel rolls to a time it can run.
+// Never under five seconds and never over 10:00: at rest the seconds barrel rolls to a time it can run.
 function qtRead(still){
   if(!QTB)return;
-  var m=QTB[0].at(),s=QTB[1].at();
-  if(still&&m===0&&s===0&&!QTB[1].drag&&!QTB[0].drag)QTB[1].go(1);
-  if(still&&m===10&&s>0&&!QTB[1].drag&&!QTB[0].drag)QTB[1].go(0);
-  QT=Math.max(15,Math.min(600,m*60+s*15));
+  var m=QTB[0].val(),s=QTB[1].val(),busy=QTB.some(function(D){return D.drag||D.typing();});
+  if(still&&m===0&&s<5&&!busy)QTB[1].roll(15);
+  if(still&&m===10&&s>0&&!busy)QTB[1].roll(0);
+  QT=Math.max(5,Math.min(600,m*60+s));
   document.getElementById('qtGo').textContent='Start '+qtFmt(QT);
 }
 function qtSet(x){
-  if(!QTB)QTB=[qtWheel('qtMin',11,String,qtRead),qtWheel('qtSec',4,function(i){return ('0'+i*15).slice(-2);},qtRead)];
-  x=Math.max(15,Math.min(600,Math.round(x/15)*15));
-  QTB[0].put(Math.floor(x/60));QTB[1].put(x%60/15);qtRead();
+  if(!QTB)QTB=[qtWheel('qtMin',[0,1,2,3,4,5,6,7,8,9,10],10,String,qtRead),qtWheel('qtSec',[0,15,30,45],59,function(v){return ('0'+v).slice(-2);},qtRead)];
+  x=Math.max(5,Math.min(600,Math.round(x)||90));
+  QTB[0].put(Math.floor(x/60));QTB[1].put(x%60);qtRead();
 }
-function qtStart(){qtRead();closeOvl('timerOvl');DB.qt=QT;saveDB();startTimer(QT);}
+function qtStart(){QTB.forEach(function(D){var t=D.typing();if(t)t.blur();});qtRead();closeOvl('timerOvl');DB.qt=QT;saveDB();startTimer(QT);}
 function openTimerSheet(){
   initAudio();
   qtSet(DB.qt||90);   // the last time he started, 1:30 until there is one (v5.439)
@@ -26335,6 +26377,8 @@ function axFig(m){
 }
 function axIds(){var o=[];for(var k in EX){if(k.indexOf('p_')===0)continue;o.push(k);}return o;}
 function axMusHit(k,m){var x=mkFiltOf(m);return !!x&&x.g.indexOf(grpOf(k))>=0;}
+// A lift with no lifter of its own, mostly the ones a person makes, shows its muscle instead (v5.456).
+function axMusOf(k){var g=grpOf(k),m='';MUSCLE.forEach(function(x){if(!m&&x.g.indexOf(g)>=0)m=x.k;});return m;}
 // The last time each lift was done, one pass over the log, newest first.
 function axRecent(){
   var R={};
@@ -26394,6 +26438,7 @@ function axMus(m){
   axDraw();
   document.getElementById('axOvl').classList.add('inl');axGoSay();
   document.getElementById('axP2').scrollTop=0;
+  try{swFigs();}catch(e){}
   try{sfxTick&&sfxTick();}catch(e){}
 }
 function axSubSet(s){AX.sub=s||null;axDraw();document.getElementById('axP2').scrollTop=0;try{sfxTick&&sfxTick();}catch(e){}}
@@ -26406,36 +26451,37 @@ function axSearch(){
   axDraw();
   document.getElementById('axP2').scrollTop=0;
 }
-function axTog(k){
+function axTog(k,el){
   if(AX.here[k]&&AX.ctx!=='mk')return;
   var i=AX.sel.indexOf(k);
   if(i>=0)AX.sel.splice(i,1);else AX.sel.push(k);
-  axDraw(true);
+  if(el){el.classList.toggle('sel',i<0);axGoSay();}else axDraw(true);   // only its own tick changes, so the lifters play on
   try{sfxTick&&sfxTick();}catch(e){}
 }
 function axDraw(keep){
   var el=document.getElementById('axList');if(!el)return;
-  var q=AX.q.toLowerCase(),mine=[],rest=[],sub=null;
+  var q=AX.q.toLowerCase(),mine=[],rest=[],more=[],sub=null;
   if(AX.mus&&AX.sub)(AX_SUB[AX.mus]||[]).forEach(function(d){if(d[0]===AX.sub)sub=d[1];});
   axIds().forEach(function(k){
     if(q&&EX[k].name.toLowerCase().indexOf(q)<0)return;
-    if(AX.mus&&!axMusHit(k,AX.mus))return;
-    if(sub&&sub.indexOf(grpOf(k))<0)return;
+    // The box says it searches every lift, so a search inside a muscle ends with the others (v5.456).
+    if((AX.mus&&!axMusHit(k,AX.mus))||(sub&&sub.indexOf(grpOf(k))<0)){if(q)more.push(k);return;}
     (AX.rec[k]?mine:rest).push(k);
   });
   mine.sort(function(a,b){return AX.rec[b].i-AX.rec[a].i;});
-  rest.sort(function(a,b){return EX[a].name<EX[b].name?-1:1;});
+  [rest,more].forEach(function(l){l.sort(function(a,b){return EX[a].name<EX[b].name?-1:1;});});
   var n=0,CHK='<svg viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>';
   function it(k){
     var w=!!AX.here[k],lock=w&&AX.ctx!=='mk',s=AX.sel.indexOf(k)>=0,r=AX.rec[k];
     var sm=w?'Already in this workout':r?axLast(r):('starts '+esc(fmtLine(String(EX[k].sets||'').split('\n')[0])));
-    return '<div class="ax-it'+(s?' sel':'')+(lock?' inw':'')+'" onclick="axTog(\''+k+'\')"'+(keep?' style="animation:none"':' style="animation-delay:'+Math.min(n++,8)*25+'ms"')+'>'+
-      '<div>'+esc(EX[k].name)+'<small>'+sm+'</small></div>'+
+    return '<div class="ax-it'+(s?' sel':'')+(lock?' inw':'')+'" onclick="axTog(\''+k+'\',this)"'+(keep?' style="animation:none"':' style="animation-delay:'+Math.min(n++,8)*25+'ms"')+'>'+
+      (swPic(k)||'<span class="swpic own">'+(axFig(axMusOf(k))||logoSvg('',34))+'</span>')+'<div>'+esc(EX[k].name)+'<small>'+sm+'</small></div>'+
       (AX.ctx==='mk'&&DB.cex[k]?'<span class="ax-ed" onclick="event.stopPropagation();mkEditCex(\''+k+'\')" title="Edit" aria-label="Edit"><svg viewBox="0 0 20 20"><path d="M13.5 3.5l3 3-9 9H4.5v-3z"/></svg></span>':'')+
       '<u>'+CHK+'</u></div>';
   }
   var h=(mine.length?'<div class="ax-h">YOUR RECENT LIFTS</div>'+mine.map(it).join(''):'')+
-        (rest.length?'<div class="ax-h">'+(mine.length?'EVERYTHING ELSE \u00b7 A TO Z':'A TO Z')+'</div>'+rest.map(it).join(''):'');
+        (rest.length?'<div class="ax-h">'+(mine.length?'EVERYTHING ELSE \u00b7 A TO Z':'A TO Z')+'</div>'+rest.map(it).join(''):'')+
+        (more.length?'<div class="ax-h">OTHER MUSCLES</div>'+more.map(it).join(''):'');
   if(!h)h='<div class="ax-h">NOTHING MATCHES</div>';
   if(AX.ctx!=='built')h+='<div class="ax-mk" onclick="axNew()">'+PLUS+'<span>'+(axName()?'New exercise: '+esc(axName()):'New exercise of your own')+'</span></div>';
   var p=document.getElementById('axP2'),st=p.scrollTop;
@@ -26447,6 +26493,7 @@ function axDraw(keep){
     return '<div class="ax-ch'+(AX.sub===d[0]?' on':'')+'" onclick="axSubSet(\''+d[0]+'\')">'+axFig(d[0])+d[0]+'</div>';}).join(''):'';
   sb.scrollLeft=sl;
   axGoSay();
+  try{swFigs();}catch(e){}      // nothing to play until the list is the page showing
 }
 // The first page has muscles on it and no lifts (v5.453).
 function axGoSay(){
@@ -26547,134 +26594,158 @@ function exAddWrite(id,keep){
 // midpoints of every other card while they slid around underneath - which is where the finicky
 // feel came from: the index could flip back and forth over a single pixel of travel, and the
 // cards animating made the thing you were aiming at move as you aimed.
-// Now there is nothing to compute. The pointer is inside a day or it is not. That day lights up,
-// and the card lands in it. A day already holding two refuses and says so rather than silently
-// bouncing back.
+// Now there is nothing to compute. The finger is over a day or it is not. That day lights up and
+// the card lands in it. A day that is full refuses and says so rather than silently bouncing back.
+// And nothing on the board moves while the card is in the air (v5.456). A day used to open under the
+// finger, which slid the days below it down, so on the way down the next day was gone by the time
+// the finger got there. The room is made when the card is let go, the way the chains do it.
 var CDRAG=null;
 // How far the finger travels before the board is allowed to rearrange itself (v5.253). A long
 // press plants a finger and a planted finger wobbles; under this it is still a grab.
 var CDRAG_SLOP=16;
-function cardBind(){
-  [].forEach.call(document.querySelectorAll('#weekCards .carddrag,#extraCards .carddrag'),function(hd){
-    hd.addEventListener('pointerdown',function(ev){
-      var el=hd.parentNode&&hd.parentNode.parentNode?hd.parentNode.parentNode.parentNode:null;
-      if(!el||!el.getAttribute)return;
-      if(!el.getAttribute('data-base')&&!el.getAttribute('data-extra')&&!el.getAttribute('data-carry'))return;
-      // The card underneath carries both a tap-to-open and a hold-for-menu. Neither may fire
-      // from a grab on the grip, so the event stops here.
-      ev.preventDefault();ev.stopPropagation();
-      var sx=ev.clientX,sy=ev.clientY;
-      clearTimeout(hd._dt);
-      var cancel=function(){clearTimeout(hd._dt);hd._dt=null;off();};
-      var moved=function(m){if(Math.abs(m.clientX-sx)>8||Math.abs(m.clientY-sy)>8)cancel();};
-      var off=function(){
-        document.removeEventListener('pointermove',moved);
-        document.removeEventListener('pointerup',cancel);
-        document.removeEventListener('pointercancel',cancel);
-      };
-      document.addEventListener('pointermove',moved);
-      document.addEventListener('pointerup',cancel);
-      document.addEventListener('pointercancel',cancel);
-      hd._dt=setTimeout(function(){hd._dt=null;off();cardGrab(el,ev.clientX,sy);},420);
-    });
+// Picking something up by its lines, one way for a workout and for a lift (v5.456, owner: "When I
+// try to drag it, it doesn't do anything"). It used to want a still finger for 420ms and threw the
+// touch away the moment it moved, so the plain pull anybody tries first did nothing at all. Pulling
+// is enough now, and holding still works too. wait is how long a pull has to last before it counts,
+// for the one list that folds itself up to be sorted. tap is what a touch that never pulls does.
+function gripBind(hd,wait,start,tap){
+  hd.addEventListener('pointerdown',function(ev){
+    if(ev.isPrimary===false||ev.button>0)return;
+    // The card underneath carries both a tap-to-open and a hold-for-menu. Neither may fire
+    // from a grab on the grip, so the event stops here.
+    ev.preventDefault();ev.stopPropagation();
+    if(hd._off)hd._off();
+    var sx=ev.clientX,sy=ev.clientY,at=Date.now(),last=ev,t=null,pulled=false;
+    var off=hd._off=function(){
+      clearTimeout(t);hd._off=null;
+      document.removeEventListener('pointermove',mv);
+      document.removeEventListener('pointerup',up);
+      document.removeEventListener('pointercancel',up);
+    };
+    var go=function(){off();start(sx,sy,last,at);};
+    var mv=function(m){
+      if(m.pointerId!==ev.pointerId)return;
+      last=m;
+      if(pulled||(Math.abs(m.clientX-sx)<7&&Math.abs(m.clientY-sy)<7))return;
+      var left=wait-(Date.now()-at);pulled=true;
+      if(left<=0)go();else{clearTimeout(t);t=setTimeout(go,left);}
+    };
+    var up=function(m){
+      if(m.pointerId!==ev.pointerId)return;
+      off();if(tap&&!pulled&&m.type==='pointerup')tap();
+    };
+    document.addEventListener('pointermove',mv);
+    document.addEventListener('pointerup',up);
+    document.addEventListener('pointercancel',up);
+    t=setTimeout(go,260);
   });
 }
-// A real placeholder, because the old version could not answer "where within this day?" at all -
-// it only knew which day, so dragging the second workout above the first landed it back in second
-// and looked broken. The dragged card leaves the flow and follows the finger; a slot takes its
-// place and slides to wherever it would land. What you see is where it goes.
+function cardBind(){
+  [].forEach.call(document.querySelectorAll('#weekCards .carddrag,#extraCards .carddrag'),function(hd){
+    var el=hd.parentNode&&hd.parentNode.parentNode?hd.parentNode.parentNode.parentNode:null;
+    if(!el||!el.getAttribute)return;
+    if(!el.getAttribute('data-base')&&!el.getAttribute('data-extra')&&!el.getAttribute('data-carry'))return;
+    gripBind(hd,0,function(sx,sy,ev,at){cardGrab(el,sx,sy,ev,at);},function(){cardHop(el);});
+    // The lines move a workout, they never start one: a tap on them only shows that it lifts.
+    hd.addEventListener('click',function(ev){ev.stopPropagation();});
+  });
+}
+function cardMoves(){return sheetMotion()&&!!Element.prototype.animate;}
+function cardHop(el){
+  if(cardMoves())el.animate([{transform:'none'},{transform:'translateY(-6px) scale(1.02) rotate(-1.2deg)',offset:.42,easing:'ease-in'},{transform:'none'}],{duration:300,easing:'ease-out'});
+  try{vib(8);}catch(e){}
+}
 function dragCards(box){
   return [].slice.call(box.querySelectorAll('.card')).filter(function(c){return !c.classList.contains('cdrag');});
 }
+// The nearest day, so the gaps between them never put the light out. Well clear of the week there is
+// no day at all, and letting go there puts the card back where it came from (v5.456).
 function zoneAt(y){
-  var z=null;
-  [].forEach.call(document.querySelectorAll('#weekCards .daybox'),function(b){
-    var r=b.getBoundingClientRect();
-    if(y>=r.top&&y<=r.bottom)z={el:b,key:b.getAttribute('data-day'),bank:false};
+  var z=null,best=44;
+  [].forEach.call(document.querySelectorAll('#weekCards .daybox[data-day]'),function(b){
+    var r=b.getBoundingClientRect(),far=y<r.top?r.top-y:y>r.bottom?y-r.bottom:0;
+    if(r.height&&far<best){best=far||.01;z={el:b,key:b.getAttribute('data-day')};}
   });
-  if(!z){
-    var lbl=document.getElementById('extraLabel'),cards=document.getElementById('extraCards');
-    // Only while the Saved sheet is actually up (v5.260). A closed overlay still has these
-    // elements, and a hidden element measures as a zero box at the top of the screen, so
-    // without this gate every drag near the top of the board resolved to the bank.
-    var sv=document.getElementById('savedOvl');
-    if(lbl&&cards&&sv&&sv.classList.contains('on')){
-      var a=lbl.getBoundingClientRect(),c=cards.getBoundingClientRect();
-      if(y>=a.top&&y<=Math.max(c.bottom,a.bottom+70))z={el:cards,key:null,bank:true};
-    }
-  }
   return z;
 }
-// Handing a card out of the Saved sheet and onto the board (v5.260). The order is the whole
-// trick and it is all one task, so no frame is ever drawn mid handoff:
-//   1. cardStart measures the card WHERE IT STANDS, which means the sheet has to still be up.
-//   2. the card moves to the body, because position:fixed inside a display:none overlay is
-//      display:none too, and the sheet is about to become exactly that.
-//   3. the sheet falls away, leaving the card under the finger over the board.
-// The slot stays behind in #extraCards, so letting go without moving puts the card straight
-// back in Saved, which is what cardEnd already does with a slot that never left the bank.
-function cardGrab(el,sx,sy){
-  var inSheet=!!(el.closest&&el.closest('#savedOvl'));
+// Handing a card out of the Vault and onto the board (v5.260). cardStart measures the card where it
+// stands and lifts it into the page itself, so the sheet can fall away under it. Letting go without
+// reaching a day puts the card straight back.
+function cardGrab(el,sx,sy,ev,at){
+  if(CDRAG)return;
+  var id=el.getAttribute('data-extra');
+  // The month, or a week that is over, has no day to put it on: the board goes back to this week.
+  if(id&&(CAL.on||PW.off)){
+    CAL.on=false;PW.off=0;renderHome();
+    el=document.querySelector('#extraCards .card[data-extra="'+id+'"]');if(!el)return;
+  }
+  hintMark('grip');
   cardStart(el,sx,sy);
-  if(!inSheet||!CDRAG||!CDRAG.el)return;
-  document.body.appendChild(CDRAG.el);
-  CDRAG.orphan=true;    // cardEnd has to bin it: nothing puts a body child back in the flow
-  try{document.getElementById('savedOvl')._instant=1;}catch(e){}   // no leave: the card is in the air over the board
-  closeOvl('savedOvl');
+  CDRAG.at=at||Date.now();
+  if(ev&&ev.pointerId!=null)CDRAG.pid=ev.pointerId;
+  if(id){closeOvl('savedOvl');cardView();}
+  if(ev)cardMove(ev);
+}
+// As much of the week as fits, set while the sheet still covers it.
+function cardView(){
+  var w=document.getElementById('weekCards').getBoundingClientRect(),up=14,low=window.innerHeight-24,y=0;
+  if(w.bottom<low&&w.top<up)y=Math.max(w.bottom-low,w.top-up);
+  else if(w.top>up&&w.bottom>low)y=Math.min(w.top-up,w.bottom-low);
+  if(y)window.scrollTo({top:window.pageYOffset+y,behavior:'instant'});
 }
 function cardStart(el,sx,sy){
   var id=el.getAttribute('data-base')||el.getAttribute('data-extra')||el.getAttribute('data-carry');
   // Last week's copy (v5.342) is not in DB.days: it moves its own entry in DB.carry, and the same
   // workout may stand on its planned day too, so where it leaves from is read off the board.
-  var carry=!!el.getAttribute('data-carry');
+  var carry=!!el.getAttribute('data-carry'),box=el.closest?el.closest('.daybox'):null;
   // Any day can move, in progress or finished. Moving used to RENAME which weekday a workout was,
   // and a running session was anchored to that name; days are containers now, so the session
   // belongs to the workout and travels with it.
   dayMap();
-  var r=el.getBoundingClientRect();
-  var slot=document.createElement('div');
-  slot.className='dropslot';
-  slot.style.height=r.height+'px';
-  // the card's own gap, not the stylesheet's guess at it: a pixel of difference is a visible
-  // nudge of everything below the moment the card lifts (v5.243)
-  var cs=null;try{cs=getComputedStyle(el);}catch(e){}
-  slot.style.marginBottom=cs?cs.marginBottom:'';
-  el.parentNode.insertBefore(slot,el);
-  // Out of the flow, so the slot alone represents where it will land.
-  el.style.position='fixed';el.style.left=r.left+'px';el.style.top=r.top+'px';
-  el.style.width=r.width+'px';el.style.margin='0';
-  var db0=carry&&el.closest?el.closest('.daybox'):null;
-  CDRAG={el:el,id:id,carry:carry,slot:slot,from:carry?(db0?db0.getAttribute('data-day'):null):dayKeyOf(id),src:null,h:Math.round(r.height),
-         mb:slot.style.marginBottom,ghost:null,
-         dx:sx-r.left,dy:sy-r.top,cx:sx,cy:sy,cx0:sx,cy0:sy,mv:false,zone:null};
-  // The day it is leaving keeps the height it has right now, so the board under the finger does
-  // not move when the slot follows it somewhere else (v5.242).
-  var src=slot.parentNode;
-  if(src&&src.getBoundingClientRect){
-    CDRAG.src=src;
-    src.style.minHeight=Math.round(src.getBoundingClientRect().height)+'px';
-  }
-  // The 62px floor on every day is NOT applied here any more (v5.254): it moved the board 166px
-  // and the finger's own day 120px in one frame, which is the jerk the owner felt on the press
-  // and hold. cardApply adds it when the drag actually goes live.
+  var r=el.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight,x=r.left+(r.width-w)/2,y=r.top+(r.height-h)/2;
+  // Its place stays open while it is away, exactly its size, so nothing closes up behind it.
+  var hole=document.createElement('div'),cs=null;hole.className='dropslot';
+  try{cs=getComputedStyle(el);}catch(e){}
+  hole.style.height=h+'px';hole.style.marginBottom=cs?cs.marginBottom:'';
+  el.parentNode.insertBefore(hole,el);
+  // Out of the flow and into the page itself, so nothing it leaves behind can cut it off or carry it.
+  document.body.appendChild(el);
+  el.style.position='fixed';el.style.left=x+'px';el.style.top=y+'px';el.style.width=w+'px';el.style.height=h+'px';
+  el.style.transformOrigin=(sx-x)+'px '+(sy-y)+'px';
+  CDRAG={el:el,id:id,carry:carry,hole:hole,from:box?box.getAttribute('data-day'):dayKeyOf(id),w:w,h:h,
+         dx:sx-x,dy:sy-y,cx:sx,cy:sy,cx0:sx,cy0:sy,py:sy,line:null,idx:0,
+         mv:false,zone:null,lean:0,scale:1,t0:0,pid:null,at:0};
   el.classList.add('cdrag');
-  try{if(navigator.vibrate)navigator.vibrate(12);}catch(e){}
-  cardApply();requestAnimationFrame(cardAuto);
+  try{vib(12);sfxTick&&sfxTick();}catch(e){}
+  cardApply();requestAnimationFrame(cardFrame);
   document.addEventListener('pointermove',cardMove);
   document.addEventListener('pointerup',cardEnd);
   document.addEventListener('pointercancel',cardEnd);
 }
-// Every day opens up to receive the card, so on a short screen or a full week the last days are
-// under the edge. Holding the card near it brings them up, as it does with the lifts in a workout
-// (v5.455). Only while there is more week that way, and never from the spot it was picked up in.
-function cardAuto(now){
+// Every frame while a workout is in the hand. It comes up with a small lift, then rides a little
+// smaller than it was so the day under it stays in sight, and its far end trails the way a plate
+// held by one corner does (v5.456). Holding it near the top or bottom edge brings the rest of the
+// week up, as it does with the lifts in a workout (v5.455), only while there is more week that way,
+// and never from the spot it was picked up in.
+function cardFrame(now){
   var d=CDRAG;if(!d)return;
-  requestAnimationFrame(cardAuto);
-  var band=96,vh=window.innerHeight,v=d.cy<band?(d.cy-band)/band:d.cy>vh-band?(d.cy-vh+band)/band:0,dt=Math.min(40,now-(d.at||now));d.at=now;
-  if(!v){d.free=true;return;}
+  requestAnimationFrame(cardFrame);
+  var dt=Math.min(40,now-(d.f||now));d.f=now;if(!d.t0)d.t0=now;
+  if(cardMoves()){
+    var t=Math.min(1,(now-d.t0)/300),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+    d.scale=1-.1*e+.075*Math.sin(Math.PI*Math.min(1,t*1.15));
+    var want=MOTION==='full'&&dt?Math.max(-5,Math.min(5,(d.cy-d.py)/dt*5))-1*e:0;
+    d.py=d.cy;d.lean+=(want-d.lean)*(1-Math.pow(.004,dt/1000*3));
+    d.el.style.transform='scale('+d.scale.toFixed(4)+') rotate('+d.lean.toFixed(3)+'deg)';
+  }
+  var band=96,vh=window.innerHeight,v=d.cy<band?(d.cy-band)/band:d.cy>vh-band?(d.cy-vh+band)/band:0;
+  if(!v){d.free=true;d.run=0;return;}
   if(!d.mv||!d.free)return;
+  // It starts when a day is really cut off and stops once all of it shows. A slot opening on a week
+  // that already fits used to nudge the board, and the day under the finger became the next one.
   var w=document.getElementById('weekCards').getBoundingClientRect();
-  if(v>0?w.bottom<=vh-24:w.top>=48)return;
+  if(!d.run&&(v>0?w.bottom>vh-10:w.top<12))d.run=1;
+  if(!d.run||(v>0?w.bottom<=vh-24:w.top>=48)){d.run=0;return;}
   var y=window.pageYOffset,s=v*dt*.7;
   window.scrollTo({top:y+(s<0?Math.min(-1,s):Math.max(1,s)),behavior:'instant'});
   if(window.pageYOffset!==y)cardApply();
@@ -26684,151 +26755,164 @@ function cardApply(){
   // The card follows the finger from the first pixel. The BOARD does not (v5.253).
   d.el.style.left=(d.cx-d.dx)+'px';
   d.el.style.top=(d.cy-d.dy)+'px';
-  // A press and hold is a grab, not a move. cardStart calls this straight away, so the slot used
-  // to be sent to whatever day the finger resolved to on the very first frame, with no movement
-  // at all: the owner held Friday and was thrown up to Wednesday (2 Oct). It read as being
-  // shoved rather than offered a choice. Nothing on the board moves until the finger has
-  // travelled CDRAG_SLOP, which is more than a planted finger's own wobble and less than a
-  // deliberate drag. The flag is d.mv because cardEnd already refuses to commit a drop without
-  // it, so a hold and release is now properly a no-op as well.
+  // A press and hold is a grab, not a move (v5.253): no day lights until the finger has travelled
+  // CDRAG_SLOP, which is more than a planted finger's own wobble and less than a deliberate drag.
+  // cardEnd refuses to commit a drop without d.mv, so a hold and release changes nothing.
   if(!d.mv){
     if(Math.abs(d.cx-d.cx0)<CDRAG_SLOP&&Math.abs(d.cy-d.cy0)<CDRAG_SLOP)return;
     d.mv=true;
-    // Only now do the days open up to receive it, on a transition rather than in one frame.
-    var wcl=document.getElementById('weekCards');
-    if(wcl)wcl.classList.add('cdragging');
+    document.getElementById('weekCards').classList.add('cdragging');
   }
   var z=zoneAt(d.cy);
   if(d.zone&&(!z||z.el!==d.zone.el))d.zone.el.classList.remove('dropok','dropfull');
-  d.zone=z;d.overFull=null;
-  if(!z)return;
+  if(z&&(!d.zone||z.el!==d.zone.el))try{vib(6);}catch(e){}
+  d.zone=z;d.overFull=null;d.hole.classList.remove('on');
+  if(!z){cardLine(null);return;}
   // Same day means no new occupant, so the cap does not apply to reordering within one.
-  if(d.carry&&z.bank){d.zone=null;return;}
-  var here=(z.key&&z.key===d.from);
-  var count=z.bank?(DB.extra||[]).length:((DB.days[z.key]||[]).length);
-  var full=!d.carry&&!here&&(z.bank?count>=BANK_MAX:count>=DAY_MAX);
+  var full=!d.carry&&z.key!==d.from&&((DB.days[z.key]||[]).length>=DAY_MAX);
   z.el.classList.toggle('dropfull',full);
   z.el.classList.toggle('dropok',!full);
-  // Let go over a full day and the card goes back where it came from, with a word. The slot
-  // stays on the last day that had room, so without this the drop landed there silently (v5.414).
-  if(full){d.overFull=z.bank?'bank':z.key;return;}
-  // Where within the zone: above the midpoint of a card means before it.
-  var cards=dragCards(z.el),before=null;
-  for(var i=0;i<cards.length;i++){
-    var cr=cards[i].getBoundingClientRect();
-    if(d.cy<cr.top+cr.height/2){before=cards[i];break;}
+  // Let go over a full day and the card goes back where it came from, with a word (v5.414).
+  if(full){d.overFull=z.key;cardLine(null);return;}
+  // Where within the day: above the midpoint of a card means before it. A lit seam shows the spot,
+  // or its own place lights when that is where it would go back to.
+  var cards=dragCards(z.el),n=0,i,cr;d.idx=0;
+  for(i=0;i<cards.length;i++){
+    cr=cards[i].getBoundingClientRect();
+    if(d.cy<cr.top+cr.height/2)break;
+    n++;if(cards[i].getAttribute('data-base'))d.idx++;
   }
-  if(before){if(d.slot.nextSibling!==before)slotTo(z.el,before);}
-  else if(d.slot.parentNode!==z.el||d.slot.nextSibling)slotTo(z.el,null);
+  if(d.hole.parentNode===z.el&&dragCards(z.el).filter(function(c){return c.compareDocumentPosition(d.hole)&4;}).length===n){d.hole.classList.add('on');cardLine(null);}
+  else if(!cards.length||z.el.querySelector('.dayempty')&&n===cards.length)cardLine(null);     // the empty row itself lights
+  else cardLine(z.el,n<cards.length?cards[n].offsetTop-5:cards[n-1].offsetTop+cards[n-1].offsetHeight+1);
 }
-// Put the slot somewhere else without the board jumping: the place it leaves closes, the place
-// it arrives opens, both on the same curve (v5.243).
-function slotTo(parent,before){
-  var d=CDRAG;if(!d||!parent)return;
-  var old=d.slot.parentNode;
-  if(MOTION==='off'){
-    if(before)parent.insertBefore(d.slot,before);else parent.appendChild(d.slot);
-    return;
-  }
-  if(old){
-    // only one ghost at a time: a fast finger would otherwise leave a trail of closing gaps
-    if(d.ghost&&d.ghost.parentNode)d.ghost.parentNode.removeChild(d.ghost);
-    var g=document.createElement('div');
-    g.className='dropslot';
-    g.style.height=d.h+'px';g.style.marginBottom=d.mb;
-    old.insertBefore(g,d.slot);
-    d.ghost=g;
-    requestAnimationFrame(function(){
-      g.style.height='0px';g.style.marginBottom='0px';g.classList.add('shut');
-    });
-    setTimeout(function(){
-      if(g.parentNode)g.parentNode.removeChild(g);
-      if(d.ghost===g)d.ghost=null;
-    },330);   // must outlast the .26s slot transition above, or the closing gap is cut off
-  }
-  d.slot.style.height='0px';d.slot.style.marginBottom='0px';
-  if(before)parent.insertBefore(d.slot,before);else parent.appendChild(d.slot);
-  // read back once so the browser has a zero height to animate away from
-  void d.slot.offsetHeight;
-  d.slot.style.height=d.h+'px';d.slot.style.marginBottom=d.mb;
+function cardLine(box,y){
+  var d=CDRAG;if(!d)return;
+  if(!box){if(d.line&&d.line.parentNode)d.line.parentNode.removeChild(d.line);d.line=null;return;}
+  if(!d.line){d.line=document.createElement('div');d.line.className='dropline';}
+  if(d.line.parentNode!==box)box.appendChild(d.line);
+  d.line.style.top=Math.max(-3,y)+'px';
 }
 function cardMove(ev){
-  if(!CDRAG)return;
-  CDRAG.cx=ev.clientX;CDRAG.cy=ev.clientY;
-  // The two lines that used to live here were dead: one compared against a cy0 nothing ever
-  // set, so it read NaN and never fired, and the one under it set mv on any move at all.
-  // cardApply owns that decision now.
+  var d=CDRAG;
+  if(!d||(d.pid!=null&&ev.pointerId!==d.pid))return;    // a second finger never takes the card
+  d.cx=ev.clientX;d.cy=ev.clientY;
   cardApply();
 }
-function cardEnd(){
+// Where every day and every card stands, and afterwards each slides from there to its new place.
+function boardTops(){
+  var o={};
+  [].forEach.call(document.querySelectorAll('#weekCards .daybox[data-day],#foot'),function(b){
+    var k=b.getAttribute('data-day')||'foot';o[k]=b.getBoundingClientRect().top;
+    [].forEach.call(b.querySelectorAll('.card[data-base]'),function(c){o[k+'/'+c.getAttribute('data-base')]=c.getBoundingClientRect().top-o[k];});
+  });
+  return o;
+}
+function boardGlide(was){
+  if(!cardMoves())return;
+  var go=function(el,y){if(Math.abs(y)>.5&&Math.abs(y)<400)el.animate([{transform:'translateY('+y+'px)'},{transform:'none'}],{duration:270,easing:'cubic-bezier(.2,.7,.2,1)'});};
+  [].forEach.call(document.querySelectorAll('#weekCards .daybox[data-day],#foot'),function(b){
+    var k=b.getAttribute('data-day')||'foot',t=b.getBoundingClientRect().top;
+    if(was[k]===undefined)return;
+    [].forEach.call(b.querySelectorAll('.card[data-base]'),function(c){var w=was[k+'/'+c.getAttribute('data-base')];if(w!==undefined)go(c,w-(c.getBoundingClientRect().top-t));});
+    go(b,was[k]-t);
+  });
+}
+// Set down with some weight, the way the chains set one down (v5.436): it flies to its place, drops
+// the last few pixels, and the day takes it with sparks and a glow that cools. Going back where it
+// came from is the same flight with no landing.
+function cardLand(el,hand,hit,then){
+  if(!cardMoves()){if(hit){try{vib([18,24,10]);sfxLog();}catch(e){}}if(then)then();return;}
+  var r=el.getBoundingClientRect(),x=hand.x-(r.left+r.width/2),y=hand.y-(r.top+r.height/2),s=hand.w/r.width;
+  var box=el.closest?el.closest('.daybox'):null,hot='0 22px 30px -14px #000,0 0 38px -2px rgba(255,122,26,.75)';
+  if(box)box.style.zIndex=5;
+  el.style.zIndex=6;
+  var k=[{transform:'translate('+x+'px,'+y+'px) scale('+s+') rotate('+hand.a+'deg)',boxShadow:hot,borderColor:'#ff9a3c',easing:'cubic-bezier(.3,.6,.25,1)'}];
+  if(hit)k.push({transform:'translate(0,-9px) scale(1.012)',boxShadow:hot,borderColor:'#ff9a3c',offset:.76,easing:'cubic-bezier(.6,0,1,.7)'});
+  k.push({transform:'none'});
+  var a=el.animate(k,{duration:Math.round(Math.min(400,(hit?270:210)+Math.sqrt(x*x+y*y)*.45))}),done=false;
+  a.onfinish=a.oncancel=function(){
+    if(done)return;done=true;
+    if(box)box.style.zIndex='';el.style.zIndex='';
+    if(hit&&el.parentNode){
+      try{vib([18,24,10]);sfxLog();}catch(e){}
+      cardSpark(el.getBoundingClientRect());
+      if(MOTION==='full')el.animate([{transform:'none'},{transform:'translateY(2px) scale(1.004,.95)',offset:.35},{transform:'none'}],{duration:170,easing:'ease-out'});
+      el.classList.add('cset');setTimeout(function(){el.classList.remove('cset');},1500);
+    }
+    if(then)then();
+  };
+}
+function cardSpark(r){
+  if(MOTION!=='full')return;
+  var b=document.createElement('div'),n=16,i;b.className='cspk';
+  b.style.left=r.left+'px';b.style.top=(r.bottom-3)+'px';b.style.width=r.width+'px';
+  document.body.appendChild(b);
+  for(i=0;i<n;i++){
+    var e=document.createElement('i'),dx=(i/(n-1)-.5)*46+(Math.random()-.5)*56,up=14+Math.random()*44,t=Math.atan2(dx,up)*57.3;
+    e.style.left=(i/(n-1)*100)+'%';b.appendChild(e);
+    e.animate([{transform:'rotate('+t+'deg) scaleY(1)',opacity:1},
+      {transform:'translate('+(dx*.62)+'px,'+(-up)+'px) rotate('+t+'deg) scaleY(1.5)',opacity:1,offset:.45},
+      {transform:'translate('+dx+'px,'+(-up*.35)+'px) rotate('+(180-t)+'deg) scaleY(.5)',opacity:0}],{duration:360+Math.random()*260,easing:'cubic-bezier(.15,.6,.5,1)',fill:'both'});
+  }
+  setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b);},700);
+}
+function cardEnd(ev){
+  var d=CDRAG;
+  if(!d||(ev&&d.pid!=null&&ev.pointerId!==d.pid))return;
   document.removeEventListener('pointermove',cardMove);
   document.removeEventListener('pointerup',cardEnd);
   document.removeEventListener('pointercancel',cardEnd);
-  var d=CDRAG;if(!d)return;CDRAG=null;
-  var box=d.slot.parentNode,key=null,bank=false;
-  if(box){
-    // Back in the bank, which now means the card was grabbed in the Saved sheet and let go
-    // without reaching a day. Put the sheet back up: that is where it came from (v5.260).
-    if(box.id==='extraCards'){bank=true;savedShow();}
-    else key=box.getAttribute&&box.getAttribute('data-day');
-  }
-  // Index is read off the slot's own position, so it is exactly what was on screen.
-  var idx=0;
-  if(box){
-    var kids=[].slice.call(box.children);
-    for(var i=0;i<kids.length;i++){
-      if(kids[i]===d.slot)break;
-      if(kids[i].getAttribute&&(kids[i].getAttribute('data-base')||kids[i].getAttribute('data-extra')))idx++;
+  CDRAG=null;
+  // Down, across and up again faster than anybody carries something to a day is a brush on the way
+  // past, and a touch the phone took away was never let go on purpose. Both put the card back.
+  var put=d.mv&&!(ev&&ev.type==='pointercancel')&&Date.now()-d.at>=300;
+  var key=put&&!d.overFull&&d.zone?d.zone.key:null,idx=d.idx;
+  // Where the card in the hand is, before anything is redrawn: that is where the one in the week starts.
+  var hr=d.el.getBoundingClientRect(),hand={x:hr.left+hr.width/2,y:hr.top+hr.height/2,w:d.w*d.scale,a:d.lean},was=boardTops();
+  var nm=String((W[d.id]||{}).name||'Workout').replace('Optional: ',''),did=false,back=null;
+  if(key&&d.carry){
+    if(key!==d.from&&DB.carry&&DB.carry.ws===weekStartTs()){
+      var cs=function(to){(DB.carry.items||[]).forEach(function(x){if(x.id===d.id)x.dk=to;});saveDB();};
+      cs(key);did=true;
+      back=function(){if(!DB.carry||DB.carry.ws!==weekStartTs())return;cs(d.from);renderHome();};
+    }
+  }else if(key){
+    var before=JSON.stringify(DB.days),spot=wkSpot(d.id);
+    planDropFrom(d.id,d.from||null);
+    DB.days[key]=DB.days[key]||[];
+    if(DB.days[key].indexOf(d.id)<0)DB.days[key].splice(Math.min(idx,DB.days[key].length),0,d.id);
+    did=JSON.stringify(DB.days)!==before;
+    if(did){
+      moveWeekLogs(d.id,d.from||null,key);              // the session goes with it (v5.240)
+      saveDB();mergeCustom();
+      if(key!==d.from)back=function(){moveWeekLogs(d.id,key,d.from||null);spot();};
     }
   }
-  [].forEach.call(document.querySelectorAll('.dropok,.dropfull'),function(x){x.classList.remove('dropok','dropfull');});
-  if(d.ghost&&d.ghost.parentNode)d.ghost.parentNode.removeChild(d.ghost);
-  if(d.src)d.src.style.minHeight='';
-  var wc2=document.getElementById('weekCards');
-  if(wc2)wc2.classList.remove('cdragging');
-  if(d.slot.parentNode)d.slot.parentNode.removeChild(d.slot);
-  d.el.classList.remove('cdrag');
-  d.el.style.position='';d.el.style.left='';d.el.style.top='';d.el.style.width='';d.el.style.margin='';
-  // A card handed over from the Saved sheet was moved to the body to survive the sheet closing,
-  // and nothing downstream puts a body child back into a list. Clearing its drag styles just
-  // dropped it into the page as a full width duplicate at the bottom, which is what it did on
-  // the first run of this. renderHome redraws the real one from the data, so bin this one.
-  if(d.orphan&&d.el.parentNode===document.body)document.body.removeChild(d.el);
-  if(d.carry){
-    if(d.mv&&key&&key!==d.from&&DB.carry&&DB.carry.ws===weekStartTs()){
-      (DB.carry.items||[]).forEach(function(x){if(x.id===d.id)x.dk=key;});
-      saveDB();try{sfxLog();}catch(e){}
-    }
-    renderHome();return;
-  }
-  if(d.mv&&d.overFull){
-    mkNote(d.overFull==='bank'?VAULT_FULL:daysName(d.overFull)+' already holds '+DAY_MAX+' workouts.');
-    if(!d.from&&!bank)savedShow();
-    renderHome();return;
-  }
-  if(d.mv&&(key||bank)){
-    var here=(key&&key===d.from);
-    if(bank){
-      if((DB.extra||[]).length>=BANK_MAX&&(DB.extra||[]).indexOf(d.id)<0){
-        mkNote(VAULT_FULL);
-      }else{
-        planDropFrom(d.id,d.from||null);
-        DB.extra=DB.extra||[];
-        if(!planOnBoard(d.id)&&DB.extra.indexOf(d.id)<0)DB.extra.splice(Math.min(idx,DB.extra.length),0,d.id);
-        saveDB();mergeCustom();try{sfxLog();}catch(e){}
-      }
-    }else if(!here&&(DB.days[key]||[]).length>=DAY_MAX){
-      mkNote(daysName(key)+' already holds '+DAY_MAX+' workouts.');
-    }else{
-      var wasOn=d.from||null;                 // the day it is leaving, for its session (v5.240)
-      planDropFrom(d.id,wasOn);
-      DB.days[key]=DB.days[key]||[];
-      if(DB.days[key].indexOf(d.id)<0)DB.days[key].splice(Math.min(idx,DB.days[key].length),0,d.id);
-      moveWeekLogs(d.id,wasOn,key);
-      saveDB();mergeCustom();try{sfxLog();}catch(e){}
-    }
-  }
+  if(d.hole.parentNode)d.hole.parentNode.removeChild(d.hole);
+  document.getElementById('weekCards').classList.remove('cdragging');
   renderHome();
+  boardGlide(was);
+  var said=function(){
+    if(put&&d.overFull)mkNote(daysName(d.overFull)+' already holds '+DAY_MAX+' workouts.');
+    else if(back)undoOffer(nm+' is on '+daysName(key)+'.',function(){var t=boardTops();back();boardGlide(t);});
+  };
+  if(did||d.from){
+    // In the week, the drawn card does the flying, so what lands is what is there.
+    if(d.el.parentNode)d.el.parentNode.removeChild(d.el);
+    var q=d.carry?'[data-carry="'+d.id+'"]':'[data-base="'+d.id+'"]',el=document.querySelector('#weekCards .daybox[data-day="'+(did?key:d.from)+'"] .card'+q);
+    if(el)cardLand(el,hand,did,said);else said();
+  }else{
+    // Back to the Vault: the sheet comes up again and the card in the hand flies into its place there.
+    savedShow();
+    var ex=document.querySelector('#extraCards .card[data-extra="'+d.id+'"]'),gone=function(){if(ex)ex.style.visibility='';if(d.el.parentNode)d.el.parentNode.removeChild(d.el);said();};
+    if(!ex||!cardMoves())gone();
+    else{
+      var r=ex.getBoundingClientRect(),st=d.el.style;
+      st.transform='';st.transformOrigin='50% 50%';st.left=r.left+'px';st.top=r.top+'px';st.width=r.width+'px';st.height=r.height+'px';
+      ex.style.visibility='hidden';cardLand(d.el,hand,false,gone);
+    }
+  }
 }
 function daysName(k){
   for(var i=0;i<DAYS.length;i++)if(DAYS[i].k===k)return DAYS[i].n;
@@ -26840,29 +26924,14 @@ function daysName(k){
 var DRAG=null;
 function blkBind(){
   [].forEach.call(document.querySelectorAll('#sBody .exdrag'),function(hd){
-    // A drag used to begin on touch-down, so brushing the handle on the way past moved the
-    // exercise. It waits for a held press now - the same 520ms and 8px the rest of the app
-    // uses to tell a press from a tap. The handle keeps touch-action:none, so it still does
-    // not scroll; what changes is that a brush no longer counts as a grab.
-    hd.addEventListener('pointerdown',function(ev){
-      var el=hd.closest('.blk');if(!el)return;
-      ev.preventDefault();ev.stopPropagation();
-      var sx=ev.clientX,sy=ev.clientY;
-      clearTimeout(hd._dt);
-      var cancel=function(){clearTimeout(hd._dt);hd._dt=null;off();};
-      var moved=function(m){if(Math.abs(m.clientX-sx)>8||Math.abs(m.clientY-sy)>8)cancel();};
-      var off=function(){
-        document.removeEventListener('pointermove',moved);
-        document.removeEventListener('pointerup',cancel);
-        document.removeEventListener('pointercancel',cancel);
-      };
-      document.addEventListener('pointermove',moved);
-      document.addEventListener('pointerup',cancel);
-      document.addEventListener('pointercancel',cancel);
-      hd._dt=setTimeout(function(){
-        hd._dt=null;off();
-        blkStart(el,sy);
-      },520);
+    // A drag used to begin on touch-down, so brushing the handle on the way past moved the exercise.
+    // So a pull has to last 200ms before the list folds up for it, and a touch that is over in less
+    // than 450 moves nothing: that is somebody scrolling past (v5.456; it was a still press of 520ms,
+    // and pulling the lines did nothing at all).
+    gripBind(hd,200,function(sx,sy,ev,at){
+      var el=hd.closest('.blk');if(!el||DRAG)return;
+      blkStart(el,sy);
+      if(DRAG){DRAG.at=at;if(ev){DRAG.pid=ev.pointerId;blkMove(ev);}}
     });
   });
 }
@@ -26944,14 +27013,15 @@ function blkAuto(){
   if(d.sc.scrollTop!==before)blkApply();
 }
 function blkMove(ev){
-  if(!DRAG)return;
+  if(!DRAG||(DRAG.pid!=null&&ev.pointerId!==DRAG.pid))return;
   DRAG.cy=ev.clientY;
   // Edge auto-scroll only starts once the finger has actually travelled: a stationary
   // grab inside the bottom band would otherwise scroll the list and reorder the day.
   if(Math.abs(ev.clientY-DRAG.y0)>6)DRAG.mv=true;
   blkApply();
 }
-function blkEnd(){
+function blkEnd(ev){
+  if(DRAG&&ev&&DRAG.pid!=null&&ev.pointerId!==DRAG.pid)return;
   document.removeEventListener('pointermove',blkMove);
   document.removeEventListener('pointerup',blkEnd);
   document.removeEventListener('pointercancel',blkEnd);
@@ -26963,7 +27033,7 @@ function blkEnd(){
   d.blks.forEach(function(el){el.style.transform='';});
   d.el.classList.remove('dragging');
   document.getElementById('sBody').classList.remove('rearrange');
-  var moved=d.mv&&d.to!=null&&d.to!==d.i;
+  var moved=d.mv&&d.to!=null&&d.to!==d.i&&!(ev&&ev.type==='pointercancel')&&Date.now()-(d.at||0)>=450;
   if(moved){
     var bl=edBlocks(CUR);
     bl.splice(d.to,0,bl.splice(d.i,1)[0]);
@@ -26995,7 +27065,7 @@ function bindExHold(){
       if(Math.abs(ev.clientX-LP.x)>8||Math.abs(ev.clientY-LP.y)>8)clearTimeout(LP.t);
     });
     ['pointerup','pointerleave','pointercancel'].forEach(function(n){
-      el.addEventListener(n,function(){clearTimeout(LP.t);});
+      el.addEventListener(n,function(){clearTimeout(LP.t);if(n==='pointerup')setTimeout(function(){LP.fired=false;},90);});
     });
     el.addEventListener('contextmenu',function(ev){ev.preventDefault();});
   });
@@ -27011,17 +27081,15 @@ function bindExHold(){
 // The two questions, each a full page of the welcome screen. Swapping stages drops .on,
 // forces a reflow and puts it back, so the mark, rule, title and new picks all rise again:
 // the second question arrives the way the first did. Motion Off skips the rise (CSS).
-function wcStage(sub,picks,intro){
+function wcStage(q,tip,picks){
   var w=document.getElementById('welcome');
-  var wi=document.getElementById('wcIntro');
-  wi.textContent=intro||'';
-  wi.style.display=intro?'':'none';
-  document.getElementById('wcS').textContent=sub;
+  document.getElementById('wcPy').innerHTML=pyroAsk(q,tip);
   document.getElementById('wcPicks').innerHTML=picks;
   w.classList.remove('on');void w.offsetWidth;
   w.setAttribute('aria-hidden','false');
-  w.classList.add('on');
+  w.classList.add('on');w.scrollTop=0;
   document.body.classList.add('wcon');
+  pyroSpeak(document.getElementById('wcPy'));
 }
 // showFirstRun, frStart, frTour and wcHide lived here: the pre-wizard first run, reachable
 // only through `if(!EZ_ON)` in offerStart, and EZ_ON has been a pinned true since v5.0.
@@ -27053,7 +27121,7 @@ function wcSafetyDraw(){
       '<button class="wc-yn-b'+(v===true?' on':'')+'" data-k="'+k+'" data-v="1" onclick="wcSafeSet(\''+k+'\',true)">Yes</button>'+
       '</div>';
   }
-  wcStage('Glad you are here. Two quick questions first',
+  wcStage('I’m Pyro, the heart of the forge.','Two quick questions before we start.',
     '<div class="wc-q">Any injury, pain, or medical condition that currently limits how you move or exercise?'+pair('q1')+'</div>'+
     '<div class="wc-q">Has a doctor ever told you to avoid or limit exercise?'+pair('q2')+'</div>'+
     '<div class="wc-note">Forge gives general fitness guidance, not medical advice. Exercise is your own decision and your own risk. By continuing you accept that, the <a href="terms.html" target="_blank" rel="noopener" style="color:inherit">terms of use</a> and the <a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">privacy policy</a>.</div>'+
@@ -27081,7 +27149,7 @@ function wcSafeGo(){
   DB.safety={q1:WC_SAFE.q1,q2:WC_SAFE.q2,ack:1,at:new Date().toISOString().slice(0,10)};   // ack: the not-medical-advice and privacy line was on screen when CONTINUE was pressed
   saveDB();
   if(WC_SAFE.q1||WC_SAFE.q2){
-    wcStage('One thing before you start',
+    wcStage('One thing before you start.','',
       '<div class="wc-q" style="text-align:left">Forge is yours to use either way. With what you answered, the right first move is showing your plan to a doctor or a qualified trainer before going hard. Build the week here, bring it to them, and start once they have seen it.</div>'+
       '<button class="wc-pick" onclick="wcAsk()"><b>Understood</b><small>Take me to the start</small></button>');
     return;
@@ -27094,8 +27162,7 @@ function wcAsk(){
   // wizard's own cards (v5.169): a picture at the left, the two the brief asked for, so the welcome
   // and the ritual behind it read as one thing. The hammer over the anvil is the wizard's own
   // 6-months-to-2-years picture, reused on purpose: it is the moment the forging starts.
-  wcStage('Where do you want to start?',
-    pyroRow('I’m Pyro. I keep the fire going while you train. Where do we start?')+
+  wcStage('Where do you want to start?','',
     '<button class="ez-card" style="--i:0" onclick="wcPick(0)"><span class="ez-art">'+WZ.wc[0]+'</span><span><b>I know what I\'m building</b>'+
     '<small>Start with an empty week</small></span></button>'+
     '<button class="ez-card" style="--i:1" onclick="wcPick(1)"><span class="ez-art">'+WZ.xp1[2]+'</span><span><b>Build one for me</b>'+
@@ -27105,7 +27172,6 @@ function wcAsk(){
     // everything. Owner picked the card (A) over a quiet button underneath.
     '<button class="ez-card" style="--i:2" onclick="wcPick(2)"><span class="ez-art">'+WZ.wc[1]+'</span><span><b>I have a backup</b>'+
     '<small>Bring your history back from a Forge file</small></span></button>');
-  pyroSpeak(document.getElementById('wcPicks'));
 }
 // 0 = their own week, 1 = one laid out for them. Both land on the same screen afterwards, and
 // both hand over to the tour offer - whichever they picked, this is still a first launch.
@@ -27154,6 +27220,13 @@ function pyroRow(tip){
   if(!tip)return '';
   return '<div class="pyro-row">'+pyroSvg()+'<div class="pyro-say" data-tip="'+esc(tip)+'" aria-label="Pyro says: '+esc(tip)+'"><span class="py-said"></span><span class="py-rest"></span></div></div>';
 }
+// Pyro asking (v5.456, owner: "it should be the mascot asking the questions"). The question is in
+// his bubble, big, with one line of his own under it that comes up once he has said it. Every
+// question of the first run, of Forge me a week and of a day's plus is asked this way.
+function pyroAsk(q,tip){
+  return '<div class="pyro-row ask">'+pyroSvg()+'<div class="pyro-say" role="heading" aria-level="2" data-tip="'+esc(q)+'" aria-label="'+esc(q+(tip?' '+tip:''))+'">'+
+    '<b><span class="py-said"></span><span class="py-rest"></span></b>'+(tip?'<small>'+esc(tip)+'</small>':'')+'</div></div>';
+}
 var PYRO_GRIN='<path d="M45.8 77H54.2Q54.2 82.5 50 82.5Q45.8 82.5 45.8 77Z" fill="#1a0b04" stroke="#1a0b04" stroke-width="1.2" stroke-linejoin="round"/><ellipse cx="50" cy="81" rx="2.1" ry="1.2" fill="#e8607a"/>';
 // One short act for the Pyro inside `id`: jolt (startled), hop, cheer, nod or party. The face goes
 // with it, and he is back to his ordinary self when it is over.
@@ -27180,15 +27253,16 @@ function pyroSpeak(root){
   clearInterval(PYRO_T);
   var say=root&&root.querySelector('.pyro-say');if(!say)return;
   var tip=say.getAttribute('data-tip')||'',a=say.querySelector('.py-said'),b=say.querySelector('.py-rest'),mo=root.querySelector('.py-mo');
-  if(MOTION==='off'){a.textContent=tip;b.textContent='';return;}
+  var ask=!!say.querySelector('small'),done=function(){if(ask)say.classList.add('done');};
+  if(MOTION==='off'){a.textContent=tip;b.textContent='';done();return;}
   var i=0,open=false;
   a.textContent='';b.textContent=tip;
   PYRO_T=setInterval(function(){
     if(!say.isConnected){clearInterval(PYRO_T);return;}
     i++;a.textContent=tip.slice(0,i);b.textContent=tip.slice(i);
     if(i%3===0&&tip.charAt(i-1)!==' '){try{sfxPyro();}catch(e){}open=!open;if(mo)mo.innerHTML=open?PYRO_OPEN:PYRO_SMILE;}
-    if(i>=tip.length){clearInterval(PYRO_T);if(mo)mo.innerHTML=PYRO_SMILE;}
-  },30);
+    if(i>=tip.length){clearInterval(PYRO_T);if(mo)mo.innerHTML=PYRO_SMILE;done();}
+  },say.parentNode.classList.contains('ask')?21:30);
 }
 var EZ={step:0,level:null,days:null,goal:null,kit:null};
 // The art: raw ore, a worked ingot, a finished blade - how far along the metal is, which
@@ -27345,7 +27419,7 @@ function ezDays(){
 // working weights are, and what alternating weeks means. An empty s draws nothing.
 fcAdd(WZ.week,'<rect x="4" y="12" width="84" height="70" rx="8" style="fill:#f3e6d0;stroke:none"/><path d="M4 31V20a8 8 0 0 1 8-8H80a8 8 0 0 1 8 8v11z" style="fill:#4f8dff;stroke:none"/><path d="M14 21.5H27M35 21.5H48M56 21.5H69" style="fill:none;stroke:#ffffff;stroke-width:3.8;stroke-linecap:round"/><path d="M15 39h8a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3zM52.2 39h8a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3zM70.8 39h8a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3zM33.6 58.5h8a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3z" style="fill:#ff8a1f;stroke:none"/><path d="M33.6 39h8a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3zM15 58.5h8a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3zM52.2 58.5h8a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3z" style="fill:#d8c6a6;stroke:none"/><g transform="translate(71 66) rotate(-45) scale(.88)"><rect x="-6" y="-2" width="12" height="46" rx="5" style="fill:#140c08;stroke:none"/><rect x="-21" y="-21" width="42" height="25" rx="6" style="fill:#140c08;stroke:none"/><rect x="-3.6" y="0" width="7.2" height="41" rx="3.6" style="fill:#b8713a;stroke:none"/><rect x="-3.6" y="0" width="2.6" height="41" rx="1.3" style="fill:#d99a5c;stroke:none"/><rect x="-18" y="-18" width="36" height="19" rx="4" style="fill:#8fa3b8;stroke:none"/><rect x="-18" y="-18" width="36" height="7" rx="3.5" style="fill:#c3d2e0;stroke:none"/><rect x="-5.4" y="-1" width="10.8" height="5" rx="2" style="fill:#ffc65a;stroke:none"/></g>');
 var EZ_STEPS=[
-  {t:'Have you followed a training plan before?',s:'',
+  {t:'Have you followed a training plan before?',
    p:'No wrong answers here. I just need to know where you’re starting from.',
    k:'xp1',opts:function(){return [
     // Three choices (v5.312, owner): past six months the other two questions say more about a
@@ -27356,30 +27430,30 @@ var EZ_STEPS=[
     [0,'Never','This would be my first',WZ.xp1[1]],
     [1,'Less than 6 months','Started one, life happened',WZ.xp1[2]],
     [2,'More than 6 months','Programs are how I train',WZ.xp1[3]]];}},
-  {t:'Do you know the weights you normally use?',s:'Roughly what you use on your main exercises, without checking anywhere.',
+  {t:'Do you know the weights you normally use?',
    p:'A rough guess is fine. I’ll start you light and we go up from there.',
    k:'xp2',opts:function(){return [
     [0,'No, I don’t track','The weights and I are strangers',WZ.xp2[0]],
     [1,'For a couple of lifts','The big ones, roughly',WZ.xp2[1]],
     [2,'Yes, for most','Burned into memory',WZ.xp2[2]]];}},
-  {t:'The last three months, honestly?',s:'',
+  {t:'How much did you train the last three months?',
    p:'Be honest with me. A slow start is still a start.',
    k:'xp3',opts:function(){return [
     [0,'Not training right now','Starting fresh, or coming back',WZ.xp3[0]],
     [1,'On and off','Some weeks yes, some weeks no',WZ.xp3[1]],
     [2,'Twice a week or more','Nearly every week, showing up',WZ.xp3[2]]];}},
-  {t:'How many days a week?',s:'',
+  {t:'How many days a week can you train?',
    p:'Pick what you can keep up on a bad week, not on your best one.',
    k:'days',opts:function(){return ezDays().map(function(d){return [d[0],d[1],d[2],d[3]];});}},
   // Still a constraint, not a preference: how the person's weeks RUN. Most repeat; the classic
   // beginner barbell programs alternate two workouts across three days, A B A then B A B,
   // which one board cannot say (v5.114).
-  {t:'One week, or two that alternate?',s:'Most plans repeat the same week. Some swap two workouts back and forth, so one week is A B A and the next is B A B.',
-   p:'Not sure? One week is the simple choice.',
+  {t:'One week, or two that take turns?',
+   p:'Most plans repeat one week. With two, workouts swap back and forth: A B A, then B A B. Not sure? One week is the simple choice.',
    k:'weeks',skip:function(){return !ezVet();},opts:function(){return [
     [1,'One week','The same days every week',WZ.weeks[0]],
     [2,'Two weeks','They take turns. You get a second board to flip to',WZ.weeks[1]]];}},
-  {t:'How long is a session?',s:'',
+  {t:'How much time do you have for a workout?',
    p:'Count the time you really have. A short day you finish beats a long one you skip.',
    k:'len',opts:function(){return [
     [30,'30 minutes','The big lifts only. Nothing extra',WZ.len[0]],
@@ -27388,7 +27462,7 @@ var EZ_STEPS=[
   // A CONSTRAINT, not a preference - see the rule in CLAUDE.md. What you own changes which lift
   // fills a slot; it never changes which muscles the week trains. Asking "what do you want to
   // work" would; asking "what have you got" does not.
-  {t:'What do you train with?',s:'',
+  {t:'What do you train with?',
    p:'This only changes which exercises I pick. Every muscle still gets trained.',
    k:'kit',opts:function(){return [
     ['gym','A gym','Machines, bars, cables: the full room',WZ.kit[0]],
@@ -27396,7 +27470,7 @@ var EZ_STEPS=[
     ['dbb','Dumbbells and a bench','Or a sturdy chair to lie back on',WZ.kit[2]],
     ['dbo','Just dumbbells','No bench, no bar',WZ.kit[3]],
     ['none','Nothing but a floor','Bodyweight only, anywhere',WZ.kit[4]]];}},
-  {t:'What is it for?',s:'',
+  {t:'What are you training for?',
    p:'Last one. Tap it and I’ll forge your week.',
    k:'goal',opts:function(){return [
     ['strong','Get strong','Heavy weight, five reps at a time, long rests',WZ.goal[0]],
@@ -27452,9 +27526,7 @@ function ezRender(){
   var st=EZ_STEPS[EZ.step];
   document.getElementById('ezDots').innerHTML=EZ_STEPS.map(function(_,i){
     return '<i'+(i<=EZ.step?' class="on"':'')+'></i>';}).join('');
-  var sub=(typeof st.s==='function'?st.s():st.s)||'';
-  var h='<div class="ez-t">'+st.t+'</div>'+(sub?'<div class="ez-s">'+sub+'</div>':'<div class="ez-s" style="margin:0;height:14px"></div>');
-  h+=pyroRow(st.p);
+  var h=pyroAsk(st.t,st.p);
   st.opts().forEach(function(o,n){
     h+='<button class="ez-card" style="--i:'+n+'" onclick="ezPick(\''+st.k+'\','+(typeof o[0]==='string'?'\''+o[0]+'\'':o[0])+',this)">'+
        '<span class="ez-art">'+o[3]+'</span><span><b>'+o[1]+'</b><small>'+o[2]+'</small></span></button>';

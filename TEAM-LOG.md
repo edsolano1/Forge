@@ -11,6 +11,13 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 24 Dec 2026, computer chat: v5.456, drag with a plain pull, Pyro asks, lifters in the add list, exact timer (lead)
+- Dragging a workout by its lines did nothing unless the finger was held still first. A plain pull lifts it now. The day under it lights up, the week stays still until it is let go, then the card lands with sparks. It works from the Workout Vault, between days, and by holding anywhere on a card and moving.
+- Pyro asks every setup question himself, at the top, with the answers under him: the first run, Forge me a week, and the plus on a day. The question for a day is How do you want to make this workout?
+- Add an exercise shows the lifter doing each lift. Searching inside a muscle also finds lifts from the others.
+- Quick timer: tap the number in the middle to type an exact time, like 1:25.
+- On a short phone the welcome starts at its top. It used to cut the logo off.
+
 ### 24 Dec 2026, computer chat: v5.455, drag a workout to a day under the edge (lead)
 - The days open up while a workout is being dragged, which pushed Friday and Saturday off the bottom of a short screen with no way to reach them. Holding the card near the edge scrolls the week now, up or down.
 
