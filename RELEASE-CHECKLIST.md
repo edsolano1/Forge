@@ -401,14 +401,12 @@ How to get there: Choose "Swap this exercise" in the exercise More menu in a ses
 
 ## Quick timer (timerOvl)
 How to get there: Tap the stopwatch icon button in the top bar of the home screen.
-- The title is "Quick timer" and a line says it starts a rest timer without logging a set.
-- A tall bar (the heat bar) is dragged up or down to choose the time, from 0:15 at the bottom to 5:00 at the top in 15 second steps, with a tick sound at each step.
-- A big time number and the words "Drag up for more" sit beside the bar.
-- The bar fill rises as you drag.
-- The sheet always opens at 0:15.
-- The Start button reads "Start 0:15" and updates to the chosen time.
-- Tapping Start closes the sheet and starts the rest timer pill with that time.
-- No way to type a time is offered.
+- The title is "Quick timer".
+- Two barrels: minutes 0 to 10, seconds 0, 15, 30, 45, with a tick at each step. Tap a number to type an exact time.
+- A typed second like 25 is on the barrel only while it stands there. Roll off it and it is gone.
+- The sheet opens on the last time you started.
+- The Start button follows the barrels and what you type.
+- Tapping Start closes the sheet and starts the rest timer with that time.
 
 ## Pump Day (pumpOvl)
 How to get there: Tap the Pump Day card in Workout Vault or on the home screen, or the Pump Day side tab, once at least one kind is unlocked and no Pump Day is in progress.
@@ -562,19 +560,20 @@ How to get there: "I'll build it" from a chooser or an empty day, the plus in Wo
 - Toggle "Mark done / Done this week" marks the workout finished for the week without logging; tapping again undoes it.
 - Toggle "Required" is ticked by default; unticking makes the workout optional, and re ticking restores it.
 - "Duplicate" (own workouts only) makes a copy in Saved.
-- Work list: heading "The work"; empty state "Nothing here yet. Add your first exercise."
-- Each exercise card shows a grip (not shown when inside a superset), the name, and a remove (bin) button.
+- Work list: one card a lift. An empty one has only its two buttons.
+- Each exercise card shows a grip (not shown when inside a superset), the name, how to do it when there is a guide, and three dots.
 - Dragging the grip up or down reorders and saves on release; a superset or circuit moves as a block, and the list scrolls when a dragged row nears the top or bottom edge.
-- Removing an exercise with typed numbers or logged sets asks "Remove [name]? Its sets go with it." with Remove or Keep.
+- Three dots, Remove this lift: with typed numbers or logged sets it asks "Remove [name]? Its sets go with it." with Remove or Keep.
 - Any removal shows a 5 second UNDO bar that restores the exercise and its superset links.
-- A dropdown on each exercise chooses what a set counts in: Weight and reps, Reps only, Seconds for lifts; Minutes, Calories, Seconds for cardio.
+- Three dots, Count it in: Weight and reps, Reps only, Seconds for lifts; Minutes, Calories, Seconds for cardio. A change has Undo.
 - Changing the unit resets the number to the new unit's starting value (45 sec, 20 min, 200 cal, 10 reps); Weight and reps to Reps only keeps the reps.
-- Assisted machines show a tag "assisted, less is more".
-- Each set has its own line "Set 1, Set 2 ...", with weight and reps boxes for weight work or one box with a unit word for other kinds.
-- Weight box is limited to 2000 and reps to 999; negative or zero reps are corrected.
-- Each set has a clock button for its own rest (shows "none" or a time like 1:30); tapping opens minute and second boxes (0 to 30 min, 0 to 59 sec) with OK, and 0:00 sets it to none.
-- A minus and plus stepper under the sets changes the set count from 1 to 12 (minus is disabled at 1, plus at 12); plus copies the last set.
-- A "Superset" button on each exercise not already in a run opens the superset picker.
+- Assisted machines say "Less is harder" under the name.
+- Each set is one row: pounds, reps and rest, or one number and rest for other kinds.
+- Tap a number: a panel comes up with that set on barrels, pounds with the half, reps, and rest, each in its own window with a small icon. Done or the back button puts it away.
+- Turn a barrel, or tap the window and type. Weight goes to 2000, reps to 999, rest to 10:00 (125 is 1:25, 90 is 1:30).
+- Sets right under it with the same number follow it. Sets above it stay.
+- Add a set copies the last one and stays under your thumb, up to 12. The bin on the panel takes the set away, with Undo. The last set cannot be taken away.
+- Three dots, Superset with another lift, opens the superset picker.
 - A superset or circuit group shows a header "Superset · n" (or "Circuit · n" for three or more) with an "Unlink" link; unlinking a group down to one exercise dissolves it.
 - "Add an exercise" at the end of the list opens the exercise picker (axOvl).
 - The final button reads "Done" (or the save word) and closes the builder; saving with no name shows the naming message.
@@ -954,6 +953,16 @@ Walks and workouts share one card (v5.447)
 - Tap a day with only a walk: only that walk stays. Whole week brings the rest back.
 - Open a walk, go back with the arrow and with the phone's back button: same spot in the list.
 - Settings, Your data, Rewind to a day: the question names how many workouts and walks come off.
+
+The builder sets a set on barrels (v5.459)
+- Open a workout to edit it: it looks like the workout screen, with pounds, reps and rest in a row for every set and no icons on the page.
+- Tap a weight: three windows come up, Pounds with its half in one, Reps, Rest, each with a small icon. Nothing overlaps.
+- Turn the pounds: the set you tapped and the same ones under it follow. Stop on a number and let go: it stays.
+- Tap a window and type with the keyboard up: the set stays in sight over the panel.
+- Tap Add a set four times without moving your thumb: four new sets, and the panel is on the last one.
+- Bin, then Undo: the set is back where it was. Leave the builder: the Undo note goes too.
+- Quick timer: type 25 seconds, then roll: 25 is gone and only 0, 15, 30, 45 are left.
+- Add two lifts: both light up for a moment.
 
 A saved workout from the plus, the last time on a hook (v5.458)
 - Tap the plus on a day with something in your Vault: three answers, the last one Use a saved one. Pick a workout: it is on that day, with Undo. With an empty Vault there are two answers.

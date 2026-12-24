@@ -1004,71 +1004,17 @@ body.light .dayact.del{--bad:#b1332c;}
 /* What the block is, stated rather than asked for - it took the name box's place in the row */
 /* A run of exercises, drawn as one bracketed group rather than as a box you had to make first.
    The rows keep their own shape inside it - it is a relationship, not a container. */
-/* Per-set editing. Shut, it is one quiet line of text - the common case is three sets of one
-   number and this must not get in the way of it. Open, it is a numbered row per set, and the
-   summary above dims because the lines are what gets saved from then on. */
-/* What the set is counted in, asked first because it decides what the rest of the row means.
-   Full width and on its own line - it is the question the others hang off, not a peer of them. */
-/* The quiet version (v5.246): no label, no box, the measure and the state of the sets on one
-   line that sits under the name instead of competing with it. */
-.mk-meas.quiet{gap:7px;margin:4px 0 2px;}
-.mk-meas.quiet .mk-sel{border-color:transparent;background:transparent;padding-left:0;
-  font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--txt3);}
-.mk-same{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3);}
-/* The one line that opens or closes the per-set view. Faint, under the sets, so it reads as an
-   offer rather than a control competing with the numbers. */
-.mk-ps-link{display:flex;align-items:center;gap:6px;width:100%;margin:2px 0 0;padding:9px 2px;
-  border:0;background:none;cursor:pointer;color:var(--txt3);
-  font-family:var(--sans);font-size:13px;text-align:left;}
-.mk-ps-link span{font-family:var(--mono);font-size:13px;}
-@media (hover:hover){.mk-ps-link:hover{color:var(--gold);}}
-.mk-meas{display:flex;align-items:center;gap:10px;margin:9px 0 2px;}
-.mk-meas > span{font-family:var(--mono);font-size:13px;letter-spacing:.09em;text-transform:uppercase;
-  color:var(--txt3);flex-shrink:0;}
-.mk-meas .mk-sel{flex:1;min-width:0;}
-/* fits its contents rather than the card, which is what left the row mostly blank */
-.mk-meas .mk-sel.auto{flex:0 1 auto;width:auto;min-width:0;}
-/* Not a control. It is a fact about the exercise, so it reads as text - the bordered chip beside
-   the name looked like a button, and a button that does nothing when you press it is worse than
-   no button. It also only ever appeared on assisted machines, which from the outside looked like
-   it appearing on the first item at random. */
-.mk-inv{font-size:11px;line-height:1.35;color:var(--gold);opacity:.85;
-  border:0;padding:0;background:none;letter-spacing:0;font-family:var(--sans);}
-/* a set's own rest, on the set's own line */
+/* the exact rest in the workout screen's own edit sheet */
 .mk-sr{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;margin-left:auto;
   padding:5px 9px 5px 7px;border-radius:8px;border:1px solid var(--line);background:transparent;
   color:var(--txt3);cursor:pointer;transition:.15s;
   font-family:var(--mono);font-size:10px;letter-spacing:.04em;}
-.mk-sr svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5;
-  stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
-.mk-sr:hover{color:var(--go);border-color:color-mix(in srgb,var(--go) 45%,var(--line));}
 .mk-sr.open{cursor:default;gap:4px;padding:5px 7px;border-color:color-mix(in srgb,var(--go) 45%,var(--line));}
 .mk-sr em{font-family:var(--mono);font-size:10px;font-style:normal;color:var(--txt3);}
 .mk-num.sm{width:42px;flex:0 0 42px;padding-left:6px;padding-right:4px;}
-/* "Set 1" needs room that a bare digit did not */
-.mk-ps-n{font-family:var(--mono);font-size:13px;letter-spacing:.05em;color:var(--txt3);
-  width:auto;min-width:44px;flex-shrink:0;text-align:left;}
-.mk-ps-row{flex-wrap:wrap;}
-.mk-perset{margin-top:8px;}
 .mk-rest-ok{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--go);
   background:transparent;border:1px solid color-mix(in srgb,var(--go) 45%,var(--line));
   border-radius:6px;padding:5px 8px;cursor:pointer;}
-.mk-ps-list{margin-top:9px;display:flex;flex-direction:column;gap:7px;}
-.mk-ps-row{display:flex;align-items:center;gap:6px;}
-.mk-ps-x{color:var(--txt3);font-size:13px;flex-shrink:0;}
-.mk-ps-u{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--txt3);flex-shrink:0;}
-/* Fixed width, not stretched. A dead hang is counted in one number and a full-width box for it
-   read as a mistake - a huge field with two characters in it, next to another huge field. The
-   row is now as wide as what it holds, so a one-number exercise is visibly a one-number
-   exercise. */
-.mk-ps-row .mk-num{width:76px;flex:0 0 76px;min-width:0;}
-/* Inside a superset frame the row loses ~20px to the group's border and padding, and at
-   360px CSS - the cover screen, which is also the ordinary phone width - the trailing unit
-   label missed the line by 4px and wrapped under the set number. The inputs give back what
-   the frame takes; measured on the device, 68px seats the row with room to spare and still
-   holds four digits. Nothing changes outside a group. */
-.mk-grp .mk-ps-row .mk-num{width:68px;flex:0 0 68px;}
-.mk-ps-list{align-items:flex-start;}
 .mk-grp{border:1px solid color-mix(in srgb,var(--go) 34%,var(--line));border-radius:12px;
   background:color-mix(in srgb,var(--go) 5%,transparent);padding:9px 9px 1px;margin-bottom:11px;}
 .mk-grp-h{display:flex;align-items:center;gap:8px;padding:0 3px 8px;}
@@ -1123,21 +1069,6 @@ body.light .dayact.del{--bad:#b1332c;}
   stroke-linecap:round;stroke-linejoin:round;}
 .mk-ic:hover{color:var(--go);border-color:color-mix(in srgb,var(--go) 40%,transparent);
   background:color-mix(in srgb,var(--go) 10%,transparent);}
-/* rest, as a glass and a time */
-/* the end of the set list, faint enough to read as a boundary rather than a fifth control.
-   mk-foot seats it beside the superset chain on one line; the stepper keeps the left half. */
-.mk-foot{display:flex;align-items:center;gap:8px;margin-top:9px;}
-.mk-foot .mk-setadj{margin-top:0;flex:1;}
-.mk-foot .mk-link{padding:8px 10px;}
-.mk-setadj{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:9px;
-  padding:7px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--line) 70%,transparent);
-  background:color-mix(in srgb,var(--txt3) 6%,transparent);}
-.mk-setadj > span{font-family:var(--mono);font-size:13px;letter-spacing:.09em;color:var(--txt3);
-  min-width:52px;text-align:center;}
-.mk-adj{width:36px;height:36px;padding:0;border-radius:8px;border:1px solid var(--line);
-  background:transparent;color:var(--txt2);font-size:16px;line-height:1;cursor:pointer;transition:.15s;}
-.mk-adj:hover:not(.off){color:var(--go);border-color:var(--go);}
-.mk-adj.off{opacity:.3;cursor:default;}
 /* the handle, and the only part of the row that starts a drag */
 .mk-grip{display:inline-flex;align-items:center;justify-content:center;width:32px;height:36px;
   flex-shrink:0;color:var(--txt3);cursor:grab;touch-action:none;}
@@ -1153,18 +1084,6 @@ html.mo-off .mk-dragging > [data-k]{transition:none;}
 /* Option B, behind MK_FOLDDRAG: while sorting every card is only its name line. */
 .mk-sorting .mk-row > :not(.mk-rt),.mk-sorting .mk-grp > .mk-row > :not(.mk-rt){display:none;}
 .mk-sorting .mk-row{padding-top:10px;padding-bottom:10px;}
-/* Delete looks like delete. An x is the glyph for "close this", which is why it makes people
-   hesitate over a control that actually throws work away. */
-.mk-x{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;
-  flex-shrink:0;padding:0;border-radius:8px;border:1px solid transparent;background:transparent;
-  color:var(--txt3);cursor:pointer;transition:.15s;}
-.mk-x svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;
-  stroke-linecap:round;stroke-linejoin:round;}
-.mk-x:hover{color:var(--txt);border-color:var(--line);}
-/* .mk-inv is declared once, above, as text. The bordered chip that used to be declared HERE was
-   later in the sheet and therefore winning - the third time a duplicate class has quietly beaten
-   its own replacement in this file. Worth checking for before styling anything that already
-   exists. */
 /* both halves named, one lit */
 /* Adding a second workout to a day that already has one. Deliberately quieter than the empty-day
    offer: that one is an invitation to start, this one is a way to add, and a full-width dashed
@@ -1178,10 +1097,6 @@ html.mo-off .mk-dragging > [data-k]{transition:none;}
 .dayhead-add svg{width:13px;height:13px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;}
 .mk-num{width:56px;padding:9px 4px;text-align:center;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--txt);font-family:var(--mono);font-size:13px;}
 .mk-num:focus{outline:none;border-color:var(--go);}
-.mk-sel{padding:9px 8px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--txt2);font-family:inherit;font-size:13px;}
-/* .mk-x:hover and .mk-x svg were declared a SECOND time here, 20 lines below the real ones,
-   and won. The delete control hovered plain grey instead of red and drew 13px instead of 15,
-   which is the exact opposite of the intent stated above it. Found by the trap sweep. */
 .mk-add{margin:2px 0 10px;padding:12px;border-radius:10px;border:1px dashed var(--line);text-align:center;font-size:13px;letter-spacing:.05em;color:var(--txt3);cursor:pointer;transition:.15s;}
 .mk-add:hover{color:var(--go);border-color:color-mix(in srgb,var(--go) 45%,var(--line));}
 .mk-empty{padding:14px 2px 4px;font-size:13px;color:var(--txt3);}
@@ -2374,46 +2289,46 @@ body.forge .ins-m{border:0;border-top:1px solid #2c1b11;border-radius:0;padding:
 body.forge .ins-m em{font-style:normal;color:var(--txt);}
 body.forge #instrOvl .sheet-btns .btn{border-radius:999px;padding:0;border:1px solid #4a2c1c;background:#130c09;color:var(--txt2);font-family:var(--sans);letter-spacing:0;text-transform:none;height:48px;font-weight:600;font-size:16px;}
 /* the builder cards */
-body.forge .mk-row{background:linear-gradient(180deg,#1a100b,#100907);border:1px solid #6a3f26;border-top-color:#8a5433;border-left:1px solid #6a3f26;border-radius:14px;padding:12px 14px 12px;gap:10px;
-  box-shadow:inset 0 1px 0 rgba(255,215,170,.14),0 12px 24px -12px rgba(0,0,0,.95);}
-body.forge .mk-row.ing{border-left-color:#4a3a6a;}
-body.forge .mk-rn{font-family:'Marcellus',serif;font-weight:400;font-size:16px;color:#fff6e6;white-space:normal;line-height:1.2;}
-body.forge .mk-row .mk-ic{border-radius:12px;border:1px solid #4a2c1c;border-top-color:#6a3f26;background:#130c09;color:var(--txt2);width:40px;height:40px;}
+/* Building a workout looks like doing one (v5.459, owner picked "Barrels below" of three): the workout
+   screen's own card, a row a set, the weight, the reps and the rest each a cell to tap. The dropdown,
+   the clock beside every set and the big sets bar are gone. Every set is still its own row (v5.307). */
+body.forge .mk-row{display:block;background:#0e0806;border:1px solid #3a2214;border-top-color:#4a2c1c;border-radius:12px;padding:0;margin:0 0 10px;box-shadow:0 10px 22px -12px rgba(0,0,0,.9);overflow:hidden;}
+body.forge .mk-rt{gap:8px;padding:8px 8px 8px 12px;background:#130c09;border-bottom:1px solid #2a1810;}
+body.forge .mk-rn{font-family:'Marcellus',serif;font-weight:400;font-size:17px;color:#fff6e6;white-space:normal;line-height:1.2;}
+.mk-rn small{display:block;margin-top:2px;font:500 13px/1.3 var(--sans);color:var(--gold);}
+.mk-rowacts{gap:6px;margin:0;}.mk-rowacts .ex-more{width:40px;height:40px;padding:0;}
+.mkt-h,.mkt-r{display:grid;grid-template-columns:18px repeat(3,minmax(0,1fr));gap:8px;align-items:center;}
+.mkt.two .mkt-h,.mkt.two .mkt-r{grid-template-columns:18px repeat(2,minmax(0,1fr));}
+.mkt-h{padding:9px 12px 3px;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-align:center;color:var(--txt3);}
+.mkt-r{position:relative;margin:0 8px;padding:6px 4px;border-radius:14px;cursor:pointer;transition:background .2s,box-shadow .2s;}
+.mkt-n{font-family:var(--mono);font-size:13px;text-align:center;color:var(--txt3);}
+.mkt-c{appearance:none;display:block;width:100%;min-width:0;min-height:44px;margin:0;padding:0;border:1px solid #3a2214;border-radius:999px;background:#130c09;color:var(--txt);
+  font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:18px;font-weight:600;letter-spacing:-.02em;text-align:center;cursor:pointer;transition:border-color .2s,background .2s,color .2s,transform .2s cubic-bezier(.2,1.6,.4,1);}
+.mkt-c[data-f=t]{font-size:16px;color:var(--txt2);}
+.mkt-c:active{transform:scale(.96);}
+.mkt-r.on{background:rgba(255,138,31,.09);box-shadow:0 0 0 1.5px #ff9a3c,0 0 16px rgba(255,138,31,.35);z-index:1;}
+.mkt-r.on .mkt-c{border-color:#8a5433;background:#1f1109;color:#fff6e6;}
+.mkt-r .mkt-c.nw{color:#ffc65a;border-color:#c9862a;}      /* a number that is changing, on every set it changes */
+.mkt-add{appearance:none;display:flex;align-items:center;justify-content:center;gap:9px;width:calc(100% - 24px);min-height:46px;margin:4px 12px 6px;padding:0;border:0;border-top:1px solid #1e120c;background:none;font:500 15px var(--sans);color:var(--txt2);cursor:pointer;}
+.mkt-add svg{width:16px;height:16px;fill:none;stroke:#3ecf8e;stroke-width:2.4;stroke-linecap:round;}
+.mkt-add:active{color:#fff6e6;transform:scale(.98);}
+.mkt.full{padding-bottom:10px;}
+.mkt-c:focus-visible,.mkt-add:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+#mkMoreU{margin-bottom:16px;}#mkMoreU .preset{min-height:52px;padding:6px;border-radius:16px;line-height:1.15;}
+#mkMoreL .sslink{width:20px;height:20px;margin:0;}#mkMoreL .xm-row.red{color:#ff8b80;}#mkMoreL .xm-row.red svg{stroke:#ff8b80;}
 /* One drag handle for the whole app (v5.307, owner): three lines, bare, the mark the board and
    the workout screen already use. The builder had six dots in a ring, which read as a button. */
 body.forge .mk-grip{width:26px;height:32px;border:0;background:transparent;color:var(--txt3);margin-left:-5px;}
 body.forge .mk-grip svg{width:18px;height:18px;stroke-width:1.8;stroke-linecap:round;}
-body.forge .mk-meas{display:flex;align-items:center;gap:8px;}
-body.forge .mk-meas > span:first-child{font-family:var(--mono);font-weight:600;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--txt3);}
-body.forge .mk-row .mk-sel{border-radius:999px;background:#0e0806;border:1px solid #3a2214;color:var(--txt2);font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:13px;min-height:40px;padding:0 14px;}
-/* and the quiet one keeps the type but loses the pill (v5.246): it is a line about the
-   exercise, not a control to aim at. */
-body.forge .mk-row .mk-meas.quiet .mk-sel{border-color:transparent;background:transparent;padding:4px 0;}
-body.forge .mk-ps-list{gap:6px;align-items:stretch;}
-body.forge .mk-ps-row{flex-wrap:nowrap;border:1px solid #3a2214;border-radius:999px;background:#0e0806;gap:4px;min-height:48px;padding:3px 4px 3px 12px;box-sizing:border-box;}
-body.forge .mk-ps-n{font-family:var(--mono);font-weight:600;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--txt3);min-width:44px;}
-body.forge .mk-ps-row .mk-num{background:transparent;font-family:var(--mono);font-weight:600;color:#fff6e6;width:60px;flex:0 1 60px;height:40px;min-width:0;box-sizing:border-box;border:1px solid #4a2c1c;border-radius:10px;font-size:18px;padding:0 2px;}
-body.forge .mk-ps-row .mk-num:focus{background:#1a100b;box-shadow:0 0 0 1px #a0521c;}
-body.forge .mk-grp .mk-ps-row .mk-num{width:54px;flex:0 1 54px;}
-body.forge .mk-ps-row .mk-num.sm{width:46px;flex:0 1 46px;}
-body.forge .mk-ps-x,body.forge .mk-ps-u{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--txt3);}
-body.forge .mk-ps-row .mk-sr{margin-left:auto;padding:0 10px;border:1px solid #3a2214;background:transparent;color:var(--txt3);height:40px;border-radius:20px;font-size:11px;}
-/* The open rest editor takes a line of its own (v5.405). Beside the weight and reps it squeezed
-   them to 19px on the cover screen, and 110 read as 11. */
-body.forge .mk-ps-row.resting{flex-wrap:wrap;border-radius:24px;padding-bottom:6px;row-gap:6px;}
-body.forge .mk-ps-row .mk-sr.open{flex:1 0 100%;margin:0 8px 0 -8px;padding:6px 0 0 8px;height:auto;border:0;border-top:1px solid #3a2214;border-radius:0;box-sizing:border-box;gap:6px;width:100%;}
 body.forge .mk-sr.open em{font-size:12px;}
-body.forge .mk-sr.open .mk-rl{font-family:var(--sans);font-size:13px;letter-spacing:0;color:var(--txt2);min-width:44px;text-align:left;}
 body.forge .mk-sr.open .mk-num.sm{width:54px;flex:0 0 54px;}
 body.forge .mk-sr.open .mk-rest-ok{margin-left:auto;min-width:56px;height:40px;border-radius:20px;font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:0;}
-body.forge .mk-setadj{border:1px solid #4a2c1c;border-radius:999px;background:#130c09;height:48px;padding:0 3px;box-sizing:border-box;gap:8px;min-width:0}
-body.forge .mk-setadj > span{color:var(--txt2);font-size:11px;}
-body.forge .mk-adj{border-radius:50%;border-color:#4a2c1c;color:#fff6e6;width:40px;height:40px;font-size:20px;}
-body.forge .mk-foot .mk-link{padding:0 12px;border-radius:999px;border:1px solid #4a3a6a;color:var(--match);background:rgba(143,111,190,.06);font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;height:48px;}
 body.forge #exEditOvl .mk-link{padding:0 14px;border-radius:999px;border:1px solid #4a3a6a;color:var(--match);background:rgba(143,111,190,.06);font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;height:44px;}   /* v5.414: was a 23px white pill */
 body.forge #exEditOvl .mk-link svg{width:16px;height:16px;}
 body.forge .mk-grp{border:0;border-left:3px solid var(--match);border-radius:0;background:transparent;padding:0 0 0 8px;}
-body.forge .mk-grp-h .mk-grip+span{color:var(--match);}
+body.forge .mk-grp-h .mk-grip+span{display:flex;align-items:center;gap:7px;font-size:13px;letter-spacing:.14em;color:var(--match);}
+.mk-grp-h .sslink{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;}
+.mk-unlink{appearance:none;background:none;}
 body.forge .mk-unlink{border-radius:999px;border-color:#4a3a6a;color:var(--match);font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:13px;min-height:40px;display:inline-flex;align-items:center;}
 
 /* ---- Every other sheet, v5.170: the seal, carried through. ----
@@ -2469,11 +2384,6 @@ body.forge .finishbtn{background:linear-gradient(180deg,#ffb35c,#ff7a1a 62%,#c85
 body.forge .mk-adv{display:flex;align-items:center;gap:8px;min-height:46px;box-sizing:border-box;padding:0 14px;border-color:#4a2c1c;border-radius:14px;background:#130c09;color:var(--txt);font-family:var(--sans);font-size:15px;letter-spacing:0;text-transform:none;}
 body.forge .mk-adv small{margin:0 0 0 auto;}
 /* ---- building a workout, tidied (v5.453) ---- */
-body.forge .mk-meas{margin:0;}
-body.forge .mk-meas .mk-sel.auto{flex:0 0 auto;}
-body.forge .mk-meas .mk-inv{flex:1;min-width:0;font:500 13px/1.25 var(--sans);letter-spacing:0;text-transform:none;opacity:1;}
-body.forge .mk-perset,body.forge .mk-ps-list{margin-top:0;}
-body.forge .mk-foot .mk-link svg{width:16px;height:16px;stroke-width:1.9;}
 .mk-goes{margin:14px 2px 0;font-size:15px;color:var(--txt2);}.mk-goes b{font-weight:600;color:var(--txt);}
 button.mk-slot{appearance:none;font:inherit;color:inherit;min-width:0;min-height:52px;}
 #dfPicks .mk-slot{min-height:58px;}
@@ -2806,9 +2716,9 @@ body.forge .ax-sh{box-sizing:border-box;height:min(84dvh,780px,calc(100dvh - 54p
 .ax-it .ax-ed svg{width:16px;height:16px;fill:none;stroke:var(--txt2);stroke-width:1.6;stroke-linejoin:round;}
 .ax-go{flex:none;text-align:center;padding:15px;border-radius:999px;border:0;background:linear-gradient(#ffa54a,#e0761c);color:#1a0c05;cursor:pointer;transition:opacity .2s;font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:600;font-size:16px;}
 .ax-go.off{background:#130c09;box-shadow:inset 0 0 0 1px #4a2c1c;color:var(--txt3);cursor:default;}   /* quiet until you can press it */
-#session .exc.ax-new{animation:axPop .7s cubic-bezier(.2,1.4,.4,1);border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 22px rgba(255,138,31,.35);}
+#session .exc.ax-new,#mkBody .mk-row.ax-new{animation:axPop .7s cubic-bezier(.2,1.4,.4,1);border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 22px rgba(255,138,31,.35);}
 @keyframes axPop{from{opacity:0;transform:translateY(18px) scale(.95);}to{opacity:1;transform:none;}}
-html.mo-off .ax-it,html.mo-off #session .exc.ax-new{animation:none;}
+html.mo-off .ax-it,html.mo-off #session .exc.ax-new,html.mo-off #mkBody .mk-row.ax-new{animation:none;}
 html.mo-off .ax-trk,html.mo-off .ax-bk{transition:none;}
 
 :root.mo-off .fq-sheet{animation:none;}
@@ -3940,6 +3850,41 @@ html.mo-calm .ep-in .ep-p,html.mo-off .ep-in .ep-p{animation:none;}
 .edp-list .on{background:#1f1109;box-shadow:inset 0 0 0 1px var(--gold);border-radius:11px;}
 .edp-row:focus-visible,.edp-list button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;}
 .ed-drumwrap[hidden]{display:none;}
+/* The barrels for one set, at the foot of the builder with the lifts still in view (v5.459). A window each
+   for the weight, the reps and the rest (owner). The weight is one piece: the whole number and its half
+   under one band, right up to the point, and a typed number covers both. A weight has room for four
+   digits, so nothing meets, whatever is in it. */
+#mkDock{position:fixed;left:0;right:0;bottom:var(--kb,0px);z-index:130;box-sizing:border-box;max-width:520px;margin:auto;padding:12px 12px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,#24150d,#120a07);border-top:1.5px solid #8a5433;border-radius:20px 20px 0 0;box-shadow:0 -22px 44px rgba(0,0,0,.72);transform:translateY(105%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.9,.3,1),visibility 0s .3s;}
+#mkDock.on{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.9,.3,1);}
+html.mo-off #mkDock,html.mo-off #mkDock.on{transition:none;}
+.dk-h{display:flex;align-items:center;gap:8px;}.dk-h>div{flex:1;min-width:0;}
+.dk-h b{display:block;font:400 18px/1.2 'Marcellus',serif;color:#fff6e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dk-h b.long{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:14px;line-height:1.12;white-space:normal;}
+.dk-h small{display:flex;flex-wrap:wrap;column-gap:10px;height:18px;margin-top:2px;overflow:hidden;font:500 14px/18px var(--sans);color:var(--txt2);}
+.dk-h small span{white-space:nowrap;}.dk-h small span+span{color:#ffc65a;}
+.dk-h button{appearance:none;box-sizing:border-box;min-width:46px;height:46px;margin:0;padding:0;border-radius:999px;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.dk-h button:active{transform:scale(.96);}
+#dkX{border:1px solid #4a2c1c;background:#130c09;color:var(--txt2);}#dkX svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}#dkX:disabled{opacity:.35;cursor:default;}
+#dkOk{padding:0 20px;border:0;background:linear-gradient(180deg,#ffb95f,#ff7a1a 60%,#e2691a);color:#1b0f06;font:600 16px var(--sans);}
+.dk-h button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.dk-b{display:flex;gap:8px;margin-top:12px;}
+.dk-w{flex:1;min-width:0;border:1px solid #6a3f26;border-radius:16px;background:#170d08;overflow:hidden;}
+.dk-w.w{flex:1.62;}.dk-w.w~.dk-w.r{flex:.86;}.dk-w.w~.dk-w.t{flex:1.02;}
+.dk-l{display:flex;align-items:center;justify-content:center;gap:6px;height:34px;font:500 14px/1 var(--sans);color:var(--txt2);}
+.dk-l svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.dk-r{position:relative;display:flex;height:var(--dh,150px);border-top:1px solid #3a2214;background:linear-gradient(#0c0704 0%,#2a180e 22%,#3a2214 50%,#2a180e 78%,#0c0704 100%);box-shadow:inset 0 10px 18px rgba(0,0,0,.6),inset 0 -10px 18px rgba(0,0,0,.6);}
+.dk-r .win{position:absolute;left:5px;right:5px;top:50%;height:46px;margin-top:-24px;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);background:rgba(255,138,31,.09);border-radius:4px;pointer-events:none;z-index:3;}
+.dk-r .ed-drum{flex:1;width:auto;min-width:0;height:auto;border:0;border-radius:0;background:none;box-shadow:none;}
+.dk-r .ed-drum:focus-visible{outline-offset:-3px;border-radius:12px;}
+.dk-r .ed-drum .it{font-size:28px;letter-spacing:-.02em;}
+.dk-w.t .ed-drum .it{font-size:24px;}
+.dk-r .ed-dot{flex:none;display:flex;justify-content:center;width:9px;align-self:center;font-size:30px;}
+#dkWhole{flex:1.6;}#dkWhole .it{justify-content:flex-end;}#dkHalf .it{justify-content:flex-start;}
+.dk-r .ed-typein{left:5px;right:5px;width:calc(100% - 10px);height:46px;margin-top:-23px;font-size:26px;}
+@media(max-height:430px){#mkDock{--dh:72px!important;padding-top:8px;}.dk-b{margin-top:8px;}}
+@media(max-width:340px){.dk-b{gap:6px;}.dk-r .ed-drum .it{font-size:26px;}.dk-w.t .ed-drum .it{font-size:21px;}.dk-l{gap:5px;font-size:13px;}}
+/* an Undo stands on the panel while it is up */
+body:has(#mkDock.on):not(:has(.ovl.on)) #undoNote{bottom:calc(var(--dk,270px) + var(--kb,0px) + 10px);}
 .edp-on .ed-hint{display:none;}
 /* A short screen keeps Done in view: a smaller bar picture and shorter barrels (v5.457). */
 @media (max-height:590px){body.forge #editOvl{padding-top:calc(10px + env(safe-area-inset-top,0px));}#editOvl .edp-art{padding:4px 0;}#editOvl .edp-art svg{max-width:215px;}#editOvl .edp-say{min-height:22px;margin-top:4px;}#editOvl .ed-ctx{min-height:0;}#editOvl .ed-drum{height:112px;}#editOvl .edp-row{min-height:44px;margin-top:8px;}}
@@ -4246,6 +4191,12 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
   </div>
   <div class="s-body" id="mkBody"></div>
 </div>
+<div id="mkDock" role="group" aria-label="Change this set">
+  <div class="dk-h"><div><b id="dkN"></b><small id="dkS"></small></div>
+    <button type="button" id="dkX" onclick="mkSetCut()"><svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4.5h4V6M6.5 6l.7 10h5.6l.7-10M9 9v4M11 9v4"/></svg></button>
+    <button type="button" id="dkOk" onclick="mkDockOff()">Done</button></div>
+  <div class="dk-b" id="dkB"></div>
+</div>
 <!-- The walk sheet is gone (Option A, Aug 23): walking is a cardio row inside a workout.
      See the retirement note beside the old clock functions. -->
 
@@ -4471,6 +4422,16 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
       <div class="btn" onclick="closeOvl('mkSSOvl')">Cancel</div>
       <div class="btn btn-go" id="mkSSDone" onclick="mkJoinDone()" style="display:none">Superset them</div>
     </div>
+  </div>
+</div>
+
+<!-- The three dots on a lift in the builder: what it is counted in, what it runs with, and the way out (v5.459). -->
+<div class="ovl" id="mkMoreOvl">
+  <div class="sheet" style="max-width:430px">
+    <h3 id="mkMoreTtl"></h3>
+    <div class="mk-lbl" style="margin-top:12px">Count it in</div>
+    <div class="presets" id="mkMoreU"></div>
+    <div class="xm-list" id="mkMoreL"></div>
   </div>
 </div>
 
@@ -9302,7 +9263,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.458';
+var APPV='v5.459';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -12805,9 +12766,9 @@ function carryLetGo(id){
 // One note at a time: a new one replaces the last, and its UNDO goes with it.
 // With nothing to take back it is just the note (v5.453).
 var UNDO={t:0,fn:null};
-function undoOffer(msg,fn){
+function undoOffer(msg,fn,mk){
   var n=document.getElementById('undoNote');if(!n)return;
-  clearTimeout(UNDO.t);UNDO.fn=fn||null;n.classList.toggle('plain',!fn);
+  clearTimeout(UNDO.t);UNDO.fn=fn||null;UNDO.mk=mk;n.classList.toggle('plain',!fn);
   document.getElementById('undoMsg').textContent=msg;
   n.classList.remove('on');void n.offsetWidth;n.classList.add('on');   // restart the line
   UNDO.t=setTimeout(undoHide,5000);
@@ -16067,14 +16028,15 @@ function figLive(c,L,k,box){
 }
 // the swap list's picture is 58px across; its canvas matches the screen's own pixels
 function swPx(){return Math.round(58*Math.min(3,window.devicePixelRatio||1));}
+// One set he did, in words: 135 \u00d7 9, 12 reps, 40 sec.
+function lastWord(x){return x.w?fmtW(x.w)+' \u00d7 '+x.r:x.r+' '+(x.unit||'reps');}
 // The last time he did a lift, on its badge: the weight most of its sets used, and the day. The add
 // list and the swap list wear the same one (v5.458), without the day where a row is short on room.
 function lastTag(r,noDay){
   var n={},best=null,cnt=0,p=noDay?[]:String(r.date||'').split('-');
   r.sets.forEach(function(x){var w=+x.w||0;n[w]=(n[w]||0)+1;});
   r.sets.forEach(function(x){var w=+x.w||0;if(n[w]>cnt){cnt=n[w];best=x;}});
-  var x=best||r.sets[0];
-  return '<i class="lastb">Last '+esc(x.w?fmtW(x.w)+' \u00d7 '+x.r:x.r+' '+(x.unit||'reps'))+(p.length===3?'<em>'+MO[+p[1]-1]+' '+(+p[2])+'</em>':'')+'</i>';
+  return '<i class="lastb">Last '+esc(lastWord(best||r.sets[0]))+(p.length===3?'<em>'+MO[+p[1]-1]+' '+(+p[2])+'</em>':'')+'</i>';
 }
 function swPic(k){var w=swPx();return figOf(k)?'<span class="swpic"><canvas width="'+w+'" height="'+w+'" data-fig="'+k+'"></canvas></span>':'';}
 function swapItem(k,rec){
@@ -17421,7 +17383,7 @@ function mkDuplicate(id){
     if(!DB.custom||!DB.custom[nid])return;
     if(MK&&MK.id===nid&&document.getElementById('make').classList.contains('on')){
       clearTimeout(mkT);mkPend=false;                       // nothing left to save into a copy that is going
-      document.getElementById('make').classList.remove('on');syncPumpBtn();
+      mkDockOff();document.getElementById('make').classList.remove('on');syncPumpBtn();
     }
     planDropSilent(nid);delete DB.custom[nid];
     if(DB.active)delete DB.active[nid];
@@ -17840,7 +17802,7 @@ function openMake(base,editId,blank,want){
             // the library. Held here and re-emitted untouched unless the numbers are edited.
             var raw=String(ov.sets||base2.sets||"").split("\n");
             var rst=(ov.rest!==undefined?ov.rest:base2.rest)||'';
-            out.push({id:id,n:p.n,w:p.w,r:p.r,hold:p.hold,unit:p.unit,exp:mkExpNeed(raw,rst),
+            out.push({id:id,n:p.n,w:p.w,r:p.r,hold:p.hold,unit:p.unit,
                       lines:raw,base:{n:p.n,w:p.w,r:p.r,hold:p.hold},
                       rest:rst,g:g});
           });
@@ -17858,13 +17820,15 @@ function openMake(base,editId,blank,want){
   // branches builds them from sections.
   if(!MK.kind)MK.kind=mkKindOf(MK.rows);
   document.getElementById('mkTitle').textContent=MK.name||MKTXT().t;
+  mkDockOff();
   mkRender();
   document.getElementById('make').scrollTop=0;
   document.getElementById('make').classList.add('on');
   syncPumpBtn();
 }
 function closeMake(){
-  mkFlush();
+  mkDockOff();mkFlush();
+  if(UNDO.mk)undoHide();                  // an Undo for something in here goes when he does
   document.getElementById('make').classList.remove('on');syncPumpBtn();
   // A builder opened FROM a session hands back to that session, not to the week - the day
   // re-renders so its targets are whatever was just edited. (Unless the workout itself was
@@ -17919,6 +17883,7 @@ function mkPlace(id){
 // one true loss window is the pre-creation shell, where a typed name exists nowhere else,
 // and that is the one place it asks.
 function mkBack(){
+  if(MKS){mkDockOff();return;}             // the barrels are the thing on top
   if(MK&&MK.id&&MK.shellOpen){mkShell(false);return;}
   if(MK&&!MK.id&&(MK.name||'').trim()){
     ask('This workout has not been created yet. Leave, and the name goes with it.',
@@ -18028,7 +17993,7 @@ function mkRender(){
     document.getElementById('mkBody').innerHTML=h;
     return;
   }
-  h+=(MK.rows.length?'<div class="mk-lbl">The work</div>':'')+'<div class="mk-work" style="--mkc:'+MK.color+'">';
+  h+='<div class="mk-work" style="--mkc:'+MK.color+'">';
   // ---------- the work: one flat list ----------
   // Blocks are gone. They were a container you had to create before you could put anything in it,
   // and the first one arrived pre-made - so the obvious reading was "this is where the exercises
@@ -18046,31 +18011,23 @@ function mkRender(){
     if(head){
       var n=mkGroupRows(g).length;
       h+='<div class="mk-grp" data-k="'+mkKey(r)+'">'+
-         '<div class="mk-grp-h">'+mkGripSvg()+'<span>'+(n>2?'Circuit':'Superset')+' &middot; '+n+'</span>'+
-         '<span class="mk-unlink" onclick="mkUnlink(\''+g+'\')">Unlink</span></div>';
+         '<div class="mk-grp-h">'+mkGripSvg()+'<span>'+CHAIN+(n>2?'Circuit':'Superset')+'</span>'+
+         '<button type="button" class="mk-unlink" onclick="mkUnlink(\''+g+'\')">Unlink</button></div>';
     }
     var nm=EX[r.id]?EX[r.id].name:r.id;
-    // A workout item, laid out to be read: the handle and the name on the top line with the two
-    // things you can DO to it at the far end, then what it is counted in, then the sets. The
-    // card had grown by accretion - every control added since the rebuild landed on the same
-    // line as the last one, so a five-word exercise name shared a row with four other things and
-    // the box closed on the text with no air anywhere.
+    // The workout screen's own card (v5.459): the handle, the name, how to do it, and the three dots
+    // for what is needed once a lift at most (mkMore). Then a row a set.
     h+='<div class="mk-row'+(g?' ing':'')+'"'+((!g||head)?' data-k="'+mkKey(r)+'"':'')+'>'+
        '<div class="mk-rt">'+
          // Left, matching the session exercise list. The week cards put theirs on the right and
          // the two have disagreed for as long as both have existed; the item list is a list of
          // exercises, so it follows the other list of exercises.
          (g?'':mkGripSvg())+
-         '<span class="mk-rn">'+mkEsc(nm)+'</span>'+
+         '<span class="mk-rn">'+mkEsc(nm)+(invEx(r.id)?'<small>Less is harder</small>':'')+'</span>'+
          '<span class="mk-rowacts">'+
-           // The chain lived up here and stacked above the trash, doubling the header's height
-           // for a control used once per exercise at most. It sits at the foot of the card now,
-           // beside the set stepper, in the space that row never used - see mkSetsUI.
-           '<button class="mk-ic mk-x" onclick="mkDelRow('+i+')" title="Remove this exercise">'+
-             '<svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4.5h4V6M6.5 6l.7 10h5.6l.7-10M9 9v4M11 9v4"/></svg></button>'+
-         '</span></div>'+
-       mkMeasureUI(r,i)+
-       mkSetsUI(r,i)+'</div>';
+           (exInstrFor(r.id)||figOf(r.id)?'<button type="button" class="ex-more ex-how" onclick="openInstr(\''+r.id+'\')" title="How to do it" aria-label="How to do it: '+mkEsc(nm)+'">'+HOWI+'</button>':'')+
+           '<button type="button" class="ex-more" onclick="mkMore('+i+')" title="More" aria-label="More for '+mkEsc(nm)+'">'+MK_DOTS+'</button>'+
+         '</span></div>'+mkTable(r,i)+'</div>';
     if(tail)h+='</div>';
   });
   h+='<div class="mk-add'+(none?' go':'')+'" onclick="mkPick()">'+PLUS+'Add an exercise</div></div>';
@@ -18083,28 +18040,12 @@ function mkRender(){
   // settings, where you can see what you are changing. Only for a day that already exists - there
   // is nothing to mark optional or delete about one you have not saved yet.
   document.getElementById('mkBody').innerHTML=h;
+  // the set whose barrels are up stays lit through a redraw, and they leave with it
+  if(MKS){
+    var lit=MK.rows.indexOf(MKS.r)>=0&&mkRowAt(MKS.r,MKS.k);
+    if(lit)lit.classList.add('on');else mkDockOff();
+  }
 }
-function mkSet(i,k,v){
-  var r=MK.rows[i];if(!r)return;
-  if(k==='rest'){r.rest=v;return;}
-  if(k==='n')r.n=Math.max(1,Math.min(12,parseInt(v,10)||1));
-  else if(k==='w')r.w=Math.round(inW(v)*100)/100;
-  else r.r=parseInt(v,10)||0;
-  // Anything typed in the summary is a statement about EVERY set, so the per-set detail is
-  // rewritten to match rather than left behind to contradict it. This is the one place the
-  // detail is allowed to be lost, and it is lost because the user just said so.
-  r.custom=0;r.lines=mkLinesUniform(r);
-  mkTouch();
-  if(r.exp)mkRender();
-}
-// ---------- one line per set ----------
-// The format was always one line per set and those lines were always allowed to differ - eight
-// shipped exercises use it. What was missing was any way to SEE that, so the builder read the
-// first line, called it the answer, and wrote it over the other two.
-// Collapsed is the fast path and stays the default: three sets of one number is what most work
-// is. Expanded is one row per set, which is what a top set, a back-off or a pyramid needs. A row
-// that already varies opens expanded and has no collapse - hiding a difference is how it got
-// overwritten last time. MATCH ALL is the deliberate way back, and it says what it does.
 // ---------- how a set is counted ----------
 // This used to be a REPS/TIME button sitting after the Reps field it governed, which is the wrong
 // way round: what a set is measured in decides which fields make sense, so it has to be asked
@@ -18153,30 +18094,6 @@ function mkUnitOf(r){
   if(r.unit)return r.unit;
   return r.hold?'sec':'wr';        // rows built before this existed carried a hold flag
 }
-function mkMeasureUI(r,i){
-  var u=mkUnitOf(r),opts=mkMeasures(r).slice();
-  // If a row somehow carries a unit outside its kind - a day edited by hand, an import - it is
-  // shown rather than silently swapped, and only for that row. Being wrong loudly beats being
-  // rewritten quietly.
-  var known=false;opts.forEach(function(m){if(m[0]===u)known=true;});
-  if(!known)opts=opts.concat([[u,mkUnitOf(r)+' (kept)']]);
-  // The select used to stretch across the whole card for a two-word value, so the row was mostly
-  // empty space with a label stranded at one end. It fits its contents now, and the room that
-  // frees up carries the one other fact about how this exercise counts: whether it runs backwards.
-  // The label went (v5.246): "Counted in" in front of a dropdown that says WEIGHT AND REPS was
-  // one row spent on a word. The state of the sets rides along instead, so the line says what
-  // this exercise counts AND whether its sets are alike, which is what the switch used to.
-  return '<div class="mk-meas">'+
-    '<select class="mk-sel auto" onchange="mkSetUnit('+i+',this.value)">'+
-      opts.map(function(m){
-        return '<option value="'+m[0]+'"'+(u===m[0]?' selected':'')+'>'+m[1]+'</option>';
-      }).join('')+
-    '</select>'+
-    (invEx(r.id)
-      ? '<span class="mk-inv" title="An assisted machine: the number is how much help you are taking, so less of it means you did more of the work">Less is harder</span>'
-      : '')+
-    '</div>';
-}
 function mkSetUnit(i,v,quiet){
   var r=MK.rows[i];if(!r)return;
   var was=mkUnitOf(r),repsBoth=(was==='wr'||was==='reps')&&(v==='wr'||v==='reps');
@@ -18199,18 +18116,6 @@ function mkSetUnit(i,v,quiet){
 function mkLinesUniform(r){
   var L=[],k;for(k=0;k<(r.n||1);k++)L.push(mkLine(r));return L;
 }
-// Sets are added and taken away at the end of the list, where the last set is - not typed into a
-// box at the top that then reshapes everything underneath it. Minus takes the last one; plus
-// copies it, because the set you are adding is nearly always another of the one before.
-function mkSets(i,d){
-  var r=MK.rows[i];if(!r)return;
-  var L=mkLinesFor(r),n=Math.max(1,Math.min(12,(r.n||1)+d));
-  if(n===r.n)return;
-  if(d>0)L.push(L[L.length-1]||mkLine(r));else L.pop();
-  r.n=n;r.lines=L;
-  if(mkVaries(r))r.custom=1;
-  mkTouch();mkRender();
-}
 // Rest belongs to the SET, not to the exercise. It was one value handed to every set in the row,
 // so "ninety seconds, then a minute, then thirty" could not be said at all - and that is an
 // ordinary thing to want on a top set. Stored parallel to the sets: one line and it applies to
@@ -18218,6 +18123,13 @@ function mkSets(i,d){
 // without being touched.
 // A clock (v5.246). The hourglass read as two triangles at this size, and the session's own rest
 // line wears a clock now, so the two places that talk about rest finally say it the same way.
+// The windows' own pictures: a kettlebell, a tally of five, and the walk cards' own clock and flame. Rest
+// wears the clock above the workout's sets (MK_GLASS). Their colors are with the others (fcAdd).
+var MK_ICO={wr:'<svg viewBox="0 0 20 20"><path d="M4.6 4.4v11.2M8.2 4.4v11.2M11.8 4.4v11.2M15.4 4.4v11.2M2.2 13.3L17.8 6.7"/></svg>',
+  w:'<svg viewBox="0 0 20 20"><path d="M7 8.5L6.2 5.3A2.1 2.1 0 0 1 8.2 2.7h3.6a2.1 2.1 0 0 1 2 2.6L13 8.5"/><path d="M5.7 16.9a6 6 0 1 1 8.6 0z"/></svg>',
+  sec:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 7.2V12l3.2 2"/></svg>',
+  cal:'<svg viewBox="0 0 24 24"><path d="M12.6 2.8c.8 4 6 6.2 6 11.5A6.6 6.6 0 0 1 12 21.2a6.6 6.6 0 0 1-6.6-7c0-2.5 1.2-4.3 2.5-5.6.3 1.5 1 2.4 2 2.9-.1-3.3.6-6.5 2.7-8.7z"/></svg>'};
+MK_ICO.reps=MK_ICO.wr;MK_ICO.min=MK_ICO.sec;
 var MK_GLASS='<svg viewBox="0 0 20 20"><circle cx="10" cy="11" r="6.2"/><path d="M10 7.6V11l2.3 1.7"/><path d="M7.6 2.8h4.8"/></svg>';
 function mkRestsFor(r){
   var n=r.n||1,parts=String(r.rest||'').split('\n');
@@ -18229,86 +18141,225 @@ function mkRestWrite(r,arr){
   var same=arr.every(function(x){return x===arr[0];});
   r.rest=same?(arr[0]||''):arr.join('\n');
 }
-function mkSetRest(i,k,part,v){
-  var r=MK.rows[i];if(!r)return;
-  var A=mkRestsFor(r),t=parseRest(A[k]),m=Math.floor(t/60),s=t%60;
-  if(part==='m')m=Math.max(0,Math.min(30,parseInt(v,10)||0));
-  else s=Math.max(0,Math.min(59,parseInt(v,10)||0));
-  var tot=m*60+s;
-  A[k]=tot?(tot+' sec'):'';
-  mkRestWrite(r,A);mkTouch();
+// ---------- a set's numbers ----------
+// Every set is its own row, always (v5.307, owner), in the workout screen's own columns. A tap on one
+// brings its barrels up at the foot of the screen with the lifts still in view (v5.459).
+// A change reaches the set he tapped and the ones right under it that said the same, so three equal
+// sets stay equal, and one that was already different is left alone.
+var MKS=null,DKB=null;                    // the set whose barrels are up, and the barrels
+var MK_DOTS='<svg viewBox="0 0 20 20"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg>';
+var MK_WHAT={wr:'Reps',reps:'Reps',sec:'Seconds',min:'Minutes',cal:'Calories'};
+// What the count barrel holds: from, to, the step, and the most a typed one may say.
+var MK_COUNT={wr:[1,100,1,999],reps:[1,100,1,999],sec:[5,600,5,3600],min:[1,120,1,600],cal:[10,1500,10,9999]};
+function mkGet(r,k){
+  var c=mkLineVal(mkLinesFor(r)[k],mkUnitOf(r));
+  return {w:c.w,r:c.r,t:parseRest(mkRestsFor(r)[k])};
 }
-function mkSetRestOpen(i,k){
-  var r=MK.rows[i];if(!r)return;
-  var A=mkRestsFor(r);
-  // Only OPENING the clock offers 90 seconds to start from. Closing it with OK used to pass
-  // through here too, so a rest set to 0:00 came back as 1:30 and none could never be said (v5.414).
-  var opening=(r.restEdit!==k+1);
-  if(opening&&!parseRest(A[k])){A[k]='90 sec';mkRestWrite(r,A);}
-  r.restEdit=opening?k+1:0;
-  mkRender();
+function mkRun(r,k,f){
+  var v=mkGet(r,k)[f],o=[k],j;
+  for(j=k+1;j<(r.n||1)&&mkGet(r,j)[f]===v;j++)o.push(j);
+  return o;
 }
-function mkSetsUI(r,i){
-  // Every set on its own line, always (v5.307, owner): the card shows at a glance how many sets
-  // there are and each one can be changed where it stands. The All N line and the switch between
-  // the two views are gone; that choice was the part that read as complicated.
-  var u=mkUnitOf(r),open=true;
-  var unitTxt=u==='sec'?'sec':u==='min'?'min':u==='cal'?'cal':'reps';
-  var L=open?mkLinesFor(r):[mkLine(r)];
-  var RS=mkRestsFor(r);
-  // Both halves on screen with the slash between them, because a switch that shows only the
-  // state you are NOT in is a button, and you have to press it to find out what it does. Naming
-  // both and lighting one says where you are and where you can go in the same glance.
-  // One line instead of a pair of half-lit buttons (v5.246). It names what tapping it does, which
-  // is the whole reason both halves used to be on screen, and costs a row rather than three.
-  var h='<div class="mk-perset'+(open?' open':'')+'">'+
-        '<div class="mk-ps-list">';
-  L.forEach(function(ln,k){
-    var c=mkLineVal(ln,u);
-    var wIn=open?('mkSetLine('+i+','+k+',&#39;w&#39;,this.value)'):('mkSet('+i+',&#39;w&#39;,this.value)');
-    var rIn=open?('mkSetLine('+i+','+k+',&#39;r&#39;,this.value)'):('mkSet('+i+',&#39;r&#39;,this.value)');
-    var rest=RS[k]||'',editing=(r.restEdit===k+1);
-    h+='<div class="mk-ps-row'+(editing?' resting':'')+'">'+
-       // The word, not a bare digit. There is a reps column an inch away, so a lone 3 at the
-       // start of the line is a number among numbers - it has to say which kind it is.
-       '<span class="mk-ps-n">'+(open?'Set '+(k+1):'All '+(r.n||1))+'</span>'+
-       // Weight-and-reps rows drop their unit words: COUNTED IN says it once an inch above,
-       // the session grid already writes the same set as a bare "145 x 8", and the width the
-       // words took is exactly what the rest chip needed to sit on its own set's line instead
-       // of wrapping under it with a row to itself. Single-number rows keep their word - a
-       // lone 10 has to say whether it is reps or seconds.
-       (u==='wr'?'<input class="mk-num" type="number" inputmode="decimal" step="0.5" value="'+fmtW(c.w)+'" oninput="'+wIn+'" onfocus="try{this.select();}catch(e){}">'+
-                 '<span class="mk-ps-x">&times;</span>':'')+
-       '<input class="mk-num" type="number" inputmode="numeric" value="'+c.r+'" oninput="'+rIn+'" onfocus="try{this.select();}catch(e){}">'+
-       (u==='wr'?'':'<span class="mk-ps-u">'+unitTxt+'</span>')+
-       // and this set's own rest, on the line it belongs to
-       (editing
-         ? '<span class="mk-sr open"><span class="mk-rl">Rest</span>'+
-             '<input class="mk-num sm" type="number" inputmode="numeric" min="0" max="30" value="'+Math.floor(parseRest(rest)/60)+'" oninput="mkSetRest('+i+','+k+',&#39;m&#39;,this.value)">'+
-             '<em>m</em>'+
-             '<input class="mk-num sm" type="number" inputmode="numeric" min="0" max="59" value="'+(parseRest(rest)%60)+'" oninput="mkSetRest('+i+','+k+',&#39;s&#39;,this.value)">'+
-             '<em>s</em>'+
-             '<button class="mk-rest-ok" onclick="mkSetRestOpen('+i+','+k+')">OK</button></span>'
-         : '<button class="mk-sr" onclick="mkSetRestOpen('+i+','+k+')" title="Rest after this set">'+MK_GLASS+
-             '<span>'+(parseRest(rest)?mkRestLabel(rest):'none')+'</span></button>')+
-       '</div>';
+// Its own lines are the truth from here, and the row's summary is its first set.
+function mkWrote(r,L){var c=mkLineVal(L[0],mkUnitOf(r));r.lines=L;r.n=L.length;r.custom=1;r.w=c.w;r.r=c.r;}
+function mkPut(r,ks,f,v){
+  if(f==='t'){var A=mkRestsFor(r);ks.forEach(function(k){A[k]=v?v+' sec':'';});mkRestWrite(r,A);}
+  else{
+    var u=mkUnitOf(r),L=mkLinesFor(r);
+    ks.forEach(function(k){var c=mkLineVal(L[k],u);c[f]=v;L[k]=u==='wr'||u==='reps'?(u==='wr'?c.w||0:0)+'x'+c.r:c.r+' '+u;});
+    mkWrote(r,L);r.typed=1;               // typed: the bin asks before it throws these away (mkDelRow)
+  }
+  mkTouch();ks.forEach(function(k){mkShow(r,k);});
+}
+function mkCellTxt(f,c){return f==='w'?fmtW(c.w):f==='t'?(c.t?qtFmt(c.t):'None'):String(c.r);}
+function mkCellSay(r,k,f,t){return 'Set '+(k+1)+', '+(f==='w'?'weight':f==='t'?'rest':MK_WHAT[mkUnitOf(r)].toLowerCase())+' '+t;}
+function mkRowAt(r,k){return document.querySelector('#mkBody .mkt-r[data-r="'+MK.rows.indexOf(r)+':'+k+'"]');}
+// Only the numbers that changed are written again, lit for a moment.
+function mkShow(r,k){
+  var e=mkRowAt(r,k),c=mkGet(r,k);if(!e)return;
+  [].forEach.call(e.querySelectorAll('.mkt-c'),function(b){
+    var f=b.getAttribute('data-f'),t=mkCellTxt(f,c);if(b.textContent===t)return;
+    b.textContent=t;b.setAttribute('aria-label',mkCellSay(r,k,f,t));
+    b.classList.add('nw');clearTimeout(b._t);b._t=setTimeout(function(){b.classList.remove('nw');},650);
   });
-  // Under the last set, faint, so it reads as the end of the list rather than as another control
-  // competing with the ones above it. The superset chain shares this line: the stepper never
-  // used the right half, and down here the chain fills space instead of adding a row up top.
-  // A word rides with the icon - at the card's foot a bare chain has nothing to borrow meaning
-  // from, where at the head it sat next to the name it acted on. Only on a row not already in
-  // a run, exactly as before.
-  h+='<div class="mk-foot"><div class="mk-setadj">'+
-     '<button class="mk-adj'+((r.n||1)<2?' off':'')+'" '+((r.n||1)<2?'disabled':'onclick="mkSets('+i+',-1)"')+' title="One fewer set">&minus;</button>'+
-     '<span>'+(r.n||1)+' set'+((r.n||1)===1?'':'s')+'</span>'+
-     '<button class="mk-adj'+((r.n||1)>11?' off':'')+'" '+((r.n||1)>11?'disabled':'onclick="mkSets('+i+',1)"')+' title="One more set">+</button>'+
-     '</div>'+
-     (r.g?'':'<button class="mk-link" onclick="mkJoin('+i+')" title="Run this with another exercise">'+
-       '<svg viewBox="0 0 20 20"><path d="M8.2 11.8a3 3 0 0 1 0-4.2l2.1-2.1a3 3 0 1 1 4.2 4.2l-1 1M11.8 8.2a3 3 0 0 1 0 4.2l-2.1 2.1a3 3 0 1 1-4.2-4.2l1-1"/></svg>'+
-       '<span>Superset</span></button>')+
-     '</div>';
-  return h+'</div></div>';
+}
+function mkTable(r,i){
+  var u=mkUnitOf(r),w=u==='wr',n=r.n||1,k,
+      h='<div class="mkt'+(w?'':' two')+(n>11?' full':'')+'"><div class="mkt-h" aria-hidden="true"><span></span>'+(w?'<span>'+wUnitName()+'</span>':'')+'<span>'+MK_WHAT[u]+'</span><span>Rest</span></div>';
+  function cell(f){
+    var t=mkCellTxt(f,mkGet(r,k));
+    return '<button type="button" class="mkt-c" data-f="'+f+'" aria-label="'+mkCellSay(r,k,f,t)+'">'+t+'</button>';
+  }
+  for(k=0;k<n;k++)h+='<div class="mkt-r" data-r="'+i+':'+k+'" onclick="mkCellTap('+i+','+k+',event)"><span class="mkt-n">'+(k+1)+'</span>'+(w?cell('w'):'')+cell('r')+cell('t')+'</div>';
+  return h+(n<12?'<button type="button" class="mkt-add" onclick="mkSetAdd('+i+')">'+PLUS+'Add a set</button>':'')+'</div>';
+}
+function mkCellTap(i,k,ev){
+  var r=MK.rows[i],f=ev&&ev.target&&ev.target.getAttribute?ev.target.getAttribute('data-f'):'';if(!r)return;
+  initAudio();mkDockLand();
+  MKS={r:r,k:k};mkDockDraw();mkDockSee(mkRowAt(r,k));
+  // the window for the number he tapped lights up, so the eye goes from one to the other
+  var e=f&&document.querySelector('#dkB .dk-w.'+f);
+  if(e&&MOTION!=='off')e.animate([{boxShadow:'0 0 0 2px #ff9a3c,0 0 22px rgba(255,138,31,.7)',borderColor:'#ffb35c'},{boxShadow:'0 0 0 2px #ff9a3c,0 0 22px rgba(255,138,31,.7)',borderColor:'#ffb35c',offset:.4},{boxShadow:'0 0 0 2px rgba(255,154,60,0),0 0 22px rgba(255,138,31,0)'}],{duration:900,easing:'ease-out'});
+}
+// ---------- the barrels for one set ----------
+function mkDockBuild(u){
+  if(DKB&&DKB.u===u&&DKB.kg===UNIT_KG)return false;
+  var w=u==='wr',C=MK_COUNT[u]||MK_COUNT.wr,B=document.getElementById('dkB'),D={u:u,kg:UNIT_KG,all:[]};
+  function win(k,ico,word,drums){return '<div class="dk-w '+k+'"><div class="dk-l">'+ico+'<span>'+word+'</span></div><div class="dk-r"><div class="win"></div>'+drums+'</div></div>';}
+  function drum(id,word){return '<div class="ed-drum" id="'+id+'" tabindex="0" role="slider" aria-label="'+word+'"></div>';}
+  function make(id,o){var el=document.getElementById(id);o.box=el.parentNode;var b=barrel(el,o);D.all.push(b);return b;}
+  function steps(a,b,by){var o=[];for(;a<=b;a+=by)o.push(a);return o;}
+  function num(lo,hi){return function(t){var v=parseFloat(String(t).replace(',','.'));return v>=0?Math.max(lo,Math.min(hi,v)):null;};}
+  B.innerHTML=(w?win('w',MK_ICO.w,UNIT_KG?'Kilos':'Pounds',drum('dkWhole','Weight')+'<div class="ed-dot" aria-hidden="true">.</div>'+drum('dkHalf','Half')):'')+
+    win('r',MK_ICO[u],MK_WHAT[u],drum('dkCount',MK_WHAT[u]))+win('t',MK_GLASS,'Rest',drum('dkRest','Rest'));
+  if(w){
+    // Every pound to 999, and a stop of its own for anything past it: a leg press sled is the one lift
+    // that gets there (owner asked). The half keeps .25 the same way, on a weight that came with one.
+    D.w=make('dkWhole',{v:steps(0,999,1),txt:String,dec:1,len:6,on:function(){mkDockPut('w');},
+      raw:function(){return String(Math.round(D.w.val()*100+D.h.val())/100);},
+      read:function(t){var v=num(0,dspW(2000))(t);if(v===null)return null;v=Math.round(v*2)/2;D.h.roll(v%1?50:0);return Math.floor(v);}});
+    D.h=make('dkHalf',{v:[0,50],txt:function(v){return v%10?('0'+v).slice(-2):String(v/10);},flip:1,on:function(){mkDockPut('w');}});
+  }
+  D.r=make('dkCount',{v:steps(C[0],C[1],C[2]),txt:String,len:String(C[3]).length,read:function(t){var v=num(1,C[3])(t);return v===null?v:Math.round(v);},on:function(){mkDockPut('r');}});
+  // The rest is typed like a microwave: 125 is 1:25, 90 is a minute and a half.
+  D.t=make('dkRest',{v:steps(0,600,15),txt:function(v){return v?qtFmt(v):'None';},raw:function(){var v=D.t.val();return v?qtFmt(v).replace(':',''):'0';},len:5,on:function(){mkDockPut('t');},
+    read:function(t){var p=String(t).split(':'),v=parseInt(p[0],10);if(!(v>=0))return null;v=p.length>1?v*60+(parseInt(p[1],10)||0):v>=100?Math.floor(v/100)*60+v%100:v;return Math.min(600,v);}});
+  DKB=D;
+  return true;
+}
+// Written as it turns, so Done never waits for a barrel to stop. A weight nobody moved keeps the exact
+// pounds it came with, which is not what 61 kg reads back as.
+function mkDockPut(f){
+  var s=MKS;if(!s||!DKB)return;
+  var v=f==='w'?Math.round(DKB.w.val()*100+DKB.h.val())/100:DKB[f].val();
+  if(f==='w')v=Math.abs(v-dspW(s.w0))<0.01?s.w0:Math.round(inW(v)*100)/100;
+  if(mkGet(s.r,s.k)[f]!==v)mkPut(s.r,s.g[f],f,v);
+}
+function mkDockDraw(){
+  var s=MKS,r=s.r,k=s.k,d=document.getElementById('mkDock'),was=d.classList.contains('on'),n=r.n||1,c=mkGet(r,k);
+  var roll=!mkDockBuild(mkUnitOf(r))&&was,x=dspW(c.w),wh=Math.floor(x+1e-6),l='';
+  s.g={w:mkRun(r,k,'w'),r:mkRun(r,k,'r'),t:mkRun(r,k,'t')};s.w0=c.w;
+  if(DKB.w){DKB.w.set(wh,roll);DKB.h.set(Math.round((x-wh)*100),roll);}
+  DKB.r.set(c.r,roll);DKB.t.set(c.t,roll);
+  try{var lf=lastFor(r.id);if(lf)l=lastWord(lf.sets[Math.min(k,lf.sets.length-1)]);}catch(e){}
+  var N=document.getElementById('dkN');N.textContent=EX[r.id]?EX[r.id].name:r.id;
+  N.className='';if(N.scrollWidth>N.clientWidth)N.className='long';      // two small lines before any dots
+  document.getElementById('dkS').innerHTML='<span>Set '+(k+1)+' of '+n+'</span>'+(l?'<span>Last '+esc(l)+'</span>':'');
+  var X=document.getElementById('dkX');X.disabled=n<2;X.setAttribute('aria-label','Remove set '+(k+1));
+  [].forEach.call(document.querySelectorAll('#mkBody .mkt-r.on'),function(e){e.classList.remove('on');});
+  var e=mkRowAt(r,k);if(e)e.classList.add('on');
+  if(!was)d.style.setProperty('--dh',Math.max(112,Math.min(150,Math.round(window.innerHeight*.18)))+'px');
+  d.classList.add('on');
+  mkDockFit();
+}
+// Where the panel starts, and room to scroll the last set clear of it, however short the workout is.
+function mkDockTop(){
+  return window.innerHeight-(parseFloat(document.documentElement.style.getPropertyValue('--kb'))||0)-document.getElementById('mkDock').offsetHeight-12;
+}
+function mkDockFit(){
+  var M=document.getElementById('make');
+  document.documentElement.style.setProperty('--dk',document.getElementById('mkDock').offsetHeight+'px');
+  M.style.paddingBottom=Math.max(window.innerHeight-mkDockTop()+18,window.innerHeight-(document.getElementById('mkBody').getBoundingClientRect().bottom+M.scrollTop))+'px';
+}
+// The set he tapped stays clear of the panel, and the next one too when there is room, since it may follow.
+function mkDockSee(e){
+  if(!e)return;
+  var M=document.getElementById('make'),b=e.getBoundingClientRect(),nx=e.nextElementSibling,top=mkDockTop(),
+      hd=M.querySelector('.s-head').getBoundingClientRect().bottom+10,
+      low=nx&&nx.classList.contains('mkt-r')?nx.getBoundingClientRect().bottom:b.bottom,by=low>top?low-top:0;
+  if(b.top-by<hd)by=b.top-hd;
+  if(by)M.scrollBy({top:by,behavior:MOTION==='off'?'auto':'smooth'});
+}
+// The keyboard takes half the screen, and the set stays in sight over the panel.
+function mkDockStay(){if(MKS){mkDockFit();mkDockSee(mkRowAt(MKS.r,MKS.k));}}
+window.addEventListener('resize',mkDockStay);
+// A number still being typed belongs to the set it was typed for.
+function mkDockLand(){if(MKS&&DKB)DKB.all.forEach(function(D){var t=D.typing();if(t)t.blur();});}
+function mkDockOff(keep){
+  if(!MKS)return;
+  mkDockLand();MKS=null;DKB.all.forEach(function(D){D.halt();});
+  [].forEach.call(document.querySelectorAll('#mkBody .mkt-r.on'),function(e){e.classList.remove('on');});
+  document.getElementById('mkDock').classList.remove('on');
+  if(!keep)mkDockRoom();                  // a drag keeps the room until the row is down (mkDragStart)
+}
+function mkDockRoom(){
+  var M=document.getElementById('make'),p=M.style.paddingBottom;if(!p||MKS)return;
+  M.style.paddingBottom='';
+  if(MOTION!=='off'&&M.classList.contains('on'))M.animate([{paddingBottom:p},{}],{duration:300,easing:'cubic-bezier(.2,.9,.3,1)'});
+}
+// ---------- one more set, one fewer ----------
+// The new set opens in the barrels, and the button stays under the thumb for the one after it.
+function mkSetAdd(i){
+  var r=MK.rows[i],k=r?(r.n||1):12;if(k>11)return;
+  function btn(){var e=mkRowAt(r,0);return e&&e.parentNode.querySelector('.mkt-add');}
+  initAudio();mkDockLand();undoHide();       // a note from the bin stands right where the button goes
+  var y=btn().getBoundingClientRect().top;
+  var L=mkLinesFor(r),R=mkRestsFor(r);L.push(L[k-1]);R.push(R[k-1]);      // nearly always another of the one before
+  mkWrote(r,L);mkRestWrite(r,R);mkTouch();MKS={r:r,k:k};mkRender();mkDockDraw();
+  var e=mkRowAt(r,k),b=btn(),M=document.getElementById('make'),mv=MOTION!=='off',t0=performance.now();
+  sfxTick(true);vib(8);
+  if(!b){mkDockSee(e);return;}            // twelve is the most there are
+  var to=Math.min(y,mkDockTop()-b.offsetHeight);
+  if(mv){
+    e.style.overflow='hidden';             // it never lies over the button on its way in
+    e.animate([{height:0,paddingTop:0,paddingBottom:0,opacity:0},{height:e.offsetHeight+'px',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=function(){e.style.overflow='';};
+    [].forEach.call(e.querySelectorAll('.mkt-c'),function(c,j){c.animate([{background:'rgba(255,138,31,.42)',borderColor:'#ffb35c'},{}],{duration:640,delay:j*70,easing:'ease-out'});});
+  }
+  (function hold(){
+    if(!document.body.contains(b))return;
+    var q=mv?Math.min(1,(performance.now()-t0)/300):1;
+    M.scrollTop+=b.getBoundingClientRect().top-(y+(to-y)*(1-Math.pow(1-q,3)));
+    if(q<1)requestAnimationFrame(hold);
+  })();
+}
+function mkSetCut(){
+  var s=MKS;if(!s||(s.r.n||1)<2)return;
+  mkDockLand();
+  var r=s.r,k=s.k,e=mkRowAt(r,k);if(!e||e._out)return;e._out=1;
+  function go(){
+    // The sets with this one out, or with it back in its place: nothing changed since is lost to an Undo.
+    var gone=[mkLinesFor(r)[k],mkRestsFor(r)[k]];
+    function put(back){
+      var L=mkLinesFor(r),R=mkRestsFor(r);
+      if(back){L.splice(k,0,gone[0]);R.splice(k,0,gone[1]);}else{L.splice(k,1);R.splice(k,1);}
+      mkWrote(r,L);mkRestWrite(r,R);mkTouch();
+      if(MKS&&MKS.r===r)MKS.k=back?k:Math.min(MKS.k>k?MKS.k-1:MKS.k,r.n-1);
+      mkRender();if(MKS)mkDockDraw();
+    }
+    put();
+    undoOffer('Set '+(k+1)+' removed.',function(){
+      if(MK.rows.indexOf(r)>=0&&r.n<12&&document.getElementById('make').classList.contains('on'))put(true);
+    },true);
+  }
+  vib(8);
+  if(MOTION==='off'){go();return;}
+  e.animate([{height:e.offsetHeight+'px',opacity:1},{height:0,opacity:0,paddingTop:0,paddingBottom:0,transform:'translateX(26px)'}],{duration:200,easing:'ease-in',fill:'forwards'}).onfinish=go;
+}
+// ---------- the three dots ----------
+function mkMore(i){
+  var r=MK.rows[i];if(!r)return;
+  mkDockOff();
+  var u=mkUnitOf(r),L=mkMeasures(r).slice();
+  // A unit from outside its kind, on a day edited by hand or brought in, is shown and never swapped.
+  if(!L.some(function(m){return m[0]===u;}))L.push([u,MK_WHAT[u]]);
+  document.getElementById('mkMoreTtl').textContent=EX[r.id]?EX[r.id].name:r.id;
+  document.getElementById('mkMoreU').innerHTML=L.map(function(m){return '<button type="button" class="preset'+(m[0]===u?' on':'')+'" aria-pressed="'+(m[0]===u)+'" onclick="mkMoreUnit('+i+',\''+m[0]+'\')">'+m[1]+'</button>';}).join('');
+  document.getElementById('mkMoreL').innerHTML=
+    (r.g?'<button class="xm-row" onclick="closeOvl(\'mkMoreOvl\');mkUnlink(\''+r.g+'\')">'+CHAIN+'<span>Undo the superset</span></button>'
+        :'<button class="xm-row" onclick="closeOvl(\'mkMoreOvl\');mkJoin('+i+')">'+CHAIN+'<span>Superset with another lift</span></button>')+
+    '<button class="xm-row red" onclick="closeOvl(\'mkMoreOvl\');mkDelRow('+i+')"><svg viewBox="0 0 20 20">'+DSI.bin+'</svg><span>Remove this lift</span></button>';
+  document.getElementById('mkMoreOvl').classList.add('on');
+}
+// The numbers mean something else in another unit, so they start again, with the old ones an Undo away.
+function mkMoreUnit(i,u){
+  var r=MK.rows[i],was={};if(!r||mkUnitOf(r)===u)return;
+  ['unit','hold','r','w','custom','lines'].forEach(function(x){was[x]=r[x];});
+  mkSetUnit(i,u);mkMore(i);
+  undoOffer('Counted in '+MK_WHAT[u].toLowerCase()+' now.',function(){
+    var j=MK.rows.indexOf(r);if(j<0||!document.getElementById('make').classList.contains('on'))return;
+    for(var x in was)r[x]=was[x];
+    mkTouch();mkRender();if(document.getElementById('mkMoreOvl').classList.contains('on'))mkMore(j);
+  },true);
 }
 function mkLinesFor(r){
   var out=(r.lines||[]).slice(0,r.n||1);
@@ -18319,44 +18370,6 @@ function mkLineVal(str,u){
   var s=String(str||'');
   if(u==='sec'||u==='min'||u==='cal'||/(sec|min|cal)/i.test(s))return {w:0,r:parseInt(s,10)||0};
   var p=s.split('x');return {w:parseFloat(p[0])||0,r:parseInt(p[1],10)||0};
-}
-// Does this row actually differ set to set? Asked of the lines rather than trusted from a flag,
-// so a row can never claim to vary while showing three identical numbers.
-function mkVaries(r){
-  if(!r.lines||r.lines.length<2)return false;
-  for(var k=1;k<r.lines.length;k++)if(r.lines[k]!==r.lines[0])return true;
-  return false;
-}
-// Does this row need the set-by-set view the moment it loads? Only if it would otherwise hide
-// something: lines that differ, or a rest that differs between sets (v5.246). Everything else
-// opens as one line, which is what the collapsed view was built for and almost never showed.
-function mkExpNeed(lines,rest){
-  var L=(lines||[]).filter(function(x){return String(x).length;});
-  for(var i=1;i<L.length;i++)if(L[i]!==L[0])return 1;
-  var R=String(rest||'').split('\n');
-  for(var j=1;j<R.length;j++)if(R[j]!==R[0])return 1;
-  return 0;
-}
-// Each half of the switch says what it does rather than toggling blind. Asking for ONE FOR ALL on
-// a row that varies IS the flatten - same act as the old MATCH ALL, now named by where it takes
-// you instead of by what it destroys.
-function mkSetExp(i,on){
-  var r=MK.rows[i];if(!r)return;
-  r.lines=mkLinesFor(r);
-  if(!on){r.custom=0;r.lines=mkLinesUniform(r);r.exp=false;}
-  else r.exp=true;
-  mkTouch();mkRender();
-}
-function mkSetLine(i,k,f,v){
-  var r=MK.rows[i];if(!r)return;
-  r.lines=mkLinesFor(r);
-  var c=mkLineVal(r.lines[k],r.hold);
-  // No negative weights, no zero reps, and the number sheet's own ceiling (v5.328).
-  if(f==='w')c.w=Math.min(2000,Math.max(0,Math.round(inW(v)*100)/100||0));else c.r=Math.min(999,Math.max(r.hold?0:1,parseInt(v,10)||0));
-  // The row's own unit, as mkLine writes it. This said ' sec' for every hold, so editing one set
-  // of a 30-minute walk in SET EACH ONE turned that set into "25 sec".
-  r.lines[k]=r.hold?((c.r||30)+' '+mkUnitOf(r)):((c.w||0)+'x'+(c.r||0));
-  r.custom=1;r.typed=1;mkTouch();   // typed: the bin asks before it throws these away (mkDelRow)
 }
 // Everything sharing a group id, in the order they sit in the list.
 function mkGroupRows(g){return MK.rows.filter(function(r){return r.g===g;});}
@@ -18395,6 +18408,7 @@ function mkDragStart(ev,el){
   var box=el.closest('.mk-grp')||el.closest('.mk-row');
   if(!box||MKDRAG||Date.now()<MKSETTLE)return;
   ev.preventDefault();
+  mkDockOff(true);
   var list=box.parentNode;
   var scr=mkScroller(list)||document.scrollingElement||document.documentElement;
   if(MK_FOLDDRAG){
@@ -18462,7 +18476,7 @@ function mkDragEnd(ev,el){
   document.removeEventListener('pointerup',mkDragUp);
   document.removeEventListener('pointercancel',mkDragUp);
   clearInterval(d.tick);
-  MKDRAG=null;
+  MKDRAG=null;setTimeout(mkDockRoom,200);
   var G=d.geo,f=d.from,to=d.to,off=0,k;
   if(to>f)for(k=f+1;k<=to;k++)off+=G[k].h+d.gap;
   else for(k=to;k<f;k++)off-=G[k].h+d.gap;
@@ -18522,6 +18536,7 @@ function mkRowLogged(r){
 }
 function mkDelRow(i){
   var r=MK.rows[i];if(!r)return;
+  mkDockOff();
   function go(){
     var j=MK.rows.indexOf(r);if(j<0)return;
     var M=MK,rows=MK.rows.slice(),gs=rows.map(function(x){return x.g;});
@@ -18532,7 +18547,7 @@ function mkDelRow(i){
       MK.rows.splice.apply(MK.rows,[0,MK.rows.length].concat(rows));
       rows.forEach(function(x,k){x.g=gs[k];});
       mkTouch();mkRender();
-    });
+    },true);
   }
   var b=r.base,typed=!!r.typed||!!(b&&(r.w!==b.w||r.r!==b.r));
   if(typed||mkRowLogged(r)){
@@ -18652,7 +18667,7 @@ function mkFiltDraw(){
     }).join('');
   e.scrollLeft=0;
 }
-function mkPick(){axOpen('mk');}
+function mkPick(){mkDockOff();axOpen('mk');}
 // Kept by name: saving an exercise of his own calls this to redraw whatever list is showing.
 function mkPickList(){try{if(document.getElementById('axOvl').classList.contains('on')){AX.figs=AX.figs||{};axDraw(true);}}catch(e){}}
 // What this lift already looks like in his plan (v5.384, owner: adding a lift "starts me all over",
@@ -18686,7 +18701,7 @@ function mkAddEx(id){
   // Same as the load path: an exercise whose library entry varies between sets keeps that when it
   // is added, rather than being flattened on the way in.
   var addLines=String(u.sets||"").split("\n"),addRest=u.rest||'';
-  MK.rows.push({id:id,n:p.n,w:p.w,r:p.r,hold:p.hold,unit:p.unit,exp:mkExpNeed(addLines,addRest),
+  MK.rows.push({id:id,n:p.n,w:p.w,r:p.r,hold:p.hold,unit:p.unit,
     lines:addLines,base:{n:p.n,w:p.w,r:p.r,hold:p.hold},
     rest:addRest,g:null});
   closeOvl('mkPickOvl');closeOvl('axOvl');mkTouch();mkRender();
@@ -18826,7 +18841,7 @@ function mkSaveCex(){
   if(MKCEXKIT.length)DB.cex[id].kit=MKCEXKIT.slice();
   mergeCustom();saveDB();
   closeOvl('mkCexOvl');
-  mkAddEx(id);
+  mkAddEx(id);axGlow(function(){return [].slice.call(document.querySelectorAll('#mkBody .mk-row'),-1);});
   // A lift invented here is nearly always a weighted one, but its 0-weight starter line
   // derives as reps-only - which hides the weight field at the exact moment the person is
   // about to type the weight. The fresh row starts on weight-and-reps instead; the first
@@ -18883,6 +18898,7 @@ function fldNeed(id){
 // A new workout opens with the cursor already in its name.
 function mkNameGo(){var e=document.getElementById('mkName');if(e)try{e.focus({preventScroll:true});}catch(x){}}
 function mkSave(){
+  mkDockOff();
   if(!MK.name.trim()){mkShell(true);fldNeed('mkName');return;}
   var w=mkBuild();
   // An empty day is legal under the fold - see mkCreate. It is what a day IS for the seconds
@@ -18899,7 +18915,7 @@ function mkSave(){
 // For nineteen builds the first of those threw and made nothing, so a workout could only be
 // forged, never built by hand. They are called from onclick strings, which is why a search for
 // callers in the script found none. Anything named in an onclick is live.
-function mkShell(open){MK.shellOpen=!!open;mkRender();document.getElementById('make').scrollTop=0;}
+function mkShell(open){mkDockOff();MK.shellOpen=!!open;mkRender();document.getElementById('make').scrollTop=0;}
 // Making the workout is its own step, and it ends by writing an EMPTY one. That is a legitimate
 // state here: it is what a workout is for the seconds between naming it and filling it.
 function mkCreate(){
@@ -22225,6 +22241,7 @@ function sheetKb(){
     var vv=window.visualViewport;if(!vv)return;
     var gap=Math.round(window.innerHeight-vv.height-vv.offsetTop);
     document.documentElement.style.setProperty('--kb',(gap>80?gap:0)+'px');
+    mkDockStay();
   }catch(e){}
 }
 try{if(window.visualViewport){window.visualViewport.addEventListener('resize',sheetKb);window.visualViewport.addEventListener('scroll',sheetKb);}}catch(e){}
@@ -22757,6 +22774,9 @@ function fcAdd(src,col){var d=document.createElement('div');d.innerHTML=/^<svg/.
 fcAdd(DSI.forge,'<path d="M2.2 7.6H17.6V9.3C15.2 9.7 13.4 10.6 12.8 12.1C12.5 13 13.1 13.9 14.6 14.4V16.8H5.8V14.4C7.3 13.9 7.8 13 7.5 12.1C6.9 10.2 4.6 9.9 2.2 7.6z" style="fill:#8fa3b8;stroke:none"/><path d="M7 5.4H14.6" style="fill:none;stroke:#ff8a1f;stroke-width:2.3;stroke-linecap:round"/>');
 fcAdd(SV_VLT,'<path d="M20 84h14v8H20zM66 84h14v8H66z" style="fill:#5b6b7d;stroke:none"/><rect x="8" y="10" width="84" height="76" rx="10" style="fill:#8fa3b8;stroke:none"/><path d="M8 24V20A10 10 0 0 1 18 10H82A10 10 0 0 1 92 20V24z" style="fill:#c3d2e0;stroke:none"/><rect x="17" y="24" width="66" height="53" rx="6" style="fill:#2c3846;stroke:none"/><rect x="21" y="28" width="58" height="45" rx="4" style="fill:#4a5a6b;stroke:none"/><circle cx="50" cy="50.5" r="16" style="fill:#ffc65a;stroke:none"/><circle cx="50" cy="50.5" r="10.5" style="fill:#c9862a;stroke:none"/><path d="M50 31v39M30.5 50.5h39" style="fill:none;stroke:#ffc65a;stroke-width:5;stroke-linecap:round"/><circle cx="50" cy="50.5" r="4.5" style="fill:#fff1c9;stroke:none"/><path d="M13 36v10M13 56v10" style="fill:none;stroke:#ff8a1f;stroke-width:5;stroke-linecap:round"/>');
 fcAdd(DSI.rest,'<path d="M11.9 2.8A7.3 7.3 0 1 0 17.2 12.6A6 6 0 0 1 11.9 2.8z" style="fill:#ffc65a;stroke:none"/><path d="M15.6 3.6v3M14.1 5.1h3" style="fill:none;stroke:#8fc0ff;stroke-width:1.5;stroke-linecap:round"/>');
+fcAdd(MK_ICO.wr,'<path d="M4.6 4v12M8.2 4v12M11.8 4v12M15.4 4v12" style="fill:none;stroke:#3ecf8e;stroke-width:2;stroke-linecap:round"/><path d="M1.8 13.7L18.2 6.3" style="fill:none;stroke:#ffc65a;stroke-width:2.1;stroke-linecap:round"/>');
+fcAdd(MK_ICO.w,'<path d="M7 9L6.1 5.6A2.2 2.2 0 0 1 8.2 2.9h3.6a2.2 2.2 0 0 1 2.1 2.7L13 9" style="fill:none;stroke:#ff8a1f;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/><path d="M5.4 17.3a6.3 6.3 0 1 1 9.2 0z" style="fill:#8fa3b8;stroke:none"/><path d="M6.4 11.3a4.2 4.2 0 0 1 2.6-2.5" style="fill:none;stroke:#dfe8f1;stroke-width:1.5;stroke-linecap:round"/>');
+[['sec','min'],['cal','kcal']].forEach(function(q){fcAdd(MK_ICO[q[0]],'<g stroke="none">'+HFI[q[1]].replace(/<\/?svg[^>]*>/g,'')+'</g>');});
 function fcOne(s){if(s.__fc)return;s.__fc=1;var c;try{c=FCI[fcKey(s.innerHTML)];}catch(e){}if(c)s.innerHTML=c;}
 function fcScan(n){if(!n||n.nodeType!==1)return;if(n.closest&&n.closest('svg')){if(n.tagName&&n.tagName.toLowerCase()==='svg')fcOne(n);return;}var L=n.querySelectorAll?n.querySelectorAll('svg'):[];for(var i=0;i<L.length;i++)fcOne(L[i]);}
 if(ICO_FC){try{fcScan(document.documentElement);new MutationObserver(function(R){for(var i=0;i<R.length;i++){var A=R[i].addedNodes;for(var j=0;j<A.length;j++){try{fcScan(A[j]);}catch(e){}}}}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}}
@@ -25927,62 +25947,84 @@ function pumpGo(){
 }
 // The quick timer is two barrels (v5.440, owner picked C of three): minutes 0 to 10, seconds in
 // fifteens like the rest pill's plus and minus. It moves the way the weight barrel does, and a tap
-// on the number in the middle types it, for an exact 1:25 (v5.456). A typed number that is not one
-// of the barrel's own gets a stop of its own there, as a weight that is not a half does.
+// on the number in the middle types it, for an exact 1:25 (v5.456).
 var QT=90,QTB=null;
 function qtFmt(x){return Math.floor(x/60)+':'+('0'+(x%60)).slice(-2);}
-function qtWheel(id,stops,cap,txt,onset){
-  var el=document.getElementById(id),V=stops.slice(),n=V.length-1,pool=[],raf=0,prev=0,D={pos:0,vel:0,to:null,drag:null,tick:0};
-  for(var k=0;k<7;k++){var d=document.createElement('div');d.className='it';d.setAttribute('aria-hidden','true');el.appendChild(d);pool.push(d);}
-  el.setAttribute('aria-valuemin',txt(0));el.setAttribute('aria-valuemax',txt(cap));
+// ---------- one barrel ----------
+// The quick timer and the builder turn on these (v5.459). o.v is its stops, o.txt(v) a stop in words,
+// o.read(text) what a typed line means (null for nothing) and o.on(still) every change by hand. o.box is
+// where the typing box goes, o.raw what it opens with, o.flip a barrel of two that a tap turns over.
+// A number that is not one of the stops gets a stop of its own while the barrel rests on it, and no
+// longer: 25 and then 40, typed on a barrel of 0, 15, 30 and 45, used to leave both on it, and a barrel
+// full of odd numbers looks broken (owner). D.set shows a number without calling it a change.
+function barrel(el,o){
+  var base=o.v.slice(),V=base,n=V.length-1,box=o.box||el,pool=[],raf=0,prev=0,
+      D={pos:0,vel:0,to:null,drag:null,tick:0,mine:false};
+  // seven numbers on the drum, the bright one between the lines
+  for(var k=0;k<7;k++){var d=document.createElement('div');d.className=k===3?'it f':'it';d.setAttribute('aria-hidden','true');el.appendChild(d);pool.push(d);}
+  el.setAttribute('aria-valuemin',o.txt(base[0]));el.setAttribute('aria-valuemax',o.txt(base[n]));
   function lim(x){return Math.max(0,Math.min(n,x));}
   D.at=function(){return lim(Math.round(D.to!==null?D.to:D.pos));};
-  D.val=function(){var t=D.typing(),v=t?parseInt(t.value,10):NaN;return v>=0?Math.min(cap,v):V[D.at()];};   // the button follows the typing
-  // The stops with v among them; the barrel stays on the number it was showing.
-  function stop(v){
-    var was=V[D.at()];
-    V=stops.concat(stops.indexOf(v)<0?[v]:[],stops.indexOf(was)<0&&was!==v?[was]:[]).sort(function(a,b){return a-b;});
-    n=V.length-1;D.drag=null;D.vel=0;D.to=null;D.pos=D.tick=V.indexOf(was);
+  D.typing=function(){var t=box.querySelector('.ed-typein');return t&&t._d===D?t:null;};
+  D.val=function(){var t=o.live&&D.typing(),v=t?o.read(t.value):null;return v===null?V[D.at()]:v;};   // live: the button follows the typing
+  // Its stops with these among them, and the barrel on the first.
+  function among(a,on){
+    V=base.concat(a.filter(function(v,i){return base.indexOf(v)<0&&a.indexOf(v)===i;})).sort(function(x,y){return x-y;});
+    n=V.length-1;D.pos=D.tick=V.indexOf(on);
   }
-  D.typing=function(){return el.querySelector('.ed-typein');};
+  function stop(v){var was=V[D.at()];D.drag=null;D.vel=0;D.to=null;among([was,v],was);}
   D.type=function(){
     if(D.typing())return;
-    var t=document.createElement('input'),done=false;
-    t.className='ed-typein';t.inputMode='numeric';t.maxLength=2;t.enterKeyHint='done';t.setAttribute('aria-label','Type the '+el.getAttribute('aria-label').toLowerCase());t.value=txt(D.val());
-    el.appendChild(t);t.focus();t.select();
-    t.oninput=function(){t.value=t.value.replace(/\D/g,'');onset(false);};
-    t.onblur=function(){if(done)return;done=true;var v=parseInt(t.value,10);t.remove();if(v>=0)D.roll(Math.min(cap,v));};
+    var t=document.createElement('input'),done=false;t._d=D;
+    t.className='ed-typein';t.inputMode=o.dec?'decimal':'numeric';t.maxLength=o.len||3;t.enterKeyHint='done';t.setAttribute('aria-label','Type the '+el.getAttribute('aria-label').toLowerCase());
+    t.value=o.raw?o.raw():o.txt(D.val());
+    box.appendChild(t);t.focus();t.select();
+    t.oninput=function(){var c=t.value.replace(o.dec?/[^\d.,]/g:/[^\d:]/g,'');if(c!==t.value)t.value=c;if(o.live)o.on(false);};
+    t.onblur=function(){if(done)return;done=true;var v=o.read(t.value);t.remove();if(v!==null){D.roll(v);o.on(false);}};   // his before the barrel gets there
     t.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();e.stopPropagation();t.blur();}};
   };
-  function paint(){
-    var base=Math.round(D.pos);
+  function paint(soft){
+    var b=Math.round(D.pos);
     pool.forEach(function(d,k){
-      var i=base+k-3,a=(i-D.pos)*24;
+      var i=b+k-3,a=(i-D.pos)*24;
       if(i<0||i>n){d.style.opacity=0;return;}
-      if(d._i!==V[i]){d._i=V[i];d.textContent=txt(V[i]);}
+      if(d._v!==V[i]){
+        d._v=V[i];d.textContent=o.txt(V[i]);
+        if(soft&&MOTION!=='off')d.animate([{opacity:0},{}],{duration:220});
+      }
       d.style.transform='translateZ(-108px) rotateX('+a+'deg) translateZ(108px)';
       d.style.opacity=Math.pow(Math.max(0,Math.cos(a*Math.PI/180)),1.5);
     });
-    var v=txt(D.val());el.setAttribute('aria-valuenow',v);el.setAttribute('aria-valuetext',v);
+    var t=o.txt(D.val());el.setAttribute('aria-valuenow',t);el.setAttribute('aria-valuetext',t);
   }
   function loop(now){
     raf=0;var dt=prev?Math.min(3,(now-prev)/16.7):1,busy=false;prev=now;
     if(D.drag)busy=true;
     else if(Math.abs(D.vel)>0.004){var p=D.pos+D.vel*dt;D.pos=lim(p);D.vel=p!==D.pos?0:D.vel*Math.pow(.95,dt);busy=true;}
-    else{var to=D.to!==null?D.to:Math.round(D.pos),dd=to-D.pos;
-      if(Math.abs(dd)<0.003){D.pos=to;D.to=null;D.vel=0;}else{D.pos+=dd*Math.min(1,.2*dt);busy=true;}}
+    else{
+      var to=D.to!==null?D.to:Math.round(D.pos),dd=to-D.pos;
+      if(Math.abs(dd)<0.003){D.pos=to;D.to=null;D.vel=0;}else{D.pos+=dd*Math.min(1,(Math.abs(dd)>12?.16:.2)*dt);busy=true;}
+    }
     var r=Math.round(D.pos);
-    if(r!==D.tick){D.tick=r;try{sfx(function(t){pt(t,1800,0.025,0.045,'square');});}catch(e){}vib(6);}
-    paint();onset(!busy);
+    if(r!==D.tick){D.tick=r;if(D.mine){try{sfx(function(t){pt(t,1800,0.025,0.045,'square');});}catch(e){}vib(6);}}
+    paint();
+    // At rest, any odd number but the one it stands on is gone, and what took its place fades in.
+    if(!busy&&n+1>base.length+(base.indexOf(V[D.at()])<0?1:0)){among([V[D.at()]],V[D.at()]);paint(true);}
+    if(D.mine)o.on(!busy);
     if(busy)raf=requestAnimationFrame(loop);else prev=0;
   }
   function kick(){if(!raf){prev=0;raf=requestAnimationFrame(loop);}}
   D.go=function(i){D.vel=0;D.to=lim(i);kick();};
-  D.roll=function(v){stop(v);D.go(V.indexOf(v));};
-  D.put=function(v){stop(v);D.pos=D.tick=V.indexOf(v);stop(v);paint();};
+  D.roll=function(v){stop(v);D.mine=true;D.go(V.indexOf(v));};
+  D.set=function(v,roll){
+    D.mine=false;
+    if(roll&&MOTION!=='off'){stop(v);D.go(V.indexOf(v));}
+    else{stop(v);among([v],v);paint();}
+  };
+  D.halt=function(){var i=D.at();D.drag=null;D.vel=0;D.to=null;D.pos=i;D.mine=false;paint();};
   el.onpointerdown=function(e){
     if(D.drag||e.isPrimary===false||e.target.className==='ed-typein')return;
-    initAudio();D.drag={y:e.clientY,y0:e.clientY,t0:performance.now(),far:0,h:[],spin:Math.abs(D.vel)>0.02};D.vel=0;D.to=null;
+    initAudio();D.mine=true;D.drag={y:e.clientY,y0:e.clientY,t0:performance.now(),far:0,h:[],spin:Math.abs(D.vel)>0.02};D.vel=0;D.to=null;
     try{el.setPointerCapture(e.pointerId);}catch(x){}kick();
   };
   el.onpointermove=function(e){
@@ -25995,21 +26037,23 @@ function qtWheel(id,stops,cap,txt,onset){
     // a tap on the number above or below rolls to it, on the one in the middle types it
     if(e.type==='pointerup'&&G.far<7&&!G.spin&&performance.now()-G.t0<400){
       var r=el.getBoundingClientRect(),off=r.top+r.height/2-e.clientY,mid=Math.abs(off)<25;
+      if(mid&&o.flip){D.go((D.at()+1)%(n+1));return;}
       D.go(Math.round(D.pos)+(mid?0:off>0?1:-1));if(mid)D.type();return;
     }
     if(e.type==='pointerup'&&h.length>1&&performance.now()-h[h.length-1].t<60)
       D.vel=Math.max(-3,Math.min(3,h.reduce(function(a,x){return a+x.d;},0)/Math.max(16,h[h.length-1].t-h[0].t)*16));
     kick();
   };
-  el.onwheel=function(e){e.preventDefault();D.go(D.at()+(e.deltaY<0?1:-1));};
+  el.onwheel=function(e){e.preventDefault();D.mine=true;D.go(D.at()+(e.deltaY<0?1:-1));};
   el.onkeydown=function(e){
     if(e.target!==el)return;
-    if(e.key==='ArrowUp'||e.key==='ArrowRight')D.go(D.at()+1);
-    else if(e.key==='ArrowDown'||e.key==='ArrowLeft')D.go(D.at()-1);
-    else if(e.key==='Enter'||e.key===' ')D.type();
+    var by={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];
+    if(by){D.mine=true;D.go(D.at()+by);}
+    else if(e.key==='Enter'||e.key===' '){if(o.flip){D.mine=true;D.go((D.at()+1)%(n+1));}else D.type();}
     else return;
     e.preventDefault();e.stopPropagation();
   };
+  paint();
   return D;
 }
 // Never under five seconds and never over 10:00: at rest the seconds barrel rolls to a time it can run.
@@ -26022,9 +26066,11 @@ function qtRead(still){
   document.getElementById('qtGo').textContent='Start '+qtFmt(QT);
 }
 function qtSet(x){
-  if(!QTB)QTB=[qtWheel('qtMin',[0,1,2,3,4,5,6,7,8,9,10],10,String,qtRead),qtWheel('qtSec',[0,15,30,45],59,function(v){return ('0'+v).slice(-2);},qtRead)];
+  if(!QTB)QTB=[['qtMin',[0,1,2,3,4,5,6,7,8,9,10],10,String],['qtSec',[0,15,30,45],59,function(v){return ('0'+v).slice(-2);}]].map(function(q){
+    return barrel(document.getElementById(q[0]),{v:q[1],txt:q[3],len:2,live:1,on:qtRead,read:function(t){var v=parseInt(t,10);return v>=0?Math.min(q[2],v):null;}});
+  });
   x=Math.max(5,Math.min(600,Math.round(x)||90));
-  QTB[0].put(Math.floor(x/60));QTB[1].put(x%60);qtRead();
+  QTB[0].set(Math.floor(x/60));QTB[1].set(x%60);qtRead();
 }
 function qtStart(){QTB.forEach(function(D){var t=D.typing();if(t)t.blur();});qtRead();closeOvl('timerOvl');DB.qt=QT;saveDB();startTimer(QT);}
 function openTimerSheet(){
@@ -26566,7 +26612,7 @@ function axAdd(){
   AX.sel=[];axClose();
   if(ctx==='mk'){
     ids.forEach(function(id){mkAddEx(id);});
-    setTimeout(function(){try{var r=document.querySelectorAll('#mkBody .mk-row');if(r.length)r[r.length-1].scrollIntoView({block:'center'});}catch(e){}},60);
+    axGlow(function(){return [].slice.call(document.querySelectorAll('#mkBody .mk-row'),-ids.length);});
   }else if(ctx==='sess')axToSession(ids);
   else{
     var one=ids.length===1;
@@ -26591,15 +26637,16 @@ function axToSession(ids){
   mkCommit();
   axShow(ids);
 }
-function axShow(ids){
+function axShow(ids){axGlow(function(){return ids.map(function(id){return document.getElementById('exc-'+id);}).filter(Boolean);});}
+// What was just added comes forward and stays lit for a moment, in a workout and in the builder.
+function axGlow(find){
   setTimeout(function(){
     try{
-      var first=null;
-      ids.forEach(function(id){var e=document.getElementById('exc-'+id);if(e){e.classList.add('ax-new');if(!first)first=e;}});
-      if(first)first.scrollIntoView({block:'center'});
+      var L=find();
+      L.forEach(function(e){e.classList.add('ax-new');setTimeout(function(){e.classList.remove('ax-new');},2600);});
+      if(L[0])L[0].scrollIntoView({block:'center'});
     }catch(e){}
   },40);
-  setTimeout(function(){try{document.querySelectorAll('.exc.ax-new').forEach(function(e){e.classList.remove('ax-new');});}catch(e){}},2600);
 }
 function exEdAdd(){
   // One editor: adding to a workout you own goes through the builder's own picker, which
@@ -28065,7 +28112,7 @@ function sbEnd(){
     if(document.getElementById(id))closeOvl(id);
   });
   document.getElementById('session').classList.remove('on');
-  if(document.getElementById('make'))document.getElementById('make').classList.remove('on');
+  if(document.getElementById('make')){mkDockOff();document.getElementById('make').classList.remove('on');}
   // The sandbox replays the first-run welcome and the forging ritual, and LEAVE can land while
   // either is up. They were not on the sweep, so the question stayed standing over the REAL
   // week - and answering "Build one for me" from there rebuilt real data. Torn down like

@@ -11,6 +11,15 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 24 Dec 2026, computer chat: v5.459, the builder sets a set on barrels in three windows (lead)
+- The builder looks like the workout screen now: one card a lift, with pounds, reps and rest in a row for every set. The dropdown, the clock beside every set and the big sets bar are gone.
+- Tap any number and a panel comes up with three windows: Pounds with its half, Reps, Rest, each with a small icon. Turn a barrel, or tap it and type.
+- Sets right under it that said the same follow along. Sets above never move.
+- Add a set stays under your thumb. The bin takes a set away, with Undo.
+- The three dots on a lift hold what it is counted in, a superset, and removing it.
+- A time you typed on the quick timer is on the barrel only while it stands there, so the barrel keeps its plain steps.
+- Lifts you just added light up in the builder too.
+
 ### 24 Dec 2026, computer chat: v5.458, a saved workout from a day's plus, the last time on a hook (lead)
 - The plus on a day has a third answer when the Workout Vault holds something: Use a saved one. Pick it and it lands on the day with sparks and Undo. Holding an empty day offers it too.
 - In the add list and the swap list, what a lift was last time is a badge hung under its name.
