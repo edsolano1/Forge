@@ -245,13 +245,18 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .vex .two svg{grid-row:1/3;}.vpk{font:400 18px/1.2 Marcellus,serif;color:#fff6e6;margin:0 2px 10px;}
 .ydstat .ydw b{font-family:'Marcellus',serif;font-size:16px;font-weight:400;}
 .ydstat .ydw span{color:var(--txt2);}
+/* In Settings they are rows across the whole card (v5.460), not boxes in a box in a box. */
+.ydc .ydstat,.ydc .ydg{margin:0 -14px;border:0;border-radius:0;background:none;}
+.ydc .ydstat{padding:12px 14px;border-top:1px solid #2a1810;}.ydc .set-sec+.set-body>.ydstat:first-child{border-top:0;}
+.ydc .ydstat>svg,.ydc .ydstat>.ydlogo{width:28px;height:28px;}.ydc .ydstat .ydw span{font-size:14px;line-height:1.3;}
+.ydc .ydg{border-top:1px solid #2a1810;margin-top:8px;}.ydc .yd>svg:first-child{width:28px;height:28px;}.ydc .ydlbl{margin-top:18px;}
 /* The scrap heap (v5.236): one plate per deleted workout, its name, when it went and how big it
    was, with the two answers underneath. Same plate as the day sheet, because it is the same kind
    of thing: a workout and what you can do with it. */
 .scr{border:1px solid #3a2214;border-radius:12px;background:#130c09;padding:12px 13px;margin-bottom:10px;}
 .scr-n{font-family:'Marcellus',serif;font-size:16px;color:var(--txt);margin-bottom:3px;
   overflow-wrap:anywhere;}
-.scr-m{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--txt3);}
+.scr-m{font:500 14px/1.3 var(--sans);color:var(--txt2);}
 .scr .dsrow{margin:11px 0 0;}
 .scr .dsb{flex:1;}
 /* Going back to a day (v5.285). A date and what it held, with the action beside it rather than
@@ -261,9 +266,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
   background:#130c09;padding:11px 12px;margin-bottom:9px;}
 .vrw{flex:1;min-width:0;}
 .vrd{font-family:'Marcellus',serif;font-size:16px;color:var(--txt);margin-bottom:2px;}
-.vrm{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--txt3);}
-.vck{font-family:var(--mono);font-size:10px;font-style:normal;letter-spacing:.12em;color:var(--gold);
-  border:1px solid rgba(224,182,103,.45);border-radius:3px;padding:1px 4px;vertical-align:2px;}
+.vrm{font:500 14px/1.3 var(--sans);color:var(--txt2);}
 .vrow .dsb{flex:none;}
 
 /* The day sheet (v5.234, owner picked A): the day on a plate, its workouts, and under each one the
@@ -1181,10 +1184,7 @@ html.mo-off .mk-dragging > [data-k]{transition:none;}
 /* the three sound rows sit as one group, not three headings - the 20px heading gap between
    them read as three separate settings sections and made the sheet twice the height it needed */
 #sfxKeys .sfx-lbl{margin:8px 0 0;}
-.sfx-tog{border:1px solid var(--line);border-radius:6px;padding:4px 9px;cursor:pointer;color:var(--txt2);background:var(--surface2);font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:13px;}
-.sfx-tog:hover{border-color:var(--go);color:var(--go);}
 /* A lit toggle - the on state for the switches in Settings. */
-.sfx-tog.on{border-color:var(--go);color:var(--go);}
 /* Alert volume. The track is themed rather than left to the browser, or it arrives in Chrome's
    own blue on every ground. The thumb is deliberately large: this gets dragged with a thumb,
    mid-set, and the default handle is a quarter the size it wants to be for that. */
@@ -1349,7 +1349,7 @@ body.forge .ed-ex{font-family:'Marcellus',serif;font-weight:400;}
 body.forge .sec-label,body.forge .sect-t,body.forge .swaphead,body.forge .finishbtn{
   font-family:var(--mono);font-weight:600;}
 body.forge .num,body.forge .ttime,body.forge .inp,body.forge .sp-tag,
-body.forge .pill,body.forge .sfx-tog,body.forge .card-day{
+body.forge .pill,body.forge .card-day{
   font-family:'Share Tech Mono',ui-monospace,monospace;}
 body.forge .wordmark{font-size:30px;font-weight:800;letter-spacing:.13em;}
 @media(max-width:400px){body.forge .wordmark{font-size:26px;letter-spacing:.11em;}}
@@ -1449,7 +1449,7 @@ body.moon .ex-n,body.moon .sect-t,body.moon .sheet h3,body.moon .finishbtn,
 body.moon .ed-ex,body.moon .swaphead,body.moon .sp-word{
   font-family:'Marcellus',Georgia,serif;font-weight:400;}
 body.moon .num,body.moon .ttime,body.moon .inp,body.moon .sp-tag,
-body.moon .pill,body.moon .sfx-tog,body.moon .card-day{
+body.moon .pill,body.moon .card-day{
   font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:400;}
 body.moon .wordmark{font-size:29px;letter-spacing:.2em;}
 @media(max-width:400px){body.moon .wordmark{font-size:24px;letter-spacing:.16em;}}
@@ -3770,11 +3770,10 @@ html.mo-off .lvpick .ed-warn{animation:none!important;}
 .calm,.cals{display:flex;border:1px solid #4a2c1c;border-radius:999px;overflow:hidden;}
 .calm{margin-top:22px;}.calm+.storenote+.sec-row,.calm+.sec-row{margin-top:18px;}
 .calm button,.cals button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--sans);font-size:15px;color:var(--txt2);}
-.calm .on,.cals .on{background:#3a1d0c;color:#ffd9b5;}
 /* the matching look he picked (v5.451): the picked side is outlined and lit, like the other switches */
-.calm{gap:4px;padding:4px;border-color:#4a2f1c;background:#0c0705;overflow:visible;}
-.calm button{border:1.5px solid transparent;border-radius:99px;font-weight:600;}
-.calm .on{background:#24110a;border-color:#ff9a3c;color:#fff6e6;box-shadow:0 0 16px rgba(255,130,30,.5);}
+.calm,.cals{gap:4px;padding:4px;border-color:#4a2f1c;background:#0c0705;overflow:visible;}
+.calm button,.cals button{border:1.5px solid transparent;border-radius:99px;font-weight:600;}
+.calm .on,.cals .on{background:#24110a;border-color:#ff9a3c;color:#fff6e6;box-shadow:0 0 16px rgba(255,130,30,.5);}
 body:not(.calon) #monthBox{display:none;}
 body.calon #home>.sec-row,body.calon #pwSum,body.calon #weekHint,body.calon #weekCards,body.calon #pwBack{display:none!important;}
 .calh{display:flex;align-items:center;justify-content:space-between;margin:14px 0 8px;}
@@ -3814,7 +3813,7 @@ body.calon #home>.sec-row,body.calon #pwSum,body.calon #weekHint,body.calon #wee
 #calRepOvl .sheet,#calPickOvl .sheet{max-width:440px;}
 .calm button:focus-visible,.cals button:focus-visible,.calg button:focus-visible,.caln:focus-visible,.calq button:focus-visible,.cala:focus-visible,.calb:focus-visible,.calgo:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;}
 @media (max-width:350px){.calg{gap:2px;}.calgo,.calb{padding:0 11px;}.calg .cc small{font-size:10px;}}
-.cals button{padding:0 4px;}.calpv .cc small{font-size:10px;}
+.cals button{padding:0 4px;}@media (max-width:350px){.cals button{font-size:14px;padding:0;}}.calpv .cc small{font-size:10px;}
 @media (max-height:700px){#calRepOvl .sheet>p{display:none;}.calq{margin-bottom:8px;}.calq button{height:42px;}.cals button{min-height:40px;font-size:14px;}.calpv{margin-top:8px;padding:6px 8px;}.calpv .calw{margin-bottom:2px;}.calpv .calg{gap:2px;}.calpv .cc{height:28px;padding-top:2px;gap:1px;font-size:13px;}.calpv .cc.n{padding-top:7px;}.calpv .cc.n small{display:none;}.calsay{margin-top:6px!important;min-height:54px;font-size:13px;}}
 @media (prefers-reduced-motion:reduce){.calg .n{animation:none;}}
 /* The plates on the wheel (v5.397, both ends since v5.451): the bar over the wheel, its words, the bar on a row. */
@@ -4036,6 +4035,20 @@ body.forge .lvl-beam b,body.forge .ask-beam b,body.forge .bk-beam b,body.forge .
    card's contents in .set-body once and never rebuilds them, so every id inside is where the
    draw functions left it. */
 body.forge #settingsOvl .set-card{padding:0 14px;margin-top:8px;}
+/* Something to press reads like a button, and what is simply on or off is a switch whose knob slides (v5.460). */
+.set-do{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:48px;padding:7px 16px;border:1px solid #6a3f26;border-radius:999px;background:#1c100a;display:flex;align-items:center;justify-content:center;text-align:center;font:500 15px/1.2 var(--sans);color:#fff6e6;-webkit-tap-highlight-color:transparent;}
+.set-do.sm{flex:none;width:auto;min-height:40px;}
+.set-do:active{transform:scale(.97);}
+.set-do:focus-visible,.swt:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.swt{all:unset;box-sizing:border-box;cursor:pointer;position:relative;flex:none;width:54px;height:32px;border-radius:99px;border:1.5px solid #5a3621;background:#130c09;transition:background .2s,border-color .2s;-webkit-tap-highlight-color:transparent;}
+.swt::before{content:'';position:absolute;inset:-8px -6px;}
+.swt i{position:absolute;left:3px;top:3px;width:23px;height:23px;border-radius:50%;background:#94786a;transition:transform .24s cubic-bezier(.3,1.35,.5,1),background .2s;}
+.swt[aria-checked=true]{background:linear-gradient(180deg,#ff9a3c,#e2691a);border-color:#ffb35c;box-shadow:0 0 14px -2px rgba(255,138,31,.6);}
+.swt[aria-checked=true] i{transform:translateX(22px);background:#fff6e6;}
+html.mo-off .swt,html.mo-off .swt i{transition:none;}
+#hintRow{grid-template-columns:1fr 1fr;}#hintRow .set-do{grid-column:1/3;}#hintRow p{grid-column:1/3;}.set-p{margin:0 2px;font:500 14px/1.35 var(--sans);color:var(--txt2);}
+/* the little calendar in a date box was black on black */
+body.forge input[type=date]{color-scheme:dark;}
 body.forge #settingsOvl .set-sec{position:relative;cursor:pointer;text-align:left;margin:0 -14px;padding:12px 40px 12px 14px;border-bottom:1px solid transparent;user-select:none;}
 body.forge #settingsOvl .set-sec small{display:block;font-family:var(--sans);font-size:13px;line-height:1.3;color:var(--txt3);letter-spacing:0;margin-top:2px;}
 body.forge #settingsOvl .set-sec::after{content:"";position:absolute;right:18px;top:50%;width:7px;height:7px;border-right:1.8px solid var(--txt3);border-bottom:1.8px solid var(--txt3);transform:translateY(-70%) rotate(-45deg);transition:transform .2s ease;}
@@ -4736,7 +4749,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div class="presets" style="grid-template-columns:1fr 1fr" id="lvRow"></div>
     <div id="pumpBackSec" hidden>
     <div class="sfx-lbl" style="margin-top:14px"><span>Pump Day</span></div>
-    <div class="presets" style="grid-template-columns:1fr"><button class="preset sm" onclick="pumpBack()">Put it back in your Workout Vault</button></div>
+    <div class="presets" style="grid-template-columns:1fr"><button class="set-do" onclick="pumpBack()">Put it back in your Workout Vault</button></div>
     </div>
     </div>
     <!-- Walks flow in from Health Connect, the phone's own health vault - Samsung Health and
@@ -4746,7 +4759,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div class="set-sec">Walks</div>
     <div class="sfx-lbl" id="hcLbl" style="display:none"><span>Health Connect</span></div>
     <div class="presets" id="hcRow" style="display:none;grid-template-columns:1fr">
-      <button class="preset sm" id="hcBtn" onclick="hcConnect()">Connect to Health Connect</button>
+      <button class="set-do" id="hcBtn" onclick="hcConnect()">Connect to Health Connect</button>
     </div>
     <div class="footnote" id="hcNote" style="display:none;margin:6px 2px 0"></div>
     </div>
@@ -4755,12 +4768,20 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <input type="file" id="restoreFile" accept="application/json,.json" style="display:none" onchange="doRestore(this)">
     <!-- Your data (v5.237): the state first, then what you can do, with the one that replaces
          everything set apart at the bottom. A tile could carry none of that. -->
-    <div class="set-card">
+    <div class="set-card ydc">
     <div class="set-sec">Your data</div>
     <div class="ydstat" id="ydAuto" onclick="ydTile(event,this)" hidden>
       <svg viewBox="0 0 20 20"><path d="M16 10a6 6 0 1 1-2.2-4.6"/><path d="M16.2 3.6v3h-3"/></svg>
       <span class="ydw"><b>Automatic backup</b><span id="ydAutoSt"></span></span>
-      <button class="sfx-tog" id="ydAutoTog" onclick="autoBkToggle()">On</button>
+      <button class="swt" id="ydAutoTog" role="switch" aria-checked="false" aria-label="Automatic backup" onclick="autoBkToggle()"><i></i></button>
+    </div>
+    <!-- The copy that is NOT on this phone (v5.286). Hidden entirely until a Google client id
+         exists and the platform can actually sign in, because a switch that cannot work is
+         worse than no switch. -->
+    <div class="ydstat" id="ydDrive" onclick="ydTile(event,this)" hidden>
+      <img class="ydlogo" alt="Google Drive" width="24" height="24" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAANAklEQVR42u1da3QV1RX+9jkz9yYhCUFM5RkWChWh1QSwgFZBA5i20h9WW5e1mOWjWrtcS11t5eHqCq2iqPhcitpW8bWoEauFWlsFgywaAWOQKrbloSAaxUUCEZLc5ObO7o87996ZuTP3/SKZ/efkzMx9zP7O9+199p4LgGuuueaaa6655pprrrnmmms5NTpRvujQDfXzNPAFBIxl8CgCjQEwKniWPwfRZ9C4DaBPBfHGo3OfbXIBSNMqNl4zTuP+WwEsBFCR5MvbifF0v0Iruy5Y/aULQDLWVF9UFsCDBL4+Qze5snPuM79yAUjAhm1YeGYAaATo9Ay/9ftEuLSz9pl9hXS/opC+TPmb9VcEQDuz4HwAqGZGa9mGhRe7ANhY6Rs/+y2IX8g2xgRaP/TN+utcCTJlOFfOY8g3cnrjJKZ11j7dOugBqGiqr9ACfCQPH328OKCNOHTRc12DWoK0AL+UL9XrVuSzg5oB5RsXfgdM2/LqAE2e3Tn/qZbBx4CGBsEaXs07A0X/OnCDGHQAVJ536CohxMj8SwCNLHtr/zWDSoJGtTSUBDrbu/q4BwH4CyMNrvAOaZv+ZPegYIDn675HBBRIUgtmQ9R1xPfIoGDA5DfvrvLJ7gN+9KCPe9AHHwJcGCxQVFHVMfvpgwOaAayIlyUpCDFAsCwYFgT82l8GtATVbH68ViV1uoSCIAgyCAKUggCAgelD3riqdkACcFljo1RZeS3odAWCFUiokJBQSCkYFgiB19B4mRxwAHw1QrtRQnpDK16xMECgMKSIAG/5sCE3DqggPKepsZSkOOaHD71aN/zwoY974IcPvazPtR740VswTJDsrTgy78nOAcGAErViVWilR41Qg3JEasGwAAA06ntiQEjQj5qaJ0koV4a0X0KBojvbbl4oNk9+NoLfxeknNgDMJDzqKwLSsNLN2i+jYkH+e0QEbv9j8ZZpzMqrnGWZzurdLty6u05ATpIUyXZC8mOdh7OjAkhJb/Xu2lMu/KVEmBTYLi/OLthZsp+3tKj+vqHHernHGwq4wZ1vcAfs59hzBufF+eXk3/VJWeMUGfFMgKi/mKZnp2iVNQYI/+glghSvs+ZbA3KEAfmsET1XtAkKMcAMEAEECeFZfEIx4JbmzpP6hL89kZXuZ1/471BtKHg89yyYQF+/01K2blbQM6R7hwAiUG/fcDoHHScEA6QsWi05drZjWvkw14ZC8xxb78slTePCzgdA+ggCuMiz+oSQoNu28VkCyoJgucGQ7cCc7SikQNpkQwqpCNWKcmkL1E93jJPHRiHsdAKzDkZwXMA7S6YWNADMTMRYLyDssx0YGMDmuRNDcmEKuG1VcXONdeWbRgbA2qvMmZXtjAKwaBt+AsJYAI75vnGFm87DzBgFQYbkwpYVtR4oRb83LDchBlhHxljsLP5xQQJw09/ZS4TnI28cdLZR06Xd3C4mWObZtArq/e8vPf+ZFZZ+jqQmFDpgYAIDL3AzigsOgNLhWA6YvWVMNSMr35yCKlAh2XxdBKzsy9DzxW97ozTfwgSYmSAxpOT+ggJgaTOPZuDW6DeX5pWf4E7Ymj1lKyBXy46t31W+Gm90slHzycKESFZEN/D7xaMLBoCAwFrHAGfU+hi1oDBDYJM9ZaFtSeDjjcVvTQyHVJvsh0NX6miYYoKQawsCgN9s4ZkgzHT+AIf8n2Nrvx1DMmlXevbtPEX2Dgfb5f36HHZZUZAJTJjJH5adm1cAGhpYCBV/jfsh7JD/s6EzBvvqaGSeORlSoX1xX9G7MzlUbgAbNB9WzQ9WJUJM0EddpdYzp+fDtHLa8x7m+pIi3JzItRr6oUGDxgEwNASggREIH4f07S46vfkxX78P/fDBh+P62Bsc+4PzfgAKkNa4rXzdsjOo8/zwShe6kwXphBC6k4U+14/bXAfQDTSl84mcAzC5gUu9HhzL8LZw9o5FtDmbWQ9vV+oY/Lo18FprP6a/LQGaw+d0WaooHUKj2rpzKkFeD/6Qce9oWJVV5++Bl1lbGV/z7bOfMBMMsYEZwNGuR3IaA6bexRMAXJ4FH02uXs7Z+/nQEXELiCYnrvkwaL45CzLNCVfzrvIJOQKAiRnrs7hQV5y7gssyvvpbUcmgJeY837n2wxYmcDwmSPlKTgCouRN1ACZly/sEDOsOoCHj6uaXvwdQZs7zQ1mNQw3IZj8QKY6amUDAt3j38LlZDcJzGljp9OTmeXIiTGxdTHszsvpb1Bkc0P5FgqSxvJBw9mPMgkzHLdcL0YuJ7aVE6M8KA7724rZc1eeZ8VjG3iugPQSL800rnGFggo3GG+cge3CCAduL3cN/nRUGVD/AFdSD3P6akfH9HUvp9bTeYqu8HBJrmAEIoWc1MVY4AyTSZEJXYBjVHD2aUQZQD9Yg10Z4OO20U2BFpMqZqOazYeU7aX4MJpSpf8qoBE29k88EUIfc24Sz7uRbUn51h7IYQJVdj9cpz7fWgGxBMDqfrecZAC7hAydNyRAATExYhzyZJCyrWc6VyQdeVDHxohg9XufOF6y1H9PLDJofFQMiIATkukTal3EBOGs5fgBgXL4AYKCMCHcknXZq8h4QeW13vHHq/WanOjMBFiaYAjbjVOyrvCi9INzAosaDDgBDkX+bsmMJfZQQaO+oM1hqW2PVdMznQsfJlP0Yaz8EfSQCg3QwyBwDyAI202GceugUImgpMaDag7oCcT7AidWJuBGSFe0hwLnHSzHq/U473liaT2TPBAicjE++UZuyBBFwPQrFCOfPWMGXxr1unLgOjBmxerzsWPuJqveHX+eQ98eQq9DnimvTiQHzCsX/kgAFWBlz9W9BGRN+Z1vlTEnzYzPBnKqyuXDH4ULd91ICoOYOng5k7vGLNOtDUAiQhKq59/HtjoHXK5aCqNLhaQZT4HRkgiULonj7AZt2pQlsUBnvH3lG0gCQwLRCWf2K0BlAgGQsvuQBHhm948VkAbo5sR5vHCbE03wHJkRGo9wxIKkmaQAYGFYIzhcUfNhIZwAUgRIG7o36vkLezwxvcj1e2Gh+7FpQInIVVfLWcHLyDADKCmL1WxkQBOGnlz/IM8LO367UAbgIdjcfU/MRYzMV3fmK3vEmyATh/G+eFtS/mhjlfNKdb2YAJACPxOPhtBORNqNzvZ8SrPcnovnm6+I1d8CspiJBx/LpfILB+UIHwyxH1Tc8yvValbgJJCY77njjaD4SWOmxsx+L5jPbBf7OVBjwed4DL2wYYB7v8aPsJkfNt6v3I069PwXNj2ICR23yDqbCgI/zmfOHnQ5ANcQAkywJVD61b+3eRHq8QJI9XiSu+eSU/YSOS96TNAAVfXgvr5sui+Zbna+K4Jc/0DV3fnvvhD3J9Xijd7yx6/1Jaj7MTKDRX7QmDcCmBvKBsbkgnG/MgnQwhH5cAFi995+Hk9Z8sq50jrEPsJcpxMh+Iqkv/y31WpDASzkPvHbOtx6niPMlAV39VbP2Hl+w3aT58TQeTj3exOr9xt9usA0jDJu/F1MGQGGsAeDLZeA1ZTvxGGAIyOv2vzCciHqj6v2cTc03nmc7JrRD9b+SMgDbl1A7gAdzHnjjMEDoThf6seBNFJ22qe3+zdno8VplyFHeorIfuotGHOpKqyMmBO4G0JVt6ZFkyXYcGBBa+cKGKR91/OLs3sBJh+P3eCmpHq9jvd9e80PUOwS/fDTtluR7i6iTGctyEngTYYARBABSGEaiig0H134Yv8fLtj1eTlTzEUPzwxeIm2n8fl/aAADA+0vpXgAv5mLHKwlQybID1o/L0MoXkSzIuF+QBBzunjXniG/av5GC5lOimo+4VdCVNPrgnxMqNiZclezD1QA+yNmO1+Jc68pXTCs/EkMkAZsOrg/E3eGmrflwamtupDEHE/7/ahIG4L0G6oaGBbG21RkJvGTZAcMQeIUFBIPTjaD1BypqPu64dkvGe7wxdrwhN8GvXJqMD5Kqhu64nQ5AYiaAjzIVeO1STGsMMDrbBIZl5YcYAQCtX648lcG9me7x2tb7g2/cBLV/No3ffzRrAADAjtuoTQicA+AfmQi8Sqx8X1jkhmwYYABLUiQhYSijWtpWbU2tx0vOPV57JjxJYz+7MF7K6bQQU7apd/BMFrgPwLnJou4RQYnximDQ9QjAExpFZK7q51Xd0R59DB0Ln9dHS0mx54eTJrZ71a/GwFR+sDzXY3nux1LPgPXZocjfWAOJZTS67X/pKEHaVr2crxLAFQzMT+R6j+6ssPNlxPnW44p+vUIOIyLOFzZ3U+7d9XbdN8+Z7fQrR/Pz/dbz1qeiBZi1oyTFBpB4jMZ83pQJKc6YzWngoiNenE+MWgJqgejGvqTolR52uoUF1pWvGlZ/CISQ85UYd3LBafM/qByy/dvxnnALPSlnYYIPQDNIvAXWNtL4Q1vhmmuuueaaa6655pprrrnmmmuupWj/B+r9qNGcYNbHAAAAAElFTkSuQmCC">
+      <span class="ydw"><b>Google Drive</b><span id="ydDriveSt"></span></span>
+      <button class="swt" id="ydDriveTog" role="switch" aria-checked="false" aria-label="Backup in your Google Drive" onclick="driveToggle()"><i></i></button>
     </div>
     <!-- The app's own history (v5.285). Always here, on the web as well as the phone, because it
          writes to the app's own storage and needs nothing from the device. No switch: it is the
@@ -4768,26 +4789,18 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div class="ydstat" id="ydVault" onclick="ydTile(event,this)">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.6" width="19" height="18" rx="3.6" fill="#fff1d8"/><path d="M2.5 8.6V7.2a3.6 3.6 0 0 1 3.6-3.6h11.8a3.6 3.6 0 0 1 3.6 3.6v1.4z" fill="#ef5a4c"/><path d="M7.6 1.9v3.4M16.4 1.9v3.4" fill="none" stroke="#ffc65a" stroke-width="2" stroke-linecap="round"/><path d="M9.2 13h5.1a2.6 2.6 0 0 1 0 5.2h-3.7" fill="none" stroke="#2f7fd0" stroke-width="2" stroke-linecap="round"/><path d="M5.4 13l4.2-2.9v5.8z" fill="#2f7fd0"/></svg>
       <span class="ydw"><b>Rewind to a day</b><span>The whole app goes back</span></span>
-      <button class="sfx-tog" onclick="openVault()">Open</button>
-    </div>
-    <!-- The copy that is NOT on this phone (v5.286). Hidden entirely until a Google client id
-         exists and the platform can actually sign in, because a switch that cannot work is
-         worse than no switch. -->
-    <div class="ydstat" id="ydDrive" onclick="ydTile(event,this)" hidden>
-      <img class="ydlogo" alt="Google Drive" width="24" height="24" src="data:image/png;base64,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">
-      <span class="ydw"><b>A backup in your Drive</b><span id="ydDriveSt"></span></span>
-      <button class="sfx-tog" id="ydDriveTog" onclick="driveToggle()">Off</button>
+      <button class="set-do sm" onclick="openVault()">Open</button>
     </div>
     <div class="ydlbl">A BACKUP YOU KEEP</div>
     <div class="ydg">
       <button class="yd" onclick="exportDest('backup')">
         <svg viewBox="0 0 20 20"><path d="M10 3v9M10 12l-3.4-3.4M10 12l3.4-3.4M3.5 14v2.5h13V14"/></svg>
-        <span class="ydw"><b>Make a backup</b><span>Everything you have logged, in one file.</span></span>
+        <span class="ydw"><b>Make a backup</b><span>Everything you logged, in one file</span></span>
         <svg class="chv" viewBox="0 0 20 20"><path d="M8 5l5 5-5 5"/></svg>
       </button>
       <button class="yd" onclick="exportDest('text')">
         <svg viewBox="0 0 20 20"><path d="M4 5.5h12v11H4z"/><path d="M7 9h6M7 12h4"/></svg>
-        <span class="ydw"><b>My history as text</b><span>Readable, for keeping or sending. Cannot be restored.</span></span>
+        <span class="ydw"><b>My history as text</b><span>To read or send. It cannot be restored</span></span>
         <svg class="chv" viewBox="0 0 20 20"><path d="M8 5l5 5-5 5"/></svg>
       </button>
     </div>
@@ -4795,25 +4808,24 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     <div class="ydg">
       <button class="yd bad" onclick="restoreAsk()">
         <svg viewBox="0 0 20 20"><path d="M10 12V3M10 3L6.6 6.4M10 3l3.4 3.4M3.5 14v2.5h13V14"/></svg>
-        <span class="ydw"><b>Restore a backup</b><span>Everything on this phone is replaced by the file.</span></span>
+        <span class="ydw"><b>Restore a backup</b><span>The file replaces everything on this phone</span></span>
         <svg class="chv" viewBox="0 0 20 20"><path d="M8 5l5 5-5 5"/></svg>
       </button>
     </div>
     </div>
     <div class="set-card">
     <div class="set-sec">Learn</div>
-    <!-- The sixteen step tour was retired in v5.273. What is left is three hints that appear at
-         the moment they matter, and this row is the way back to them. Reset and skip are the
-         same switch: this turns them on and forgets what has been shown, the first hint's own
-         NO HINTS turns them off. -->
+    <!-- Three hints that appear at the moment they matter (v5.273). On and Off like every other
+         row here, and once one has been seen, a way to have them all again (v5.460). -->
     <div class="sfx-lbl"><span>Hints</span></div>
-    <div class="presets" style="grid-template-columns:1fr" id="hintRow"></div>
+    <div class="presets" id="hintRow"></div>
     <!-- The sandbox came off this sheet at release (Aug 23) as a dev tool, and came back
          (v5.41) as a user feature: it replays the whole first run - welcome, ritual,
          generated week - in a copy where nothing is saved, and leaving throws it all away. -->
     <div class="sfx-lbl"><span>Practice run</span></div>
     <div class="presets" style="grid-template-columns:1fr">
-      <button class="preset sm" onclick="sbStart()">Replay the first run &middot; <small>nothing is saved</small></button>
+      <button class="set-do" onclick="sbStart()">Replay the first run</button>
+      <p class="set-p">Nothing is saved.</p>
     </div>
     </div>
     
@@ -5029,7 +5041,6 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 <div class="ovl" id="walkAddOvl" style="z-index:300">
   <div class="sheet" style="max-width:400px">
     <h3>Add a walk</h3>
-    <p>For a walk the phone did not record.</p>
     <input class="mk-in" id="waDate" type="date">
     <input class="mk-in" id="waMin" type="number" inputmode="numeric" placeholder="Minutes" style="margin-top:9px">
     <input class="mk-in" id="waSteps" type="number" inputmode="numeric" placeholder="Steps (optional)" style="margin-top:9px">
@@ -5045,7 +5056,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
 <div class="ovl" id="minsOvl" style="z-index:300">
   <div class="sheet" style="max-width:360px">
     <h3>Workout length</h3>
-    <p>Minutes from the first set to the finish. Save it empty or as 0 to remove it.</p>
+    <p>Leave it empty to take the time off.</p>
     <input class="mk-in" id="minsIn" type="number" inputmode="numeric" min="0" max="600" placeholder="Minutes">
     <div class="sheet-btns">
       <div class="btn" onclick="closeOvl('minsOvl')">Cancel</div>
@@ -9263,7 +9274,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.459';
+var APPV='v5.460';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -11948,7 +11959,7 @@ function calAct(id,one){
   document.getElementById('mkActTtl').textContent=calNm(id);
   document.getElementById('mkActSub').textContent=calWhen(calTs(CAL.sel));
   document.getElementById('mkActBody').innerHTML=dsRows(
-    dsRow('again','Move to another day','closeOvl(\'mkActOvl\');calMove(\''+id+'\','+one+')')+
+    dsRow('move','Move to another day','closeOvl(\'mkActOvl\');calMove(\''+id+'\','+one+')')+
     (one?'':dsRow('edit','Set its days','closeOvl(\'mkActOvl\');calRep(\''+id+'\')'))+
     dsRow('bin','Take it off','closeOvl(\'mkActOvl\');calOff(\''+id+'\','+one+')'));
   document.getElementById('mkActOvl').classList.add('on');
@@ -14627,11 +14638,10 @@ function hintSaws(){try{return JSON.parse(localStorage.getItem('arc_hintsaw')||'
 function hintSeen(k){return !!hintBook()[k]||(hintSaws()[k]||0)>=HINT_MAX;}
 function hintMark(k){try{var o=hintBook();o[k]=1;localStorage.setItem('arc_hintseen',JSON.stringify(o));}catch(e){}}
 function hintSaw(k){try{var o=hintSaws();o[k]=(o[k]||0)+1;localStorage.setItem('arc_hintsaw',JSON.stringify(o));}catch(e){}}
-// Reset and skip are the same switch seen from two ends: Settings turns them back on and
-// forgets what was shown, the first hint's own NO HINTS turns them off.
+// Settings turns them on, off, or on from the start; the first hint's own NO HINTS turns them off.
 function hintsReset(){
   try{localStorage.setItem('arc_hints','1');localStorage.removeItem('arc_hintseen');localStorage.removeItem('arc_hintsaw');}catch(e){}
-  drawHintRow();mkNote('Hints are back. They appear as you go, one at a time.','Hints on');
+  drawHintRow(true);
 }
 function hintsStop(){
   try{localStorage.setItem('arc_hints','0');}catch(e){}
@@ -17423,6 +17433,7 @@ var DSI={
   bin:'<path d="M4 6h12M8 6V4.5h4V6M6.5 6l.7 10h5.6l.7-10M9 9v4M11 9v4"/>',
   send:'<path d="M10 14V4M10 4L6.6 7.4M10 4l3.4 3.4M4 14.5v2h12v-2"/>',
   unlock:'<rect x="5" y="9.5" width="10" height="7" rx="2"/><path d="M7.5 9.5V6.8A2.5 2.5 0 0 1 12 5.4"/>',
+  move:'<rect x="3" y="4" width="14" height="13" rx="2.6"/><path d="M3 8.2h14M7 2.6v2.8M13 2.6v2.8M6.8 12.6h6M10.8 10.4l2.2 2.2-2.2 2.2"/>',
   again:'<path d="M16 10a6 6 0 1 1-2.2-4.6"/><path d="M16.2 3.6v3h-3"/>',
   forge:'<path d="M2.5 8H17.3C15 8.8 13.2 10 12.7 12C12.5 13 13.2 13.9 14.5 14.3V16.5H5.9V14.3C7.2 13.9 7.8 13 7.5 12C6.9 10 4.6 9.9 2.5 8z"/><path d="M7 5.2H14.5"/>',
   build:'<path d="M4 16l4.5-4.5"/><path d="M11 3.5l5.5 5.5-2.2 2.2-5.5-5.5z"/><path d="M8.8 5.7l2.2-2.2"/>',
@@ -19769,7 +19780,7 @@ function saveToPhone(txt,name,isText){
       // Opening the folder for them is not reliably possible from here (no intent plugin
       // in the wrapper, and Android has no universal open-this-folder call), so the note
       // walks them there instead, in the words their phone uses.
-      .then(function(){mkNote('Saved as '+name+'. Find it in My Files, under Documents, in the Forge folder.','Saved');})
+      .then(function(){mkNote(name+' is in My Files, Documents, Forge.','Saved');})
       .catch(function(){
         clipCopy(txt);
         ask('Saving did not work here, so it was copied to your clipboard instead. Paste it into a note or a document to keep it.',null,'Copied instead');
@@ -19832,9 +19843,8 @@ function doRestore(input){
     try{d=JSON.parse(String(rd.result));}catch(e){}
     if(!d||!d.db||!Array.isArray(d.db.logs)){ask('That file is not a Forge backup. The one Restore a backup needs is the forge-backup file ending in .json, made by Make a backup.',null,'Could not read it');return;}
     var inN=d.db.logs.length,haveN=(DB.logs||[]).length;
-    ask('The backup holds '+inN+' logged session'+(inN===1?'':'s')+', from '+bkWhen(d.at)+
-        '. Restoring replaces everything currently in this app'+
-        (haveN?', including the '+haveN+' session'+(haveN===1?'':'s')+' here now':'')+'. This cannot be undone.',
+    ask('It holds '+inN+' workout'+(inN===1?'':'s')+', from '+bkWhen(d.at)+
+        (haveN?'. The '+haveN+' here now '+(haveN===1?'is':'are')+' replaced':'')+'. This cannot be undone.',
       function(){
         DB=d.db;
         // Backups from older builds lack keys that did not exist yet; every shape the
@@ -20158,13 +20168,13 @@ function autoBkDraw(){
   if(!box)return;
   box.hidden=!autoBkAvail();
   var on=autoBkOn(),tg=document.getElementById('ydAutoTog'),st=document.getElementById('ydAutoSt');
-  if(tg){tg.textContent=on?'On':'Off';tg.style.color=on?'var(--go)':'';tg.style.borderColor=on?'var(--go)':'';}
+  swtSet(tg,on);
   if(st){
     var okT=0,failT=0;try{okT=+localStorage.getItem('arc_autobk_ok')||0;failT=+localStorage.getItem('arc_autobk_fail')||0;}catch(e){}
-    st.textContent=!on?'Off. Nothing is being written.':
-      (failT>okT?'It could not be written last time. Make a backup below and send it off the phone.':
-      (okT?'Saved '+pretty(new Date(okT).toISOString().slice(0,10))+', in Documents under a Forge folder.':
-           'On. It writes itself after your next workout.'));
+    st.textContent=!on?'A file on this phone after every workout':
+      (failT>okT?'The last one could not be written. Make a backup below and send it off the phone.':
+      (okT?'Saved '+pretty(new Date(okT).toISOString().slice(0,10))+', in Documents, Forge':
+           'Starts after your next workout'));
     st.style.color=(on&&failT>okT)?'#f0645a':'';
   }
 }
@@ -20188,11 +20198,12 @@ function autoBk(first){
   function write(t){return window.Capacitor.Plugins.Filesystem.writeFile({path:nameFor(t),data:data,directory:'DOCUMENTS',encoding:'utf8',recursive:true});}
   function ok(){
     try{localStorage.setItem('arc_lastbk',String(Date.now()));localStorage.setItem('arc_autobk_ok',String(Date.now()));localStorage.removeItem('arc_autobk_warned');}catch(e){}
-    if(first)mkNote('A backup now refreshes itself after every finished workout. It lives in My Files, under Documents, in the Forge folder.','Backup on');
+    autoBkDraw();   // the row in Settings says it, so a box says it only from anywhere else
+    if(first&&!onScr('settingsOvl'))mkNote('It saves itself after every workout, in My Files, Documents, Forge.','Backup on');
   }
   function fail(){
     var warned=false;try{localStorage.setItem('arc_autobk_fail',String(Date.now()));warned=!!localStorage.getItem('arc_autobk_warned');localStorage.setItem('arc_autobk_warned','1');}catch(e){}
-    if(!warned)mkNote('The automatic backup could not be written to Documents this time. Open Settings, Your data, tap Make a backup, and send the file off the phone to be safe.','Backup not saved');
+    if(!warned)mkNote('Make one yourself in Settings, under Your data, and send it off the phone.','Backup not saved');
   }
   try{
     write(tag).then(ok).catch(function(){
@@ -20503,7 +20514,7 @@ async function drivePush(interactive,quiet){
       localStorage.removeItem('arc_drive_fail');localStorage.removeItem('arc_drive_why');
     }catch(e){}
     driveDraw();
-    if(interactive&&!quiet)mkNote('Your training is in a Forge folder in your Drive, and it refreshes itself after every workout from now on.','Backed up to Drive');
+    if(interactive&&!quiet)mkNote('It is in the Forge folder in your Drive, and saves itself after every workout.','Backed up to Drive');
     return true;
   }catch(e){
     // Why, in Google's or the phone's own words (v5.422). It went nineteen days without a copy and
@@ -20544,11 +20555,12 @@ function driveToggle(){
   }
   driveStart();
 }
-// The whole tile is the control (owner, v5.334): the small ON, OFF or OPEN is the indicator, and
+function swtSet(b,on){if(b)b.setAttribute('aria-checked',String(!!on));}
+// The whole tile is the control (owner, v5.334): the switch or OPEN is the indicator, and
 // a tap anywhere on the tile does what that button does. A tap on the button itself is left
 // to the button so it never fires twice.
 function ydTile(e,el){
-  var b=el.querySelector('button.sfx-tog');
+  var b=el.querySelector('button');
   if(!b||(e&&e.target&&e.target.closest&&e.target.closest('button')))return;
   b.click();
 }
@@ -20569,7 +20581,7 @@ function driveOffNow(revoke){
       {method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'}}).then(function(r){
         DRV.dead=t;DRV.tok=null;DRV.exp=0;
         if(!r||!r.ok)throw new Error('revoke '+(r&&r.status));
-        mkNote('Forge no longer has permission to your Drive. Turning the backup on again will ask you to approve it.','Disconnected');
+        mkNote('Turning it on again asks for your okay first.','Drive is disconnected');
       });
   }).catch(function(){DRV.tok=null;DRV.exp=0;bad();});
 }
@@ -20604,16 +20616,16 @@ function driveDraw(){
   box.hidden=!driveAvail();
   if(!driveAvail())return;
   var on=driveOn(),tg=document.getElementById('ydDriveTog'),st=document.getElementById('ydDriveSt');
-  if(tg){tg.textContent=on?'On':'Off';tg.style.color=on?'var(--go)':'';tg.style.borderColor=on?'var(--go)':'';}
+  swtSet(tg,on);
   if(!st)return;
   var w=driveWhen();
   var day=function(t){return pretty(new Date(t-new Date(t).getTimezoneOffset()*60000).toISOString().slice(0,10));};
   var why='';try{why=localStorage.getItem('arc_drive_why')||'';}catch(e){}
   // Off after a failure is not the same as off because he turned it off, and says so.
-  st.textContent=!on?(w.bad>w.ok&&w.ok?'Off. The last copy went up '+day(w.ok)+'. Tap to turn it back on.':'Off. Nothing is sent anywhere.'):
+  st.textContent=!on?(w.bad>w.ok&&w.ok?'Last copy '+day(w.ok)+'. Tap to turn it back on':'A copy in your own Drive after every workout'):
     (w.bad>w.ok?driveWhy(why)+' Tap to try now.'+(w.ok?' Last copy: '+day(w.ok)+'.':''):
-    (w.ok?'Sent '+day(w.ok)+', to a Forge folder in your Drive.':
-          'On. It goes up after your next workout.'));
+    (w.ok?'Sent '+day(w.ok)+', in your Forge folder':
+          'Starts after your next workout'));
   st.style.color=(w.bad>w.ok&&(on||w.ok))?'#f0645a':'';
 }
 // The question, asked once ever and only when there is a real yes behind it. It waits for a
@@ -20856,8 +20868,7 @@ function vaultPut(mark){
 // ---------- going back to a day ----------
 function openVault(){
   if(!vLen()){
-    ask('Nothing is in it yet. The app writes a day into its own history every time you finish a workout, and the list opens here once there is one.',
-      null,'Nothing kept yet',"OK",false);
+    ask('Finish a workout and its day shows up here.',null,'Nothing to rewind to yet',"OK",false);
     return;
   }
   vaultDrawList();
@@ -20883,16 +20894,13 @@ function vaultDrawList(){
   var cnt=vCounts();
   for(var i=L.length-1;i>=0;i--){
     var e=L[i],c=cnt[i];
-    h+='<div class="vrow"><div class="vrw"><div class="vrd">'+esc(vaultWhen(e))+
-       (e.db?' <i class="vck">CHECKPOINT</i>':'')+'</div>'+
+    h+='<div class="vrow"><div class="vrw"><div class="vrd">'+esc(vaultWhen(e))+'</div>'+
        '<div class="vrm">'+c+' workout'+(c===1?'':'s')+'</div></div>'+
        '<button class="dsb" onclick="vaultGo('+e.t+')"><svg viewBox="0 0 20 20"><path d="M7.5 7.5h5.3a3.4 3.4 0 0 1 0 6.8H8.6"/><path d="M3.4 7.5l4.1-2.9v5.8z" fill="currentColor"/>'+
        '</svg><b>Rewind</b></button></div>';
     if(++n>=400)break;
   }
-  if(VAULT.rolled)h+='<div class="footnote" style="margin:12px 2px 0">The '+VAULT.rolled+
-    ' oldest day'+(VAULT.rolled===1?'':'s')+' were folded into the first entry to save room. '+
-    'Nothing you have now was lost.</div>';
+  if(VAULT.rolled)h+='<div class="footnote" style="margin:12px 2px 0">Your '+(VAULT.rolled===1?'oldest day is':VAULT.rolled+' oldest days are')+' no longer listed. Nothing you have now was lost.</div>';
   b.innerHTML=h;
 }
 // It asks twice, like the file restore does, because there is no undo in front of it - and then
@@ -20907,7 +20915,7 @@ function vaultGo(t){
   if(i<0){vaultDrawList();ask('That day moved while the list was open. It is listed again now.',null,'Try it again',"OK",false);return;}
   var st=vAt(i);
   if(!st||!Array.isArray(st.logs)){
-    ask('That day could not be rebuilt. Try a checkpoint instead, or restore a backup.',null,'Could not read it',"OK",false);
+    ask('Try the day before it, or restore a backup.',null,'That day could not be read',"OK",false);
     return;
   }
   var e=VAULT.e[i],when=vaultWhen(e),many=function(n,w){return n+' '+w+(n===1?'':'s');};
@@ -20939,11 +20947,11 @@ function bkNudge(){
     localStorage.setItem('arc_bknudge','1');
   }catch(e){return;}
   if(autoBkAvail()){
-    ask('Everything you have logged lives only on this phone. A backup file can refresh itself after every finished workout.',
+    ask('Your workouts are only on this phone. A backup can save itself after each one.',
       function(){try{localStorage.setItem('arc_autobk','1');}catch(e){}autoBk(true);},
       'Guard your history?','Turn it on');
   }else{
-    ask('Everything you have logged lives only on this phone. A backup that leaves the phone is the safe kind. Your data, in Settings, makes one.',null,'Guard your history?');
+    ask('Your workouts are only on this phone. You can make a backup in Settings, under Your data.',null,'Guard your history?');
   }
 }
 // BACKUP turns the sheet's page to the three ways out, each with its explanation in
@@ -20951,7 +20959,7 @@ function bkNudge(){
 // RESTORE says what is about to happen before the system's own file browser opens, so
 // the picker never appears unexplained.
 function restoreAsk(){
-  ask('Restoring replaces everything in the app with a saved backup file (the forge-backup file ending in .json). Your phone’s file browser opens to pick it, and nothing changes until you confirm.',
+  ask('Pick your forge-backup file. It replaces everything in the app, and you are asked once more before it does.',
     function(){pickRestore();},
     'Restore a backup?','Choose a file');
 }
@@ -20959,7 +20967,7 @@ function restoreAsk(){
 // SAVE TO PHONE was tapped, and SEND writes nothing outside the app.
 function exportDest(kind){
   if(kind==='text'&&!DB.logs.length){ask('Finish a session first.',null,'Nothing to export');return;}
-  ask('Save it on this phone, in Documents under a Forge folder, or send it off the phone? Google Drive or an email to yourself makes the safest backup.',
+  ask('On this phone it goes in Documents, Forge. Sending it to your Drive or your email is safer.',
     function(){exportGo(kind,'save');},
     'Where should it go?','Save to phone',null,
     {label:'Send',fn:function(){exportGo(kind,'send');}});
@@ -21295,8 +21303,8 @@ function ntDraw(){
   ra.notifState().then(function(s){
     lbl.style.display='';row.style.display='';note.style.display='';
     if(!s.phone){
-      row.innerHTML='<button class="preset sm" onclick="ntFix()">Switch rest alerts on</button>';
-      note.textContent='Android is holding Forge\u2019s notifications back, so a rest ending while the screen is off passes in silence. This opens the one screen where that is switched on.';
+      row.innerHTML='<button class="set-do" onclick="ntFix()">Turn rest alerts on</button>';
+      note.textContent='Android is blocking them, so a rest can end without a sound.';
       return;
     }
     // Getting through already. A row that only says so is clutter on a sheet that has
@@ -22700,17 +22708,20 @@ function lvFirstPick(on){
   setTimeout(function(){a[0].scrollIntoView({block:'nearest',behavior:'smooth'});},200);
   a.forEach(function(e,i){e.animate([{transform:'scale(0) rotate(-40deg)',opacity:0},{transform:'scale(2.1) rotate(8deg)',opacity:1,offset:.45},{transform:'scale(1.8) rotate(-4deg)',offset:.65},{transform:'none',opacity:1}],{duration:950,delay:420+i*160,easing:'cubic-bezier(.3,.9,.3,1)',fill:'backwards'});});
 }
-// The hints row says what it will DO, not what state it is in, because the state is only ever
-// one of two things and the button already implies it (v5.273).
-function drawHintRow(){
+// On and Off like every other row here (v5.460). Once one has been seen there is a third button, to
+// have them all again: it answers in its own place, never in a box.
+function drawHintRow(said){
   var e=document.getElementById('hintRow');if(!e)return;
-  var off=hintsOff(),seen=0;
-  try{seen=Object.keys(JSON.parse(localStorage.getItem('arc_hintseen')||'{}')||{}).length;}catch(x){}
-  // Both, always. Showing only "Show them again" once a single hint had been seen put the off
-  // switch behind the on switch: you had to turn hints back on to turn them off.
-  e.style.gridTemplateColumns=off?'1fr':'1fr 1fr';
-  e.innerHTML='<button class="preset sm" onclick="hintsReset()">Show them again</button>'+
-    (off?'':'<button class="preset sm" onclick="hintsStop()">Turn them off</button>');
+  var off=hintsOff(),seen=Object.keys(hintBook()).length+Object.keys(hintSaws()).length;
+  e.innerHTML='<button class="preset sm'+(off?'':' on')+'" aria-pressed="'+!off+'" onclick="hintsSet(1)">On</button>'+
+    '<button class="preset sm'+(off?' on':'')+'" aria-pressed="'+off+'" onclick="hintsSet(0)">Off</button>'+
+    (said?'<p class="set-p" role="status">They show up again as you go.</p>':!off&&seen?'<button class="set-do" onclick="hintsReset()">Show them all again</button>':'');
+}
+function hintsSet(on){
+  if(!!on===!hintsOff())return;
+  try{localStorage.setItem('arc_hints',on?'1':'0');}catch(e){}
+  if(!on)hintHide();
+  drawHintRow();setFold();
 }
 function drawDistRow(){
   var e=document.getElementById('distRow');if(!e)return;
@@ -22771,6 +22782,7 @@ var ICO_FC=(function(){try{return localStorage.getItem('arc_fc')!=='0';}catch(e)
 function fcKey(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return s.length+'_'+(h>>>0).toString(36);}
 // A drawing made after the table was: give it the outline and its color twin (v5.453).
 function fcAdd(src,col){var d=document.createElement('div');d.innerHTML=/^<svg/.test(src)?src:'<svg>'+src+'</svg>';FCI[fcKey(d.firstChild.innerHTML)]=col;}
+fcAdd(DSI.move,'<rect x="2.2" y="3.2" width="15.6" height="14.6" rx="3" style="fill:#fff1d8;stroke:none"/><path d="M2.2 7.6V6.2a3 3 0 0 1 3-3h9.6a3 3 0 0 1 3 3v1.400z" style="fill:#ef5a4c;stroke:none"/><path d="M6.600 1.900v2.900M13.400 1.900v2.900" style="fill:none;stroke:#c9d3dc;stroke-width:1.700;stroke-linecap:round"/><path d="M6 12.600h7.400M10.900 10l2.700 2.600-2.700 2.600" style="fill:none;stroke:#2f7fe0;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/>');
 fcAdd(DSI.forge,'<path d="M2.2 7.6H17.6V9.3C15.2 9.7 13.4 10.6 12.8 12.1C12.5 13 13.1 13.9 14.6 14.4V16.8H5.8V14.4C7.3 13.9 7.8 13 7.5 12.1C6.9 10.2 4.6 9.9 2.2 7.6z" style="fill:#8fa3b8;stroke:none"/><path d="M7 5.4H14.6" style="fill:none;stroke:#ff8a1f;stroke-width:2.3;stroke-linecap:round"/>');
 fcAdd(SV_VLT,'<path d="M20 84h14v8H20zM66 84h14v8H66z" style="fill:#5b6b7d;stroke:none"/><rect x="8" y="10" width="84" height="76" rx="10" style="fill:#8fa3b8;stroke:none"/><path d="M8 24V20A10 10 0 0 1 18 10H82A10 10 0 0 1 92 20V24z" style="fill:#c3d2e0;stroke:none"/><rect x="17" y="24" width="66" height="53" rx="6" style="fill:#2c3846;stroke:none"/><rect x="21" y="28" width="58" height="45" rx="4" style="fill:#4a5a6b;stroke:none"/><circle cx="50" cy="50.5" r="16" style="fill:#ffc65a;stroke:none"/><circle cx="50" cy="50.5" r="10.5" style="fill:#c9862a;stroke:none"/><path d="M50 31v39M30.5 50.5h39" style="fill:none;stroke:#ffc65a;stroke-width:5;stroke-linecap:round"/><circle cx="50" cy="50.5" r="4.5" style="fill:#fff1c9;stroke:none"/><path d="M13 36v10M13 56v10" style="fill:none;stroke:#ff8a1f;stroke-width:5;stroke-linecap:round"/>');
 fcAdd(DSI.rest,'<path d="M11.9 2.8A7.3 7.3 0 1 0 17.2 12.6A6 6 0 0 1 11.9 2.8z" style="fill:#ffc65a;stroke:none"/><path d="M15.6 3.6v3M14.1 5.1h3" style="fill:none;stroke:#8fc0ff;stroke-width:1.5;stroke-linecap:round"/>');
@@ -24756,7 +24768,7 @@ function hcDraw(){
         l.style.display='none';r.style.display='none';n.style.display='none';hcSecShow(false);
       }else{
         b.textContent='Connect to Health Connect';
-        n.textContent='Walks recorded by Samsung Health or your watch flow in automatically. Forge only reads them, and nothing leaves the phone.';
+        n.textContent='Walks from Samsung Health or your watch come in by themselves. Forge only reads them.';
       }
     });
   }).catch(function(){});
@@ -24772,7 +24784,7 @@ function hcConnect(){
 }
 // ---------- walks by hand ----------
 function openWalkAdd(){
-  document.getElementById('waDate').value=iso(new Date());
+  var d=document.getElementById('waDate');d.value=d.max=iso(new Date());   // a walk that has happened
   document.getElementById('waMin').value='';
   document.getElementById('waSteps').value='';
   document.getElementById('walkAddOvl').classList.add('on');
@@ -24781,7 +24793,8 @@ function walkAddSave(){
   var d=document.getElementById('waDate').value,
       m=parseInt(document.getElementById('waMin').value,10)||0,
       s=parseInt(document.getElementById('waSteps').value,10)||0;
-  if(!d||m<1){ask('Give it a date and at least one minute.',null,'Not yet');return;}
+  if(!d||d>iso(new Date())){fldNeed('waDate');return;}
+  if(m<1){fldNeed('waMin');return;}
   (DB.walks=DB.walks||[]).push({date:d,min:m,dist:null,steps:s||null,feel:null,
     ts:new Date(d+'T12:00:00').getTime()});
   DB.walks.sort(function(a,b){return (a.ts||0)-(b.ts||0);});
@@ -26101,9 +26114,10 @@ function setSum(c,nm){
   var on=[].map.call(c.querySelectorAll('.preset.on'),function(p){return p.textContent.trim();}).slice(0,4);
   try{if(PUMP_ON&&DB.pumpHide&&c.querySelector('#pumpBackSec'))on.push('Pump Day removed');}catch(e){}
   try{if(/sound/i.test(nm)&&alertMuted())return 'Muted';}catch(e){}
-  if(on.length)return on.join(' \u00b7 ');
-  if(/data/i.test(nm))return 'Backups, history, and starting over';
   if(/learn/i.test(nm)){try{return hintsOff()?'Hints are off':'Hints are on';}catch(e){}}
+  if(on.length)return on.join(' \u00b7 ');
+  if(/walk/i.test(nm))return 'Not connected';   // the part goes once it is
+  if(/data/i.test(nm))return 'Backups, history, and starting over';
   return '';
 }
 function setFold(){
@@ -27248,8 +27262,8 @@ function wcSafeGo(){
   saveDB();
   if(WC_SAFE.q1||WC_SAFE.q2){
     wcStage('One thing before you start.','',
-      '<div class="wc-q" style="text-align:left">Forge is yours to use either way. With what you answered, the right first move is showing your plan to a doctor or a qualified trainer before going hard. Build the week here, bring it to them, and start once they have seen it.</div>'+
-      '<button class="wc-pick" onclick="wcAsk()"><b>Understood</b><small>Take me to the start</small></button>');
+      '<div class="wc-q" style="text-align:left">Show your plan to a doctor or a qualified trainer before you go hard. Build the week here, bring it to them, and start once they have seen it.</div>'+
+      '<button class="wc-pick wc-go" onclick="wcAsk()"><b>Understood</b></button>');
     return;
   }
   wcAsk();
@@ -27965,13 +27979,13 @@ function ezForge(){
   renderHome();window.scrollTo(0,0);
   try{sfxIgnite();}catch(e){}
   var EZ_WHY={
-    strong:'Progress here is more weight on the bar. Some weeks it will feel easy. That is on purpose: strength is a skill you practice, not a beating you take.',
-    muscle:'Every set here is chosen for how it changes your shape. You will get stronger as a side effect, and the long rests on the big lifts are where the growth is earned.',
-    lean:'The lifting stays heavy on purpose. It keeps your muscle while the weight comes off.',
-    move:'This week will not maximize any one thing. It makes almost everything better at once, and it is the easiest plan to keep for years, which is the whole trick.'};
+    strong:'Some weeks will feel easy. That is on purpose: the weight goes up a little at a time.',
+    muscle:'Take the long rests on the big lifts. That is where the growth comes from.',
+    lean:'The lifting stays heavy, so you keep your muscle while the weight comes off.',
+    move:'A bit of everything, and easy to keep up for years.'};
   var saved=(EZ.into==='saved');
   var lead='';
-  if(two&&!saved)lead+='Week 2 is behind this one. Flip to it with the button at the top of the week. ';
+  if(two&&!saved)lead+='Week 2 is behind this one, on the button at the top. ';
   // 900ms, so the line that says what the plan believes is not landed on by the next thing.
   // There used to BE a next thing: the tour offer arrived as a second dialog, then as a second
   // button here (v5.100), and the tour itself went in v5.273. One box, one way on.
@@ -27986,7 +28000,7 @@ function ezForge(){
   if(EZ_WHY[goal]){
     setTimeout(function(){
       // No CANCEL: the week is already written, so a cancel promised an undo that did not exist.
-      ask(lead+(EZ.xp1===0?'The weights are a starting guess. If one feels too heavy, tap it and lower it. Do any workout on any day.':EZ_WHY[goal])+(wid?' Your walk is in your Workout Vault.':''),function(){},'Your week is forged','Show me the week',false);
+      ask(lead+(EZ.xp1===0?'The weights are a starting guess. If one feels too heavy, tap it and lower it.':EZ_WHY[goal])+(wid?' Your walk is in your Workout Vault.':''),function(){},'Your week is forged','Show me the week',false);
     },900);
   }
 }

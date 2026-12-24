@@ -11,6 +11,15 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 24 Dec 2026, computer chat: v5.460, Settings and your data, tidied (lead)
+- Your data is a plain list now. The two backups have a switch that slides, and the row says when it last saved.
+- Things you press in Settings look like buttons. They looked like a choice you had not picked.
+- Hints have On and Off like everything else, and a button to see them all again.
+- Rewind to a day shows only the day and how many workouts, in plain letters.
+- Adding a walk lights the box it still needs, and the calendar mark in the date box can be seen.
+- Move to another day has its own picture, a calendar.
+- Shorter words in the backup, restore, rewind and first week questions.
+
 ### 24 Dec 2026, computer chat: v5.459, the builder sets a set on barrels in three windows (lead)
 - The builder looks like the workout screen now: one card a lift, with pounds, reps and rest in a row for every set. The dropdown, the clock beside every set and the big sets bar are gone.
 - Tap any number and a panel comes up with three windows: Pounds with its half, Reps, Rest, each with a small icon. Turn a barrel, or tap it and type.

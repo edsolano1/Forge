@@ -23,7 +23,7 @@ How to get there: First launch with no program (after the launch screen), or Set
 - The Continue button starts disabled and says "Answer both to go on". Once both are answered it enables and says "Both answered".
 - The small print says Forge is not medical advice and has working Terms of use and Privacy policy links that open in a new tab.
 - Continue records the answers and the date. The phone back button does nothing on this screen.
-- If either answer was Yes, a second screen "One thing before you start" appears advising to show the plan to a doctor or trainer, with an Understood button ("Take me to the start"). Back from it returns to the two safety questions.
+- If either answer was Yes, a second screen "One thing before you start" appears advising to show the plan to a doctor or trainer, with an orange Understood button. Back from it returns to the two safety questions.
 - If both answers were No, Continue goes straight to the start question.
 - The start question "Where do you want to start?" shows Pyro with a speech bubble: "I'm Pyro. I keep the fire going while you train. Where do we start?" The words type out letter by letter with little blips and his mouth moving.
 - Choice one "I know what I'm building / Start with an empty week" closes the welcome and lands on an empty week board.
@@ -438,19 +438,19 @@ How to get there: From "Lower targets" in the day sheet or the workout menu, or 
 
 ## Walk entry (walkAddOvl)
 How to get there: In History, tap "Add a walk" (the button under the week).
-- The title is "Add a walk" with a line "For a walk the phone did not record."
+- The title is "Add a walk".
 - A date field starts on today.
 - A minutes field starts empty.
 - A steps field is optional and starts empty.
 - "Add" saves the walk to history with a noon timestamp, sorts walks by date, closes the sheet and refreshes History.
-- Missing date or less than one minute shows "Give it a date and at least one minute."
+- Missing minutes, a missing date or a day to come: that field lights up and gets the cursor. No box opens.
 - "Cancel" closes with no change.
 - Leaving the sheet after typing minutes asks "Keep the change?" with Save or Discard.
 - It sits above the History sheet.
 
 ## Workout length (minsOvl)
 How to get there: In History, open a finished workout and tap the time button ("Add the time" or the minutes shown). The button is missing on entries marked as not a real session.
-- The title is "Workout length" and a line says "Minutes from the first set to the finish. Save it empty or as 0 to remove it."
+- The title is "Workout length" and a line says "Leave it empty to take the time off."
 - A number box (0 to 600) opens filled with the current minutes and focused with its text selected.
 - "Save" stores the minutes (capped at 600) and refreshes History.
 - Saving empty or 0 removes the time.
@@ -799,7 +799,7 @@ How to get there: gear icon on the home header and on the session header. Parts 
 SOUND part (summary shows "Muted" at 0):
 - Volume slider 0 to 10 with a number (or "MUTED" at 0). Dragging changes it quietly; letting go plays the rest alert sample. Controls every sound in the app.
 - "Alert when rest ends" On and Off buttons. Off stops the rest alert sound only; the buzz still fires.
-- "Rest alerts" row with "Switch rest alerts on" button and note: shows only on the Android app and only when Android is holding notifications back. Tapping opens Android's own notification screen. Hidden once alerts get through.
+- "Rest alerts" row with "Turn rest alerts on" button and one line saying Android is blocking them: shows only on the Android app and only when Android is holding notifications back. Tapping opens Android's own notification screen. Hidden once alerts get through.
 PREFERENCES part:
 - Animation: Full, Low, Off. Low and Off reduce or remove motion; Off also skips the finish film and level up animation.
 - Weight: lb or kg. Changing it re rounds untouched targets to the new plates and may show a note "Targets rounded to kilogram plates." or "...pound plates." Also follows into Distance until Distance has been chosen.
@@ -809,16 +809,16 @@ PREFERENCES part:
 - Week: "One week" or "Two weeks", with a line explaining two weeks take turns by the calendar. Choosing the other asks a question (see Questions) and closes Settings on yes.
 - Pump Day section appears only if Pump Day was deleted: "Put it back in Workout Vault" button.
 WALKS part (Android only, hidden until Health Connect plugin exists; hides itself once connected):
-- "Connect to Health Connect" button (or "Health Connect not available" with a note about update needed or not installed). Note explains walks from Samsung Health or a watch flow in and nothing leaves the phone. Tapping asks Android for permission, then syncs.
+- "Connect to Health Connect" button (or "Health Connect not available" with a note about update needed or not installed). The note says walks come in by themselves and Forge only reads them. The part says "Not connected" while shut. Tapping asks Android for permission, then syncs.
 YOUR DATA part (summary "Backups, history, and starting over"; shows "A backup could not be made. Open this to see." if the last write failed):
-- "Automatic backup" tile (Android app only): status line (Off, On after next workout, "Saved [date], in Documents under a Forge folder", or red "could not be written last time") and an On/Off button. Tapping anywhere on the tile toggles it. Turning on writes one at once and shows a "Backup on" note.
-- "Rewind to a day" tile (always), "The whole app goes back", with an Open button. Opens the Rewind to a day sheet.
-- "A backup in your Drive" tile (only where Google sign in works): On/Off with status ("Off. Nothing is sent anywhere.", "On. It goes up after your next workout.", "Sent [date], to a Forge folder in your Drive.", or red failure line). Turning on starts Google sign in; turning off asks Pause or Disconnect.
-- "A BACKUP YOU KEEP" group: "Make a backup" (everything in one file), "My history as text" (readable, cannot be restored), "Copy my history" (to clipboard, button says "Copied" briefly). Each asks "Where should it go?" or says "Nothing to export" or "Nothing to copy" if no sessions. Make a backup on a phone with no sessions still works.
-- "STARTING OVER" group: red "Restore a backup" (replaces everything). Footnote "New phone, or something went wrong. It asks you twice." Flow: explain question, then phone file picker, then count and replace confirmation, then the app reloads.
+- "Automatic backup" row (Android app only): a line under the name (what it does while off, "Starts after your next workout", "Saved [date], in Documents, Forge", or red "could not be written") and a switch. Tapping anywhere on the row slides it. Turning it on writes one at once and the row says so.
+- "Rewind to a day" row (always, after the two backups), "The whole app goes back", with an Open button. Opens the Rewind to a day sheet.
+- "Google Drive" row (only where Google sign in works): a switch with a line ("A copy in your own Drive after every workout", "Starts after your next workout", "Sent [date], in your Forge folder", or red failure line). Turning on starts Google sign in; turning off asks Pause or Disconnect.
+- "A BACKUP YOU KEEP" group: "Make a backup" (everything in one file), "My history as text" (readable, cannot be restored). Each asks "Where should it go?" or says "Nothing to export" if no sessions. Make a backup on a phone with no sessions still works.
+- "STARTING OVER" group: red "Restore a backup" (replaces everything). Flow: explain question, then phone file picker, then count and replace confirmation, then the app reloads.
 LEARN part (summary "Hints are on" or "Hints are off"):
-- Hints: "Show them again" always; "Turn them off" only while hints are on. Show them again confirms with a note "Hints are back...". Turning off shows a line in the hint bar "They are in Settings if you change your mind."
-- Practice run: "Replay the first run . nothing is saved" closes Settings and starts a sandbox copy of the first run; leaving throws it away.
+- Hints: On and Off. Once a hint has been seen there is also "Show them all again", which answers "They show up again as you go." in its place. No box opens.
+- Practice run: "Replay the first run", with "Nothing is saved." under it, closes Settings and starts a sandbox copy of the first run; leaving throws it away.
 - Not in Settings: Google Calendar, a watch switch, a standalone notification toggle, a sound on/off per effect.
 
 ## Theme picker (themeOvl) (may be retired)
@@ -827,10 +827,10 @@ How to get there: CHANGE on the Settings Theme row, which is hidden in this rele
 - Four cards with icon, name and description: Obsidian, Tundra, Forge, Moonwell. Tapping one applies it; the current one shows "CURRENT".
 
 ## Rewind to a day (vaultOvl)
-How to get there: Settings, Your data, "Rewind to a day" tile, "Open" button. If empty, shows a "Nothing kept yet" question instead.
+How to get there: Settings, Your data, "Rewind to a day" tile, "Open" button. If empty, a box says "Nothing to rewind to yet".
 - Title "Rewind to a day" with X button (closes). A box says the whole app goes back, anything newer comes off, and today is saved first.
-- A row per day, newest first (max 400): "Today", "Yesterday" or the date; a CHECKPOINT tag where relevant; "N workouts" count; and a "Rewind" button.
-- Footnote when old days were merged: "The N oldest days were folded into the first entry to save room. Nothing you have now was lost."
+- A row per day, newest first (max 400): "Today", "Yesterday" or the date; "N workouts" in plain letters; and a "Rewind" button.
+- Footnote when old days were merged: "Your N oldest days are no longer listed. Nothing you have now was lost."
 - Rewind asks a confirm question (see Questions); on yes the app reloads on that day.
 
 ## Shared question box (askOvl)
@@ -866,7 +866,7 @@ Backups, files and restore
 - "Restore a backup?": Choose a file / Cancel.
 - "Could not read it": file is not a Forge backup. OK. (Same title is reused for a wrong week file, a bad pasted workout, and a vault day that cannot be rebuilt.)
 - "Restore N sessions?": shows the backup's session count and date, replaces current data, cannot be undone. Restore (red) / Cancel.
-- "Rewind to [date]?": how many workouts and walks come off. Rewind / Cancel. Also "Nothing kept yet" (empty vault, OK), "Try it again" (day moved while list was open, OK).
+- "Rewind to [date]?": how many workouts and walks come off. Rewind / Cancel. Also "Nothing to rewind to yet" (empty, OK), "Try it again" (day moved while list was open, OK).
 - "Let the rest alert reach you?": Android is holding notifications back. Open the setting / Cancel.
 - "Walks synced": result of manual sync. OK. "Could not sync": Health Connect did not answer. OK.
 Sharing and importing workouts
@@ -890,12 +890,12 @@ Workouts, plan and builder
 - "Delete Pump Day?": Delete / Cancel (Settings can put it back).
 - "You earned a Pump Day": banner "Unlocked". Show me / Later; the three Pump kinds melt under it.
 - "Your week is forged": after the first run builder. Show me the week only.
-- Notices (OK only, headed by their first sentence) for things like Workout Vault full, a day full, Hints back, Targets rounded, Saved, Backup on, Backup not saved, Not disconnected.
+- Notices (OK only, headed by their first sentence) for things like Workout Vault full, a day full, Targets rounded, Saved, Backup on, Backup not saved, Not disconnected.
 History and walks
 - "No history yet": "Finish a session and it will show up here." OK.
 - "Delete [workout]?" in history detail: erases N sets from [date], 5 seconds to undo. Delete (red) / Cancel.
 - "Delete this walk?": date and minutes, your workouts stay. Delete / Cancel (5 second undo).
-- "Not yet" (walk or weigh in missing date) and "Check the number" (bad body weight) notices.
+- "Not yet" (weigh in missing date) and "Check the number" (bad body weight) notices.
 App exit
 - "Close Forge?": "Forge closes. Your session stays exactly where it is. Nothing is lost." Close / Cancel (Android back button on home screen; wording changes by theme).
 
@@ -953,6 +953,14 @@ Walks and workouts share one card (v5.447)
 - Tap a day with only a walk: only that walk stays. Whole week brings the rest back.
 - Open a walk, go back with the arrow and with the phone's back button: same spot in the list.
 - Settings, Your data, Rewind to a day: the question names how many workouts and walks come off.
+
+Settings and your data, tidied (v5.460)
+- Settings, Your data: plain rows, no boxes inside boxes. Tap the words "Automatic backup": the switch slides and the row says when it saved.
+- Settings, Learn: On and Off for hints. After a hint has been seen, "Show them all again" is there too.
+- Buttons that do something (Turn rest alerts on, Connect to Health Connect, Replay the first run) look like buttons, not like a choice you did not pick.
+- Rewind to a day: no CHECKPOINT tags. Go back a day, look, then rewind again to today: everything is there.
+- Add a walk: tap Add with nothing typed. The minutes box lights up. The calendar mark in the date box can be seen.
+- Month, tap a workout, Change: "Move to another day" has a calendar on it.
 
 The builder sets a set on barrels (v5.459)
 - Open a workout to edit it: it looks like the workout screen, with pounds, reps and rest in a row for every set and no icons on the page.
