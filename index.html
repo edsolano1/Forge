@@ -794,19 +794,22 @@ html.mo-off body.forge #bg > .bg-light{animation:none;opacity:.7;}
 /* Level up right after the lift (v5.444). Over the rest timer, under every sheet. */
 #lvNow{position:fixed;z-index:130;left:0;right:0;display:flex;justify-content:center;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(26px) scale(.94);transition:opacity .25s,transform .42s cubic-bezier(.2,1.5,.4,1),bottom .3s,visibility 0s .3s;}
 #lvNow.on{opacity:1;visibility:visible;transform:none;transition-delay:0s;}
-#lvNow button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;max-width:calc(100% - 32px);min-height:54px;padding:0 24px 0 9px;border-radius:99px;font:600 17px/1 var(--sans);color:#1c0f07;background:linear-gradient(180deg,#ffc061,#ff7a1a);box-shadow:0 8px 20px #000,0 0 18px rgba(255,140,40,.45);animation:lvnGlow 2.6s ease-in-out 1.6s infinite;-webkit-tap-highlight-color:transparent;}
+/* The button is its own clock (v5.451): full of orange, it empties to the left, and what is left
+   behind is the look of the tag it is about to become. */
+#lvNow button,.lvn-fly{all:unset;box-sizing:border-box;position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:54px;border:2px solid #ff9a3c;border-radius:99px;font:600 17px/1 var(--sans);color:#ffd9a0;background:#24110a;-webkit-tap-highlight-color:transparent;}
+#lvNow button{cursor:pointer;max-width:calc(100% - 32px);box-shadow:0 8px 20px #000,0 0 18px rgba(255,140,40,.45);animation:lvnGlow 2.6s ease-in-out 1.6s infinite;}
+.lvn-c{display:flex;align-items:center;justify-content:center;gap:9px;box-sizing:border-box;min-width:0;max-width:100%;min-height:50px;padding:0 23px 0 15px;font-style:normal;}
+.lvn-f{position:absolute;inset:0;color:#1c0f07;background:linear-gradient(180deg,#ffc061,#ff7a1a);}
+.lvn-e{position:absolute;top:0;bottom:0;right:-3px;width:3px;background:#fff0c8;box-shadow:0 0 12px 3px #ffb44a;}
 #lvNow.on button{pointer-events:auto;}
 #lvNow button:active{transform:scale(.95);}
 #lvNow button:focus-visible{outline:3px solid #ffd98a;outline-offset:2px;}
 #lvNow .bcp,.lvn-fly .bcp{width:24px;height:24px;flex:none;}
-.lvn-i{position:relative;width:38px;height:38px;flex:none;display:flex;align-items:center;justify-content:center;}
-.lvn-r{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);}
-.lvn-r circle{fill:none;stroke:rgba(28,15,7,.2);stroke-width:4;}
-.lvn-r circle+circle{stroke:#1c0f07;stroke-dasharray:100;stroke-dashoffset:0;stroke-linecap:round;transition:stroke-dashoffset .25s linear;}
-.lvn-fly{all:unset;box-sizing:border-box;position:fixed;z-index:131;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 24px 0 9px;border-radius:99px;font:600 17px/1 var(--sans);color:#1c0f07;background:linear-gradient(180deg,#ffc061,#ff7a1a);pointer-events:none;white-space:nowrap;overflow:hidden;}
-#lvNow.calm .lvn-r circle{transition:none;}
+.lvn-fly{position:fixed;z-index:131;pointer-events:none;white-space:nowrap;}
+#lvfBody h3{margin:0 0 14px;font-size:20px;line-height:1.25;text-wrap:balance;}#lvfBody p{margin:10px 0 0;text-align:center;font-size:14px;color:var(--txt2);}
+#lvfBody .ez-art{display:flex;align-items:center;justify-content:center;width:46px;height:46px;}#lvfBody .ez-art svg{width:40px;height:40px;}#lvfBody .ez-card small,#lvfBody .pyro-say{font-size:15px;color:var(--txt2);}#lvfBody .pyro-say{color:var(--txt);}
 #lvNow span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3;}
-#lvNow.calm,#lvNow.calm button{transition:none;animation:none;}
+#lvNow.still,#lvNow.still button{transition:none;animation:none;}   /* not 'calm': that is the calendar's switch, and it lent this row its outline */
 @keyframes lvnGlow{50%{box-shadow:0 8px 20px #000,0 0 30px rgba(255,160,60,.85);}}
 #lvnSh{position:fixed;z-index:119;left:0;right:0;bottom:0;height:max(28vh,200px);pointer-events:none;opacity:0;background:linear-gradient(0deg,rgba(11,7,6,.96) 45%,rgba(11,7,6,0));}
 #lvnFx{position:fixed;z-index:125;left:0;right:0;bottom:0;height:max(25vh,186px);overflow:hidden;pointer-events:none;}
@@ -3830,6 +3833,10 @@ html.mo-off .lvpick .ed-warn{animation:none!important;}
 .calm{margin-top:22px;}.calm+.storenote+.sec-row,.calm+.sec-row{margin-top:18px;}
 .calm button,.cals button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--sans);font-size:15px;color:var(--txt2);}
 .calm .on,.cals .on{background:#3a1d0c;color:#ffd9b5;}
+/* the matching look he picked (v5.451): the picked side is outlined and lit, like the other switches */
+.calm{gap:4px;padding:4px;border-color:#4a2f1c;background:#0c0705;overflow:visible;}
+.calm button{border:1.5px solid transparent;border-radius:99px;font-weight:600;}
+.calm .on{background:#24110a;border-color:#ff9a3c;color:#fff6e6;box-shadow:0 0 16px rgba(255,130,30,.5);}
 body:not(.calon) #monthBox{display:none;}
 body.calon #home>.sec-row,body.calon #pwSum,body.calon #weekHint,body.calon #weekCards,body.calon #pwBack{display:none!important;}
 .calh{display:flex;align-items:center;justify-content:space-between;margin:14px 0 8px;}
@@ -3872,9 +3879,25 @@ body.calon #home>.sec-row,body.calon #pwSum,body.calon #weekHint,body.calon #wee
 .cals button{padding:0 4px;}.calpv .cc small{font-size:10px;}
 @media (max-height:700px){#calRepOvl .sheet>p{display:none;}.calq{margin-bottom:8px;}.calq button{height:42px;}.cals button{min-height:40px;font-size:14px;}.calpv{margin-top:8px;padding:6px 8px;}.calpv .calw{margin-bottom:2px;}.calpv .calg{gap:2px;}.calpv .cc{height:28px;padding-top:2px;gap:1px;font-size:13px;}.calpv .cc.n{padding-top:7px;}.calpv .cc.n small{display:none;}.calsay{margin-top:6px!important;min-height:54px;font-size:13px;}}
 @media (prefers-reduced-motion:reduce){.calg .n{animation:none;}}
-/* The plates on the wheel (v5.397): one end of the bar over the wheel, its words, the bar on a row. */
+/* The plates on the wheel (v5.397, both ends since v5.451): the bar over the wheel, its words, the bar on a row. */
 .edp-art{border:1px solid #3a2214;border-radius:12px;background:#0b0604;padding:8px 0;}
-.edp-art svg{display:block;width:100%;height:auto;}.edp-art text{font-family:var(--sans);}
+.edp-art svg,.pl-s svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;}.ep-p text{font-family:var(--sans);}
+/* The plates on the lift itself (v5.451, owner: On the lift, but smaller, and a little Plates button). */
+.ex-stats:has(.pl-b){flex-wrap:nowrap;align-items:center;}.ex-stats:has(.pl-b) .st-last{flex:1;min-width:0;}
+.pl-b{all:unset;box-sizing:border-box;position:relative;flex:none;display:inline-flex;align-items:center;gap:7px;min-height:34px;margin-left:auto;padding:0 13px 0 10px;border:1.5px solid #5a3621;border-radius:99px;background:#130c09;color:var(--txt2);font:600 14px/1 var(--sans);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .2s,background .2s,color .2s,box-shadow .2s,transform .15s;}
+.pl-b::before{content:'';position:absolute;inset:-6px -4px;}.pl-b svg{width:20px;height:20px;}
+.pl-b[aria-pressed=true]{border-color:#ff9a3c;background:#24110a;color:#fff6e6;box-shadow:0 0 12px rgba(255,138,31,.38);}
+.pl-b:active{transform:scale(.95);}
+.pl-s{all:unset;box-sizing:border-box;display:block;width:calc(100% - 24px);margin:2px 12px 4px;padding:6px 0;border:1px solid #3a2214;border-radius:12px;background:#0b0604;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.pl-s small{display:block;margin-top:4px;text-align:center;font:500 13px/1.3 var(--sans);color:#ffb070;}
+.pl-s:active{border-color:#6a3f26;}.pl-b:focus-visible,.pl-s:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.exc.shut .pl-s{display:none;}.ex-h:has(.lv-tag:not(.now))+.pl-s{margin-top:10px;}
+/* the two barrels ran past the sheet's own margin on a very narrow phone */
+@media (max-width:350px){.ed-drum{width:118px;}.ed-drum.half{width:70px;}.ed-dot{width:20px;}.ed-lb{width:26px;padding-left:6px;}}
+.ep-in .ep-p{animation:epIn .42s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--i)*55ms + .1s);}.ep-in .ep-p.l{animation-name:epInL;}
+@keyframes epIn{from{transform:translateX(28px);opacity:0;}}@keyframes epInL{from{transform:translateX(-28px);opacity:0;}}
+html.mo-calm .ep-in .ep-p,html.mo-off .ep-in .ep-p{animation:none;}
+@media (prefers-reduced-motion:reduce){.ep-in .ep-p{animation:none;}}
 .edp-say{min-height:40px;margin-top:8px;text-align:center;font-size:15px;line-height:1.35;color:var(--txt2);}
 .edp-say b{font-size:16px;font-weight:600;color:var(--txt);}
 .edp-say em{display:block;font-style:normal;font-size:13px;color:#ffb070;}
@@ -4247,7 +4270,7 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
       <div class="fin-miss" id="finMiss" hidden><b id="finMissT"></b><small id="finMissN"></small></div>
     </div>
     <p class="fin-note" id="sumNote" hidden></p>
-    <div class="sheet-btns"><div class="btn btn-go fin-done" onclick="closeOvl('exportOvl');offerReopen();pumpHello()">Done</div></div>
+    <div class="sheet-btns"><div class="btn btn-go fin-done" onclick="closeOvl('exportOvl');offerReopen();pumpHello();lvFirstSoon()">Done</div></div>
   </div>
 </div>
 
@@ -4479,6 +4502,9 @@ body.forge .ovl{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var
     </div>
   </div>
 </div>
+
+<!-- Asked once, after the first week (v5.451). -->
+<div class="ovl" id="lvfOvl"><div class="sheet" style="max-width:430px" id="lvfBody"></div></div>
 
 <div class="ovl" id="askOvl">
   <div class="sheet" style="max-width:400px">
@@ -9247,7 +9273,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.450';
+var APPV='v5.451';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -10465,9 +10491,14 @@ function lvSuggest(id,name,w,reps,down){
 // is written until the sheet is confirmed - this only describes the change.
 // now: a row in the workout that is open. Only that row is judged, by the sets just done today and
 // not by the last saved workout (v5.444).
-function levelPlan(wk,showAll,now){
+// Nothing offers a level up until the question has been answered (v5.451, owner: not at setup, "maybe
+// it should show up after the first week"). Before this a first workout that met its numbers could
+// offer one on day one. Anybody who has ever taken one, or turned them off, has already answered.
+function lvAsked(){return !!(DB.lvAsk||DB.lvOff||(DB.upAt&&Object.keys(DB.upAt).length));}
+// peek: only lvFirstDue looks before the answer.
+function levelPlan(wk,showAll,now,peek){
   var w=W[wk],out=[];
-  if(!w||DB.lvOff)return out;   // Settings, Level ups, Off (v5.450)
+  if(!w||DB.lvOff||(!peek&&!lvAsked()))return out;   // Settings, Level ups, Off (v5.450)
   var A=DB.active[wk];
   edAllRows(wk).forEach(function(row){
     // resolve through any swap: readiness and the raise both belong to the lift actually
@@ -14255,6 +14286,7 @@ function renderHome(){
   var sn=document.getElementById('storeNote');
   sn.textContent=m[Store.mode]||'';
   sn.style.display=m[Store.mode]?'':'none';
+  try{lvFirstSoon();}catch(e){}
   // Back to naming today's work. Today is a position on the plan now rather than a slot, so it
   // is looked up by which weekday label lands on which card, and falls back to whatever is up
   // next if the plan is shorter than a week.
@@ -15010,6 +15042,7 @@ function openEdit(id,i,which,quiet){
   if(which==='w'){try{edDrumOpen(curEl);}catch(e){edDrumClose();}}else edDrumClose();
   edWarn();
   document.getElementById('editOvl').classList.add('on');
+  edPlates();
   // Reps, seconds, minutes and calories are typed (v5.421, owner: they never go crazy high, most
   // likely he enters the number), so the keyboard is up at once with the number selected. Plus and
   // minus stay under it. This replaces the reps wheel of v5.377.
@@ -15103,6 +15136,7 @@ function saveEdit(){
   }
   try{saveDB();}catch(e){}
   closeOvl('editOvl');edCtx=null;
+  try{plCards();}catch(e){}
 }
 // One real step of a lift's weight, up or down: the level up's own chain (v5.305).
 function notchW(id,name,x,dn){
@@ -15455,11 +15489,12 @@ function toggleSet(id,i,rest,unit){
 // the finish screen still lists it. A superset waits until all its halves are done and offers them
 // one at a time. The last lift of the day does not offer, the finish screen is a tap away. Judged
 // from the open workout (levelPlan's now), so nothing is written until he picks.
-// It stays ten seconds (v5.450, owner: a little timer, then it goes away). The ring round the arm
-// runs down only while he can see it, so a phone in a pocket spends nothing. Then the offer moves
-// onto the finished lift as Ready to level up (lvnTags), where it waits as long as he likes.
-var LVN_MS=10000;
-var LVN={t:null,iv:null,q:[],p:null,wk:null,pick:null,left:0,at:0};
+// It stays five seconds (v5.451, owner: no little circle, the bar itself "begins full and it starts
+// timing down to the left"). It empties only while he can see it, so a phone in a pocket spends
+// nothing. Then the offer moves onto the finished lift as Ready to level up (lvnTags), where it
+// waits as long as he likes.
+var LVN_MS=5000;
+var LVN={t:null,iv:null,q:[],p:null,wk:null,pick:null,left:0,at:0,go:false,an:null};
 function lvnBox(){
   var b=document.getElementById('lvNow');
   if(!b){b=document.createElement('div');b.id='lvNow';b.setAttribute('role','status');document.body.appendChild(b);}
@@ -15487,22 +15522,34 @@ function lvnNext(fx){
   if(LVN.p)lvnShow(fx);
 }
 function lvnShow(fx){
-  var p=LVN.p,b=lvnBox(),calm=lvlCalm()||document.hidden;
-  b.innerHTML='<button type="button" onclick="lvnGo()"><i class="lvn-i"><svg class="lvn-r" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19.5"/><circle cx="22" cy="22" r="19.5" pathLength="100"/></svg>'+BICEP+'</i><span></span></button>';
-  b.querySelector('span').textContent='Level up '+p.name;
-  b.classList.toggle('calm',calm);
-  LVN.left=LVN_MS;LVN.at=Date.now();lvnTags();
+  var p=LVN.p,b=lvnBox(),calm=lvlCalm()||document.hidden,face=BICEP+'<span></span>',bt,f,e,o;
+  // the same words twice: the outline look underneath, the filled one on top, which is what drains
+  b.innerHTML='<button type="button" onclick="lvnGo()"><i class="lvn-c">'+face+'</i><i class="lvn-c lvn-f" aria-hidden="true">'+face+'</i><i class="lvn-e" aria-hidden="true"></i></button>';
+  [].forEach.call(b.querySelectorAll('span'),function(x){x.textContent='Level up '+p.name;});
+  b.classList.toggle('still',calm);
+  LVN.left=LVN_MS;LVN.at=Date.now();LVN.go=false;LVN.an=null;lvnTags();
+  bt=b.firstChild;f=bt.querySelector('.lvn-f');e=bt.querySelector('.lvn-e');
+  if(!calm&&f.animate){
+    o={duration:LVN_MS,fill:'both'};
+    LVN.an=[f.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(0 100% 0 0)'}],o),e.animate([{transform:'none'},{transform:'translateX(-'+(bt.clientWidth||230)+'px)'}],o)];
+    LVN.an.forEach(function(a){a.pause();});
+  }else e.remove();
   lvnPlace();clearInterval(LVN.iv);LVN.iv=setInterval(lvnTick,250);
   if(fx&&!calm&&!topOvl())lvnHeat();
   setTimeout(function(){if(LVN.p===p)b.classList.add('on');},calm?20:240);
 }
 function lvnTick(){
-  var now=Date.now(),dt=Math.min(1000,now-LVN.at),b=lvnBox(),c;
-  LVN.at=now;lvnPlace();
-  if(!LVN.p||document.hidden||topOvl()||!sessionOpen()||!b.classList.contains('on'))return;
-  LVN.left-=dt;c=b.querySelector('.lvn-r circle+circle');
-  if(c)c.style.strokeDashoffset=String(100-100*Math.max(0,LVN.left/LVN_MS));
-  if(LVN.left<=0)lvnRest();
+  var now=Date.now(),b=lvnBox(),go=!!LVN.p&&!document.hidden&&!topOvl()&&sessionOpen()&&b.classList.contains('on');
+  if(go&&LVN.go)LVN.left-=Math.min(1000,now-LVN.at);
+  LVN.at=now;LVN.go=go;lvnPlace();
+  var t=LVN_MS-LVN.left,f;
+  if(LVN.an)LVN.an.forEach(function(a){
+    if(Math.abs((a.currentTime||0)-t)>120)a.currentTime=Math.min(t,LVN_MS);
+    if(!go)a.pause();else if(a.playState!=='finished')a.play();
+  });
+  // with animation off it steps down once a second instead of sliding
+  else if((f=b.querySelector('.lvn-f')))f.style.clipPath='inset(0 '+100*Math.min(1,Math.floor(t/1000)*1000/LVN_MS)+'% 0 0)';
+  if(go&&LVN.left<=0)lvnRest();
 }
 // Time is up: the button goes to the lift it was about, and the offer stays there.
 function lvnRest(){
@@ -15510,7 +15557,7 @@ function lvnRest(){
   LVN.p=null;lvnHide();lvnTags();
   var tg=p&&document.querySelector('#exc-'+p.slot+' .lv-tag.now'),z=tg&&tg.getBoundingClientRect();
   if(z&&a&&!lvlCalm()&&bt.animate&&z.bottom>0&&z.top<innerHeight){
-    var g=bt.cloneNode(true);g.className='lvn-fly';g.removeAttribute('onclick');g.setAttribute('aria-hidden','true');
+    var g=bt.cloneNode(true);[].forEach.call(g.querySelectorAll('.lvn-f,.lvn-e'),function(x){x.remove();});g.className='lvn-fly';g.removeAttribute('onclick');g.setAttribute('aria-hidden','true');
     g.style.cssText='left:'+a.left+'px;top:'+a.top+'px;width:'+a.width+'px;height:'+a.height+'px';document.body.appendChild(g);
     g.animate([{transform:'none',opacity:1},{opacity:1,offset:.7},{transform:'translate('+(z.left+z.width/2-a.left-a.width/2)+'px,'+(z.top+z.height/2-a.top-a.height/2)+'px) scale('+Math.min(1,z.width/a.width)+')',opacity:0}],{duration:520,easing:'cubic-bezier(.5,0,.2,1)',fill:'both'});
     setTimeout(function(){g.remove();},540);
@@ -15669,6 +15716,7 @@ function sfApply(fresh){
       }
     });
   });
+  try{plCards();}catch(e){}
   try{lvnTags();}catch(e){}
 }
 // The move to the next lift is SHOWN (v5.293, owner picked 2B and asked for it slow): the
@@ -20861,8 +20909,8 @@ var PL_SET_STD={lb:[25,10,5,2.5,1.25], kg:[10,5,2.5,1.25]};
 // Colour by denomination the way competition plates are coded, so the stack reads at a
 // glance. Iron plates are all black in life; the colour here is for finding your place.
 var PL_COL={
-  '45':'#2f6fd0','35':'#d8a41c','25':'#2e8b45','20':'#2f6fd0','15':'#d8a41c',
-  '10':'#b7bec9','5':'#c0392b','2.5':'#7a828d','1.25':'#8c8f96'
+  '45':'#2f6fd0','35':'#d8a41c','25':'#27803d','20':'#2f6fd0','15':'#d8a41c',
+  '10':'#b7bec9','5':'#c0392b','2.5':'#656d78','1.25':'#6d7078'
 };
 function plBarDef(k){for(var i=0;i<PL_BARS.length;i++)if(PL_BARS[i].k===k)return PL_BARS[i];return PL_BARS[0];}
 function plBarW(k){var b=plBarDef(k);return UNIT_KG?b.kg:b.lb;}
@@ -20871,8 +20919,8 @@ function plNum(v){return String(Math.round(v*100)/100).replace(/\.00$/,'');}
 // ---- the plates, on the weight wheel (v5.397, owner picked A of three working demos) ----
 // There is no plate calculator any more. The old sheet said the same weight in four places, gave
 // four ways to change it and sat behind the three dots. Every other workout app starts from the
-// weight and answers with the plates, so now the sheet that sets the weight shows them: one end of
-// the bar, what goes on each side in words, and the bar itself on one row.
+// weight and answers with the plates, so now the sheet that sets the weight shows them: the loaded
+// bar, what goes on each side in words, and the bar itself on one row.
 // The weight never moves when the bar changes. Only the plates do.
 function plLoad(v,k){
   var b=plBarDef(k),left=b.solo?v:(v-plBarW(k))/2,on=[];
@@ -20880,27 +20928,66 @@ function plLoad(v,k){
   plPlates(k).forEach(function(p){while(left>=p-0.0001){on.push(p);left=Math.round((left-p)*1000)/1000;}});
   return {on:on,short:Math.round(left*(b.solo?1:2)*100)/100};
 }
-function edpArt(on,k){
-  var W=328,H=112,m=H/2,b=plBarDef(k),loose=b.solo&&!b.horn,peg=b.horn||k==='mac',thin=!!b.std;
-  var HT=UNIT_KG?{'25':1,'20':.93,'15':.84,'10':.72,'5':.56,'2.5':.46,'1.25':.4}
-                :{'45':1,'35':.86,'25':.73,'10':.58,'5':.48,'2.5':.42,'1.25':.36};
-  var wd=on.map(function(p){return p>=(UNIT_KG?15:25)?30:(p>=5?24:20);});
-  var sum=wd.reduce(function(a,x){return a+x+3;},0),f=Math.min(1,232/Math.max(1,sum));
-  var x=loose?Math.max(10,(W-sum*f)/2):53,sl=thin?8:16;
-  var s='<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><defs>'+
-    '<linearGradient id="edpS" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d4d9e0"/><stop offset=".5" stop-color="#8a9099"/><stop offset="1" stop-color="#4c525a"/></linearGradient>'+
-    '<linearGradient id="edpH" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".34"/><stop offset=".2" stop-color="#fff" stop-opacity=".04"/><stop offset=".7" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient></defs>';
-  function r(a,y,w,h,rx,c){return '<rect x="'+a.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="'+rx+'" fill="'+c+'"/>';}
-  if(peg)s+=r(0,m-26,14,52,3,'url(#edpS)')+r(12,m-7,304,14,7,'url(#edpS)');
-  else if(!loose)s+=r(0,m-(thin?4:5),46,thin?8:10,0,'url(#edpS)')+r(40,m-sl/2,276,sl,3,'url(#edpS)')+r(38,m-17,11,34,3,'url(#edpS)');
-  on.forEach(function(p,i){
-    var n=plNum(p),h=(H-10)*(HT[n]||.5),w=wd[i]*f,c=PL_COL[n]||'#7a828d';
-    s+=r(x,m-h/2,w,h,5,c)+r(x,m-h/2,w,h,5,'url(#edpH)');
-    if(w>=13)s+='<text x="'+(x+w/2).toFixed(1)+'" y="'+(m+5)+'" text-anchor="middle" font-weight="600" font-size="'+(w<19?10:(n.length>2?11:15))+'" fill="'+(c==='#b7bec9'||c==='#d8a41c'?'#14100c':'#fff')+'">'+n+'</text>';
-    x+=w+3*f;
+// Both ends of the bar, the way it looks in front of you (v5.451, owner: "it's just easier to read
+// when it's both sides", and the plates "don't need to be that massive"). It is drawn at the width
+// it is given, so a number is the same size on every phone: 74 tall on the Weight sheet, 46 on the
+// lift itself. And it never runs out of room, which was his worry about heavy days: the plates slim
+// down first, and when slim is not enough the biggest pile closes up into one stack that says how
+// many (8×45), so a 1,000 lb leg press still fits. One peg, or plates in the hand, stay one pile,
+// because nothing is doubled there.
+var EDPN=0;
+function edpArt(on,k,H,W){
+  H=H||74;W=Math.max(220,Math.min(440,Math.round(W||328)));
+  var b=plBarDef(k),two=!b.solo,loose=b.solo&&!b.horn,horn=!!b.horn||k==='mac',m=H/2,cx=W/2,q='ep'+(++EDPN),s='',
+      steel='url(#'+q+'s)',sleeve=H*(b.std?.09:.15),G=1.5,gs=[],nat=0,min=0,big=null,room,x0,x,f=1,np=0;
+  var HT=UNIT_KG?{'25':1,'20':.94,'15':.86,'10':.74,'5':.6,'2.5':.52,'1.25':.46}
+                :{'45':1,'35':.88,'25':.76,'10':.64,'5':.56,'2.5':.5,'1.25':.46};
+  on.forEach(function(p){var l=gs[gs.length-1];if(l&&l.p===p)l.n++;else gs.push({p:p,n:1});});
+  gs.forEach(function(g){
+    g.t=plNum(g.p);var L=g.t.length;
+    g.w0=L>3?25:L>2?21:p2(g.p)?21:18;g.w1=L>3?23:L>2?18:L>1?16:12;
+    nat+=g.n*(g.w0+G);min+=g.n*(g.w1+G);if(!big||g.n>big.n)big=g;
   });
-  if(on.length&&!peg&&!loose)s+=r(x,m-15,10,30,3,'url(#edpS)');
-  return s+'</svg>';
+  function p2(p){return p>=(UNIT_KG?15:25);}
+  // where the plates start (from the middle, or from the left when nothing is doubled) and the sleeve they get
+  x0=two?(horn?20:Math.max(24,W*.1)+5):(loose?0:20);
+  room=two?W/2-x0-(horn?8:13):(loose?W-16:W-x0-10);
+  gs.forEach(function(g){g.w=nat<=room?g.w0:min<=room?g.w1+(g.w0-g.w1)*(room-min)/(nat-min):g.w1;});
+  if(min>room&&big.n>2)big.pile=Math.max(big.n>9?40:36,Math.min(big.n*9,room-(min-big.n*(big.w1+G))-G));
+  else if(min>room){f=room/min;gs.forEach(function(g){g.w*=f;});}          // many small ones on a narrow phone
+  else f=1;
+  function r(a,y,w,h,rx,c){return '<rect x="'+a.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="'+rx+'" fill="'+c+'"/>';}
+  function both(a,y,w,h,rx,c){return r(a,y,w,h,rx,c)+(two?r(W-a-w,y,w,h,rx,c):'');}   // and the same on the other end
+  function word(a,t,fs,dark){return '<text x="'+a.toFixed(1)+'" y="'+(m+fs*.36).toFixed(1)+'" text-anchor="middle" font-weight="600" font-size="'+fs+'" fill="'+(dark?'#14100c':'#fff')+'">'+t+'</text>';}
+  if(two&&!horn){
+    var sh=H*(b.std?.055:.08),sx=x0-5;
+    s+=k==='ez'?'<path d="M'+(cx-sx)+' '+m+'h'+(sx*.3).toFixed(1)+'l'+(sx*.35).toFixed(1)+' '+(H*.1).toFixed(1)+'l'+(sx*.35).toFixed(1)+' '+(-H*.1).toFixed(1)+'l'+(sx*.35).toFixed(1)+' '+(H*.1).toFixed(1)+'l'+(sx*.35).toFixed(1)+' '+(-H*.1).toFixed(1)+'H'+(cx+sx)+'" fill="none" stroke="#8a9099" stroke-width="'+(sh*.9).toFixed(1)+'" stroke-linejoin="round"/>'
+      :r(cx-sx-2,m-sh/2,2*sx+4,sh,1,steel);
+    s+=both(cx+sx,m-sleeve/2,W/2-sx-3,sleeve,2.5,steel)+both(cx+sx-3,m-H*.16,6,H*.32,2,steel);
+  }else if(two){
+    s+=both(cx+12,m-sleeve/2,W/2-15,sleeve,sleeve/2,steel)+r(cx-16,m-H*.31,32,H*.62,6,'#3a3634')+r(cx-16,m-H*.31,32,H*.62,6,'url(#'+q+'h)');
+  }else if(!loose)s+=r(12,m-sleeve/2,W-15,sleeve,sleeve/2,steel)+r(0,m-H*.31,15,H*.62,4,'#3a3634')+r(0,m-H*.31,15,H*.62,4,'url(#'+q+'h)');
+  x=two?cx+x0:x0;
+  if(loose)x=(W-gs.reduce(function(a,g){return a+(g.pile?g.pile+G:g.n*(g.w+G));},-G))/2;
+  gs.forEach(function(g){
+    var h=(H-4)*(HT[g.t]||.5),c=PL_COL[g.t]||'#656d78',dark=c==='#b7bec9'||c==='#d8a41c',big1=H>60,j,w=g.w;
+    // one plate, or one pile with the edges of its plates clear of the number
+    function face(a,w,t,fs,cls){
+      var o='<g class="ep-p'+cls+'" style="--i:'+(np)+'">'+r(a,m-h/2,w,h,4,c)+r(a,m-h/2,w,h,4,'url(#'+q+'h)'),d='';
+      if(g.pile){
+        for(var j=1;j<g.n;j++){var z=(a+j*w/g.n).toFixed(1);d+='M'+z+' '+(m-h/2+1.5).toFixed(1)+'V'+(m-fs*.72).toFixed(1)+'M'+z+' '+(m+fs*.72).toFixed(1)+'V'+(m+h/2-1.5).toFixed(1);}
+        o+='<path d="'+d+'" stroke="#0b0604" stroke-opacity=".5" stroke-width="1.2" fill="none"/>';
+      }
+      return o+word(a+w/2,t,fs,dark)+'</g>';
+    }
+    function plate(w,t,fs){s+=face(x,w,t,fs,'')+(two?face(W-x-w,w,t,fs,' l'):'');np++;x+=w+G;}
+    if(g.pile)plate(g.pile,g.n+'×'+g.t,big1?14:13);
+    else for(j=0;j<g.n;j++)plate(w,g.t,(g.t.length>3?10.5:g.t.length>2?(w<20?11:12):w<18?12:big1?14:13)*f);
+  });
+  if(on.length&&two&&!horn)s+=both(x,m-H*.13,6,H*.26,2,steel);   // the clip
+  return '<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><defs>'+
+    '<linearGradient id="'+q+'s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d4d9e0"/><stop offset=".5" stop-color="#8a9099"/><stop offset="1" stop-color="#4c525a"/></linearGradient>'+
+    '<linearGradient id="'+q+'h" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".3"/><stop offset=".2" stop-color="#fff" stop-opacity=".04"/><stop offset=".7" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient></defs>'+s+'</svg>';
 }
 function edpWords(v,k){
   var b=plBarDef(k),q=plLoad(v,k),bw=plBarW(k),u=wUnitName(),c=[];
@@ -20952,7 +21039,9 @@ function edPlates(v){
   document.querySelector('#editOvl .edsheet').classList.toggle('edp-on',on);
   if(!on)return;
   if(v===undefined)v=edCtx.lb!==undefined?dspW(edCtx.lb):edRead();
-  document.getElementById('edpArt').innerHTML=edpArt(plLoad(v,edCtx.bar).on,edCtx.bar);
+  var a=document.getElementById('edpArt');
+  if(!edCtx.aw)edCtx.aw=a.clientWidth;          // nothing until the sheet is up, then its real width, once
+  a.innerHTML=edpArt(plLoad(v,edCtx.bar).on,edCtx.bar,74,edCtx.aw||Math.min(488,innerWidth-32)-46);
   document.getElementById('edpSay').innerHTML=edpWords(v,edCtx.bar);
 }
 function edpOpen(){
@@ -20960,6 +21049,58 @@ function edpOpen(){
   s.classList.remove('edp-pick');b.innerHTML='';
   if(edCtx.which==='w'&&!edCtx.lv&&edpFor(edCtx.ex,edCtx.nm)){edCtx.bar=edCtx.bar0=edpBar(edCtx.ex,edCtx.nm);edpRow();}
   edPlates();
+}
+// ---- the plates on the lift (v5.451) ----
+// The same bar, small, on the lift he is on, for the set he is on, so nothing has to be opened
+// between sets to see what goes on it. A tap on it opens that set's weight. The Plates button on
+// the Last line puts it away and brings it back, and Forge remembers which (DB.plHide). Only lifts
+// that ride a bar or a plate loaded machine have either one (edpBar).
+var PLATEI='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x=".5" y="10.8" width="23" height="2.4" rx="1.2" fill="#aeb5be"/><rect x="6.3" y="3" width="3.9" height="18" rx="1.5" fill="#3d7de0"/><rect x="13.8" y="3" width="3.9" height="18" rx="1.5" fill="#3d7de0"/><rect x="2.2" y="6.4" width="3.3" height="11.2" rx="1.3" fill="#e0ae2a"/><rect x="18.5" y="6.4" width="3.3" height="11.2" rx="1.3" fill="#e0ae2a"/></svg>',PLSEEN={};
+// The next set not logged, or the last one once they all are, so nothing jumps as the lift folds.
+function plCur(ex){
+  var id=ex.id.slice(4),x=XMORE[id],k=x&&edpFor(x.ex,x.name)?edpBar(x.ex,x.name):'none';
+  if(k==='none')return null;
+  var rows=ex.querySelectorAll('.srow'),n=ex.querySelector('.srow.next')||ex.querySelector('.srow:not(.done)')||rows[rows.length-1],
+      i=[].indexOf.call(rows,n),w=document.getElementById('w-'+id+'-'+i),v=w&&w.type!=='hidden'?dspW(parseFloat(w.dataset.lb)||0):0;
+  return v>0?{id:id,i:i,v:v,k:k}:null;
+}
+function plCards(){
+  var A=DB.active[CUR];
+  [].forEach.call(document.querySelectorAll('#sBody .exc:not(.shut)'),function(ex){
+    var c=A&&!A.old?plCur(ex):null,st=ex.querySelector('.ex-stats'),b=ex.querySelector('.pl-b'),s=ex.querySelector('.pl-s'),sh=ex.querySelector('.shead');
+    if(!c||!sh){if(b)b.remove();if(s)s.remove();if(st&&!st.firstChild)st.remove();return;}
+    if(!b){
+      if(!st){st=document.createElement('div');st.className='ex-stats';ex.querySelector('.ex-body').appendChild(st);}
+      b=document.createElement('button');b.type='button';b.className='pl-b';b.innerHTML=PLATEI+'Plates';
+      b.onclick=function(e){e.stopPropagation();plFlip();};
+      st.appendChild(b);
+    }
+    b.setAttribute('aria-pressed',String(!DB.plHide));
+    if(DB.plHide){if(s)s.remove();return;}
+    if(!s){
+      s=document.createElement('button');s.type='button';s.className='pl-s';
+      s.onclick=function(e){e.stopPropagation();openEdit(c.id,s._i,'w');};
+      ex.insertBefore(s,sh);
+    }
+    s._i=c.i;
+    var q=plLoad(c.v,c.k),u=' '+wUnitName(),key=c.k+'|'+c.v+u;
+    if(s._k===key)return;
+    s._k=key;s.classList.toggle('ep-in',PLSEEN[c.id]!==key);PLSEEN[c.id]=key;   // they slide on when the load is new
+    s.innerHTML=edpArt(q.on,c.k,46,(ex.clientWidth||innerWidth-34)-26)+
+      (q.light?'<small>The bar alone is '+plNum(plBarW(c.k))+u+'</small>':q.short>.01?'<small>'+(c.v-q.short>.01?'Closest with plates: '+plNum(c.v-q.short)+u:'Too light for plates')+'</small>':'');
+    s.setAttribute('aria-label','Plates for '+plNum(c.v)+u+': '+edpWords(c.v,c.k).replace(/<em>.*/,'').replace(/&times;/g,'times').replace(/<[^>]+>/g,'')+'. Change the weight');
+  });
+}
+function plFlip(){
+  var on=!!DB.plHide,go=!lvlCalm()&&!document.hidden&&!!Element.prototype.animate,q=function(){return [].slice.call(document.querySelectorAll('#sBody .exc:not(.shut) .pl-s'));},
+      fold=function(e,out){var h=e.offsetHeight+'px',a={height:'0px',paddingTop:'0px',paddingBottom:'0px',marginTop:'0px',marginBottom:'0px',opacity:0},z={height:h,opacity:1};return e.animate(out?[z,a]:[a,z],{duration:out?200:260,easing:'cubic-bezier(.3,.7,.2,1)'});};
+  if(on)delete DB.plHide;else DB.plHide=1;
+  saveDB();
+  try{sfxTick&&sfxTick();}catch(e){}
+  if(on){PLSEEN={};plCards();if(go)q().forEach(function(e){fold(e);});return;}
+  [].forEach.call(document.querySelectorAll('#sBody .pl-b'),function(b){b.setAttribute('aria-pressed','false');});
+  if(go)q().forEach(function(e){fold(e,true);});
+  setTimeout(plCards,go?190:0);
 }
 // The word list survives, demoted to a much smaller job: which bar to OPEN on. Getting it
 // wrong now costs one tap on CHANGE BAR, and the choice is remembered against that lift
@@ -21814,10 +21955,10 @@ function ovlWatch(){
 }
 // ---- how a sheet arrives, leaves, and is dragged away (v5.317) ----
 var SHEETX='<svg viewBox="0 0 20 20"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>';
-var SHEET_NOX={askOvl:1,exportOvl:1};
+var SHEET_NOX={askOvl:1,exportOvl:1,lvfOvl:1};
 // Leaving a sheet by the X or the bar is the hardware back for it, unless the sheet's own way
 // out does more than close: the note sheet redraws the card it was written on.
-var SHEET_LEAVE={exNoteOvl:function(){saveExNote();}};
+var SHEET_LEAVE={exNoteOvl:function(){saveExNote();},lvfOvl:function(){lvFirstPick(1);}};
 function sheetLeave(id){
   var f=SHEET_LEAVE[id],el=document.getElementById(id);
   if(f){try{f();}catch(e){}if(el&&!el.classList.contains('on'))return;}
@@ -21829,7 +21970,7 @@ function sheetLeave(id){
 // own sheet, and not in the first moment, or a double tap on the button that opened it would.
 // While the keyboard is up the tap only puts the keyboard away.
 // Questions wait for an answer, and picks not saved yet are never lost to a stray tap.
-var TAPDN=null,TAPKB=false,TAPASK={askOvl:1,exportOvl:1,rfOvl:1,backOvl:1,easeOvl:1,lastOvl:1,exEditOvl:1,calRepOvl:1};
+var TAPDN=null,TAPKB=false,TAPASK={askOvl:1,exportOvl:1,rfOvl:1,backOvl:1,easeOvl:1,lastOvl:1,exEditOvl:1,calRepOvl:1,lvfOvl:1};
 function tapStay(id){
   if(TAPASK[id])return true;
   try{
@@ -22343,11 +22484,52 @@ function drawLvRow(){
   e.innerHTML='<button class="preset sm'+(off?'':' on')+'" aria-pressed="'+!off+'" onclick="lvPref(true)">On</button><button class="preset sm'+(off?' on':'')+'" aria-pressed="'+off+'" onclick="lvPref(false)">Off</button>';
 }
 function lvPref(on){
-  if(!!on===!DB.lvOff)return;
+  if(!!on===!DB.lvOff&&lvAsked())return;
+  DB.lvAsk=1;
   if(on)delete DB.lvOff;else DB.lvOff=1;
   saveDB();lvnOff();drawLvRow();
   renderHome();if(sessionOpen())renderSession();
   try{sfxLog();}catch(e){}
+}
+// ---- should Forge tell you? (v5.451) ----
+// Asked once, on the week, the first time a lift is ready and seven days have gone by since the
+// first workout. It takes its turn like any other notice (autoRun), never over a workout, a sheet,
+// a hint or another screen. Settings has the switch from then on.
+var LVF=0;
+function lvFirstDue(){
+  if(lvAsked())return null;
+  var d0='',hit=null;
+  (DB.logs||[]).forEach(function(L){if(L&&L.date&&(!d0||L.date<d0))d0=L.date;});
+  if(!d0||Date.now()-new Date(d0+'T00:00:00').getTime()<7*864e5)return null;
+  planIds().concat(extraIds()).some(function(id){hit=wkVar(id)?null:levelPlan(id,false,null,true)[0];return !!hit;});
+  return hit||null;
+}
+function lvFirstSoon(){
+  if(LVF||SANDBOX||lvAsked())return;
+  LVF=setTimeout(function(){LVF=0;autoRun(lvFirst);},1200);
+}
+function lvFirst(){
+  if(CAL.on||PW.off||twoOff()||HINTNOW||document.body.classList.contains('wcon')||onScr('make')||onScr('ez')||onScr('hoist'))return;
+  var p=lvFirstDue(),b=document.getElementById('lvfBody');if(!p||!b)return;
+  b.innerHTML=pyroRow('Your first week is done! '+p.name+' is ready to go heavier.')+
+    '<h3>Should Forge tell you when a lift is ready?</h3>'+
+    '<button class="ez-card" style="--i:0" onclick="lvFirstPick(1)"><span class="ez-art">'+BICEP+'</span><span><b>Yes, show me level ups</b><small>You pick the weight</small></span></button>'+
+    '<button class="ez-card" style="--i:1" onclick="lvFirstPick(0)"><span class="ez-art">'+PLATEI+'</span><span><b>No thanks</b><small>I pick my own weights</small></span></button>'+
+    '<p>You can change this in Settings</p>';
+  b.querySelector('.py-rest').textContent=b.querySelector('.pyro-say').getAttribute('data-tip');   // holds the room until he speaks
+  document.getElementById('lvfOvl').classList.add('on');
+  setTimeout(function(){pyroSpeak(b);},420);
+}
+// Yes puts the arm on every workout that has one waiting, in front of him. No is a tap away from yes.
+function lvFirstPick(on){
+  DB.lvAsk=1;if(on)delete DB.lvOff;else DB.lvOff=1;
+  saveDB();closeOvl('lvfOvl');renderHome();
+  try{sfxLog();}catch(e){}
+  if(!on){undoOffer('Level ups are off',function(){delete DB.lvOff;saveDB();renderHome();});return;}
+  var a=[].slice.call(document.querySelectorAll('#weekCards .lvl'));
+  if(!a.length||lvlCalm()||!a[0].animate)return;
+  setTimeout(function(){a[0].scrollIntoView({block:'nearest',behavior:'smooth'});},200);
+  a.forEach(function(e,i){e.animate([{transform:'scale(0) rotate(-40deg)',opacity:0},{transform:'scale(2.1) rotate(8deg)',opacity:1,offset:.45},{transform:'scale(1.8) rotate(-4deg)',offset:.65},{transform:'none',opacity:1}],{duration:950,delay:420+i*160,easing:'cubic-bezier(.3,.9,.3,1)',fill:'backwards'});});
 }
 // The hints row says what it will DO, not what state it is in, because the state is only ever
 // one of two things and the button already implies it (v5.273).
@@ -27608,6 +27790,8 @@ function demoSeed(which){
   for(var q=0;q<21;q++)if(q%4!==3){var wt=at(q),wm=[61,72,35,48,66][q%5]+q*7%11,wf=1+(q*5%7-3)/40;wt.setHours(8);d.walks.unshift({date:isoOf(wt.getTime()),min:wm,dist:Math.round(wm*.5*wf)/10,steps:Math.round(wm*104/wf),kcal:Math.round(wm*5.3*wf),bpm:104+wm%11,hc:'demo'+q,ts:wt.getTime()});}
   d.days[DAYS[new Date().getDay()].k]=['cusdemo1'];d.extra=['cusdemo2'];
   if(which==='skipped')demoSkips(d,mk);
+  // the question after week one: a first workout eight days back and nothing answered yet
+  if(which==='firstweek')d.logs=d.logs.filter(function(L){return L.date>=isoOf(at(8).getTime());});else d.lvAsk=1;
   return d;
 }
 // Last week planned five and got three; this week has one a day to drop between.
@@ -27631,7 +27815,7 @@ function demoStart(which){
   (function go(){
     if(!splashGone){setTimeout(go,100);return;}
     setTimeout(function(){if(which==='workout'){showHistory();histWeek(-1);setTimeout(function(){histOpen(DB.logs.map(function(L){return L.day;}).lastIndexOf('cusdemo1'));},900);}
-      else if(which==='finished'){showHistory();histWeek(-1);}else if(which==='vault')savedTap();else if(which==='skipped')pwGo(1);else if(which==='levelup')demoLift();else{openLevel('cusdemo1');if(which==='reps')setTimeout(function(){lvPick(LVLPLAN.map(function(x){return x.sugK;}).indexOf('r'));document.getElementById('edBig').value=16;lvIn();},500);}},350);
+      else if(which==='finished'){showHistory();histWeek(-1);}else if(which==='vault')savedTap();else if(which==='skipped')pwGo(1);else if(which==='levelup')demoLift();else if(which==='firstweek')lvFirst();else{openLevel('cusdemo1');if(which==='reps')setTimeout(function(){lvPick(LVLPLAN.map(function(x){return x.sugK;}).indexOf('r'));document.getElementById('edBig').value=16;lvIn();},500);}},350);
   })();
 }
 function sbEnd(){
@@ -27684,7 +27868,7 @@ function sbEnd(){
   }
   setTimeout(function(){autoRun(weekHello);},900);
   initBack();
-  try{var dm=/[?&]demo=(levelup|level|reps|finished|workout|vault|skipped)\b/.exec(location.search);if(dm)demoStart(dm[1]);}catch(e){}
+  try{var dm=/[?&]demo=(levelup|level|reps|finished|workout|vault|skipped|firstweek)\b/.exec(location.search);if(dm)demoStart(dm[1]);}catch(e){}
   // Android 13 and up will not deliver a notification until the app has asked. That ask used to
   // happen here, a second into the very first launch, on top of the welcome: a permission box
   // before the app had said what it was for, which is the one moment somebody is most likely to

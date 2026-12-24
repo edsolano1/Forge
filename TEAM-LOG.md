@@ -11,6 +11,17 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 24 Dec 2026, computer chat: v5.451, his answers to round 15 (lead)
+- Both ends of the bar on the Weight sheet, much smaller than the mockup. Heavy loads always fit: plates get slimmer, then the biggest pile becomes one stack with a count.
+- Plates sit on the lift for the set he is on. A Plates button hides or shows them and Forge remembers. A tap on them opens the weight. A small window is mocked as the other look.
+- The level up button has no ring now. It starts full, empties to the left in five seconds, then waits on the lift.
+- Level ups: nothing at setup. Forge asks once, on the week, the first time a lift is ready after seven days. Until it is answered nothing about level ups shows. Before this a level up could show on day one. Anyone who has ever taken one is not asked.
+- The calendar stays on the main screen, with the matching Week and Month switch.
+- 1 lb plates: almost no gym has them, people buy them and bring them. The barrel still stops on every pound, his pick.
+- Fixed while testing: with animation off, the level up button had a stray outline round it. The weight barrels ran past the edge on a very narrow phone. Three plate colors were too light for their numbers.
+- Asked next on four slides (round 16). Then part 2 of the final check: building workouts.
+- Web only. No phone or watch build.
+
 ### 23 Dec 2026, computer chat: v5.450, part 1 of the final check answered (lead)
 - Owner marked six of eight Good. Finish: he kept the dark button and Pyro's longer line, but nobody calls it a pill, so Pyro says button.
 - Built: the level up button leaves after ten seconds with a ring that runs down, then waits on the finished lift as Ready to level up. Level ups On or Off in Settings, Preferences. The arm icon was cut off at the bottom, fixed.

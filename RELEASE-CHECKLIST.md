@@ -955,9 +955,16 @@ Walks and workouts share one card (v5.447)
 - Open a walk, go back with the arrow and with the phone's back button: same spot in the list.
 - Settings, Your data, Rewind to a day: the question names how many workouts and walks come off.
 
+Plates on the lift, a button that empties, one question (v5.451)
+- Open a barbell or plate machine lift: the bar sits over the sets. Log a set at another weight: the plates change. Tap the bar: that set's weight opens.
+- Plates button: the bar folds away, and it is still away after you close and open Forge. Tap again: it is back.
+- Weight sheet: both ends of the bar. Try 185, 495 and 1000: the numbers stay readable and nothing runs off.
+- Hit every goal on a lift: the button starts full and empties to the left in five seconds, then waits on the lift. Lock the phone: it stops.
+- New lifter: nothing about level ups in the first week. After that, once: Should Forge tell you when a lift is ready. Yes shows the arms, No turns them off with Undo.
+
 Level up button and the off switch (v5.450)
-- Hit every goal on a lift: the button shows with a ring round the arm. Wait ten seconds: it moves to the finished lift as Ready to level up. The lift you are on does not move.
-- Lock the phone while it is up: the ring stops and goes on when you come back.
+- Hit every goal on a lift: the button shows. Wait five seconds: it moves to the finished lift as Ready to level up. The lift you are on does not move.
+- Lock the phone while it is up: it stops and goes on when you come back.
 - Settings, Preferences, Level ups, Off: no arm on the week, no tag, no button, nothing at the finish. On brings them back.
 
 Final check, part 1 (v5.449)
