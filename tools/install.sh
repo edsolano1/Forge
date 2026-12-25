@@ -32,13 +32,21 @@ if [ "$AUTO" = 1 ]; then
   say(){ echo "$(date '+%m-%d %H:%M') $*"; }
 else say(){ echo "$*"; }; fi
 
-find_dev(){  # $1 = serial fragment; prints the adb serial, connecting over mdns if needed
+find_dev(){  # $1 = serial, $2 = Phone or Watch; prints the adb serial, connecting over mdns if needed
   local s; s=$(adb devices | awk -v k="$1" 'index($1,k)&&$2=="device"{print $1;exit}')
   if [ -z "$s" ]; then
     local ip; ip=$(timeout 10 adb mdns services 2>/dev/null | awk -v k="$1" 'index($1,k)&&$2=="_adb-tls-connect._tcp"{print $3;exit}')
     [ -n "$ip" ] && timeout 15 adb connect "$ip" >/dev/null 2>&1 && sleep 2
     s=$(adb devices | awk -v k="$1" 'index($1,k)&&$2=="device"{print $1;exit}')
     [ -z "$s" ] && [ -n "$ip" ] && s=$(adb devices | awk -v k="$ip" '$1==k&&$2=="device"{print $1;exit}')
+    # A watch that is half asleep does not announce itself but still answers where it was last seen
+    # (25 Dec 2026). The address could belong to something else by now, so the serial has to match.
+    if [ -z "$s" ] && [ -z "$ip" ] && [ -f "$DIR/.addr-$2.txt" ]; then
+      ip=$(cat "$DIR/.addr-$2.txt"); timeout 12 adb connect "$ip" >/dev/null 2>&1 && sleep 2
+      s=$(adb devices | awk -v k="$ip" '$1==k&&$2=="device"{print $1;exit}')
+      [ -n "$s" ] && [ "$(timeout 10 adb -s "$s" shell getprop ro.serialno </dev/null 2>/dev/null | tr -d '\r')" != "$1" ] && s=""
+    fi
+    [ -n "$s" ] && [ -n "$ip" ] && echo "$ip" > "$DIR/.addr-$2.txt"
   fi
   echo "$s"
 }
@@ -60,7 +68,7 @@ one(){  # $1 label, $2 serial fragment, $3 module dir
   want=$(apk_code "$meta"); name=$(apk_name "$meta")
   local st="$DIR/.installed-$1.txt"
   [ "$AUTO" = 1 ] && [ -f "$st" ] && [ "$(cat "$st")" -ge "$want" ] 2>/dev/null && return 0
-  s=$(find_dev "$2")
+  s=$(find_dev "$2" "$1")
   [ -z "$s" ] && [ "$AUTO" = 1 ] && return 1
   [ -z "$s" ] && { echo "$1: not reachable over Wi-Fi (wireless debugging off, or another network). $name not installed."; return 1; }
   [ -f "$DIR/.device-${s//[^A-Za-z0-9._-]/_}.txt" ] || bash "$DIR/device-settings.sh" save "$s" >/dev/null

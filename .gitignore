@@ -11,5 +11,6 @@ tools/.device-*.txt
 
 # install state for tools/install.sh, per machine
 tools/.installed-*.txt
+tools/.addr-*.txt
 tools/.install-log.txt
 tools/.install-lock/
