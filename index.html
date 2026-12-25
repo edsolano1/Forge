@@ -9255,7 +9255,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.465';
+var APPV='v5.466';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -11662,11 +11662,13 @@ var WP_TO={biceps:'arms',triceps:'arms',forearm:'arms',quad:'legs',glute:'legs',
     WP_BOX={chest:'172 205 380 356',back:'896 175 380 356',delt:'132 170 460 431',arms:'92 262 540 506',legs:'182 650 360 520',core:'182 300 360 337',cardio:'172 205 380 356',full:'92 176 540 940'},
     WP_HUE={chest:'#ff9a3c',back:'#58b0ff',legs:'#86dc5c',delt:'#ffd04a',arms:'#ff7a7a',core:'#b99aff',cardio:'#ff6f61',full:'#ffdf9e'},
     WP_CK='<span class="wp-ck"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.6 7.4l3 3 5.8-6.6"/></svg></span>';
+// The part of the body one lift trains.
+function wpLift(x){x=slotBase(x);var g=(EX[x]&&EX[x].cardio)?'cardio':FA_SEC[grpOf(x)]||'core';return WP_TO[g]||g;}
 // The part of the body with the most sets. A workout that was deleted is read off its log. One that trains
 // all of it wears the whole body, or a week of three full body days was three pairs of legs.
 function wpPart(id,L){
   var n={},best='core',top=0,all=0,add=function(x,s){
-    x=slotBase(x);var g=(EX[x]&&EX[x].cardio)?'cardio':FA_SEC[grpOf(x)]||'core',k=WP_TO[g]||g;
+    var k=wpLift(x);
     n[k]=(n[k]||0)+s*(k==='arms'?.5:k==='delt'?.6:1);};       // arms and shoulders come along on most days
   if(W[id])(W[id].sections||[]).forEach(function(s){(s.rows||[]).forEach(function(r){
     var d=typeof r==='string'?null:r[1];add(typeof r==='string'?r:r[0],String((d&&d.sets)||'').split('\n').length);});});
@@ -24447,6 +24449,34 @@ function wearWeek(){
   });
   return out;
 }
+// The week one day at a time, on the wrist as on the phone (v5.466, watch 1.57, his picks of 25 Dec). Seven
+// days as they stand: what is on each, the part of the body its picture shows, and one short fact, how long
+// it takes or what it was. wearWeek above only knew the plan, so a workout done without being on it was
+// missing from the wrist; it still goes along for a watch that has not been updated. Always THIS week,
+// whichever board is on show here. run: the workout that is running, marked where it stands.
+function wearMins(id){var s=0;try{s=estSecs(id);}catch(e){}return s?fmtMins(estMins(s*(WD.r||(WD.r=estRatio())))):'';}
+function wearDays(run){
+  var lw=loggedThisWeek(),LD=liveDays(),ws=weekStartTs(),at=run&&DB.active[run]?DB.active[run].wk||'':'',on=null,out;
+  out=DAYS.map(function(D){
+    var o=[],add=function(id,done,li,dk){
+      if(!W[id]||o.some(function(x){return x.i===id;}))return;
+      var m={i:id,n:calNm(id),p:wpPart(id,DB.logs[li])};
+      if(done)m.x=1;
+      m.f=done?wdDid(li,dk).replace('&middot;','\u00b7'):wearMins(id);
+      if(id===run&&!done&&(!on||at===D.k))on=m;
+      o.push(m);
+    };
+    (LD[D.k]||[]).forEach(function(id){
+      if(!W[id]||wkVar(id)==='rest')return;
+      var d=loggedCount(id)===0&&lwOn(lw,id,D.k);add(id,d,d?lockedLog(id,D.k):-1,D.k);
+    });
+    calAdds(isoOf(calAdd(ws,D.js))).forEach(function(id){var d=calDone(id);add(id,d,d?lockedLog(id,calPlanned(id)?'lw':null):-1);});
+    bonusOn(D.k).forEach(function(id){add(id,true,bonusLog(id,D.k));});
+    return {d:D.n.slice(0,3),w:o.filter(function(x){return !x.x;}).concat(o.filter(function(x){return x.x;}))};   // what is left comes first
+  });
+  if(on)on.r=1;
+  return out;
+}
 // Opening a day from the wrist. It deliberately will NOT switch away from a session already
 // running: the phone asks a real question before doing that (finish this one first?) and a
 // question nobody can see is not a question. If something is open, the watch simply gets told
@@ -24464,7 +24494,7 @@ function wearSaved(){
     if(!w)return;
     var n=0;
     try{n=totalSets(id);}catch(e){}
-    out.push({id:id,n:(w.name||'').replace('Optional: ',''),s:n});
+    out.push({id:id,n:(w.name||'').replace('Optional: ',''),s:n,p:wpPart(id),f:n?wearMins(id):''});
   });
   // Pump Day is neither on a weekday nor in the shelf - it is its own card on the home
   // screen - which left it on NO list the wrist could see. A whole workout was running
@@ -24472,7 +24502,7 @@ function wearSaved(){
   // bonus session this list exists for.
   if(W['pump']&&!onDay['pump']&&(pumpOn()||loggedCount('pump')>0)){
     var pn=0;try{pn=totalSets('pump');}catch(e){}
-    out.push({id:'pump',n:(W['pump'].name||'Pump Day').replace('Optional: ',''),s:pn});
+    out.push({id:'pump',n:(W['pump'].name||'Pump Day').replace('Optional: ',''),s:pn,p:wpPart('pump'),f:wearMins('pump')});
   }
   return out;
 }
@@ -24537,12 +24567,15 @@ function wearDetail(id){
     var baseId=(typeof row==='string'?row:row[0]),en=A&&A.entries[rid]||[],k0=0;
     while(A&&k0<lines.length-1&&en[k0])k0++;
     var typed=A&&draftOf(A,rid,k0)?wearTargetText(wearTg(rid,k0,parseTarget(lines[k0]))):'';   // the set that is up has numbers of its own
-    rows.push({i:rid,n:(d.name||rid),s:lines.length,t:typed||fmtLine(lines[0]||''),
+    // st: how far one notch of the watch's weight barrel goes, so a lift that is only looked at turns like the real set
+    var x0=slotBase(rf?rf.exId:baseId),t0=parseTarget(lines[0]||'');
+    rows.push({i:rid,n:(d.name||rid),s:lines.length,p:wpLift(x0),t:typed||fmtLine(lines[0]||''),
+               st:(t0.type==='wr'?wearStep(x0,dspW(t0.w)):undefined),
                l:(lines.length>1?lines.map(function(x){return fmtLine(x);}):undefined),
                d:done,c:!!(nx&&nx.id===rid),
                g:(grpOf[baseId]!==undefined?grpOf[baseId]:(grpOf[rid]!==undefined?grpOf[rid]:undefined))});
   });
-  return {id:id,name:(w.name||'').replace('Optional: ',''),rows:rows};
+  return {id:id,name:(w.name||'').replace('Optional: ',''),p:wpPart(id),u:wUnitName(),rows:rows};
 }
 // Which workout is actually being trained. Looking at another day on the phone makes that day
 // CUR and opens an empty session for it, and leaving deletes the empty session but used to leave
@@ -24663,16 +24696,31 @@ function wearTell(detailId,live){
   try{wearPushNow(detailId,live);}finally{CUR=keep;}
 }
 var WEARASK=null;   // the workout the watch is looking at, when none is running
+// One that is in for the week and is opened from its day: what he did, lift by lift, and not what comes next
+// time (watch 1.57). From the vault the same workout is a plan to start again, so the watch says which it wants.
+// did 1 = his own numbers, 2 = only marked done, so there are none.
+function wearDid(id){
+  var L=null,ws=weekStartTs(),w,d;
+  (DB.logs||[]).forEach(function(l){if(l&&l.day===id&&l.sealed&&!l.unsealed&&new Date(l.date+'T12:00:00').getTime()>=ws)L=l;});
+  if(!L)return null;
+  if(L.marked||!histSetsOf(L).n){d=wearDetail(id);if(d)d.did=2;return d;}
+  w=W[id]||DB.custom[id];
+  return {id:id,name:((w&&w.name)||L.name||'').replace('Optional: ',''),p:wpPart(id,L),u:wUnitName(),did:1,
+    rows:Object.keys(L.entries).filter(function(k){return (L.entries[k]||[]).length;}).map(function(k){
+      var x=exOfKey(L,k),s=L.entries[k],e=EX[x]?R(x):null;
+      return {i:k,n:e?e.name:'A deleted exercise',s:s.length,d:s.length,p:wpLift(x),t:topSet(s)};})};
+}
+function wearLook(id){return (WEARASK&&WEARASK.did&&WEARASK.id===id&&wearDid(id))||wearDetail(id);}
 function wearPushNow(detailId,live){
   var wr=WR();
   if(!wr||SANDBOX)return;      // never drive a wrist from borrowed data
   var nx=wearNext(),st;
   if(!nx){
-    st={open:false,week:wearWeek(),saved:wearSaved()};
+    st={open:false,week:wearWeek(),days:wearDays(),saved:wearSaved()};
     var fin=wearFin();if(fin)st.fin=fin;
     // It is still on the watch's screen, so a change to it here goes along for a while.
     if(!detailId&&WEARASK&&Date.now()-WEARASK.at<900000)detailId=WEARASK.id;
-    if(detailId){var d=wearDetail(detailId);if(d)st.detail=d;}
+    if(detailId){var d=wearLook(detailId);if(d)st.detail=d;}
   }else{
     var t=nx.t||{};
     // Weight goes across in the DISPLAY unit and comes back the same way - the watch
@@ -24682,7 +24730,8 @@ function wearPushNow(detailId,live){
     var wLb=t.type==='wr'?(t.w||0):0;
     // wk is the WORKOUT that is running; id is the row inside it. The watch needs both:
     // one to know whether the overview it is looking at is the live one, the other to log.
-    st={open:true,wk:CUR,week:wearWeek(),saved:wearSaved(),id:nx.id,ex:nx.name,setIdx:nx.i,setsTotal:nx.n,
+    st={open:true,wk:CUR,week:wearWeek(),days:wearDays(CUR),saved:wearSaved(),id:nx.id,ex:nx.name,setIdx:nx.i,setsTotal:nx.n,
+        run:{n:calNm(CUR),p:wpPart(CUR),d:loggedCount(CUR),s:totalSets(CUR)},
         target:wearTargetText(t),restEnd:wearRestEnd(),restLen:wearRestLen(),
         editable:true,kind:wearKind(t,nx.bw),rstep:(t.unit==='sec'?5:1),runit:t.unit||'reps',redo:!!nx.redo,nf:nextFresh(nx),
         w:dspW(wLb),r:(t.r||0),unit:wUnitName(),
@@ -24714,7 +24763,7 @@ function wearPushNow(detailId,live){
     try{var th=wearThen(nx,st.grp);if(th)st.then=th;}catch(e){}
     // The running workout's own list goes with every message (v5.463): a watch standing on it kept
     // the sets it was sent when it asked, while the phone went on logging.
-    var d2=wearDetail(detailId||CUR);if(d2)st.detail=d2;
+    var d2=wearLook(detailId||CUR);if(d2)st.detail=d2;
   }
   var sig=JSON.stringify(st);            // before the parts that differ every time
   if(live&&sig===WEARLV.sig)return;
@@ -24867,7 +24916,7 @@ function wearBind(){
       if(!e)return;
       var b={};try{b=JSON.parse(e.body||'{}');}catch(err){}
       WEARFROM=true;setTimeout(function(){WEARFROM=false;},0);   // the watch asked, so it is already open there
-      if(e.path==='/forge/detail'){WEARASK=b.id?{id:b.id,at:Date.now()}:null;wearPush(b.id);return;}
+      if(e.path==='/forge/detail'){WEARASK=b.id?{id:b.id,did:b.did,at:Date.now()}:null;wearPush(b.id);return;}
       if(e.path==='/forge/open'){wearOpen(b.id);return;}
       if(e.path==='/forge/pick'||e.path==='/forge/swaplist'||e.path==='/forge/swap'||e.path==='/forge/log'||e.path==='/forge/fix'){try{wearHome();}catch(err){}}
       if(e.path==='/forge/pick'){wearPick(b.i,(typeof b.s==='number'?b.s:null));return;}

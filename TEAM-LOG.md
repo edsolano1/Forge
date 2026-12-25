@@ -11,6 +11,16 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 25 Dec 2026, computer chat: v5.466 and watch 1.57, the watch looks like the phone (lead)
+- All five picks of the watch review are in. The week on the watch is one day at a time, with the week round the edge and the same body part pictures as the phone.
+- Each lift has a ring that fills set by set and turns green when the lift is done. START and CONTINUE stay at the bottom.
+- The phone's anvil button marks a set. The two crossed hammers and the old gold anvil are gone. One hammer hits one anvil when a set goes in.
+- Turning the edge to the right raises a number, everywhere.
+- The drums show the next number above and below (his ask), so nobody has to guess which way to turn.
+- Half pounds on the watch. The phone had them, the watch did not. The big wheel there is two barrels now, whole pounds and .0 or .5.
+- A finished day opened on the watch shows what was done that day.
+- Still to do: slides 5 to 7 of round 20.
+
 ### 24 Dec 2026, computer chat: v5.465, one day at a time (lead)
 - The week is one day at a time: seven circles on top with a picture of what each day trains, one day open under them. Coins were rejected: "way too complicated".
 - Next up is the other way to see the week, in Settings under Week view. The app asks once which one you like, a week after the first workout.

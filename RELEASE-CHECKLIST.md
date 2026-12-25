@@ -113,7 +113,7 @@ How to get there: Home screen, tap Month.
 - Tapping a date selects it and shows its panel below with the full date, and "Today" if so.
 - A past date lists finished sessions (name, sets, time, records, Done pill). Tapping one opens it in Workouts finished.
 - A past date with nothing shows "Nothing that day." A future date with nothing shows "Nothing planned."
-- A planned workout row shows "About N min" and, if only for that day, "this day only". Past days this week say "Not done yet. Do it any day this week."
+- A planned workout row shows "About N min" and, if only for that day, "this day only". Past days this week say "Do it any day this week."
 - Start (or Resume) button on a today or earlier planned workout opens it.
 - Change button (or tapping the row) on a today or later workout opens a menu: Move to another day, Set its days, Take it off.
 - Add a workout button on today and later dates opens a picker of existing workouts plus Make a new one, and shows a message if that day is full.
@@ -887,9 +887,9 @@ App exit
 
 Watch 1.51 with the phone (v5.437, phone 1.15), not yet seen on the watch
 - Start today's workout on the phone: Forge opens on the watch at the set. Only looking at another day opens nothing.
-- Workout list on the watch: one box per set, filled when done, target at the right, gold anvil on a finished lift.
+- Workout list on the watch: see watch 1.57 below, it looks different now.
 - Set screen: "Last time 45×10" under the numbers, turning gold with "Beats last time" when the numbers beat it. No line for a lift with no history.
-- A new best: gold rim, "New best" and the set, gone in about 2 seconds.
+- A new best: gold sparks from the anvil, "New best" and the set, gone in about 2 seconds.
 - Last set done: armor, "[workout] done", sets and records, up to three muscle bars. Closes by itself, on a tap, or when the wrist drops, and does not come back.
 
 Watch 1.52 with the phone (v5.438, phone 1.16), not yet seen on the watch
@@ -940,6 +940,18 @@ Walks and workouts share one card (v5.447)
 - Open a walk, go back with the arrow and with the phone's back button: same spot in the list.
 - Settings, Your data, Rewind to a day: the question names how many workouts and walks come off.
 
+The watch looks like the phone (v5.466, watch 1.57), not yet seen on the watch
+- The week: one day in the middle, the seven days and the Vault round the edge. Turn the edge to the right for the next day, swipe, or tap a circle.
+- Each circle has the body part that day trains. Done is green with a check, a rest day is dashed. Two workouts on a day are one picture cut on the diagonal, and a tap on that day again shows the other one.
+- START is on today, and on any day still to do. With a workout running it says CONTINUE and stands on that day.
+- Tap the picture: the lifts of that workout. A finished day lists what was done, like "3 sets, 145×9".
+- A workout under way: the ring round each lift fills set by set and turns green when the lift is done. CONTINUE stays at the bottom.
+- Set screen: the next number stands above and the one before stands below, on both drums. Pull down or turn the edge to the right for more. The orange drum is the one the edge turns.
+- Tap the weight: two barrels, whole pounds and .0 or .5. Tap the half to flip it. 146.5 lands on the phone as 146.5.
+- Log a set: one hammer, one anvil, the lift and its numbers, then the rest. A tap sends it away.
+- CHANGE SET: every set has the phone's anvil button. Filled is done, violet is matched.
+- Vault: tap the safe, then OPEN. Every saved workout with its picture.
+
 The watch follows the phone (v5.464, watch 1.52 or later)
 - With a workout open on both, type a new weight for the next set on the phone. The watch shows it within a second. The same for reps.
 - Correct a set already logged on the phone, swap a lift, and add a set in the builder. Each shows on the watch without logging anything.
@@ -947,12 +959,12 @@ The watch follows the phone (v5.464, watch 1.52 or later)
 - Change the weight of set 1 on the watch and log it. The sets after it show the new weight on both.
 
 Supersets with the watch (v5.463, watch 1.53)
-- Log set 1 of the first lift on the watch. The watch shows that lift, its boxes and "Set 1 logged", then goes to the partner.
+- Log set 1 of the first lift on the watch. The hammer hits, with that lift, its numbers and "Set 1 of 3", then the partner comes up.
 - Beat a record on set 1 and do set 2 at the same numbers. New best shows once, for set 1. Set 2 still buzzes gold.
 - Start the next round while the rest is still counting. The rest ends, and the watch shows the partner's set and no countdown.
 - Hold a lift in a superset and add two sets to that one only. After the last shared round each extra set starts a rest.
 - Swap a lift that has 4 sets planned. The new one has 4 sets too, and the count at the top reaches the end.
-- Stand on the workout list on the watch and log a set on the phone. The box on the watch fills.
+- Stand on the workout list on the watch and log a set on the phone. The ring on that lift fills one step.
 
 The picks from review round 19 (v5.462)
 - Settings, Learn, Show them all again, then go to the week. Pyro leaves his bubble, lifts the workout by its three lines, carries it to another day and back, and the tip says YOUR TURN. Touch the screen while he is at it: everything is back at once.
