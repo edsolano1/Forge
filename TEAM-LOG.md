@@ -11,6 +11,17 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 24 Dec 2026, computer chat: v5.465, one day at a time (lead)
+- The week is one day at a time: seven circles on top with a picture of what each day trains, one day open under them. Coins were rejected: "way too complicated".
+- Next up is the other way to see the week, in Settings under Week view. The app asks once which one you like, a week after the first workout.
+- The month has the same pictures. Two workouts on one day are one picture cut on the diagonal (his idea). No walks on the month: "this is a lifting app, not a walking app."
+- Heart health is a new goal in setup. It still lifts: two lighter full body days that end on cardio, and cardio days between them. No weekly minutes to reach.
+- Nothing comes over from last week any more, and nothing asks about it. Skipped still shows when you look at a past week.
+- Lose weight and Heart health use a brisk walk when there are no machines.
+- A finished workout says the day it was done when that is not the day it was planned for.
+- Complete looks the same everywhere: green, plain letters.
+- Still to do: slides 5 to 7 of round 20, the watch review.
+
 ### 24 Dec 2026, computer chat: v5.464, the watch follows the phone (lead)
 - Anything changed on the phone now shows on the watch right away: a typed weight or reps, a corrected set, a swap, a set added in the builder, a workout moved on the week. The watch used to hear about a logged set and the rest, and the other changes waited for the next one.
 - The phone can put any set right when the watch asks, weight and reps both (watch 1.54 has the screen for it).

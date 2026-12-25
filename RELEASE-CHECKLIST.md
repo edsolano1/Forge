@@ -47,11 +47,12 @@ How to get there: Welcome choice two, or Workout Vault then "Forge me a week" (b
 - Question 5 "One week, or two that alternate?" has a grey line explaining A B A and B A B. Answers: One week, Two weeks (gets a second board to flip to). It is only asked of someone with more than six months of experience who is training now. Everyone else silently gets one week.
 - Question 6 "How long is a session?" Answers: 30 minutes (big lifts only), 45 minutes, 60 minutes (everything including a burner at the end).
 - Question 7 "What do you train with?" Answers: A gym, A barbell at home, Dumbbells and a bench, Just dumbbells, Nothing but a floor.
-- Question 8 "What is it for?" Answers: Get strong, Build muscle, Lose weight (paired exercises, cardio finisher, daily walk), Just get moving (lighter, shorter, daily walk). Pyro says "Last one. Tap it and I'll forge your week."
+- Question 8 "What is it for?" Answers: Get strong, Build muscle, Lose weight (paired exercises, cardio finisher, daily walk), Heart health (cardio most days, light lifting twice a week), Just get moving (lighter, shorter, daily walk). Pyro says "Last one. Tap it and I'll forge your week."
 - Tapping the last answer builds the week. The wizard closes, the board shows the new workouts on the right days, and a forging sound plays.
 - No separate forging animation or film was found in the wizard code. Since v5.462 each workout drops into its day, then Pyro says "Your week is ready".
 - Building twice (double tap, or tapping a different goal quickly) must not create duplicate workouts.
-- A one day week, Lose weight and Just get moving each also add a "Power Walk" workout into Workout Vault.
+- A one day week, Lose weight, Just get moving, and Heart health on up to three days each also add a "Power Walk" workout into Workout Vault.
+- Heart health always lifts: two lighter full body days that end on cardio, never two in a row, and all cardio days between them. With no machines the cardio is a brisk walk.
 - Choosing Two weeks creates a second board, and the board shows a "Flip to week 2" button.
 - Opened from Workout Vault, the built week goes into Workout Vault (blocked with a message if the Vault is nearly full) and the days are untouched.
 - Floor only or limited equipment weeks come out shorter by design, with unavailable slots dropped.
@@ -67,62 +68,47 @@ How to get there: Launch, or back out of any screen.
 - The background has a faint anvil watermark, embers and wind lines that move. They should not block taps and should be still with Motion Off.
 - If Away from the app for ten minutes or more while on Month, the app returns on Week. Away for ten minutes while looking at an older week, it returns to this week.
 
-## Week board (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)
-How to get there: Home screen, Week selected.
-- The label above the board reads "Your Week" on a one week program.
-- On a two week program the label reads "Week 1, this week", "Week 2, next week" and so on, and the board takes a cooler look on the other week.
-- On a two week program a "Flip to week N" button sits beside the label. Tapping it folds the board over to the other week without jumping the page, and a sound plays.
-- Seven day boxes are listed, Sunday first. Each has a left column with three letters over the date number.
-- Today's column is lit and its box glows.
-- A day whose workouts are all finished goes cool and dim.
-- Tapping a day's left column (letters and date) opens that day's sheet.
-- A completely empty board shows a line "Tap + on any day to fill it. Workout Vault, at the bottom, can forge you a whole week." and each empty day reads "Add a workout" with a plus.
-- Once any workout exists, empty days show only a quiet plus and a small REST button.
-- Tapping the plus on a day asks "What goes on it?" with I'll build it or Forge it for me (day builder popup is an overlay).
-- Tapping REST turns that empty day into a rest day with a short vibration and tick. The rest day then shows as a slim rest row with the rest label.
-- A workout card shows its name, any pills, and a three line drag grip on the right.
-- Pill "Resume 3/12" shows on a workout with sets logged but not finished.
-- Pill "Done" (themed word) plus a stamped seal appears on a finished workout.
-- This week never says Skipped, however many days have gone by.
-- Swipe back to last week: a planned workout that was never done says Skipped with a Move to this week button. Done later says Complete with the date. Try it: ?demo=skipped
-- A tap on any workout on a past week, off the button, brings a small pop-up on the same screen: This week has already passed. A skipped one offers Open workout and Move to this week; a finished one offers Open workout.
-- Open workout on an old one, log a set or add a note, then go back: it says Saved to that day with Undo, and the card on that day shows the change. This week stays as it was.
-- Open an old workout and go back without changing anything: nothing is saved.
-- In an old workout no rest timer starts and the watch shows nothing.
-- A workout changed after its day shows Edited and the date at the bottom of its finished page.
-- Move to this week: chains lift the workout, it hangs over this week, drag it to a day or tap one. Passed days cannot be picked. Put it back and the phone's Back return it. It shows on this week as Moved and the past week says Moved too.
-- With Motion Off the hoist jumps from step to step with no chains swinging.
-- A bicep (flexing arm) badge appears on a card when a level up is ready, and tapping it opens the level up sheet without opening the workout.
-- The next workout up gets a glow.
-- A workout marked Optional shows the word Optional under its name. A rest day card shows the user's rest label instead.
-- Tapping a normal workout card opens the workout session screen.
-- Tapping a finished card asks "View workout" (reopens with sets ticked) or "Do workout again" (starts fresh).
-- Pressing and holding a workout card for about half a second (not on the grip) vibrates and opens that day's sheet.
-- Pressing and holding a card on the Vault opens its own action menu (Edit, Duplicate, Send, Delete and so on).
-- Pressing and holding the three line grip for about 0.4 seconds picks the card up (vibrates). Dragging then moves it between days or into the Vault (Saved only while that sheet is open). Releasing without moving does nothing.
-- While dragging, the target day lights up. A day that already has the maximum workouts, or a full Vault, refuses the drop with a message, and the card goes back. A placeholder slot shows where it will land and slides.
-- Dragging a card into a day above or below another sets its order within the day.
-- Dragging the "Moved" card moves it to another day for this week only. It cannot go to the Vault.
-- A "Pump Day, OPEN" card appears at the top of the board while a Pump Day session is in progress, with a Resume pill and tap to continue.
-- A moved workout (pill "Moved") sits on the day it was dropped on, for this week only. Tapping it asks Start it or Let it go. Let it go shows an Undo toast. A finished copy shows Done.
-- A "This week only" card (pill) shows a workout added just for one date from the calendar. Tapping it opens it, or, on next week's board, shows a note that it is planned for next week.
-- A "Bonus" card (pill) appears on a day when a workout was finished that the plan did not carry. Tapping it opens that session in Workouts finished. Holding it offers Open the session and Save this workout.
-- On a two week program the other week's board is a plan only. Check what tapping a card does there (progress and Skipped states are not shown).
-- Swiping the board sideways (right for earlier, left to come forward) moves between this week and up to two years of past weeks, with the board sliding off and the next one sliding in. Swiping is ignored mid card drag. A hold is cancelled by a swipe, and a swipe does not also tap a card.
-- Small dots beside the label show position (five at most); each dot has its own tap area that does not overlap the next, and tapping a dot jumps to that week.
-- A past week board shows its dates, finished sessions with sets, time and records, and empty days stay blank. Nothing ever says Missed. It cannot be edited. Tapping a finished day opens that session in Workouts finished.
-- A summary line under the label on a past week reads like "Dec 6 to Dec 12, 3 workouts, 38 sets, 2 records".
-- A "Back to this week" button appears while looking at a past week. The flip button is hidden then.
-- Moving a card or drop on the wrong week should not be possible.
-- Weeks from before the plan was remembered show finished sessions and no Missed tags.
-- The week reset and the end of week question appear automatically (popup, covered by others).
+## Week, one day at a time (weekCards, weekLabel, weekFlip, pwDots, pwBack, pwSum)
+How to get there: Home screen, Week selected. Try it: ?demo=week
+- Seven circles sit on top, Sunday first, with the date under each. A circle shows the part of the body that day trains, a heart for cardio, the whole body for a full body day.
+- A finished day has a green ring and a check. Today glows. The open day has a box around it. A rest day is an empty dashed circle.
+- Two workouts on one day are one picture cut on the diagonal, showing both. Three show a number.
+- One day is open under the circles. It opens on today and says "Today"; another day says its name and date.
+- Tapping a circle opens that day. Swiping sideways on the open day goes to the next or the day before.
+- Swiping past Saturday or before Sunday, or swiping on the circles, turns the week. Small dots beside the label show which week.
+- A workout is one card: its picture, its name, how many lifts and about how long, and Start. Today's workout has the filled Start, the others an outline.
+- A workout under way says Resume. A flexing arm beside Start means a level up is ready; tapping it opens the level up sheet.
+- A finished one says its sets and minutes and Complete. Done on another day than planned, it says "Done Wed Dec 23".
+- A workout added just for this week says "This week only".
+- A day with nothing says Rest day, with Add a workout under it.
+- The three dots beside the day open that day's sheet. Holding a card opens it too.
+- Drag a card by its three lines: the picture comes up under the finger, the card stays, dimmed. The circle under it lights. Let go and it is on that day, with Undo.
+- A day with three workouts turns red and does not take a fourth. Dropping one on the other of the same day trades their places.
+- Dragging from the Workout Vault onto a circle works the same way.
+- A new week starts clean. Nothing from last week comes over and nothing asks about it.
+- Past weeks are look only. A planned workout that was never done says Skipped. Try it: ?demo=skipped
+- Tapping a workout on a past week says "This week has already passed" and offers Open workout. Log a set or add a note there, go back, and it says Saved to that day with Undo.
+- In an old workout no rest timer starts and the watch shows nothing. A changed one says Edited and the date at the bottom of its finished page.
+- A "Back to this week" button shows on a past week. Ten minutes away brings this week and today back.
+- On a two week program a "Flip to week N" button sits beside the label.
+- An empty week says "Pick a day and add a workout."
+
+## Next up (Settings, Preferences, Week view)
+How to get there: Settings, Preferences, Week view, Next up. Try it: ?demo=next
+- One big card holds the workout that comes next, with Start.
+- Under it the rest of the week in a list, each with Do next. Do next puts it on top; the plan does not move.
+- Then what is done this week, as round pictures, and what next week starts with.
+- Dragging a card brings a row of days out on top to drop it on.
+- The home screen widget says Next up.
+- A week after the first workout the app asks once how you want to see your week, with a picture of each. Try it: ?demo=weekask. Never on the same launch as the level up question.
 
 ## Month calendar (monthBox, cmMonth)
 How to get there: Home screen, tap Month.
 - A header shows the month name and year with previous and next arrows. Arrows disable at the earliest month with history and twelve months ahead.
 - Swiping sideways on the grid changes month.
 - Weekday letters S M T W T F S head the grid, and each date is a tappable square.
-- Finished days show a tick and a short workout name. Planned days show a short name, with a plus when more than one.
+- Each day shows the picture of what it trains, in that muscle's own color, with the workout's letter (A, B, C). Finished days have a green check. Two on a day are cut on the diagonal, three show a number. Try it: ?demo=month
+- Walks are not on the month. They are in Workouts finished.
 - Today is ringed and the chosen date is highlighted.
 - Tapping a date selects it and shows its panel below with the full date, and "Today" if so.
 - A past date lists finished sessions (name, sets, time, records, Done pill). Tapping one opens it in Workouts finished.

@@ -49,8 +49,6 @@
                        out:()=>!on('make')||on('askOvl')},
     {n:'a night in the history',open:async()=>{if(!(DB.logs||[]).length)return false;showHistory();await wait(250);histOpen(0);await wait(250);return on('histOvl')&&HIST.sel!==null;},
                        out:()=>HIST.sel===null&&on('histOvl')},
-    {n:'a workout on the hoist',open:async()=>{const id=DB.days&&Object.values(DB.days).flat().find(x=>W[x]);if(!id||!pwMax())return false;PW.off=1;renderHome();hoOpen(id,pwStart(1).getTime(),el('weekCards').querySelector('.daybox'));await wait(2300);return on('hoist');},
-                       out:()=>HO.mode==='busy'||!on('hoist')},
     // 'the saved fold' used to be listed here. v5.260 made Saved workouts a real sheet, so
     // SAVED_OPEN no longer exists and this entry reported FAILED on every run, which made the
     // whole audit read as failing. Part 1 already covers #savedOvl, because it enumerates every
