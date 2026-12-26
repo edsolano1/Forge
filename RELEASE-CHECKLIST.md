@@ -948,6 +948,7 @@ Walks and workouts share one card (v5.447)
 
 Weeks, sounds and a new weight (v5.468)
 - Setup, any goal, 30 and then 60 minutes: the longer week has more lifts or sets, and every card says no more than the time picked.
+- Setup, Build muscle, three days, 45 minutes, a gym: one of the three days has a calf raise (v5.469).
 - Setup, two days: Full Body A and B. Four days: Upper A, Lower A, Upper B, Lower B. Five days: Push, Pull, Leg, Upper Body, Lower Body, with no letter.
 - Get strong, four days, new after a break: Leg Day, Bench Day, Hip Day, Press Day, because machines lead them.
 - Forge it for me, Dumbbells, Leg day: only leg lifts and the middle.

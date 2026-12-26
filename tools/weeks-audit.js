@@ -53,7 +53,8 @@ function weeksAudit(o){
     if(x.goal==='muscle'&&x.lv!=='beg'&&!bare&&((x.days>3&&x.len>30)||(x.days===3&&x.len===60)))['chest','back','quad'].forEach(function(m){if((work[m]||0)<8.5)hit('build muscle: '+m+' under 9 sets a week',x.tag,(work[m]||0).toFixed(1));});
     Object.keys(main).forEach(function(m){if(main[m]>22)hit(m+' over 22 sets a week',x.tag);});
     if(x.goal!=='strong'&&N>1&&x.len===60){(bare?['calf']:['calf','biceps','triceps']).forEach(function(m){if(!main[m])hit('an hour and no '+m,x.tag);});if(!bare&&!has(/^delt-rear$/))hit('an hour and no rear shoulder',x.tag);}
-    if(x.goal==='muscle'&&N>2&&x.weeks<2&&x.len===45&&!bare)['biceps','triceps'].forEach(function(m){if(!main[m])hit('build muscle, three days, no '+m,x.tag);});
+    if(x.goal==='muscle'&&N>2&&x.weeks<2&&x.len===45)(bare?['calf']:['biceps','triceps','calf']).forEach(function(m){if(!main[m])hit('build muscle, three days, no '+m,x.tag);});
+    if(x.goal==='strong'&&N>2&&x.weeks<2&&x.len===60&&!main.calf)hit('get strong, three hours, no calf',x.tag);
     if(x.len>30&&!bare&&!(x.goal==='strong'&&N===1)&&!has(/^delt-(side|press)$/))hit('no shoulder lift all week',x.tag);
     if(DB.extra.length)hit('something left in the Vault',x.tag);
     if((x.goal==='health')!==(walks>0))hit('walks where they do not belong, or none where they do',x.tag,String(walks));

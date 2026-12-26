@@ -9314,7 +9314,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.468';
+var APPV='v5.469';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -29121,14 +29121,14 @@ var EZ_DAYS={
   one:{n:'Full Body',r:[['squat','main',1],['hpress','sec',1],['hpull','sec',1],['hips','sec',1],['vpull','acc',6],['sideD','iso',3],['bicep','iso',4],['tricep','iso',4],['calf','iso',5],['rearD','iso',6],['core','core',1]],wide:1},
   // Two days to lift: each one is the whole body, and what one leads with the other has as a lighter lift.
   duoA:{n:'Full Body A',r:[['squat','main',1],['hpress','sec',1],['hpull','sec',1],['hamI','acc',3],['sideD','iso',3],['bicep','iso',4],['calf','iso',5],['tricep','iso',6],['core','core',2]]},
-  duoB:{n:'Full Body B',r:[['hinge','main',1],['incline','sec',1],['vpull','sec',1],['squat2','acc',1],['vpress','acc',6],['rearD','iso',3],['tricep2','iso',4],['bicep2','iso',5],['calf','iso',5],['core2','core',2]]},
+  duoB:{n:'Full Body B',r:[['hinge','main',1],['incline','sec',1],['vpull','sec',1],['squat2','acc',1],['vpress','acc',6],['rearD','iso',3],['calf','iso',4],['tricep2','iso',4],['bicep2','iso',5],['core2','core',5]]},
   // the same day when the bar is the scoreboard: the overhead press has its day, and the chest a second one
-  duoS:{n:'Full Body B',r:[['hinge','main',1],['vpress','sec',1],['vpull','sec',1],['incline','acc',2],['squat2','acc',3],['rearD','iso',4],['bicep2','iso',5],['tricep2','iso',5],['core2','core',4]]},
+  duoS:{n:'Full Body B',r:[['hinge','main',1],['vpress','sec',1],['vpull','sec',1],['incline','acc',2],['squat2','acc',3],['rearD','iso',4],['calf','iso',4],['bicep2','iso',5],['tricep2','iso',5],['core2','core',5]]},
   // Three: the squat leads A, the hips lead B, the press leads C, so nothing goes a week without being first
   // while it is fresh.
   fullA:{n:'Full Body A',r:[['squat','main',1],['hpress','sec',1],['hpull','sec',1],['hamI','acc',3],['sideD','iso',3],['bicep','iso',4],['calf','iso',5],['tricep','iso',6],['core','core',2]]},
   fullB:{n:'Full Body B',r:[['hinge','main',1],['vpress','sec',1],['vpull','sec',1],['squat2','acc',4],['chestI','acc',5],['rearD','iso',3],['tricep','iso',3],['bicep2','iso',6],['calf','iso',6],['core2','core',2]]},
-  fullC:{n:'Full Body C',r:[['hpress','main',1],['squat','sec',1],['hpull','sec',1],['gluteI','acc',3],['bicep','iso',4],['tricep2','iso',4],['calf','iso',5],['sideD','iso',6],['core3','core',2]]},
+  fullC:{n:'Full Body C',r:[['hpress','main',1],['squat','sec',1],['hpull','sec',1],['gluteI','acc',3],['calf','iso',3],['bicep','iso',4],['tricep2','iso',4],['sideD','iso',6],['core3','core',5]]},
   // Four and five with no bench and no bar: a push day would be push-ups and nothing else, so every day is
   // the whole body, led by something different.
   fullD:{n:'Full Body D',r:[['hpull','main',1],['squat2','sec',1],['hpress','sec',1],['hamI','acc',3],['sideD','iso',3],['tricep','iso',4],['calf','iso',5],['bicep2','iso',6],['core4','core',2]]},
@@ -29224,7 +29224,7 @@ function ezFit(d,goal,level,len){
   L=L.filter(function(j){return j.id;});
   var pairs=ezPairs(goal,level),
       sec=function(){return ezSections(L.filter(function(j){return j.n;}),goal,level,len,pairs);},
-      fits=function(){return ezMins(sec(),k)<=len+2.4;},
+      fits=function(){return ezMins(sec(),k)<len+2.5;},
       go=function(j,n){var was=j.n;j.n=n;if(fits())return true;j.n=was;return false;},
       count=function(){return L.filter(function(j){return j.n;}).length;},
       add=function(p){L.forEach(function(j){if(j.p===p&&!j.n&&count()<most)go(j,j.lo);});},

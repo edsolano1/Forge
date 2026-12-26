@@ -11,6 +11,12 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 25 Dec 2026, computer chat: v5.469, calves (lead)
+- Build muscle on three 45 minute days had no calf lift all week. It has one now, and so does Get strong from three hours a week.
+- The shortest weeks still leave out calves and sometimes curls, so the big lifts fit the time.
+- The kept check in `tools/weeks-audit.js` looks for it from now on.
+- His review page has six slides on this round: the walk, every kind of week before and now, the time, one day, the sounds, and a new weight.
+
 ### 25 Dec 2026, computer chat: v5.468, his answers on round 22 (lead)
 - The clashing swords are gone. Sounds that were waiting all went off at once, and two new bests rang on top of each other. Now one sound per moment, and a best from the watch no longer rings in his pocket.
 - A new weight goes to the next sets that had the same weight (his pick). A pyramid keeps its steps.
