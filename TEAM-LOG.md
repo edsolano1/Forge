@@ -11,6 +11,14 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 25 Dec 2026, computer chat: v5.471 and phone app 1.17, his answers on round 24 (lead)
+- One notice when a rest is over (his pick). The workout card buzzes and turns into the alert, with the numbers and Log set on it. Before, there were two notices.
+- A new week and a whole week done are small notes now (his picks). They used to stop him with a question.
+- Calves may wait in the three shortest weeks. His words: "if we need to cut calves" he is comfortable with it, because strength is in the arms, the legs and the core. Nothing to build.
+- The pictures that explain how a week is made are only for him. They do not go in the app.
+- He asked if the setup should say that Forge recommends two days a week, and if two sets instead of three would do. Both are on the next review page.
+- Not felt on a real phone yet: the buzz of the new card.
+
 ### 25 Dec 2026, computer chat: v5.470, his answers on round 23, and the notices (lead)
 - He asked how the setup decides what to leave out. The big lifts go in first, then the small ones while the time lasts. The reasons and sources are in CLAUDE.md.
 - Two real misses came out of it. Rows were counted too low for the biceps. Calves got nothing in many weeks that had room for them, like five days at home with nineteen sets for the back. Both are fixed.

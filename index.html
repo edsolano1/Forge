@@ -4296,7 +4296,7 @@ html.mo-off .wd-o,html.mo-off .wd-d,html.mo-off .wd-go,html.mo-off .wd-lv{transi
       <div class="fin-miss" id="finMiss" hidden><b id="finMissT"></b><small id="finMissN"></small></div>
     </div>
     <p class="fin-note" id="sumNote" hidden></p>
-    <div class="sheet-btns"><div class="btn btn-go fin-done" onclick="closeOvl('exportOvl');offerReopen();pumpHello();lvFirstSoon()">Done</div></div>
+    <div class="sheet-btns"><div class="btn btn-go fin-done" onclick="closeOvl('exportOvl');weekDoneNote();pumpHello();lvFirstSoon()">Done</div></div>
   </div>
 </div>
 
@@ -5879,10 +5879,6 @@ var ONE_THEME='forge';
 var GENERIC=1;
 var GEN_TXT={
   done:      'Complete',
-  unsealBtn: 'Unlock the week',
-  unsealMsg: 'Every locked day opens again so you can run it again. Nothing is deleted. All of it stays in your history.',
-  unsealTtl: 'Unlock the week?',
-  unsealYes: 'Go around again',
   sealTtl1:  'Close out the open session?',
   sealTtlN:  'Close out the open sessions?',
   sealYes:   'Close out and continue',
@@ -5904,10 +5900,6 @@ function TXT(k){
   var f=FG(),m=MW(),l=LT();
   if(m)return ({
     done:      'Kept',
-    unsealBtn: 'Return the week',
-    unsealMsg: 'Every kept day opens again so you can walk it a second time. Nothing is deleted. All of it stays in your history.',
-    unsealTtl: 'Return the week?',
-    unsealYes: 'Return',
     sealTtl1:  'Keep the open session?',
     sealTtlN:  'Keep the open sessions?',
     sealYes:   'Keep and continue',
@@ -5927,10 +5919,6 @@ function TXT(k){
   })[k];
   if(l)return ({
     done:      'Marked',
-    unsealBtn: 'Retrace the week',
-    unsealMsg: 'Every marked day opens again so you can walk it a second time. Nothing is deleted. All of it stays in your history.',
-    unsealTtl: 'Retrace the week?',
-    unsealYes: 'Retrace',
     sealTtl1:  'Mark the open session?',
     sealTtlN:  'Mark the open sessions?',
     sealYes:   'Mark and continue',
@@ -5950,11 +5938,6 @@ function TXT(k){
   })[k];
   return ({
     done:      f?'Forged':'Sealed',
-    unsealBtn: f?'Back to the fire':'Unseal the week',
-    unsealMsg: f?'Every forged day goes back in the fire so you can work it again. Nothing is lost. All of it stays in your history.'
-                :'Every sealed day opens again so you can run it a second time. Nothing is deleted. All of it stays in your history.',
-    unsealTtl: f?'Back to the fire?':'Unseal the week?',
-    unsealYes: f?'Reheat':'Unseal',
     sealTtl1:  f?'Set the open piece aside?':'Close out the open session?',
     sealTtlN:  f?'Quench the open pieces?':'Seal the open sessions?',
     sealYes:   f?'Set aside and continue':'Close out and continue',
@@ -9316,7 +9299,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.470';
+var APPV='v5.471';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -12943,10 +12926,6 @@ function dayGuess(wk){
   });
   return free||first||(calWeekHas(wk,weekStartTs())?'lw':null);
 }
-function doUnseal(){
-  DB.logs.forEach(function(l){l.unsealed=1;});
-  saveDB();renderHome();
-}
 // One workout, this week only (v5.112). A finished session stays in history and stops
 // counting as this week's lock; a day merely marked done is simply lifted off.
 function unsealOne(id){
@@ -12998,7 +12977,7 @@ function markDayDone(id){
   delete DB.active[id];
   saveDB();keepAll();renderHome();
   if(typeof mkRender==='function'&&document.getElementById('make').classList.contains('on'))mkRender();
-  offerReopen();                                 // marking the last open day locks the week too
+  weekDoneNote();                                // marking the last open day finishes the week too
 }
 // Ticks toggle. Both of these were asking before they would change, which for a control you can
 // simply press again is a dialog in the way of a decision you have not made yet.
@@ -13064,6 +13043,9 @@ function autoRun(fn){
   try{fn();}catch(e){}
   if(document.querySelector('.ovl.on'))AUTOSAID=true;
 }
+// Both of these are a note at the edge of the screen since v5.471 (owner picked "A small note" for each):
+// they had news and no question, so there was a button to press for nothing. A note is still the one thing
+// said by itself this opening, so AUTOSAID is set by hand.
 function weekHello(){
   if(SANDBOX)return;
   if(document.querySelector('.ovl.on'))return;
@@ -13083,29 +13065,26 @@ function weekHello(){
   // and it makes me feel worse about missing workouts"). Swiping back to last week shows it to
   // anyone who wants to look. This replaces the question of v5.296. Never put it back.
   wkMark();
-  // One sentence (owner, 30 Sep: "just say week has been reset, something super simple"). The
-  // four line version was right about what it said and wrong about when it said it: this lands
-  // at launch, before anybody has asked a question. It waits behind the i now.
-  askAlso('Every day is open and ready to go. Last week is saved, and you can swipe back to it any time.');
-  ask('Your week has been reset.',null,'A new week','OK',false);
+  AUTOSAID=true;
+  undoOffer('A new week. Last week is saved.');
 }
-// Offered once per week, and only after the last day is done. Finishing the week left you with
-// nothing to do and a button you had to know about; this says the round is over and offers the
-// next one. Deliberately not a blocker and deliberately not repeated - anyone who says no wanted
-// the week to stay finished, and asking again on the next launch would be nagging. The stamp is
-// the week itself, so next week's finish asks again.
-var REOPENKEY='arc_reopenasked';
-function offerReopen(){
+// Said once per week, after the last workout of it. It used to ask whether to start every workout again,
+// every week he finished. Any one of them can still be done again: tap it, Do workout again. The stamp is
+// the week itself. It waits for the finish screen, or a Pump Day it just earned, to be out of the way.
+var WKDONEKEY='arc_reopenasked';
+function weekDoneNote(){
   if(SANDBOX)return;                      // both run on a swapped-in DB
   if(document.querySelector('.ovl.on'))return;   // never on top of something already open
   if(!weekAllDone())return;
   var wk=String(weekStartTs()),seen='';
-  try{seen=localStorage.getItem(REOPENKEY)||'';}catch(e){}
+  try{seen=localStorage.getItem(WKDONEKEY)||'';}catch(e){}
   if(seen===wk)return;
-  try{localStorage.setItem(REOPENKEY,wk);}catch(e){}
-  ask('Start every workout fresh to go around again, or leave it and the week starts fresh when it turns over.',
-      function(){sfxUnseal();runWipe(doUnseal);},
-      'The whole week, complete',TXT('unsealYes'));
+  try{localStorage.setItem(WKDONEKEY,wk);}catch(e){}
+  AUTOSAID=true;
+  (function say(n){setTimeout(function(){
+    if(document.querySelector('.ovl.on')||UNDO.fn){if(n<90)say(n+1);return;}   // nor over an Undo
+    undoOffer('Every workout this week is done');document.getElementById('undoNote').classList.add('ok');
+  },n?700:450);})(0);
 }
 // Service worker - what makes Chrome on Android and Edge on Windows offer "Install app".
 // Only registers on your own host, in a top-level window. Anywhere else (design previews,
@@ -14309,8 +14288,8 @@ function renderHome(){
         (fgw?'Pieces<br>finished':'Workouts<br>finished')+'</div>'+
     '</div>'+
     // The whole-week UNLOCK button came off the footer (owner call, 12 Sep 2026): the week
-    // resets on its own, the end-of-week dialog still offers another round, and the one real
-    // need, reopening a single workout, lives on that card's hold menu now (unsealOne).
+    // resets on its own, and the one real need, doing a single workout again, is a tap on its
+    // card (doneTap) or its hold menu (unsealOne).
     '<div style="text-align:center;margin-top:18px;font-size:11px;letter-spacing:.14em;opacity:.32">'+APPNAME()+' '+APPV+'</div>';
   // Saving to this device is the normal case and needs no announcement. The other two
   // do: synced storage is worth knowing about, and memory mode means nothing persists.
@@ -16438,7 +16417,7 @@ function idleSet(at){
     try{ln.removeDeliveredNotifications({notifications:[{id:NATIVE_IDLE_ID,tag:null}]});}catch(e){}
     ln.schedule({notifications:[{
       id:NATIVE_IDLE_ID,title:IDLE_TTL,body:idleMsg(),smallIcon:'ic_stat_arcanum',
-      channelId:'arcanum-rest-'+curTheme()+'-v3',
+      channelId:REST_CH,
       schedule:{at:new Date(at),allowWhileIdle:true}
     }]});
   }catch(e){}
@@ -24598,6 +24577,9 @@ function notifReg(){
 // Its vibration comes from the channel created in MainActivity, which is the one place a custom
 // pattern can live.
 var NATIVE_REST_ID=8801;
+// The kind of notice in the phone's own settings, "Rest over". There was one for each theme until phone
+// 1.17; only this one is left, and a notice sent to a kind that is not there is never shown.
+var REST_CH='arcanum-rest-forge-v3';
 function LN(){
   try{
     var C=window.Capacitor;
@@ -24629,6 +24611,15 @@ function nativeSoundCancel(){var ra=RA();if(ra)try{ra.cancel();}catch(e){}}
 // It leads with what is COMING (v5.404, owner picked A): the exercise, then the numbers and the
 // set. It used to name the lift you had just finished, which is the one thing you already know.
 // The quick timer belongs to no exercise and just says it is resting.
+// One notice when a rest runs out (v5.471, phone app 1.17, owner picked it over two): the workout card
+// itself comes up and buzzes, headed "Rest over", with plus, minus and Log set right there. Before that a
+// second notice said it and the card sat under it with the same set. SHRING is the phone app saying it can;
+// an older one is never asked twice, and gets the notice of its own that nativeSchedule books.
+var SHRING=0;
+function ringAsk(){
+  var ra=RA();if(!ra||typeof ra.caps!=='function')return;
+  try{var p=ra.caps();if(p&&p.then)p.then(function(r){SHRING=(r&&r.ring)?1:0;}).catch(function(){});}catch(e){}
+}
 function nativeTimer(secs){
   var ra=RA();if(!ra)return;
   var ttl=TXT('restingTtl'),sub='';
@@ -24636,7 +24627,9 @@ function nativeTimer(secs){
     var nx=restExName?wearNext():null;
     if(nx&&nx.t){ttl=nx.name;sub=(nextFresh(nx)?'Next exercise':'Next set')+' \u00b7 '+wearTargetText(nx.t).replace('\u00d7',' \u00d7 ')+', set '+(nx.i+1)+' of '+nx.n;}
   }catch(e){}
-  try{var p=ra.showTimer({seconds:secs,title:ttl,body:sub});if(p&&p.catch)p.catch(function(){});}catch(e){}
+  // total is the whole rest, so the bar keeps its place when the clock is moved.
+  try{var p=ra.showTimer({seconds:secs,title:ttl,body:sub,total:Math.max(secs,(timerEnd-restStartedAt)/1000),
+    ring:!!(SHRING&&NOTIF_ON),over:TXT('restTtl'),overBody:restNextLine()||TXT('restBody')});if(p&&p.catch)p.catch(function(){});}catch(e){}
 }
 // Is the set that is coming a different lift from the one just logged? Decides what the watch's
 // rest screen makes big and which words the notification uses. LASTROW is the row last logged.
@@ -24712,6 +24705,7 @@ function shadeBind(){
   var ra=RA();
   if(!ra||!ra.addListener){if(SHADE.tries++<60)setTimeout(shadeBind,500);return;}
   try{var p=ra.addListener('shade',shadeTake);if(p&&p.catch)p.catch(function(){});SHADE.bound=true;}catch(e){return;}
+  ringAsk();
   shadeTake();
   try{wearPush();}catch(e){}
 }
@@ -25859,6 +25853,7 @@ function nativeSchedule(secs){
     // cancel() alone does not do this - that only drops alarms not yet fired.
     try{ln.removeDeliveredNotifications({notifications:[{id:NATIVE_REST_ID,tag:null}]});}
     catch(e){try{ln.removeAllDeliveredNotifications();}catch(e2){}}
+    if(SHRING)return true;                    // the workout card says it (nativeTimer)
     ln.schedule({notifications:[{
       id:NATIVE_REST_ID,
       title:TXT('restTtl'),
@@ -25867,12 +25862,9 @@ function nativeSchedule(secs){
       // notice never had that problem because it names the drawable itself, so the two notices
       // from the same rest wore different icons. Same anvil for both now.
       smallIcon:'ic_stat_arcanum',
-      // One channel per theme, because a channel carries exactly one sound and each world has
-      // its own alert. The -v2 suffix is version, not decoration: a channel's settings are frozen
-      // once Android has seen it, so changing a sound or a pattern means a NEW id. If a tweak
-      // ever seems to have no effect on the phone, this is why - bump the suffix here and in
-      // MainActivity together.
-      channelId:'arcanum-rest-'+curTheme()+'-v3',
+      // The -v3 is a version, not decoration: a channel's settings are frozen once Android has
+      // seen it, so changing a pattern means a NEW id, here and in MainActivity together.
+      channelId:REST_CH,
       // allowWhileIdle gets it past Doze, which is exactly the state a phone sitting on a bench
       // between sets is in.
       schedule:{at:new Date(Date.now()+secs*1000),allowWhileIdle:true}
@@ -29685,9 +29677,8 @@ function sbEnd(){
   // It waits for the launch to finish (v5.368): the anvil film runs about four seconds, and the
   // welcome used to land on top of it after its second blow.
   setTimeout(function wait(){if(!STARTPEND)return;if(!splashGone){setTimeout(wait,150);return;}offerStart();},1600);
-  // And, if the week is finished, the offer to run it again. After the tour offer, and it stands
-  // down if that one is up: two questions on one launch is one too many.
-  setTimeout(function(){autoRun(offerReopen);},2400);
+  // And, if the week was finished with the app shut or left before it could be said, the note.
+  setTimeout(function(){autoRun(weekDoneNote);},2400);
 })();
 </script>
 </body>

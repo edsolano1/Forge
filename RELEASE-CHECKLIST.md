@@ -9,7 +9,7 @@ How to get there: Open the app cold. It plays before everything else.
 - The anvil film plays: a hot ingot on the anvil is struck three times by a cross peen hammer and shaped into a bronze breastplate that rises, then the word Forge and one random tagline fade in.
 - Tapping anywhere on the launch screen skips the film to its last frame, holds there about half a second, then hands over.
 - The launch screen ends by fading out, then the week board arrives with a short staggered entrance.
-- Nothing speaks over the film. Any automatic question (new week, finished week, backup nudge, Drive offer, lower targets offer, level ups left for later) waits until the launch has been gone for about a second.
+- Nothing speaks over the film. Any note or question it brings up by itself (new week, finished week, backup nudge, Drive offer, lower targets offer, level ups left for later) waits until the launch has been gone for about a second.
 - Only one automatic question appears per app opening, and none appears while a sheet is open or a workout is running.
 - With Motion set to Off the board appears without its entrance and the hearth glow holds still; the film should be skipped or shortened (check).
 - A second tagline copy sits under the FORGE word on the home screen and should match the one said on the launch screen.
@@ -198,11 +198,11 @@ How to get there: Appears at the bottom of the session screen after logging a se
 - A line shows "Next: Exercise 135 lb"; for cardio it reads the minutes or calories instead, and a lift with no weight is just its name.
 - Minus 15 and plus 15 move the clock (minimum one second left) and also move the Android alarm and notification, and the watch. Plus 15 flares the flame and plays a higher tick.
 - Skip ends the rest at once and cancels the alarm, notification and watch chip. Logging the next set also ends the rest.
-- When the rest ends the pill shows GO, rings, plays the rest bell and vibrates, then repeats once shortly after. Backgrounded, a notification and a train of buzzes alert instead.
+- When the rest ends the pill shows GO, rings, plays the rest bell and vibrates, then repeats once shortly after. Backgrounded, the workout card in the shade buzzes and says "Rest over" with the coming set, its numbers and Log set. One notice, not two (phone app 1.17; an older phone app posts "Rest over" beside the card).
 - GO hides about four seconds after the app is in view, and at once if the app was away more than a couple of seconds, or ten minutes later.
 - Returning to the app after a rest already ended just removes the pill quietly.
 - First rest ever may ask for notification permission once (system prompt).
-- The rest notification shows a live countdown and has plus 30 and Skip buttons that act on the timer.
+- The workout card in the shade counts the rest down and has -15, +15 and Skip. After "Rest over" it stays until the next set is logged. Android settings, Forge, Notifications: two kinds, "Rest over" and "Workout".
 - Starting a hold timer or leaving for Settings should not leave a stale pill.
 - Tapping a set's anvil during GO stops the alarm.
 
@@ -839,8 +839,8 @@ Finish and sessions
 - [Workout name] (reopen question for a finished day): "Finished today or [day], N of M sets." View workout / Do workout again / Cancel.
 - "Do workout again": start fresh this week, history stays. Do workout again / Cancel.
 - [Workout name] "You moved this here from a past week.": banner "MOVED HERE". Start it / Let it go.
-- "A new week": "Your week has been reset." plus lines about missed workouts. OK only.
-- "The whole week, complete": offered once per week after the last day. Go round again / Cancel.
+- New week: a small note at the bottom, "A new week. Last week is saved.", gone after five seconds. No button, no question, once a week (v5.471).
+- Last workout of the week done: a small note with a green check, "Every workout this week is done". After a Pump Day question, never over an Undo, once a week (v5.471).
 Levels and ease
 - "Level up now?": "[Workout] has N level ups waiting." YES / NO. NO leads to "Remind you again?" YES / NO (flexing arm opens it any time).
 - "Targets worth a look" / "A weight the machine does not have" / "Weights the machines do not have": exercises asking for weights their machine lacks. Show me / Later / Leave them.
