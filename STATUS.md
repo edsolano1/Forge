@@ -19,7 +19,7 @@ It works fully offline, ships as one HTML file, and stores everything on the dev
 | Week board | Seven days, up to 3 workouts each; an optional second week behind the first (two week program, v5.110) that alternates with it by the calendar and flips over to build; a passed day still undone says Waiting, and three or more collapse into one line (v5.108, v5.111); a locked card unlocks alone from its hold menu and the whole-week unlock button is gone from the footer (v5.112); per-day completion ("locked in"); a visible Saved workouts box under the week; when the last day locks, the app offers to unlock the week (v4.157) |
 | Sessions | Write-through logging, grading (gold beats your last session or your best, violet matches your best, and gold always requires holding or adding weight), PR flare, rest timers, molten-bar notification (Android) |
 | Builder | The one editor for everything — per-set targets, supersets, per-row lift/cardio measures |
-| Mid-session edits | Hold an exercise → the real builder opens → one question at Finish: *add permanently, or just today?* |
+| Mid-session edits | Add a set under the sets, hold a set to delete it, drag a lift, take a lift off from its three dots, or hold its name for the real builder. One question at Finish: *save permanently, or just today?* |
 | Level-ups | Per-day targets, per-lift history; machine lattice learning; kg-native plate steps |
 | Progress | 8-week volume bars, this-week-vs-last rows, per-exercise est-1RM charts. Built and intact, but the button is shelved (owner call, Aug 23) until the sheet reads as true numbers; nothing on the home screen opens it today |
 | Units | lb/kg toggle (Settings); storage stays pounds forever; zero-drift round-tripping |

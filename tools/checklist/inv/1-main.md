@@ -41,11 +41,11 @@ How to get there: Welcome choice two, or Saved workouts then "Forge me a week" (
 - Question 5 "One week, or two that alternate?" has a grey line explaining A B A and B A B. Answers: One week, Two weeks (gets a second board to flip to). It is only asked of someone with more than six months of experience who is training now. Everyone else silently gets one week.
 - Question 6 "How long is a session?" Answers: 30 minutes (big lifts only), 45 minutes, 60 minutes (everything including a burner at the end).
 - Question 7 "What do you train with?" Answers: A gym, A barbell at home, Dumbbells and a bench, Just dumbbells, Nothing but a floor.
-- Question 8 "What is it for?" Answers: Get strong, Build muscle, Lose weight (paired exercises, cardio finisher, daily walk), Just get moving (lighter, shorter, daily walk). Pyro says "Last one. Tap it and I'll forge your week."
+- Question 8 "What is it for?" Answers: Get strong, Build muscle, Get healthier (lifting plus walks). Pyro says "Last one. Tap it and I'll forge your week."
 - Tapping the last answer builds the week. The wizard closes, the board shows the new workouts on the right days, and a forging sound plays.
 - No separate forging animation or film was found in the wizard code. The only thing that follows is the sound and the "Your week is forged" popup after about a second (the popup is an overlay, covered by others). The owner should confirm whether a film was expected here.
 - Building twice (double tap, or tapping a different goal quickly) must not create duplicate workouts.
-- A one day week, Lose weight and Just get moving each also add a "Power Walk" workout into Saved workouts.
+- A one day week, and Get healthier on two days, also add a "Power Walk" workout into Workout Vault.
 - Choosing Two weeks creates a second board, and the board shows a "Flip to week 2" button.
 - Opened from Saved workouts, the built week goes into Saved workouts (blocked with a message if Saved is nearly full) and the days are untouched.
 - Floor only or limited equipment weeks come out shorter by design, with unavailable slots dropped.

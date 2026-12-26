@@ -11,6 +11,20 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 25 Dec 2026, computer chat: v5.467, his notes on slides 4 to 7 (lead)
+- The barrels stop on the number they were going to. No more clicking back to 9.
+- In the builder every set is on its own: "if we change the weight, it just changes for that one."
+- A rest is typed as a time, 1:30 and not 130.
+- Add a set is a button under the sets (his pick). It copies the last set.
+- Deleting is one step: hold a set, or use the bin beside its numbers. A whole lift goes from its three dots. Everything has an Undo.
+- The three dots now say that holding the name does the same: "I don't know how many people are going to remember it though."
+- Moving a lift during a workout asks at Finish like any other change. Before, it was kept without asking, and the builder did not show it.
+- Pyro moves the workout three days over and leaves it there until it is your turn.
+- Three goals: Get strong, Build muscle, Get healthier. "We are a lifting app, not so much a cardio app." Get healthier is lifting days with walks between them. No cardio machines, no minutes to reach.
+- With no bench and no bar, four and five day weeks are all full body. Push day was only push-ups.
+- A 40 minute walk says 40 minutes on its card. It said 50.
+- Asked in round 22: should a new weight go to the next sets too, and is a fourth goal worth it.
+
 ### 25 Dec 2026, computer chat: v5.466 and watch 1.57, the watch looks like the phone (lead)
 - All five picks of the watch review are in. The week on the watch is one day at a time, with the week round the edge and the same body part pictures as the phone.
 - Each lift has a ring that fills set by set and turns green when the lift is done. START and CONTINUE stay at the bottom.

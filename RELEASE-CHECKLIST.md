@@ -45,14 +45,15 @@ How to get there: Welcome choice two, or Workout Vault then "Forge me a week" (b
 - Question 3 "The last three months, honestly?" Answers: Not training right now, On and off, Twice a week or more.
 - Question 4 "How many days a week?" Answers: One day, Two days, Three days, plus Four days and Five days. A beginner (the three experience answers add to two or less) only sees One, Two and Three.
 - Question 5 "One week, or two that alternate?" has a grey line explaining A B A and B A B. Answers: One week, Two weeks (gets a second board to flip to). It is only asked of someone with more than six months of experience who is training now. Everyone else silently gets one week.
-- Question 6 "How long is a session?" Answers: 30 minutes (big lifts only), 45 minutes, 60 minutes (everything including a burner at the end).
+- Question 6 "How long is a session?" Answers: 30 minutes (big lifts only), 45 minutes, 60 minutes (everything).
 - Question 7 "What do you train with?" Answers: A gym, A barbell at home, Dumbbells and a bench, Just dumbbells, Nothing but a floor.
-- Question 8 "What is it for?" Answers: Get strong, Build muscle, Lose weight (paired exercises, cardio finisher, daily walk), Heart health (cardio most days, light lifting twice a week), Just get moving (lighter, shorter, daily walk). Pyro says "Last one. Tap it and I'll forge your week."
+- Question 8 "What is it for?" Answers: Get strong, Build muscle, Get healthier (lifting plus walks). Pyro says "Last one. Tap it and I'll forge your week."
 - Tapping the last answer builds the week. The wizard closes, the board shows the new workouts on the right days, and a forging sound plays.
 - No separate forging animation or film was found in the wizard code. Since v5.462 each workout drops into its day, then Pyro says "Your week is ready".
 - Building twice (double tap, or tapping a different goal quickly) must not create duplicate workouts.
-- A one day week, Lose weight, Just get moving, and Heart health on up to three days each also add a "Power Walk" workout into Workout Vault.
-- Heart health always lifts: two lighter full body days that end on cardio, never two in a row, and all cardio days between them. With no machines the cardio is a brisk walk.
+- A one day week, and Get healthier on two days, also add a "Power Walk" workout into Workout Vault.
+- Get healthier: full body days with a Power Walk between them. 3 days are lift, walk, lift. 4 days are lift, walk, lift, walk. 5 days are lift, walk, lift, walk, lift. Never two lifting days in a row, whatever day it is set up on. The walk is 30, 40 or 50 minutes by the time answer, and its card says the same number.
+- Just dumbbells or nothing but a floor, on four or five days: every day is Full Body, A to E. No day has only one lift.
 - Choosing Two weeks creates a second board, and the board shows a "Flip to week 2" button.
 - Opened from Workout Vault, the built week goes into Workout Vault (blocked with a message if the Vault is nearly full) and the days are untouched.
 - Floor only or limited equipment weeks come out shorter by design, with unavailable slots dropped.
@@ -167,7 +168,12 @@ How to get there: Tap a workout card on the board, Resume pill, a workout in the
 - Plain exercises get no "Straight sets" title by default. After a drag reorder a "STRAIGHT SETS" title can show above each run of plain exercises, so it may appear more than once.
 - Pressing and holding an exercise card body (not a button or box) for about 0.7 seconds vibrates and opens the full workout builder on your own workout; on built in days like Pump Day it opens the exercise edit sheet (sets and rest).
 - Pressing and holding the three line handle for half a second then dragging reorders exercises. The list collapses so the picked block can be moved, a line shows where it lands, and the list auto scrolls near the top and bottom edges. Letting go saves the order.
-- The three dot More button opens a menu: History (only if there is one), Your note, Swap this exercise, Edit this workout.
+- The three dot More button opens a menu: History (only if there is one), Your note, Swap this exercise, Sets and rest ("or hold the name" beside it), and Remove this lift in red.
+- Remove this lift takes it off at once with an Undo. With sets already logged it asks first.
+- Under the sets is the button "Add a set". It copies the last set, says "Set 4 added." with an Undo, and stays under the thumb for the next press. No button at 12 sets.
+- Press and hold a set, anywhere on it: a small sheet with the lift, "Set 2 of 4", its numbers and a red "Delete this set". The only set of a lift says "Remove this lift".
+- The number sheet has a red bin beside its X that deletes that set.
+- Drag a lift by its three lines: the builder shows the new order too, and Finish asks to keep the changes. Dragged back where it was, it asks nothing.
 - The level up arrow on an exercise opens the level up sheet.
 - At the end of the list is a dashed "Add an exercise" bar that opens the exercise picker.
 - Next is a dashed "Add a note" bar. Tapping it turns it into a "Session notes" box that stays open and saves as you type. A day that already has a note opens it already showing.
@@ -939,6 +945,15 @@ Walks and workouts share one card (v5.447)
 - Tap a day with only a walk: only that walk stays. Whole week brings the rest back.
 - Open a walk, go back with the arrow and with the phone's back button: same spot in the list.
 - Settings, Your data, Rewind to a day: the question names how many workouts and walks come off.
+
+Barrels, sets and goals (v5.467)
+- Flick a barrel in the builder and in the weight sheet: it rolls once and stops. It never clicks back a number. Pull it, stop, let go: it stays on that number.
+- Builder: change the weight of set 1, then the reps of set 2. Only those two numbers changed.
+- Builder: tap the rest number in the middle of its barrel. It opens as 1:30. Type 2, 0, 0: it reads 0:02, 0:20, 2:00.
+- Builder: hold a set, the same small sheet as on the workout.
+- Reopen a workout finished today where a set or a lift was added just for today: it is there.
+- Tips, show them again: Pyro carries the workout three days over, it lands with sparks, the day it came from is empty, he dusts his hands, and at YOUR TURN the week is back as it was. Touch the screen while it stands on the new day: the week is back and the touch still counts.
+- Setup has three goals, each with its picture.
 
 The watch looks like the phone (v5.466, watch 1.57), not yet seen on the watch
 - The week: one day in the middle, the seven days and the Vault round the edge. Turn the edge to the right for the next day, swipe, or tap a circle.

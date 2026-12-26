@@ -806,6 +806,9 @@ body:has(.timer-pill.on) #undoNote{bottom:calc(84px + env(safe-area-inset-bottom
 /* v5.414: with a sheet up the note moves to the top, so it never covers the sheet's bottom row ("Take it off"). */
 body:has(.ovl.on) #undoNote{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-14px);}
 body:has(.ovl.on) #undoNote.on{transform:translate(-50%,0);}
+/* and under the head of the workout when the button that was pressed stands where the note would (ssnAdd) */
+body #undoNote.top{bottom:auto;top:var(--ut,110px);transform:translate(-50%,-14px);}
+body #undoNote.top.on{transform:translate(-50%,0);}
 .ttime{font-family:var(--mono);font-size:20px;font-weight:500;min-width:58px;text-align:center;letter-spacing:-.03em;}
 .tbtn{font-size:13px;font-weight:500;padding:10px 11px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--txt2);cursor:pointer;}
 .tbtn:hover{color:var(--txt);}
@@ -2274,7 +2277,7 @@ body.forge .mk-rn{font-family:'Marcellus',serif;font-weight:400;font-size:17px;c
 .mkt-c:active{transform:scale(.96);}
 .mkt-r.on{background:rgba(255,138,31,.09);box-shadow:0 0 0 1.5px #ff9a3c,0 0 16px rgba(255,138,31,.35);z-index:1;}
 .mkt-r.on .mkt-c{border-color:#8a5433;background:#1f1109;color:#fff6e6;}
-.mkt-r .mkt-c.nw{color:#ffc65a;border-color:#c9862a;}      /* a number that is changing, on every set it changes */
+.mkt-r .mkt-c.nw{color:#ffc65a;border-color:#c9862a;}      /* a number that is changing */
 .mkt-add{appearance:none;display:flex;align-items:center;justify-content:center;gap:9px;width:calc(100% - 24px);min-height:46px;margin:4px 12px 6px;padding:0;border:0;border-top:1px solid #1e120c;background:none;font:500 15px var(--sans);color:var(--txt2);cursor:pointer;}
 .mkt-add svg{width:16px;height:16px;fill:none;stroke:#3ecf8e;stroke-width:2.4;stroke-linecap:round;}
 .mkt-add:active{color:#fff6e6;transform:scale(.98);}
@@ -2286,7 +2289,7 @@ body.forge .mk-rn{font-family:'Marcellus',serif;font-weight:400;font-size:17px;c
 html.mo-off #mkBody .mk-row,html.mo-off #mkBody .mk-grp-h,html.mo-off #mkBody .mk-add,html.mo-off #mkBody .finishbtn{transition:none;}
 .mkt-c:focus-visible,.mkt-add:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 #mkMoreU{margin-bottom:16px;}#mkMoreU .preset{min-height:52px;padding:6px;border-radius:16px;line-height:1.15;}
-#mkMoreL .sslink{width:20px;height:20px;margin:0;}#mkMoreL .xm-row.red{color:#ff8b80;}#mkMoreL .xm-row.red svg{stroke:#ff8b80;}
+#mkMoreL .sslink{width:20px;height:20px;margin:0;}body.forge .xm-row.red{color:#ff8b80;}body.forge .xm-row.red svg{stroke:#ff8b80;}
 /* One drag handle for the whole app (v5.307, owner): three lines, bare, the mark the board and
    the workout screen already use. The builder had six dots in a ring, which read as a button. */
 body.forge .mk-grip{width:26px;height:32px;border:0;background:transparent;color:var(--txt3);margin-left:-5px;}
@@ -3487,12 +3490,8 @@ html.mo-off .ez-art .bk-leaf,html.mo-off .ez-art .ig{animation:none;opacity:1;}
 @keyframes ezGlow2{0%,100%{filter:drop-shadow(0 0 1px rgba(217,123,46,.2));}50%{filter:drop-shadow(0 0 5px rgba(217,123,46,.6));}}
 .ez-art svg.mo-glow3{animation:ezGlow3 3.8s ease-in-out infinite;}
 @keyframes ezGlow3{0%,100%{filter:drop-shadow(0 0 2px rgba(232,184,109,.3));}50%{filter:drop-shadow(0 0 7px rgba(232,184,109,.7));}}
-.ez-art svg.mo-rock{animation:ezRock 3.8s ease-in-out infinite;}
-@keyframes ezRock{0%,100%{transform:rotate(-4deg);}50%{transform:rotate(4deg);}}
 .ez-art svg.mo-sway{transform-origin:50% 12%;animation:ezSway 3.8s ease-in-out infinite;}
 @keyframes ezSway{0%,100%{transform:rotate(-5deg);}50%{transform:rotate(5deg);}}
-.ez-art svg.mo-rise{animation:ezRise 3.8s ease-in-out infinite;}
-@keyframes ezRise{0%,100%{transform:translateY(1.5px);}50%{transform:translateY(-2px);}}
 .ez-art svg.mo-spin{animation:ezSpin 11.4s linear infinite;}
 @keyframes ezSpin{to{transform:rotate(360deg);}}
 .ez-art svg.mo-shine{animation:ezShine 3.8s ease-in-out infinite;}
@@ -3899,11 +3898,20 @@ body.forge .exc{position:relative;}
 body.forge .exc .srow.next .inp{border-color:#6a3f26;}
 body.forge .ex-rest,body.forge .ex-pr{font-size:13px;}
 body.forge .xm-list{display:flex;flex-direction:column;margin:4px 0 12px;border:1px solid #4a2c1c;border-radius:14px;overflow:hidden;}
+/* one more set, right under the sets (v5.467, owner picked the button) */
+.as-b{appearance:none;display:flex;align-items:center;justify-content:center;gap:9px;width:calc(100% - 16px);min-height:48px;margin:2px 8px 6px;border:1px solid #3a2a1c;border-radius:12px;background:#130c09;font:500 16px var(--sans);color:#fff6e6;cursor:pointer;}
+.as-b svg{width:17px;height:17px;fill:none;stroke:#3ecf8e;stroke-width:2.4;stroke-linecap:round;}
+.as-b:active{transform:scale(.98);}
+.exc.shut .as-b{display:none;}
+/* a hold on a set is a hold, not a selection of its number */
+#sBody .srow .inp{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+#setOvlS{margin:-4px 0 14px;font-size:15px;color:var(--txt2);}
 body.forge .xm-row{display:flex;align-items:center;gap:12px;width:100%;padding:14px 14px;background:#130c09;border:0;border-top:1px solid #2a1810;color:var(--txt);font-family:var(--sans);font-size:16px;text-align:left;cursor:pointer;}
 body.forge .xm-row:first-child{border-top:0;}
 body.forge .xm-row:active{background:#1f130c;}
 body.forge .xm-row svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--txt2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
-body.forge .xm-row small{margin-left:auto;color:var(--txt3);font-size:13px;}
+body.forge .xm-row small{margin-left:auto;color:var(--txt3);font-size:13px;white-space:nowrap;}
+@media (max-width:340px){body.forge .xm-row small.h{display:none;}}   /* a hint that has no room is no hint */
 
 /* ===== Sheets, v5.317 (owner, 26 Nov: B with a real swipe down; X on every sheet) =====
    A sheet rises from the bottom and rests there, so its buttons are under the thumb, and it
@@ -3945,8 +3953,11 @@ body.forge .sheet.has-x>h3:first-of-type{padding-right:46px;}
 body.forge .sheet.has-x>h3:first-of-type:not([data-ttl]){margin-bottom:14px;}
 body.forge .sheet-head{margin-bottom:12px;}
 /* the number sheet says what it is, with the lift under it (v5.392) */
-body.forge .edsheet>.ed-ex{font-size:20px;letter-spacing:.01em;line-height:1.2;color:#fff6e6;text-align:left;padding-right:46px;}
-body.forge .edsheet>.ed-set{text-align:left;color:var(--txt2);margin:1px 0 12px;padding-right:46px;}
+body.forge .edsheet>.ed-ex{font-size:20px;letter-spacing:.01em;line-height:1.2;color:#fff6e6;text-align:left;padding-right:96px;}
+.ed-bin{position:absolute;top:10px;right:60px;z-index:7;width:38px;height:38px;padding:0;border-radius:999px;border:1px solid #4a2c1c;border-top-color:#6a3f26;background:#130c09;color:#ff8b80;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.ed-bin svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.ed-bin:active{background:#1f130c;}.lvpick .ed-bin{display:none;}
+body.forge .edsheet>.ed-set{text-align:left;color:var(--txt2);margin:1px 0 12px;padding-right:96px;}
 body.forge .sheet.has-x>.hh{flex-wrap:wrap;gap:10px 12px;}
 body.forge .sheet.has-x>.hh h3{flex:1 0 100%;padding-right:46px;}
 body.forge .sheet-head>.sheet-x,body.forge .dsh>.sheet-x{margin:-8px -8px 0 0;}
@@ -4295,6 +4306,7 @@ html.mo-off .wd-o,html.mo-off .wd-d,html.mo-off .wd-go,html.mo-off .wd-lv{transi
   <div class="sheet edsheet">
     <div class="ed-ex" id="edEx"></div>
     <div class="ed-set" id="edSet"></div>
+    <button type="button" class="ed-bin" id="edBin" onclick="edDel()"><svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4.5h4V6M6.5 6l.7 10h5.6l.7-10M9 9v4M11 9v4"/></svg></button>
     <!-- Picking a level up (v5.426): what was done, a tile a set, then weight and reps side by side. -->
     <div id="lvYd" hidden></div>
     <!-- Two boxes (v5.445, owner): You did is one, everything about next time is the other. For a
@@ -4380,6 +4392,14 @@ html.mo-off .wd-o,html.mo-off .wd-d,html.mo-off .wd-go,html.mo-off .wd-lv{transi
   </div>
 </div>
 
+<!-- Holding a set, on the workout and in the builder (v5.467) -->
+<div class="ovl" id="setOvl">
+  <div class="sheet" style="max-width:420px">
+    <h3 id="setOvlT">Exercise</h3>
+    <p id="setOvlS"></p>
+    <div class="xm-list"><button class="xm-row red" id="setOvlB" onclick="setGone()"></button></div>
+  </div>
+</div>
 <div class="ovl" id="exMoreOvl">
   <div class="sheet" style="max-width:420px">
     <h3 id="exMoreName">Exercise</h3>
@@ -5466,11 +5486,14 @@ function edAdded(wk){
 // exercise gets none: "Straight sets" and "Added to this day" were captions on the obvious, and
 // the colour and bracket already carry the only distinction that matters.
 function secTitle(sec){return sec.ss?'Superset':'';}
+// What a row goes by: its slot, so a lift that comes twice is two rows. By the lift alone, moving anything
+// in such a workout took one of the two off the screen (v5.467).
+function edKey(r){return typeof r==='string'?r:((r[1]&&r[1].slot)||r[0]);}
 function edRowMap(wk){
   var m={},w=W[wk];
   if(!w)return m;
   w.sections.forEach(function(sec){edRows(wk,sec).forEach(function(r){
-    m[typeof r==='string'?r:r[0]]={row:r,title:secTitle(sec),ss:!!sec.ss};
+    m[edKey(r)]={row:r,title:secTitle(sec),ss:!!sec.ss};
   });});
   edAdded(wk).forEach(function(id){m[id]={row:id,title:'',ss:false};});
   return m;
@@ -5481,8 +5504,8 @@ function edBlocksDefault(wk){
   w.sections.forEach(function(sec){
     var rows=edRows(wk,sec);
     if(!rows.length)return;
-    var ids=rows.map(function(r){return typeof r==='string'?r:r[0];});
-    if(sec.ss)out.push({k:ids[0],title:'Superset',ss:true,ids:ids,rows:rows});
+    var ids=rows.map(edKey);
+    if(sec.ss&&rows.length>1)out.push({k:ids[0],title:'Superset',ss:true,ids:ids,rows:rows});   // its partner may be off for today
     else ids.forEach(function(id,n){out.push({k:id,title:'',ss:false,ids:[id],rows:[rows[n]]});});
   });
   edAdded(wk).forEach(function(id){out.push({k:id,title:'',ss:false,ids:[id],rows:[id]});});
@@ -5494,7 +5517,7 @@ function edBlocks(wk){
   if(!plan||!plan.length)return edSplit(wk,def);
   var used={},out=[];
   function push(ids,title,ss){
-    ids=ids.filter(function(id){return map[id]&&!used[id];});
+    ids=ids.filter(function(id,n){return map[id]&&!used[id]&&ids.indexOf(id)===n;});
     if(!ids.length)return;
     ids.forEach(function(id){used[id]=1;});
     // A group can fall to one member any number of ways - the partner removed, swapped off
@@ -5507,16 +5530,51 @@ function edBlocks(wk){
     out.push({k:ids[0],title:title||map[ids[0]].title,ss:!!ss,ids:ids,
               rows:ids.map(function(id){return map[id].row;})});
   }
-  plan.forEach(function(p){push(p.ids||[],p.title,p.ss);});
+  var nth={};                                // an order from before v5.467 names a lift that comes twice the same way twice
+  plan.forEach(function(p){push((p.ids||[]).map(function(id){
+    nth[id]=(nth[id]||0)+1;return nth[id]>1?id+'~'+nth[id]:id;
+  }),p.title,p.ss);});
   // anything the plan has never seen - a lift added since - keeps its own place at the end
   def.forEach(function(b){push(b.ids,b.title,b.ss);});
   return edSplit(wk,out);
 }
+// A lift that stands in after a swap has no place of its own in a plan: it comes right after the one it
+// followed (edSplit).
+function edOwn(ids){return ids.filter(function(x){return !splitSlot(x);});}
 function edWritePlan(wk,blocks){
   var t=edKept(wk);
   t.plan=t.plan||{};
-  t.plan['_']=blocks.map(function(b){return {ss:!!b.ss,title:b.title,ids:b.ids.slice()};});
+  t.plan['_']=blocks.map(function(b){return {ss:!!b.ss,title:b.title,ids:edOwn(b.ids)};}).filter(function(b){return b.ids.length;});
   saveDB();
+}
+// The order he drags the lifts into. In a workout of his own that IS the workout now (v5.467). It used to be
+// kept beside it: the builder went on showing the old order, and what he moved in the builder after that
+// did not show on the workout. Only a built in day still has a plan beside it. Answers with the new name
+// of a slot when a lift that comes twice changed places, and null when nothing did.
+function edOrder(wk,bl){
+  var c=DB.custom&&DB.custom[wk],go=null,rows=[],put=[],out=[],A=DB.active&&DB.active[wk];
+  if(!c||edAdded(wk).length){edWritePlan(wk,bl);return null;}
+  c.sections.forEach(function(s){s.rows.forEach(function(r){rows.push([r,edKey(r)]);});});
+  function mine(r){return rows.some(function(x){return x[0]===r;});}
+  bl.forEach(function(b){
+    var L=b.rows.filter(mine);if(!L.length)return;
+    put=put.concat(L);
+    out.push({title:L.length<2||!b.ss?'Straight sets':L.length>2?'Circuit':'Superset',ss:!!b.ss&&L.length>1,rows:L});
+  });
+  rows.forEach(function(x){if(put.indexOf(x[0])<0)out.push({title:'Straight sets',ss:false,rows:[x[0]]});});   // one that is hidden is still his
+  c.sections=out;
+  if(DB.dayEdit&&DB.dayEdit[wk])delete DB.dayEdit[wk].plan;
+  slotWorkout(c);mergeCustom();
+  if(A&&wk===CUR)go=ssnPlaces(rows.map(function(x){var r=x[0],at=null;c.sections.forEach(function(s){s.rows.forEach(function(q){if(q===r)at=edKey(q);});});return [x[1],at];}));
+  if(go)go=go();
+  saveDB();
+  return go;
+}
+// An order kept beside a workout of his own, from before that. What he sees on the workout stays as it is.
+function edFold(wk){
+  var p=DB.dayEdit&&DB.dayEdit[wk]&&DB.dayEdit[wk].plan;
+  if(!p||!p['_']||!DB.custom[wk]||(DB.active[wk]&&wk!==CUR))return;
+  try{edOrder(wk,edBlocks(wk));}catch(e){}
 }
 function edAllRows(wk){
   var w=W[wk],rows=[];
@@ -5569,13 +5627,13 @@ function edSplit(wk,blocks){
       var rows=[],ids=[];
       b.rows.forEach(function(r,n){
         rows.push(r);ids.push(b.ids[n]);
-        splitRows(wk,r).forEach(function(c){rows.push(c);ids.push(c[0]);});
+        splitRows(wk,r).forEach(function(c){rows.push(c);ids.push(c[1].slot);});
       });
       b.rows=rows;b.ids=ids;res.push(b);
     }else{
       res.push(b);
       b.rows.forEach(function(r){splitRows(wk,r).forEach(function(c){
-        res.push({k:c[1].slot,title:b.title,ss:false,ids:[c[0]],rows:[c]});
+        res.push({k:c[1].slot,title:b.title,ss:false,ids:[c[1].slot],rows:[c]});
       });});
     }
   });
@@ -9255,7 +9313,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.466';
+var APPV='v5.467';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -11299,9 +11357,11 @@ function easeNotice(){
         function(){easeNoteDone();},{label:'Later',fn:function(){}},'Leave as imported');
   }catch(e){}
 }
+// What the workout screen shows, so the count at the top cannot disagree with it (v5.467): a lift swapped
+// in shows every set he did on it, and the plan alone said one less.
 function totalSets(wk){
-  var w=W[wk],n=0;
-  edAllRows(wk).forEach(function(row){n+=R(row,wk).sets.split('\n').length;});
+  var A=(DB.active||{})[wk],n=0;
+  edAllRows(wk).forEach(function(row){n+=rowFor(A&&A.swaps,row,wk).data.sets.split('\n').length;});
   return n;
 }
 function loggedCount(wk){
@@ -11366,6 +11426,7 @@ function uniqWkName(base){
   return base;
 }
 function wkCopy(id){
+  if(DB.custom&&DB.custom[id])edFold(id);
   var src=DB.custom&&DB.custom[id],w=W[id],copy;
   if(src){
     try{copy=JSON.parse(JSON.stringify(src));}catch(e){return null;}
@@ -11706,7 +11767,7 @@ function wdList(k){
 function wdOk(){return '<span class="wd-m ok">'+TXT('done')+'</span>';}
 function wdFacts(id){
   var n=0,m='',w=W[id];((w&&w.sections)||[]).forEach(function(s){(s.rows||[]).forEach(function(r){var e=EX[slotBase(typeof r==='string'?r:r[0])];if(!e||!e.cardio)n++;});});
-  try{m=fmtMins(estMins(estSecs(id)*(WD.r||(WD.r=estRatio()))));}catch(e){}
+  try{m=fmtMins(estMins(estSecs(id,0,WD.r||(WD.r=estRatio()))));}catch(e){}
   return (n?n+(n===1?' lift':' lifts')+(m?' &middot; ':''):'')+m;
 }
 // A finished one says what it was, or which day it was done when that is not the day it stands on, the
@@ -12089,7 +12150,7 @@ function calPanel(){
   if(ts>=t0||thisWk){
     calAhead(ts).forEach(function(x){
       any=true;var live=thisWk&&loggedCount(x.id)>0,sub='';
-      try{sub='About '+fmtMins(estMins(estSecs(x.id)*estRatio()));}catch(e){}
+      try{sub='About '+fmtMins(estMins(estSecs(x.id,0,estRatio())));}catch(e){}
       if(x.one)sub+=' &middot; this day only';
       if(ts<t0)sub='Do it any day this week';
       var ask="calAct('"+x.id+"',"+(x.one?1:0)+')';
@@ -12628,11 +12689,13 @@ function estSet(t){
   if(t.unit==='sec')return t.r+EST_SET;
   return (t.r||10)*EST_REP+EST_SET;
 }
-// left===true counts only the sets still to do, so the line can count down as you log.
-function estSecs(wk,left){
+// left===true counts only the sets still to do, so the line can count down as you log. k is how much longer a
+// real hour runs than its plan (estRatio). It goes on the lifting only: a 40 minute walk takes 40 minutes
+// (v5.467, the card said 50).
+function estSecs(wk,left,k){
   var w=W[wk];if(!w)return 0;
   var A=DB.active[wk],ent=(A&&A.entries)||{};
-  var sec=0,rows=0;
+  var sec=0,min=0,rows=0;
   var secs=(w.sections||[]);
   secs.forEach(function(S){
     var R=(S.rows||[]);
@@ -12645,13 +12708,14 @@ function estSecs(wk,left){
       lines.forEach(function(ln,i){
         if(left&&done[i])return;           // already in the book
         any=true;
-        sec+=estSet(parseTarget(ln));
+        var t=parseTarget(ln);
+        if(t&&t.unit==='min')min+=t.r*60;else sec+=estSet(t);
         if(!(S.ss&&ri<R.length-1))sec+=parseRest(restAt(d.rest,i));
       });
       if(any)rows++;
     });
   });
-  return sec+Math.max(0,rows-1)*EST_MOVE;
+  return (sec+Math.max(0,rows-1)*EST_MOVE)*(k||1)+min;
 }
 // THE BUFFER (v5.220, owner: nobody teleports between machines). The walk between exercises was
 // already counted; what was not is everything else a real hour holds. You put the phone down and
@@ -12670,9 +12734,9 @@ function estRatio(){
     var r=[];
     (DB.logs||[]).forEach(function(L){
       if(!L||!L.mins||L.marked||!W[L.day])return;
-      var plan=estSecs(L.day)/60;
+      var all=estSecs(L.day)/60,plan=estSecs(L.day,0,2)/60-all;   // plan: the lifting in it
       if(plan<5)return;                       // too small to measure anything by
-      var k=L.mins/plan;
+      var k=(L.mins-all+plan)/plan;
       if(k>0.5&&k<3)r.push(k);                // a day left open for an hour is not a pace
     });
     if(r.length<2)return EST_BUF;
@@ -12692,7 +12756,7 @@ function estMins(sec){
 function estLabel(wk,done,tot){
   try{
     if(!wk||!W[wk]||(tot&&done>=tot))return '';
-    var sec=estSecs(wk,done>0)*estRatio();
+    var sec=estSecs(wk,done>0,estRatio());
     if(sec<30)return '';
     return fmtMins(estMins(sec))+(done>0?' left':'');
   }catch(e){return '';}
@@ -12750,7 +12814,7 @@ function carryEnd(){
 var UNDO={t:0,fn:null};
 function undoOffer(msg,fn,mk){
   var n=document.getElementById('undoNote');if(!n)return;
-  clearTimeout(UNDO.t);UNDO.fn=fn||null;UNDO.mk=mk;n.classList.toggle('plain',!fn);n.classList.remove('ok');
+  clearTimeout(UNDO.t);UNDO.fn=fn||null;UNDO.mk=mk;UNDO.set=null;n.classList.toggle('plain',!fn);n.classList.remove('ok','top');
   document.getElementById('undoMsg').textContent=msg;
   n.classList.remove('on');void n.offsetWidth;n.classList.add('on');   // restart the line
   UNDO.t=setTimeout(undoHide,5000);
@@ -14363,7 +14427,24 @@ function reBuild(id,li,dk){
   xs.forEach(function(X){for(var k in (X.swaps||{}))sw[k]=X.swaps[k];});
   DB.active[id]={date:late?td:L.date,entries:ent,note:late?'':(L.note||''),swaps:sw,wk:L.wk||dk||dayGuess(id),
     re:{i:li,date:L.date,late:late?1:0,n:n}};
+  reFit(id);
   return true;
+}
+// What was done that day and is not in the plan (v5.467): a set or a lift added for the day alone, and the
+// two halves of a lift swapped partway. They were in the count at the top and nowhere to be seen.
+function reFit(id){
+  var A=DB.active[id],E=A.entries,have={},n={},rows={},off={},add=[],go=false;
+  edAllRows(id).forEach(function(r){var x=rowFor(A.swaps,r,id);have[x.id]=String(x.data.sets).split('\n').length;});
+  Object.keys(E).forEach(function(k){if(!have[k]&&String(k).indexOf('~')<0&&EX[k]){add.push(k);have[k]=1;}});
+  Object.keys(E).sort(function(a,b){return a.length-b.length||(a<b?1:-1);}).forEach(function(k){
+    var p=k.replace(/~x\d+$/,'');
+    if(!E[k].length)return;
+    if(k!==p&&have[p]&&(E[p]||[]).length){
+      (rows[p]=rows[p]||[]).push(k);n[p]=E[p].length;off[k]=(off[p]||0)+n[p];have[k]=n[k]=E[k].length;go=true;
+    }else if(have[k]&&E[k].length>have[k]){n[k]=E[k].length;go=true;}
+  });
+  if(add.length)A.edit={add:add};
+  if(go){A.split={n:n};if(Object.keys(rows).length){A.split.rows=rows;A.split.off=off;}}
 }
 function reopenW(wk,dk,li){
   initAudio();
@@ -14446,13 +14527,14 @@ function openW(wk,dk){
   // actually matters. An untouched browsed day is deleted again on the way out (leaveSession).
   pageTurn(false,function(){openWNow(wk,dk);});
 }
+var SESSN=0;                                 // which opening of the workout screen this is
 function openWNow(wk,dk){
-  lvnOff();
+  SESSN++;lvnOff();
   // Started from Saved workouts, the list used to stay up over the session (v5.327).
   try{var svo=document.getElementById('savedOvl');if(svo&&svo.classList.contains('on')){svo._instant=1;closeOvl('savedOvl');}}catch(e){}
   // A session with nothing in it yet opens on its first lift, not where the last one ended.
   try{if(!DB.active[wk]||loggedCount(wk)===0){SF.wk=wk;SF.id=null;clearTimeout(SF.t);}}catch(e){}
-  CUR=wk;
+  CUR=wk;edFold(wk);
   var w=W[wk];
   // The session remembers which weekday it belongs to, because a workout can sit on two of
   // them and finishing must seal the day that was actually done, not its twin. The card that
@@ -14471,7 +14553,7 @@ function openWNow(wk,dk){
   // .on first: while the screen is display:none the scrollTop write is a no-op and
   // Chromium restores the previous session's offset the moment it becomes visible -
   // which is how a fresh day opened halfway down the page.
-  sv.classList.add('on');sv.scrollTop=0;
+  sv.classList.remove('slide-out');sv.classList.add('on');sv.scrollTop=0;
   syncPumpBtn();
   // Back after a break: asked once the screen has settled, and only before the first set.
   // Then Reforge (v5.399), for lifts that came up well short last time. One question, never both.
@@ -14507,11 +14589,12 @@ function rowFor(swaps,row,wk){
   if(sw){
     // an override is filed against the slot, not the lift standing in it, or swapping
     // out and back would quietly drop the change
-    var d=R(sw,null),pl=R(row,wk),A=wk&&DB.active&&DB.active[wk],le=((A&&A.entries)||{})[slot]||[];swLast(sw,d);
+    var d=R(sw,null),pl=R(row,wk),A=wk&&DB.active&&DB.active[wk],le=((A&&A.entries)||{})[slot]||[],ln=le.length;swLast(sw,d);
+    while(ln&&!le[ln-1])ln--;                // up to the last one done: one he took back is not a set done
     // It does as many sets as were planned here (v5.463). It used to bring the library's number, while
     // the count at the top and the end of the workout went by the plan: three planned, two brought, and
     // the last set of the day started a rest because one still seemed to be left.
-    d.sets=setsFit(d.sets,Math.max(String(pl.sets||'').split('\n').length,le.length));
+    d.sets=setsFit(d.sets,Math.max(String(pl.sets||'').split('\n').length,ln));
     // And some lifts carry no rest, because they were written as the first half of a pair. Standing in
     // for another one they took its rest away with it.
     if(!parseRest(d.rest))d.rest=pl.rest;
@@ -14575,8 +14658,9 @@ var CHAIN='<svg class="sslink" viewBox="0 0 20 20"><path d="M8.4 11.6a3.4 3.4 0 
 //   grip    the hamburger says DRAG ME and does nothing until it has been held 420ms, so the
 //           affordance actively lies. Dragging is also the only way to move a workout between
 //           days: no menu anywhere offers it.
-//   exhold  holding an exercise is the ONLY route to its sets and rest. Every visible control
-//           on that card is carved out of the handler, so the gesture lives on dead space.
+//   exhold  holding a name is the short way to a lift's sets and rest. It was the only one until v5.467,
+//           and the owner did not know it was there: "It's actually a quick, good way to do it. I don't
+//           know how many people are going to remember it though." The three dots say it now, both ways.
 // Three rejected after review, and why they are worth keeping out:
 //   "hold a workout to move it or change it" was WRONG. Holding the card body opens the day
 //     sheet; the grip is what rearranges. And the same sheet is one tap on the day column.
@@ -14722,7 +14806,7 @@ document.addEventListener('scroll',function(){if(HINTNOW)hintAim();},true);
 // next launch, so an ignored hint never dims the screen twice in one sitting. Touching the lit
 // thing is doing what the hint says: that one is learned for good.
 document.addEventListener('pointerdown',function(ev){
-  if(PYA)pyaStop();          // the first touch is the lifter's, wherever it lands
+  if(PYA)pyaStop(false,true);          // the first touch is the lifter's, wherever it lands
   if(!HINTNOW)return;
   var sp=document.getElementById('hintSpot');if(!sp||!sp.classList.contains('on'))return;
   if(ev.target.closest&&ev.target.closest('#hintBar'))return;
@@ -14933,6 +15017,8 @@ function renderSession(){
         html+='<button class="chk" aria-label="Log this set" onclick="toggleSet(\''+id+'\','+i+',\''+restSet(i)+'\',\''+(t.unit||'')+'\')">'+chkSvg()+'</button></div>';
       });
       html+='</div>';
+      // Not on a lift counted in minutes or calories: one of those is the whole of it.
+      if(tg.length<12&&!/min|cal/.test(t0.unit||''))html+='<button type="button" class="as-b" onclick="event.stopPropagation();ssnAdd(\''+id+'\')">'+PLUS+'Add a set</button>';
       // Mid-group rows say where the rest went instead of printing one they will not take.
       // The foot of the card: rest on the left, your record on the right. The record is
       // here to be seen, not to be measured against - nothing above this line mentions it.
@@ -15020,6 +15106,7 @@ function openEdit(id,i,which,quiet){
   // It used to spell the weight out because the other two branches are whole words; short won,
   // and the symbol won over kgs, which is not a unit.
   document.getElementById('edUnit').textContent=which==='w'?wUnitName():(isSec?'seconds':cu==='min'?'minutes':cu==='cal'?'calories':'reps');
+  document.getElementById('edBin').setAttribute('aria-label',r.sets.indexOf('\n')<0?'Remove this lift':'Delete this set');
   edPad();
   edCtx.plan=(r.sets.split('\n')[i]||'').trim();   // the plan's own line, in pounds, for the drum
   var tgt=fmtLine((r.sets.split('\n')[i]||'').trim());
@@ -15171,7 +15258,7 @@ function edStep(dir){
 }
 // ---------- the weight barrels (v5.426, owner's design; one drum since v5.359) ----------
 // Two of them: whole numbers, a point, then 0 or 5, so every half is reachable and nothing else is
-// in the way. Flick and it coasts, then eases onto a number with a tick and a short buzz a notch.
+// in the way. Flick and it rolls to a number and stops there (barLand), a tick and a short buzz a notch.
 // Tap the big number to type it; tap the half to flip it. Bigger numbers sit ABOVE (v5.400) and the
 // barrel moves WITH the finger, so pulling down brings the next bigger one in. Mouse wheel and
 // arrow keys raise on up. A weight that is not a half (46.3) keeps its own stop on the small barrel.
@@ -15225,7 +15312,7 @@ function edDrumOpen(curEl){
   if(EDD&&EDD.raf)cancelAnimationFrame(EDD.raf);
   var S=EDD={raf:0,goal:null},big=document.getElementById('edBig'),said=null,prev=0;
   function mk(id,n,at,txt,cls,five){
-    var el=document.getElementById(id),D={el:el,n:n,pos:at,vel:0,drag:null,to:null,an:null,tick:at},pool=[];
+    var el=document.getElementById(id),D={el:el,n:n,pos:at,drag:null,to:null,an:null,tick:at},pool=[];
     el.querySelectorAll('.it,.ed-typein').forEach(function(e){e.remove();});
     for(var k=0;k<11;k++){var d=document.createElement('div');d.className='it';d.setAttribute('aria-hidden','true');el.appendChild(d);pool.push(d);}
     el.setAttribute('aria-valuemin',txt(0));el.setAttribute('aria-valuemax',txt(n));
@@ -15244,8 +15331,10 @@ function edDrumOpen(curEl){
     };
     el.onpointerdown=function(e){
       if(e.target.className==='ed-typein')return;
-      initAudio();S.goal=null;B.forEach(function(x){if(x.an){x.an=null;x.to=x===D?null:Math.round(x.pos);}});
-      D.drag={y:e.clientY,y0:e.clientY,t0:performance.now(),far:0,h:[],spin:Math.abs(D.vel)>0.02};D.vel=0;D.to=null;
+      var t=performance.now(),spin=!!(D.an&&D.an.o&&Math.abs(D.an.b-D.pos)>.06);
+      // a flick still rolling on the other barrel rolls on
+      initAudio();S.goal=null;B.forEach(function(x){if(x.an&&(x===D||!x.an.o)){x.an=null;x.to=x===D?null:Math.round(x.pos);}});
+      D.drag={y:e.clientY,y0:e.clientY,t0:t,far:0,h:[{d:0,t:t}],spin:spin};D.to=null;
       try{el.setPointerCapture(e.pointerId);}catch(x){}kick();
     };
     el.onpointermove=function(e){
@@ -15261,12 +15350,11 @@ function edDrumOpen(curEl){
       }
       // Stop on a number, then let go: it stays there. Only a flick rolls on (v5.457). It used the
       // speed from before the pause, so a barrel stopped on 140 could end on 144.
-      if(e.type==='pointerup'&&h.length&&performance.now()-h[h.length-1].t<60)
-        D.vel=Math.max(-3,Math.min(3,h.reduce(function(a,x){return a+x.d;},0)/(h.length>1?Math.max(16,h[h.length-1].t-h[0].t):16)*16));
+      if(e.type==='pointerup'&&h.length&&performance.now()-h[h.length-1].t<60)D.an=barLand(D.pos,h,n);
       kick();
     }
     el.onpointerup=end;el.onpointercancel=end;
-    function nudge(d){S.goal=null;D.an=null;D.vel=0;D.to=D.lim((D.to!==null?D.to:Math.round(D.pos))+d);kick();}
+    function nudge(d){S.goal=null;D.an=null;D.to=D.lim((D.to!==null?D.to:Math.round(D.pos))+d);kick();}
     el.onwheel=function(e){e.preventDefault();nudge(e.deltaY<0?1:-1);};
     el.onkeydown=function(e){
       if(e.target!==el)return;
@@ -15301,15 +15389,10 @@ function edDrumOpen(curEl){
     var dt=prev?Math.min(3,(now-prev)/16.7):1,busy=false;prev=now;
     B.forEach(function(D){
       if(D.drag)busy=true;
-      else if(D.an){
-        var q=Math.min(1,(now-D.an.t)/D.an.ms),e=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;
-        D.pos=D.an.a+(D.an.b-D.an.a)*e;busy=true;
-        if(q>=1){D.pos=D.an.b;D.an=null;}
-      }else if(Math.abs(D.vel)>0.004){
-        var p=D.pos+D.vel*dt;D.pos=D.lim(p);D.vel=p!==D.pos?0:D.vel*Math.pow(.95,dt);busy=true;
-      }else{
+      else if(D.an){D.pos=barAt(D.an,now);if(D.pos===D.an.b)D.an=null;busy=true;}
+      else{
         var to=D.to!==null?D.to:D.at(),dd=to-D.pos;
-        if(Math.abs(dd)<0.003){D.pos=to;D.to=null;D.vel=0;}else{D.pos+=dd*Math.min(1,.2*dt);busy=true;}
+        if(Math.abs(dd)<0.003){D.pos=to;D.to=null;}else{D.pos+=dd*Math.min(1,.2*dt);busy=true;}
       }
       var r=D.at();if(r!==D.tick){D.tick=r;click();}
       D.paint();
@@ -15329,7 +15412,7 @@ function edDrumOpen(curEl){
     HF.forEach(function(x,k){if(Math.abs(x-f)<Math.abs(HF[h]-f))h=k;});
     S.goal=Math.round((w+HF[h])*100)/100;
     [w-lo,h].forEach(function(b,k){
-      var D=B[k];D.drag=null;D.vel=0;D.to=null;
+      var D=B[k];D.drag=null;D.to=null;
       if(lvlCalm()){D.pos=b;D.an=null;}
       else D.an=D.pos===b?null:{a:D.pos,b:b,t:now,ms:Math.min(1600,700+Math.abs(b-D.pos)*60)};
     });
@@ -15338,7 +15421,7 @@ function edDrumOpen(curEl){
   S.land=function(){
     var t=document.querySelector('#edDrum .ed-typein');if(t)t.blur();
     if(S.raf)cancelAnimationFrame(S.raf);S.raf=0;
-    var v=val();B.forEach(function(D){D.drag=null;D.an=null;D.vel=0;if(D.to!==null)D.pos=D.to;D.to=null;D.pos=D.at();});
+    var v=val();B.forEach(function(D){D.drag=null;D.an=null;if(D.to!==null)D.pos=D.to;D.to=null;D.pos=D.at();});
     if(S.goal===null)v=val();
     if(v<MIN-0.01&&Math.abs(v-shown)>0.01)v=MIN;
     S.goal=v;write();B[0].pos=B[0].lim(Math.floor(v+1e-6)-lo);S.goal=null;B.forEach(function(D){D.paint();});
@@ -15436,6 +15519,7 @@ function toggleSet(id,i,rest,unit){
     // Save and mark done FIRST. Nothing decorative may stand between a tapped set
     // and it being logged - a throw in the flare/sound path used to eat the whole set.
     A.entries[id][i]=e;LASTROW=id;LASTSET={id:id,i:i};
+    if(UNDO.set===key)undoHide();            // the set he added a moment ago: doing it is keeping it
     var wL=document.getElementById('w-'+key);
     if(wL&&wL.type!=='hidden')inpOwn(wL,fmtW(e.w));
     inpOwn(rEl,e.r);
@@ -15676,7 +15760,7 @@ function sfApply(fresh){
   if(us[cur].done&&!SF.was&&!fresh){
     SF.was=true;
     var live=sfLive(),fid=SF.id;
-    if(live)setTimeout(function(){if(SF.wk===CUR)sfStamp(fid);},350);
+    if(live)setTimeout(function(){if(SF.wk===CUR&&SF.was)sfStamp(fid);},350);   // not when it got another set meanwhile
     var nx=-1;
     for(j=cur+1;j<us.length;j++)if(!us[j].done){nx=j;break;}
     if(nx<0)for(j=0;j<cur;j++)if(!us[j].done){nx=j;break;}
@@ -15808,11 +15892,11 @@ function sfMove(to){
   // The next step waits for the fold to really finish, not for the clock: a busy phone starts an
   // animation late, and a timer alone cut the fold off a third of the way down. The timer stays
   // as the backstop for a page whose animations are frozen.
-  var went=false,last=null;
+  var went=false,last=null,tk=SF.tk;
   sfCards(from).forEach(function(ex){var an=sfSpan(ex,false);if(an)last=an;});
   clearTimeout(SF.t);
   var next=function(){
-    if(went)return;went=true;clearTimeout(SF.t);
+    if(went||SF.tk!==tk)return;went=true;clearTimeout(SF.t);      // a set was added while it folded: he stays here (ssnFocus)
     if(SF.wk!==CUR||SF.id!==from)return;
     land();
     sfCards(to).forEach(function(ex){
@@ -15856,15 +15940,17 @@ function openExMore(id){
     hist:'<svg viewBox="0 0 20 20"><path d="M3 15V9M7.3 15V5M11.6 15v-4M16 15V7"/></svg>',
     note:'<svg viewBox="0 0 20 20"><path d="M4 3.5h9l3 3v10h-12z"/><path d="M7 8.5h6M7 12h4"/></svg>',
     swap:'<svg viewBox="0 0 20 20"><path d="M3 7h11l-2.6-2.6M17 13H6l2.6 2.6"/></svg>',
-    edit:'<svg viewBox="0 0 20 20">'+DSI.edit+'</svg>'};   // the pencil; three lines mean drag (v5.453)
+    edit:'<svg viewBox="0 0 20 20">'+DSI.edit+'</svg>',   // the pencil; three lines mean drag (v5.453)
+    gone:'<svg viewBox="0 0 20 20">'+DSI.bin+'</svg>'};
   function row(k,label,small){
-    return '<button class="xm-row" onclick="exMoreGo(\''+k+'\')">'+I[k]+'<span>'+label+'</span>'+(small?'<small>'+small+'</small>':'')+'</button>';
+    return '<button class="xm-row'+(k==='gone'?' red':'')+'" onclick="exMoreGo(\''+k+'\')">'+I[k]+'<span>'+label+'</span>'+(small?'<small'+(k==='edit'?' class="h"':'')+'>'+small+'</small>':'')+'</button>';
   }
   var h='';
   if(m.hist)h+=row('hist','History');
   h+=row('note','Your note',m.note?'Saved':'');
   h+=row('swap','Swap this exercise');
-  h+=row('edit','Edit this workout');
+  h+=row('edit','Sets and rest','or hold the name');
+  h+=row('gone','Remove this lift');
   document.getElementById('exMoreList').innerHTML=h;
   document.getElementById('exMoreOvl').classList.add('on');
 }
@@ -15876,6 +15962,432 @@ function exMoreGo(k){
   else if(k==='note')openExNote(m.ex);
   else if(k==='swap')openSwap(m.row);
   else if(k==='edit')openExEdit(id);
+  else if(k==='gone')ssnDropAsk(id);
+}
+// ---- sets and lifts, right on the workout (v5.467) ----
+// Owner: "what if we want to delete the workout? Then we would press and hold, right? ... Seems like a lot
+// of steps, especially if someone adds a workout by accident, or a set by accident." The button under the
+// sets adds one like the last. Holding a set deletes it, and so does the bin on its number sheet. A lift
+// goes from its three dots. Each has an Undo, and none of them leaves for the builder.
+// On a workout of his own the plan itself changes, with the snapshot Finish asks about ("Keep the
+// changes?"). A lift swapped today, one cut in two by a swap and a built in day have no line of their own
+// to change, so their number of sets is for today (A.split.n).
+function ssnSnap(){
+  var A=DB.active[CUR];if(!A||!DB.custom[CUR])return;
+  if(!SESSEDIT||SESSEDIT.wk!==CUR)SESSEDIT={wk:CUR,snap:A.esnap||JSON.stringify(DB.custom[CUR])};
+  if(!A.esnap)A.esnap=SESSEDIT.snap;
+}
+// Where a lift stands in a workout of his own.
+function ssnRow(slot){
+  var w=DB.custom[CUR],o=null;
+  if(w)w.sections.forEach(function(sec,si){sec.rows.forEach(function(r,i){
+    if(((typeof r!=='string'&&r[1]&&r[1].slot)||(typeof r==='string'?r:r[0]))===slot)o={si:si,sec:sec,i:i};
+  });});
+  return o;
+}
+// The lift as it is today, a line a set. own: its place in his workout, when it is that line that shows.
+function ssnLift(slot){
+  var A=DB.active[CUR],o=null;if(!A||!W[CUR])return null;
+  edAllRows(CUR).some(function(row){
+    var rf=rowFor(A.swaps,row,CUR);if(rf.id!==slot)return false;
+    o={rf:rf,lines:String(rf.data.sets).split('\n'),own:null};return true;
+  });
+  if(o&&!o.rf.swapId&&!splitSlot(slot)&&!splitN(CUR,slot)&&edGet(CUR,o.rf.baseId,'sets')==null)o.own=ssnRow(slot);
+  return o;
+}
+// The numbers a set shows: what was done, what was typed, or the plan's.
+function ssnNow(slot,lines,i){
+  var A=DB.active[CUR],t=parseTarget((lines[i]||'').trim()),e=(A.entries[slot]||[])[i],d=draftOf(A,slot,i)||{};
+  return {t:t,w:e?e.w:d.w!=null?d.w:t.type==='wr'?t.w:0,r:e?e.r:d.r!=null?d.r:t.r};
+}
+function ssnSay(w,r,u){return u==='sec'||u==='min'||u==='cal'?r+' '+u:w>0?fmtW(w)+' \u00d7 '+r:r+(r===1?' rep':' reps');}
+// The plan's own lines, and the rests with them when each set has its own.
+function ssnPlan(o,fn){
+  var q=o.own,r=q.sec.rows[q.i],L=o.lines.slice(),rs=o.rf.data.rest,R=[];
+  if(typeof r==='string')r=q.sec.rows[q.i]=[r,{}];
+  r[1]=r[1]||{};
+  if(String(rs||'').indexOf('\n')>=0){
+    L.forEach(function(x,k){R.push(restAt(rs,k));});fn(R,1);
+    r[1].rest=R.every(function(x){return x===R[0];})?R[0]||'':R.join('\n');
+  }
+  fn(L,0);r[1].sets=L.join('\n');
+}
+// A number of sets for today only. now: what each set shows, which stays as it is when they move up or down.
+function ssnToday(slot,n,now){
+  var A=DB.active[CUR],s=A.split=A.split||{},N=s.n=s.n||{},pn=0,o,D;
+  delete N[slot];
+  edAllRows(CUR).some(function(row){return rowFor(A.swaps,row,CUR).id===slot&&(pn=String(R(row,CUR).sets).split('\n').length);});
+  // As many as the plan has needs no saying. As many as he happens to have done does, or a set he takes
+  // back would be gone instead of waiting.
+  if(splitSlot(slot)||(s.rows||{})[slot]||pn!==n)N[slot]=n;
+  o=ssnLift(slot);if(!o)return;
+  if(!Object.keys(N).length&&!s.rows)delete A.split;
+  A.draft=A.draft||{};D=A.draft[slot]=A.draft[slot]||{};
+  now.forEach(function(x,k){
+    if((A.entries[slot]||[])[k])return;
+    var t=parseTarget((o.lines[k]||'').trim()),d={};
+    if(t.type==='wr'&&x.w!==t.w)d.w=x.w;
+    if(x.r!==t.r)d.r=x.r;
+    if('w' in d||'r' in d)D[k]=d;else delete D[k];
+  });
+}
+// Everything that knows a set by its place. d -1: the one at i went. d 1: one came in at i.
+function ssnShift(slot,i,d){
+  var A=DB.active[CUR],D=A.draft&&A.draft[slot],N={},j;
+  function at(s){return s<i?s:d>0?s+1:s===i?-1:s-1;}
+  if(D){Object.keys(D).forEach(function(k){j=at(+k);if(j>=0)N[j]=D[k];});A.draft[slot]=N;}
+  if(LASTSET&&LASTSET.id===slot){j=at(LASTSET.i);LASTSET=j<0?null:{id:slot,i:j};}
+  if(WEARJUST&&WEARJUST.id===slot){j=at(WEARJUST.i);if(j<0)WEARJUST=null;else WEARJUST.i=j;}
+  if(WEARREDO&&WEARREDO.i===slot){j=at(WEARREDO.s);WEARREDO=j<0?null:{i:slot,s:j};}
+  if(WEARFOCUS===slot&&WEARSET!=null){j=at(WEARSET);WEARSET=j<0?null:j;}
+}
+// One set out, and what it was. The sets after it keep their numbers and move up. td: for today only, the
+// way it came in, so an Undo never touches a plan that the button left alone.
+function ssnTake(slot,i,td){
+  var A=DB.active[CUR],o=ssnLift(slot),n=o?o.lines.length:0,E=A&&A.entries[slot],now=[],q,k;
+  if(n<2||!(i<n))return null;
+  if(td)o.own=null;
+  q={line:o.lines[i],rest:restAt(o.rf.data.rest,i),e:(E||[])[i]||null,d:draftOf(A,slot,i),x:ssnNow(slot,o.lines,i)};
+  for(k=0;k<n;k++)if(k!==i)now.push(ssnNow(slot,o.lines,k));
+  if(E&&i<E.length)E.splice(i,1);
+  ssnShift(slot,i,-1);
+  if(o.own){ssnSnap();ssnPlan(o,function(a){a.splice(i,1);});}
+  else ssnToday(slot,n-1,now);
+  return q;
+}
+// One set in at i: a new one, or the one an Undo brings back.
+function ssnGive(slot,i,q,td){
+  var A=DB.active[CUR],o=ssnLift(slot),n=o?o.lines.length:0,E,now=[],k;
+  if(!o||i>n)return false;
+  if(td)o.own=null;
+  for(k=0;k<n;k++)now.push(ssnNow(slot,o.lines,k));
+  now.splice(i,0,q.x);
+  E=A.entries[slot];
+  if(q.e||(E&&i<E.length)){E=A.entries[slot]=E||[];while(E.length<i)E.push(null);E.splice(i,0,q.e||null);}
+  ssnShift(slot,i,1);
+  if(q.d){A.draft=A.draft||{};(A.draft[slot]=A.draft[slot]||{})[i]=q.d;}
+  if(o.own){ssnSnap();ssnPlan(o,function(a,rest){a.splice(i,0,rest?q.rest:q.line);});}
+  else ssnToday(slot,n+1,now);
+  return true;
+}
+// He is on this lift, so it is the open one, and the wrist goes with it unless it is already on it or on
+// the other half of its superset.
+function ssnFocus(slot){
+  var A=DB.active[CUR],n=null,g=[slot];
+  clearTimeout(SF.t);SF.tk=(SF.tk||0)+1;SF.wk=CUR;SF.id=slot;WEARREDO=null;
+  edBlocks(CUR).forEach(function(b){
+    var ids=b.rows.map(function(x){return rowFor(A.swaps,x,CUR).id;});
+    if(b.ss&&ids.indexOf(slot)>=0)g=ids;
+  });
+  SF.was=!g.some(function(s){var o=ssnLift(s);return o&&o.lines.some(function(x,k){return !(A.entries[s]||[])[k];});});
+  try{n=wearNext();}catch(e){}
+  if(!SF.was&&(!n||g.indexOf(n.id)<0)){WEARFOCUS=slot;WEARSET=null;}
+}
+// The screen again, where it was. The set at i grows into place and is lit, and with hold the button
+// that was pressed stays under the thumb.
+function ssnDraw(slot,i,hold){
+  if(!sessionOpen()){renderHome();return;}
+  var sv=document.getElementById('session'),top=sv.scrollTop,t0=performance.now(),mv=MOTION!=='off'&&!document.hidden,b=btn(),y=b&&hold?b.getBoundingClientRect().top:null,row,h;
+  function btn(){var e=document.getElementById('exc-'+slot);return e&&e.querySelector('.as-b');}
+  renderSession();sv.scrollTop=top;
+  row=i>=0?document.getElementById('sr-'+slot+'-'+i):null;h=row?row.offsetHeight:0;b=btn();
+  if(h&&mv&&row.animate){
+    row.style.overflow='hidden';             // it never lies over the button on its way in
+    row.animate([{height:0,paddingTop:0,paddingBottom:0,opacity:0},{height:h+'px',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=function(){row.style.overflow='';};
+    row.animate([{background:'rgba(255,138,31,.42)'},{background:'rgba(255,138,31,0)'}],{duration:900,easing:'ease-out'});
+  }
+  if(y===null||!b)return;
+  (function keep(){
+    if(!b.isConnected)return;
+    var d=b.getBoundingClientRect().top-y;
+    if(Math.abs(d)>.5)sv.scrollTop+=d;
+    if(mv&&performance.now()-t0<320)requestAnimationFrame(keep);
+  })();
+}
+// The plan's line as it is written down. An Undo puts it back to the letter, or Finish asks about nothing.
+function ssnJson(slot,put){
+  var q=ssnRow(slot);if(!q)return null;
+  if(put)q.sec.rows[q.i]=JSON.parse(put);
+  return JSON.stringify(q.sec.rows[q.i]);
+}
+// The grades as they stand now. An Undo gives them back as they were. When he did another set since, or
+// took one back, the lift is graded again instead.
+function ssnGrades(exId){
+  var A=DB.active[CUR];
+  function all(){var L=[],k;for(k in A.entries)(A.entries[k]||[]).forEach(function(x){if(x)L.push(x);});return L;}
+  var was=all().map(function(x){return [x,x.g,x.pr];});
+  return function(){
+    var now=all();
+    if(now.length!==was.length||was.some(function(q){return now.indexOf(q[0])<0;})){try{gradeAgain(exId);}catch(e){}return;}
+    was.forEach(function(q){q[0].g=q[1];if(q[2])q[0].pr=q[2];else delete q[0].pr;});
+  };
+}
+// Is this still the workout an Undo is about?
+function ssnSame(wk,A){return CUR===wk&&DB.active[wk]===A;}
+function ssnAdd(slot){
+  var wk=CUR,A=DB.active[wk],o=ssnLift(slot),n=o?o.lines.length:0,x,q,a=ssnJson(slot),b;
+  if(!n||n>11)return;
+  initAudio();lvnOff();lastOff();undoHide();
+  // The numbers the last set shows, so a weight he changed today comes along.
+  x=ssnNow(slot,o.lines,n-1);q={line:o.lines[n-1],rest:restAt(o.rf.data.rest,n-1),x:x};
+  if(x.t.type==='wr'&&x.w!==x.t.w)q.d={w:x.w};
+  if(x.r!==x.t.r){q.d=q.d||{};q.d.r=x.r;}
+  ssnGive(slot,n,q);b=ssnJson(slot);
+  ssnFocus(slot);saveDB();sfxTick(true);vib(8);
+  ssnDraw(slot,n,true);
+  undoOffer('Set '+(n+1)+' added.',function(){
+    if(!ssnSame(wk,A)||(A.entries[slot]||[])[n])return;
+    var u=ssnJson(slot)===b;if(!ssnTake(slot,n,!o.own))return;
+    if(u&&a)ssnJson(slot,a);
+    saveDB();ssnDraw(slot,-1);
+  });
+  UNDO.set=slot+'-'+n;                       // logging it is keeping it (toggleSet)
+  // Low on the screen the note would lie over the button, and a second press would be the Undo.
+  var B=document.querySelector('[id="exc-'+slot+'"] .as-b'),N=document.getElementById('undoNote'),h=document.querySelector('#session .s-head');
+  if(B&&B.getBoundingClientRect().bottom>N.offsetTop-8){
+    if(h)N.style.setProperty('--ut',Math.round(h.getBoundingClientRect().bottom+10)+'px');
+    N.classList.add('top');
+  }
+}
+function ssnCut(slot,i){
+  var wk=CUR,A=DB.active[wk],o=ssnLift(slot),n=o?o.lines.length:0,e=A&&(A.entries[slot]||[])[i],row=document.getElementById('sr-'+slot+'-'+i),sb=document.getElementById('sBody');
+  if(!(i<n)||(row&&row._out))return;
+  if(e&&e._b){mkNote('That set is already saved. It stays as it is.','Already saved');return;}
+  if(n<2){ssnDropAsk(slot);return;}
+  lvnOff();undoHide();vib(8);
+  function go(){
+    sb.style.pointerEvents='';
+    if(!ssnSame(wk,A))return;
+    var a=ssnJson(slot),gr=ssnGrades(o.rf.exId),q=ssnTake(slot,i),b;if(!q)return;
+    b=ssnJson(slot);
+    ssnSettle(o.rf.exId,!!q.e);
+    saveDB();ssnDraw(slot,-1);
+    undoOffer('Set '+(i+1)+' deleted.',function(){
+      if(!ssnSame(wk,A))return;
+      var u=ssnJson(slot)===b;if(!ssnGive(slot,i,q,!o.own))return;
+      if(u&&a)ssnJson(slot,a);
+      if(q.e)gr();
+      ssnFocus(slot);saveDB();ssnDraw(slot,i);
+    });
+  }
+  if(MOTION==='off'||document.hidden||!sessionOpen()||!row||!row.offsetHeight||!row.animate){go();return;}
+  row._out=1;row.style.overflow='hidden';sb.style.pointerEvents='none';
+  row.animate([{height:row.offsetHeight+'px',opacity:1},{height:0,opacity:0,paddingTop:0,paddingBottom:0,transform:'translateX(26px)'}],{duration:200,easing:'ease-in',fill:'forwards'});
+  setTimeout(go,200);
+}
+// A set that is gone has nothing to rest from, and the record may sit on another one now.
+function ssnSettle(exId,was){
+  var A=DB.active[CUR];
+  if(was)try{gradeAgain(exId);}catch(e){}
+  lastOff();
+  if(!A.old&&timerInt&&(was||loggedCount(CUR)>=totalSets(CUR)))stopTimer();
+}
+// ---- a whole lift ----
+function ssnDropAsk(slot){
+  var A=DB.active[CUR],o=ssnLift(slot),L;if(!o)return;
+  L=(A.entries[slot]||[]).filter(function(x){return x;});
+  if(L.some(function(x){return x._b;})){mkNote('Its sets are already saved, so the lift stays.','Already saved');return;}
+  if(L.length)ask('Its sets go with it.',function(){ssnDrop(slot);},'Remove '+o.rf.data.name+'?','Remove',null,null,'Keep');
+  else ssnDrop(slot);
+}
+function ssnDrop(slot){
+  var wk=CUR,A=DB.active[wk],o=ssnLift(slot),ex=document.getElementById('exc-'+slot),sb=document.getElementById('sBody');
+  if(!o||(ex&&ex._out))return;
+  lvnOff();undoHide();vib(8);
+  function go(){
+    sb.style.pointerEvents='';
+    if(!ssnSame(wk,A)||!ssnLift(slot))return;
+    var had=(A.entries[slot]||[]).some(function(x){return x;}),gr=ssnGrades(o.rf.exId),back=ssnOut(slot);
+    ssnSettle(o.rf.exId,had);
+    saveDB();ssnDraw(slot,-1);if(sessionOpen()&&SF.id)sfShow(SF.id);
+    undoOffer(o.rf.data.name+' removed.',function(){
+      if(!ssnSame(wk,A))return;
+      back();
+      if(had)gr();
+      ssnFocus(slot);saveDB();ssnDraw(slot,-1);if(sessionOpen()){axShow([slot]);}
+    });
+  }
+  if(MOTION==='off'||document.hidden||!sessionOpen()||!ex||!ex.animate){go();return;}
+  ex._out=1;sb.style.pointerEvents='none';
+  ex.animate([{height:ex.offsetHeight+'px',opacity:1},{height:0,opacity:0,marginBottom:0,transform:'translateX(26px)'}],{duration:240,easing:'ease-in',fill:'forwards'});
+  setTimeout(go,240);
+}
+// Everything that is filed under a lift's slot, under another name.
+function ssnName(f){
+  var A=DB.active[CUR],s=A.split;
+  function keys(o){var n={},k;for(k in o)n[f(k)]=o[k];return n;}
+  A.entries=keys(A.entries);A.swaps=keys(A.swaps||{});
+  if(A.draft)A.draft=keys(A.draft);
+  if(s){
+    if(s.n)s.n=keys(s.n);
+    if(s.off)s.off=keys(s.off);
+    if(s.rows){s.rows=keys(s.rows);for(var k in s.rows)s.rows[k]=s.rows[k].map(f);}
+  }
+  if(LASTROW)LASTROW=f(LASTROW);
+  if(LASTSET)LASTSET={id:f(LASTSET.id),i:LASTSET.i};
+  if(WEARJUST)WEARJUST.id=f(WEARJUST.id);
+  if(WEARREDO)WEARREDO={i:f(WEARREDO.i),s:WEARREDO.s};
+  if(WEARFOCUS)WEARFOCUS=f(WEARFOCUS);
+  if(SF.id)SF.id=f(SF.id);
+}
+// Which lift stands in for which, said outright for a lift that comes more than once. A row with no swap
+// of its own reads the first one's (rowFor), so when the first one goes or changes places the others have
+// to say what they are. list: [slot, the lift in it or null].
+function ssnSwaps(base,list){
+  var w=DB.active[CUR].swaps;
+  list.forEach(function(x){if(x[1])w[x[0]]=x[1];else if(x[0]===base)delete w[base];});
+  list.forEach(function(x){if(!x[1]&&x[0]!==base){if(w[base])w[x[0]]=base;else delete w[x[0]];}});
+}
+// Slots go by the order of the workout, so what is filed under them moves with the rows. list: [the slot a
+// row had, the one it has now or null when it went]. Read before anything is wiped. The function it answers
+// with does it, and gives back the renaming, or null when every row kept its name.
+function ssnPlaces(list){
+  var w=DB.active[CUR].swaps||{},map={},by={},ch=false,any=false,k;
+  list.forEach(function(x){
+    var b=slotBase(x[0]),v=w[x[0]]||w[b]||null;
+    if(!x[1]){any=true;return;}
+    map[x[0]]=x[1];if(x[1]!==x[0])ch=true;
+    (by[b]=by[b]||[]).push([x[1],v===b?null:v]);
+  });
+  function f(k){var b=mkFam(k);return map[b]?map[b]+String(k).slice(b.length):k;}
+  return function(){
+    if(!ch)return null;
+    ssnName(f);
+    for(k in by)if(by[k].length>1||any)ssnSwaps(k,by[k]);
+    return f;
+  };
+}
+// No trace of a slot is left.
+function ssnWipe(slot){
+  var A=DB.active[CUR],s=A.split||{};
+  delete A.entries[slot];delete (A.swaps||{})[slot];
+  if(A.draft)delete A.draft[slot];
+  if(s.n)delete s.n[slot];
+  if(s.off)delete s.off[slot];
+  if(LASTROW===slot)LASTROW=null;
+  if(LASTSET&&LASTSET.id===slot)LASTSET=null;
+  if(WEARJUST&&WEARJUST.id===slot)WEARJUST=null;
+  if(WEARREDO&&WEARREDO.i===slot)WEARREDO=null;
+  if(WEARFOCUS===slot){WEARFOCUS=null;WEARSET=null;}
+}
+// The lift comes off, and the way back is what it returns. One that was cut in two by a swap leaves its
+// place to the lift that came after it. Of a lift that comes twice, the later one moves up a name.
+function ssnOut(slot){
+  var A=DB.active[CUR],B=slotBase(slot),n0=+(mkFam(slot).split('~')[1]||1)||1,s=A.split||{},kid=((s.rows||{})[slot]||[])[0],
+      was=JSON.stringify([A.swaps||{},A.split||null,A.edit||null]),keys=Object.keys(A.entries),e=A.entries[slot],d=(A.draft||{})[slot],
+      same=[],to=null,fro=null,at=null,k,mate=null,off=(s.off||{})[slot]||0;
+  A.swaps=A.swaps||{};
+  edAllRows(CUR).forEach(function(r){var x=rowFor(A.swaps,r,CUR);if(x.baseId===B&&x.id!==slot&&!splitSlot(x.id))same.push([x.id,x.swapId]);});
+  edBlocks(CUR).forEach(function(b){
+    var ids=b.rows.map(function(x){return rowFor(A.swaps,x,CUR).id;});
+    if(b.ss&&ids.indexOf(slot)>=0)mate=ids.filter(function(x){return x!==slot;})[0]||null;
+  });
+  if(SF.id===slot){clearTimeout(SF.t);SF.tk=(SF.tk||0)+1;SF.id=mate;SF.was=false;}
+  ssnWipe(slot);
+  function num(k){return +(mkFam(k).split('~')[1]||1)||1;}
+  function shift(k,d){var f=mkFam(k),n=num(k)+d;return (n>1?B+'~'+n:B)+k.slice(f.length);}
+  if(kid){
+    s.rows[slot]=(s.rows[kid]||[]).concat(s.rows[slot].slice(1));delete s.rows[kid];
+    if(!s.rows[slot].length)delete s.rows[slot];
+    to=function(k){return k===kid?slot:k;};fro=function(k){return k===slot?kid:k;};
+  }else if(splitSlot(slot)){
+    for(k in s.rows){s.rows[k]=s.rows[k].filter(function(x){return x!==slot;});if(!s.rows[k].length)delete s.rows[k];}
+  }else if((at=ssnRow(slot))){
+    ssnSnap();
+    at.ss=at.sec.ss;at.t=at.sec.title;at.r=at.sec.rows.splice(at.i,1)[0];
+    if(!at.sec.rows.length)DB.custom[CUR].sections.splice(at.si,1);
+    else if(at.sec.rows.length<2&&at.ss){at.sec.ss=false;at.sec.title='Straight sets';}
+    to=function(k){return slotBase(k)===B&&num(k)>n0?shift(k,-1):k;};
+    fro=function(k){return slotBase(k)===B&&num(k)>=n0?shift(k,1):k;};
+  }else{
+    var t=edToday(CUR);(t.hide=t.hide||{})[B]=1;
+  }
+  if(to)ssnName(to);
+  if(kid&&s.off){                            // and the rounds done on the one that went are not behind it any more
+    off=(s.off[slot]||0)-off;
+    for(k in s.off)if(k===slot||k.indexOf(slot+'~x')===0){s.off[k]-=off;if(!(s.off[k]>0))delete s.off[k];}
+  }
+  if(same.length)ssnSwaps(B,same.concat(kid&&!splitSlot(slot)?[[slot,A.swaps[slot]===B?null:A.swaps[slot]||null]]:[]).map(function(x){return [to?to(x[0]):x[0],x[1]];}));
+  if(A.split&&A.split.rows&&!Object.keys(A.split.rows).length)delete A.split.rows;
+  if(A.split&&!A.split.rows&&!Object.keys(A.split.n||{}).length)delete A.split;
+  if(at)mergeCustom();
+  return function(){
+    var w=JSON.parse(was),N={},E,S;
+    if(fro)ssnName(fro);
+    A.swaps=w[0];
+    if(w[1])A.split=w[1];else delete A.split;
+    if(w[2])A.edit=w[2];else delete A.edit;
+    if(e)A.entries[slot]=e;
+    if(d){A.draft=A.draft||{};A.draft[slot]=d;}
+    E=A.entries;keys.concat(Object.keys(E)).forEach(function(k){if(E[k]&&!N[k])N[k]=E[k];});A.entries=N;   // in the order they were done
+    if(at){
+      S=DB.custom[CUR].sections;
+      if(!at.sec.rows.length)S.splice(at.si,0,at.sec);
+      else if(at.ss){at.sec.ss=true;at.sec.title=at.t;}
+      at.sec.rows.splice(at.i,0,at.r);
+      mergeCustom();
+    }
+  };
+}
+// Looked at, changed, and left with nothing logged. There is no Finish to ask, so the workout keeps the
+// change the way it does in the builder, and this says so.
+function ssnLeft(wk,A){
+  var was=(SESSEDIT&&SESSEDIT.wk===wk&&SESSEDIT.snap)||(A&&A.esnap),now;
+  if(SESSEDIT&&SESSEDIT.wk===wk)SESSEDIT=null;
+  if(!was||!DB.custom[wk]||wkWord(DB.custom[wk])===wkWord(JSON.parse(was)))return;
+  now=JSON.stringify(DB.custom[wk]);
+  undoOffer('Your changes to '+String(DB.custom[wk].name||'this workout')+' are saved.',function(){
+    if(DB.active[wk]||JSON.stringify(DB.custom[wk]||null)!==now)return;
+    DB.custom[wk]=JSON.parse(was);mergeCustom();saveDB();renderHome();
+  });
+}
+// ---- holding a set ----
+// Anywhere on it, its numbers and the anvil too, on the workout and in the builder. It is asked of the
+// page and not of each row, so a row that was just drawn has it as well.
+var SHOLD={t:0,x:0,y:0},SETQ=null;
+document.addEventListener('pointerdown',function(ev){
+  clearTimeout(SHOLD.t);
+  var e=ev.target.closest&&ev.target.closest('#sBody .srow,#mkBody .mkt-r');
+  if(!e||ev.button>0||ev.isPrimary===false)return;
+  SHOLD.x=ev.clientX;SHOLD.y=ev.clientY;LP.fired=false;
+  SHOLD.t=setTimeout(function(){
+    if(!e.isConnected||e._out)return;
+    LP.fired=true;vib(14);
+    try{var s=window.getSelection();if(s&&s.removeAllRanges)s.removeAllRanges();}catch(x){}
+    setMore(e);
+  },520);
+},true);
+document.addEventListener('pointermove',function(ev){if(Math.abs(ev.clientX-SHOLD.x)>8||Math.abs(ev.clientY-SHOLD.y)>8)clearTimeout(SHOLD.t);},true);
+['pointerup','pointercancel'].forEach(function(n){document.addEventListener(n,function(){clearTimeout(SHOLD.t);if(n==='pointerup')setTimeout(function(){LP.fired=false;},90);},true);});
+// Letting go of a hold is not a tap on what was held.
+document.addEventListener('click',function(ev){if(LP.fired&&ev.target.closest&&ev.target.closest('#sBody .srow,#mkBody .mkt-r')){ev.stopPropagation();ev.preventDefault();}},true);
+document.addEventListener('contextmenu',function(ev){if(ev.target.closest&&ev.target.closest('#mkBody .mkt-r'))ev.preventDefault();});
+function setMore(e){
+  var m=/^sr-(.+)-(\d+)$/.exec(e.id),q,o,x,r,n,nm,i;
+  if(m){
+    i=+m[2];o=ssnLift(m[1]);n=o?o.lines.length:0;if(!(i<n))return;
+    x=(DB.active[CUR].entries[m[1]]||[])[i];
+    if(x&&x._b){mkNote('That set is already saved. It stays as it is.','Already saved');return;}
+    x=ssnNow(m[1],o.lines,i);x.u=x.t.unit;nm=o.rf.data.name;SETQ={s:m[1],i:i,n:n};
+  }else{
+    q=e.getAttribute('data-r').split(':');r=MK.rows[+q[0]];i=+q[1];if(!r)return;
+    n=r.n||1;x=mkGet(r,i);x={w:x.w,r:x.r,u:mkUnitOf(r)};nm=EX[r.id]?EX[r.id].name:r.id;SETQ={r:r,i:i,n:n};
+  }
+  document.getElementById('setOvlT').textContent=nm;
+  document.getElementById('setOvlS').textContent='Set '+(i+1)+' of '+n+' \u00b7 '+ssnSay(x.w,x.r,x.u);
+  document.getElementById('setOvlB').innerHTML='<svg viewBox="0 0 20 20">'+DSI.bin+'</svg><span>'+(n>1?'Delete this set':'Remove this lift')+'</span>';
+  openHeld('setOvl');
+}
+function setGone(){
+  var q=SETQ;closeOvl('setOvl');if(!q)return;SETQ=null;
+  if(q.r){if(q.n>1)mkSetCut(q.r,q.i);else mkDelRow(MK.rows.indexOf(q.r));}
+  else ssnCut(q.s,q.i);
+}
+// The bin on the number sheet.
+function edDel(){
+  var c=edCtx;if(!c||c.lv)return;
+  try{document.activeElement.blur();}catch(e){}
+  closeOvl('editOvl');edCtx=null;ssnCut(c.id,c.i);
 }
 // ---- that was your last set (x1) ----
 // Raised by toggleSet only, on the set that takes the workout from not all logged to all logged,
@@ -16157,6 +16669,7 @@ function swapList(){
   try{swFigs();}catch(e){}
 }
 function doSwap(k){
+  undoHide();
   // swapTarget is a SLOT, so a day running the same lift twice can swap one block and leave the
   // other alone. On every other workout the slot is the base id and this is what it always was.
   var A=DB.active[CUR],next=k||slotBase(swapTarget);
@@ -16698,7 +17211,7 @@ function forgeDay(k,kit,focus,film){
   // built their week by hand never answered them: a gym, a steady goal, the gentle level.
   var P=DB.ez||{},keep=EZ;
   // kit is what he has TODAY, asked for this day only; P.kit is what he owns and is left alone.
-  EZ={step:0,level:P.level||'beg',days:null,goal:P.goal||'muscle',
+  EZ={step:0,level:P.level||'beg',days:null,goal:ezGoal(P.goal),
       kit:kit?ezKitLong(kit):(P.kit||null),len:P.len||60,into:'day',done:true};
   var level=EZ.level,goal=EZ.goal,mult=level==='beg'?0.6:level==='adv'?1.4:1;
   var own=ezOwns();                        // this day's equipment, read before EZ is put back
@@ -16707,7 +17220,7 @@ function forgeDay(k,kit,focus,film){
     ezTrim(tpl.r,EZ.len,goal).forEach(function(slot){
       if(Array.isArray(slot[0])){
         var a=ezRow(slot[0][0],slot[0][1],level,mult,goal,used),b=ezRow(slot[1][0],slot[1][1],level,mult,goal,used);
-        if(goal==='lean'&&a&&b){
+        if(ezPairs(goal,level)&&a&&b){
           if(straight.length){sections.push({title:'Straight sets',ss:false,rows:straight});straight=[];}
           sections.push({title:'Superset',ss:true,rows:[a,b]});
         }else{if(a)straight.push(a);if(b)straight.push(b);}
@@ -17808,6 +18321,7 @@ function openMake(base,editId,blank,want){
   // The builder is a full screen: Saved workouts must not stay up over it (v5.327).
   try{var svm=document.getElementById('savedOvl');if(svm&&svm.classList.contains('on')){svm._instant=1;closeOvl('savedOvl');}}catch(e){}
   var isEdit=!!(editId&&DB.custom[editId]);
+  if(isEdit)edFold(editId);
   var src=isEdit?DB.custom[editId]:(blank?null:W[effWk(base)]);
   if(src){
     var w=src;
@@ -18175,8 +18689,8 @@ function mkRestWrite(r,arr){
 // ---------- a set's numbers ----------
 // Every set is its own row, always (v5.307, owner), in the workout screen's own columns. A tap on one
 // brings its barrels up at the foot of the screen with the lifts still in view (v5.459).
-// A change reaches the set he tapped and the ones right under it that said the same, so three equal
-// sets stay equal, and one that was already different is left alone.
+// A change is that set's alone, the weight, the reps and the rest (v5.467, owner: "I think we should just
+// be independent on each one of them"). Until then it went on to the sets under it that said the same.
 var MKS=null,DKB=null;                    // the set whose barrels are up, and the barrels
 var MK_DOTS='<svg viewBox="0 0 20 20"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg>';
 var MK_WHAT={wr:'Reps',reps:'Reps',sec:'Seconds',min:'Minutes',cal:'Calories'};
@@ -18186,21 +18700,16 @@ function mkGet(r,k){
   var c=mkLineVal(mkLinesFor(r)[k],mkUnitOf(r));
   return {w:c.w,r:c.r,t:parseRest(mkRestsFor(r)[k])};
 }
-function mkRun(r,k,f){
-  var v=mkGet(r,k)[f],o=[k],j;
-  for(j=k+1;j<(r.n||1)&&mkGet(r,j)[f]===v;j++)o.push(j);
-  return o;
-}
 // Its own lines are the truth from here, and the row's summary is its first set.
 function mkWrote(r,L){var c=mkLineVal(L[0],mkUnitOf(r));r.lines=L;r.n=L.length;r.custom=1;r.w=c.w;r.r=c.r;}
-function mkPut(r,ks,f,v){
-  if(f==='t'){var A=mkRestsFor(r);ks.forEach(function(k){A[k]=v?v+' sec':'';});mkRestWrite(r,A);}
+function mkPut(r,k,f,v){
+  if(f==='t'){var A=mkRestsFor(r);A[k]=v?v+' sec':'';mkRestWrite(r,A);}
   else{
-    var u=mkUnitOf(r),L=mkLinesFor(r);
-    ks.forEach(function(k){var c=mkLineVal(L[k],u);c[f]=v;L[k]=u==='wr'||u==='reps'?(u==='wr'?c.w||0:0)+'x'+c.r:c.r+' '+u;});
+    var u=mkUnitOf(r),L=mkLinesFor(r),c=mkLineVal(L[k],u);
+    c[f]=v;L[k]=u==='wr'||u==='reps'?(u==='wr'?c.w||0:0)+'x'+c.r:c.r+' '+u;
     mkWrote(r,L);r.typed=1;               // typed: the bin asks before it throws these away (mkDelRow)
   }
-  mkTouch();ks.forEach(function(k){mkShow(r,k);});
+  mkTouch();mkShow(r,k);
 }
 function mkCellTxt(f,c){return f==='w'?fmtW(c.w):f==='t'?(c.t?qtFmt(c.t):'None'):String(c.r);}
 function mkCellSay(r,k,f,t){return 'Set '+(k+1)+', '+(f==='w'?'weight':f==='t'?'rest':MK_WHAT[mkUnitOf(r)].toLowerCase())+' '+t;}
@@ -18252,8 +18761,9 @@ function mkDockBuild(u){
     D.h=make('dkHalf',{v:[0,50],txt:function(v){return v%10?('0'+v).slice(-2):String(v/10);},flip:1,on:function(){mkDockPut('w');}});
   }
   D.r=make('dkCount',{v:steps(C[0],C[1],C[2]),txt:String,len:String(C[3]).length,read:function(t){var v=num(1,C[3])(t);return v===null?v:Math.round(v);},on:function(){mkDockPut('r');}});
-  // The rest is typed like a microwave: 125 is 1:25, 90 is a minute and a half.
-  D.t=make('dkRest',{v:steps(0,600,15),txt:function(v){return v?qtFmt(v):'None';},raw:function(){var v=D.t.val();return v?qtFmt(v).replace(':',''):'0';},len:5,on:function(){mkDockPut('t');},
+  // The rest is typed the way a microwave takes it, and it reads as a time at every key (v5.467, owner:
+  // "it'll show 130 instead of 1 minute and 30 seconds"): 1, 3, 0 go by as 0:01, 0:13, 1:30. 0:90 is 1:30.
+  D.t=make('dkRest',{v:steps(0,600,15),txt:function(v){return v?qtFmt(v):'None';},raw:function(){return qtFmt(D.t.val());},fmt:qtType,len:5,on:function(){mkDockPut('t');},
     read:function(t){var p=String(t).split(':'),v=parseInt(p[0],10);if(!(v>=0))return null;v=p.length>1?v*60+(parseInt(p[1],10)||0):v>=100?Math.floor(v/100)*60+v%100:v;return Math.min(600,v);}});
   DKB=D;
   return true;
@@ -18264,19 +18774,19 @@ function mkDockPut(f){
   var s=MKS;if(!s||!DKB)return;
   var v=f==='w'?Math.round(DKB.w.val()*100+DKB.h.val())/100:DKB[f].val();
   if(f==='w')v=Math.abs(v-dspW(s.w0))<0.01?s.w0:Math.round(inW(v)*100)/100;
-  if(mkGet(s.r,s.k)[f]!==v)mkPut(s.r,s.g[f],f,v);
+  if(mkGet(s.r,s.k)[f]!==v)mkPut(s.r,s.k,f,v);
 }
 function mkDockDraw(){
   var s=MKS,r=s.r,k=s.k,d=document.getElementById('mkDock'),was=d.classList.contains('on'),n=r.n||1,c=mkGet(r,k);
   var roll=!mkDockBuild(mkUnitOf(r))&&was,x=dspW(c.w),wh=Math.floor(x+1e-6),l='';
-  s.g={w:mkRun(r,k,'w'),r:mkRun(r,k,'r'),t:mkRun(r,k,'t')};s.w0=c.w;
+  s.w0=c.w;
   if(DKB.w){DKB.w.set(wh,roll);DKB.h.set(Math.round((x-wh)*100),roll);}
   DKB.r.set(c.r,roll);DKB.t.set(c.t,roll);
   try{var lf=lastFor(r.id);if(lf)l=lastWord(lf.sets[Math.min(k,lf.sets.length-1)]);}catch(e){}
   var N=document.getElementById('dkN');N.textContent=EX[r.id]?EX[r.id].name:r.id;
   N.className='';if(N.scrollWidth>N.clientWidth)N.className='long';      // two small lines before any dots
   document.getElementById('dkS').innerHTML='<span>Set '+(k+1)+' of '+n+'</span>'+(l?'<span>Last '+esc(l)+'</span>':'');
-  var X=document.getElementById('dkX');X.disabled=n<2;X.setAttribute('aria-label','Remove set '+(k+1));
+  var X=document.getElementById('dkX');X.disabled=n<2;X.setAttribute('aria-label','Delete set '+(k+1));
   mkLit(mkRowAt(r,k));
   if(!was)d.style.setProperty('--dh',Math.max(112,Math.min(150,Math.round(window.innerHeight*.18)))+'px');
   d.classList.add('on');
@@ -18298,7 +18808,7 @@ function mkDockFit(){
   document.documentElement.style.setProperty('--dk',document.getElementById('mkDock').offsetHeight+'px');
   M.style.paddingBottom=Math.max(window.innerHeight-mkDockTop()+18,window.innerHeight-(document.getElementById('mkBody').getBoundingClientRect().bottom+M.scrollTop))+'px';
 }
-// The set he tapped stays clear of the panel, and the next one too when there is room, since it may follow.
+// The set he tapped stays clear of the panel, and the next one too when there is room: it is his next tap.
 function mkDockSee(e){
   if(!e)return;
   var M=document.getElementById('make'),b=e.getBoundingClientRect(),nx=e.nextElementSibling,top=mkDockTop(),
@@ -18349,22 +18859,41 @@ function mkSetAdd(i){
     if(q<1)requestAnimationFrame(hold);
   })();
 }
-function mkSetCut(){
-  var s=MKS;if(!s||(s.r.n||1)<2)return;
+// Mid workout the set goes from today as well, done or not (v5.467). It used to go from the plan alone, and
+// one that was done stayed in the count. back: what it was, when an Undo brings it back.
+function mkSetToday(r,k,back){
+  var E=SESSEDIT,A=E&&E.on&&E.s&&DB.active[E.wk],s='',L,e=null;
+  if(!A||CUR!==E.wk)return null;
+  E.s.forEach(function(x){if(x[0]===r)s=x[1];});
+  if(!s||((A.split||{}).rows||{})[s])return null;      // cut in two by a swap: what was done there stays
+  L=A.entries[s];
+  if(!back&&L&&k<L.length)e=L.splice(k,1)[0]||null;
+  if(back&&(back.e||(L&&k<L.length))){L=A.entries[s]=L||[];while(L.length<k)L.push(null);L.splice(k,0,back.e||null);}
+  if(!back)e={e:e,d:draftOf(A,s,k)};
+  ssnShift(s,k,back?1:-1);
+  if(back&&back.d){A.draft=A.draft||{};(A.draft[s]=A.draft[s]||{})[k]=back.d;}
+  if((back||e).e)try{gradeAgain((A.swaps||{})[s]||(A.swaps||{})[r.id]||r.id);}catch(x){}
+  return e;
+}
+function mkSetCut(r0,k0){
+  var s=r0?{r:r0,k:k0}:MKS;if(!s||(s.r.n||1)<2)return;
   mkDockLand();
-  var r=s.r,k=s.k,e=mkRowAt(r,k);if(!e||e._out)return;e._out=1;
+  var r=s.r,k=s.k,e=mkRowAt(r,k);if(!e||e._out)return;
+  if(SESSEDIT&&SESSEDIT.on&&((DB.active[SESSEDIT.wk]||{}).re||{}).late&&((DB.active[SESSEDIT.wk].entries[mkSlotOf(r)]||[])[k]||{})._b){mkNote('That set is already saved. It stays as it is.','Already saved');return;}
+  e._out=1;
   function go(){
     // The sets with this one out, or with it back in its place: nothing changed since is lost to an Undo.
     var gone=[mkLinesFor(r)[k],mkRestsFor(r)[k]];
     function put(back){
       var L=mkLinesFor(r),R=mkRestsFor(r);
+      if(back)mkSetToday(r,k,gone[2]||{});else gone[2]=mkSetToday(r,k);
       if(back){L.splice(k,0,gone[0]);R.splice(k,0,gone[1]);}else{L.splice(k,1);R.splice(k,1);}
       mkWrote(r,L);mkRestWrite(r,R);mkTouch();
       if(MKS&&MKS.r===r)MKS.k=back?k:Math.min(MKS.k>k?MKS.k-1:MKS.k,r.n-1);
       mkRender();if(MKS)mkDockDraw();
     }
     put();
-    undoOffer('Set '+(k+1)+' removed.',function(){
+    undoOffer('Set '+(k+1)+' deleted.',function(){
       if(MK.rows.indexOf(r)>=0&&r.n<12&&document.getElementById('make').classList.contains('on'))put(true);
     },true);
   }
@@ -18990,22 +19519,26 @@ function buildExport(wk,A){
     if(A.note&&String(A.note).trim())o+='\nNote: '+String(A.note).trim();
     return o;
   }
-  var out=APPNAME()+' \u00b7 '+w.name.replace('Optional: ','')+'\n'+pretty(A.date)+(A.ed?'  \u00b7  edited '+pretty(A.ed):'')+(UNIT_KG?'  \u00b7  weights in kg':'')+'\n\n';
+  var out=APPNAME()+' \u00b7 '+w.name.replace('Optional: ','')+'\n'+pretty(A.date)+(A.ed?'  \u00b7  edited '+pretty(A.ed):'')+(UNIT_KG?'  \u00b7  weights in kg':'')+'\n\n',told={};
   w.sections.forEach(function(sec){
     sec.rows.forEach(function(row){
       var rf=rowFor(A.swaps,row),id=rf.id,ent=(A.entries[id]||[]).filter(function(x){return x;});
+      told[id]=1;
       if(ent.length)out+=rf.data.name+(rf.swapId?' (swap)':'')+': '+fmtSets(ent,true)+'\n';
       // rows that followed a swap made after logging (see splitOf): filed under "slot~x1"
-      (function kids(p){
-        Object.keys(A.entries||{}).forEach(function(k2){
-          var at=k2.lastIndexOf('~x');
-          if(at<0||k2.slice(0,at)!==p||!splitSlot(k2))return;
-          var e2=(A.entries[k2]||[]).filter(function(x){return x;}),x2=exOfKey(A,k2);
-          if(e2.length)out+=((EX[x2]||{}).name||k2)+(x2!==slotBase(k2)?' (swap)':'')+': '+fmtSets(e2,true)+'\n';
-          kids(k2);
-        });
-      })(id);
+      // whatever is left of the lift they followed: that one may have been removed (v5.467)
+      Object.keys(A.entries||{}).forEach(function(k2){
+        if(!splitSlot(k2)||mkFam(k2)!==id)return;
+        told[k2]=1;
+        var e2=(A.entries[k2]||[]).filter(function(x){return x;}),x2=exOfKey(A,k2);
+        if(e2.length)out+=((EX[x2]||{}).name||k2)+(x2!==slotBase(k2)?' (swap)':'')+': '+fmtSets(e2,true)+'\n';
+      });
     });
+  });
+  // and what was added for the day alone, which the plan does not know (v5.467)
+  Object.keys(A.entries||{}).forEach(function(k3){
+    var e3=told[k3]?[]:(A.entries[k3]||[]).filter(function(x){return x;}),x3=exOfKey(A,k3);
+    if(e3.length)out+=((EX[x3]||{}).name||k3)+(x3!==slotBase(k3)?' (swap)':'')+': '+fmtSets(e3,true)+'\n';
   });
   if(out.indexOf('*')>-1)out+='\n* hold broken by a pause over 10s';
   if(A.note&&A.note.trim())out+='\nNote: '+A.note.trim();
@@ -19352,13 +19885,25 @@ function finishSession(){
   }
   finishGate();
 }
+// What a workout is, however it is written down: one section with three lifts or three with one. So a lift
+// that was dragged away and back is no change, and nothing is asked about it (v5.467).
+function wkWord(w){
+  var g=0;
+  return JSON.stringify([w.name,w.tag,w.color,w.time,w.kind,(w.sections||[]).map(function(s){
+    var ss=s.ss&&s.rows.length>1;if(ss)g++;
+    return s.rows.map(function(r){
+      var id=typeof r==='string'?r:r[0],o=(typeof r==='string'?null:r[1])||{},e=EX[id]||{};
+      return JSON.stringify([ss?g:0,id,o.sets!=null?o.sets:e.sets||'',(o.rest!==undefined?o.rest:e.rest)||'']);
+    }).join();
+  }).join()]);
+}
 // The one question the unified editor creates, asked once on the way out: mid-session
 // edits went straight into the workout (autosave is the truth), so "just today" means
 // putting the plan back afterwards - today already ran the new shape either way.
 function finishGate(){
   var wk=CUR;
   try{var A1=DB.active[wk];if((!SESSEDIT||SESSEDIT.wk!==wk)&&A1&&A1.esnap&&DB.custom[wk])SESSEDIT={wk:wk,snap:A1.esnap};}catch(e){}
-  if(SESSEDIT&&SESSEDIT.wk===wk&&JSON.stringify(DB.custom[wk]||null)!==SESSEDIT.snap){
+  if(SESSEDIT&&SESSEDIT.wk===wk&&DB.custom[wk]&&wkWord(DB.custom[wk])!==wkWord(JSON.parse(SESSEDIT.snap))){
     var snap=SESSEDIT.snap;
     ask('You changed this workout during the session. Today counts either way.',
       function(){SESSEDIT=null;finishNow();},
@@ -19374,6 +19919,7 @@ function finishGate(){
 }
 function finishNow(){
   var wk=CUR,A=DB.active[wk];
+  undoHide();                                // it was about a set or a lift of the workout that is over now
   // A reopened workout (x3). Nothing new: just leave. Otherwise it is filed by reCommit, into the
   // entry it came from on the same day, or as extra sets under today on a later one.
   var reF=(A&&A.re)?A:null,rc=null,sum;
@@ -22416,7 +22962,8 @@ function sessionOpen(){
 // or the builder covers it - this only keeps their labels current.
 function syncPumpBtn(){renderSides();}
 function leaveSession(){
-  pageTurn(true,function(){document.getElementById('session').classList.remove('on');syncPumpBtn();});
+  var sn=SESSN;                              // a workout opened while this one slides out stays open (v5.467)
+  pageTurn(true,function(){if(sn===SESSN)document.getElementById('session').classList.remove('on');syncPumpBtn();});
   // the rest timer is NOT stopped (owner catch, 6 Sep): the pill is fixed-position and keeps
   // counting on the home board, so peeking at the week never eats a rest alert
   stopHold();resetHoldState();
@@ -22424,10 +22971,10 @@ function leaveSession(){
   if(CUR===OLDW){oldEnd();CUR=null;}
   // a browsed day that was never touched leaves nothing behind - no ghost half-open session
   // A finished workout that was opened and not added to: the copy goes, nothing was changed (x3).
-  if(CUR&&reClean(CUR)){delete DB.active[CUR];saveDB();}
   var A=CUR&&DB.active&&DB.active[CUR];
-  if(A&&loggedCount(CUR)===0&&!A.note&&!A.start&&!A.edit&&Object.keys(A.swaps||{}).length===0){
-    delete DB.active[CUR];saveDB();
+  if(A&&reClean(CUR)){delete DB.active[CUR];saveDB();ssnLeft(CUR,A);A=null;}
+  if(A&&loggedCount(CUR)===0&&!A.note&&!A.start&&!A.edit&&!A.split&&Object.keys(A.swaps||{}).length===0){
+    delete DB.active[CUR];saveDB();ssnLeft(CUR,A);
   }
   // CUR goes back to the workout that is running, and the wrist is told, so a look at another
   // day never ends with the watch saying there is no session (v5.290).
@@ -24454,7 +25001,7 @@ function wearWeek(){
 // it takes or what it was. wearWeek above only knew the plan, so a workout done without being on it was
 // missing from the wrist; it still goes along for a watch that has not been updated. Always THIS week,
 // whichever board is on show here. run: the workout that is running, marked where it stands.
-function wearMins(id){var s=0;try{s=estSecs(id);}catch(e){}return s?fmtMins(estMins(s*(WD.r||(WD.r=estRatio())))):'';}
+function wearMins(id){var s=0;try{s=estSecs(id,0,WD.r||(WD.r=estRatio()));}catch(e){}return s?fmtMins(estMins(s)):'';}
 function wearDays(run){
   var lw=loggedThisWeek(),LD=liveDays(),ws=weekStartTs(),at=run&&DB.active[run]?DB.active[run].wk||'':'',on=null,out;
   out=DAYS.map(function(D){
@@ -24551,7 +25098,7 @@ function wearDetail(id){
     var d=null;try{d=R(row,id);}catch(e){}
     if(!d)return;
     var rf=A?rowFor(A.swaps,row,id):null;
-    var rid=rf?rf.id:(typeof row==='string'?row:row[0]);
+    var rid=rf?rf.id:edKey(row);
     var lines=String(d.sets||'').split('\n');
     var done=0;
     if(A)(A.entries[rid]||[]).forEach(function(e){if(e)done++;});
@@ -24573,7 +25120,7 @@ function wearDetail(id){
                st:(t0.type==='wr'?wearStep(x0,dspW(t0.w)):undefined),
                l:(lines.length>1?lines.map(function(x){return fmtLine(x);}):undefined),
                d:done,c:!!(nx&&nx.id===rid),
-               g:(grpOf[baseId]!==undefined?grpOf[baseId]:(grpOf[rid]!==undefined?grpOf[rid]:undefined))});
+               g:grpOf[rid]});
   });
   return {id:id,name:(w.name||'').replace('Optional: ',''),p:wpPart(id),u:wUnitName(),rows:rows};
 }
@@ -24598,7 +25145,7 @@ function wearHome(){
   if(!run||run===CUR)return;
   if(sessionOpen()){
     var A=DB.active[CUR];
-    if(A&&loggedCount(CUR)===0&&!A.note&&!A.start&&!A.edit&&Object.keys(A.swaps||{}).length===0)delete DB.active[CUR];
+    if(A&&loggedCount(CUR)===0&&!A.note&&!A.start&&!A.edit&&!A.split&&Object.keys(A.swaps||{}).length===0){delete DB.active[CUR];ssnLeft(CUR,A);}
     openWNow(run);
   }else CUR=run;
 }
@@ -26345,16 +26892,37 @@ function pumpGo(){
 // on the number in the middle types it, for an exact 1:25 (v5.456).
 var QT=90,QTB=null;
 function qtFmt(x){return Math.floor(x/60)+':'+('0'+(x%60)).slice(-2);}
+// What has been typed so far, as a time: 130 is 1:30.
+function qtType(t){var d=t.replace(/\D/g,'');if(!d)return '';d=d.replace(/^0+/,'').slice(0,4);return ('000'+d).slice(-Math.max(3,d.length)).replace(/(\d\d)$/,':$1');}
+// ---------- letting go of a barrel ----------
+// Where it comes to rest is settled the moment the finger lifts, and it rolls there and stops (v5.467,
+// owner: "it looks like it is supposed to go to 10, but it clicks back to 9"). It used to coast until it
+// was slow and only then take the nearest number, half the time the one it had just gone past. h is the
+// last of the finger's travel, n the last stop. Null for a finger that had stopped: the nearest one then.
+function barLand(pos,h,n){
+  var k=h.length,d=0,i,v,b,far;
+  for(i=1;i<k;i++)d+=h[i].d;
+  v=k>1?Math.max(-3,Math.min(3,d/Math.max(16,h[k-1].t-h[0].t)*16.7)):0;      // numbers a frame
+  if(Math.abs(v)<.025)return null;
+  b=Math.max(0,Math.min(n,Math.round(pos+20*v)));far=Math.abs(b-pos);       // at least half a number on, so never behind it
+  return far?{a:pos,b:b,o:1,t:performance.now(),ms:Math.max(180,Math.min(far<2?700:1400,far/Math.abs(v)*50))}:null;
+}
+// Where a barrel on its way is now: from the finger's own speed down to nothing (o), or in and out.
+function barAt(A,now){
+  var q=Math.max(0,Math.min(1,(now-A.t)/A.ms)),e=A.o?1-Math.pow(1-q,3):q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;
+  return q<1?A.a+(A.b-A.a)*e:A.b;
+}
 // ---------- one barrel ----------
 // The quick timer and the builder turn on these (v5.459). o.v is its stops, o.txt(v) a stop in words,
 // o.read(text) what a typed line means (null for nothing) and o.on(still) every change by hand. o.box is
-// where the typing box goes, o.raw what it opens with, o.flip a barrel of two that a tap turns over.
+// where the typing box goes, o.raw what it opens with, o.fmt how it looks as it is typed, o.flip a barrel
+// of two that a tap turns over.
 // A number that is not one of the stops gets a stop of its own while the barrel rests on it, and no
 // longer: 25 and then 40, typed on a barrel of 0, 15, 30 and 45, used to leave both on it, and a barrel
 // full of odd numbers looks broken (owner). D.set shows a number without calling it a change.
 function barrel(el,o){
   var base=o.v.slice(),V=base,n=V.length-1,box=o.box||el,pool=[],raf=0,prev=0,
-      D={pos:0,vel:0,to:null,drag:null,tick:0,mine:false};
+      D={pos:0,an:null,to:null,drag:null,tick:0,mine:false};
   // seven numbers on the drum, the bright one between the lines
   for(var k=0;k<7;k++){var d=document.createElement('div');d.className=k===3?'it f':'it';d.setAttribute('aria-hidden','true');el.appendChild(d);pool.push(d);}
   el.setAttribute('aria-valuemin',o.txt(base[0]));el.setAttribute('aria-valuemax',o.txt(base[n]));
@@ -26367,14 +26935,14 @@ function barrel(el,o){
     V=base.concat(a.filter(function(v,i){return base.indexOf(v)<0&&a.indexOf(v)===i;})).sort(function(x,y){return x-y;});
     n=V.length-1;D.pos=D.tick=V.indexOf(on);
   }
-  function stop(v){var was=V[D.at()];D.drag=null;D.vel=0;D.to=null;among([was,v],was);}
+  function stop(v){var was=V[D.at()];D.drag=null;D.an=null;D.to=null;among([was,v],was);}
   D.type=function(){
     if(D.typing())return;
     var t=document.createElement('input'),done=false;t._d=D;
     t.className='ed-typein';t.inputMode=o.dec?'decimal':'numeric';t.maxLength=o.len||3;t.enterKeyHint='done';t.setAttribute('aria-label','Type the '+el.getAttribute('aria-label').toLowerCase());
     t.value=o.raw?o.raw():o.txt(D.val());
     box.appendChild(t);t.focus();t.select();
-    t.oninput=function(){var c=t.value.replace(o.dec?/[^\d.,]/g:/[^\d:]/g,'');if(c!==t.value)t.value=c;if(o.live)o.on(false);};
+    t.oninput=function(){var c=t.value.replace(o.dec?/[^\d.,]/g:/[^\d:]/g,'');if(o.fmt)c=o.fmt(c);if(c!==t.value)t.value=c;if(o.live)o.on(false);};
     t.onblur=function(){if(done)return;done=true;var v=o.read(t.value);t.remove();if(v!==null){D.roll(v);o.on(false);}};   // his before the barrel gets there
     t.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();e.stopPropagation();t.blur();}};
   };
@@ -26395,10 +26963,10 @@ function barrel(el,o){
   function loop(now){
     raf=0;var dt=prev?Math.min(3,(now-prev)/16.7):1,busy=false;prev=now;
     if(D.drag)busy=true;
-    else if(Math.abs(D.vel)>0.004){var p=D.pos+D.vel*dt;D.pos=lim(p);D.vel=p!==D.pos?0:D.vel*Math.pow(.95,dt);busy=true;}
+    else if(D.an){D.pos=barAt(D.an,now);if(D.pos===D.an.b)D.an=null;busy=true;}
     else{
       var to=D.to!==null?D.to:Math.round(D.pos),dd=to-D.pos;
-      if(Math.abs(dd)<0.003){D.pos=to;D.to=null;D.vel=0;}else{D.pos+=dd*Math.min(1,(Math.abs(dd)>12?.16:.2)*dt);busy=true;}
+      if(Math.abs(dd)<0.003){D.pos=to;D.to=null;}else{D.pos+=dd*Math.min(1,(Math.abs(dd)>12?.16:.2)*dt);busy=true;}
     }
     var r=Math.round(D.pos);
     if(r!==D.tick){D.tick=r;if(D.mine){try{sfx(function(t){pt(t,1800,0.025,0.045,'square');});}catch(e){}vib(6);}}
@@ -26409,17 +26977,18 @@ function barrel(el,o){
     if(busy)raf=requestAnimationFrame(loop);else prev=0;
   }
   function kick(){if(!raf){prev=0;raf=requestAnimationFrame(loop);}}
-  D.go=function(i){D.vel=0;D.to=lim(i);kick();};
+  D.go=function(i){D.an=null;D.to=lim(i);kick();};
   D.roll=function(v){stop(v);D.mine=true;D.go(V.indexOf(v));};
   D.set=function(v,roll){
     D.mine=false;
     if(roll&&MOTION!=='off'){stop(v);D.go(V.indexOf(v));}
     else{stop(v);among([v],v);paint();}
   };
-  D.halt=function(){var i=D.at();D.drag=null;D.vel=0;D.to=null;D.pos=i;D.mine=false;paint();};
+  D.halt=function(){var i=D.at();D.drag=null;D.an=null;D.to=null;D.pos=i;D.mine=false;paint();};
   el.onpointerdown=function(e){
     if(D.drag||e.isPrimary===false||e.target.className==='ed-typein')return;
-    initAudio();D.mine=true;D.drag={y:e.clientY,y0:e.clientY,t0:performance.now(),far:0,h:[],spin:Math.abs(D.vel)>0.02};D.vel=0;D.to=null;
+    var t=performance.now();
+    initAudio();D.mine=true;D.drag={y:e.clientY,y0:e.clientY,t0:t,far:0,h:[{d:0,t:t}],spin:!!D.an&&Math.abs(D.an.b-D.pos)>.06};D.an=null;D.to=null;
     try{el.setPointerCapture(e.pointerId);}catch(x){}kick();
   };
   el.onpointermove=function(e){
@@ -26435,8 +27004,7 @@ function barrel(el,o){
       if(mid&&o.flip){D.go((D.at()+1)%(n+1));return;}
       D.go(Math.round(D.pos)+(mid?0:off>0?1:-1));if(mid)D.type();return;
     }
-    if(e.type==='pointerup'&&h.length>1&&performance.now()-h[h.length-1].t<60)
-      D.vel=Math.max(-3,Math.min(3,h.reduce(function(a,x){return a+x.d;},0)/Math.max(16,h[h.length-1].t-h[0].t)*16));
+    if(e.type==='pointerup'&&h.length&&performance.now()-h[h.length-1].t<60)D.an=barLand(D.pos,h,n);
     kick();
   };
   el.onwheel=function(e){e.preventDefault();D.mine=true;D.go(D.at()+(e.deltaY<0?1:-1));};
@@ -26545,7 +27113,7 @@ function exLogged(wk,id){
   return !!(A&&A.entries[id]&&A.entries[id].some(function(x){return x;}));
 }
 function exBlockOf(wk,id){
-  var bl=edBlocks(wk),out=null,at=-1;
+  var bl=edBlocks(wk).filter(function(b){b.ids=edOwn(b.ids);return b.ids.length;}),out=null,at=-1;
   bl.forEach(function(b,n){if(b.ids.indexOf(id)>=0){out=b;at=n;}});
   return {blocks:bl,blk:out,at:at};
 }
@@ -26558,13 +27126,12 @@ function exBlockOf(wk,id){
 // custom copy for the builder to edit.
 var SESSEDIT=null;
 function sessionEdit(id){
-  if(!SESSEDIT||SESSEDIT.wk!==CUR)SESSEDIT={wk:CUR,snap:JSON.stringify(DB.custom[CUR])};
   // The plan as it stood before the edit rides in the open session as well as in memory
   // (v5.290). Android killing the app between the edit and Finish used to lose it, so the
   // question was never asked and a change meant for today became permanent without a word.
-  try{var A0=DB.active[CUR];if(A0&&!A0.esnap){A0.esnap=SESSEDIT.snap;saveDB();}}catch(e){}
+  ssnSnap();saveDB();
   SESSEDIT.on=true;
-  stopHold();
+  stopHold();undoHide();                     // an Undo on the workout is not one in here
   // Where he stood, how many sets each lift had, and which lift he is about to change (v5.461).
   var E=SESSEDIT,sv=document.getElementById('session'),el=null,ri=-1,r0;
   E.at=id||'';E.top=sv.scrollTop;E.n={};E.p={};
@@ -26573,7 +27140,7 @@ function sessionEdit(id){
   sv.classList.remove('on');
   openMake(CUR,CUR);
   if(LP.fired)openHeld('make');              // letting go is not a tap on the set that is now under the finger
-  MK.rows.forEach(function(r){E.p[mkSlotOf(r)]=r.n||1;});
+  E.s=MK.rows.map(function(r){E.p[mkSlotOf(r)]=r.n||1;return [r,mkSlotOf(r)];});
   // Opens ON the lift that was held, or on Add an exercise when that was the intent. It used to show
   // the top of the list first and jump a moment later.
   if(id){ri=mkRowOf(id);if(ri>=0)el=document.querySelectorAll('#mkBody .mk-row')[ri];}
@@ -26602,10 +27169,29 @@ function mkToday(r){
   for(k in w)if(k!==s&&mkFam(k)===s)x=w[k];
   return x&&x!==r.id&&EX[x]?EX[x].name:'';
 }
+// What was moved or taken out in the builder takes today's sets with it (v5.467). A lift that comes twice is
+// filed by its place, so after a move the sets stood under the other one, and those of a lift that was
+// removed ("Its sets go with it.") stayed in the count and went into the history.
+function ssnRows(E){
+  var A=DB.active[CUR],gone={},any=false,k,f,go;
+  if(!E.s||!A)return;
+  go=ssnPlaces(E.s.map(function(x){var on=MK.rows.indexOf(x[0])>=0;if(!on){gone[x[1]]=1;any=true;}return [x[1],on?mkSlotOf(x[0]):null];}));
+  E.s=null;
+  if(any){
+    var sp=A.split||{},all={};
+    [A.entries,A.draft,A.swaps,sp.n,sp.off,sp.rows].forEach(function(o){for(k in o||{})all[k]=1;});
+    for(k in all)if(gone[mkFam(k)]){ssnWipe(k);if(sp.rows)delete sp.rows[k];}
+    if(SF.id&&gone[mkFam(SF.id)]){clearTimeout(SF.t);SF.id=null;}
+  }
+  f=go();if(!f)return;
+  function re(o){var n={};for(k in o||{})n[f(k)]=o[k];return n;}
+  E.n=re(E.n);E.p=re(E.p);E.at=f(E.at||'');
+}
 // Back from the builder ON the lift that got another set, with that set lit and at the weight he is on
 // today. Until v5.461 a lift he had finished stayed folded with the new set inside it, the next lift
 // stood open, and a level up was offered on the one that was not finished any more.
 function sessionBack(){
+  ssnRows(SESSEDIT);
   var E=SESSEDIT,A=DB.active[CUR],n={},fam={},was=E.n||{},plan=E.p||{},k,at,i,row,sv=document.getElementById('session'),top=E.n?E.top:sv.scrollTop;
   // A lift swapped today, or cut in two by a swap, keeps a number of sets of its own for today. A set
   // added to its row, or taken out, has to be added or taken out there too, or nothing happens.
@@ -26639,6 +27225,7 @@ function sessionBack(){
 function openExEdit(id){
   if(!CUR)return;
   if(DB.custom[CUR]){sessionEdit(id);return;}
+  if(!exRef(CUR,id))id=mkFam(id);              // the lift that stands in after a swap has the sheet of the one it followed
   var wk=CUR,ref=exRef(wk,id);
   if(!ref)return;
   var cur=R(ref,wk),b=exBlockOf(wk,id);
@@ -27070,9 +27657,18 @@ function axAdd(){
   }else if(ctx==='sess')axToSession(ids);
   else{
     var one=ids.length===1;
+    function put(keep){
+      var wk=CUR,A=DB.active[wk],was=JSON.stringify([DB.dayEdit||{},A.edit||null]);
+      ids.forEach(function(id){exAddWrite(id,keep);});axShow(ids);
+      undoOffer(one?EX[ids[0]].name+' added.':ids.length+' exercises added.',function(){
+        if(!ssnSame(wk,A)||ids.some(function(id){return exLogged(wk,id);}))return;
+        var w=JSON.parse(was);DB.dayEdit=w[0];if(w[1])A.edit=w[1];else delete A.edit;
+        saveDB();ssnDraw('',-1);
+      });
+    }
     ask((one?EX[ids[0]].name+' goes':'These '+ids.length+' go')+' to the end of this workout with '+(one?'its':'their')+' usual targets.',
-      function(){ids.forEach(function(id){exAddWrite(id,true);});axShow(ids);},one?'Add it permanently?':'Add them permanently?','Add permanently',null,
-      {label:'Just today',fn:function(){ids.forEach(function(id){exAddWrite(id,false);});axShow(ids);}});
+      function(){put(true);},one?'Add it permanently?':'Add them permanently?','Add permanently',null,
+      {label:'Just today',fn:function(){put(false);}});
   }
 }
 // A workout of his own, mid session. The builder does the writing so the rows are shaped exactly
@@ -27082,14 +27678,22 @@ function axAdd(){
 function axToSession(ids){
   var wk=CUR;
   if(!wk||!DB.custom[wk]||!DB.active[wk])return;
-  if(!SESSEDIT||SESSEDIT.wk!==wk)SESSEDIT={wk:wk,snap:JSON.stringify(DB.custom[wk])};
-  try{var A0=DB.active[wk];if(A0&&!A0.esnap){A0.esnap=SESSEDIT.snap;saveDB();}}catch(e){}
+  ssnSnap();saveDB();
   SESSEDIT.on=true;
   stopHold();
   openMake(wk,wk);
   ids.forEach(function(id){mkAddEx(id);});
   mkCommit();
-  axShow(ids);
+  axShow(ids);axUndo(ids);
+}
+// Added by accident (v5.467, owner): one tap takes it off again. A lift with a set on it by then stays.
+function axUndo(ids){
+  var wk=CUR,A=DB.active[wk],one=ids.length===1;
+  undoOffer(one?EX[ids[0]].name+' added.':ids.length+' exercises added.',function(){
+    if(!ssnSame(wk,A))return;
+    ids.slice().reverse().forEach(function(id){if(ssnLift(id)&&!exLogged(wk,id))ssnOut(id);});
+    saveDB();ssnDraw('',-1);
+  });
 }
 function axShow(ids){axGlow(function(){return ids.map(function(id){return document.getElementById('exc-'+id);}).filter(Boolean);});}
 // What was just added comes forward and stays lit for a moment, in a workout and in the builder.
@@ -27521,15 +28125,24 @@ function blkEnd(ev){
   d.el.classList.remove('dragging');
   document.getElementById('sBody').classList.remove('rearrange');
   var moved=d.mv&&d.to!=null&&d.to!==d.i&&!(ev&&ev.type==='pointercancel')&&Date.now()-(d.at||0)>=450;
-  if(moved){
-    var bl=edBlocks(CUR);
-    bl.splice(d.to,0,bl.splice(d.i,1)[0]);
-    edWritePlan(CUR,bl);
-    renderSession();
-  }
+  if(moved)k=blkPut(d.i,d.to);
   var back=document.querySelector('#sBody .blk[data-k="'+k+'"]');
   if(back&&d.sc)d.sc.scrollTop+=back.getBoundingClientRect().top-drop;
   if(moved)try{sfxLog();}catch(e){}
+}
+
+// The block at i goes to where the one at j is. The two halves of a lift cut in two by a swap stay together,
+// whichever one he drags. Answers with the name the block goes by now.
+function blkPut(i,j){
+  var bl=edBlocks(CUR),me=bl.splice(i,1)[0],p,f;
+  ssnSnap();                                 // a change like any other: Finish asks if it stays
+  bl.splice(j,0,me);
+  if(splitSlot(me.k)&&(p=bl.filter(function(b){return b.ids.indexOf(mkFam(me.k))>=0;})[0])&&p!==me){
+    bl.splice(bl.indexOf(p),1);bl.splice(bl.indexOf(me),0,p);
+  }
+  f=edOrder(CUR,bl);
+  renderSession();
+  return f?f(me.k):me.k;
 }
 
 // Same gesture the week cards use, so there is one way to reshape anything in the app.
@@ -27538,7 +28151,7 @@ function bindExHold(){
     var id=(el.id||'').replace(/^exc-/,'');
     if(!id)return;
     el.addEventListener('pointerdown',function(ev){
-      if(ev.target.closest('input,button,a,.ex-swap,.lvl,.exdrag,textarea'))return;
+      if(ev.target.closest('input,button,a,.ex-swap,.lvl,.exdrag,textarea,.srow'))return;   // a set has a hold of its own (SHOLD)
       LP.fired=false;LP.x=ev.clientX;LP.y=ev.clientY;
       clearTimeout(LP.t);
       LP.t=setTimeout(function(){
@@ -27759,7 +28372,9 @@ function pyroSpeak(root){
 // He is three pieces: a body that squashes, stretches and leans with how fast it is going, and two
 // hands that trail behind it. A hand that has hold of something stays exactly on it while the body
 // works around it, which is what makes it a grip and not a drawing passing by.
-// Nothing he does is kept: the workout he carries is the real card, set back in the place it left.
+// Nothing he does is kept. A workout he moves stays on its new day until he is back in his bubble, and then
+// the week is drawn again the way it is (v5.467, owner: "it leaves it back at the original day, so it doesn't
+// really show that it's moving").
 // The first touch anywhere ends the act. With animations off he stands by the thing and points, as
 // before. On Low, which is what a new phone starts on, he does play: this is the lesson, not the ground.
 var PYA=null,PYK=.62;
@@ -27875,25 +28490,51 @@ function pyaMake(b){
   A.go=function(){A.face('smile','dot');requestAnimationFrame(fr);};
   return A;
 }
-// The day he carries a workout to: a circle with nothing on it, in sight, a good way to one side.
+// The day he carries a workout to. Three days off, so it is plain that it went somewhere (owner: "from Monday
+// to Thursday, a significant jump"), with nothing on it when there is one, and rather still to come.
 function pyaDay(el){
-  var g=el.querySelector('.carddrag').getBoundingClientRect(),gx=g.left+g.width/2,own=el.closest('.daybox').getAttribute('data-day'),best=null,far=1e9;
+  var own=el.closest('.daybox').getAttribute('data-day'),js={},best=null,far=1e9,now=new Date().getDay();
+  DAYS.forEach(function(x){js[x.k]=x.js;});
   [].forEach.call(document.querySelectorAll('#weekCards .wd-s:not(.tray) .wd-d'),function(q){
     var k=q.getAttribute('data-day'),n=(DB.days[k]||[]).filter(function(x){return x!=='rest';}).length,r=q.querySelector('.wd-o').getBoundingClientRect(),
-        x=r.left+r.width/2,y=r.top+r.height/2,d=Math.abs(Math.abs(x-gx)-130)+n*300;
+        y=r.top+r.height/2,d=Math.abs(Math.abs(js[k]-js[own])-3)*10+n*25+(q.classList.contains('f')?20:0)+(js[k]<now?12:0);
     if(k===own||n>=DAY_MAX||y<70||d>=far)return;
-    far=d;best={x:x,y:y,el:q};
+    far=d;best={x:r.left+r.width/2,y:y,el:q,k:k};
   });
   return best;
+}
+// The week as it looks with this workout on another day. Only the drawing: the plan itself is back before
+// this is over, so nothing that saves ever sees it.
+function pyaWeek(id,from,to){
+  var was=DB.days,D={},w=document.getElementById('weekCards'),t=document.createElement('div'),k;
+  for(k in was)D[k]=(was[k]||[]).slice();
+  D[from]=(D[from]||[]).filter(function(x){return x!==id;});D[to]=(D[to]||[]).filter(function(x){return x!=='rest';}).concat([id]);
+  try{DB.days=D;t.innerHTML=wdBoard(nextUpDay());}finally{DB.days=was;}
+  [].forEach.call(w.querySelectorAll('.wd-s,.daybox'),function(e){e.remove();});
+  while(t.firstChild)w.appendChild(t.firstChild);
+}
+// And the way it is. The two days and the open one come back softly, the rest never changed.
+function pyaWeekBack(from,to){
+  renderHome();
+  if(cardMoves())['.wd-d[data-day="'+from+'"] .wd-o','.wd-d[data-day="'+to+'"] .wd-o','.daybox.on'].forEach(function(q){
+    var e=document.querySelector('#weekCards '+q);if(e)e.animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out'});});
 }
 // The three lines. He gets both hands on them, the first pull goes nowhere, and then up it comes.
 async function pyaGrip(A,el){
   var ln=el.querySelector('.carddrag svg'),g=ln.getBoundingClientRect(),c=el.getBoundingClientRect(),gx=g.left+g.width/2,gy=g.top+g.height/2,
-      day=pyaDay(el),up=c.top>92,sx=Math.min(window.innerWidth-24,gx-5),sy=up?c.top+5:c.bottom+46,H={x:gx,y:gy,vx:0,vy:0},d=null,og=el.style.transformOrigin;
+      day=pyaDay(el),up=c.top>92,sx=Math.min(window.innerWidth-24,gx-5),sy=up?c.top+5:c.bottom+46,H={x:gx,y:gy,vx:0,vy:0},d=null,og=el.style.transformOrigin,
+      id=el.getAttribute('data-base'),own=el.closest('.daybox').getAttribute('data-day'),put=false;
   if(day===null)return false;
   // the lines first, then the picture that comes up out of the card, by its rim
   function hold(i){return function(){var a=d?d.lean/57.3:0,o=(i?1:-1)*(d?25*d.scale:8.5),v=d?-17*d.scale:0;return {x:H.x+o*Math.cos(a)-v*Math.sin(a),y:H.y+o*Math.sin(a)+v*Math.cos(a)};};}
-  A.off=function(){ln.classList.remove('pa-lit');day.el.classList.remove('ov');el.style.transformOrigin=og;if(d&&CDRAG===d)cardHome();};
+  // finger: a touch ended it. The week waits for that finger, or what it pressed would be gone from under it.
+  A.off=function(finger){
+    ln.classList.remove('pa-lit');day.el.classList.remove('ov');el.style.transformOrigin=og;if(d&&CDRAG===d)cardHome();
+    if(!put)return;put=false;
+    var n=0,back=function(){if(!n++)setTimeout(function(){pyaWeekBack(own,day.k);},finger?60:0);};
+    if(!finger){pyaWeekBack(own,day.k);return;}
+    document.addEventListener('pointerup',back,{capture:true,once:true});document.addEventListener('pointercancel',back,{capture:true,once:true});
+  };
   await A.leap(sx,sy,{k:PYK});
   if(up)el.animate([{transform:'none'},{transform:'translateY(3px)'},{transform:'none'}],{duration:230,easing:'ease-out'});
   await A.tw(150);
@@ -27928,22 +28569,28 @@ async function pyaGrip(A,el){
   // over to that day in one jump, and it lights under him
   var ox=gx-sx,oy=gy-sy+(up?5:-3);
   await A.leap(day.x-ox,day.y-oy,{k:PYK,up:30,pre:190});
-  A.face('grin','joy');A.you();A.qv=3;
-  await A.tw(620,function(u){A.y=day.y-oy+Math.sin(u*Math.PI*2)*2.5;});
-  A.face('smile','dot');A.look(sx,gy);
-  await A.leap(sx,sy-13,{k:PYK,up:26,pre:150});
-  // and back exactly where it was
-  A.step=null;A.let();cardHome();d=null;ln.classList.remove('pa-lit');A.face('grin','joy');
-  await A.tw(190,function(u){A.y=sy-13+13*u;},pyaIn);
-  A.q=.7;A.puff(A.x,A.y-1,7);A.held=false;
-  await A.tw(130);
+  A.face('grin','dot');A.look(day.x,day.y);
+  await A.tw(200);
+  // He lets go, and it lands there the way a real one does: the day takes the picture and the one it came
+  // from is empty.
+  A.step=null;A.let();cardOff(d);ln.classList.remove('pa-lit');
+  pyaWeek(id,own,day.k);put=true;
+  var to=document.querySelector('#weekCards .wd-d[data-day="'+day.k+'"] .wd-o'),q=to.getBoundingClientRect(),nx=q.left+q.width/2,ny=q.top+q.height/2,x0=A.x,y0=A.y;
+  await new Promise(function(ok){chipFly(d,to,true,ok);});
+  if(PYA!==A)return false;
+  if(MOTION!=='full')A.spark(nx,ny-14,13,42);
+  A.wave(nx,ny,58);
+  A.face('grin','joy');A.you();A.qv=6;A.arms(-3,-27,3,-27);
+  await A.tw(420,function(u){A.x=pyaMix(x0,nx-ox,u);A.y=pyaMix(y0,ny-oy,u)-13*Math.sin(Math.PI*u);});
+  A.q=.74;A.puff(A.x,A.y-1,5);A.arms();
+  await A.tw(260);
   // dusts his hands
   var cl=0;
   [0,1].forEach(function(i){A.grab(i,function(){var w=Math.abs(Math.sin(cl*Math.PI*2.5))*9;return {x:A.x+(i?1:-1)*(5+w),y:A.y-15+(i?-1:1)*w*.3,flat:1};},i?-24:24);});
   A.face('smile','joy');
-  await A.tw(480,function(u){var o=Math.floor(cl*2.5);cl=u;if(Math.floor(u*2.5)!==o)A.puff(A.x,A.y-17,4,13);});
-  A.let();
-  await A.tw(60);
+  await A.tw(520,function(u){var o=Math.floor(cl*2.5);cl=u;if(Math.floor(u*2.5)!==o)A.puff(A.x,A.y-17,4,13);});
+  A.let();A.face('grin','dot');A.look(nx,ny+20);
+  await A.tw(330);
   return true;
 }
 // The anvil. A tap to find the spot, then he puts his back into it, and the set lights the way it does
@@ -28065,10 +28712,10 @@ function pyaPlay(k){
   return true;
 }
 // Over: the real things are let go of, and he is back in his bubble. told is an act that ran to its end.
-function pyaStop(told){
+function pyaStop(told,finger){
   var A=PYA;if(!A)return;
   PYA=null;
-  try{if(A.off)A.off();}catch(e){}
+  try{if(A.off)A.off(finger);}catch(e){}
   if(told)A.st.remove();else{A.st.style.transition='opacity .14s';A.st.style.opacity=0;setTimeout(function(){A.st.remove();},160);}
   var e=document.getElementById('hintBar');e.classList.remove('fly','act');
   hintRelax();hintTurn(told);
@@ -28191,12 +28838,10 @@ var WZ={
   goal:[
     '<svg class="mo-shine" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M49.3 8.0L50.7 8.5L53.7 13.9L57.1 17.8L56.1 61.1L51.2 61.1L50.2 14.9L49.3 15.4L48.3 61.1L43.4 61.1L42.4 17.8L47.3 11.9L49.3 8.0ZM33.5 61.1L35.0 61.1L36.5 63.0L63.0 63.0L64.0 61.5L66.0 61.1L68.9 65.5L66.0 68.9L64.5 68.9L63.0 66.9L36.5 66.9L35.0 68.9L33.5 68.9L31.1 66.0L31.1 64.5L33.5 61.1ZM46.3 69.4L53.2 69.4L53.2 73.8L46.3 71.4L46.3 69.4ZM46.3 72.8L53.2 75.3L53.2 78.7L46.8 76.3L46.3 72.8ZM46.3 77.8L53.2 80.2L53.2 81.7L49.3 81.7L46.8 80.7L46.3 77.8ZM46.3 83.2L53.7 83.2L55.6 86.1L53.7 90.5L50.2 92.0L46.8 91.0L44.4 87.6L44.4 85.6L46.3 83.2Z"/></svg>',
     '<svg class="mo-still" viewBox="0 0 100 100" fill="currentColor"><defs><clipPath id="armc"><path fill-rule="evenodd" d="M35.6 9.9L40.6 16.0L47.8 18.8L52.2 18.8L58.8 16.6L62.7 13.2L64.4 9.9L68.8 12.7L66.0 18.8L56.1 23.2L48.9 24.3L39.5 21.5L32.9 17.7L31.8 12.1L35.6 9.9ZM27.9 13.2L30.1 13.2L32.3 22.1L32.3 24.3L29.0 25.4L26.8 24.9L24.6 16.0L25.1 14.4L27.9 13.2ZM70.4 13.2L75.4 14.4L73.2 25.4L67.7 24.3L70.4 13.2ZM22.4 15.5L23.5 16.0L25.7 26.0L21.8 34.8L16.3 33.7L9.7 30.4L9.7 28.7L13.5 22.1L17.9 17.7L22.4 15.5ZM77.1 15.5L82.1 17.1L86.5 21.5L90.3 28.2L90.3 30.4L80.4 34.8L78.2 34.3L74.9 27.1L74.9 23.2L77.1 15.5ZM28.4 19.9L27.3 21.0L27.9 22.6L30.1 22.6L30.1 19.9L28.4 19.9ZM71.0 19.9L69.9 20.4L69.9 22.1L72.1 22.6L72.7 20.4L71.0 19.9ZM33.4 20.4L41.7 24.3L48.9 26.0L49.4 27.1L48.9 40.9L43.9 44.2L35.6 46.4L31.2 46.4L27.9 44.8L23.5 38.1L26.2 28.2L27.3 27.1L34.5 25.4L33.4 20.4ZM65.5 20.4L66.6 20.4L65.5 24.9L72.7 27.1L76.5 35.9L76.5 38.7L74.9 42.0L68.8 46.4L64.4 46.4L56.1 44.2L52.8 42.5L51.1 40.3L51.1 26.5L61.1 23.2L65.5 20.4ZM10.2 32.6L20.7 37.0L17.9 43.6L13.0 42.0L8.0 38.1L10.2 32.6ZM89.2 32.6L90.9 34.3L92.0 38.1L87.0 42.0L82.1 43.6L79.3 37.0L89.2 32.6ZM32.3 39.8L31.8 42.5L34.0 42.5L34.5 40.3L32.3 39.8ZM66.6 39.8L65.5 40.3L65.5 42.0L68.2 42.5L68.2 39.8L66.6 39.8ZM51.7 43.6L58.8 47.0L67.7 48.1L67.7 53.6L66.6 54.7L59.9 54.7L51.7 52.5L51.7 43.6ZM25.1 44.2L27.3 46.4L30.7 47.5L30.1 51.4L31.2 54.7L28.4 54.1L26.2 51.9L25.1 44.2ZM46.7 44.2L49.4 44.8L48.9 52.5L40.1 54.7L32.9 54.1L31.8 51.9L32.9 48.1L39.5 47.5L46.7 44.2ZM74.3 44.2L74.9 49.2L73.2 53.0L68.8 54.7L69.9 52.5L69.3 48.1L72.1 47.0L74.3 44.2ZM46.1 54.7L49.4 55.3L49.4 62.4L47.8 64.1L36.7 63.5L33.4 60.2L34.0 56.9L46.1 54.7ZM51.1 54.7L66.6 56.9L66.6 60.8L63.3 63.5L52.2 64.1L51.1 63.5L51.1 54.7ZM29.0 55.8L31.8 56.9L31.8 60.8L34.0 63.5L33.4 68.0L30.1 66.9L29.0 55.8ZM71.0 55.8L71.6 58.0L69.9 66.9L67.1 68.5L66.0 63.5L68.2 60.8L68.2 56.9L71.0 55.8ZM35.6 64.6L40.6 65.8L48.9 65.8L48.9 74.0L42.3 72.9L35.6 70.2L35.6 64.6ZM63.3 64.6L65.5 66.3L65.5 68.5L63.8 70.7L56.1 73.5L51.1 74.0L51.7 65.8L59.4 65.8L63.3 64.6ZM30.1 69.1L38.4 73.5L48.3 75.7L49.4 77.4L49.4 81.8L42.8 81.8L32.9 76.8L29.0 73.5L30.1 69.1ZM68.8 69.1L70.4 69.6L71.6 72.4L68.8 75.7L58.8 81.2L51.1 82.3L51.7 75.7L61.6 73.5L68.8 69.1ZM27.3 74.6L39.5 82.3L50.0 84.5L62.2 81.8L69.3 77.4L71.6 74.6L73.2 74.6L74.9 77.9L68.8 84.0L61.6 87.9L56.1 89.5L48.3 90.1L37.3 87.3L32.3 84.5L25.7 78.5L27.3 74.6Z"/></clipPath></defs><path fill-rule="evenodd" d="M35.6 9.9L40.6 16.0L47.8 18.8L52.2 18.8L58.8 16.6L62.7 13.2L64.4 9.9L68.8 12.7L66.0 18.8L56.1 23.2L48.9 24.3L39.5 21.5L32.9 17.7L31.8 12.1L35.6 9.9ZM27.9 13.2L30.1 13.2L32.3 22.1L32.3 24.3L29.0 25.4L26.8 24.9L24.6 16.0L25.1 14.4L27.9 13.2ZM70.4 13.2L75.4 14.4L73.2 25.4L67.7 24.3L70.4 13.2ZM22.4 15.5L23.5 16.0L25.7 26.0L21.8 34.8L16.3 33.7L9.7 30.4L9.7 28.7L13.5 22.1L17.9 17.7L22.4 15.5ZM77.1 15.5L82.1 17.1L86.5 21.5L90.3 28.2L90.3 30.4L80.4 34.8L78.2 34.3L74.9 27.1L74.9 23.2L77.1 15.5ZM28.4 19.9L27.3 21.0L27.9 22.6L30.1 22.6L30.1 19.9L28.4 19.9ZM71.0 19.9L69.9 20.4L69.9 22.1L72.1 22.6L72.7 20.4L71.0 19.9ZM33.4 20.4L41.7 24.3L48.9 26.0L49.4 27.1L48.9 40.9L43.9 44.2L35.6 46.4L31.2 46.4L27.9 44.8L23.5 38.1L26.2 28.2L27.3 27.1L34.5 25.4L33.4 20.4ZM65.5 20.4L66.6 20.4L65.5 24.9L72.7 27.1L76.5 35.9L76.5 38.7L74.9 42.0L68.8 46.4L64.4 46.4L56.1 44.2L52.8 42.5L51.1 40.3L51.1 26.5L61.1 23.2L65.5 20.4ZM10.2 32.6L20.7 37.0L17.9 43.6L13.0 42.0L8.0 38.1L10.2 32.6ZM89.2 32.6L90.9 34.3L92.0 38.1L87.0 42.0L82.1 43.6L79.3 37.0L89.2 32.6ZM32.3 39.8L31.8 42.5L34.0 42.5L34.5 40.3L32.3 39.8ZM66.6 39.8L65.5 40.3L65.5 42.0L68.2 42.5L68.2 39.8L66.6 39.8ZM51.7 43.6L58.8 47.0L67.7 48.1L67.7 53.6L66.6 54.7L59.9 54.7L51.7 52.5L51.7 43.6ZM25.1 44.2L27.3 46.4L30.7 47.5L30.1 51.4L31.2 54.7L28.4 54.1L26.2 51.9L25.1 44.2ZM46.7 44.2L49.4 44.8L48.9 52.5L40.1 54.7L32.9 54.1L31.8 51.9L32.9 48.1L39.5 47.5L46.7 44.2ZM74.3 44.2L74.9 49.2L73.2 53.0L68.8 54.7L69.9 52.5L69.3 48.1L72.1 47.0L74.3 44.2ZM46.1 54.7L49.4 55.3L49.4 62.4L47.8 64.1L36.7 63.5L33.4 60.2L34.0 56.9L46.1 54.7ZM51.1 54.7L66.6 56.9L66.6 60.8L63.3 63.5L52.2 64.1L51.1 63.5L51.1 54.7ZM29.0 55.8L31.8 56.9L31.8 60.8L34.0 63.5L33.4 68.0L30.1 66.9L29.0 55.8ZM71.0 55.8L71.6 58.0L69.9 66.9L67.1 68.5L66.0 63.5L68.2 60.8L68.2 56.9L71.0 55.8ZM35.6 64.6L40.6 65.8L48.9 65.8L48.9 74.0L42.3 72.9L35.6 70.2L35.6 64.6ZM63.3 64.6L65.5 66.3L65.5 68.5L63.8 70.7L56.1 73.5L51.1 74.0L51.7 65.8L59.4 65.8L63.3 64.6ZM30.1 69.1L38.4 73.5L48.3 75.7L49.4 77.4L49.4 81.8L42.8 81.8L32.9 76.8L29.0 73.5L30.1 69.1ZM68.8 69.1L70.4 69.6L71.6 72.4L68.8 75.7L58.8 81.2L51.1 82.3L51.7 75.7L61.6 73.5L68.8 69.1ZM27.3 74.6L39.5 82.3L50.0 84.5L62.2 81.8L69.3 77.4L71.6 74.6L73.2 74.6L74.9 77.9L68.8 84.0L61.6 87.9L56.1 89.5L48.3 90.1L37.3 87.3L32.3 84.5L25.7 78.5L27.3 74.6Z"/><g clip-path="url(#armc)"><g class="arm-sheen"><rect x="-34" y="-30" width="30" height="160" fill="#fff1cf" opacity=".75" transform="rotate(22 50 50)"/><rect x="2" y="-30" width="7" height="160" fill="#fff1cf" opacity=".5" transform="rotate(22 50 50)"/></g></g></svg>',
-    '<svg class="mo-rise" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M41.6 32.2L61.4 32.2L79.2 34.7L88.5 38.1L90.5 40.1L90.5 42.1L86.6 44.1L85.1 41.6L76.2 38.6L55.9 36.7L27.3 38.1L17.4 40.6L13.9 42.6L13.4 44.1L12.0 44.1L9.5 42.1L9.5 40.1L12.0 38.1L19.9 35.2L41.6 32.2ZM91.5 43.1L92.0 57.4L90.5 58.9L78.2 62.4L62.8 63.3L62.8 49.5L85.6 46.5L90.5 44.6L91.5 43.1ZM8.0 43.6L11.0 45.6L16.9 47.5L33.7 49.5L34.2 63.3L20.4 62.4L9.5 58.9L8.0 57.4L8.0 43.6ZM38.6 45.6L58.9 45.6L60.9 47.5L60.9 64.8L57.9 67.8L39.1 67.8L37.6 66.8L35.7 64.8L35.7 48.5L38.6 45.6ZM40.6 49.5L40.1 54.0L38.1 54.9L38.1 58.4L40.1 59.4L40.1 63.8L56.4 63.8L56.4 49.5L40.6 49.5ZM84.1 52.0L82.6 53.0L82.6 54.4L83.6 55.4L86.1 55.4L86.6 52.5L84.1 52.0ZM75.7 53.5L74.2 54.4L74.2 55.9L74.7 56.9L76.7 57.4L78.2 56.4L78.2 54.4L75.7 53.5ZM67.3 54.0L65.8 54.9L65.8 56.9L68.3 57.9L69.8 55.4L68.8 54.0L67.3 54.0ZM40.1 54.9L49.5 54.9L50.5 56.9L49.5 58.4L40.1 58.4L39.1 56.9L40.1 54.9Z"/></svg>',
-    '<svg class="mo-rock" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M26.2 15.9L28.2 15.9L41.6 22.2L42.1 27.0L39.7 26.5L27.7 20.2L25.8 20.2L18.6 25.0L18.6 21.2L26.2 15.9ZM72.3 15.9L74.2 15.9L78.1 19.3L80.5 20.2L81.9 21.7L81.4 25.0L75.2 20.7L72.3 20.2L58.4 27.0L57.9 22.6L72.3 15.9ZM25.8 22.2L27.7 22.2L42.1 29.4L41.6 35.1L36.8 40.4L34.9 58.2L29.6 55.8L25.3 55.8L24.8 54.3L23.8 45.2L19.0 27.0L25.8 22.2ZM72.3 22.2L74.2 22.2L80.0 26.0L81.0 27.0L81.0 28.9L77.1 41.4L75.2 55.3L70.4 55.8L65.6 58.2L63.7 41.8L62.7 39.4L58.4 35.1L58.4 29.4L72.3 22.2ZM42.1 36.6L42.6 43.3L40.2 48.1L39.2 59.6L36.8 60.1L36.3 57.7L38.2 41.4L42.1 36.6ZM57.4 36.6L61.8 40.9L63.7 56.2L63.2 60.1L60.8 59.6L60.3 49.5L57.4 42.8L57.4 36.6ZM24.8 57.2L29.1 57.2L35.8 60.6L36.3 62.0L35.4 63.0L35.4 66.8L29.1 63.0L23.4 63.0L24.8 57.2ZM71.4 57.2L75.2 57.2L76.6 63.0L70.9 63.0L64.6 66.8L64.6 63.0L63.7 61.0L68.0 58.2L71.4 57.2ZM38.2 61.0L39.7 61.0L41.1 63.0L41.1 67.3L40.2 69.2L38.2 69.2L36.8 66.3L38.2 61.0ZM60.3 61.0L61.8 61.0L63.2 63.4L63.2 66.8L61.8 69.2L60.3 69.2L58.9 66.8L58.9 63.4L60.3 61.0ZM24.3 63.9L30.1 64.9L35.8 69.7L33.4 72.6L33.0 76.4L29.6 78.3L26.2 72.6L21.9 70.2L18.6 70.2L24.3 63.9ZM73.3 63.9L76.6 64.4L77.1 65.8L80.5 69.2L81.4 69.2L81.4 70.2L78.1 70.2L75.2 71.6L71.8 75.0L70.4 78.3L67.5 76.9L67.0 73.5L64.2 69.7L68.5 65.8L73.3 63.9ZM41.6 68.7L42.6 73.5L34.4 75.9L34.9 73.0L37.3 70.6L39.2 71.1L41.1 70.2L41.6 68.7ZM57.9 69.2L60.8 71.1L62.7 70.6L65.6 73.5L66.1 75.9L57.9 73.5L57.9 69.2ZM17.6 71.1L21.9 71.6L24.3 73.0L27.2 76.4L27.7 78.8L23.4 80.2L9.0 79.8L9.4 76.4L17.6 71.1ZM80.0 71.1L83.8 71.6L88.6 74.5L90.6 76.4L91.5 79.3L87.7 80.2L76.6 80.2L72.8 79.3L72.3 77.8L73.8 75.0L77.1 72.1L80.0 71.1ZM41.6 75.0L42.6 75.0L43.0 76.9L42.6 79.8L35.4 81.7L35.4 77.4L41.6 75.0ZM57.4 75.0L65.1 77.4L65.1 81.7L57.9 80.2L57.4 75.0ZM32.0 78.3L32.5 80.7L26.2 83.6L11.4 84.1L8.0 83.1L8.0 81.2L23.8 81.7L32.0 78.3ZM67.5 78.3L76.2 81.7L88.2 81.7L92.0 80.7L92.0 83.6L73.8 83.6L67.5 80.7L67.5 78.3Z"/></svg>',
     '<svg class="mo-still" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M50 7 86 18v29c0 23-15 38-36 47C29 85 14 70 14 47V18zM50 14 21 22.900V47c0 19 12 32 29 40 17-8 29-21 29-40V22.900zM50 71C36 61 29 53 29 43.500 29 36.500 34 32 39.500 32c4.500 0 8.500 2.500 10.500 7 2-4.500 6-7 10.500-7C66 32 71 36.500 71 43.500 71 53 64 61 50 71z"/></svg>'],
 };
-// the heart health shield, in the same steel and gold as the sword and the breastplate
-fcAdd(WZ.goal[4],'<g filter="url(#afShadow)"><path d="M50 7 86 18v29c0 23-15 38-36 47C29 85 14 70 14 47V18z" style="fill:url(#ahhG);stroke:#1a0f08;stroke-width:3;stroke-linejoin:round"/><path d="M50 15 78 23.500v23.500c0 18-11 30-28 38C33 77 22 65 22 47V23.500z" style="fill:url(#ahhS);stroke:#1a0f08;stroke-width:2.500;stroke-linejoin:round"/><path d="M50 15 78 23.500v23.500c0 18-11 30-28 38z" style="fill:#1c2636;opacity:.28"/><path d="M50 71C36 61 29 53 29 43.500 29 36.500 34 32 39.500 32c4.500 0 8.500 2.500 10.500 7 2-4.500 6-7 10.500-7C66 32 71 36.500 71 43.500 71 53 64 61 50 71z" style="fill:url(#ahhR);stroke:#3a0d08;stroke-width:2.500;stroke-linejoin:round"/><path d="M36 41c.6-2.600 2.400-4 4.600-4.200" style="fill:none;stroke:#ffd9d0;stroke-width:3;stroke-linecap:round"/></g>');
+// the shield with a heart on it, in the same steel and gold as the sword and the breastplate
+fcAdd(WZ.goal[2],'<g filter="url(#afShadow)"><path d="M50 7 86 18v29c0 23-15 38-36 47C29 85 14 70 14 47V18z" style="fill:url(#ahhG);stroke:#1a0f08;stroke-width:3;stroke-linejoin:round"/><path d="M50 15 78 23.500v23.500c0 18-11 30-28 38C33 77 22 65 22 47V23.500z" style="fill:url(#ahhS);stroke:#1a0f08;stroke-width:2.500;stroke-linejoin:round"/><path d="M50 15 78 23.500v23.500c0 18-11 30-28 38z" style="fill:#1c2636;opacity:.28"/><path d="M50 71C36 61 29 53 29 43.500 29 36.500 34 32 39.500 32c4.500 0 8.500 2.500 10.500 7 2-4.500 6-7 10.500-7C66 32 71 36.500 71 43.500 71 53 64 61 50 71z" style="fill:url(#ahhR);stroke:#3a0d08;stroke-width:2.500;stroke-linejoin:round"/><path d="M36 41c.6-2.600 2.400-4 4.600-4.200" style="fill:none;stroke:#ffd9d0;stroke-width:3;stroke-linecap:round"/></g>');
 function ezClock(min){
   var a=(min/60)*Math.PI*2-Math.PI/2;
   var x=26+13*Math.cos(a),y=26+13*Math.sin(a);
@@ -28233,8 +28878,8 @@ function ezDays(){
   return [[1,'One day','Dipping a toe in: one full session, and walks the rest of the week',WZ.days[0]],
           [2,'Two days','The least that still gets you somewhere',WZ.days[1]],
           [3,'Three days','The classic: a rest day between every workout',WZ.days[2]],
-          [4,'Four days','Each half of the body gets its own two days',WZ.days[3]],
-          [5,'Five days','A day for every part, weekend off',WZ.days[4]]].slice(0,ezNew()?3:5);
+          [4,'Four days','Two days on, one off, two on, and the weekend off',WZ.days[3]],
+          [5,'Five days','Monday to Friday, weekend off',WZ.days[4]]].slice(0,ezNew()?3:5);
 }
 // The line under each question went in v5.314 (owner: bloat for somebody who has just opened the
 // app). Two stay, because each explains a term the question cannot be answered without: what
@@ -28280,7 +28925,7 @@ var EZ_STEPS=[
    k:'len',opts:function(){return [
     [30,'30 minutes','The big lifts only. Nothing extra',WZ.len[0]],
     [45,'45 minutes','The big lifts plus a few smaller ones',WZ.len[1]],
-    [60,'60 minutes','Everything: big lifts, smaller ones, your middle, and a burner at the end',WZ.len[2]]];}},
+    [60,'60 minutes','Everything: big lifts, smaller ones and your middle',WZ.len[2]]];}},
   // A CONSTRAINT, not a preference - see the rule in CLAUDE.md. What you own changes which lift
   // fills a slot; it never changes which muscles the week trains. Asking "what do you want to
   // work" would; asking "what have you got" does not.
@@ -28297,9 +28942,10 @@ var EZ_STEPS=[
    k:'goal',opts:function(){return [
     ['strong','Get strong','Heavy weight, five reps at a time, long rests',WZ.goal[0]],
     ['muscle','Build muscle','Medium weight, 8 to 15 reps, steady pace',WZ.goal[1]],
-    ['lean','Lose weight','Exercises paired up to keep you moving, cardio to finish, and a daily walk',WZ.goal[2]],
-    ['heart','Heart health',EZ.days>2?'Cardio most days, light lifting twice a week':'Light lifting that ends on cardio, and a walk',WZ.goal[4]],
-    ['move','Just get moving','Lighter overall, shorter days, plus the daily walk',WZ.goal[3]]];}}
+    // One goal, not three (v5.467, owner: "we could just say get healthier, and we can recommend walking on
+    // some days as a workout ... but we do want to involve lifting"). Losing weight and a stronger heart ask
+    // for the same week, and lighter and shorter is what the first questions and the time already decide.
+    ['health','Get healthier','Lifting plus walks, good for your heart and your weight',WZ.goal[2]]];}}
 ];
 // into: 'days' places the week on the calendar (a first run has an empty one waiting);
 // 'saved' parks it in Saved workouts instead, because an existing user already HAS a week
@@ -28368,8 +29014,9 @@ function ezRender(){
 //         4 = upper/lower twice with varied second halves, 5 = PPL plus upper/lower);
 //   GOAL  writes the PRESCRIPTION per role - a strength week means fives on the bar and
 //         still twelves on the curls, because nobody strength-trains a lateral raise.
-// Weight loss is its own goal, not a rebadge: accessories pair into supersets for
-// density, every day ends on a cardio finisher, and the daily walk goes on the shelf.
+// Get healthier (v5.467) is lifting plus walks: full body days with a walk between them, never two lifting
+// days in a row, the small lifts paired up for anybody who is not new to this. This is a lifting app, so no
+// cardio machines and no minutes to reach.
 //
 // Starting weights are per lift at intermediate, scaled by level, rounded to real plates,
 // and deliberately modest: the first session sets the baseline and the level-up engine
@@ -28473,7 +29120,7 @@ function ezPickLift(role,level,own,used){
   return null;                                          // nothing fits: the slot drops
 }
 // Each day is roles with a ROLE CLASS: main / sec / acc / iso / core. Pairs in [] are
-// superset candidates - realised only for the weight-loss goal, ordinary rows otherwise.
+// superset candidates - realised only for Get healthier (ezPairs), ordinary rows otherwise.
 var EZ_DAYS={
   fullA:{n:'Full Body A',r:[['squat','main'],['hpress','main'],['hpull','sec'],[['sideD','iso'],['bicep','iso']],['core','core']]},
   fullB:{n:'Full Body B',r:[['hinge','main'],['vpress','sec'],['vpull','sec'],[['tricep','iso'],['hamI','iso']],['core2','core']]},
@@ -28495,21 +29142,21 @@ var EZ_DAYS={
   bhday:{n:'Bench Day',   r:[['hpress','main'],['hpull','sec'],['chestI','acc'],[['tricep','iso'],['tricep2','iso']]]},
   dlday:{n:'Deadlift Day',r:[['hinge','mainD'],['vpull','sec'],['hamI','acc'],[['gluteI','iso'],['core2','core']]]},
   ohday:{n:'Press Day',   r:[['vpress','main'],['incline','sec'],['sideD','acc'],[['rearD','iso'],['bicep','iso']]]},
-  // all cardio: two machines and the share of the time each one gets
-  cardA:{n:'Cardio A',c:[['treadwalk',.5],['cbike',.5]]},
-  cardB:{n:'Cardio B',c:[['ellip',.6],['rower',.4]]},
-  cardC:{n:'Cardio C',c:[['cbike',.5],['ellip',.5]]}
+  // no lifts, a walk: as long as the time he said he has
+  walk:{n:'Power Walk',walk:1}
 };
-// Cardio on a kit without machines is a brisk walk. A week that loses weight used to end every day on a
-// Stairmaster, in a living room too (v5.465).
-function ezBurn(id,n){return [ezCan(id,ezOwns())?id:'walk',{sets:n+' min',rest:''}];}
-function ezCardio(c){
-  var t=(EZ.len||45)<=30?25:(EZ.len||45)<60?40:50,a=Math.round(t*c[0][1]/5)*5;
-  return ezCan(c[0][0],ezOwns())?[ezBurn(c[0][0],a),ezBurn(c[1][0],t-a)]:[ezBurn('walk',t)];
-}
+function ezWalk(n){return ['walk',{sets:n+' min',rest:''}];}
+// The goals there were before v5.467. An answer kept from then still builds a day.
+function ezGoal(g){return EZ_RX[g]?g:g?'health':'muscle';}
+function ezPairs(goal,level){return goal==='health'&&level!=='beg';}
 // the split: which days make the week, by day count and level
 function ezSplit(level,days,goal){
   var D=EZ_DAYS;
+  if(goal==='health'&&days>2)return [D.fullA,D.walk,D.fullB,D.walk,D.fullC].slice(0,days);
+  // With no bench and no bar a push day is push-ups and nothing else, so every day is the whole body, the way
+  // one day on its own already is (forgeDay).
+  if(days>3&&(EZ.kit==='none'||EZ.kit==='dbo'))
+    return [D.fullA,D.fullB,D.fullC,{n:'Full Body D',r:D.fullA.r},{n:'Full Body E',r:D.fullB.r}].slice(0,days);
   // Strength at 4-5 days: main-lift days. Everyone else gets the frequency the evidence
   // supports - training a muscle twice a week beats once, so two days is ALWAYS full
   // body (upper/lower at two hit everything once a week), and three days is full body
@@ -28518,10 +29165,6 @@ function ezSplit(level,days,goal){
     return days===4?[D.sqday,D.bhday,D.dlday,D.ohday]
                    :[D.sqday,D.bhday,D.dlday,D.ohday,D.upper2];
   }
-  // Heart health (v5.465, owner: "we want them to still do lifting"). The guidelines ask for cardio on most
-  // days at a pace you can talk through, and lifting on two. So two days always lift, lighter, and end on
-  // cardio, never two in a row, and the rest are all cardio.
-  if(goal==='heart'&&days>2)return days===3?[D.fullA,D.cardA,D.fullB]:days===4?[D.fullA,D.cardA,D.fullB,D.cardB]:[D.cardA,D.fullA,D.cardB,D.fullB,D.cardC];
   if(days===1)return [D.fullA];
   if(days<=2)return [D.fullA,D.fullB];
   if(days===3)return [D.fullA,D.fullB,D.fullC];
@@ -28535,15 +29178,10 @@ var EZ_RX={
   // one set fewer, because deadlifts cost more to recover from than anything else.
   strong:{main:{s:5,r:5, rest:'3 min'}, mainD:{s:4,r:5,rest:'3 min'}, sec:{s:4,r:6, rest:'2 min'}, acc:{s:3,r:8, rest:'2 min'}, iso:{s:2,r:12,rest:'60 sec'}, core:{s:3,t:30,rest:'90 sec'}},
   muscle:{main:{s:4,r:8, rest:'2 min'}, sec:{s:3,r:10,rest:'90 sec'}, acc:{s:3,r:12,rest:'75 sec'}, iso:{s:3,r:15,rest:'60 sec'}, core:{s:3,t:35,rest:'45 sec'}},
-  // Fat loss: the lifting stays HEAVY - it is what protects muscle in a deficit, and a
-  // 75-second squat rest was a burn circuit pretending otherwise. Compounds rest like
-  // compounds; only the small stuff hurries.
-  lean:  {main:{s:3,r:10,rest:'2 min'},sec:{s:3,r:12,rest:'90 sec'}, acc:{s:3,r:12,rest:'60 sec'}, iso:{s:3,r:15,rest:'45 sec'}, core:{s:3,t:40,rest:'45 sec'}},
-  heart: {main:{s:3,r:12,rest:'75 sec'},sec:{s:2,r:12,rest:'60 sec'}, acc:{s:2,r:12,rest:'60 sec'}, iso:{s:2,r:15,rest:'45 sec'}, core:{s:2,t:30,rest:'45 sec'}},
-  move:  {main:{s:3,r:10,rest:'90 sec'},sec:{s:2,r:12,rest:'75 sec'}, acc:{s:2,r:12,rest:'60 sec'}, iso:{s:2,r:15,rest:'60 sec'}, core:{s:2,t:30,rest:'45 sec'}}
+  // Lighter than building muscle and with shorter rests, still enough weight to keep the muscle that is there.
+  health:{main:{s:3,r:10,rest:'90 sec'},sec:{s:3,r:12,rest:'75 sec'}, acc:{s:3,r:12,rest:'60 sec'}, iso:{s:3,r:15,rest:'45 sec'}, core:{s:3,t:35,rest:'45 sec'}}
 };
 var EZ_SLOTS={1:['mon'],2:['mon','thu'],3:['mon','wed','fri'],4:['mon','tue','thu','fri'],5:['mon','tue','wed','thu','fri']};
-var EZ_FIN=['stairs','rower','cbike'];   // weight-loss finishers, rotated across the week
 // How many reps an unloaded movement is worth. A loaded rep count is scaled down for a beginner,
 // which is correct for a bar and nonsense for a push-up: it handed back eight bodyweight squats.
 // A movement with no weight to add is worked in the range it is actually trained in, and level
@@ -28605,7 +29243,7 @@ function ezTrim(rows,len,goal){
     return keep;
   }
   // 45: the full lifts plus a LITTLE isolation - at most two of it. Walked slot by slot
-  // rather than flattened, so a superset pair the weight-loss goal builds stays a pair
+  // rather than flattened, so a superset pair Get healthier builds stays a pair
   // when both halves survive and degrades to a single row when only one does.
   var iso=0;
   var out=[];
@@ -28641,13 +29279,14 @@ function ezForge(){
   // the other's target.
   var madeBy={},order=[];
   plan.forEach(function(d,i){
-    if(madeBy[d.n]){order.push(madeBy[d.n]);return;}
-    var sections=[],straight=d.c?ezCardio(d.c):[],used=[];
-    if(!d.c)ezTrim(d.r,EZ.len,goal).forEach(function(slot){
+    // Each walk day has a walk of its own, or the second one would be a numbered copy with a note about it.
+    if(madeBy[d.n]&&(!d.walk||EZ.into==='saved')){order.push(madeBy[d.n]);return;}
+    var sections=[],straight=d.walk?[ezWalk((EZ.len||45)<=30?30:(EZ.len||45)<60?40:50)]:[],used=[];
+    if(!d.walk)ezTrim(d.r,EZ.len,goal).forEach(function(slot){
       if(Array.isArray(slot[0])){    // a superset candidate pair
         var a=ezRow(slot[0][0],slot[0][1],level,mult,goal,used);
         var b=ezRow(slot[1][0],slot[1][1],level,mult,goal,used);
-        if(goal==='lean'&&a&&b){
+        if(ezPairs(goal,level)&&a&&b){
           if(straight.length){sections.push({title:'Straight sets',ss:false,rows:straight});straight=[];}
           sections.push({title:'Superset',ss:true,rows:[a,b]});
         }else{if(a)straight.push(a);if(b)straight.push(b);}
@@ -28656,13 +29295,9 @@ function ezForge(){
       var row=ezRow(slot[0],slot[1],level,mult,goal,used);
       if(row)straight.push(row);
     });
-    // the fat-loss week ends every day on a burn, rotating the machine so no two days match
-    if(goal==='lean')straight.push(ezBurn(EZ_FIN[i%EZ_FIN.length],10));
-    // a lighter lifting day for the heart ends on the longest cardio its time has room for
-    if(goal==='heart'&&!d.c)straight.push(ezBurn(d===EZ_DAYS.fullA?'cbike':'treadwalk',(EZ.len||45)<=30?10:(EZ.len||45)<60?15:20));
     if(straight.length)sections.push({title:'Straight sets',ss:false,rows:straight});
     var id='cus'+Date.now().toString(36)+i;
-    DB.custom[id]={name:d.n,custom:1,made:Date.now(),kind:d.c?'cardio':'lift',tag:'Yours',time:'~9:00 PM',
+    DB.custom[id]={name:d.n,custom:1,made:Date.now(),kind:d.walk?'cardio':'lift',tag:'Yours',time:'~9:00 PM',
       color:MK_COLS[order.length%MK_COLS.length],sections:sections};
     madeBy[d.n]=id;order.push(id);
   });
@@ -28675,7 +29310,7 @@ function ezForge(){
     // Two alternating weeks (v5.114). Three days is the classic case: two workouts, A B A one
     // week and B A B the next, so the third generated day is not used. Any other count gets
     // Week 2 as a copy of Week 1 to change from, which is honest about what alternates.
-    var aba=two&&EZ.days===3&&goal!=='heart';     // a heart week has a cardio day in the middle, not a second lift
+    var aba=two&&EZ.days===3&&goal!=='health';     // that week has a walk in the middle, not a second lift
     if(aba&&order.length>=2){
       var A=order[0],B=order[1],C=order[2];
       order=[A,B,A];order2=[B,A,B];
@@ -28688,7 +29323,13 @@ function ezForge(){
     while(at<n&&Date.now()>=dayEnded(js[slots[at]]))at++;
     at=at%n;
     if(aba&&order.length===3){if(at===1){var o1=order;order=order2;order2=o1;}at=0;}
-    var on=function(day,i,list){var id=list[(i-at+n)%n];return id;};
+    // Lift, walk, lift, walk, lift: started in the middle, the last lift would meet the first. So there each
+    // kind of day keeps its own weekdays, and only which lift comes first goes round.
+    var alt=goal==='health'&&n===5;
+    var on=function(day,i,list){
+      if(!alt||i%2)return list[alt?i:(i-at+n)%n];
+      return list[((i/2-Math.ceil(at/2)+6)%3)*2];
+    };
     slots.forEach(function(day,i){
       var id=on(day,i,order);
       DB.days[day]=DB.days[day]||[];
@@ -28700,12 +29341,12 @@ function ezForge(){
       slots.forEach(function(day,i){var id=on(day,i,order2);if(id&&DB.two.other[day].indexOf(id)<0)DB.two.other[day].push(id);});
     }
   }
-  // Both cardio-leaning goals carry the walk: the cheapest habit with the longest reach. So does
-  // a one-day week, because the option promised "walks the rest of the week" (v5.101).
-  if(goal==='lean'||goal==='move'||EZ.days===1||(goal==='heart'&&EZ.days<4)){
+  // One walk in the Vault when the week itself has none: a one day week, because the option promised "walks
+  // the rest of the week" (v5.101), and Get healthier on two days.
+  if(EZ.days===1||(goal==='health'&&EZ.days===2)){
     var wid='cus'+Date.now().toString(36)+'w';
     DB.custom[wid]={name:'Power Walk',custom:1,made:Date.now(),kind:'cardio',tag:'Yours',time:'Anytime',color:'#e0b667',
-      sections:[{title:'Straight sets',ss:false,rows:[['walk',{sets:'30 min',rest:''}]]}]};
+      sections:[{title:'Straight sets',ss:false,rows:[ezWalk(30)]}]};
     DB.extra=DB.extra||[];DB.extra.push(wid);
   }
   mergeCustom();saveDB();
@@ -28716,9 +29357,7 @@ function ezForge(){
   var EZ_WHY={
     strong:'The weight goes up a little at a time.',
     muscle:'Take the long rests on the big lifts.',
-    lean:'Heavy lifts keep your muscle while the weight comes off.',
-    heart:EZ.days===1?'You lift a little, then finish on cardio.':EZ.days===2?'Both days lift a little and end on cardio.':'Two lighter lifting days. Cardio every time.',
-    move:'A bit of everything, and easy to keep up.'};
+    health:EZ.days>2?'Lift one day, walk the next.':'Walk on the days in between.'};
   var saved=(EZ.into==='saved');
   if(saved){
     // How many and the way there; the rest of the talk is for a first week (v5.453).
