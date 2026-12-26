@@ -114,7 +114,6 @@ PREFERENCES part:
 - Animation: Full, Low, Off. Low and Off reduce or remove motion; Off also skips the finish film and level up animation.
 - Weight: lb or kg. Changing it re rounds untouched targets to the new plates and may show a note "Targets rounded to kilogram plates." or "...pound plates." Also follows into Distance until Distance has been chosen.
 - Distance: mi or km.
-- Icons: Color or Classic. Changing it reloads the app.
 - Level ups left for later: "Remind me" or "Don't remind". Don't remind stops the level up questions on app open and before sessions.
 - Week: "One week" or "Two weeks", with a line explaining two weeks take turns by the calendar. Choosing the other asks a question (see Questions) and closes Settings on yes.
 - Pump Day section appears only if Pump Day was deleted: "Put it back in saved workouts" button.

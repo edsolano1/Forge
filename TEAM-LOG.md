@@ -11,6 +11,11 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 26 Dec 2026, computer chat: v5.477, first part of his answers on round 29 (lead)
+- The level down sheet shows why. Beside the green Goal line stands a Minimum line. Fewer reps than that is a level down. At 10 planned reps the minimum is 7. Every set at the goal brings the level up back, and the arm on the Goal line says so.
+- Icons, Color or Classic, is gone from Settings. Everybody has the color icons now. His words: "The classic ones seem a little dated now."
+- He picked cooled steel for level downs. A new icon, a new animation, a goal that stays after a set is done, and a clearer Settings menu are next on the review page. The watch gets the suggested number in green, and a level up of its own.
+
 ### 26 Dec 2026, computer chat: watch 1.58 (lead)
 - The watch has its own LEVEL DOWN button on the rest screen. A tap opens the weight wheel, it rolls to the lighter weight, and OK takes it. It says no number, like the one on the phone.
 - The smaller watches: words that stood behind a button or ran to its edge are fixed, and the big wheel shows the numbers above and below whole. Checked at four sizes, from 192 to 226dp.

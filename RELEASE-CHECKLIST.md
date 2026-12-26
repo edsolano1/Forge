@@ -652,6 +652,7 @@ How to get there: ?demo=leveldown, then one tap on the anvil. Or in a workout lo
 - Settings, Preferences: Level ups and Level downs, each On or Off. Off: no button, no tag, nothing on the finish or the week, nothing on the watch.
 - A new lifter gets level downs from the first workout. The question after week one, "Should Forge tell you when to change a weight?", turns both on or both off.
 - Watch 1.58: LEVEL DOWN on the rest screen. A tap opens the wheel, it rolls to the lighter weight by itself, turn it further if you like, OK. BACK leaves the button there.
+- The sheet shows two lines through the bars: Goal in green with the arm, and Minimum in steel with its number (7 of 10, 5 of 8, 8 of 12). A set that was too few ends left of Minimum. A level up sheet shows only Goal (v5.477).
 
 ## Forge a day (see Add a workout chooser above): same overlay, id dfOvl.
 - (Covered above.)
@@ -801,7 +802,6 @@ PREFERENCES part:
 - Animation: Full, Low, Off. Low and Off reduce or remove motion; Off also skips the finish film and level up animation.
 - Weight: lb or kg. Changing it re rounds untouched targets to the new plates and may show a note "Targets rounded to kilogram plates." or "...pound plates." Also follows into Distance until Distance has been chosen.
 - Distance: mi or km.
-- Icons: Color or Classic. Changing it reloads the app.
 - Level ups left for later: "Remind me" or "Don't remind". Don't remind stops the level up questions on app open and before sessions.
 - Week: "One week" or "Two weeks", with a line explaining two weeks take turns by the calendar. Choosing the other asks a question (see Questions) and closes Settings on yes.
 - Pump Day section appears only if Pump Day was deleted: "Put it back in Workout Vault" button.
