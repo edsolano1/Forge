@@ -37,13 +37,13 @@ function weeksAudit(o){
     var lift=all.filter(function(a){return !a[1].walk;}),walks=all.length-lift.length,rows=[],main={},work={},on={},bare=x.kit==='none',N=lift.length;
     lift.forEach(function(a){day(x,a[1]);a[1].rows.forEach(function(r){rows.push(r);});
       Object.keys(a[1].main).forEach(function(m){main[m]=(main[m]||0)+a[1].main[m];});
-      Object.keys(a[1].work).forEach(function(m){work[m]=(work[m]||0)+a[1].work[m];if(a[1].work[m]>=1)(on[m]=on[m]||{})[a[0]]=1;});});
+      Object.keys(a[1].work).forEach(function(m){work[m]=(work[m]||0)+a[1].work[m];if(a[1].work[m]>=.75)(on[m]=on[m]||{})[a[0]]=1;});});
     var has=function(re){return rows.some(function(r){return re.test(r.g);});},n=function(re){return rows.reduce(function(t,r){return t+(re.test(r.g)?r.sets:0);},0);},
-        two=function(m){return Object.keys(on[m]||{}).length>1;};
+        two=function(m,k){return Object.keys(on[m]||{}).concat(Object.keys(on[k]||{})).filter(function(d,i,l){return l.indexOf(d)===i;}).length>1;};
     [['squat',/^quad$/],['hips',/^(hamstring|glute)$/],['push',/^(chest-press|delt-press)$/],['pull',/^back-/],['middle',/^core$/],['chest',/^chest/]].forEach(function(t){if(!has(t[1]))hit('no '+t[0]+' all week',x.tag);});
     // two heavy days, and two workouts that take turns, have the squat or the bench once: the other one stands in for it
     if(N>1)['chest','back','delt','quad'].forEach(function(m){if(!two(m)&&!(x.goal==='strong'&&(N===2||x.weeks===2)&&(m==='chest'||m==='quad'))&&!(bare&&m==='delt'))hit(m+' on one day only',x.tag);});
-    if(N>1&&!two('hamstring')&&!two('glute'))hit('hips on one day only',x.tag);
+    if(N>1&&!two('hamstring','glute'))hit('hips on one day only',x.tag);
     var chest=n(/^chest/),back=n(/^back-/);
     if(chest>back*1.25)hit('more chest than back',x.tag,chest+' to '+back);
     if(n(/^(back-|delt-rear)/)>n(/^(chest|delt-press)/)*2)hit('far more pull than push',x.tag);
@@ -54,7 +54,8 @@ function weeksAudit(o){
     Object.keys(main).forEach(function(m){if(main[m]>22)hit(m+' over 22 sets a week',x.tag);});
     if(x.goal!=='strong'&&N>1&&x.len===60){(bare?['calf']:['calf','biceps','triceps']).forEach(function(m){if(!main[m])hit('an hour and no '+m,x.tag);});if(!bare&&!has(/^delt-rear$/))hit('an hour and no rear shoulder',x.tag);}
     if(x.goal==='muscle'&&N>2&&x.weeks<2&&x.len===45)(bare?['calf']:['biceps','triceps','calf']).forEach(function(m){if(!main[m])hit('build muscle, three days, no '+m,x.tag);});
-    if(x.goal==='strong'&&N>2&&x.weeks<2&&x.len===60&&!main.calf)hit('get strong, three hours, no calf',x.tag);
+    // nothing else works them, so they get a turn in any week longer than an hour, and in one day of an hour (v5.470)
+    if(x.goal!=='health'&&(x.days*x.len>60||x.len===60)){if(!main.calf)hit('over an hour and no calf',x.tag);if((work.hamstring||0)<1)hit('over an hour and nothing for the hamstrings',x.tag);}
     if(x.len>30&&!bare&&!(x.goal==='strong'&&N===1)&&!has(/^delt-(side|press)$/))hit('no shoulder lift all week',x.tag);
     if(DB.extra.length)hit('something left in the Vault',x.tag);
     if((x.goal==='health')!==(walks>0))hit('walks where they do not belong, or none where they do',x.tag,String(walks));

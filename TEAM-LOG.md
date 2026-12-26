@@ -11,6 +11,14 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 25 Dec 2026, computer chat: v5.470, his answers on round 23, and the notices (lead)
+- He asked how the setup decides what to leave out. The big lifts go in first, then the small ones while the time lasts. The reasons and sources are in CLAUDE.md.
+- Two real misses came out of it. Rows were counted too low for the biceps. Calves got nothing in many weeks that had room for them, like five days at home with nineteen sets for the back. Both are fixed.
+- Calves still wait in the three shortest weeks. That is his to pick on the next review page.
+- Notices: "Still there?", "a workout is still open" and "Close Forge?" say less and say it first. The two week header fits a narrow phone.
+- On the backlog from his notes: explain what a power walk should look like.
+- Next: the notices on the phone itself, one card or two, and the new week messages.
+
 ### 25 Dec 2026, computer chat: v5.469, calves (lead)
 - Build muscle on three 45 minute days had no calf lift all week. It has one now, and so does Get strong from three hours a week.
 - The shortest weeks still leave out calves and sometimes curls, so the big lifts fit the time.

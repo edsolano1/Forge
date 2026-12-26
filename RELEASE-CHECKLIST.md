@@ -184,7 +184,7 @@ How to get there: Tap a workout card on the board, Resume pill, a workout in the
 - Finish then plays a quench or seal film and opens the finish screen (an overlay, covered by others), and returns the board with the day marked Done.
 - Finishing a reopened workout with nothing added just closes with nothing changed.
 - When the last set is logged a "That was your last set" popup appears after a moment with options to finish, add an exercise or add a note.
-- If nothing is logged for five minutes after the rest ends, a "Still there? Your workout is open." alert sounds and buzzes and a notification is posted.
+- If nothing is logged for five minutes after the rest ends, an alert sounds and buzzes and a notice is posted: "Still there?" and under it the workout and its sets, like "Legs, 6 of 17 sets done" (v5.470).
 - The same "Still there?" notification reaches the watch and buzzes it. The watch app draws nothing of its own for this: Android mirrors the phone's notification (it is not marked phone only, and the watch app does not turn mirroring off). Not yet seen on the real watch; check it in the phone test run, and check that Forge notifications are allowed for the watch in the Galaxy Wearable app.
 - After a break away from training, a "Back after a break" ease in question appears about three quarters of a second after opening. A Reforge question appears if lifts came up well short last time, and a level up question if raises are ready. They come one at a time, but answering ease in can open Level up or Reforge right after.
 - Opening a session never shows a hint over the new workout until it has settled.
@@ -833,7 +833,7 @@ Finish and sessions
 - "Finish with N left?": N sets still unlogged, can open again later. Finish / Cancel.
 - "Keep the changes?": changed the workout during the session. Save permanently / Just today / Cancel.
 - "This workout is complete": reopened finished workout, anything you log is saved under today. Log it today / Cancel.
-- "Close out the open session?" (also "...sessions?"): another session still has sets; logging here closes it out. Close out and log here / Back to session / Cancel.
+- "Legs is still open" (v5.470): another workout still has sets. One line says where it closes. Log here / Go back to it; the phone's back button closes it and nothing is logged.
 - "Nothing to log": "Nothing on this set yet. Tap the number, set what you did, then log it." OK.
 - "Already saved" note: set from a reopened workout cannot change. OK.
 - [Workout name] (reopen question for a finished day): "Finished today or [day], N of M sets." View workout / Do workout again / Cancel.
@@ -867,7 +867,7 @@ Sharing and importing workouts
 - "Add N workouts?": lists names, goes to Workout Vault. Add them / Cancel. Then "Added" notice.
 - "Nothing to add" (empty week file), "Nothing pasted", "Could not read it" (pasted code), "Could not read it" (week file) notices.
 Workouts, plan and builder
-- "Two week program": This board becomes Week 1. Switch to two weeks / Cancel.
+- "Two week program": This week becomes Week 1. Switch to two weeks / Cancel.
 - "One week program": other week's workouts move to Workout Vault. Switch to one week / Cancel.
 - "It has its own copy now": one time note when a workout is put on a second day. OK.
 - "Take [name] off [day]?": Just this one / Every [weekday] / Cancel. "Move [name] to [day]?": Just this one / Every [weekday] / Cancel (calendar view).
@@ -889,7 +889,7 @@ History and walks
 - "Delete this walk?": date and minutes, your workouts stay. Delete / Cancel (5 second undo).
 - "Not yet" (weigh in missing date) and "Check the number" (bad body weight) notices.
 App exit
-- "Close Forge?": "Forge closes. Your session stays exactly where it is. Nothing is lost." Close / Cancel (Android back button on home screen; wording changes by theme).
+- "Close Forge?": Close / Cancel (Android back button on the home screen). With a workout open it says which one stays open.
 
 Watch 1.51 with the phone (v5.437, phone 1.15), not yet seen on the watch
 - Start today's workout on the phone: Forge opens on the watch at the set. Only looking at another day opens nothing.
@@ -949,6 +949,8 @@ Walks and workouts share one card (v5.447)
 Weeks, sounds and a new weight (v5.468)
 - Setup, any goal, 30 and then 60 minutes: the longer week has more lifts or sets, and every card says no more than the time picked.
 - Setup, Build muscle, three days, 45 minutes, a gym: one of the three days has a calf raise (v5.469).
+- Setup, Get strong, one day, 60 minutes, a gym: the day has a calf raise. With 30 minutes it is squat, bench, row, deadlift and plank (v5.470).
+- Settings, two week program, on a narrow phone: the flip button is a line of its own and the week does not slide sideways (v5.470).
 - Setup, two days: Full Body A and B. Four days: Upper A, Lower A, Upper B, Lower B. Five days: Push, Pull, Leg, Upper Body, Lower Body, with no letter.
 - Get strong, four days, new after a break: Leg Day, Bench Day, Hip Day, Press Day, because machines lead them.
 - Forge it for me, Dumbbells, Leg day: only leg lifts and the middle.

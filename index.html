@@ -497,6 +497,9 @@ html.mo-off .svfold{transition:none;}
 .sec-row .sec-label{margin:0;}
 .wk-flip{display:flex;align-items:center;gap:6px;color:var(--txt2);border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 10px;cursor:pointer;white-space:nowrap;transition:.15s;font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:500;font-size:13px;}
 .wk-flip:hover{color:var(--txt);border-color:#33373d;}
+/* On a line of its own under the label and the dots (v5.470): beside them it pushed a 360 wide week sideways. */
+.sec-row{flex-wrap:wrap;}
+.wk-flip{order:3;flex:1 0 100%;justify-content:center;min-height:40px;font-size:15px;box-sizing:border-box;}
 .wk-flip[hidden]{display:none;}
 .wk-flip svg{width:15px;height:15px;stroke-width:1.6;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;}
 /* The perspective lives INSIDE the transform, never on #home: a perspective on the home
@@ -5894,8 +5897,7 @@ var GEN_TXT={
   splashTag: 'Loading',
   restTtl:   'Rest over',
   restBody:  'Next set is ready.',
-  closeTtl:  'Close Forge?',
-  closeMsg:  'Forge closes. Your session stays exactly where it is. Nothing is lost.'
+  closeTtl:  'Close Forge?'
 };
 function TXT(k){
   if(GENERIC)return GEN_TXT[k];
@@ -9314,7 +9316,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.469';
+var APPV='v5.470';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -11655,7 +11657,7 @@ function twoFlip(){
 // The switch itself, asked before it acts either way.
 function twoToggle(){
   if(!twoOn()){
-    ask('This board becomes Week 1. A second board opens behind it.',
+    ask('This week becomes Week 1. Week 2 opens behind it, empty.',
       function(){
         DB.two={on:1,anchor:weekStartTs(),live:0,view:0,other:{}};
         DAYS.forEach(function(d){DB.two.other[d.k]=[];});
@@ -11667,7 +11669,7 @@ function twoToggle(){
   var otherIds=[];DAYS.forEach(function(d){((twoOff()?DB.days:DB.two.other)[d.k]||[]).forEach(function(id){if(id!=='rest'&&otherIds.indexOf(id)<0)otherIds.push(id);});});
   var liveIds=[];DAYS.forEach(function(d){(liveRaw()[d.k]||[]).forEach(function(id){liveIds.push(id);});});
   var moving=otherIds.filter(function(id){return liveIds.indexOf(id)<0&&W[id];});
-  ask('You are switching to a one week program. This week\'s board stays as your week.'+
+  ask('The week you are on stays.'+
       (moving.length?' The '+(moving.length===1?'workout':moving.length+' workouts')+' on the other week ('+moving.map(function(id){return W[id].name.replace('Optional: ','');}).join(', ')+') '+(moving.length===1?'moves':'move')+' to your Workout Vault.':''),
     function(){
       if(twoOff())twoSwapBoards();          // show the live board
@@ -15436,14 +15438,13 @@ function toggleSet(id,i,rest,unit){
   // holds logged sets. Ask now - close that one out, or go back to it - never earlier.
   var others=CUR===OLDW?[]:openElsewhere(CUR);
   if(others.length&&(loggedCount(CUR)===0||reClean(CUR))){
-    var nm=W[others[0]].name.replace('Optional: ',''),n1=loggedCount(others[0]);
-    var msg=(others.length===1?nm+' is still open with '+n1+(n1===1?' set':' sets')+' on it.':others.length+' other sessions are still open.')+
-      ' Logging here closes '+(others.length===1?'it':'them')+' out. Every set you logged is saved to your history, but a closed-out day does not show as COMPLETE. Only finishing from inside does that.';
-    ask(msg,function(){
+    // Its name, how far it got, and the two things to do about it (v5.470). It was four lines and three buttons.
+    var o1=others[0],nm=W[o1].name.replace('Optional: ',''),one=others.length===1;
+    ask(one?'Log here and it closes at '+loggedCount(o1)+' of '+totalSets(o1)+' sets.':'Log here and they close as they are.',function(){
       others.forEach(sealAway);saveDB();
       toggleSet(id,i,rest,unit);
-    },TXT('sealTtl1'),'Close out and log here',null,
-    {label:TXT('sealAlt'),fn:function(){pageTurn(false,function(){openWNow(others[0]);});}});
+    },one?nm+' is still open':others.length+' workouts are still open','Log here',
+    function(){pageTurn(false,function(){openWNow(o1);});},null,'Go back to '+(one?'it':nm));
     return;
   }
   var key=id+'-'+i;
@@ -16412,7 +16413,13 @@ function lastDo(what){
 // the app Android is handed it ahead of time, because a locked phone freezes the page.
 // IDLE lives from a logged set until it fires, the workout is finished, or the session is left.
 var IDLE=null,IDLE_MS=300000,NATIVE_IDLE_ID=8802;
-var IDLE_TTL='Forge',IDLE_MSG='Still there? Your workout is open.';
+// Android prints the app's name above a notice, so this one is headed by its question and says which workout
+// and how far it got (v5.470).
+var IDLE_TTL='Still there?';
+function idleMsg(){
+  var n=loggedCount(CUR),tot=totalSets(CUR),nm=((W[CUR]||{}).name||'').replace('Optional: ','');
+  return n<tot?nm+', '+n+' of '+tot+' sets done':'Every set is in. Open '+nm+' to finish it.';
+}
 function idleNativeOff(){
   var ln=LN();
   if(ln)try{ln.cancel({notifications:[{id:NATIVE_IDLE_ID}]});}catch(e){}
@@ -16430,7 +16437,7 @@ function idleSet(at){
   if(ln&&NOTIF_ON)try{
     try{ln.removeDeliveredNotifications({notifications:[{id:NATIVE_IDLE_ID,tag:null}]});}catch(e){}
     ln.schedule({notifications:[{
-      id:NATIVE_IDLE_ID,title:IDLE_TTL,body:IDLE_MSG,smallIcon:'ic_stat_arcanum',
+      id:NATIVE_IDLE_ID,title:IDLE_TTL,body:idleMsg(),smallIcon:'ic_stat_arcanum',
       channelId:'arcanum-rest-'+curTheme()+'-v3',
       schedule:{at:new Date(at),allowWhileIdle:true}
     }]});
@@ -16468,7 +16475,7 @@ function idleFire(){
   // The page slept through it. In the app Android has already said it on time, and either way
   // a chime for somebody who has just picked the phone back up is late news.
   if(late>60000)return;
-  idleAlert(IDLE_MSG);
+  idleAlert(idleMsg());
 }
 // restAlert, once and with other words: the same notice, the same phrase, the same buzz, behind
 // the same switches (Rest alerts, the sound switch, the volume dial inside sfxRest).
@@ -17194,13 +17201,14 @@ function forgeDay(k,kit,focus,film){
   // With nothing in the room there is no vertical pull and one horizontal one, so a push or pull
   // day would be a name with nothing under it. The body is the equipment: the day is full body.
   if(kit==='none')f='full';
-  var tpl=f==='full'?EZ_DAYS.one:EZ_DAYS[f];
+  var tpl=null;
   // The answers from the last time the forge asked its questions (DB.ez, v5.202). Somebody who
   // built their week by hand never answered them: a gym, a steady goal, the gentle level, 45 minutes.
   var P=DB.ez||{},keep=EZ,sections=[];
   // kit is what he has TODAY, asked for this day only; P.kit is what he owns and is left alone.
   EZ={step:0,level:P.level||'beg',days:null,goal:ezGoal(P.goal),
       kit:kit?ezKitLong(kit):(P.kit||null),len:P.len||45,into:'day',done:true};
+  tpl=f==='full'?ezOne(EZ.goal):EZ_DAYS[f];
   try{sections=ezFit(tpl,EZ.goal,EZ.level,EZ.len);}finally{EZ=keep;}
   forgeKnown(sections);
   if(!sections.length){mkNote(kit==='none'?'Nothing could be built with no equipment at all. Build this one yourself.'
@@ -19579,6 +19587,8 @@ var FA_CARDIO={walk:FA_LEGS,treadwalk:FA_LEGS,treadrun:FA_LEGS,outrun:FA_LEGS,st
   assault:['quad','delt','biceps','triceps']};
 // How hard each section was hit (v5.420, owner): a set counts whole for the muscle it is for, half for one that
 // helps a lot and a fifth for one that helps a little, read off the lifter's own lit muscles. Eight is full glow.
+// A row or a pulldown is half a set for the biceps, whatever the drawing paints (v5.470): counted that way sets
+// line up best with growth (Pelland 2026), and rows alone grew the biceps about half as much as curls (Mannarino 2021).
 var FA_LIT={chest:'chest',triceps:'triceps',delt:'delt',deltR:'delt',lats:'back',latsR:'back',traps:'back',trapsR:'back',uptrap:'back',
   biceps:'biceps',bicepsR:'biceps',forearm:'forearm',forearmR:'forearm',quad:'quad',quadR:'quad',ham:'hamstring',hamR:'hamstring',
   glute:'glute',gluteR:'glute',calf:'calf',calfR:'calf',abs:'core',obl:'core',oblL:'core',oblR:'core',lowback:'core'};
@@ -19586,7 +19596,7 @@ var FA_FULL=8,FA_MIN=1;
 function faWork(work,id,main,n){
   work[main]=(work[main]||0)+n;
   var f=null,by={},k;try{f=figOf(id);}catch(e){}
-  for(k in (f&&f.lit)||{}){var m=FA_LIT[k];if(m&&m!==main)by[m]=Math.max(by[m]||0,f.lit[k]>=2?.5:.2);}
+  for(k in (f&&f.lit)||{}){var m=FA_LIT[k];if(m&&m!==main)by[m]=Math.max(by[m]||0,f.lit[k]>=2||(m==='biceps'&&main==='back')?.5:.2);}
   for(k in by)work[k]=(work[k]||0)+by[k]*n;
 }
 function finEOn(){try{return FG()&&curTheme()==='forge';}catch(e){return false;}}
@@ -22989,7 +22999,8 @@ function onBackButton(){
     return;
   }
   backGuard();                             // hold our place while the question is up
-  ask(TXT('closeMsg'),function(){
+  var on=openElsewhere(OLDW);
+  ask(on.length?W[on[0]].name.replace('Optional: ','')+' stays open where you left it.':'',function(){
     var A=capApp();
     if(A&&A.exitApp){try{A.exitApp();return;}catch(e){}}
     try{history.go(-2);}catch(e){}
@@ -29112,13 +29123,14 @@ function ezPickLift(role,level,own,used){
 // ---- what a day holds (v5.468, owner: "get to the bottom of all the different kinds of workouts to ensure
 // that everything is covered properly") ----
 // Each day is its jobs in the order they are done: [role, how hard, when it comes in]. The 1s are what the
-// day is for and are always there. The rest come in as far as the time goes, 2 before 3 (ezFit).
+// day is for and are always there. The rest come in as far as the time goes, 2 before 3 (ezFit). A 9 only comes
+// in when it is given a turn (ezTurns).
 //
 // What every week has to do, whatever the answers (tested on all of them): a squat, the hips, a push, a pull
 // and the middle, with chest, back, shoulders and legs on two days once there are two days to lift. Back gets
 // as much as chest. No two days the same, and no big muscle worked hard two days running.
 var EZ_DAYS={
-  one:{n:'Full Body',r:[['squat','main',1],['hpress','sec',1],['hpull','sec',1],['hips','sec',1],['vpull','acc',6],['sideD','iso',3],['bicep','iso',4],['tricep','iso',4],['calf','iso',5],['rearD','iso',6],['core','core',1]],wide:1},
+  one:{n:'Full Body',r:[['squat','main',1],['hpress','sec',1],['hpull','sec',1],['hips','sec',1],['hamI','acc',9],['vpull','acc',6],['sideD','iso',3],['bicep','iso',4],['tricep','iso',4],['calf','iso',5],['rearD','iso',6],['core','core',1]],wide:1},
   // Two days to lift: each one is the whole body, and what one leads with the other has as a lighter lift.
   duoA:{n:'Full Body A',r:[['squat','main',1],['hpress','sec',1],['hpull','sec',1],['hamI','acc',3],['sideD','iso',3],['bicep','iso',4],['calf','iso',5],['tricep','iso',6],['core','core',2]]},
   duoB:{n:'Full Body B',r:[['hinge','main',1],['incline','sec',1],['vpull','sec',1],['squat2','acc',1],['vpress','acc',6],['rearD','iso',3],['calf','iso',4],['tricep2','iso',4],['bicep2','iso',5],['core2','core',5]]},
@@ -29150,6 +29162,14 @@ var EZ_DAYS={
   // no lifts, a walk: as long as the time he said he has
   walk:{n:'Power Walk',walk:1}
 };
+// One day a week, after the big five (v5.470, owner: "how did we decide to leave out biceps and calves?"). A small
+// muscle no big lift works comes in before one they already work: the calves before the arms, and before the
+// shoulders too when the bar is the scoreboard. Walking does the calves for Get healthier.
+var EZ_ONE={strong:{calf:3,sideD:4,bicep:5,tricep:5},muscle:{calf:4,bicep:5,tricep:5}};
+function ezOne(goal){
+  var q=EZ_ONE[goal],o=EZ_DAYS.one;
+  return q?{n:o.n,wide:1,r:o.r.map(function(j){return [j[0],j[1],q[j[0]]||j[2]];})}:o;
+}
 // What a day is called. An A only when there is a B that week, and a day named for a lift only when that lift
 // is in it: with machines the Squat Day is a leg press, so it is a Leg Day.
 function ezName(d,plan,sections){
@@ -29169,7 +29189,7 @@ function ezSplit(level,days,goal){
   if(goal==='health')return days===1?[D.one,D.walk]:days===2?[D.duoA,D.duoB,D.walk]:
     days===5?[D.fullA,D.walk,D.fullB,D.walk,D.fullC]:[D.duoA,D.walk,D.duoB,D.walk].slice(0,days);
   if(days>3&&(EZ.kit==='none'||EZ.kit==='dbo'))return [D.fullA,D.fullB,D.fullC,D.fullD,D.fullE].slice(0,days);
-  if(days===1)return [D.one];
+  if(days===1)return [ezOne(goal)];
   // Two is always the whole body twice: upper and lower at two days is everything once a week. Two weeks that
   // take turns on three days (A B A, then B A B) are two workouts as well.
   if(days===2||(days===3&&EZ.weeks===2))return [D.duoA,goal==='strong'?D.duoS:D.duoB];
@@ -29180,9 +29200,10 @@ function ezSplit(level,days,goal){
 // The prescription: the fewest and the most sets, reps and rest for how hard a lift is worked, per goal.
 var EZ_RX={
   // Heavy, with long rests. mainD is the deadlift day: one set fewer, because deadlifts cost more to recover
-  // from than anything else. q is the rest on a 30 minute day, or there would be two lifts in it.
-  strong:{main:{s:[3,5],r:5,rest:'3 min',q:'2 min'},mainD:{s:[3,4],r:5,rest:'3 min',q:'2 min'},sec:{s:[3,4],r:6,rest:'2 min',q:'90 sec'},acc:{s:[2,3],r:8,rest:'90 sec'},iso:{s:[2,3],r:12,rest:'60 sec'},core:{s:[2,3],t:30,rest:'60 sec'}},
-  muscle:{main:{s:[3,4],r:8,rest:'2 min'},sec:{s:[3,4],r:10,rest:'90 sec'},acc:{s:[2,3],r:12,rest:'75 sec'},iso:{s:[2,3],r:15,rest:'60 sec'},core:{s:[2,3],t:35,rest:'45 sec'}},
+  // from than anything else. q is the rest on a 30 minute day, or there would be two lifts in it. The small
+  // lifts give up 15 seconds there too (v5.470), which is what lets a calf raise in.
+  strong:{main:{s:[3,5],r:5,rest:'3 min',q:'2 min'},mainD:{s:[3,4],r:5,rest:'3 min',q:'2 min'},sec:{s:[3,4],r:6,rest:'2 min',q:'90 sec'},acc:{s:[2,3],r:8,rest:'90 sec'},iso:{s:[2,3],r:12,rest:'60 sec',q:'45 sec'},core:{s:[2,3],t:30,rest:'60 sec'}},
+  muscle:{main:{s:[3,4],r:8,rest:'2 min'},sec:{s:[3,4],r:10,rest:'90 sec'},acc:{s:[2,3],r:12,rest:'75 sec'},iso:{s:[2,3],r:15,rest:'60 sec',q:'45 sec'},core:{s:[2,3],t:35,rest:'45 sec'}},
   // Lighter than building muscle and with shorter rests, still enough weight to keep the muscle that is there.
   health:{main:{s:[2,3],r:10,rest:'90 sec'},sec:{s:[2,3],r:12,rest:'75 sec'},acc:{s:[2,3],r:12,rest:'60 sec'},iso:{s:[2,3],r:15,rest:'45 sec'},core:{s:[2,3],t:35,rest:'45 sec'}}
 };
@@ -29211,11 +29232,11 @@ function ezRow(id,cls,goal,level,n,len){
 // day is for go in first, at the fewest sets that do the job, and then one step at a time down the list, a
 // lift or a set, for as long as it still fits. The minutes are the ones the card will say (estSecs, at the
 // pace of his own workouts once there are some).
-function ezFit(d,goal,level,len){
+function ezFit(d,goal,level,len,first){
   len=len||45;
   var rx=EZ_RX[goal],beg=level==='beg',own=ezOwns(),used=[],k=estRatio(),most=beg&&len<60?7:8,
       // the hips of a one day week: the deadlift itself when the bar is the scoreboard
-      L=d.r.map(function(j,i){return {i:i,role:j[0]!=='hips'?j[0]:goal==='strong'?'hinge':'gluteI',c:j[1],p:j[2],n:0,lo:beg?2:rx[j[1]].s[0],hi:Math.max(beg?3:0,rx[j[1]].s[1]-(beg?1:0))};});
+      L=d.r.map(function(j,i){return {i:i,role:j[0]!=='hips'?j[0]:goal==='strong'?'hinge':'gluteI',c:j[1],p:j[0]===first?1:j[2],n:0,lo:beg?2:rx[j[1]].s[0],hi:Math.max(beg?3:0,rx[j[1]].s[1]-(beg?1:0))};});
   // the jobs that matter most choose their lift first
   L.slice().sort(function(a,b){return a.p-b.p||a.i-b.i;}).forEach(function(j){
     j.id=ezPickLift(j.role,level,own,used);
@@ -29266,6 +29287,29 @@ function ezFit(d,goal,level,len){
   while(ezMins(sec(),k)<len*0.8){var one=0;L.forEach(function(j){if(j.n&&j.n<(j.c==='iso'||j.c==='core'?4:5)&&even(j)&&worked(j)<12&&ezMins(sec(),k)<len*0.9&&go(j,j.n+1))one=1;});if(!one)break;}
   return sec();
 }
+// Nothing else in a week works the calves, so one longer than an hour gives them a turn (v5.470): on the day whose
+// big lifts give up the fewest sets for it, and never in place of the only work for the middle. Five days at home
+// used to be nineteen sets for the back and none for them. The same for the hamstrings of somebody new, whose leg
+// press and hip thrust hardly reach them. Shorter than that, the big lifts have all of it.
+function ezTurns(plan,B,goal,level){
+  var len=EZ.len||45,all=EZ.days*len,
+      n=function(S,re){return S.reduce(function(t,s){return t+s.rows.reduce(function(u,r){return u+(re.test(grpOf(r[0]))?r[1].sets.split('\n').length:0);},0);},0);},
+      helped=function(m){var w={};B.forEach(function(S){S.forEach(function(s){s.rows.forEach(function(r){var g=FA_SEC[grpOf(r[0])];if(g)faWork(w,r[0],g,r[1].sets.split('\n').length);});});});return w[m]||0;},
+      turn=function(role,re){
+        var best=null;
+        plan.forEach(function(d,i){
+          if(!d.r.some(function(j){return j[0]===role;}))return;
+          var S=ezFit(d,goal,level,len,role),lost=n(B[i],/^(chest|back|quad|ham|glute|delt-press)/)-n(S,/^(chest|back|quad|ham|glute|delt-press)/);
+          if(!n(S,re)||(!n(S,/^core$/)&&!B.some(function(x,j){return j!==i&&n(x,/^core$/);})))return;
+          if(role!=='calf'&&n(B[i],/^calf$/)&&!n(S,/^calf$/))return;
+          if(!best||lost<best.n)best={i:i,S:S,n:lost};
+        });
+        if(best)B[best.i]=best.S;
+      };
+  if(goal==='health')return;
+  if(all>60&&!B.some(function(S){return n(S,/^calf$/);}))turn('calf',/^calf$/);
+  if((all>60||len>59)&&helped('hamstring')<1)turn('hamI',/^hamstring$/);
+}
 // How long these sections take, asked of the same code the card asks.
 function ezMins(sections,k){
   W._ez={sections:sections};
@@ -29303,11 +29347,12 @@ function ezForge(){
   DB.ez={level:level,goal:goal,len:EZ.len||null,kit:EZ.kit||null,at:Date.now()};
   var plan=ezSplit(level,EZ.days,goal),slots=(goal==='health'&&EZ_SLOTW[EZ.days])||EZ_SLOTS[EZ.days]||EZ_SLOTS[3];
   dayMap();
-  var madeBy={},order=[];
+  var madeBy={},order=[],built=plan.map(function(d){return d.walk?[]:ezFit(d,goal,level,EZ.len);});
+  ezTurns(plan,built,goal,level);
   plan.forEach(function(d,i){
     // Each walk day has a walk of its own, or the second one would be a numbered copy with a note about it.
     if(madeBy[d.n]&&(!d.walk||EZ.into==='saved')){order.push(madeBy[d.n]);return;}
-    var sections=d.walk?[{title:'Straight sets',ss:false,rows:[ezWalk((EZ.len||45)<=30?30:(EZ.len||45)<60?40:50)]}]:ezFit(d,goal,level,EZ.len);
+    var sections=d.walk?[{title:'Straight sets',ss:false,rows:[ezWalk((EZ.len||45)<=30?30:(EZ.len||45)<60?40:50)]}]:built[i];
     var id='cus'+Date.now().toString(36)+i;
     DB.custom[id]={name:ezName(d,plan,sections),custom:1,made:Date.now(),kind:d.walk?'cardio':'lift',tag:'Yours',time:'~9:00 PM',
       color:MK_COLS[order.length%MK_COLS.length],sections:sections};
