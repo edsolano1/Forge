@@ -77,13 +77,16 @@ How to get there: Home screen, Week selected. Try it: ?demo=week
 - One day is open under the circles. It opens on today and says "Today"; another day says its name and date.
 - Tapping a circle opens that day. Swiping sideways on the open day goes to the next or the day before.
 - Swiping past Saturday or before Sunday, or swiping on the circles, turns the week. Small dots beside the label show which week.
-- A workout is one card: its picture, its name, how many lifts and about how long, and Start. Today's workout has the filled Start, the others an outline.
+- A workout is one card: its name, how many lifts and about how long, Start, and behind them the muscles it trains, glowing like hot metal (v5.473). Today's workout has the filled Start, the others an outline.
+- The picture never runs under the name, the three lines or the words. It heats up once when its day opens, and stands still with Motion Off. A walk has a heart on a dark body.
+- A line under a name never breaks inside a fact (never "47" and then "min"), and no line starts or ends with a dot. A finished walk shows its minutes, not "1 set".
+- Hold the card or tap the day's three dots, then Picture: eight to choose from, the one on now has a ring and a check, and the one Forge would show says "Forge's pick". A tap changes it on the card, the days, the month and the watch, and it stays after a copy, a move, an edit, a send and a restore.
 - A workout under way says Resume. A flexing arm beside Start means a level up is ready; tapping it opens the level up sheet.
 - A finished one says its sets and minutes and Complete. Done on another day than planned, it says "Done Wed Dec 23".
 - A workout added just for this week says "This week only".
 - A day with nothing says Rest day, with Add a workout under it.
 - The three dots beside the day open that day's sheet. Holding a card opens it too.
-- Drag a card by its three lines: the picture comes up under the finger, the card stays, dimmed. The circle under it lights. Let go and it is on that day, with Undo.
+- Drag a card by its three lines: a round picture comes up under the finger, the card stays, dimmed. The circle under it lights. Let go and it is on that day, with Undo.
 - A day with three workouts turns red and does not take a fourth. Dropping one on the other of the same day trades their places.
 - Dragging from the Workout Vault onto a circle works the same way.
 - A new week starts clean. Nothing from last week comes over and nothing asks about it.
@@ -98,7 +101,7 @@ How to get there: Home screen, Week selected. Try it: ?demo=week
 How to get there: Settings, Preferences, Week view, Next up. Try it: ?demo=next
 - One big card holds the workout that comes next, with Start.
 - Under it the rest of the week in a list, each with Do next. Do next puts it on top; the plan does not move.
-- Then what is done this week, as round pictures, and what next week starts with.
+- Then what is done this week, as round pictures with the whole name under each, and what next week starts with.
 - Dragging a card brings a row of days out on top to drop it on.
 - The home screen widget says Next up.
 - A week after the first workout the app asks once how you want to see your week, with a picture of each. Try it: ?demo=weekask. Never on the same launch as the level up question.
@@ -417,7 +420,7 @@ How to get there: Tap the Pump Day card in Workout Vault or on the home screen, 
 - A close cross or swipe down closes it.
 
 ## Lower targets (easeOvl)
-How to get there: From "Lower targets" in the day sheet or the workout menu, or by tapping "Show me" on the question asked at launch about targets that are too heavy (after an import or a raise that did not stick).
+How to get there: From "Lower targets" in the day sheet or the workout menu, or by tapping "Show me" on the question asked at launch about numbers that came in with a file.
 - It walks through one exercise at a time. The line under the title reads "One exercise to look at." or "Exercise 2 of 5."
 - The title is "Out of reach" (heavier than your best). "Not on the machine" no longer appears, since every step is 2.5 lb now.
 - The exercise name is shown with what it asks for and what your best is (or what the machine has).
@@ -516,7 +519,7 @@ How to get there: the "Scrap heap (n)" button inside Workout Vault (only visible
 
 ## Workout menu (mkActOvl)
 How to get there: hold a week card, hold a saved card, hold a bonus card, the "Change" button or tapping a planned workout in the month calendar, or "Do workout again" from a locked card. Title is the workout name, and the same sheet has a close X.
-- Holding a week card opens the day sheet, not this menu. Its rows per workout read "Do again", "Level up", "Lower targets", "Edit", "Duplicate", "Send", "Move to Workout Vault", "Delete", and "Add another workout" sits once at the foot of the day (only when it has room).
+- Holding a week card opens the day sheet, not this menu. Its rows per workout read "Do again", "Level up", "Lower targets", "Edit", "Picture" (v5.473), "Duplicate", "Send", "Move to Workout Vault", "Delete", and "Add another workout" sits once at the foot of the day (only when it has room).
 - Built in workouts have no Delete and no Move to Saved (the removal wording differs).
 - On the day sheet the "Level up" row shows whenever a raise is ready and reopens the level up sheet. On the saved card menu, "Show the level up" should appear after a raise was declined (check).
 - "Lower targets" appears only if targets are out of reach, and opens the ease sheet.
@@ -635,7 +638,7 @@ How to get there: "Bring one in" on the Add a workout chooser (which is on the p
 - A close X sits at the top right of this sheet and closes it; the dark area or hardware back should also close it (check this).
 
 ## Reforge / eased target question (rfOvl)
-How to get there: appears by itself when you start a workout whose lift was lighter than planned last time (and again today), or when planned targets sit well under what you lifted, only when nothing else is open and not in the tour.
+How to get there: appears by itself when you start a workout whose lift was lighter than planned last time (and again today), or when planned targets sit well under what you lifted, only when nothing else is open and not in the tour. Only for a weight you typed or a new week guessed. A weight that came from a level up is asked about after the workout instead (v5.473).
 - Title "Reforge" with the exercise name, or "N exercises" when several are affected.
 - An animation: a cold sword is struck into the coals and heats from the tip (about 2.5 seconds); tapping the sheet skips to the question. Reduced motion or a calm setting skips straight to the question.
 - A sentence starting "We noticed..." explains what happened and offers a choice.
@@ -843,7 +846,7 @@ Finish and sessions
 - Last workout of the week done: a small note with a green check, "Every workout this week is done". After a Pump Day question, never over an Undo or another note, once a week (v5.471). With a backup on, "Saved on this phone." comes after it, not over it (v5.472).
 Levels and ease
 - "Level up now?": "[Workout] has N level ups waiting." YES / NO. NO leads to "Remind you again?" YES / NO (flexing arm opens it any time).
-- "Is 55 lb too heavy?" (v5.472): right after the workout that missed a raise for the second time, never when the app opens. One line with your best, one lift at a time. Go back to 45 lb (a note with Undo) / Keep 55 lb (not asked again at that weight) / Later (after the next workout with that lift).
+- "Is 55 lb too heavy?" (v5.472): right after the workout that missed a raise for the second time, never when the app or a workout opens and never while you lift (v5.473). One line with your best, or "You used 45 lb on Incline Dumbbell Press the last two times.", one lift at a time. Go back to 45 lb (a note with Undo) / Keep 55 lb (not asked again at that weight) / Later (after the next workout with that lift).
 - A week or a backup from a file with numbers you never lifted: "3 lifts look too heavy", once, about 8 seconds after the app opens. Show me / Keep them all / Later.
 - The back button on any of these is Later.
 - "Assisted machine": explains assisted machines and lower is better. Got it only.

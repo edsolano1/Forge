@@ -167,11 +167,11 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
    and the buttons name them, so nobody has to work out what my best means. */
 .ease-one{border:1px solid var(--line);border-radius:12px;background:var(--surface2);padding:14px 14px 12px;margin:2px 0 4px;}
 .ease-n{font-family:'Marcellus',serif;font-size:20px;color:var(--txt);line-height:1.2;}
-.ease-nums{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:13px;color:var(--txt3);
+.ease-nums{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:16px;color:var(--txt2);
   font-variant-numeric:tabular-nums;}
-.ease-nums b{color:var(--txt2);font-weight:600;}
+.ease-nums b{color:var(--txt);font-weight:600;}#easeSub{font-size:15px;color:var(--txt2);}
 .ease-nums b.up{color:var(--go);}
-.ease-where{margin-top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);}
+.ease-where{margin-top:8px;font-family:var(--sans);font-size:14px;line-height:1.35;color:var(--txt3);}
 /* The history of one lift (v5.238): every session you have logged it in, newest first, with the
    best you have ever done at the head. The arrow says how that session stood against the one
    before it, in the app's own colours: gold beat it, violet matched it, nothing means under. */
@@ -4080,16 +4080,22 @@ body.arriving #weekCards>.daybox{animation-delay:.26s;}
 .wd-h>b{font-family:Marcellus,serif;font-weight:400;font-size:21px;line-height:1.2;color:#fff6e6;}
 .wd-3{all:unset;box-sizing:border-box;flex:none;cursor:pointer;width:44px;height:44px;border-radius:50%;border:1px solid #4a2c1c;background:#130c09;display:grid;place-items:center;-webkit-tap-highlight-color:transparent;}
 .wd-3 svg{width:20px;height:20px;fill:#d9c4ad;stroke:none;}.wd-3:active{background:#24130a;}
-body.forge .card.wdc{position:relative;display:grid;grid-template-columns:86px minmax(0,1fr);gap:4px 14px;align-items:center;margin:0 0 10px;padding:12px 14px 14px;border:1px solid #4a2c1c;border-radius:16px;background:#130c09;box-shadow:none;overflow:visible;transform:none;}
+body.forge .card.wdc{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:4px 14px;align-items:center;margin:0 0 10px;padding:12px 14px 14px;border:1px solid #4a2c1c;border-radius:16px;background:#130c09;box-shadow:none;overflow:visible;transform:none;}
 body.forge .card.wdc::before,body.forge .card.wdc::after{content:none;}
 body.forge .card.wdc.upnext{border-color:#a0521c;background:linear-gradient(180deg,#32190c,#160c07);}
 body.forge .card.wdc.sealed,body.forge .card.wdc.pwskip{border-color:#33200f;background:#0f0906;}
-.wdc .wd-f{position:relative;grid-row:1/3;width:86px;height:82px;}.wdc .wd-f .wp-ck{right:1px;bottom:1px;width:24px;height:24px;}.wdc .wd-f .wp-ck svg{width:14px;height:14px;}
-.wdc.pwskip .wd-f{opacity:.5;}
-body.forge .wdc .card-top{position:static;grid-column:2;align-self:end;display:block;min-width:0;padding:0;}body.forge .wdc.gr .card-top{padding-right:32px;}
-body.forge .card.wdc .card-name{margin:0;padding:0;font-size:22px;line-height:1.15;color:#fff6e6;-webkit-line-clamp:3;text-wrap:balance;overflow-wrap:anywhere;}
-body.forge .card.wdc .card-meta{grid-column:2;align-self:start;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;max-width:none;margin:0;font-family:var(--sans);font-weight:500;font-size:15px;line-height:1.3;letter-spacing:0;text-transform:none;color:#d9c4ad;}
-.wd-m{flex:none;padding:3px 10px;border:1px solid #6b55a8;border-radius:99px;font-family:var(--sans);font-weight:600;font-size:13px;line-height:1.2;color:#cdb6ff;}.wd-m.ok{color:#7fe0a8;border-color:#2f6b50;}body.forge .pill.pill-done{padding:3px 10px;border:1px solid #2f6b50;border-radius:99px;background:none;color:#7fe0a8;font-family:var(--sans);font-weight:600;font-size:13px;line-height:1.2;letter-spacing:0;text-transform:none;}.wd-m.no{color:#d9c4ad;border:1px dashed #6d4529;}
+/* What the workout trains, big, behind everything on its card (v5.473, owner picked hot metal). It ends before the
+   three lines in the corner and behind the button, and the name stands beside it. */
+.wbg{position:absolute;inset:0;border-radius:15px;overflow:hidden;pointer-events:none;}.wdc>:not(.wbg){z-index:1;}.wdc.pwskip .wbg{opacity:.5;}
+.wbg>i{position:absolute;inset:0;background:radial-gradient(170px 125px at calc(100% - 112px) 50px,#7d360f 0,#3a180a99 52%,#130c0900 100%);}
+.wbg>svg{position:absolute;right:0;top:0;width:220px;height:130px;transform-origin:52% 36%;-webkit-mask-image:linear-gradient(90deg,#0000 3%,#000 34%),linear-gradient(180deg,#000 60%,#0000 90%),radial-gradient(circle at 100% 0,#0000 38px,#000 92px);mask-image:linear-gradient(90deg,#0000 3%,#000 34%),linear-gradient(180deg,#000 60%,#0000 90%),radial-gradient(circle at 100% 0,#0000 38px,#000 92px);-webkit-mask-composite:source-in;mask-composite:intersect;}
+/* the metal heats up when its day opens */
+@keyframes wbgheat{0%{filter:brightness(.3) saturate(.5);transform:scale(1.06);}50%{filter:brightness(1.4);}100%{filter:none;transform:none;}}
+.wbg.hot>svg{animation:wbgheat .75s ease-out both;}html.mo-off .wbg.hot>svg{animation:none;}
+body.forge .wdc .card-top{position:static;align-self:end;display:block;min-width:0;max-width:calc(100% - 146px);margin-top:8px;padding:0 0 0 4px;}.wbg.w~.card-top{max-width:calc(100% - 172px)!important;}
+body.forge .card.wdc .card-name{margin:0;padding:0;font-size:22px;line-height:1.15;color:#fff6e6;text-shadow:0 0 7px #130c09,0 0 3px #130c09;-webkit-line-clamp:3;text-wrap:balance;overflow-wrap:anywhere;}
+body.forge .card.wdc .card-meta{align-self:start;align-content:flex-start;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;max-width:calc(100% - 146px);min-height:44px;margin:0;padding:0 0 0 4px;font-family:var(--sans);font-weight:500;font-size:15px;line-height:1.3;letter-spacing:0;text-transform:none;color:#d9c4ad;}
+.wd-m{flex:none;padding:3px 10px;border:1px solid #6b55a8;border-radius:99px;font-family:var(--sans);font-weight:600;font-size:13px;line-height:1.2;color:#cdb6ff;}.wd-m.ok{color:#7fe0a8;border-color:#2f6b50;}.wdc .wd-m{background:#0b0705;}.wdc .card-meta>span{text-shadow:0 0 6px #130c09,0 0 3px #130c09;}.wd-i{margin-left:-12px;clip-path:inset(-4px -4px -4px 12px);}.wd-i>i{display:inline-block;white-space:nowrap;font-style:normal;}.wd-i s{display:inline-block;width:12px;text-align:center;text-decoration:none;white-space:pre;}body.forge .pill.pill-done{padding:3px 10px;border:1px solid #2f6b50;border-radius:99px;background:none;color:#7fe0a8;font-family:var(--sans);font-weight:600;font-size:13px;line-height:1.2;letter-spacing:0;text-transform:none;}.wd-m.no{color:#d9c4ad;border:1px dashed #6d4529;}
 /* the cool of a week that is over turns these back into the green they are everywhere */
 body.wkpast .wp-ck{background:#ff5c8b;}body.wkpast .wd-d.f .wd-o{border-color:#ff5c8b;}body.wkpast .wd-m.ok{color:#ff9ad8;border-color:#a1435d;}
 .wd-b{grid-column:1/-1;display:flex;gap:10px;margin-top:6px;}
@@ -4103,14 +4109,25 @@ body.forge .card.wdc.carried{opacity:.35;}
 .wd-z{display:grid;gap:3px;margin:0 0 10px;padding:18px 16px;border:1px dashed #4a2c1c;border-radius:16px;}.wd-z b{font-family:Marcellus,serif;font-weight:400;font-size:19px;line-height:1.2;color:#d9c4ad;}.wd-z small{font-family:var(--sans);font-size:15px;line-height:1.3;color:#c9b29c;}
 /* Next up, the same week without its weekdays */
 body.forge .card.wdc.wnr{grid-template-columns:48px minmax(0,1fr) auto;gap:2px 12px;margin-bottom:8px;padding:8px 10px;border-color:#3a2214;border-radius:14px;}
-.wnr .wd-f{width:48px;height:46px;}body.forge .card.wdc.wnr .card-name{font-size:17px;}body.forge .card.wdc.wnr .card-meta{font-size:14px;color:#c9b29c;}
+.wnr .wd-f{position:relative;grid-row:1/3;width:48px;height:46px;}body.forge .wdc.wnr .card-top,body.forge .card.wdc.wnr .card-meta{grid-column:2;max-width:none;min-height:0;margin:0;padding:0;}body.forge .card.wdc.wnr .card-name{font-size:17px;}body.forge .card.wdc.wnr .card-meta{font-size:14px;color:#c9b29c;}
 .wn-b{all:unset;box-sizing:border-box;grid-column:3;grid-row:1/3;cursor:pointer;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid #8a4b1c;font-family:var(--sans);font-weight:600;font-size:15px;line-height:42px;color:#ffb070;white-space:nowrap;-webkit-tap-highlight-color:transparent;}.wn-b:active{transform:scale(.96);}
 .wn-l{margin:20px 2px 10px;font-family:var(--sans);font-weight:500;font-size:15px;line-height:1.2;color:#c9b29c;}
 .wn-c{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:12px 4px;}
-.wn-o{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;display:grid;justify-items:center;gap:7px;-webkit-tap-highlight-color:transparent;}.wn-o b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--sans);font-weight:500;font-size:13px;line-height:1.1;color:#fff6e6;}.wn-o:active .wd-o{transform:scale(.94);}
-@media (max-width:350px){.wd-o{width:35px;height:35px;}.wd-d .wp-ck{right:-1px;}body.forge .card.wdc{grid-template-columns:66px minmax(0,1fr);gap:4px 10px;padding:10px 11px 12px;}.wdc .wd-f{width:66px;height:66px;}body.forge .card.wdc .card-name{font-size:19px;}
+.wn-o{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;display:grid;justify-items:center;gap:7px;-webkit-tap-highlight-color:transparent;}.wn-o b{max-width:100%;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;text-align:center;text-wrap:balance;font-family:var(--sans);font-weight:500;font-size:13px;line-height:1.2;color:#fff6e6;}.wn-o:active .wd-o{transform:scale(.94);}
+@media (max-width:350px){.wd-o{width:35px;height:35px;}.wd-d .wp-ck{right:-1px;}body.forge .card.wdc{gap:4px 10px;padding:10px 11px 12px;}body.forge .wdc .card-top,body.forge .card.wdc .card-meta{max-width:calc(100% - 118px);}body.forge .wdc .card-top{margin-top:6px;}body.forge .card.wdc .card-meta{min-height:34px;}.wbg.w~.card-top{max-width:calc(100% - 150px)!important;}.wbg>svg{right:-20px;}.wbg>i{transform:translateX(18px);}body.forge .card.wdc .card-name{font-size:19px;}
   body.forge .card.wdc.wnr{grid-template-columns:40px minmax(0,1fr) auto;gap:2px 9px;}.wnr .wd-f{width:40px;height:40px;}.wn-b{padding:0 10px;}}
-html.mo-off .wd-o,html.mo-off .wd-d,html.mo-off .wd-go,html.mo-off .wd-lv{transition:none;}
+html.mo-off .wd-o,html.mo-off .wd-d,html.mo-off .wd-go,html.mo-off .wd-lv,html.mo-off .pict,html.mo-off .pict u{transition:none;}
+/* choosing another picture (v5.473) */
+.pict-w{margin:-6px 0 12px!important;font:500 15px/1.3 var(--sans);color:#d9c4ad!important;}
+.picg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 14px;}
+.pict{all:unset;box-sizing:border-box;position:relative;height:78px;overflow:hidden;border:1.5px solid #4a2c1c;border-radius:14px;background:#130c09;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .2s,box-shadow .25s,transform .25s cubic-bezier(.2,1.6,.4,1);}
+.pict .wbg{border-radius:12px;}.pict .wbg>i{background-size:150% 130%;background-position:70% 0;transform:none;}
+.pict .wbg>svg{width:176px;height:104px;right:-42px;top:-6px;-webkit-mask-image:linear-gradient(90deg,#0000 2%,#000 30%),linear-gradient(180deg,#000 60%,#0000 96%);mask-image:linear-gradient(90deg,#0000 2%,#000 30%),linear-gradient(180deg,#000 60%,#0000 96%);}
+.pict b{position:absolute;left:10px;bottom:8px;font:600 16px/1.1 var(--sans);color:#fff6e6;text-shadow:0 0 6px #0a0504,0 0 6px #0a0504,0 1px 3px #0a0504;}.pict.own b{bottom:32px;}
+.pict em{position:absolute;left:8px;bottom:8px;padding:0 7px;border-radius:99px;background:#ffc65a;color:#1b0f06;font:600 13px/20px var(--sans);}
+.pict u{position:absolute;right:8px;bottom:8px;width:22px;height:22px;border-radius:50%;background:#ff9a3c;display:grid;place-items:center;text-decoration:none;transform:scale(0);transition:transform .28s cubic-bezier(.2,1.7,.4,1);}.pict u svg{width:13px;height:13px;fill:none;stroke:#1b0f06;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;}
+.pict[aria-pressed=true]{border-color:#ff9a3c;box-shadow:0 0 16px rgba(255,138,31,.5);transform:translateY(-1px);}.pict[aria-pressed=true] u{transform:none;}
+.pict:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 /* The month, each day a picture in its muscle's color */
 .calg.mp .cc{position:relative;height:49px;padding-top:4px;gap:0;}
 .mp .cc .mf{display:block;width:31px;height:28px;pointer-events:none;}.mp .cc.f .mf{opacity:.62;filter:saturate(.55);margin-right:9px;}
@@ -9309,7 +9326,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.472';
+var APPV='v5.473';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -10047,11 +10064,16 @@ function backKeep(){backEnd('k');}
 // Weight only, never reps (the v5.225 rule). Bodyweight, cardio and Pump Day are outside it, and
 // on an assisted machine more help is the lighter side. A target written AFTER that last session
 // has not been tried, so being under it then means nothing: a level up taken at the finish must
-// never be met by Reforge on the next first set. KEEP is remembered as the weight it was declined
+// never be met by Reforge on the next first set. And since v5.473 a raise is not its business at all: that is
+// asked about once, after the workout that missed it for the second time (heavyDue). Until then the same 50 lb
+// could be asked about as the workout opened, after the first set, and again after Done, and Keep in one place
+// was not heard in the others. Reforge is for numbers a person typed and for a week Forge guessed.
+// KEEP is remembered as the weight it was declined
 // at, against those exact targets (DB.rfKeep[wk|slot]={w,t}), and asks again only when he goes
 // lighter than that or the target changes. Nothing is written without the tap, and backing out
 // records nothing. A pyramid keeps its shape: every line moves by the same amount.
 var RFPLAN=null;
+function rfRaise(sk,sig){var at=(DB.upAt||{})[sk],wrote=(DB.upSet||{})[sk];return !!at&&(wrote===undefined||wrote===sig);}
 function rfSoon(slot,i,exId,e,dayDone){
   if(SANDBOX||dayDone||!CUR||CUR==='pump')return;
   var wk=CUR,A=DB.active[wk];if(!A||(A.re&&A.re.late))return;
@@ -10079,9 +10101,7 @@ function rfPlan(wk,slot,i,exId,e){
   L.sets.forEach(function(x){if(x&&typeof x.w==='number'&&(top===null||(inv?x.w<top:x.w>top)))top=x.w;});
   if(top===null||tTop===null||!under(top,tTop))return null;
   var sk=(String(rf.id).indexOf('~')>=0)?rf.id:exId,sig=lines.join('\n');
-  var stamp=(DB.upAt||{})[sk],wrote=(DB.upSet||{})[sk];
-  if(stamp&&wrote!==undefined&&wrote!==sig)stamp=0;
-  if(stamp&&new Date(L.date+'T12:00:00').getTime()<=dayNoon(stamp))return null;
+  if(rfRaise(sk,sig))return null;
   var kp=(DB.rfKeep||{})[wk+'|'+sk];
   if(kp&&kp.t===sig&&!under(e.w,kp.w))return null;
   var d=t.w-e.w,ch=false;
@@ -10757,24 +10777,33 @@ function easePlan(wk){
       // this: double check what they put the next time, and the time after that. One day short
       // of a new weight is a bad night's sleep, not a number that is wrong.
       if(stamp&&!offLat&&at.nSince<EASE_TRIES)return;
-      var inv=!!invEx(id);
+      var inv=!!invEx(id),shy=0,land0=null,tTop=backTop(lines,inv);
       // Both of the quiet rules below are about a target being too HARD, and neither has
       // anything to say about one that is merely impossible. An off lattice target skips them:
       // reaching 27 does not make 25.5 exist, and being within 90% of a weight that is not on
       // the machine is not being near anything.
       if(!offLat){
-        if(inv?(at.best<=t0.w):(at.best>=t0.w))return; // it has been reached at least once
+        var quiet=inv?(at.best<=t0.w):(at.best>=t0.w); // it has been reached at least once
         // Never pinned is not the same as cannot. Judge the best he has DONE against what the
         // target asks for, and stay quiet when he is within EASE_NEAR of it (v5.250).
-        if(!inv){
+        if(!quiet&&!inv){
           var ask=0,got=0;
           try{ask=setScore(id,{w:t0.w,r:t0.r||1});got=bestScoreFor(id);}catch(e2){}
-          if(ask>0&&got>=ask*EASE_NEAR)return;
+          quiet=ask>0&&got>=ask*EASE_NEAR;
+        }
+        // Unless he loaded less than the raise BOTH times he had the lift since (v5.473). 45 for 10 is nine
+        // tenths of 50 for 10, and somebody who keeps loading 45 is not one notch away, he is staying there.
+        // This is what Reforge used to ask about a raise. Every line comes down by the same amount, to the
+        // heavier of the two. shy 1 = the same weight both times, 2 = not, and the words say which.
+        if(quiet){
+          var two=stamp&&tTop>0?rfTops(id,rf.id,inv):[];
+          if(two.length<2||!two.every(function(x){return x.w>0&&new Date(x.date+'T12:00:00').getTime()>dayNoon(stamp)&&(inv?gradeW(x.w)>gradeW(tTop):gradeW(x.w)<gradeW(tTop));}))return;
+          land0=inv?Math.min(two[0].w,two[1].w):Math.max(two[0].w,two[1].w);shy=gradeW(two[0].w)===gradeW(two[1].w)?1:2;
         }
       }
       // Where it lands. Off the lattice it is the nearest REAL rung, which is a weight out of
       // his own history and so cannot be a weight he has not made; anything else is his best.
-      var land=offLat?offLatFix(id,t0.w,at.best):at.best;
+      var land=offLat?offLatFix(id,t0.w,at.best):shy?land0:at.best;
       if(land===null||land<=0)return;
       // The reps stay; only the load comes back. And only on the lines that are WRONG (v5.290):
       // this used to write the one landing weight into every line, so fixing the first set of
@@ -10782,6 +10811,7 @@ function easePlan(wk){
       var to=lines.map(function(ln,li){
         var t=parseTarget(ln);
         if(!t||t.type!=='wr')return ln;
+        if(shy){var m=Math.round((t.w-tTop+land)*100)/100;return t.w>0&&m>0?m+'x'+t.r:ln;}
         if(li===0)return land+'x'+t.r;
         if(offLat){
           if(!t.w||!offLattice(id,t.w))return ln;
@@ -10793,7 +10823,7 @@ function easePlan(wk){
       if(to.join('\n')===lines.join('\n'))return;
       out.push({id:id,name:rf.data.name,from:lines,to:to,slot:rf.id,baseId:rf.baseId,
                 swapped:!!rf.swapId,sk:(String(rf.id).indexOf('~')>=0)?rf.id:id,
-                ask:t0.w,best:land,tries:at.n,raised:!!stamp,offLat:offLat});
+                ask:shy?tTop:t0.w,best:land,shy:shy,tries:at.n,raised:!!stamp,offLat:offLat});
     });
   }catch(e){}
   return out;
@@ -11178,7 +11208,7 @@ function easeLifts(only){
     if(only&&g.wk!==only)return;
     g.rows.forEach(function(r){
       var e=by[r.id];
-      if(!e){e=by[r.id]={id:r.id,name:r.name,ask:r.ask,best:r.best,off:!!r.offLat,rows:[]};out.push(e);}
+      if(!e){e=by[r.id]={id:r.id,name:r.name,ask:r.ask,best:r.best,off:!!r.offLat,shy:r.shy,rows:[]};out.push(e);}
       e.rows.push({wk:g.wk,row:r});
     });
   });
@@ -11198,7 +11228,7 @@ function easeRender(){
     EASEQ.length===1?'One exercise to look at.':('Exercise '+(EASEI+1)+' of '+EASEQ.length+'.');
   document.getElementById('easeName').textContent=q.name;
   document.getElementById('easeH').textContent=q.off?'Not on the machine':'Out of reach';
-  document.getElementById('easeBestL').firstChild.nodeValue=q.off?'the machine has ':'your best is ';
+  document.getElementById('easeBestL').firstChild.nodeValue=q.off?'the machine has ':q.shy?'you used ':'your best is ';
   document.getElementById('easeAsk').textContent=fmtW(q.ask);
   document.getElementById('easeBest').textContent=fmtW(q.best);
   // Where it stands, so accepting once for three copies is never a surprise.
@@ -11275,7 +11305,7 @@ function heavyDue(d){
     q.rows=q.rows.filter(function(x){return x.row.raised&&!x.row.offLat&&kept.indexOf(','+hvyKey(x.row)+',')<0;});
     if(!q.rows.length)return false;
     var r=(q.rows.filter(function(x){return x.wk===d.wk;})[0]||q.rows[0]).row;   // the number he just stood in front of
-    q.ask=r.ask;q.best=r.best;
+    q.ask=r.ask;q.best=r.best;q.shy=r.shy;
     return true;
   }).sort(function(a,b){return Math.abs(b.ask-b.best)/b.ask-Math.abs(a.ask-a.best)/a.ask;});
 }
@@ -11284,7 +11314,7 @@ function heavyAsk(d){
   (function next(){
     var q=a.shift();if(!q)return;
     var u=' '+wUnitName(),was=fmtW(q.best)+u,now=fmtW(q.ask)+u,more=function(){setTimeout(next,350);};
-    ask('Your best on '+q.name+' is '+was+'.',function(){heavyBack(q);more();},
+    ask(q.shy?'You used '+was+(q.shy>1?invEx(q.id)?' or more':' or less':'')+' on '+q.name+' the last two times.':'Your best on '+q.name+' is '+was+'.',function(){heavyBack(q);more();},
       'Is '+now+' too '+(invEx(q.id)?'hard':'heavy')+'?','Go back to '+was,
       function(){heavyKeep(q);more();},{label:'Later',fn:function(){}},'Keep '+now);
   })();
@@ -11684,12 +11714,21 @@ function wkVar(id){
 var WP_TO={biceps:'arms',triceps:'arms',forearm:'arms',quad:'legs',glute:'legs',hamstring:'legs',calf:'legs'},
     WP_BOX={chest:'172 205 380 356',back:'896 175 380 356',delt:'132 170 460 431',arms:'92 262 540 506',legs:'182 650 360 520',core:'182 300 360 337',cardio:'172 205 380 356',full:'92 176 540 940'},
     WP_HUE={chest:'#ff9a3c',back:'#58b0ff',legs:'#86dc5c',delt:'#ffd04a',arms:'#ff7a7a',core:'#b99aff',cardio:'#ff6f61',full:'#ffdf9e'},
+    // the same muscles behind a card: middle x and y on the body map, and how much of it the 220 px show. In
+    // the chooser's narrow tiles three of them stand a little further back.
+    WP_BIG={chest:[362,388,470],back:[1086,408,560],delt:[362,372,540],arms:[362,480,640],legs:[362,850,520],core:[362,560,520],full:[362,470,760],cardio:[344,402,480]},
+    WP_TILE={delt:[418,384,700],arms:[436,452,770],full:[410,470,820]},
+    WP_NM={chest:'Chest',back:'Back',delt:'Shoulders',arms:'Arms',legs:'Legs',core:'Core',full:'Full body',cardio:'Heart'},
     WP_CK='<span class="wp-ck"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.6 7.4l3 3 5.8-6.6"/></svg></span>';
 // The part of the body one lift trains.
 function wpLift(x){x=slotBase(x);var g=(EX[x]&&EX[x].cardio)?'cardio':FA_SEC[grpOf(x)]||'core';return WP_TO[g]||g;}
 // The part of the body with the most sets. A workout that was deleted is read off its log. One that trains
 // all of it wears the whole body, or a week of three full body days was three pairs of legs.
-function wpPart(id,L){
+// A picture picked by hand comes first (v5.473). It is kept with the workout (pic), so it goes along with a copy,
+// a move, a file and a backup, and the days, the month and the watch all show it.
+function wpOk(k){return typeof k==='string'&&WP_BIG.hasOwnProperty(k);}
+function wpPart(id,L){var k=(W[id]||{}).pic;return wpOk(k)?k:wpAuto(id,L);}
+function wpAuto(id,L){
   var n={},best='core',top=0,all=0,add=function(x,s){
     var k=wpLift(x);
     n[k]=(n[k]||0)+s*(k==='arms'?.5:k==='delt'?.6:1);};       // arms and shoulders come along on most days
@@ -11704,6 +11743,15 @@ function wpFig(k,hue){
   axDefs();var s=(axFig(k)||'').replace(/viewBox="[^"]+"/,'viewBox="'+(WP_BOX[k]||WP_BOX.chest)+'"');
   if(hue)s=s.replace(/url\(#axg\)/g,WP_HUE[k]||'#ffb35c').replace(/ filter="url\(#axs\)"/g,'');
   return '<span class="wp'+(k==='legs'?' wpl':'')+'">'+s+'</span>';
+}
+// Big, behind the words (v5.473). The heart is a good third smaller here: owner, "looks good, heart might be too big".
+function wpBack(k,tile){
+  var b=(tile&&WP_TILE[k])||WP_BIG[k]||WP_BIG.chest,h=b[2]*130/220;axDefs();
+  return '<span class="wbg'+(WP_TILE[k]?' w':'')+'"><i></i>'+(axFig(k)||'').replace(/viewBox="[^"]+"/,'viewBox="'+[b[0]-b[2]*108/220,b[1]-h*50/130,b[2],h].map(function(n){return n.toFixed(1);}).join(' ')+'"')
+    .replace('xMidYMid meet','xMidYMid slice').replace('scale(5.4)','scale(3.3)')+'</span>';
+}
+function wpHeat(){
+  if(cardMoves())[].forEach.call(document.querySelectorAll('#weekCards .daybox.on .wbg'),function(e){e.classList.remove('hot');void e.offsetWidth;e.classList.add('hot');});
 }
 function wpPic(v,hue){return v.length<2?wpFig(v[0]||'core',hue):'<span class="wp2"><span>'+wpFig(v[0],hue)+'</span><span>'+wpFig(v[1],hue)+'</span><i></i></span>';}
 // Which day is open. It holds for the calendar day it was picked on, then the week is back on today.
@@ -11737,16 +11785,20 @@ function wdFacts(id){
 function wdDid(li,dk){
   var L=DB.logs[li];if(!L)return '';if(L.marked)return 'Marked done';
   if(dk&&DAYS[new Date(L.date+'T12:00:00').getDay()].k!==dk)return 'Done '+pretty(L.date);
-  var n=histSetsOf(L).n;return n+(n===1?' set':' sets')+(L.mins?' &middot; '+fmtMins(L.mins):'');
+  var n=0,k;for(k in L.entries)if(!(EX[exOfKey(L,k)]||{}).cardio)n+=L.entries[k].length;
+  return (n?n+(n===1?' set':' sets'):'')+(n&&L.mins?' &middot; ':'')+(L.mins?fmtMins(L.mins):n?'':'Done');
 }
-// One workout, big: its picture, its name, what it takes, and the button. Every kind of card on the
+// One workout, big: its picture behind it, its name, what it takes, and the button. Every kind of card on the
 // week is this one drawing. lv: the workout whose level ups are waiting.
+// Each fact stays in one piece, and the dot between two of them goes when the line breaks there: every fact
+// brings its dot along, and the one at the start of a line falls outside what is shown.
+function wdBits(t){return '<span class="wd-i"><i><s></s>'+String(t).split(' &middot; ').join('</i><i><s> &middot; </s>')+'</i></span>';}
 function wdCard(o){
   var lv=o.lv?'<button type="button" class="wd-lv'+(o.go?'':' w')+'" title="Level up" aria-label="Level up" onclick="event.stopPropagation();openLevel(\''+o.lv+'\')"><span class="lvl">'+ARROW+'</span>'+(o.go?'':'Level up')+'</button>':'';
   return '<div class="card wdc '+(o.cls||'')+(o.grip?' gr':'')+'"'+(o.at||'')+' style="--c:'+(o.c||'var(--gold)')+'" onclick="'+o.tap+'">'+
-    '<span class="wd-f">'+wpFig(o.part)+(o.ck?WP_CK:'')+'</span>'+
+    wpBack(o.part)+
     '<div class="card-top"><span class="card-name">'+esc(o.n)+'</span>'+(o.grip?'<span class="card-r">'+CARDGRIP+'</span>':'')+'</div>'+
-    '<div class="card-meta">'+(o.meta?'<span>'+o.meta+'</span>':'')+(o.tag||'')+'</div>'+
+    '<div class="card-meta">'+(o.meta?wdBits(o.meta):'')+(o.tag||'')+'</div>'+
     (lv||o.go?'<div class="wd-b">'+lv+(o.go?'<button type="button" class="wd-go">'+o.go+'</button>':'')+'</div>':'')+'</div>';
 }
 function wdGo(id){var n=loggedCount(id);return n?'Resume '+n+' of '+totalSets(id):'Start';}
@@ -11811,6 +11863,7 @@ function wdPick(k,dir){
   if(was)was.classList.remove('on');to.style.cssText='';to.classList.add('on');
   [].forEach.call(w.querySelectorAll('.wd-d'),function(q){var s=q.getAttribute('data-day')===k;q.classList.toggle('s',s);q.setAttribute('aria-pressed',s);});
   if(cardMoves())to.animate([{opacity:0,transform:'translateX('+dir*30+'px)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.8,.3,1)'});
+  wpHeat();
   try{vib(6);sfxTick&&sfxTick();}catch(e){}
 }
 function wdAt(){
@@ -11862,7 +11915,7 @@ function wnBoard(days){
   else if(L.done.length)h+='<div class="wd-h"><b>All done this week</b></div>';
   h+=wdAdd(wnFree());
   if(L.done.length)h+='<div class="wn-l">Done this week</div><div class="wn-c">'+L.done.map(function(x){
-    return '<button type="button" class="wn-o" onclick="'+wnTap(x)+'" aria-label="'+esc(x.n)+', done"><span class="wd-o">'+wpFig(x.part)+WP_CK+'</span><b>'+esc(x.n.length>10?calShort(x.n):x.n)+'</b></button>';}).join('')+'</div>';
+    return '<button type="button" class="wn-o" onclick="'+wnTap(x)+'" aria-label="'+esc(x.n)+', done"><span class="wd-o">'+wpFig(x.part)+WP_CK+'</span><b>'+esc(x.n)+'</b></button>';}).join('')+'</div>';
   if(soon.length&&(f||L.done.length))h+='<div class="wn-l">Next week</div>'+soon.map(function(x){return wnRow(x,1);}).join('');
   return h+'</div>';
 }
@@ -17878,6 +17931,7 @@ var DSI={
   edit:'<path d="M4 16h3l9-9-3-3-9 9z"/><path d="M13 4l3 3"/>',
   copy:'<rect x="7" y="7" width="9" height="9" rx="1.6"/><path d="M12 4H5a1 1 0 0 0-1 1v7"/>',
   add:'<path d="M10 4.5v11M4.5 10h11"/>',
+  pic:'<rect x="2.500" y="3.500" width="15" height="13" rx="2.500"/><path d="M4 14l4-5 3 3.500 2-2 3 3"/>',
   shelf:'<path d="M3.5 5.5h13v4h-13zM3.5 12h13v3.5h-13"/><path d="M7 5.5v4"/>',
   bin:'<path d="M4 6h12M8 6V4.5h4V6M6.5 6l.7 10h5.6l.7-10M9 9v4M11 9v4"/>',
   send:'<path d="M10 14V4M10 4L6.6 7.4M10 4l3.4 3.4M4 14.5v2h12v-2"/>',
@@ -17909,6 +17963,7 @@ function dsActions(id,dk){
   if(raise)h+=dsRow('up','Level up','closeOvl(\'dayOvl\');openLevel(\''+id+'\',true)');
   if(far)h+=dsRow('down','Lower targets','closeOvl(\'dayOvl\');openEase(\''+id+'\')');
   h+=dsRow('edit','Edit','closeOvl(\'dayOvl\');openMake(\''+id+'\',\''+(mine?id:'')+'\')');
+  if(mine)h+=dsRow('pic','Picture','closeOvl(\'dayOvl\');picOpen(\''+id+'\')');
   h+=dsRow('copy','Duplicate','closeOvl(\'dayOvl\');mkDuplicate(\''+id+'\')');
   h+=dsRow('send','Send','closeOvl(\'dayOvl\');shareOne(\''+id+'\')');
   h+=dsRow('shelf',mine?'Move to Workout Vault':'Off the week','closeOvl(\'dayOvl\');savedOpen();planDropDay(\''+id+'\',\''+dk+'\')');
@@ -17917,6 +17972,29 @@ function dsActions(id,dk){
 }
 // The day sheet stays up behind the question, so Cancel lands back on it (v5.405).
 function dsDelete(id){mkDelete(id);}
+// ---- the picture behind a workout (v5.473, owner, 22 Dec: "We can have the user select the gradient banner for
+// the workouts of their choice") ---- Forge works it out from the sets, and its own pick is marked, so there is
+// always a way back. Going back to it stores nothing: the picture then follows the workout when that changes.
+var PICT=0;
+function picOpen(id){
+  if(!W[id])return;
+  var now=wpPart(id),own=wpAuto(id);
+  document.getElementById('mkActTtl').textContent='Picture';
+  document.getElementById('mkActSub').textContent='';
+  document.getElementById('mkActBody').innerHTML='<div><p class="pict-w">'+esc(calNm(id))+'</p><div class="picg">'+Object.keys(WP_NM).map(function(k){
+    return '<button type="button" class="pict'+(k===own?' own':'')+'" data-k="'+k+'" aria-pressed="'+(k===now)+'" onclick="picSet(\''+id+'\',\''+k+'\')">'+wpBack(k,1)+'<b>'+WP_NM[k]+'</b>'+
+      (k===own?'<em>Forge\u2019s pick</em>':'')+'<u><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.6 7.4l3 3 5.8-6.6"/></svg></u></button>';}).join('')+'</div></div>';
+  openHeld('mkActOvl');
+}
+function picSet(id,k){
+  var c=DB.custom&&DB.custom[id];if(!c||!wpOk(k))return;
+  [].forEach.call(document.querySelectorAll('#mkActBody .pict'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-k')===k);});
+  if(k===wpAuto(id))delete c.pic;else c.pic=k;
+  saveDB();mergeCustom();
+  try{vib(12);sfxTick&&sfxTick();}catch(e){}
+  try{wearPush();}catch(e){}
+  clearTimeout(PICT);PICT=setTimeout(function(){closeOvl('mkActOvl');renderHome();wpHeat();},cardMoves()?420:160);   // the ring is seen moving first
+}
 // A card inside the sheet reads like the card on the board and does the same thing: it opens the
 // workout. Nothing here is a second way to start a session, it IS the session.
 function dsCard(id,dk){
@@ -17988,6 +18066,7 @@ function mkActions(id,dk){
     (hid?dsRow('up','Show the level up','closeOvl(\'mkActOvl\');openLevel(\''+id+'\',true)'):'')+
     (far?dsRow('down','Lower targets','closeOvl(\'mkActOvl\');openEase(\''+id+'\')'):'')+
     dsRow('edit','Edit','closeOvl(\'mkActOvl\');openMake(\''+id+'\',\''+(mine?id:'')+'\')')+
+    (mine?dsRow('pic','Picture','picOpen(\''+id+'\')'):'')+
     dsRow('copy','Duplicate','closeOvl(\'mkActOvl\');mkDuplicate(\''+id+'\')')+
     // Adding a second workout to this day moved here from the day column (v5.145).
     (held&&held.k!=='rest'&&(DB.days[held.k]||[]).length<DAY_MAX?dsRow('add','Add another workout','closeOvl(\'mkActOvl\');openNewDay(\''+held.k+'\')'):'')+
@@ -18250,7 +18329,7 @@ function openMake(base,editId,blank,want){
   if(src){
     var w=src;
     MK={id:isEdit?editId:null,name:isEdit?w.name:w.name.replace('Optional: ',''),
-        color:w.color||MK_COLS[0],slots:mkWantSlots(editId,want),open:(editId||base||null),tag:w.tag||'Yours',time:w.time||'~9:00 PM',made:w.made,
+        color:w.color||MK_COLS[0],slots:mkWantSlots(editId,want),open:(editId||base||null),tag:w.tag||'Yours',time:w.time||'~9:00 PM',made:w.made,pic:w.pic,
         kind:w.kind||null,shellOpen:false,
       // Sections flatten into one list. An ss section hands its rows a shared group id, which is
       // the whole of what "these run together" means now - the box is gone, the relationship
@@ -19346,7 +19425,7 @@ function mkSaveCex(){
 function mkBuild(){
   return {
     name:MK.name.trim()||'Untitled workout',tag:MK.tag||'Yours',color:MK.color,time:MK.time||'~9:00 PM',
-    custom:1,made:MK.made||Date.now(),kind:MK.kind||'lift',
+    custom:1,made:MK.made||Date.now(),kind:MK.kind||'lift',pic:MK.pic,
     // The flat list becomes sections again on the way out, so nothing downstream - the session
     // grid, the export, the level-up walk - has to learn a new shape. A run of rows sharing a
     // group id is one ss:true section; everything else is a section of its own. Order in the list
@@ -20416,7 +20495,7 @@ function routineBlob(){
     map[id]=key;
     var copy=JSON.parse(JSON.stringify({
       name:src.name,tag:src.tag,color:src.color,time:src.time,
-      kind:src.kind,sections:src.sections||[]
+      kind:src.kind,pic:src.pic,sections:src.sections||[]
     }));
     // an exercise you invented travels with the workout, or it arrives as a broken row
     (copy.sections||[]).forEach(function(s){
@@ -20452,7 +20531,7 @@ function oneBlob(id){
   if(!src)return '';
   var cex={},cn=0;
   var copy=JSON.parse(JSON.stringify({name:src.name,tag:src.tag,color:src.color,time:src.time,
-    kind:src.kind,sections:src.sections||[]}));
+    kind:src.kind,pic:src.pic,sections:src.sections||[]}));
   (copy.sections||[]).forEach(function(sec){
     (sec.rows||[]).forEach(function(r){
       var ex=r[0];
@@ -20557,6 +20636,7 @@ function wkClean(src,xmap){
   var o={name:wkStr(src.name,80)||'Shared workout',sections:[]};
   if(src.kind==='lift'||src.kind==='cardio')o.kind=src.kind;
   if(src.time)o.time=wkStr(src.time,20);
+  if(wpOk(src.pic))o.pic=src.pic;
   o.color=MK_COLS[Math.floor(Math.random()*MK_COLS.length)];
   (Array.isArray(src.sections)?src.sections:[]).forEach(function(sec){
     if(!sec||typeof sec!=='object')return;
@@ -23413,6 +23493,7 @@ function fcKey(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt
 // A drawing made after the table was: give it the outline and its color twin (v5.453).
 function fcAdd(src,col){var d=document.createElement('div');d.innerHTML=/^<svg/.test(src)?src:'<svg>'+src+'</svg>';FCI[fcKey(d.firstChild.innerHTML)]=col;}
 fcAdd(DSI.move,'<rect x="2.2" y="3.2" width="15.6" height="14.6" rx="3" style="fill:#fff1d8;stroke:none"/><path d="M2.2 7.6V6.2a3 3 0 0 1 3-3h9.6a3 3 0 0 1 3 3v1.400z" style="fill:#ef5a4c;stroke:none"/><path d="M6.600 1.900v2.900M13.400 1.900v2.900" style="fill:none;stroke:#c9d3dc;stroke-width:1.700;stroke-linecap:round"/><path d="M6 12.600h7.400M10.900 10l2.700 2.600-2.700 2.600" style="fill:none;stroke:#2f7fe0;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/>');
+fcAdd(DSI.pic,'<rect x="1.800" y="3" width="16.400" height="14" rx="2.800" style="fill:#fff1d8;stroke:none"/><rect x="3.700" y="4.900" width="12.600" height="10.200" rx="1.300" style="fill:#6fb2ff;stroke:none"/><circle cx="12.900" cy="7.900" r="1.800" style="fill:#ffc65a;stroke:none"/><path d="M3.700 13.200l3.900-4.500 3.200 3.500 1.700-1.700 3.800 3.600a1.300 1.300 0 0 1-1.300 1H5a1.300 1.300 0 0 1-1.300-1.300z" style="fill:#3fb96f;stroke:none"/>');
 fcAdd(DSI.forge,'<path d="M2.2 7.6H17.6V9.3C15.2 9.7 13.4 10.6 12.8 12.1C12.5 13 13.1 13.9 14.6 14.4V16.8H5.8V14.4C7.3 13.9 7.8 13 7.5 12.1C6.9 10.2 4.6 9.9 2.2 7.6z" style="fill:#8fa3b8;stroke:none"/><path d="M7 5.4H14.6" style="fill:none;stroke:#ff8a1f;stroke-width:2.3;stroke-linecap:round"/>');
 fcAdd(SV_VLT,'<path d="M20 84h14v8H20zM66 84h14v8H66z" style="fill:#5b6b7d;stroke:none"/><rect x="8" y="10" width="84" height="76" rx="10" style="fill:#8fa3b8;stroke:none"/><path d="M8 24V20A10 10 0 0 1 18 10H82A10 10 0 0 1 92 20V24z" style="fill:#c3d2e0;stroke:none"/><rect x="17" y="24" width="66" height="53" rx="6" style="fill:#2c3846;stroke:none"/><rect x="21" y="28" width="58" height="45" rx="4" style="fill:#4a5a6b;stroke:none"/><circle cx="50" cy="50.5" r="16" style="fill:#ffc65a;stroke:none"/><circle cx="50" cy="50.5" r="10.5" style="fill:#c9862a;stroke:none"/><path d="M50 31v39M30.5 50.5h39" style="fill:none;stroke:#ffc65a;stroke-width:5;stroke-linecap:round"/><circle cx="50" cy="50.5" r="4.5" style="fill:#fff1c9;stroke:none"/><path d="M13 36v10M13 56v10" style="fill:none;stroke:#ff8a1f;stroke-width:5;stroke-linecap:round"/>');
 fcAdd(DSI.rest,'<path d="M11.9 2.8A7.3 7.3 0 1 0 17.2 12.6A6 6 0 0 1 11.9 2.8z" style="fill:#ffc65a;stroke:none"/><path d="M15.6 3.6v3M14.1 5.1h3" style="fill:none;stroke:#8fc0ff;stroke-width:1.5;stroke-linecap:round"/>');
@@ -27886,6 +27967,7 @@ function cardMove(ev){
   cardApply();
 }
 // The picture's last stretch: into the circle it was dropped on, which takes it with sparks, or home.
+function wdPicOf(card){return card.querySelector('.wbg>svg')||card.querySelector('.wd-f');}
 function chipFly(d,to,hit,then){
   var ch=d.ch,ok=false,pic=hit&&to?to.querySelector('.wp2,.wp'):null,end=function(){
     if(ok)return;ok=true;ch.remove();if(pic)pic.style.opacity='';
@@ -27954,10 +28036,10 @@ function cardEnd(ev){
     else if(back)undoOffer(nm+' is on '+daysName(key)+'.',back);
   };
   var card=document.querySelector('#weekCards .daybox.on .card[data-base="'+d.id+'"]'),ring=document.querySelector('#weekCards .wd-d[data-day="'+key+'"] .wd-o');
-  if(did)chipFly(d,seam&&card?card.querySelector('.wd-f'):ring,true,said);
+  if(did)chipFly(d,seam&&card?wdPicOf(card):ring,true,said);
   else if(d.from){
     if(card)card.classList.add('carried');
-    chipFly(d,card?card.querySelector('.wd-f'):null,false,function(){if(card)card.classList.remove('carried');said();});
+    chipFly(d,card?wdPicOf(card):null,false,function(){if(card)card.classList.remove('carried');said();});
   }else{
     savedShow();                                        // back to the Vault it came out of
     chipFly(d,document.querySelector('#extraCards .card[data-extra="'+d.id+'"]'),false,said);
@@ -27968,7 +28050,7 @@ function cardEnd(ev){
 function cardHome(){
   var d=CDRAG;if(!d)return;
   cardOff(d);
-  chipFly(d,d.el.isConnected?d.el.querySelector('.wd-f'):null,false,function(){d.el.classList.remove('carried');});
+  chipFly(d,d.el.isConnected?wdPicOf(d.el):null,false,function(){d.el.classList.remove('carried');});
 }
 function daysName(k){
   for(var i=0;i<DAYS.length;i++)if(DAYS[i].k===k)return DAYS[i].n;
@@ -29417,11 +29499,11 @@ function wkLand(say){
   WKLAND=true;hintHide();
   var nx=nextUpDay();if(nx){wkShow(nx.split('@')[1]);renderHome();}
   var w=document.getElementById('weekCards'),mv=cardMoves(),t0=260,b=w.querySelector('.daybox.on'),
-      c=[].slice.call(w.querySelectorAll(wnOn()?'.wdc .wd-f':'.wd-d:not(.r) .wd-o')),gap=c.length>4?230:300;
+      c=[].slice.call(w.querySelectorAll(wnOn()?'.wbg>svg,.wnr .wd-f':'.wd-d:not(.r) .wd-o')),gap=c.length>4?230:300;
   if(window.innerHeight<700)window.scrollTo({top:w.getBoundingClientRect().top+window.pageYOffset-64,behavior:'instant'});
   if(mv){
     c.forEach(function(e,i){
-      var p=e.querySelector('.wp2,.wp'),n=e.querySelector('.wd-n');if(!p)return;
+      var p=e.querySelector('.wp2,.wp')||(e.tagName==='svg'?e:null),n=e.querySelector('.wd-n');if(!p)return;
       p.animate([{transform:'translateY(-62px) scale(1.5)',opacity:0},{transform:'translateY(-44px) scale(1.42)',opacity:1,offset:.42,easing:'cubic-bezier(.7,0,.9,.6)'},{transform:'none',opacity:1,offset:.84},{transform:'none',opacity:1}],{duration:480,delay:t0+i*gap,fill:'backwards'});
       if(n)n.animate([{opacity:0},{opacity:1}],{duration:160,delay:t0+i*gap+400,fill:'backwards'});
       setTimeout(function(){

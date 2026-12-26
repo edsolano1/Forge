@@ -11,6 +11,14 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 26 Dec 2026, computer chat: v5.473, his answers on round 26 (lead)
+- All five things from v5.472 are good. That closes the check of every screen before release 1.
+- Every workout card has the muscles it trains behind it, glowing like hot metal. The heart for walks is smaller, his note.
+- You can change it: the workout's three dots, Picture. Eight to choose from, and Forge's own pick is marked. It goes along when the workout is copied, moved, sent or backed up, and the watch shows it too.
+- He asked what happens when a lift is too heavy after the first set. Looking into it showed an older question (Reforge) still asking about the same raise when a workout opened and after the first set. Fixed: a raise is only asked about after the workout. Numbers a person typed are still asked about before they lift, and that is a pick on the next page.
+- A small "Go lighter" button beside the rest timer is a pick on the next page too. Nothing of it is in the app.
+- Bigger words in the box that goes through numbers from a file, whole names for finished workouts in Next up, and a finished walk says its minutes instead of "1 set".
+
 ### 26 Dec 2026, computer chat: v5.472, his answers on round 25 (lead)
 - Two days a week has a gold Recommended tag in the setup. One day says it works, just slower.
 - Weeks of an hour or less do two sets of every lift instead of three. More lifts fit: one 45 minute day for Get strong has seven now, with shoulders and calves, and it had five.
