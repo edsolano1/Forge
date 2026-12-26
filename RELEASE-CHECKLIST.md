@@ -45,13 +45,13 @@ How to get there: Welcome choice two, or Workout Vault then "Forge me a week" (b
 - Question 3 "The last three months, honestly?" Answers: Not training right now, On and off, Twice a week or more.
 - Question 4 "How many days a week?" Answers: One day, Two days, Three days, plus Four days and Five days. A beginner (the three experience answers add to two or less) only sees One, Two and Three.
 - Question 5 "One week, or two that alternate?" has a grey line explaining A B A and B A B. Answers: One week, Two weeks (gets a second board to flip to). It is only asked of someone with more than six months of experience who is training now. Everyone else silently gets one week.
-- Question 6 "How long is a session?" Answers: 30 minutes (big lifts only), 45 minutes, 60 minutes (everything).
+- Question 6 "How long is a session?" Answers: 30 minutes (the big lifts, in and out), 45 minutes (more sets, plus a few smaller lifts), 60 minutes (the most sets and the most lifts). No workout it builds says more minutes than that.
 - Question 7 "What do you train with?" Answers: A gym, A barbell at home, Dumbbells and a bench, Just dumbbells, Nothing but a floor.
 - Question 8 "What is it for?" Answers: Get strong, Build muscle, Get healthier (lifting plus walks). Pyro says "Last one. Tap it and I'll forge your week."
 - Tapping the last answer builds the week. The wizard closes, the board shows the new workouts on the right days, and a forging sound plays.
 - No separate forging animation or film was found in the wizard code. Since v5.462 each workout drops into its day, then Pyro says "Your week is ready".
 - Building twice (double tap, or tapping a different goal quickly) must not create duplicate workouts.
-- A one day week, and Get healthier on two days, also add a "Power Walk" workout into Workout Vault.
+- Get healthier on one or two days: the lifting days, and a Power Walk on a day of its own. Nothing goes into the Vault. The other goals have no walk.
 - Get healthier: full body days with a Power Walk between them. 3 days are lift, walk, lift. 4 days are lift, walk, lift, walk. 5 days are lift, walk, lift, walk, lift. Never two lifting days in a row, whatever day it is set up on. The walk is 30, 40 or 50 minutes by the time answer, and its card says the same number.
 - Just dumbbells or nothing but a floor, on four or five days: every day is Full Body, A to E. No day has only one lift.
 - Choosing Two weeks creates a second board, and the board shows a "Flip to week 2" button.
@@ -946,6 +946,15 @@ Walks and workouts share one card (v5.447)
 - Open a walk, go back with the arrow and with the phone's back button: same spot in the list.
 - Settings, Your data, Rewind to a day: the question names how many workouts and walks come off.
 
+Weeks, sounds and a new weight (v5.468)
+- Setup, any goal, 30 and then 60 minutes: the longer week has more lifts or sets, and every card says no more than the time picked.
+- Setup, two days: Full Body A and B. Four days: Upper A, Lower A, Upper B, Lower B. Five days: Push, Pull, Leg, Upper Body, Lower Body, with no letter.
+- Get strong, four days, new after a break: Leg Day, Bench Day, Hip Day, Press Day, because machines lead them.
+- Forge it for me, Dumbbells, Leg day: only leg lifts and the middle.
+- Open a workout and log two bests quickly: the sword rings once, not on top of itself. Two bests a few seconds apart ring twice.
+- Log a best from the watch with the phone in a pocket: the phone stays quiet.
+- Three sets at 100, 100 and 90: change set 1 to 110. Set 2 follows, set 3 stays at 90.
+
 Barrels, sets and goals (v5.467)
 - Flick a barrel in the builder and in the weight sheet: it rolls once and stops. It never clicks back a number. Pull it, stop, let go: it stays on that number.
 - Builder: change the weight of set 1, then the reps of set 2. Only those two numbers changed.
@@ -971,7 +980,7 @@ The watch follows the phone (v5.464, watch 1.52 or later)
 - With a workout open on both, type a new weight for the next set on the phone. The watch shows it within a second. The same for reps.
 - Correct a set already logged on the phone, swap a lift, and add a set in the builder. Each shows on the watch without logging anything.
 - On the watch open the workout list, then move a workout to another day on the phone. The week on the watch has it on the new day.
-- Change the weight of set 1 on the watch and log it. The sets after it show the new weight on both.
+- Change the weight of set 1 on the watch and log it. The sets after it that had the same weight show the new one on both.
 
 Supersets with the watch (v5.463, watch 1.53)
 - Log set 1 of the first lift on the watch. The hammer hits, with that lift, its numbers and "Set 1 of 3", then the partner comes up.

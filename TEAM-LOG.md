@@ -11,6 +11,17 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 25 Dec 2026, computer chat: v5.468, his answers on round 22 (lead)
+- The clashing swords are gone. Sounds that were waiting all went off at once, and two new bests rang on top of each other. Now one sound per moment, and a best from the watch no longer rings in his pocket.
+- A new weight goes to the next sets that had the same weight (his pick). A pyramid keeps its steps.
+- Three goals stay. His question was why Get Moving said walking and never gave one: the old text promised more than the week had.
+- So every kind of week was checked: 1,125 weeks and 324 single days. The old setup missed something about 7,000 times. Now none.
+- A workout fits the time that was picked. 30, 45 and 60 minutes are three different weeks.
+- Every week trains the whole body, and no big muscle hard two days in a row.
+- Get healthier on one or two days has its walk on the week, not in the Vault. The other goals do not mention walks.
+- The check is kept in `tools/weeks-audit.js`. Run it after any change to the setup.
+- Nobody's saved workouts change. This is only for weeks and days forged from now on.
+
 ### 25 Dec 2026, computer chat: v5.467, his notes on slides 4 to 7 (lead)
 - The barrels stop on the number they were going to. No more clicking back to 9.
 - In the builder every set is on its own: "if we change the weight, it just changes for that one."
