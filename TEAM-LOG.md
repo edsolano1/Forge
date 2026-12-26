@@ -11,6 +11,11 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 26 Dec 2026, computer chat: watch 1.58 (lead)
+- The watch has its own LEVEL DOWN button on the rest screen. A tap opens the weight wheel, it rolls to the lighter weight, and OK takes it. It says no number, like the one on the phone.
+- The smaller watches: words that stood behind a button or ran to its edge are fixed, and the big wheel shows the numbers above and below whole. Checked at four sizes, from 192 to 226dp.
+- It is built and checked on the computer. It goes on his watch the next time it is in reach.
+
 ### 26 Dec 2026, computer chat: v5.476, his answers on round 28 (lead)
 - Level down is the level up turned around. Same button, same five seconds, arrows that fall, the same sheet to pick the number in. It replaces Go lighter and the question "Is 50 lb too heavy?".
 - It comes at two moments: after a set far under its goal, for the sets that are left today, and after a lift that was too heavy two workouts in a row, for next time.
