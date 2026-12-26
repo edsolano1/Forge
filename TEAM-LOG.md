@@ -11,6 +11,15 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 26 Dec 2026, computer chat: v5.476, his answers on round 28 (lead)
+- Level down is the level up turned around. Same button, same five seconds, arrows that fall, the same sheet to pick the number in. It replaces Go lighter and the question "Is 50 lb too heavy?".
+- It comes at two moments: after a set far under its goal, for the sets that are left today, and after a lift that was too heavy two workouts in a row, for next time.
+- The button names the lift, not a weight. He is right that the next step of a machine is not always known, so the lifter picks the number. Forge still suggests one inside the sheet.
+- His question about Keep found a real mistake: v5.475 would never have asked about that weight again. Staying only starts the count over now. 50, then 45, then 50 again gets the button back after two new workouts that are too heavy.
+- Level ups and level downs each have a switch in Settings, Preferences. The one question after the first week covers both.
+- The watch gets its own button with watch 1.58, which follows.
+- Found on the way: "Just today" at Finish threw away a level up when the workout had been edited too. Fixed, up and down.
+
 ### 26 Dec 2026, computer chat: v5.475, his answers on round 27 (lead)
 - Go lighter is in the app. After a set that came up far short, a button over the rest timer offers a lighter weight. One tap changes the sets that are left, for today only. The plan stays.
 - He asked if there is a threshold. There is: 60% of the planned reps or fewer. That is 6 of 10, 4 of 8, 7 of 12. One to three short of ten is a normal set and nothing shows. It matches the chart strength coaches use (APRE).

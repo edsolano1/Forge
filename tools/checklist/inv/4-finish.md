@@ -10,7 +10,7 @@ How to get there: finish a workout (Finish button, then confirm questions if set
 - A records row shows only if you broke records: number plus "new record" or "new records", up to three exercise names, and an arrow. Tapping it unfolds a list below.
 - The unfolded records list shows each exercise, the new best, and "was" the old best (formatted as weight x reps, seconds, minutes or reps). Tapping the row again folds it away.
 - Records pill on the crest (trophy and "N records" or "1 record") fades in after the film. Tapping it opens the Records list sheet. Hidden if no records.
-- Level up pill on the crest (flexing arm and "N level ups" or "1 level up") fades in after the film. Tapping it opens the Level up sheet. When every one is answered it changes to a "Level ups done" look. Hidden if nothing to raise.
+- Level up pill on the crest (flexing arm and "N level ups" or "1 level up") fades in after the film. Tapping it opens the Level up sheet. When every one is answered it changes to a "Level ups done" look. Hidden if nothing to raise. A lift that was too heavy two workouts in a row adds a steel "1 level down" button (v5.476).
 - A "Level up x N" row on the card, with the line "Tap to raise now, or later from the board". Tapping opens the Level up sheet. Hidden if nothing to raise or all answered.
 - "You did not get to" box lists up to three lifts skipped, then "and N more". Not tappable. Hidden if none skipped.
 - Pyro (the mascot) speaks a line after the film ends: "[Name] is done.", "One new record." or "N new records.", "One lift is ready to go up. Tap the pill to raise it." or "Every set counted. Good work." if nothing else.

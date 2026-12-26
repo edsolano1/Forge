@@ -81,7 +81,7 @@ How to get there: Home screen, Week selected. Try it: ?demo=week
 - The picture never runs under the name, the three lines or the words. It heats up once when its day opens, and stands still with Motion Off. A walk has a heart on a dark body.
 - A line under a name never breaks inside a fact (never "47" and then "min"), and no line starts or ends with a dot. A finished walk shows its minutes, not "1 set".
 - Hold the card or tap the day's three dots, then Picture: eight to choose from, the one on now has a ring and a check, and the one Forge would show says "Forge's pick". A tap changes it on the card, the days, the month and the watch, and it stays after a copy, a move, an edit, a send and a restore.
-- A workout under way says Resume. A flexing arm beside Start means a level up is ready; tapping it opens the level up sheet.
+- A workout under way says Resume. A flexing arm beside Start means a level up is ready; tapping it opens the level up sheet. A plate with a down arrow is a level down (v5.476).
 - A finished one says its sets and minutes and Complete. Done on another day than planned, it says "Done Wed Dec 23".
 - A workout added just for this week says "This week only".
 - A day with nothing says Rest day, with Add a workout under it.
@@ -639,15 +639,19 @@ How to get there: "Bring one in" on the Add a workout chooser (which is on the p
 - A file with no workouts shows "That week has no workouts in it."
 - A close X sits at the top right of this sheet and closes it; the dark area or hardware back should also close it (check this).
 
-## Go lighter, and "Is 50 lb too heavy?" (glNow, askOvl)
-How to get there: in a workout log a set with far fewer reps than planned, like 5 of 10 (type the reps first, or correct them right after). Reforge and its window are gone (v5.475).
-- 8 of 10 and 7 of 10: nothing shows. 6 of 10, 4 of 8, 7 of 12: about a second after the set a button "Go lighter: 45 lb" stands over the rest timer.
-- A tap puts the lighter weight on the sets that are left, with a small jump, and the timer's "Next" line and the watch show it. A note says "45 lb for your next 2 sets." with Undo.
-- It goes away when the rest is over, when you pick a weight yourself, or when you put the reps right. Leaving it changes nothing.
-- In a superset it comes in the rest after the pair and has the lift's name on it.
-- Finish does not ask about it. The next workout has the old weight again.
-- After the second workout in a row like that, once Done is pressed on the finish screen: "Is 50 lb too heavy?" with what you did in one line, then Go back to 45 lb, Keep 50 lb, Later. Never when a workout opens, never while you lift.
-- Go back changes it in every workout with that number and has an Undo. Keep is for good at that weight. Later asks after the next one.
+## Level down (lvNow, editOvl, lvlOvl) (v5.476)
+How to get there: ?demo=leveldown, then one tap on the anvil. Or in a workout log a set with far fewer reps than planned, like 5 of 10.
+- 8 of 10 and 7 of 10: nothing shows. 6 of 10, 4 of 8, 7 of 12: about a second after the set, steel arrows fall and a steel button "Level down" with the lift's name stands over the rest timer. No weight on it.
+- It empties to the left in five seconds, then waits as a small "Level down" beside Add a set. No set moves for it. Lock the phone: it stops.
+- Tap either one: "Next 2 sets", the weight you have now, and a green "Suggested 45 lb". Tap that and the barrels roll. Done: the sets that are left change, with a note and Undo. The next workout has the old weight again.
+- Any other weight works too, and every set that is left moves by as much. Done on the weight you had: nothing changes and the button is gone for that set.
+- Take less by yourself, or put the reps right: it goes away.
+- In a superset it comes in the rest after the pair, one lift at a time.
+- The second workout in a row that is too heavy: the same button after the last set of that lift, for "Next time". Left alone, it stands beside the lift's name, on the finish screen as "1 level down", on the week card as a plate with a down arrow, and in the day menu.
+- Done there changes the number in every workout that has it, with Undo. Staying starts the count over: two more workouts that are too heavy and it is back.
+- Settings, Preferences: Level ups and Level downs, each On or Off. Off: no button, no tag, nothing on the finish or the week, nothing on the watch.
+- A new lifter gets level downs from the first workout. The question after week one, "Should Forge tell you when to change a weight?", turns both on or both off.
+- Watch 1.58: LEVEL DOWN on the rest screen. A tap opens the wheel, it rolls to the lighter weight by itself, turn it further if you like, OK. BACK leaves the button there.
 
 ## Forge a day (see Add a workout chooser above): same overlay, id dfOvl.
 - (Covered above.)
@@ -705,7 +709,7 @@ How to get there: finish a workout (Finish button, then confirm questions if set
 - On the Forge look there is no records list to unfold; the records pill opens the Records list sheet, which lists each new best.
 - Records pill under the figure (trophy and "N records" or "1 record") fades in after the film. Tapping it opens the Records list sheet. Hidden if no records.
 - Level up pill under the figure (flexing arm and "N level ups" or "1 level up") fades in after the film. Tapping it opens the Level up sheet. When every one is answered it changes to a "Level ups done" look. Hidden if nothing to raise.
-- With both a records pill and a level up pill, they sit side by side under the figure.
+- With both a records pill and a level up pill, they sit side by side under the figure. With a level down as well there are three, in short words: 2 records, 2 up, 1 down (v5.476).
 - On the Forge look no "Level up x N" row shows under the figure; the level up pill is the only way into the Level up sheet.
 - On the Forge look no "You did not get to" box shows, even when lifts were skipped.
 - Pyro (the mascot) speaks a line after the film ends: "[Name] is done.", "One new record." or "N new records.", "One lift is ready to go up. Tap the pill to raise it." or "Every set counted. Good work." if nothing else.
@@ -844,7 +848,7 @@ Finish and sessions
 - Last workout of the week done: a small note with a green check, "Every workout this week is done". After a Pump Day question, never over an Undo or another note, once a week (v5.471). With a backup on, "Saved on this phone." comes after it, not over it (v5.472).
 Levels and ease
 - "Level up now?": "[Workout] has N level ups waiting." YES / NO. NO leads to "Remind you again?" YES / NO (flexing arm opens it any time).
-- "Is 55 lb too heavy?" (v5.472): right after the workout that missed a raise for the second time, never when the app or a workout opens and never while you lift (v5.473). One line with your best, or "You used 45 lb on Incline Dumbbell Press the last two times.", one lift at a time. Go back to 45 lb (a note with Undo) / Keep 55 lb (not asked again at that weight) / Later (after the next workout with that lift).
+- A lift that was too heavy two workouts in a row is a Level down button now, not a question (v5.476).
 - A week or a backup from a file with numbers you never lifted: "3 lifts look too heavy", once, about 8 seconds after the app opens. Show me / Keep them all / Later.
 - The back button on any of these is Later.
 - "Assisted machine": explains assisted machines and lower is better. Got it only.
@@ -1070,7 +1074,7 @@ Plates on the lift, a button that empties, one question (v5.451)
 - Plates button: the bar folds away, and it is still away after you close and open Forge. Tap again: it is back.
 - Weight sheet: both ends of the bar. Try 185, 495 and 1000: the numbers stay readable and nothing runs off.
 - Hit every goal on a lift: the button starts full and empties to the left in five seconds, then waits on the lift. Lock the phone: it stops.
-- New lifter: nothing about level ups in the first week. After that, once: Should Forge tell you when a lift is ready. Yes shows the arms, No turns them off with Undo.
+- New lifter: nothing about level ups in the first week. After that, once: Should Forge tell you when to change a weight. Yes shows level ups and level downs, No turns both off with Undo (v5.476).
 
 Level up button and the off switch (v5.450)
 - Hit every goal on a lift: the button shows. Wait five seconds: it moves to the finished lift as Ready to level up. The lift you are on does not move.
