@@ -11,6 +11,11 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 26 Dec 2026, computer chat: v5.474, two small faults (lead)
+- During a rest the Undo note stood on the timer's top line, the one that says what is next. It stands clear of it now.
+- When a lift is in a workout twice, Undo in the phone's notice did nothing for the second one, and its level up offer could stop the next one from coming. Both work.
+- The next review page has five slides: the "Go lighter" button, when to ask about a weight a person typed, and the three things from v5.473.
+
 ### 26 Dec 2026, computer chat: v5.473, his answers on round 26 (lead)
 - All five things from v5.472 are good. That closes the check of every screen before release 1.
 - Every workout card has the muscles it trains behind it, glowing like hot metal. The heart for walks is smaller, his note.

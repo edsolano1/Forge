@@ -806,7 +806,7 @@ html.mo-off body.forge #bg > .bg-light{animation:none;opacity:.7;}
 #undoNote i{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold);transform-origin:left;}
 #undoNote.on i{animation:undoRun 5s linear forwards;}
 @keyframes undoRun{from{transform:scaleX(1);}to{transform:scaleX(0);}}
-body:has(.timer-pill.on) #undoNote{bottom:calc(84px + env(safe-area-inset-bottom,0px));}
+body:has(.timer-pill.on) #undoNote{bottom:calc(108px + env(safe-area-inset-bottom,0px));}   /* the timer is 78 high since it says what is next (v5.330), and the note stood over that line until v5.474 */
 /* v5.414: with a sheet up the note moves to the top, so it never covers the sheet's bottom row ("Take it off"). */
 body:has(.ovl.on) #undoNote{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-14px);}
 body:has(.ovl.on) #undoNote.on{transform:translate(-50%,0);}
@@ -9326,7 +9326,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.473';
+var APPV='v5.474';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -15644,7 +15644,7 @@ function lvnTick(){
 function lvnRest(){
   var p=LVN.p,bt=lvnBox().querySelector('button'),a=bt&&bt.getBoundingClientRect(),sb=document.getElementById('sBody');
   LVN.p=null;lvnHide();lvnTags();
-  var tg=p&&document.querySelector('#exc-'+p.slot+' .lv-tag.now'),z=tg&&tg.getBoundingClientRect();
+  var tg=p&&document.querySelector('[id="exc-'+p.slot+'"] .lv-tag.now'),z=tg&&tg.getBoundingClientRect();
   if(z&&a&&!lvlCalm()&&bt.animate&&z.bottom>0&&z.top<innerHeight){
     var g=bt.cloneNode(true);[].forEach.call(g.querySelectorAll('.lvn-f,.lvn-e'),function(x){x.remove();});g.className='lvn-fly';g.removeAttribute('onclick');g.setAttribute('aria-hidden','true');
     g.style.cssText='left:'+a.left+'px;top:'+a.top+'px;width:'+a.width+'px;height:'+a.height+'px';document.body.appendChild(g);
@@ -24756,7 +24756,7 @@ function shadeDo(x){
   if(x.a==='undo'){
     if(!had)return;
     if(!document.getElementById('sr-'+x.id+'-'+x.i))renderSession();
-    var c=document.querySelector('#sr-'+x.id+'-'+x.i+' .chk');if(c)c.click();
+    var c=document.querySelector('[id="sr-'+x.id+'-'+x.i+'"] .chk');if(c)c.click();   // by id in quotes: a lift that is in twice has a ~ in its name
     return;
   }
   if(x.a!=='log'||had)return;                  // already logged here: never written twice

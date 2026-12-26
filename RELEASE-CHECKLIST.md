@@ -233,6 +233,8 @@ How to get there: Welcome start question, every wizard question, hint bar and fl
 ## Toasts, banners and notices
 How to get there: Appear over the screen.
 - Undo toast: a small bar with a message and an Undo button that lasts about five seconds with a shrinking line. Used after calendar changes, letting go a last week workout and similar. A new one replaces the old one. Tapping Undo reverts.
+- While a rest runs the note stands above the timer and covers none of it, not even the line that says what is next (v5.474).
+- A lift that is in a workout twice: log a set of the second one, then press Undo in the phone's notice. That set is open again (v5.474).
 - Sandbox banner: when the sandbox is open a bar at the top says "SANDBOX · nothing here is saved" with a Leave button. Leave throws away the sandbox and restores the real week and library, and closes any open welcome or wizard.
 - Notices ("That day is full", "Your Workout Vault is full", "This workout is still open") use a small popup headed by the first sentence, with an OK button. Copied, moved to the Vault, put back and brought in are a note at the edge of the screen.
 - No in app "update available" prompt was found in the page code. The Health Connect note in Settings says the Health Connect app needs an update. Updates come from the install source.
