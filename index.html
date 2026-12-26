@@ -211,6 +211,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 /* An empty message is a question that needs none. Without this the paragraph still spends its
    16px bottom margin and the buttons sit in a hole. */
 #askMsg:empty{display:none;}
+#askMsg{font-size:15px;line-height:1.45;text-wrap:pretty;}   /* fewer words, so they can be bigger (v5.472) */
 /* Your data, and Bring one in (v5.237). A row can hold a name, a line saying what it does and
    the state, which is exactly what a backup screen has to say and what a tile cannot. */
 .ydg{border:1px solid var(--line);border-radius:14px;background:var(--surface2);overflow:hidden;margin-top:8px;}
@@ -799,7 +800,7 @@ html.mo-off body.forge #bg > .bg-light{animation:none;opacity:.7;}
 #lvnFx i svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 6px rgba(255,138,31,.7));}
 #undoNote{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);width:min(420px,calc(100% - 32px));box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:4px 6px 4px 16px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;color:var(--txt);box-shadow:0 10px 34px rgba(0,0,0,.55);z-index:310;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;overflow:hidden;}
 #undoNote.on{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
-#undoNote span{flex:1;min-width:0;font-size:15px;color:var(--txt2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#undoNote span{flex:1;min-width:0;font-size:15px;line-height:1.3;color:var(--txt2);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;text-wrap:balance;}   /* two lines, never cut short (v5.472) */
 #undoNote button{all:unset;cursor:pointer;min-height:44px;padding:0 12px;display:flex;align-items:center;color:var(--gold);font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:600;font-size:15px;}
 #undoNote button:focus-visible{outline:2px solid var(--gold);outline-offset:-4px;border-radius:10px;}
 #undoNote i{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold);transform-origin:left;}
@@ -809,6 +810,7 @@ body:has(.timer-pill.on) #undoNote{bottom:calc(84px + env(safe-area-inset-bottom
 /* v5.414: with a sheet up the note moves to the top, so it never covers the sheet's bottom row ("Take it off"). */
 body:has(.ovl.on) #undoNote{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-14px);}
 body:has(.ovl.on) #undoNote.on{transform:translate(-50%,0);}
+body:has(#askOvl.on) #undoNote{z-index:330;}   /* a question stands above every sheet, and the Undo of the last answer above that */
 /* and under the head of the workout when the button that was pressed stands where the note would (ssnAdd) */
 body #undoNote.top{bottom:auto;top:var(--ut,110px);transform:translate(-50%,-14px);}
 body #undoNote.top.on{transform:translate(-50%,0);}
@@ -2372,7 +2374,7 @@ html.mo-off .mk-in.need,html.mo-calm .mk-in.need{animation:none;}
 body.forge .mk-add.go{min-height:56px;border-color:#ff7a1a;border-radius:999px;background:linear-gradient(180deg,#ffb35c,#ff7a1a 62%,#c85a14);color:#1b0f06;font-size:16px;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,240,210,.5),0 0 28px -10px rgba(255,122,26,.8);}
 body.forge .mk-add.go svg,body.forge .mk-add.go svg *{stroke:#1b0f06!important;}
 #scrapLine{margin-top:12px;}#scrapLine .sv-btn{height:44px;padding:0 14px;border-radius:999px;font-size:14px;}
-#undoNote.plain{padding-right:16px;min-height:52px;}#undoNote.plain button{display:none;}#undoNote.plain span{white-space:normal;line-height:1.3;}
+#undoNote.plain{padding-right:16px;min-height:52px;}#undoNote.plain button{display:none;}#undoNote.plain span{-webkit-line-clamp:none;}
 #undoNote>svg{display:none;flex:none;width:24px;height:24px;}#undoNote.ok>svg{display:block;}#undoNote.ok{padding-left:12px;}
 /* Settings: the sections as dark plates, the headings in the sheet's own voice */
 body.forge .set-card{background:#0e0806;border:1px solid #3a2214;border-radius:12px;}
@@ -3505,12 +3507,16 @@ html.mo-off .ez-card,html.mo-off .ez-art svg,html.mo-off .ez-card.picked .ez-art
 @media (prefers-reduced-motion:reduce){.ez-card,.ez-art svg,.ez-card.picked .ez-art svg{animation:none;}}
 .ez-card:hover{border-color:color-mix(in srgb,var(--go) 45%,var(--line));}
 .ez-card b{display:block;font-size:15px;font-weight:600;}
-.ez-card small{display:block;margin-top:3px;font-size:13px;line-height:1.45;color:var(--txt3);}
+.ez-card small{display:block;margin-top:3px;font-size:13px;line-height:1.45;color:var(--txt3);text-wrap:pretty;}
 .ez-art{width:58px;height:58px;flex-shrink:0;color:var(--go);}
 .ez-art svg{width:100%;height:100%;}
 .ez-art.df-art canvas{width:100%;height:100%;display:block;border-radius:10px;background:rgba(0,0,0,.25);}
 .ez-card small.df-why{color:#ffc58a;}
 .ez-card.df-me{border-color:#c57a34;}
+/* the choice Forge recommends (v5.472) */
+.ez-card.rec b{display:flex;flex-wrap:wrap;align-items:center;gap:3px 9px;}   /* on a narrow phone the tag goes under the name */
+.ez-card b em.rec{padding:0 9px;border-radius:99px;background:#ffc65a;color:#1b0f06;font:600 13px/22px var(--sans);letter-spacing:0;}
+body.forge .ez-card.rec{border-color:#c57a34;background:linear-gradient(180deg,#2a160b,#130c09 75%);}
 .ez-art .au{stroke:var(--gold);}
 #welcome{display:none;position:fixed;inset:0;z-index:210;background:var(--bg);
   padding:calc(28px + env(safe-area-inset-top,0px)) 22px calc(28px + env(safe-area-inset-bottom,0px));
@@ -4113,6 +4119,9 @@ html.mo-off .wd-o,html.mo-off .wd-d,html.mo-off .wd-go,html.mo-off .wd-lv{transi
 .mp .cc em{position:absolute;right:3px;top:4px;font-family:var(--sans);font-weight:600;font-size:11px;line-height:1;font-style:normal;color:#ffc65a;}
 @media (max-width:350px){.mp .cc .mf{width:29px;}}
 #wkvBody h3{margin:0 0 14px;font-size:20px;line-height:1.25;text-wrap:balance;}#wkvBody p{margin:10px 0 0;text-align:center;font-size:14px;color:var(--txt2);}
+#bkqBody h3{margin:0 0 14px;font-size:20px;line-height:1.25;text-wrap:balance;}#bkqBody p{margin:10px 0 0;text-align:center;font-size:14px;color:var(--txt2);}
+#bkqBody .ez-art{display:flex;align-items:center;justify-content:center;width:46px;height:46px;}#bkqBody .ez-art svg{width:40px;height:40px;}#bkqBody .ez-art img{width:38px;height:38px;display:block;}
+#bkqBody .ez-card{padding-block:12px;}#bkqBody .ez-card small{font-size:15px;color:var(--txt2);}#bkqBody .pyro-say{font-size:15px;color:var(--txt);}
 #wkvBody .ez-art{display:flex;align-items:center;justify-content:center;width:60px;height:60px;}#wkvBody .ez-art svg{width:58px;height:58px;}#wkvBody .ez-card small{font-size:15px;color:var(--txt2);}#wkvBody .pyro-say{font-size:15px;color:var(--txt);}
 </style>
 </head>
@@ -4551,6 +4560,7 @@ html.mo-off .wd-o,html.mo-off .wd-d,html.mo-off .wd-go,html.mo-off .wd-lv{transi
 <!-- Asked once, after the first week (v5.451). -->
 <div class="ovl" id="lvfOvl"><div class="sheet" style="max-width:430px" id="lvfBody"></div></div>
 <div class="ovl" id="wkvOvl"><div class="sheet" style="max-width:430px" id="wkvBody"></div></div>
+<div class="ovl" id="bkqOvl"><div class="sheet" style="max-width:430px" id="bkqBody"></div></div>
 
 <div class="ovl" id="askOvl">
   <div class="sheet" style="max-width:400px">
@@ -9299,7 +9309,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.471';
+var APPV='v5.472';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -11201,15 +11211,19 @@ function easeRender(){
   document.getElementById('easeKeep').textContent='Keep '+fmtW(q.ask);
 }
 // Accepting writes every row this lift stands in, each through its own workout.
-function easeUse(){
-  var q=EASEQ[EASEI];if(!q)return;
+function easeWrite(q){
   var keep=LVLWK;
   try{
     q.rows.forEach(function(x){LVLWK=x.wk;lvlWrite([x.row]);});
   }finally{LVLWK=keep;}
-  EASEDONE++;
   mergeCustom();renderHome();
   if(sessionOpen())renderSession();
+  try{wearPush();}catch(e){}
+}
+function easeUse(){
+  var q=EASEQ[EASEI];if(!q)return;
+  easeWrite(q);
+  EASEDONE++;
   try{sfxLog();}catch(e){}
   EASEI++;easeRender();
 }
@@ -11224,18 +11238,18 @@ function easeEnd(){
 // walking to the end of the list, or saying LEAVE THEM to the question itself, settles it.
 function easeLeave(){closeOvl('easeOvl');}
 // Reviewed, or left as imported: either way it sleeps until the next file arrives (v5.251).
-// A raise that was looked at sleeps the same way, but keyed to the LIST rather than to a flag,
-// because raises keep happening and there is no next file to wake it (v5.277). Walking the sheet
-// to the end answers for whatever was in it; one more lift falling short changes the signature
-// and the question comes back on its own.
+// A raise that was looked at sleeps the same way, but by lift and weight, because raises keep
+// happening and there is no next file to wake it (v5.277). Walking the sheet to the end answers
+// for whatever was in it; a lift raised again to a new weight is a new question (heavyDue).
 function easeNoteDone(){DB.impSeen=1;delete DB.impCheck;DB.hvySeen=hvySig();saveDB();}
 // Which raises are currently short, as one string. Keyed by slot and by the weight asked for, so
 // the same lift coming back at a NEW target is a new question and the same one is not.
+function hvyKey(r){return (r.sk||r.id)+':'+r.ask;}
 function hvySig(){
   var a=[];
   try{
     easeAll().forEach(function(g){g.rows.forEach(function(r){
-      if(r.raised||r.offLat)a.push((r.sk||r.id)+':'+r.ask);
+      if(r.raised||r.offLat)a.push(hvyKey(r));
     });});
   }catch(e){}
   return a.sort().join(',');
@@ -11247,100 +11261,62 @@ function easeArm(){
 function easeArmed(){
   try{return !!(DB&&DB.impCheck);}catch(e){return false;}
 }
-// One notice, at the start, only when there is something to say. Never in the sandbox, and
-// never twice for the same list.
+// ---- a raise that was too heavy (v5.277, short words and right after the workout since v5.472) ----
+// Owner, of the short words: "I like this version a lot better. However, when does it pop up? After a workout
+// or when they're about to enter?" It used to be eight seconds after the app opened, to somebody about to
+// lift. Now it is the workout that missed the raise for the second time (EASE_TRIES), as soon as its finish
+// screen is left (finLeft). One lift a question, only the lifts of that workout, his best and the two weights.
+// Go back writes it wherever the raise stands and keeps the reps, with an Undo. Keep is for good at that
+// weight (DB.hvySeen). Later comes back after the next workout that has the lift.
+function heavyDue(d){
+  var kept=','+(DB.hvySeen||'')+',';
+  return easeLifts(null).filter(function(q){
+    if(!d.ids[q.id])return false;
+    q.rows=q.rows.filter(function(x){return x.row.raised&&!x.row.offLat&&kept.indexOf(','+hvyKey(x.row)+',')<0;});
+    if(!q.rows.length)return false;
+    var r=(q.rows.filter(function(x){return x.wk===d.wk;})[0]||q.rows[0]).row;   // the number he just stood in front of
+    q.ask=r.ask;q.best=r.best;
+    return true;
+  }).sort(function(a,b){return Math.abs(b.ask-b.best)/b.ask-Math.abs(a.ask-a.best)/a.ask;});
+}
+function heavyAsk(d){
+  var a=heavyDue(d);if(!a.length)return false;
+  (function next(){
+    var q=a.shift();if(!q)return;
+    var u=' '+wUnitName(),was=fmtW(q.best)+u,now=fmtW(q.ask)+u,more=function(){setTimeout(next,350);};
+    ask('Your best on '+q.name+' is '+was+'.',function(){heavyBack(q);more();},
+      'Is '+now+' too '+(invEx(q.id)?'hard':'heavy')+'?','Go back to '+was,
+      function(){heavyKeep(q);more();},{label:'Later',fn:function(){}},'Keep '+now);
+  })();
+  return true;
+}
+function heavyKeep(q){
+  var a=(DB.hvySeen||'').split(',').filter(Boolean);
+  q.rows.forEach(function(x){var k=hvyKey(x.row);if(a.indexOf(k)<0)a.push(k);});
+  DB.hvySeen=a.slice(-80).join(',');saveDB();
+}
+function heavyBack(q){
+  var K=['up','upLib','upSkip','upAt','upSet'],was={},wks={};
+  K.forEach(function(k){was[k]=JSON.stringify(DB[k]||{});});
+  q.rows.forEach(function(x){if(DB.custom[x.wk])wks[x.wk]=JSON.stringify(DB.custom[x.wk]);});
+  easeWrite(q);
+  undoOffer(q.name+' is back at '+fmtW(q.best)+' '+wUnitName()+'.',function(){
+    K.forEach(function(k){DB[k]=JSON.parse(was[k]);});
+    for(var w in wks)DB.custom[w]=JSON.parse(wks[w]);
+    saveDB();mergeCustom();renderHome();try{wearPush();}catch(e){}
+  });
+}
+// Numbers that came in with a file (v5.251): once, when the app opens after the import. It is about the file,
+// not about the lifter: nobody here has lifted them, and the only question is whether to keep them. One lift is
+// named with its two numbers, which a person can check against the gym in a second. Later records nothing.
 function easeNotice(){
   try{
-    if(SANDBOX)return;
-    var all=easeAll();
-    if(!all.length)return;
-    // Not imported, so whatever is here is a raise this app made and the lifter has been short
-    // of twice since. Its own question, because none of the import wording is true of it, and
-    // its own memory, because there is no next file to wake it (v5.277).
-    if(!easeArmed()){
-      var sig=hvySig();
-      if(!sig||DB.hvySeen===sig)return;
-      // Two kinds can be standing here and they are not the same complaint, so they do not get
-      // the same sentence. A target on a weight the machine does not have is named that way: it
-      // is a fact about the stack, not a verdict on the lifter, and saying "you have not made
-      // it" about 25.5 on a machine that has no 25.5 would be the app blaming him for its own
-      // arithmetic. When both kinds are waiting the impossible one leads, because it is the one
-      // a person can check against the machine in front of them.
-      var hl={},hw=null,offN=0,offEg=null;
-      all.forEach(function(g){g.rows.forEach(function(r){
-        if(!r.raised&&!r.offLat)return;
-        hl[r.id]=1;
-        if(r.offLat){
-          offN++;
-          if(!offEg)offEg={name:r.name,ask:r.ask,step:stackStep(r.id)};
-        }
-        var gp=Math.abs(r.ask-r.best);
-        if(!hw||gp>hw.gap)hw={name:r.name,ask:r.ask,best:r.best,gap:gp};
-      });});
-      var hn=Object.keys(hl).length;
-      if(!hn)return;
-      if(offEg){
-        var oeg=' Your '+String(offEg.name).toLowerCase()+' asks for '+fmtW(offEg.ask)+' '+wUnitName()+
-                ' on a stack that moves in '+fmtW(offEg.step)+' '+wUnitName()+' steps.';
-        // The count has to be true of the sentence it is in. When the list is MIXED, some of
-        // these lifts are impossible and the rest are merely too heavy, and saying "7 machines
-        // do not have the weight" about a list containing one of each is simply false. The
-        // mixed sentence is the one thing true of every row: the weight is wrong, and the
-        // replacement is one he has lifted.
-        var mixed=offN<hn;
-        ask((mixed?(hn+' exercises are asking for the wrong weight.')
-                  :(hn===1?'One exercise asks for a weight its machine does not have.'
-                          :hn+' exercises ask for weights their machines do not have.'))+oeg+
-            (mixed?' They can each go to a weight you have actually lifted, one at a time, keeping the same reps.'
-                  :(hn===1?' It can go to the nearest real weight, keeping the same reps.'
-                          :' They can go to the nearest real weight, one at a time, keeping the same reps.')),
-            function(){openEase(null);},
-            (mixed?'Targets worth a look'
-                  :(hn===1?'A weight the machine does not have':'Weights the machines do not have')),'Show me',
-            function(){easeNoteDone();},{label:'Later',fn:function(){}},'Leave them');
-        return;
-      }
-      // Named, with its two numbers, the same way the import question does it: a person checks
-      // that against their memory of the gym in a second. No apology and no explanation of how
-      // the raise was arrived at, which is the app talking about itself.
-      var heg=hw?(' Your '+String(hw.name).toLowerCase()+' asks for '+fmtW(hw.ask)+
-                  ' and your best is '+fmtW(hw.best)+'.'):'';
-      ask((hn===1?'One exercise was raised to a weight you have not made since.'
-                :hn+' exercises were raised to weights you have not made since.')+heg+
-          (hn===1?' It can come back down to your best, keeping the same reps.'
-                 :' They can come back down to your best, one at a time, keeping the same reps.'),
-          // SHOW ME records nothing by itself: easeEnd records when the list is walked to the
-          // end, so stopping halfway really does bring the rest back, which is what the import
-          // path only claims to do.
-          function(){openEase(null);},
-          (hn===1?'A raise that has not stuck':'Raises that have not stuck'),'Show me',
-          function(){easeNoteDone();},{label:'Later',fn:function(){}},'Leave them');
-      return;
-    }
-    // Counted by LIFT, not by row: the same leg press standing in three saved copies is one
-    // problem, and saying eleven made it sound like the app had lost its mind.
-    var lifts={},worst=null,first=all[0];
-    all.forEach(function(g){g.rows.forEach(function(r){
-      lifts[r.id]=1;
-      var gap=Math.abs(r.ask-r.best);
-      if(!worst||gap>worst.gap)worst={name:r.name,ask:r.ask,best:r.best,gap:gap,wk:g.wk};
-    });});
-    var n=Object.keys(lifts).length;
-    // One lift, named, with its two numbers. A person can check that against their own memory of
-    // the gym in a second; "targets that cannot be met" is a sentence about the app instead.
-    var eg=worst?(' Your '+String(worst.name).toLowerCase()+' asks for '+fmtW(worst.ask)+
-                  ' and your best ever is '+fmtW(worst.best)+'.'):'';
-    // Three answers, because the wrong moment for this is the moment somebody is about to lift
-    // (owner, 23 Sep). LATER records nothing at all and the question comes back next launch;
-    // LEAVE THEM settles it until the list itself changes.
-    // It is about the file, not about the lifter: these numbers arrived, nobody here has lifted
-    // them, and the only question is whether to keep them (v5.251).
-    ask((n===1?'One exercise that came in with the file asks for more weight than has ever been logged here.'
-             :n+' exercises that came in with the file ask for more weight than has ever been logged here.')+eg+
-        ' They can be set to the best in your history, one at a time, keeping the same reps.',
-        function(){openEase(null);},
-        'Worth a look after the import','Show me',
-        function(){easeNoteDone();},{label:'Later',fn:function(){}},'Leave as imported');
+    if(SANDBOX||!easeArmed())return;
+    var a=easeLifts(null);if(!a.length)return;
+    var q=a.reduce(function(m,x){return Math.abs(x.ask-x.best)>Math.abs(m.ask-m.best)?x:m;}),n=a.length,u=' '+wUnitName();
+    ask('The file has '+fmtW(q.ask)+u+' on '+q.name+'. Your best is '+fmtW(q.best)+u+'.',function(){openEase(null);},
+      n===1?'One lift looks too heavy':n+' lifts look too heavy','Show me',
+      function(){easeNoteDone();},{label:'Later',fn:function(){}},n===1?'Keep it':'Keep them all');
   }catch(e){}
 }
 // What the workout screen shows, so the count at the top cannot disagree with it (v5.467): a lift swapped
@@ -12805,6 +12781,7 @@ function undoOffer(msg,fn,mk){
   n.classList.remove('on');void n.offsetWidth;n.classList.add('on');   // restart the line
   UNDO.t=setTimeout(undoHide,5000);
 }
+function noteOk(msg){undoOffer(msg);document.getElementById('undoNote').classList.add('ok');}   // the green check
 function undoHide(){clearTimeout(UNDO.t);UNDO.fn=null;var n=document.getElementById('undoNote');if(n)n.classList.remove('on');}
 function undoNow(){var fn=UNDO.fn;undoHide();if(fn)fn();}
 function bonusOn(dk){
@@ -13017,8 +12994,9 @@ function weekAllDone(){
 // by itself goes through autoRun: the first one that actually opens a sheet takes the turn and
 // the rest wait for the next opening. They are not run at all, so none of them is marked as
 // seen. Never over an open sheet and never over a running workout. The order is the launch
-// timers' own: the new week, the finished week, the backup nudge, the Drive offer, the targets
-// check. Anything the user asked for by tapping does not come through here.
+// timers' own: the new week, the finished week, the backup question, numbers from a file.
+// Anything the user asked for by tapping does not come through here, and neither does what a
+// finished workout may ask (finLeft).
 var AUTOSAID=false;
 function autoOK(){
   if(AUTOSAID)return false;
@@ -13082,8 +13060,8 @@ function weekDoneNote(){
   try{localStorage.setItem(WKDONEKEY,wk);}catch(e){}
   AUTOSAID=true;
   (function say(n){setTimeout(function(){
-    if(document.querySelector('.ovl.on')||UNDO.fn){if(n<90)say(n+1);return;}   // nor over an Undo
-    undoOffer('Every workout this week is done');document.getElementById('undoNote').classList.add('ok');
+    if(document.querySelector('.ovl.on')||onScr('undoNote')){if(n<90)say(n+1);return;}   // nor over another note
+    noteOk('Every workout this week is done');
   },n?700:450);})(0);
 }
 // Service worker - what makes Chrome on Android and Edge on Windows offer "Install app".
@@ -19812,6 +19790,19 @@ function pyroFinIn(ms){
   clearTimeout(PYFIN_T);
   PYFIN_T=setTimeout(function(){var e=document.getElementById('finPy');e.classList.add('on');pyroSpeak(e);},ms);
 }
+// ---- what a finished workout may ask (v5.472) ----
+// Somebody opening the app is about to lift, so these are not said at the door: where a backup goes, once ever,
+// or else whether a raise was too heavy. They wait for the finish screen to be left, by Done or by the back
+// button, and stand down if he has opened something. FINDID is that workout and the lifts he did in it.
+var FINDID=null;
+function finLeft(){
+  var d=FINDID;FINDID=null;
+  if(!d||SANDBOX)return;
+  setTimeout(function(){
+    if(document.querySelector('.ovl.on,#session.on,#make.on,#ez.on'))return;
+    if(bkAsk()||heavyAsk(d))AUTOSAID=true;
+  },400);
+}
 // The level up sheet opens over the finish screen and the finish stays under it (v5.386).
 function finRaise(){if(FINWK)openLevel(FINWK);}
 function finRecOpen(){var o=document.getElementById('finRecOvl');if(o)o.classList.add('on');}
@@ -19877,6 +19868,7 @@ function finishNow(){
     sum.miss=missedLifts(wk,reF);sum.planned=0;
   }else sum=summarize(wk,A);
   if(!reF)WEARFIN={at:Date.now(),f:wearFinOf(sum)};
+  FINDID=SANDBOX||!A?null:{wk:wk,ids:Object.keys(A.entries||{}).reduce(function(o,k){if((A.entries[k]||[]).some(Boolean))o[exOfKey(A,k)]=1;return o;},{})};
   if(reF){rc=reCommit(wk);if(rc&&rc.kind==='same')sum.mins=rc.log.mins||0;}
   if(rc){A=null;}
   var entries={};
@@ -20702,8 +20694,8 @@ function autoBk(first){
   function write(t){return window.Capacitor.Plugins.Filesystem.writeFile({path:nameFor(t),data:data,directory:'DOCUMENTS',encoding:'utf8',recursive:true});}
   function ok(){
     try{localStorage.setItem('arc_lastbk',String(Date.now()));localStorage.setItem('arc_autobk_ok',String(Date.now()));localStorage.removeItem('arc_autobk_warned');}catch(e){}
-    done(true);   // Settings shows it, so a box says it only from anywhere else
-    if(first&&!onScr('settingsOvl'))mkNote('It saves itself after every workout, in My Files, Documents, Forge.','Backup on');
+    done(true);   // Settings shows it, so a note says it only from anywhere else
+    if(first&&!onScr('settingsOvl'))noteOk('Backup is on, on this phone');
   }
   function fail(){
     var warned=false;try{localStorage.setItem('arc_autobk_fail',String(Date.now()));warned=!!localStorage.getItem('arc_autobk_warned');localStorage.setItem('arc_autobk_warned','1');}catch(e){}
@@ -20807,6 +20799,7 @@ function keepAll(say){
 }
 function bkSaid(){
   var m=BKSAY;if(!m||BKHOLD||document.querySelector('.ovl.on,#session.on,#make.on'))return;   // it waits for the week
+  if(onScr('undoNote')){setTimeout(bkSaid,700);return;}   // and for the note that is up, or its Undo went with it (v5.472)
   BKSAY=null;if(Date.now()-m.t>6e5)return;
   undoOffer(m.m);document.getElementById('undoNote').classList.toggle('ok',m.ok);
 }
@@ -21120,7 +21113,7 @@ async function driveGo(interactive){
       localStorage.setItem('arc_lastbk',String(Date.now()));
       localStorage.removeItem('arc_drive_fail');localStorage.removeItem('arc_drive_why');
     }catch(e){}
-    if(interactive&&!onScr('settingsOvl'))mkNote('It is in the Forge folder in your Drive, and saves itself after every workout.','Backed up to Drive');
+    if(interactive&&!onScr('settingsOvl'))noteOk('Backup is on, in your Google Drive');
     return true;
   }catch(e){
     // Why, in Google's or the phone's own words (v5.422). It went nineteen days without a copy and
@@ -21189,27 +21182,39 @@ function driveStart(){
     if(ok)return;
     // Only a no switches it off (v5.422). A failed try used to switch it off too, right after saying
     // it would try again after the next workout, so it never did.
-    if(driveNo(DRV.why)&&driveNever()){try{localStorage.setItem('arc_drive','0');localStorage.removeItem('arc_drive_fail');localStorage.removeItem('arc_drive_try');}catch(e){}}
+    if(driveNo(DRV.why)&&driveNever()){
+      try{localStorage.setItem('arc_drive','0');localStorage.removeItem('arc_drive_fail');localStorage.removeItem('arc_drive_try');}catch(e){}
+      if(!onScr('settingsOvl'))undoOffer('Backup is off. You can turn it on in Settings.');
+    }
     bkDraw();
   });
 }
-// The question, asked once ever and only when there is a real yes behind it. It waits for a
-// finished workout rather than meeting somebody at the door, because "keep what you have done so
-// far" means nothing to a person who has not done anything yet. Owner's words: they could choose,
-// yes back me up on the cloud, or no keep me offline.
-function driveAsk(){
-  if(SANDBOX||!driveAvail()||driveOn())return;
-  try{
-    if(localStorage.getItem('arc_driveask'))return;
-    if(!(DB.logs||[]).length)return;
-    localStorage.setItem('arc_driveask','1');
-  }catch(e){return;}
-  askAlso('It goes to a Forge folder in your own Google Drive, where you can open it, move it or '+
-          'delete it. Forge is only ever given reach over the one file it makes, so the rest of '+
-          'your Drive stays its own business. You can turn it off again in Settings, under Your data.');
-  ask('Keep a backup of your training in your Google Drive? It refreshes itself after every workout, so there is nothing to remember.',
-    function(){driveStart();},
-    'Back it up for you?','Back me up',null,null,'Keep me offline');
+// ---- where a backup goes, asked once (v5.472, owner picked one question over two) ----
+// It was the Drive after the first workout and the file on the phone after the fifth. Now both stand in one
+// sheet right after the first workout is saved, because "keep what you have done so far" means nothing to a
+// person who has not done anything yet. The one that survives a lost phone comes first, only what can work
+// here is offered, and no is for good: the switches are in Settings. Somebody either of the old questions was
+// put to is never asked again. Says whether it opened.
+function bkAsk(){
+  if(SANDBOX||driveOn()||autoBkOn()||!(DB.logs||[]).length)return false;
+  var dr=driveAvail(),ph=autoBkAvail(),b=document.getElementById('bkqBody'),n=0;
+  try{if(!b||!(dr||ph)||localStorage.getItem('arc_driveask')||localStorage.getItem('arc_bknudge'))return false;}catch(e){return false;}
+  var ic=function(id){var e=document.querySelector('#'+id+'>img,#'+id+'>svg');return e?e.outerHTML:'';},
+      card=function(k,i,t,s){return '<button class="ez-card" style="--i:'+(n++)+'" onclick="bkAskPick(\''+k+'\')"><span class="ez-art">'+i+'</span><span><b>'+t+'</b><small>'+s+'</small></span></button>';};
+  b.innerHTML=pyroRow(DB.logs.length>1?'Your workouts are saved!':'Your first workout is saved!')+'<h3>Where should your backup go?</h3>'+
+    (dr?card('dr',ic('ydDrive'),'My Google Drive','Safe even if you lose this phone'):'')+
+    (ph?card('ph',ic('ydAuto'),'This phone','A file in Documents'):'')+
+    card('no',shieldIc(0),'No backup','Only inside Forge')+'<p>You can change this in Settings</p>';
+  b.querySelector('.py-rest').textContent=b.querySelector('.pyro-say').getAttribute('data-tip');   // holds the room until he speaks
+  document.getElementById('bkqOvl').classList.add('on');
+  setTimeout(function(){pyroSpeak(b);},420);
+  return true;
+}
+function bkAskPick(k){
+  try{localStorage.setItem('arc_driveask','1');localStorage.setItem('arc_bknudge','1');}catch(e){}   // the second one rides in a backup file
+  closeOvl('bkqOvl');
+  if(k==='dr')driveStart();
+  else if(k==='ph'){try{localStorage.setItem('arc_autobk','1');}catch(e){}autoBk(true);}
 }
 
 // ---------- the vault: what the app keeps for itself (v5.285) ----------
@@ -21562,24 +21567,6 @@ function rwSaid(d){return !d||d==='today'?'Back to today.':'Back on '+d+'.';}
 function rwHello(){
   var b=RWBACK;if(!b)return;AUTOSAID=true;rwIn(!b.t);
   setTimeout(function(){undoOffer(rwSaid(b.t?b.d:''),b.t?function(){var st=rwState(b.t);if(st)rwLeave(st,{t:0,d:''});}:null);},420);
-}
-// One nudge, once ever: real history, no backup of any kind, and this phone the only place
-// it exists. Whatever is answered, it never comes back - Settings holds the door open.
-function bkNudge(){
-  if(SANDBOX)return;
-  try{
-    if(localStorage.getItem('arc_bknudge'))return;
-    if(autoBkOn()||driveOn()||localStorage.getItem('arc_lastbk'))return;
-    if((DB.logs||[]).length<5)return;
-    localStorage.setItem('arc_bknudge','1');
-  }catch(e){return;}
-  if(autoBkAvail()){
-    ask('Your workouts are only on this phone. A backup can save itself after each one.',
-      function(){try{localStorage.setItem('arc_autobk','1');}catch(e){}autoBk(true);},
-      'Guard your history?','Turn it on');
-  }else{
-    ask('Your workouts are only on this phone. You can make a backup in Settings, under Your data.',null,'Guard your history?');
-  }
 }
 // BACKUP turns the sheet's page to the three ways out, each with its explanation in
 // plain sight; CANCEL turns it back.
@@ -21983,8 +21970,7 @@ function ntNudge(){
   ra.notifState().then(function(s){
     if(s.phone)return;
     try{localStorage.setItem('arc_ntnudge','1');}catch(e){}
-    ask('Your rest is counting down, but Android is holding Forge\u2019s notifications back, so when it ends with the screen off, nothing will sound. Open that setting now?',
-      function(){ntFix();},'Let the rest alert reach you?','Open the setting');
+    ask('Your phone will not tell you when a rest is over.',function(){ntFix();},'Rest alerts are blocked','Turn them on',null,null,'Not now');
   }).catch(function(){});
 }
 // ---- which bar THIS lift uses ----
@@ -22715,7 +22701,7 @@ function closeOvl(id){
   if(id==='rfOvl')rfStop();
   if(id==='editOvl'&&LVN.pick)lvnBack();
   document.getElementById(id).classList.remove('on');
-  if(id==='exportOvl')BKHOLD=0;
+  if(id==='exportOvl'){BKHOLD=0;finLeft();}
   if(BKSAY)setTimeout(bkSaid,600);
   if(id==='askOvl')askDrain();   // whatever was asked while this one was up gets its turn
 }
@@ -22769,10 +22755,10 @@ function ovlWatch(){
 }
 // ---- how a sheet arrives, leaves, and is dragged away (v5.317) ----
 var SHEETX='<svg viewBox="0 0 20 20"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>';
-var SHEET_NOX={askOvl:1,exportOvl:1,lvfOvl:1,wkvOvl:1};
+var SHEET_NOX={askOvl:1,exportOvl:1,lvfOvl:1,wkvOvl:1,bkqOvl:1};
 // Leaving a sheet by the X or the bar is the hardware back for it, unless the sheet's own way
 // out does more than close: the note sheet redraws the card it was written on.
-var SHEET_LEAVE={exNoteOvl:function(){saveExNote();},lvfOvl:function(){lvFirstPick(1);},wkvOvl:function(){wkvPick('day');}};
+var SHEET_LEAVE={exNoteOvl:function(){saveExNote();},lvfOvl:function(){lvFirstPick(1);},wkvOvl:function(){wkvPick('day');},bkqOvl:function(){bkAskPick('no');}};
 function sheetLeave(id){
   var f=SHEET_LEAVE[id],el=document.getElementById(id);
   if(f){try{f();}catch(e){}if(el&&!el.classList.contains('on'))return;}
@@ -22784,7 +22770,7 @@ function sheetLeave(id){
 // own sheet, and not in the first moment, or a double tap on the button that opened it would.
 // While the keyboard is up the tap only puts the keyboard away.
 // Questions wait for an answer, and picks not saved yet are never lost to a stray tap.
-var TAPDN=null,TAPKB=false,TAPASK={askOvl:1,exportOvl:1,rfOvl:1,backOvl:1,easeOvl:1,lastOvl:1,exEditOvl:1,calRepOvl:1,lvfOvl:1,wkvOvl:1};
+var TAPDN=null,TAPKB=false,TAPASK={askOvl:1,exportOvl:1,rfOvl:1,backOvl:1,easeOvl:1,lastOvl:1,exEditOvl:1,calRepOvl:1,lvfOvl:1,wkvOvl:1,bkqOvl:1};
 function tapStay(id){
   if(TAPASK[id])return true;
   try{
@@ -28855,8 +28841,11 @@ function ezDays(){
   // and refusing their reality loses them entirely. One full session, honestly framed. It promised
   // walks as well until v5.468 (owner: "it doesn't actually recommend walking even though it says
   // walking in there"): walks belong to Get healthier, and there they stand on the week.
-  return [[1,'One day','Dipping a toe in: your whole body in one workout',WZ.days[0]],
-          [2,'Two days','The least that still gets you somewhere',WZ.days[1]],
+  // The 1 behind two days is the Recommended tag (v5.472, owner: "Do we give them a disclaimer that Forge
+  // recommends at least 2 days a week?", and he picked the tag on the list): said where the days are picked,
+  // and one day still works, so nobody is warned off it.
+  return [[1,'One day','Your whole body in one workout. It works, just slower.',WZ.days[0]],
+          [2,'Two days','Two or more a week gets you the best results.',WZ.days[1],1],
           [3,'Three days','The classic: a rest day between every workout',WZ.days[2]],
           [4,'Four days','Two days on, one off, two on, and the weekend off',WZ.days[3]],
           [5,'Five days','Monday to Friday, weekend off',WZ.days[4]]].slice(0,ezNew()?3:5);
@@ -28891,7 +28880,7 @@ var EZ_STEPS=[
     [2,'Twice a week or more','Nearly every week, showing up',WZ.xp3[2]]];}},
   {t:'How many days a week can you train?',
    p:'Pick what you can keep up on a bad week, not on your best one.',
-   k:'days',opts:function(){return ezDays().map(function(d){return [d[0],d[1],d[2],d[3]];});}},
+   k:'days',opts:ezDays},
   // Still a constraint, not a preference: how the person's weeks RUN. Most repeat; the classic
   // beginner barbell programs alternate two workouts across three days, A B A then B A B,
   // which one board cannot say (v5.114).
@@ -28977,8 +28966,8 @@ function ezRender(){
     return '<i'+(i<=EZ.step?' class="on"':'')+'></i>';}).join('');
   var h=pyroAsk(st.t,st.p);
   st.opts().forEach(function(o,n){
-    h+='<button class="ez-card" style="--i:'+n+'" onclick="ezPick(\''+st.k+'\','+(typeof o[0]==='string'?'\''+o[0]+'\'':o[0])+',this)">'+
-       '<span class="ez-art">'+o[3]+'</span><span><b>'+o[1]+'</b><small>'+o[2]+'</small></span></button>';
+    h+='<button class="ez-card'+(o[4]?' rec':'')+'" style="--i:'+n+'" onclick="ezPick(\''+st.k+'\','+(typeof o[0]==='string'?'\''+o[0]+'\'':o[0])+',this)">'+
+       '<span class="ez-art">'+o[3]+'</span><span><b>'+o[1]+(o[4]?' <em class="rec">Recommended</em>':'')+'</b><small>'+o[2]+'</small></span></button>';
   });
   var body=document.getElementById('ezBody');
   body.innerHTML=h;EZ.calm=Date.now()+250;
@@ -29205,6 +29194,9 @@ var EZ_SLOTW={1:['mon','thu'],2:['mon','thu','sat']};   // with the walk that st
 // goal (v5.468: a rep count worked out from the goal asked a strong lifter for thirty Nordic curls).
 var EZ_BWR={bwsquat:[12,20,25],pushup:[8,12,20],glutebr:[12,15,20],doorrow:[10,12,15],bwcalf:[12,20,25],nordic:[3,5,8],
   pullupbw:[3,6,10],invrow:[8,10,12],bdip:[8,12,15],kneeraise:[8,12,15],legraise:[8,12,15],bike:[10,15,20],crunch:[12,20,25]};
+// A week of an hour or less in all: one day of 30 or 45 minutes, or two of 30 (v5.472, see ezFit). A day
+// forged on its own has no week around it (EZ.days is empty) and is never one.
+function ezShort(len){return EZ.days>0&&len<60&&EZ.days*len<=60;}
 // One lift as a row: what to lift, how many times, how long to rest.
 function ezRow(id,cls,goal,level,n,len){
   var rx=EZ_RX[goal][cls],lv=level==='beg'?0:level==='adv'?2:1,mult=[0.6,1,1.4][lv],line,out=[];
@@ -29216,7 +29208,8 @@ function ezRow(id,cls,goal,level,n,len){
   // One leg at a time with a dumbbell is about balance as much as weight, so never fewer than eight.
   else line=(Math.round(natW((EZ_W[id]||0)*mult,5)*100)/100)+'x'+Math.max(rx.r||15,/^(sldl|lunge)$/.test(id)?8:0);
   for(var i=0;i<n;i++)out.push(line);
-  var rest=len<=30&&rx.q||rx.rest,own=EZ_BWR[id]&&parseRest(EX[id].rest);   // nobody needs three minutes after push-ups
+  // the plank gives up 15 seconds in half an hour of a short week, which lets the calf raise in
+  var rest=len<=30&&(rx.q||ezShort(len)&&cls==='core'&&'45 sec')||rx.rest,own=EZ_BWR[id]&&parseRest(EX[id].rest);   // nobody needs three minutes after push-ups
   return [id,{sets:out.join('\n'),rest:own&&own<parseRest(rest)?EX[id].rest:rest}];
 }
 // Fills the time he said he has, and no more (v5.468). A day used to be the same lifts at 45 minutes and at
@@ -29224,11 +29217,15 @@ function ezRow(id,cls,goal,level,n,len){
 // day is for go in first, at the fewest sets that do the job, and then one step at a time down the list, a
 // lift or a set, for as long as it still fits. The minutes are the ones the card will say (estSecs, at the
 // pace of his own workouts once there are some).
+// In a SHORT week (ezShort: an hour or less in all) every lift gets two sets
+// and the time goes into more lifts (v5.472, owner: "Is it possible to just do 2 sets instead of 3?", and he
+// picked it). Two hard sets bring most of what three do, so more of the body gets a turn. A third set goes in,
+// the big lifts first, only while the card would still say less than the time he gave.
 function ezFit(d,goal,level,len,first){
   len=len||45;
-  var rx=EZ_RX[goal],beg=level==='beg',own=ezOwns(),used=[],k=estRatio(),most=beg&&len<60?7:8,
+  var rx=EZ_RX[goal],beg=level==='beg',short=ezShort(len),own=ezOwns(),used=[],k=estRatio(),most=beg&&len<60?7:8,
       // the hips of a one day week: the deadlift itself when the bar is the scoreboard
-      L=d.r.map(function(j,i){return {i:i,role:j[0]!=='hips'?j[0]:goal==='strong'?'hinge':'gluteI',c:j[1],p:j[0]===first?1:j[2],n:0,lo:beg?2:rx[j[1]].s[0],hi:Math.max(beg?3:0,rx[j[1]].s[1]-(beg?1:0))};});
+      L=d.r.map(function(j,i){return {i:i,role:j[0]!=='hips'?j[0]:goal==='strong'?'hinge':'gluteI',c:j[1],p:j[0]===first?1:j[2],n:0,lo:beg||short?2:rx[j[1]].s[0],hi:Math.max(beg?3:0,rx[j[1]].s[1]-(beg?1:0))};});
   // the jobs that matter most choose their lift first
   L.slice().sort(function(a,b){return a.p-b.p||a.i-b.i;}).forEach(function(j){
     j.id=ezPickLift(j.role,level,own,used);
@@ -29255,6 +29252,7 @@ function ezFit(d,goal,level,len,first){
         // A day whose own lifts are already too long gives up a set: the last ones first, the pulls after
         // those, and the one it is named for at the end.
         L.slice().reverse().sort(function(a,b){return low(a)-low(b);}).forEach(function(j){if(j.n>2&&!fits())j.n--;});
+        if(short){[2,3,4,5,6].forEach(add);return;}
         add(2);
         if(beg)more('main mainD sec',3);        // somebody new gets three sets of the big ones before the small ones come in
         if(goal==='health'||d.wide){add(3);if(!all)more('main sec');add(4);}
@@ -29272,10 +29270,11 @@ function ezFit(d,goal,level,len,first){
   if(own.indexOf('machine')<0)EZ_BWFILL.forEach(function(id){
     var mid=/^core/.test(grpOf(id));
     if(count()>=most-1||ezMins(sec(),k)>len*0.75||ezHas(used,id)||!ezCan(id,own)||(mid?L.some(function(j){return j.n&&j.c==='core';}):d.top||(d.low&&id==='pushup')))return;
-    var j={i:0,role:'',id:id,c:mid?'core':'acc',p:7,n:0,lo:beg?2:rx.acc.s[0],hi:3};
+    var j={i:0,role:'',id:id,c:mid?'core':'acc',p:7,n:0,lo:beg||short?2:rx.acc.s[0],hi:3};
     if(!mid)L.splice(L.filter(function(x){return x.c!=='core';}).length,0,j);else L.push(j);
-    if(go(j,3)||go(j,j.lo))used.push(id);else L.splice(L.indexOf(j),1);
+    if((!short&&go(j,3))||go(j,j.lo))used.push(id);else L.splice(L.indexOf(j),1);
   });
+  if(short)['main mainD sec','acc iso core'].forEach(function(c){turn.forEach(function(j){if(j.n===2&&c.indexOf(j.c)>=0&&ezMins(sec(),k)<len-2.5&&even(j))go(j,3);});});
   while(ezMins(sec(),k)<len*0.8){var one=0;L.forEach(function(j){if(j.n&&j.n<(j.c==='iso'||j.c==='core'?4:5)&&even(j)&&worked(j)<12&&ezMins(sec(),k)<len*0.9&&go(j,j.n+1))one=1;});if(!one)break;}
   return sec();
 }
@@ -29654,17 +29653,12 @@ function sbEnd(){
   // was published last, so without this a phone that has restarted leaves the wrist showing
   // yesterday - or, once the week started travelling too, showing nothing at all.
   setTimeout(function(){try{wearPush();}catch(e){}},1500);
-  // The one-time backup nudge waits for the app to settle; it refuses to fire inside the
-  // sandbox, a tour, or any life that already has a backup.
   setTimeout(bkRetry,5000);
-  setTimeout(function(){autoRun(bkNudge);},6000);
-  // And the targets check (v5.225). It runs on its own, says nothing at all when every target is
-  // reachable, and asks only once for any given list.
+  // Where a backup goes is asked right after the first workout (finLeft). This is for somebody who closed the
+  // app on the finish screen and so was never asked: from the second workout on, once, when the app opens.
+  setTimeout(function(){autoRun(function(){if((DB.logs||[]).length>1)bkAsk();});},7000);
+  // Numbers that came in with a file (v5.225). It says nothing at all when every target is reachable.
   setTimeout(function(){autoRun(easeNotice);},8000);
-  // The offer to keep a copy off the phone. It waits for the launch AFTER a finished workout
-  // rather than landing on the finish screen, where the level up offer and the missed lifts
-  // are already competing for the same moment.
-  setTimeout(function(){autoRun(driveAsk);},7000);
   // A week left with a session stranded on the day a workout used to stand on (v5.240).
   try{if(bonusHeal())renderHome();}catch(e){}
   try{pumpHello(true);}catch(e){}

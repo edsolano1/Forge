@@ -56,7 +56,12 @@ function weeksAudit(o){
     if(x.goal==='muscle'&&N>2&&x.weeks<2&&x.len===45)(bare?['calf']:['biceps','triceps','calf']).forEach(function(m){if(!main[m])hit('build muscle, three days, no '+m,x.tag);});
     // nothing else works them, so they get a turn in any week longer than an hour, and in one day of an hour (v5.470)
     if(x.goal!=='health'&&(x.days*x.len>60||x.len===60)){if(!main.calf)hit('over an hour and no calf',x.tag);if((work.hamstring||0)<1)hit('over an hour and nothing for the hamstrings',x.tag);}
-    if(x.len>30&&!bare&&!(x.goal==='strong'&&N===1)&&!has(/^delt-(side|press)$/))hit('no shoulder lift all week',x.tag);
+    if(x.len>30&&!bare&&!(x.goal==='strong'&&N===1&&x.len===60)&&!has(/^delt-(side|press)$/))hit('no shoulder lift all week',x.tag);
+    // an hour or less in all (v5.472): two sets of every lift, a third only to fill the time, and so five lifts or more
+    if(x.days*x.len<=60&&x.len<60)lift.forEach(function(a){
+      if(a[1].rows.some(function(r){return r.sets<2||r.sets>3;}))hit('short week, not two or three sets',x.tag,a[1].name);
+      if(a[1].rows.length<5)hit('short week, under five lifts',x.tag,a[1].name);
+    });
     if(DB.extra.length)hit('something left in the Vault',x.tag);
     if((x.goal==='health')!==(walks>0))hit('walks where they do not belong, or none where they do',x.tag,String(walks));
     if(x.weeks<2){var sg=lift.map(function(a){return a[1].rows.map(function(r){return r.id;}).sort().join();});sg.forEach(function(s,i){if(sg.indexOf(s)<i)hit('two days with the same lifts',x.tag,lift[i][1].name);});}

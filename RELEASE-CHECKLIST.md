@@ -9,7 +9,7 @@ How to get there: Open the app cold. It plays before everything else.
 - The anvil film plays: a hot ingot on the anvil is struck three times by a cross peen hammer and shaped into a bronze breastplate that rises, then the word Forge and one random tagline fade in.
 - Tapping anywhere on the launch screen skips the film to its last frame, holds there about half a second, then hands over.
 - The launch screen ends by fading out, then the week board arrives with a short staggered entrance.
-- Nothing speaks over the film. Any note or question it brings up by itself (new week, finished week, backup nudge, Drive offer, lower targets offer, level ups left for later) waits until the launch has been gone for about a second.
+- Nothing speaks over the film. Any note or question it brings up by itself (new week, finished week, backup question, numbers from a file, level ups left for later) waits until the launch has been gone for about a second.
 - Only one automatic question appears per app opening, and none appears while a sheet is open or a workout is running.
 - With Motion set to Off the board appears without its entrance and the hearth glow holds still; the film should be skipped or shortened (check).
 - A second tagline copy sits under the FORGE word on the home screen and should match the one said on the launch screen.
@@ -43,7 +43,7 @@ How to get there: Welcome choice two, or Workout Vault then "Forge me a week" (b
 - Question 1 "Have you followed a training plan before?" Answers: Never, Less than 6 months, More than 6 months. Pyro says: "No wrong answers here. I just need to know where you're starting from."
 - Question 2 "Do you know the weights you normally use?" Grey line: "Roughly what you use on your main exercises, without checking anywhere." Answers: No I don't track, For a couple of lifts, Yes for most.
 - Question 3 "The last three months, honestly?" Answers: Not training right now, On and off, Twice a week or more.
-- Question 4 "How many days a week?" Answers: One day, Two days, Three days, plus Four days and Five days. A beginner (the three experience answers add to two or less) only sees One, Two and Three.
+- Question 4 "How many days a week can you train?" Answers: One day ("It works, just slower"), Two days with a gold Recommended tag, Three days, plus Four days and Five days. A beginner (the three experience answers add to two or less) only sees One, Two and Three.
 - Question 5 "One week, or two that alternate?" has a grey line explaining A B A and B A B. Answers: One week, Two weeks (gets a second board to flip to). It is only asked of someone with more than six months of experience who is training now. Everyone else silently gets one week.
 - Question 6 "How long is a session?" Answers: 30 minutes (the big lifts, in and out), 45 minutes (more sets, plus a few smaller lifts), 60 minutes (the most sets and the most lifts). No workout it builds says more minutes than that.
 - Question 7 "What do you train with?" Answers: A gym, A barbell at home, Dumbbells and a bench, Just dumbbells, Nothing but a floor.
@@ -840,17 +840,17 @@ Finish and sessions
 - "Do workout again": start fresh this week, history stays. Do workout again / Cancel.
 - [Workout name] "You moved this here from a past week.": banner "MOVED HERE". Start it / Let it go.
 - New week: a small note at the bottom, "A new week. Last week is saved.", gone after five seconds. No button, no question, once a week (v5.471).
-- Last workout of the week done: a small note with a green check, "Every workout this week is done". After a Pump Day question, never over an Undo, once a week (v5.471).
+- Last workout of the week done: a small note with a green check, "Every workout this week is done". After a Pump Day question, never over an Undo or another note, once a week (v5.471). With a backup on, "Saved on this phone." comes after it, not over it (v5.472).
 Levels and ease
 - "Level up now?": "[Workout] has N level ups waiting." YES / NO. NO leads to "Remind you again?" YES / NO (flexing arm opens it any time).
-- "Targets worth a look" / "A weight the machine does not have" / "Weights the machines do not have": exercises asking for weights their machine lacks. Show me / Later / Leave them.
-- "A raise that has not stuck" / "Raises that have not stuck": raised weights not matched since. Show me / Later / Leave them.
-- "Worth a look after the import": imported file asks for weights never lifted. Show me / Later / Leave as imported.
+- "Is 55 lb too heavy?" (v5.472): right after the workout that missed a raise for the second time, never when the app opens. One line with your best, one lift at a time. Go back to 45 lb (a note with Undo) / Keep 55 lb (not asked again at that weight) / Later (after the next workout with that lift).
+- A week or a backup from a file with numbers you never lifted: "3 lifts look too heavy", once, about 8 seconds after the app opens. Show me / Keep them all / Later.
+- The back button on any of these is Later.
 - "Assisted machine": explains assisted machines and lower is better. Got it only.
 Backups, files and restore
 - "This was not saved": storage full, make a backup. OK.
-- "Guard your history?" (one time nudge after 5 or more sessions with no backup): on Android Turn it on / Cancel; elsewhere info with OK.
-- "Back it up for you?": Google Drive backup offer, once, about 7 seconds after a launch once a session exists (an info line says it goes to a Forge folder in your Drive). Back me up / Keep me offline.
+- "Where should your backup go?" (v5.472): once, right after the first workout, when its finish screen is left. My Google Drive / This phone / No backup, only what this phone can do. Never for somebody who has a backup on or was asked before. The back button is No backup.
+- After it: a small note with a green check, "Backup is on, in your Google Drive" or "Backup is on, on this phone". Google window closed: "Backup is off. You can turn it on in Settings."
 - "Turn Drive backup off?": Pause / Disconnect / Cancel.
 - "Could not reach Drive": OK.
 - "Where should it go?": Save to phone / Send / Cancel. "Nothing to export" and "Nothing to copy" notices.
@@ -859,7 +859,7 @@ Backups, files and restore
 - "Could not read it": file is not a Forge backup. OK. (Same title is reused for a wrong week file, a bad pasted workout, and a vault day that cannot be rebuilt.)
 - "Restore N sessions?": shows the backup's session count and date, replaces current data, cannot be undone. Restore (red) / Cancel.
 - "Rewind to [date]?": how many workouts and walks come off. Rewind / Cancel. Also "Nothing to rewind to yet" (empty, OK), "Try it again" (day moved while list was open, OK).
-- "Let the rest alert reach you?": Android is holding notifications back. Open the setting / Cancel.
+- "Rest alerts are blocked": Android is holding notifications back. Turn them on / Not now. Once.
 - "Walks synced": result of manual sync. OK. "Could not sync": Health Connect did not answer. OK.
 Sharing and importing workouts
 - "Share this workout": Save to phone / Send / Cancel.

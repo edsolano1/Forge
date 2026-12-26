@@ -11,6 +11,15 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 26 Dec 2026, computer chat: v5.472, his answers on round 25 (lead)
+- Two days a week has a gold Recommended tag in the setup. One day says it works, just slower.
+- Weeks of an hour or less do two sets of every lift instead of three. More lifts fit: one 45 minute day for Get strong has seven now, with shoulders and calves, and it had five.
+- One question about backups, right after the first workout: Google Drive, this phone, or no backup. There used to be two questions on two different days.
+- "Is 55 lb too heavy?" replaces a long text. His question was when it comes up. It came when the app opened, right before lifting. Now it comes right after the workout, and it asks about one lift at a time.
+- Found on the way: with a backup on, the note "Every workout this week is done" was gone before anybody could read it. Notes wait for each other now.
+- Small notes can have two lines, and the words in questions are bigger.
+- With this the final check of every screen is done. Next on the list: pictures behind the workouts.
+
 ### 25 Dec 2026, computer chat: v5.471 and phone app 1.17, his answers on round 24 (lead)
 - One notice when a rest is over (his pick). The workout card buzzes and turns into the alert, with the numbers and Log set on it. Before, there were two notices.
 - A new week and a whole week done are small notes now (his picks). They used to stop him with a question.
