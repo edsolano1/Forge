@@ -11,6 +11,14 @@ Two Claude chats work on Forge: the **computer chat** ("Forge (desktop)", runs o
 
 ## Entries (newest first)
 
+### 26 Dec 2026, computer chat: v5.475, his answers on round 27 (lead)
+- Go lighter is in the app. After a set that came up far short, a button over the rest timer offers a lighter weight. One tap changes the sets that are left, for today only. The plan stays.
+- He asked if there is a threshold. There is: 60% of the planned reps or fewer. That is 6 of 10, 4 of 8, 7 of 12. One to three short of ten is a normal set and nothing shows. It matches the chart strength coaches use (APRE).
+- Reforge is gone, the window, the animation and its two questions. His words: "we can just keep it simple".
+- What is left is one short question, "Is 50 lb too heavy?", after the workout, once, after the second time in a row. It is asked for any number now, also one a person typed.
+- Nothing asks anything when a workout opens anymore, except Ease in after two weeks off.
+- A finished workout remembers what was planned. That is new, so the question can only come up after two workouts from now on.
+
 ### 26 Dec 2026, computer chat: v5.474, two small faults (lead)
 - During a rest the Undo note stood on the timer's top line, the one that says what is next. It stands clear of it now.
 - When a lift is in a workout twice, Undo in the phone's notice did nothing for the second one, and its level up offer could stop the next one from coming. Both work.

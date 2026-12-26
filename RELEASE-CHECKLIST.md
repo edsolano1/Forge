@@ -189,7 +189,7 @@ How to get there: Tap a workout card on the board, Resume pill, a workout in the
 - When the last set is logged a "That was your last set" popup appears after a moment with options to finish, add an exercise or add a note.
 - If nothing is logged for five minutes after the rest ends, an alert sounds and buzzes and a notice is posted: "Still there?" and under it the workout and its sets, like "Legs, 6 of 17 sets done" (v5.470).
 - The same "Still there?" notification reaches the watch and buzzes it. The watch app draws nothing of its own for this: Android mirrors the phone's notification (it is not marked phone only, and the watch app does not turn mirroring off). Not yet seen on the real watch; check it in the phone test run, and check that Forge notifications are allowed for the watch in the Galaxy Wearable app.
-- After a break away from training, a "Back after a break" ease in question appears about three quarters of a second after opening. A Reforge question appears if lifts came up well short last time, and a level up question if raises are ready. They come one at a time, but answering ease in can open Level up or Reforge right after.
+- After a break away from training, a "Back after a break" ease in question appears about three quarters of a second after opening. Nothing else asks at that moment (v5.475).
 - Opening a session never shows a hint over the new workout until it has settled.
 - A session whose date has passed and that has sat idle four hours (both, not either) is auto closed at launch and its sets filed into history; a same day session stays open to resume.
 - Screen scroll resets to the top when a fresh workout opens.
@@ -639,19 +639,15 @@ How to get there: "Bring one in" on the Add a workout chooser (which is on the p
 - A file with no workouts shows "That week has no workouts in it."
 - A close X sits at the top right of this sheet and closes it; the dark area or hardware back should also close it (check this).
 
-## Reforge / eased target question (rfOvl)
-How to get there: appears by itself when you start a workout whose lift was lighter than planned last time (and again today), or when planned targets sit well under what you lifted, only when nothing else is open and not in the tour. Only for a weight you typed or a new week guessed. A weight that came from a level up is asked about after the workout instead (v5.473).
-- Title "Reforge" with the exercise name, or "N exercises" when several are affected.
-- An animation: a cold sword is struck into the coals and heats from the tip (about 2.5 seconds); tapping the sheet skips to the question. Reduced motion or a calm setting skips straight to the question.
-- A sentence starting "We noticed..." explains what happened and offers a choice.
-- Single exercise shows old weight, an arrow and the new weight with the unit.
-- Several exercises show a list, one row per exercise (name, old weight, arrow, new weight).
-- Main button reads "Drop to [weight]", "Change to [weight]", "Move to [weight]" or "Drop both / all N" and writes the new targets.
-- Second button reads "Stay at [weight]" (or "Stay where I am") and remembers the choice so it is not asked again for the same session.
-- A note "Level ups bring it back up, one small step at a time." shows except when every row is a raise.
-- Afterwards the home screen and any open session refresh, and a level up sheet may follow after a short delay.
-- Assisted machines word things as help rather than weight.
-- Closing the sheet should stop the animation.
+## Go lighter, and "Is 50 lb too heavy?" (glNow, askOvl)
+How to get there: in a workout log a set with far fewer reps than planned, like 5 of 10 (type the reps first, or correct them right after). Reforge and its window are gone (v5.475).
+- 8 of 10 and 7 of 10: nothing shows. 6 of 10, 4 of 8, 7 of 12: about a second after the set a button "Go lighter: 45 lb" stands over the rest timer.
+- A tap puts the lighter weight on the sets that are left, with a small jump, and the timer's "Next" line and the watch show it. A note says "45 lb for your next 2 sets." with Undo.
+- It goes away when the rest is over, when you pick a weight yourself, or when you put the reps right. Leaving it changes nothing.
+- In a superset it comes in the rest after the pair and has the lift's name on it.
+- Finish does not ask about it. The next workout has the old weight again.
+- After the second workout in a row like that, once Done is pressed on the finish screen: "Is 50 lb too heavy?" with what you did in one line, then Go back to 45 lb, Keep 50 lb, Later. Never when a workout opens, never while you lift.
+- Go back changes it in every workout with that number and has an Undo. Keep is for good at that weight. Later asks after the next one.
 
 ## Forge a day (see Add a workout chooser above): same overlay, id dfOvl.
 - (Covered above.)
@@ -732,7 +728,7 @@ How to get there: tap the records pill under the finish film figure.
 - Tapping the dark area outside closes it.
 
 ## Level up sheet (lvlOvl)
-How to get there: the level up pill or row on the finish film; the flexing arm on a workout card on the week board; the flexing arm on an exercise in a session; the day menu "Level up" or "Show the level up"; Pump Day arm; also opens by itself before your first set once a day (after Ease in and Reforge), and from the "Level up now?" question on app open.
+How to get there: the level up pill or row on the finish film; the flexing arm on a workout card on the week board; the flexing arm on an exercise in a session; the day menu "Level up" or "Show the level up"; Pump Day arm. It never opens by itself.
 - Two swords slide in, clash with sparks, and a banner reads "Level up". Animation Off or reduced motion shows it all at once.
 - Each row is the lift, its number now, and "Pick weight" or "Pick reps". Nothing else.
 - After a pick the row shows each number that moved (old, arrow, new), Done, and Change. Left alone it says Staying.
@@ -751,7 +747,7 @@ How to get there: appears by itself before the first set of a workout when some 
 - Note line "Just for getting going again. Level ups bring you back."
 - Main button "Ease it" (one lift) or "Ease all N". Writes the lighter weights into this workout.
 - "Keep my weights" button leaves everything as is.
-- After either, the Reforge or Level up question may follow after a short pause.
+- Nothing follows after it.
 
 ## Workouts finished / history (histOvl)
 How to get there: "Workouts finished" button in the home footer (reads "Pieces finished" on the Forge look). Also opened by tapping a finished workout card. If no logs exist, a question "No history yet" appears instead (see Questions).

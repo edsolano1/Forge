@@ -181,7 +181,7 @@ How to get there: Tap a workout card on the board, Resume pill, a Saved workout,
 - Finishing a reopened workout with nothing added just closes with nothing changed.
 - When the last set is logged a "That was your last set" popup appears after a moment with options to finish, add an exercise or add a note.
 - If nothing is logged for five minutes after the rest ends, a "Still there? Your workout is open." alert sounds and buzzes and a notification is posted.
-- After a break away from training, a "Back after a break" ease in question appears about half a second after opening. A Reforge question appears if lifts came up well short last time. A level up question appears if raises are ready. Only one appears.
+- After a break away from training, a "Back after a break" ease in question appears about half a second after opening. A level up question appears if raises are ready. Only one appears.
 - Opening a session never shows a hint over the new workout until it has settled.
 - A session auto closed after four hours or after midnight and left idle files its sets into history.
 - Screen scroll resets to the top when a fresh workout opens.

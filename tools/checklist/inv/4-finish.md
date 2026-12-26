@@ -52,7 +52,7 @@ How to get there: appears by itself before the first set of a workout when some 
 - Note line "Just for getting going again. Level ups bring you back."
 - Main button "Ease it" (one lift) or "Ease all N". Writes the lighter weights into this workout.
 - "Keep my weights" button leaves everything as is.
-- After either, the Reforge or Level up question may follow after a short pause.
+- Nothing follows after it.
 
 ## Workouts finished / history (histOvl)
 How to get there: "Workouts finished" button in the home footer (reads "Pieces finished" on the Forge look). Also opened by tapping a finished workout card. If no logs exist, a question "No history yet" appears instead (see Questions).

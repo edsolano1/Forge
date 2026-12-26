@@ -170,7 +170,7 @@ How to get there: "Bring one in" on the Add a workout chooser (which is on the p
 - A file with no workouts shows "That week has no workouts in it."
 - There is no close X on this sheet; the only way back from the first view is the dark area or hardware back (check this).
 
-## Reforge / eased target question (rfOvl)
+## Reforge / eased target question (rfOvl), GONE since v5.475
 How to get there: appears by itself when you start a workout whose lift was lighter than planned last time (and again today), or when planned targets sit well under what you lifted, only when nothing else is open and not in the tour.
 - Title "Reforge" with the exercise name, or "N exercises" when several are affected.
 - An animation: a cold sword is struck into the coals and heats from the tip (about 2.5 seconds); tapping the sheet skips to the question. Reduced motion or a calm setting skips straight to the question.

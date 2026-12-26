@@ -545,7 +545,7 @@ html.mo-off .svfold{transition:none;}
 /* The rest pill belongs to a session. On the week board it was a clock floating over a screen
    with nothing to time, and leaving a day mid-rest is not a reason to keep it hovering there.
    The countdown is in the notification shade the whole time, so nothing is lost by it going. */
-body:not(:has(#session.on)) #timerPill,body:not(:has(#session.on)) #lvNow{display:none;}
+body:not(:has(#session.on)) #timerPill,body:not(:has(#session.on)) #lvNow,body:not(:has(#session.on)) #glNow{display:none;}
 
 /* ---------- SESSION ---------- */
 /* These are full-screen and fixed, so in the app build they run under both system bars: the
@@ -773,8 +773,8 @@ html.mo-off body.forge #bg > .bg-light{animation:none;opacity:.7;}
 /* The undo note (v5.350, owner picked A of three): one line at the bottom for 5 seconds after
    something is let go, with UNDO. The line under it runs down so the time left can be seen. */
 /* Level up right after the lift (v5.444). Over the rest timer, under every sheet. */
-#lvNow{position:fixed;z-index:130;left:0;right:0;display:flex;justify-content:center;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(26px) scale(.94);transition:opacity .25s,transform .42s cubic-bezier(.2,1.5,.4,1),bottom .3s,visibility 0s .3s;}
-#lvNow.on{opacity:1;visibility:visible;transform:none;transition-delay:0s;}
+#lvNow,#glNow{position:fixed;z-index:130;left:0;right:0;display:flex;justify-content:center;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(26px) scale(.94);transition:opacity .25s,transform .42s cubic-bezier(.2,1.5,.4,1),bottom .3s,visibility 0s .3s;}
+#lvNow.on,#glNow.on{opacity:1;visibility:visible;transform:none;transition-delay:0s;}
 /* The button is its own clock (v5.451): full of orange, it empties to the left, and what is left
    behind is the look of the tag it is about to become. */
 #lvNow button,.lvn-fly{all:unset;box-sizing:border-box;position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:54px;border:2px solid #ff9a3c;border-radius:99px;font:600 17px/1 var(--sans);color:#ffd9a0;background:#24110a;-webkit-tap-highlight-color:transparent;}
@@ -792,6 +792,17 @@ html.mo-off body.forge #bg > .bg-light{animation:none;opacity:.7;}
 #lvNow span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3;}
 #lvNow.still,#lvNow.still button{transition:none;animation:none;}   /* not 'calm': that is the calendar's switch, and it lent this row its outline */
 @keyframes lvnGlow{50%{box-shadow:0 8px 20px #000,0 0 30px rgba(255,160,60,.85);}}
+/* Go lighter, after a set that came up far short (v5.475). Same place and shape, and no clock on it:
+   it stays as long as the rest does. In a superset the lift's name stands over it. */
+#glNow button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;min-height:54px;max-width:calc(100% - 32px);padding:5px 22px 5px 14px;border:2px solid #ff9a3c;border-radius:99px;font:600 17px/1.25 var(--sans);color:#ffd9a0;background:#24110a;box-shadow:0 8px 20px #000,0 0 18px rgba(255,140,40,.4);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .2s;}
+#glNow.on button{pointer-events:auto;}
+#glNow button:active{transform:scale(.95);}
+#glNow button:focus-visible{outline:3px solid #ffd98a;outline-offset:2px;}
+#glNow svg{width:36px;height:27px;flex:none;}
+#glNow span{min-width:0;}
+#glNow small{display:block;font-size:14px;font-weight:500;color:#e8cdb0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+html.mo-off #glNow{transition:none;}
+@media (prefers-reduced-motion:reduce){#glNow{transition:none;}}
 #lvnSh{position:fixed;z-index:119;left:0;right:0;bottom:0;height:max(28vh,200px);pointer-events:none;opacity:0;background:linear-gradient(0deg,rgba(11,7,6,.96) 45%,rgba(11,7,6,0));}
 #lvnFx{position:fixed;z-index:125;left:0;right:0;bottom:0;height:max(25vh,186px);overflow:hidden;pointer-events:none;}
 #lvnFx i,#lvnFx u{position:absolute;display:block;opacity:0;}
@@ -2761,13 +2772,13 @@ html.mo-off .lvl-row{opacity:1;transform:none;transition:none;}
 @media (prefers-reduced-motion:reduce){.lvl-beam,.lvl-row.lit .lvl-num{animation:none;}.lvl-row{opacity:1;transform:none;transition:none;}}
 
 
-/* ---- Level up and Reforge crests, v5.363 (owner's picks from the Forge crests mockup, 8 Dec) ----
-   One crest svg sits behind each banner: two thick swords that slide in and clash (level up),
-   or a sword driven into the coals (Reforge). The banner sits across the crossing. Sparks are
-   one canvas over the whole sheet (lu-fx). Nothing here starts at opacity 0 (Trap 8). */
+/* ---- The level up crest, v5.363 (owner's pick from the Forge crests mockup, 8 Dec) ----
+   One svg behind the banner: two thick swords that slide in and clash. The banner sits across the
+   crossing. Sparks are one canvas over the whole sheet (lu-fx). Nothing here starts at opacity 0
+   (Trap 8). */
 .lu-crest{position:absolute;left:50%;top:6px;width:260px;height:211px;margin-left:-130px;overflow:visible;pointer-events:none;}
 #lvlOvl .lu-crest{filter:drop-shadow(0 0 10px rgba(255,140,40,.45));}
-#lvlOvl .lu-beam,#rfOvl .lu-beam{margin-top:30px;}
+#lvlOvl .lu-beam{margin-top:30px;}
 .lu-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6;}
 .lu-sl,.lu-sr{transform-box:view-box;transform-origin:160px 110px;}
 #lvlOvl.lv-play .lu-sl{animation:luInL .55s cubic-bezier(.5,0,.75,0) both;}
@@ -2811,15 +2822,8 @@ html.mo-off .lvl-row{opacity:1;transform:none;transition:none;}
 .lu-done{text-align:center;padding:18px 6px 6px;display:flex;flex-direction:column;gap:8px;}
 .lu-done b{font-family:'Marcellus',serif;font-weight:400;font-size:24px;color:var(--txt);}
 .lu-done p{margin:0;font-size:14px;color:var(--txt2);line-height:1.45;}
-#rfOvl .sheet.rf-s{background:#0c1013;}
-.rf-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 26% at 50% 18%,rgba(150,180,205,.18),transparent 70%);}
-#rfOvl .lu-beam{animation:luBeam .6s cubic-bezier(.2,.8,.2,1) both;}
-@keyframes luBeam{from{transform:skewY(-2deg) scaleX(.2);opacity:.3;}to{transform:skewY(-2deg) scaleX(1);opacity:1;}}
-.rf-ask{position:relative;margin-top:94px;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s;pointer-events:none;}
-.rf-ask.show{opacity:1;transform:none;pointer-events:auto;}
-html.mo-off #lvlOvl .lu-row,html.mo-off .rf-ask{transition:none;}
-html.mo-off #rfOvl .lu-beam{animation:none;}
-@media (prefers-reduced-motion:reduce){#lvlOvl .lu-row,.rf-ask{transition:none;}#rfOvl .lu-beam,#lvlOvl.lv-play .lu-sl,#lvlOvl.lv-play .lu-sr,#lvlOvl.lv-play .lu-swp{animation:none;}}
+html.mo-off #lvlOvl .lu-row{transition:none;}
+@media (prefers-reduced-motion:reduce){#lvlOvl .lu-row{transition:none;}#lvlOvl.lv-play .lu-sl,#lvlOvl.lv-play .lu-sr,#lvlOvl.lv-play .lu-swp{animation:none;}}
 .pill-done{background:transparent;border:1px solid color-mix(in srgb,var(--gold) 42%,transparent);color:var(--gold);
   display:inline-flex;align-items:center;gap:4px;}
 .pill-done svg{width:10px;height:10px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;}
@@ -3876,7 +3880,7 @@ body.forge .exc{position:relative;}
 @keyframes sfGlow{0%,45%{border-color:var(--gold);box-shadow:0 0 0 1px rgba(255,138,31,.4),0 0 24px rgba(255,138,31,.26);}100%{box-shadow:0 0 0 1px rgba(255,138,31,0),0 0 24px rgba(255,138,31,0);}}
 /* Ease in (v5.293, owner picked 3A): the level up sheet turned around, in cooled steel so it
    can never be mistaken for one. */
-#backOvl .sheet.bk-s,#rfOvl .sheet.bk-s{position:relative;overflow:hidden;background:#0a0605;border-color:#3b4a5a;padding-top:30px;}
+#backOvl .sheet.bk-s{position:relative;overflow:hidden;background:#0a0605;border-color:#3b4a5a;padding-top:30px;}
 .bk-beam{position:relative;margin:0 -30px;padding:14px 32px 16px;text-align:center;transform:skewY(-2deg);
   background:linear-gradient(90deg,transparent,rgba(111,134,158,.85) 18%,rgba(201,216,230,.95) 50%,rgba(111,134,158,.85) 82%,transparent);
   box-shadow:0 0 40px rgba(143,166,189,.35);}
@@ -3889,20 +3893,12 @@ body.forge .exc{position:relative;}
 .bk-w i{font-style:normal;font-size:11px;color:#8fa6bd;}
 .bk-w b{font-size:24px;font-weight:700;color:#dfe9f3;}
 .bk-w small{font-size:10px;color:var(--txt2);}
-.rf-why{position:relative;margin:24px 0 10px;text-align:center;font-size:15px;color:var(--txt2);}
-.rf-nums{position:relative;display:flex;justify-content:center;align-items:baseline;gap:12px;font-family:var(--mono);white-space:nowrap;}
-.rf-nums s{font-size:24px;color:var(--txt3);}
-.rf-nums i{font-style:normal;font-size:18px;color:#8fa6bd;}
-.rf-nums b{font-size:40px;font-weight:400;color:#dfe9f3;}
-.rf-nums small{font-size:13px;color:var(--txt2);}
-#rfOvl .bk-list{margin:4px 2px 0;max-height:calc(var(--usablevh) * .3);}
-@media (max-height:700px){#rfOvl .rf-many .bk-note{display:none;}}
-#backOvl .bk-note,#rfOvl .bk-note{margin:16px 0 0;text-align:center;font-size:13px;color:var(--txt2);}
-#backOvl .bk-foot,#rfOvl .bk-foot{position:relative;margin-top:18px;}
+#backOvl .bk-note{margin:16px 0 0;text-align:center;font-size:13px;color:var(--txt2);}
+#backOvl .bk-foot{position:relative;margin-top:18px;}
 /* same font and shape as every other button; only the steel is its own (v5.392) */
-#backOvl .bk-go,#rfOvl .bk-go,#backOvl .lvl-skip,#rfOvl .lvl-skip{font-family:var(--sans);font-weight:600;font-size:16px;letter-spacing:0;text-transform:none;min-height:48px;}
-#backOvl .lvl-skip,#rfOvl .lvl-skip{border-radius:999px;min-height:48px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 14px;background:#130c09;}
-#backOvl .bk-go,#rfOvl .bk-go{width:100%;box-sizing:border-box;padding:0 14px;border-radius:999px;display:flex;align-items:center;text-align:center;justify-content:center;
+#backOvl .bk-go,#backOvl .lvl-skip{font-family:var(--sans);font-weight:600;font-size:16px;letter-spacing:0;text-transform:none;min-height:48px;}
+#backOvl .lvl-skip{border-radius:999px;min-height:48px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 14px;background:#130c09;}
+#backOvl .bk-go{width:100%;box-sizing:border-box;padding:0 14px;border-radius:999px;display:flex;align-items:center;text-align:center;justify-content:center;
   background:linear-gradient(180deg,#c9d8e6,#8fa6bd 60%,#6c8298);color:#0d141b;border-color:transparent;box-shadow:inset 0 1px 0 rgba(240,248,255,.7);}
 body.forge .exc .srow.next .inp{border-color:#6a3f26;}
 body.forge .ex-rest,body.forge .ex-pr{font-size:13px;}
@@ -4608,15 +4604,12 @@ html.mo-off .wd-o,html.mo-off .wd-d,html.mo-off .wd-go,html.mo-off .wd-lv,html.m
 </div>
 
 <div id="undoNote" role="status" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2fae7a"/><path d="M7.500 12.300l3.100 3.100 5.900-6.500" fill="none" stroke="#fff6e6" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="undoMsg"></span><button type="button" onclick="undoNow()">Undo</button><i></i></div>
-<!-- The SVG parts the Level up and Reforge crests share (v5.363, owner picked them from the
-     Forge crests mockup, 8 Dec): a thick sword, its steel and bronze, the heat that climbs a
-     blade from the tip, and a coal. Prefixed fx so nothing else in the page can collide. -->
+<!-- The parts of the level up crest (v5.363, owner picked it from the Forge crests mockup, 8 Dec):
+     a thick sword, its steel and its bronze. Prefixed fx so nothing else in the page can collide. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="fxSteel" x1="0" x2="1"><stop offset="0" stop-color="#7f8d99"/><stop offset=".45" stop-color="#e3eaf0"/><stop offset=".55" stop-color="#b9c5cf"/><stop offset="1" stop-color="#6c7985"/></linearGradient>
-    <linearGradient id="fxHeat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c8"/><stop offset=".14" stop-color="#ffb347"/><stop offset=".34" stop-color="#e0541a"/><stop offset=".52" stop-color="#8a3a1e"/><stop offset=".7" stop-color="#6b4a44" stop-opacity=".6"/><stop offset="1" stop-color="#6b4a44" stop-opacity="0"/></linearGradient>
     <linearGradient id="fxBronze" x1="0" x2="1"><stop offset="0" stop-color="#7a4a1e"/><stop offset=".5" stop-color="#e09a4a"/><stop offset="1" stop-color="#7a4a1e"/></linearGradient>
-    <radialGradient id="fxCoal"><stop offset="0" stop-color="#ffcf6a"/><stop offset=".45" stop-color="#ff6a1a"/><stop offset="1" stop-color="#3a1408"/></radialGradient>
     <g id="fxSw">
       <path d="M0,-134 L11,-112 L11,58 L-11,58 L-11,-112 Z" fill="url(#fxSteel)" stroke="#2a2f34" stroke-width="1"/>
       <path d="M0,-116 L0,52" stroke="#6c7985" stroke-width="2.6"/>
@@ -4625,8 +4618,6 @@ html.mo-off .wd-o,html.mo-off .wd-d,html.mo-off .wd-go,html.mo-off .wd-lv,html.m
       <path d="M-7,75h14M-7,82h14M-7,89h14M-7,96h14M-7,103h14" stroke="#2e1a0e" stroke-width="1.8"/>
       <circle cx="0" cy="115" r="10" fill="url(#fxBronze)" stroke="#3a2210" stroke-width="1"/>
     </g>
-    <path id="fxBlade" d="M0,-134 L11,-112 L11,58 L-11,58 L-11,-112 Z"/>
-    <clipPath id="fxHeatClip"><rect id="fxHeatRect" x="-20" y="-142" width="40" height="0"/></clipPath>
   </defs>
 </svg>
 <div class="ovl" id="lvlOvl">
@@ -4658,38 +4649,6 @@ html.mo-off .wd-o,html.mo-off .wd-d,html.mo-off .wd-go,html.mo-off .wd-lv,html.m
       <div class="btn btn-go bk-go" id="bkGo" onclick="backGo()">Ease all</div>
       <div class="lvl-skip" onclick="backKeep()">Keep my weights</div>
     </div>
-  </div>
-</div>
-
-<!-- Reforge (v5.362, owner picked A): two sessions in a row under a target, asked right after
-     the first set of the second. The Ease in sheet's steel, one lift, one button. -->
-<div class="ovl" id="rfOvl">
-  <!-- v5.363 (owner picked Back in the fire, and Strike in): a cold sword is driven into the
-       coals, embers jump, it heats from the tip, the coals brighten, then the question fades
-       in (rfPlay). About 2.5 seconds; a tap on the sheet skips to the question. -->
-  <div class="sheet bk-s rf-s" style="max-width:440px" onclick="rfSkip(event)">
-    <i class="rf-glow"></i>
-    <svg class="lu-crest" viewBox="0 0 320 260" aria-hidden="true" focusable="false">
-      <ellipse id="rfPit" cx="145" cy="238" rx="90" ry="26" fill="rgba(255,110,30,.2)"/>
-      <g id="rfMove"><g transform="translate(168,120) rotate(200)">
-        <use href="#fxSw"/>
-        <use href="#fxBlade" fill="url(#fxHeat)" clip-path="url(#fxHeatClip)"/>
-      </g></g>
-      <g><circle cx="95" cy="232" r="18" fill="url(#fxCoal)"/><circle cx="120" cy="240" r="16" fill="url(#fxCoal)"/><circle cx="145" cy="236" r="20" fill="url(#fxCoal)"/><circle cx="170" cy="242" r="15" fill="url(#fxCoal)"/><circle cx="195" cy="234" r="17" fill="url(#fxCoal)"/><circle cx="110" cy="250" r="14" fill="url(#fxCoal)"/><circle cx="160" cy="252" r="15" fill="url(#fxCoal)"/><circle cx="135" cy="224" r="12" fill="url(#fxCoal)"/><circle cx="182" cy="224" r="11" fill="url(#fxCoal)"/></g>
-      <ellipse id="rfHot" cx="128" cy="232" rx="44" ry="15" fill="rgba(255,190,90,.35)" opacity="0"/>
-    </svg>
-    <div class="bk-beam lu-beam"><b>Reforge</b><small id="rfName"></small></div>
-    <div class="rf-ask" id="rfAskBox">
-      <p class="rf-why" id="rfWhy"></p>
-      <div class="rf-nums"><s id="rfFrom"></s><i>&rarr;</i><b id="rfTo"></b><small id="rfU"></small></div>
-      <div class="bk-list" id="rfList"></div>
-      <p class="bk-note">Level ups bring it back up, one small step at a time.</p>
-      <div class="bk-foot">
-        <div class="btn btn-go bk-go" id="rfGoB" onclick="rfGo()">Lower it</div>
-        <div class="lvl-skip" id="rfKeepB" onclick="rfKeep()">Keep it</div>
-      </div>
-    </div>
-    <canvas class="lu-fx" id="rfFx"></canvas>
   </div>
 </div>
 
@@ -9326,7 +9285,7 @@ function insAnimShow(exId){
     insAnimRAF=requestAnimationFrame(lf);
   }
 }
-var APPV='v5.474';
+var APPV='v5.475';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){
   var d=await Store.get(KEY),bak=null;
@@ -9992,7 +9951,7 @@ function backPlan(wk){
     var inv=!!invEx(id),top=null;
     lastFor(id).sets.forEach(function(e){if(e&&typeof e.w==='number'&&(top===null||(inv?e.w<top:e.w>top)))top=e.w;});
     // Eased from what he last LIFTED when that was under the target (v5.399): 120 on the page and
-    // 90 in the log is eased from 90, never to 117.5. Every line moves together, as Reforge does.
+    // 90 in the log is eased from 90, never to 117.5. Every line moves together.
     var tT=backTop(lines,inv),off=(top>0&&tT!==null&&(inv?top>tT:top<tT))?tT-top:0;
     var to=lines.map(function(s){
       var t=parseTarget(s);
@@ -10034,8 +9993,6 @@ function backAsk(wk){
 }
 function backEnd(mark){
   var plan=BKPLAN||[],wk=BKWK;
-  // A target far too light was not on that sheet, so it still gets its question (v5.401).
-  setTimeout(function(){try{rfStart(wk);}catch(e){}},600);
   DB.backDone=DB.backDone||{};
   plan.forEach(function(p){DB.backDone[wk+'|'+p.sk]=mark+p.last;});
   BKPLAN=null;
@@ -10054,247 +10011,133 @@ function backGo(){
   backEnd('e');
 }
 function backKeep(){backEnd('k');}
-// ---- REFORGE (v5.362, owner picked A, 8 Dec) ----
-// The other way a target comes down. Ease in waits for a three week break; this one watches the
-// trend. Owner's words: you dropped last workout and dropped weight or stayed the same lower weight
-// again, do you want to reduce the goal. So when the last session of a lift was UNDER its target
-// and the first set today is under it again (lighter still, the same, or climbing back but still
-// short), Forge asks once, right after that set, whether to set the target to what was just lifted.
-// He named it Reforge; it is never called "level down" in the app.
-// Weight only, never reps (the v5.225 rule). Bodyweight, cardio and Pump Day are outside it, and
-// on an assisted machine more help is the lighter side. A target written AFTER that last session
-// has not been tried, so being under it then means nothing: a level up taken at the finish must
-// never be met by Reforge on the next first set. And since v5.473 a raise is not its business at all: that is
-// asked about once, after the workout that missed it for the second time (heavyDue). Until then the same 50 lb
-// could be asked about as the workout opened, after the first set, and again after Done, and Keep in one place
-// was not heard in the others. Reforge is for numbers a person typed and for a week Forge guessed.
-// KEEP is remembered as the weight it was declined
-// at, against those exact targets (DB.rfKeep[wk|slot]={w,t}), and asks again only when he goes
-// lighter than that or the target changes. Nothing is written without the tap, and backing out
-// records nothing. A pyramid keeps its shape: every line moves by the same amount.
-var RFPLAN=null;
-function rfRaise(sk,sig){var at=(DB.upAt||{})[sk],wrote=(DB.upSet||{})[sk];return !!at&&(wrote===undefined||wrote===sig);}
-function rfSoon(slot,i,exId,e,dayDone){
-  if(SANDBOX||dayDone||!CUR||CUR==='pump')return;
-  var wk=CUR,A=DB.active[wk];if(!A||(A.re&&A.re.late))return;
-  var got=(A.entries[slot]||[]).filter(function(x){return !!x;}).length;
-  if(got!==1)return;                                  // the first set of this row today, only
-  var p=rfPlan(wk,slot,i,exId,e);if(!p)return;
-  // After the set's own flare and sound, never on top of them.
-  setTimeout(function(){try{rfAsk(p);}catch(err){}},900);
+// ---- TOO HEAVY (v5.475) ----
+// Owner, 26 Dec: "what is the metric to let you know if you should go lighter? Not just because you get below the
+// goal, right?" One line for the whole app: a set that gets HV_REPS of its planned reps or fewer. That is 6 of 10,
+// 4 of 8, 7 of 12. One or two short is an ordinary set and nothing is said. It is where the APRE chart (Mann, a 10
+// rep day) takes 5 to 10 lb off the next set, at 4 to 6 reps; at 7 or 8 it takes 0 to 5.
+// Two things use it. Right after such a set the next ones can go lighter with one tap, today only (glSoon). And a
+// number that fell that short in two workouts in a row, or was not even loaded in them, is asked about once, after
+// the second one (hvTwo, heavyDue), whoever wrote it: a level up, Forge, or his own hand.
+// Reforge (v5.362 to v5.474) is gone with its window, its film and its questions before and after the first set:
+// "we can remove the whole reforged animation and window, and we can just keep it simple".
+var HV_REPS=0.6;
+function hvShort(r,goal){return goal>0&&r<=goal*HV_REPS+1e-9;}
+// A set (e) far short of its line in the plan (t). Fewer reps because he took more weight is not that: 60 for 6 is
+// the better set when the plan says 50 for 10.
+function hvFar(exId,e,t){return hvShort(e.r,t.r)&&!(t.w>0&&setScore(exId,e)>=setScore(exId,{w:t.w,r:t.r}));}
+// The weight his reps say he can do for the reps he planned (Epley, the app's own score), as a weight that exists:
+// one real step down at least and about a fifth at most. From 50 lb up it lands on fives, which every gym has. 0
+// when the next set is fine as it is, or when there is nothing sensible under it.
+function hvFit(id,name,cur,w,r,goal){
+  var aim=w*(1+r/30)/(1+goal/30),low=cur*0.8-0.01,five=!UNIT_KG&&!mStep(id)&&!isDb(id,name)&&cur>=50&&cur%5===0,x=cur,best=0,n,i;
+  if(!(aim<cur))return 0;
+  for(i=0;i<80;i++){
+    n=notchW(id,name,x,true);
+    if(!(n>0)||n>=x||(best&&n<low))break;
+    x=n;
+    if(five&&x%5)continue;
+    if(best&&Math.abs(x-aim)>Math.abs(best-aim)+0.001)break;
+    best=x;
+  }
+  return best>=cur*0.6?best:0;
 }
-function rfPlan(wk,slot,i,exId,e){
-  var EXD=EX[exId]||{};
-  if(EXD.cardio||EXD.bw||!e||typeof e.w!=='number'||!(e.w>0))return null;
-  var A=DB.active[wk],rf=null;
-  edAllRows(wk).forEach(function(row){if(rf)return;var r=rowFor(A&&A.swaps,row,wk);if(r.id===slot)rf=r;});
-  if(!rf||rf.exId!==exId||rf.data.bw)return null;
-  var lines=String(rf.data.sets||'').split('\n'),t=parseTarget(lines[Math.min(i,lines.length-1)]);
-  if(!t||t.type!=='wr'||!(t.w>0))return null;
-  var inv=!!invEx(exId);
-  // Compared as shown, like isReady: in kilograms a stored target and a typed weight can differ in
-  // the second decimal of a pound.
-  function under(w,tw){return inv?gradeW(w)>gradeW(tw):gradeW(w)<gradeW(tw);}
-  if(!under(e.w,t.w))return null;
-  var L=lastForSlot(exId,slot);if(!L||!L.date)return null;
-  var top=null,tTop=backTop(lines,inv);
-  L.sets.forEach(function(x){if(x&&typeof x.w==='number'&&(top===null||(inv?x.w<top:x.w>top)))top=x.w;});
-  if(top===null||tTop===null||!under(top,tTop))return null;
-  var sk=(String(rf.id).indexOf('~')>=0)?rf.id:exId,sig=lines.join('\n');
-  if(rfRaise(sk,sig))return null;
-  var kp=(DB.rfKeep||{})[wk+'|'+sk];
-  if(kp&&kp.t===sig&&!under(e.w,kp.w))return null;
-  var d=t.w-e.w,ch=false;
-  var to=lines.map(function(s){
-    var x=parseTarget(s);
-    if(!x||x.type!=='wr'||!(x.w>0))return s;
-    var nw=Math.round((x.w-d)*100)/100;
-    if(nw<=0||nw===x.w)return s;
-    ch=true;return nw+'x'+x.r;
+// What one workout says about a number (T). P is what the plan said that day, line by line.
+//   at    1 the number was planned and he got to that set, 0 he stopped before it, -1 another number was planned
+//   made  a set at that number got enough reps, so it is not too heavy
+//   tried the best set at that number, when none got enough
+//   ok    the weight of every set that got enough reps, by its place
+//   w     what he used: the heaviest set that got enough reps, or just the heaviest when the number was never tried
+function hvSee(exId,E,P,T,inv){
+  var t=P.map(parseTarget),top=-1,sg=inv?-1:1,o={made:false,tried:null,ok:[],w:0,max:0};
+  E=(E||[]).filter(function(e){return e&&e.w>0&&e.unit!=='sec';});
+  t.forEach(function(a,i){if(top<0&&a.type==='wr'&&gradeW(a.w)===gradeW(T))top=i;});
+  o.at=top<0?-1:top<E.length?1:0;
+  E.forEach(function(e,i){
+    var p=t[Math.min(i,t.length-1)]||{},g=p.r||0,ok=!hvFar(exId,e,p);
+    o.ok[i]=ok?e.w:0;
+    if(!o.max||sg*e.w>sg*o.max)o.max=e.w;
+    if(sg*gradeW(e.w)>=sg*gradeW(T)){
+      if(ok)o.made=true;
+      if(!o.tried||e.r>o.tried.r)o.tried={r:e.r,g:g};
+    }else if(ok&&(!o.w||sg*e.w>sg*o.w))o.w=e.w;
   });
-  if(!ch)return null;
-  return {wk:wk,id:exId,name:rf.data.name,from:lines,to:to,slot:rf.id,baseId:rf.baseId,swapped:!!rf.swapId,sk:sk,sig:sig,at:t.w,w:e.w,inv:inv};
+  if(!o.w&&!o.tried)o.w=o.max;
+  return o;
 }
-// BEFORE the first set (v5.399, owner after Lat Pulldown: the right call, but proactive, not
-// reactive). As the workout opens, every lift whose last session came up well short is asked about
-// at once, so the target is right before he loads the machine. Well short is RF_SHORT under the
-// target, or under it two sessions running; one slightly light day is still left to rfSoon above,
-// which waits for today's first set. Keep is the same DB.rfKeep, so a declined lift stays quiet in
-// both places. A break just answered by Ease in is not asked about a second time.
-var RF_SHORT=0.10;
-// The other way round (v5.401, owner: a preacher curl saved at 15 when he lifts 105). A target far
-// UNDER what he last worked with is a stale number, not a plan: an old workout, or one built before
-// the forge read his log. RF_LOW is a quarter under, wide enough that an ordinary light day or a
-// level up not taken never trips it. Returns the lines moved up together, or null. After a break
-// the weight is eased first (backDown), because Ease in leaves targets this light alone.
-var RF_LOW=0.25;
-function rfLow(id,name,lines,slot,ease){
-  var inv=!!invEx(id),tTop=backTop(lines,inv),lw=forgeLastW(id,slot);
-  if(!(tTop>0)||!(lw>0))return null;
-  if((inv?(tTop-lw)/tTop:(lw-tTop)/lw)<RF_LOW-1e-9)return null;
-  var g=ease?backGap(id):0,w=g>=BACK_DAYS?backDown(id,name,lw,backSteps(g)):lw;
-  if(inv?w>=tTop:w<=tTop)return null;
-  var d=w-tTop;
-  return {w:w,lw:lw,at:tTop,gap:w!==lw?g:0,inv:inv,to:lines.map(function(s){
+// The last two workouts this number stood in, when it was too heavy both times. Null when it went once, when it said
+// something else the last time, or when nobody knows what it said: a workout keeps its plan since v5.475 (planKeep),
+// and before that only a level up says since when its number stands (DB.upAt). A number he went back from and then
+// went up to again starts over.
+// w is where it goes, the heavier of the two (hvTo writes the lines). say is which sentence is true: he used less, he
+// went down to it during the workout, he stayed at the number for a few reps, or one of each.
+function hvTwo(wk,rf,lines){
+  var id=rf.exId,s=String(rf.id||''),rep=s.indexOf('~')>=0,sk=rep?s:id,inv=!!invEx(id),sg=inv?-1:1,T=backTop(lines,inv),
+      at=(DB.upAt||{})[sk],wrote=(DB.upSet||{})[sk],hit=[],i,k,L,P,x,y,a,b,w,r;
+  if(!(T>0))return null;
+  if(wrote!==lines.join('\n'))at=0;
+  for(i=DB.logs.length-1;i>=0&&hit.length<2;i--){
+    L=DB.logs[i];y=null;if(!L.entries||L.extra||(at&&L.date<isoOf(at)))continue;   // before he went up to it again
+    for(k in L.entries){
+      if((rep?k!==s:k.indexOf('~')>=0)||exOfKey(L,k)!==id||!(L.entries[k]||[]).length)continue;
+      P=L.plan&&L.plan[k];
+      if(!P&&at&&L.day===wk&&new Date(L.date+'T12:00:00').getTime()>dayNoon(at))P=lines.join('\n');
+      x=hvSee(id,L.entries[k],P?P.split('\n'):lines,T,inv);
+      if(x.made)return null;
+      if(P&&x.at>0){y=y||x;continue;}
+      if(L.day===wk&&(!P||x.at<0))return null;      // here it was another number then, or nobody knows
+    }
+    if(y)hit.push(y);
+  }
+  if(hit.length<2)return null;
+  a=hit[0];b=hit[1];w=a.w&&b.w?(sg*a.w>sg*b.w?a.w:b.w):a.w||b.w;
+  if(!w&&!inv){r=a.tried.r/(a.tried.g||1)>b.tried.r/(b.tried.g||1)?a.tried:b.tried;w=hvFit(id,rf.data.name,T,T,r.r,r.g);}
+  if(!(w>0)||sg*gradeW(w)>=sg*gradeW(T))return null;
+  return {ask:T,w:w,hit:hit,inv:inv,same:a.w&&b.w?gradeW(a.w)===gradeW(b.w):!a.w&&!b.w&&a.tried.r===b.tried.r,
+    say:!a.tried&&!b.tried&&a.w===a.max&&b.w===b.max?'used':a.w&&b.w?'down':a.w||b.w||a.tried.g!==b.tried.g?'short':'got',
+    r:!a.w&&!b.w?Math.max(a.tried.r,b.tried.r):0,g:a.tried?a.tried.g:0};
+}
+// The lines of a row at that number, brought down. The reps stay. A set he does make keeps its weight, and none
+// comes down by more than the heaviest one does, so a pyramid keeps its steps.
+function hvTo(two,lines){
+  var sg=two.inv?-1:1,d=two.ask-two.w;
+  return lines.map(function(ln,li){
+    var t=parseTarget(ln),low,u=0,v;
+    if(!t||t.type!=='wr'||!(t.w>0))return ln;
+    low=Math.round((t.w-d)*100)/100;
+    two.hit.forEach(function(h){var q=h.ok[li];if(q>0&&(!u||sg*q>sg*u))u=q;});
+    v=gradeW(t.w)===gradeW(two.ask)?two.w:u&&sg*u>sg*low?u:low;
+    return v>0&&sg*gradeW(v)<sg*gradeW(t.w)?v+'x'+t.r:ln;
+  });
+}
+// What the plan said, kept with what was done (v5.475), so later a set that missed its number can be told from one
+// that had another number that day. Taken when the first set of a lift goes in and not at the finish: a level up right
+// after the lift has written the next number by then. Loaded lifts only. A.pl while it is open, L.plan in the log.
+function planKeep(A,id){
+  if((A.entries[id]||[]).filter(Boolean).length!==1)return;
+  A.pl=A.pl||{};delete A.pl[id];
+  edAllRows(CUR).forEach(function(row){
+    var rf=rowFor(A.swaps,row,CUR),s=String(rf.data.sets||'');
+    if(rf.id===id&&!rf.data.bw&&backTop(s.split('\n'),false)>0)A.pl[id]=s;
+  });
+}
+function planOf(A){
+  var o={},P=A.pl||{};
+  for(var k in P)if(((A.entries||{})[k]||[]).some(Boolean))o[k]=P[k];
+  return o;
+}
+// The other way round (v5.401, owner: a preacher curl saved at 15 when he lifts 105). A target far UNDER what he
+// last worked with is a stale number, not a plan: an old workout, or one built before the forge read his log. A
+// quarter under, wide enough that a light day or a level up not taken never trips it. For a lift that is added to a
+// workout with the numbers of another one (exUsual). In a workout the level up after the lift puts such a number right.
+var FAR_UNDER=0.25;
+function farUnder(id,lines){
+  var inv=!!invEx(id),tTop=backTop(lines,inv),lw=forgeLastW(id),d;
+  if(!(tTop>0)||!(lw>0)||(inv?(tTop-lw)/tTop:(lw-tTop)/lw)<FAR_UNDER-1e-9)return null;
+  d=lw-tTop;
+  return lines.map(function(s){
     var x=parseTarget(s);if(!x||x.type!=='wr'||!(x.w>0))return s;
-    var nw=Math.round((x.w+d)*100)/100;return nw>0?nw+'x'+x.r:s;})};
-}
-function rfPlans(wk){
-  var out=[];
-  if(!W[wk]||wk==='pump')return out;
-  var A=DB.active[wk];
-  edAllRows(wk).forEach(function(row){
-    var rf=rowFor(A&&A.swaps,row,wk),id=rf.exId,EXD=EX[id]||{};
-    if(EXD.cardio||EXD.bw||rf.data.bw)return;
-    var lines=String(rf.data.sets||'').split('\n'),inv=!!invEx(id),tTop=backTop(lines,inv);
-    if(!(tTop>0))return;
-    var last=rfTops(id,rf.id,inv);if(!last.length)return;
-    var sk0=(String(rf.id).indexOf('~')>=0)?rf.id:id,sig0=lines.join('\n'),bd0=(DB.backDone||{})[wk+'|'+sk0],kp0=(DB.rfKeep||{})[wk+'|'+sk0];
-    var lo=rfLow(id,rf.data.name,lines,rf.id,true);
-    if(lo){
-      if((kp0&&kp0.t===sig0)||(bd0&&bd0.slice(1)===last[0].date))return;
-      out.push({wk:wk,id:id,name:rf.data.name,from:lines,to:lo.to,slot:rf.id,baseId:rf.baseId,swapped:!!rf.swapId,sk:sk0,sig:sig0,at:lo.at,w:lo.w,lw:lo.lw,gap:lo.gap,inv:inv,up:true});
-      return;
-    }
-    var i=-1;lines.forEach(function(s,n){var t=parseTarget(s);if(i<0&&t.type==='wr'&&t.w===tTop)i=n;});
-    var w=last[0].w;
-    if(!(w>0))return;
-    var short=inv?(w-tTop)/tTop:(tTop-w)/tTop;
-    var twice=last.length>1&&(inv?gradeW(last[1].w)>gradeW(tTop):gradeW(last[1].w)<gradeW(tTop));
-    if(short<RF_SHORT-1e-9&&!twice)return;
-    var p=rfPlan(wk,rf.id,i,id,{w:w});if(!p)return;
-    var bd=(DB.backDone||{})[wk+'|'+p.sk];
-    if(bd&&bd.slice(1)===last[0].date)return;
-    out.push(p);
-  });
-  return out;
-}
-// The top weight of this row's last two sessions, newest first. Same slot rule as lastForSlot.
-function rfTops(exId,slot,inv){
-  var s=String(slot||''),rep=s.indexOf('~')>=0,out=[];
-  for(var i=DB.logs.length-1;i>=0&&out.length<2;i--){
-    var L=DB.logs[i],top=null;if(!L.entries||L.extra)continue;
-    for(var k in L.entries){
-      if(rep?(k!==s):(k.indexOf('~')>=0))continue;
-      if(exOfKey(L,k)!==exId)continue;
-      L.entries[k].forEach(function(x){if(x&&typeof x.w==='number'&&(top===null||(inv?x.w<top:x.w>top)))top=x.w;});
-    }
-    if(top!==null)out.push({w:top,date:L.date});
-  }
-  return out;
-}
-function rfStart(wk){
-  var A=DB.active[wk];
-  if(SANDBOX||CUR!==wk||!A||(A.re&&A.re.late)||Object.keys(A.entries||{}).length)return false;
-  var pl=rfPlans(wk);
-  return pl.length?rfAsk(pl,true):false;
-}
-function rfAsk(p,start){
-  var all=Array.isArray(p)?p:[p];p=all[0];
-  if(SANDBOX||CUR!==p.wk||!DB.active[p.wk])return false;
-  if(document.querySelector('.ovl.on'))return false;   // never over another question
-  RFPLAN=all;
-  var many=all.length>1;
-  document.querySelector('#rfOvl .rf-nums').style.display=many?'none':'';document.getElementById('rfAskBox').classList.toggle('rf-many',many);
-  document.getElementById('rfList').innerHTML=!many?'':all.map(function(q){
-    return '<div class="bk-row"><span class="lvl-n">'+esc(q.name)+'</span><span class="bk-w"><s>'+fmtW(q.at)+'</s><i>'+(!!q.inv!==!!q.up?'▲':'▼')+'</i><b>'+fmtW(q.w)+'</b><small>'+wUnitName()+'</small></span></div>';
-  }).join('');
-  // Said as what was noticed, then the choice (v5.404, owner: asking to start where he started last
-  // time and then suggesting a lower weight does not add up. Say the pattern was noticed, then ask
-  // drop or stay). The buttons name both weights, so neither answer needs working out.
-  var a=fmtW(p.at),b=fmtW(p.w),u=' '+wUnitName(),why,go,keep;
-  var ups=all.filter(function(q){return q.up;}).length;
-  function did(w){return p.inv?'used '+fmtW(w)+u+' of help':'lifted '+fmtW(w)+u;}
-  if(many){
-    go=all.length===2?'both':'all '+all.length;
-    why=!ups?'We noticed you lifted less than planned on these last time. Drop to the new weights, or stay where you are?':
-      ups===all.length?'We noticed these are set well under what you lifted last time. Move up to the new weights, or stay where you are?':
-      'We noticed these don\u2019t match what you lifted last time. Change to the new weights, or stay where you are?';
-    go=(!ups&&!all.some(function(q){return q.inv;})?'Drop ':ups===all.length?'Move up ':'Change ')+go;
-    keep='Stay where I am';
-  }else if(p.up){
-    why='We noticed you '+did(p.lw)+' last time, but this is set to '+a+'. '+
-      (p.gap?'It has been '+Math.floor(p.gap/7)+' weeks, so start a little easier at '+b+', or stay at '+a+'?':'Move to '+b+', or stay at '+a+'?');
-    go='Move to '+b;keep='Stay at '+a;
-  }else{
-    why=(start?'We noticed you '+did(p.w)+' last time, not '+a+'. ':
-      p.inv?'We noticed you used more help than '+a+' last time and again today. ':'We noticed you went lighter than '+a+' last time and again today. ')+
-      (p.inv?'Change to ':'Drop to ')+b+', or stay at '+a+'?';
-    go=(p.inv?'Change to ':'Drop to ')+b;keep='Stay at '+a;
-  }
-  document.getElementById('rfName').textContent=many?all.length+' exercises':p.name;
-  document.getElementById('rfWhy').textContent=why;
-  document.getElementById('rfFrom').textContent=a;
-  document.getElementById('rfTo').textContent=b;
-  document.getElementById('rfU').textContent=wUnitName();
-  document.getElementById('rfGoB').textContent=go;
-  document.getElementById('rfKeepB').textContent=keep;
-  document.querySelector('#rfOvl .bk-note').hidden=ups===all.length;
-  document.getElementById('rfOvl').classList.add('on');
-  rfPlay();
-  return true;
-}
-// The film (v5.363): the cold sword strikes into the coals in 380ms (accelerating, k cubed),
-// embers jump and the coals answer, then it heats from the tip over 1.5s while the coals
-// brighten, and only then does the question fade in. A timer shows the question as well, so a
-// page that paints no frames still asks it.
-var RFA={raf:0,t:[]},RFFX=null,RF_DIR=[.34,-.94];
-function rfStop(){cancelAnimationFrame(RFA.raf);RFA.raf=0;RFA.t.forEach(clearTimeout);RFA.t=[];if(RFFX)RFFX.clear();}
-function rfSet(off,heat,coal){
-  var mv=document.getElementById('rfMove');if(!mv)return;
-  mv.setAttribute('transform','translate('+(RF_DIR[0]*off).toFixed(1)+','+(RF_DIR[1]*off).toFixed(1)+')');
-  document.getElementById('fxHeatRect').setAttribute('height',(heat*150).toFixed(1));
-  document.getElementById('rfHot').setAttribute('opacity',coal.toFixed(2));
-  document.getElementById('rfPit').setAttribute('fill','rgba(255,110,30,'+(.2+coal*.2).toFixed(2)+')');
-}
-function rfShow(){rfStop();rfSet(0,1,1);document.getElementById('rfAskBox').classList.add('show');}
-function rfPlay(){
-  rfStop();
-  document.getElementById('rfAskBox').classList.remove('show');
-  RFFX=RFFX||fxLayer(document.getElementById('rfFx'));
-  if(lvlCalm()){rfShow();return;}
-  var IN=380,HEAT=1500,D=240,t0=performance.now()+250,landed=false;
-  var sh=document.querySelector('#rfOvl .sheet'),svg=sh.querySelector('.lu-crest');
-  rfSet(D,0,0);
-  function f(now){
-    var t=now-t0;
-    if(t<IN){var k=Math.max(0,t/IN);rfSet(D*(1-k*k*k),0,0);}
-    else{
-      if(!landed){landed=true;var c=fxAt(svg,sh,128,236);
-        RFFX.burst(c[0],c[1],26,{up:true,spread:1.8,min:120,max:280,lift:20,life:.7});sfx(luCoals);}
-      var h=Math.min(1,(t-IN)/HEAT);rfSet(0,1-Math.pow(1-h,2),Math.min(1,h*1.6));
-      if(h>=1){rfShow();return;}
-    }
-    RFA.raf=requestAnimationFrame(f);
-  }
-  RFA.raf=requestAnimationFrame(f);
-  RFA.t.push(setTimeout(rfShow,250+IN+HEAT+700));
-}
-function rfSkip(e){
-  if(e&&e.target&&e.target.closest&&e.target.closest('.sheet-x,.sheet-grab,.btn,.lvl-skip'))return;
-  if(!document.getElementById('rfAskBox').classList.contains('show'))rfShow();
-}
-function rfEnd(){
-  var pl=RFPLAN||[];
-  RFPLAN=null;
-  saveDB();closeOvl('rfOvl');renderHome();
-  if(sessionOpen())renderSession();
-  try{wearPush();}catch(e){}
-}
-function rfGo(){
-  var p=RFPLAN;if(!p){closeOvl('rfOvl');return;}
-  var keep=LVLWK;LVLWK=p[0].wk;lvlWrite(p);LVLWK=keep;
-  // lvlWrite files what it writes as a raise; this is the opposite of one (as backGo).
-  p.forEach(function(q){
-    if(DB.upSet)delete DB.upSet[q.sk];
-    if(DB.rfKeep)delete DB.rfKeep[q.wk+'|'+q.sk];
-  });
-  rfEnd();
-}
-function rfKeep(){
-  var p=RFPLAN;
-  if(p){DB.rfKeep=DB.rfKeep||{};p.forEach(function(q){DB.rfKeep[q.wk+'|'+q.sk]={w:q.w,t:q.sig};});}
-  rfEnd();
+    var nw=Math.round((x.w+d)*100)/100;return nw>0?nw+'x'+x.r:s;});
 }
 // An eased lift is not offered a raise off the heavier session from before the break: that
 // would hand back the very weight he just stepped down from. Logging it once ends this.
@@ -10482,7 +10325,7 @@ function paceFor(id,w){var u=paceU(id,w);return u?ls(u):0;}
 // The 2.5 lb rule above is safe but it does not know the machine: his leg press stack goes by 20,
 // and Ease in offered 235 from 240, a weight it does not have (owner: "this is not the first
 // time"). So each lift can remember how its machine steps, set once by him, never guessed from
-// the log (the v5.354 lesson). Once set, a level up, Ease in, Reforge's notch, the number
+// the log (the v5.354 lesson). Once set, a level up, Ease in, Go lighter, the number
 // sheet's plus and minus and the watch wheel all move by it, snapped to that machine's own
 // rungs: 235 eased is 220, raised is 240. Not set, nothing changes. DB.mstep[exId] is the step in pounds.
 // The row that set it left the lift's menu in v5.444 (owner): the next gym's machine steps differently,
@@ -10723,13 +10566,10 @@ function bestScoreFor(exId){
 // real timestamp against a session read as noon made a morning session look like an attempt at an
 // afternoon raise, which is how the warning came back the instant he took one.
 function dayNoon(ms){var d=new Date(ms);return new Date(d.getFullYear(),d.getMonth(),d.getDate(),12,0,0,0).getTime();}
-// Two sources, and only two. A FILE brought the number in (v5.251, armed by easeArm), or THIS
-// APP wrote it as a raise and the lifter has fallen short of it since (v5.277, owner: the app
-// offers a bigger jump now, so it had better notice when the jump was too big). Everything else
-// is still left alone, which is the rule v5.251 settled after six builds of false alarms: a
-// target somebody typed and reached is reachable by definition. What makes a raise different is
-// that nobody chose it. DB.upAt already records exactly which slots the app wrote, so there is
-// no new bookkeeping and no new setting.
+// Two sources, and only two. A FILE brought the number in (v5.251, armed by easeArm) and it was never lifted. Or it
+// was too heavy in two workouts in a row (hvTwo), whoever wrote it. Until v5.475 the second one was for level ups
+// only, on the rule v5.251 settled after six builds of false alarms (a number somebody typed is theirs), and Reforge
+// asked about typed ones at the start of a workout. Owner, 26 Dec, picked at the end, after a second miss, for all.
 function easePlan(wk){
   var w=W[wk],out=[],armed=easeArmed();
   if(!w)return out;
@@ -10742,47 +10582,19 @@ function easePlan(wk){
       // A bike has no weight to be short of. One carries 2.5x20 from an old import, and the
       // check spent two of its eleven warnings on it (v5.250).
       var EXD=EX[id]||{};
-      if(EXD.cardio||EXD.bw)return;
-      var sk0=(String(rf.id).indexOf('~')>=0)?rf.id:id;
-      var stamp=(DB.upAt||{})[sk0];
-      // The stamp is kept per LIFT, so a raise taken in one workout used to mark the same lift
-      // in every other workout as raised too, and a number somebody typed there themselves got
-      // "a raise that has not stuck". What the app wrote is remembered beside the stamp now, and
-      // a row that says anything else is a row somebody chose (v5.290). Older stamps carry no
-      // such record and are judged as they always were.
-      var wrote=(DB.upSet||{})[sk0];
-      if(stamp&&wrote!==undefined&&wrote!==lines.join('\n'))stamp=0;
-      // THE THIRD SOURCE, and the only one that needs no provenance: a target standing on a
-      // weight THE MACHINE DOES NOT HAVE (v5.279, owner from the road: "cable cross keeps
-      // telling me to do 25.5 instead of 27, the lattice just doesn't update"). It was 25.5
-      // because an old plate math raise stepped 23 by 2.5 on a stack that goes up in fours,
-      // and v5.275 only governs raises made from then on - it never went back for the ones
-      // already written. Seven of his were wrong, and NOTHING was ever going to catch them:
-      // the raise only fires when you BEAT the target, and the out of reach check only looks
-      // at targets too HIGH, so a target sitting below his best was silent by design.
-      // This one may judge a target nobody can prove the app wrote, which v5.251 otherwise
-      // forbids, and the reason is that the evidence is not about the lifter at all. It is a
-      // fact about the hardware: 25.5 is not on a stack whose own logged weights say it steps
-      // by four. The safety property that makes it safe to act on is offLatFix below, which
-      // can only ever move a target onto a weight he HAS ALREADY LIFTED.
-      var offLat=offLattice(id,t0.w);
-      if(!armed&&!stamp&&!offLat)return;             // not imported, not raised, not off the rungs
-      var at=attemptsFor(id,stamp);
-      if(at.n<EASE_TRIES||at.best===null)return;
-      // A raise taken five minutes ago asks for a weight never lifted BY DESIGN. Only a target
-      // that has survived a session since it was set can be called out of reach (v5.232), and the
-      // comparison is by DAY, because a log carries a date and nothing finer (v5.233).
-      if(stamp&&!offLat&&at.last<=dayNoon(stamp))return;
-      // And a raise is judged on TWO sessions after it, never one. The owner asked for exactly
-      // this: double check what they put the next time, and the time after that. One day short
-      // of a new weight is a bad night's sleep, not a number that is wrong.
-      if(stamp&&!offLat&&at.nSince<EASE_TRIES)return;
-      var inv=!!invEx(id),shy=0,land0=null,tTop=backTop(lines,inv);
-      // Both of the quiet rules below are about a target being too HARD, and neither has
-      // anything to say about one that is merely impossible. An off lattice target skips them:
-      // reaching 27 does not make 25.5 exist, and being within 90% of a weight that is not on
-      // the machine is not being near anything.
-      if(!offLat){
+      if(EXD.cardio||EXD.bw||rf.data.bw)return;
+      var sk0=(String(rf.id).indexOf('~')>=0)?rf.id:id,two=hvTwo(wk,rf,lines),to,land;
+      if(!two){
+        if(!armed)return;
+        // A raise this app wrote after the file came is not the file's number. The stamp is kept per LIFT, and what
+        // was written beside it, so a row that says anything else is a row somebody chose (v5.290).
+        var stamp=(DB.upAt||{})[sk0],wrote=(DB.upSet||{})[sk0];
+        if(stamp&&wrote!==undefined&&wrote!==lines.join('\n'))stamp=0;
+        var at=attemptsFor(id,stamp),inv=!!invEx(id);
+        if(at.n<EASE_TRIES||at.best===null)return;
+        // It asks for a weight never lifted BY DESIGN until it has been tried, and it is judged on two sessions
+        // after it, never one (v5.232, v5.277). By DAY, because a log carries a date and nothing finer (v5.233).
+        if(stamp&&(at.last<=dayNoon(stamp)||at.nSince<EASE_TRIES))return;
         var quiet=inv?(at.best<=t0.w):(at.best>=t0.w); // it has been reached at least once
         // Never pinned is not the same as cannot. Judge the best he has DONE against what the
         // target asks for, and stay quiet when he is within EASE_NEAR of it (v5.250).
@@ -10791,52 +10603,28 @@ function easePlan(wk){
           try{ask=setScore(id,{w:t0.w,r:t0.r||1});got=bestScoreFor(id);}catch(e2){}
           quiet=ask>0&&got>=ask*EASE_NEAR;
         }
-        // Unless he loaded less than the raise BOTH times he had the lift since (v5.473). 45 for 10 is nine
-        // tenths of 50 for 10, and somebody who keeps loading 45 is not one notch away, he is staying there.
-        // This is what Reforge used to ask about a raise. Every line comes down by the same amount, to the
-        // heavier of the two. shy 1 = the same weight both times, 2 = not, and the words say which.
-        if(quiet){
-          var two=stamp&&tTop>0?rfTops(id,rf.id,inv):[];
-          if(two.length<2||!two.every(function(x){return x.w>0&&new Date(x.date+'T12:00:00').getTime()>dayNoon(stamp)&&(inv?gradeW(x.w)>gradeW(tTop):gradeW(x.w)<gradeW(tTop));}))return;
-          land0=inv?Math.min(two[0].w,two[1].w):Math.max(two[0].w,two[1].w);shy=gradeW(two[0].w)===gradeW(two[1].w)?1:2;
-        }
+        land=at.best;
+        if(quiet||land<=0)return;
+        // The reps stay; only the load comes back. And only on the lines that are WRONG (v5.290): this used to
+        // write the one landing weight into every line, so fixing the first set of 135, 155, 175 turned a
+        // pyramid into three sets of the same thing.
+        to=lines.map(function(ln,li){
+          var t=parseTarget(ln);
+          if(!t||t.type!=='wr')return ln;
+          return li===0||(inv?(t.w<land):(t.w>land))?land+'x'+t.r:ln;
+        });
+        if(to.join('\n')===lines.join('\n'))return;
       }
-      // Where it lands. Off the lattice it is the nearest REAL rung, which is a weight out of
-      // his own history and so cannot be a weight he has not made; anything else is his best.
-      var land=offLat?offLatFix(id,t0.w,at.best):shy?land0:at.best;
-      if(land===null||land<=0)return;
-      // The reps stay; only the load comes back. And only on the lines that are WRONG (v5.290):
-      // this used to write the one landing weight into every line, so fixing the first set of
-      // 135, 155, 175 turned a pyramid into three sets of the same thing.
-      var to=lines.map(function(ln,li){
-        var t=parseTarget(ln);
-        if(!t||t.type!=='wr')return ln;
-        if(shy){var m=Math.round((t.w-tTop+land)*100)/100;return t.w>0&&m>0?m+'x'+t.r:ln;}
-        if(li===0)return land+'x'+t.r;
-        if(offLat){
-          if(!t.w||!offLattice(id,t.w))return ln;
-          var fx=offLatFix(id,t.w,null);
-          return (fx&&fx>0)?(fx+'x'+t.r):ln;
-        }
-        return (inv?(t.w<land):(t.w>land))?(land+'x'+t.r):ln;
-      });
-      if(to.join('\n')===lines.join('\n'))return;
-      out.push({id:id,name:rf.data.name,from:lines,to:to,slot:rf.id,baseId:rf.baseId,
-                swapped:!!rf.swapId,sk:(String(rf.id).indexOf('~')>=0)?rf.id:id,
-                ask:shy?tTop:t0.w,best:land,shy:shy,tries:at.n,raised:!!stamp,offLat:offLat});
+      out.push({id:id,name:rf.data.name,from:lines,to:two?hvTo(two,lines):to,slot:rf.id,baseId:rf.baseId,
+                swapped:!!rf.swapId,sk:sk0,ask:two?two.ask:t0.w,best:two?two.w:land,two:two||null});
     });
   }catch(e){}
   return out;
 }
 // Every workout the user owns: the board on show, the other week's board, and the shelf.
-function easeAll(){
+function ownWks(){
   var seen={},out=[];
-  function add(id){
-    if(!id||seen[id]||!W[id]||wkVar(id)==='rest')return;
-    seen[id]=1;
-    var pl=easePlan(id);
-    if(pl.length)out.push({wk:id,rows:pl});
-  }
+  function add(id){if(id&&!seen[id]&&W[id]&&wkVar(id)!=='rest'){seen[id]=1;out.push(id);}}
   try{
     DAYS.forEach(function(d){(DB.days[d.k]||[]).forEach(add);});
     var o=(DB.two&&DB.two.other)||{};
@@ -10844,6 +10632,22 @@ function easeAll(){
     (DB.extra||[]).forEach(add);
   }catch(e){}
   return out;
+}
+function easeAll(){
+  var out=[];
+  ownWks().forEach(function(id){var pl=easePlan(id);if(pl.length)out.push({wk:id,rows:pl});});
+  return out;
+}
+// Every place a number that was too heavy stands. The same weight on the same lift is as heavy in the next workout.
+function hvRows(q){
+  var o=[];
+  ownWks().forEach(function(wk){edAllRows(wk).forEach(function(row){
+    var rf=rowFor(null,row,wk),lines=String(rf.data.sets||'').split('\n');
+    if(rf.exId!==q.id||gradeW(backTop(lines,q.two.inv))!==gradeW(q.ask))return;
+    o.push({wk:wk,row:{id:q.id,name:rf.data.name,from:lines,to:hvTo(q.two,lines),slot:rf.id,baseId:rf.baseId,
+      swapped:false,sk:String(rf.id).indexOf('~')>=0?rf.id:q.id,ask:q.ask,best:q.best,two:q.two}});
+  });});
+  return o;
 }
 // What the notice has already been shown for. It asks again only when the list itself changes.
 // at: the date of a workout still open, for a level up taken before it is saved (v5.444).
@@ -11208,7 +11012,7 @@ function easeLifts(only){
     if(only&&g.wk!==only)return;
     g.rows.forEach(function(r){
       var e=by[r.id];
-      if(!e){e=by[r.id]={id:r.id,name:r.name,ask:r.ask,best:r.best,off:!!r.offLat,shy:r.shy,rows:[]};out.push(e);}
+      if(!e){e=by[r.id]={id:r.id,name:r.name,ask:r.ask,best:r.best,two:r.two,rows:[]};out.push(e);}
       e.rows.push({wk:g.wk,row:r});
     });
   });
@@ -11227,8 +11031,7 @@ function easeRender(){
   document.getElementById('easeSub').textContent=
     EASEQ.length===1?'One exercise to look at.':('Exercise '+(EASEI+1)+' of '+EASEQ.length+'.');
   document.getElementById('easeName').textContent=q.name;
-  document.getElementById('easeH').textContent=q.off?'Not on the machine':'Out of reach';
-  document.getElementById('easeBestL').firstChild.nodeValue=q.off?'the machine has ':q.shy?'you used ':'your best is ';
+  document.getElementById('easeBestL').firstChild.nodeValue=!q.two?'your best is ':q.two.say==='got'?'your reps say ':'you used ';
   document.getElementById('easeAsk').textContent=fmtW(q.ask);
   document.getElementById('easeBest').textContent=fmtW(q.best);
   // Where it stands, so accepting once for three copies is never a surprise.
@@ -11244,7 +11047,9 @@ function easeRender(){
 function easeWrite(q){
   var keep=LVLWK;
   try{
-    q.rows.forEach(function(x){LVLWK=x.wk;lvlWrite([x.row]);});
+    // lvlWrite files what it writes as a raise. Going down is the opposite of one, so the stamps go again.
+    q.rows.forEach(function(x){LVLWK=x.wk;lvlWrite([x.row]);delete DB.upAt[x.row.sk];delete DB.upSet[x.row.sk];});
+    saveDB();
   }finally{LVLWK=keep;}
   mergeCustom();renderHome();
   if(sessionOpen())renderSession();
@@ -11268,18 +11073,22 @@ function easeEnd(){
 // walking to the end of the list, or saying LEAVE THEM to the question itself, settles it.
 function easeLeave(){closeOvl('easeOvl');}
 // Reviewed, or left as imported: either way it sleeps until the next file arrives (v5.251).
-// A raise that was looked at sleeps the same way, but by lift and weight, because raises keep
-// happening and there is no next file to wake it (v5.277). Walking the sheet to the end answers
-// for whatever was in it; a lift raised again to a new weight is a new question (heavyDue).
-function easeNoteDone(){DB.impSeen=1;delete DB.impCheck;DB.hvySeen=hvySig();saveDB();}
-// Which raises are currently short, as one string. Keyed by slot and by the weight asked for, so
+// A number that was too heavy twice sleeps the same way, but by lift and weight, because there is
+// no next file to wake it (v5.277). Walking the sheet to the end answers for whatever was in it;
+// the same lift at a new weight is a new question (heavyDue).
+function easeNoteDone(){DB.impSeen=1;delete DB.impCheck;hvyAdd(hvySig().split(','));saveDB();}
+function hvyAdd(k){   // the last 80, each once
+  var a=(DB.hvySeen||'').split(',').concat(k).filter(function(x,i,b){return x&&b.lastIndexOf(x)===i;});
+  DB.hvySeen=a.slice(-80).join(',');
+}
+// Which numbers were too heavy twice, as one string. Keyed by slot and by the weight asked for, so
 // the same lift coming back at a NEW target is a new question and the same one is not.
 function hvyKey(r){return (r.sk||r.id)+':'+r.ask;}
 function hvySig(){
   var a=[];
   try{
     easeAll().forEach(function(g){g.rows.forEach(function(r){
-      if(r.raised||r.offLat)a.push(hvyKey(r));
+      if(r.two)a.push(hvyKey(r));
     });});
   }catch(e){}
   return a.sort().join(',');
@@ -11291,46 +11100,53 @@ function easeArm(){
 function easeArmed(){
   try{return !!(DB&&DB.impCheck);}catch(e){return false;}
 }
-// ---- a raise that was too heavy (v5.277, short words and right after the workout since v5.472) ----
+// ---- a number that was too heavy twice (v5.277 for raises, after the workout since v5.472, every number since v5.475) ----
 // Owner, of the short words: "I like this version a lot better. However, when does it pop up? After a workout
 // or when they're about to enter?" It used to be eight seconds after the app opened, to somebody about to
-// lift. Now it is the workout that missed the raise for the second time (EASE_TRIES), as soon as its finish
-// screen is left (finLeft). One lift a question, only the lifts of that workout, his best and the two weights.
-// Go back writes it wherever the raise stands and keeps the reps, with an Undo. Keep is for good at that
-// weight (DB.hvySeen). Later comes back after the next workout that has the lift.
+// lift. Now it is the workout that missed the number for the second time in a row (hvTwo), as soon as its finish
+// screen is left (finLeft). One lift a question, only the lifts of that workout, what he used and the two weights.
+// Go back writes it wherever the number stands and keeps the reps, with an Undo. Keep is for good at that
+// weight (DB.hvySeen), and so is a Keep Reforge was given (DB.rfKeep, until v5.474). Later comes back after the
+// next workout that misses it again.
 function heavyDue(d){
   var kept=','+(DB.hvySeen||'')+',';
   return easeLifts(null).filter(function(q){
     if(!d.ids[q.id])return false;
-    q.rows=q.rows.filter(function(x){return x.row.raised&&!x.row.offLat&&kept.indexOf(','+hvyKey(x.row)+',')<0;});
-    if(!q.rows.length)return false;
-    var r=(q.rows.filter(function(x){return x.wk===d.wk;})[0]||q.rows[0]).row;   // the number he just stood in front of
-    q.ask=r.ask;q.best=r.best;q.shy=r.shy;
+    var a=q.rows.filter(function(x){var k=(DB.rfKeep||{})[x.wk+'|'+x.row.sk];return x.row.two&&kept.indexOf(','+hvyKey(x.row)+',')<0&&!(k&&k.t===x.row.from.join('\n'));});
+    if(!a.length)return false;
+    var r=(a.filter(function(x){return x.wk===d.wk;})[0]||a[0]).row;   // the number he just stood in front of
+    q.ask=r.ask;q.best=r.best;q.two=r.two;q.rows=hvRows(q);
     return true;
   }).sort(function(a,b){return Math.abs(b.ask-b.best)/b.ask-Math.abs(a.ask-a.best)/a.ask;});
+}
+// What happened, in one line that is true of both workouts.
+function heavySaid(q){
+  var t=q.two,u=' '+wUnitName(),inv=invEx(q.id),on=' on '+q.name+' the last two times.',was=fmtW(q.best)+u;
+  if(t.say==='got')return 'You got '+t.r+' of '+t.g+' reps'+(t.same?'':' or less')+' at '+fmtW(q.ask)+u+on;
+  if(t.say==='short')return 'You came up far short'+on;
+  return (t.say==='down'&&!inv?'You went down to ':'You used ')+was+(t.same?'':inv?' or more':' or less')+on;
 }
 function heavyAsk(d){
   var a=heavyDue(d);if(!a.length)return false;
   (function next(){
     var q=a.shift();if(!q)return;
     var u=' '+wUnitName(),was=fmtW(q.best)+u,now=fmtW(q.ask)+u,more=function(){setTimeout(next,350);};
-    ask(q.shy?'You used '+was+(q.shy>1?invEx(q.id)?' or more':' or less':'')+' on '+q.name+' the last two times.':'Your best on '+q.name+' is '+was+'.',function(){heavyBack(q);more();},
-      'Is '+now+' too '+(invEx(q.id)?'hard':'heavy')+'?','Go back to '+was,
+    ask(heavySaid(q),function(){heavyBack(q);more();},
+      'Is '+now+' too '+(invEx(q.id)?'hard':'heavy')+'?',(heavyUsed(q)?'Go back to ':'Go down to ')+was,
       function(){heavyKeep(q);more();},{label:'Later',fn:function(){}},'Keep '+now);
   })();
   return true;
 }
+function heavyUsed(q){return q.two.say==='used'||q.two.say==='down';}   // a weight he has been using, not one worked out
 function heavyKeep(q){
-  var a=(DB.hvySeen||'').split(',').filter(Boolean);
-  q.rows.forEach(function(x){var k=hvyKey(x.row);if(a.indexOf(k)<0)a.push(k);});
-  DB.hvySeen=a.slice(-80).join(',');saveDB();
+  hvyAdd(q.rows.map(function(x){return hvyKey(x.row);}));saveDB();
 }
 function heavyBack(q){
   var K=['up','upLib','upSkip','upAt','upSet'],was={},wks={};
   K.forEach(function(k){was[k]=JSON.stringify(DB[k]||{});});
   q.rows.forEach(function(x){if(DB.custom[x.wk])wks[x.wk]=JSON.stringify(DB.custom[x.wk]);});
   easeWrite(q);
-  undoOffer(q.name+' is back at '+fmtW(q.best)+' '+wUnitName()+'.',function(){
+  undoOffer(q.name+(heavyUsed(q)?' is back at ':' is now ')+fmtW(q.best)+' '+wUnitName()+'.',function(){
     K.forEach(function(k){DB[k]=JSON.parse(was[k]);});
     for(var w in wks)DB.custom[w]=JSON.parse(wks[w]);
     saveDB();mergeCustom();renderHome();try{wearPush();}catch(e){}
@@ -11344,7 +11160,7 @@ function easeNotice(){
     if(SANDBOX||!easeArmed())return;
     var a=easeLifts(null);if(!a.length)return;
     var q=a.reduce(function(m,x){return Math.abs(x.ask-x.best)>Math.abs(m.ask-m.best)?x:m;}),n=a.length,u=' '+wUnitName();
-    ask('The file has '+fmtW(q.ask)+u+' on '+q.name+'. Your best is '+fmtW(q.best)+u+'.',function(){openEase(null);},
+    ask(q.two?heavySaid(q):'The file has '+fmtW(q.ask)+u+' on '+q.name+'. Your best is '+fmtW(q.best)+u+'.',function(){openEase(null);},
       n===1?'One lift looks too heavy':n+' lifts look too heavy','Show me',
       function(){easeNoteDone();},{label:'Later',fn:function(){}},n===1?'Keep it':'Keep them all');
   }catch(e){}
@@ -14357,7 +14173,7 @@ function sealAway(wk){
   if(A.re&&reCommit(wk))return;   // a reopened workout goes back where it came from (x3)
   var entries={};
   for(var k in A.entries){var arr=A.entries[k].filter(function(x){return x;});if(arr.length)entries[k]=arr;}
-  if(Object.keys(entries).length)DB.logs.push({day:wk,date:A.date,entries:entries,note:A.note||'',swaps:A.swaps||{}});
+  if(Object.keys(entries).length)DB.logs.push({day:wk,date:A.date,entries:entries,note:A.note||'',swaps:A.swaps||{},plan:planOf(A)});
   delete DB.active[wk];
 }
 // Four hours. Long enough that a session which crossed midnight is still yours, short enough
@@ -14512,7 +14328,7 @@ function reCommit(id){
   }else{
     var L=reLog(A,id);
     if(!L){delete A.re;return null;}
-    L.entries=reCompact(A);L.note=A.note||'';L.swaps=A.swaps||{};
+    L.entries=reCompact(A);L.note=A.note||'';L.swaps=A.swaps||{};L.plan=Object.assign(planOf(A),L.plan);
     if(mins)L.mins=(L.mins||0)+mins;      // the second sitting is added to the first
     res={kind:'same',log:L};
   }
@@ -14542,7 +14358,7 @@ function openW(wk,dk){
 }
 var SESSN=0;                                 // which opening of the workout screen this is
 function openWNow(wk,dk){
-  SESSN++;lvnOff();
+  SESSN++;lvnOff();glOff();
   // Started from Saved workouts, the list used to stay up over the session (v5.327).
   try{var svo=document.getElementById('savedOvl');if(svo&&svo.classList.contains('on')){svo._instant=1;closeOvl('savedOvl');}}catch(e){}
   // A session with nothing in it yet opens on its first lift, not where the last one ended.
@@ -14568,9 +14384,9 @@ function openWNow(wk,dk){
   // which is how a fresh day opened halfway down the page.
   sv.classList.remove('slide-out');sv.classList.add('on');sv.scrollTop=0;
   syncPumpBtn();
-  // Back after a break: asked once the screen has settled, and only before the first set.
-  // Then Reforge (v5.399), for lifts that came up well short last time. One question, never both.
-  if(wk!==OLDW)setTimeout(function(){try{if(!backAsk(wk))rfStart(wk);}catch(e){}},650);
+  // Back after a break: asked once the screen has settled, and only before the first set. Since v5.475
+  // it is the only question at the start of a workout.
+  if(wk!==OLDW)setTimeout(function(){try{backAsk(wk);}catch(e){}},650);
 }
 // A lift swapped in starts at the weight he last did it with, not the library's beginner number
 // (v5.440, his pick). A target he took for it since then (a level up, an ease in) is newer and stands.
@@ -15219,6 +15035,7 @@ function saveEdit(){
   }
   if(edCtx.which==='w')wCarry(edCtx.id,edCtx.i,wasLb,parseFloat(el.dataset.lb)||0);
   try{saveDB();}catch(e){}
+  if(A&&(A.entries[edCtx.id]||[])[edCtx.i])try{glAgain(edCtx.id);}catch(e){}
   closeOvl('editOvl');edCtx=null;
   try{plCards();}catch(e){}
 }
@@ -15443,7 +15260,7 @@ function edDrumOpen(curEl){
   B.forEach(function(D){D.paint();});write();
 }
 function toggleSet(id,i,rest,unit){
-  initAudio();stopRestAlert();lvnOff();
+  initAudio();stopRestAlert();lvnOff();glOff();
   // The moment browsing becomes training: first set into this workout while another session
   // holds logged sets. Ask now - close that one out, or go back to it - never earlier.
   var others=CUR===OLDW?[]:openElsewhere(CUR);
@@ -15518,6 +15335,7 @@ function toggleSet(id,i,rest,unit){
     // Save and mark done FIRST. Nothing decorative may stand between a tapped set
     // and it being logged - a throw in the flare/sound path used to eat the whole set.
     A.entries[id][i]=e;LASTROW=id;LASTSET={id:id,i:i};
+    if(!A.old)try{planKeep(A,id);}catch(err){}
     if(UNDO.set===key)undoHide();            // the set he added a moment ago: doing it is keeping it
     var wL=document.getElementById('w-'+key);
     if(wL&&wL.type!=='hidden')inpOwn(wL,fmtW(e.w));
@@ -15545,7 +15363,7 @@ function toggleSet(id,i,rest,unit){
     if(!A.old)try{idleArm();}catch(e){}                     // still there? five minutes after the rest
     try{if(!dayDone&&!A.old&&!A.re)lvnSoon(id);}catch(e){}   // every set met the goal: level up while he is still at it
     try{if(dayDone&&!A.old)lastSoon(gr);}catch(e){}         // that was your last set
-    if(!A.old)try{rfSoon(id,i,exId,e,dayDone);}catch(err){}   // v5.362: two light sessions in a row
+    try{if(!dayDone)glSoon(id,i);}catch(err){}   // far short of its reps: the next ones can go lighter (v5.475)
     if(!A.old)WEARJUST={id:id,i:i,g:gr,t:wearSetText(e)};   // v5.284: what this set graded, for the wrist's own cue
     try{wearPush();}catch(e){}   // the wrist moves on with the phone
     if(!A.old&&loggedCount(CUR)===1)wearLaunch(CUR);
@@ -15674,15 +15492,16 @@ function lvnTags(){
   });
   if(ch&&op){y=op.getBoundingClientRect().top-y;if(Math.abs(y)>.5)document.getElementById('session').scrollBy({top:y,behavior:'instant'});}
 }
-// Over the rest timer, or over an Undo, or at the foot when neither is up.
-function lvnPlace(){
+// Where a button over the rest timer has its foot: over the timer, or over an Undo, or at the bottom when neither is up.
+function overRest(){
   var y=innerHeight-22;
   ['timerPill','undoNote'].forEach(function(k){
     var e=document.getElementById(k),r=e&&e.classList.contains('on')&&e.getBoundingClientRect();
     if(r&&r.height&&r.top>innerHeight/2)y=Math.min(y,r.top-8);
   });
-  lvnBox().style.bottom=Math.round(innerHeight-y)+'px';
+  return y;
 }
+function lvnPlace(){lvnBox().style.bottom=Math.round(innerHeight-overRest())+'px';}
 function lvnGo(){
   var p=LVN.p&&LVN.wk===CUR?lvnPlan(LVN.p.slot):null;   // a set may have been changed since
   if(!p){lvnOff();return;}
@@ -15714,6 +15533,107 @@ function lvnHeat(){
     u.animate([{transform:'none',opacity:0},{opacity:1,offset:.2},{transform:'translate('+(i%5-2)*12+'px,'+(-H*(.55+(i%4)*.13))+'px) scale(.3)',opacity:0}],{duration:900+(i%5)*130,delay:120+i*38,easing:'ease-out',fill:'both'});
   }
   setTimeout(function(){z.remove();sh.remove();},2400);
+}
+// ---- GO LIGHTER (v5.475, owner's pick on review round 27: "This new version looks great") ----
+// He asked "what if the lift is too heavy after the first set?", and the answer was that he looks for a lighter
+// weight himself. Now a set that came up far short (hvShort) brings a button over the rest timer with the weight his
+// reps say he can do. One tap lowers the sets of that lift that are left, today only, and the plan stays. It is an
+// option, never a question: it makes no sound, it goes when the rest is over, when he picks a weight himself or puts
+// the set right, and leaving it changes nothing. With no rest on the lift it stays ten seconds. In a superset it
+// waits for the rest after the pair, names the lift, and takes the halves one at a time.
+var GL={p:null,q:[],wk:null,t:0,iv:0,rest:false,left:0};
+var GLI='<svg viewBox="0 0 35 26" aria-hidden="true"><circle cx="12" cy="13" r="10.800" fill="#8ba0b8" stroke="#120906" stroke-width="1.600"/><circle cx="12" cy="13" r="6.600" fill="#566a82" stroke="#c9d7e6" stroke-width="1.500"/><circle cx="12" cy="13" r="2.500" fill="#120906"/><path d="M29 5v14.500m-4.700-4.700L29 19.500l4.700-4.700" fill="none" stroke="#ff9a3c" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// The sets of a lift that are left, each with its lighter weight, or null when set i gives no reason.
+function glPlan(id,i){
+  var A=DB.active[CUR],e=A&&(A.entries[id]||[])[i],m=null,ss=false,left=[],rem=0,x,t,nm;
+  if(!e||!(e.w>0)||A.old)return null;
+  wearRows().forEach(function(b){b.mem.forEach(function(y){if(y.id===id){m=y;ss=b.ss;}});});
+  if(!m)return null;
+  x=EX[m.rf.exId]||{};t=m.tg[i];nm=m.rf.data.name||'';
+  if(m.rf.data.bw||x.bw||x.cardio||invEx(m.rf.exId)||!t||t.type!=='wr'||!hvFar(m.rf.exId,e,t))return null;
+  m.tg.forEach(function(p,j){
+    if(j===i||m.ent[j]||p.type!=='wr')return;
+    rem++;
+    var q=wearTg(id,j,p),w=q.w>e.w-0.01?hvFit(m.rf.exId,nm,q.w,e.w,e.r,q.r):0;      // lighter already: leave it
+    if(w>0)left.push({i:j,w:w});
+  });
+  return left.length?{id:id,i:i,name:nm,ss:ss,w:left[0].w,left:left,last:rem===1}:null;
+}
+function glBox(){
+  var b=document.getElementById('glNow');
+  if(!b){b=document.createElement('div');b.id='glNow';b.setAttribute('role','status');document.body.appendChild(b);}
+  return b;
+}
+function glHide(){clearInterval(GL.iv);GL.iv=0;GL.p=null;var b=document.getElementById('glNow');if(b)b.classList.remove('on');}
+function glOff(){clearTimeout(GL.t);GL.t=0;GL.q=[];glHide();}
+// After a set, and after one was put right while its rest still runs.
+function glSoon(id,i){
+  glOff();
+  if(!sessionOpen()||ssOpen(id,i))return;          // the other half of the pair comes first
+  wearRows().forEach(function(b){
+    if(b.mem.some(function(m){return m.id===id;}))b.mem.forEach(function(m){
+      var k=-1;m.ent.forEach(function(e,j){if(e)k=j;});if(m.id===id)k=i;           // its last set
+      if(k>=0&&glPlan(m.id,k))GL.q.push([m.id,k]);
+    });
+  });
+  if(!GL.q.length)return;
+  GL.wk=CUR;GL.rest=!!timerInt;GL.t=setTimeout(glNext,900);           // after the set's own flare and sound
+}
+// Checked off with one tap and put right after it, "I only got 5", here or on the watch: while its rest still runs
+// the last set done is looked at again, when the one put right belongs to the same lift or the same superset.
+function glAgain(id){
+  var L=LASTSET;if(!L||!timerInt)return;
+  if(L.id===id||wearRows().some(function(b){return b.ss&&[id,L.id].every(function(k){return b.mem.some(function(m){return m.id===k;});});}))glSoon(L.id,L.i);
+}
+function glNext(){
+  var x;glHide();
+  if(GL.wk!==CUR||!sessionOpen()||(GL.rest&&!timerInt)){glOff();return;}
+  if(LVN.wk===CUR&&(LVN.p||LVN.q.length)){GL.t=setTimeout(glNext,500);return;}   // the other lift of the pair goes up: that first
+  while(GL.q.length&&!GL.p){x=GL.q.shift();GL.p=glPlan(x[0],x[1]);}
+  if(!GL.p)return;
+  GL.left=10000;
+  glDraw();glPlace();void glBox().offsetWidth;glBox().classList.add('on');
+  GL.iv=setInterval(glTick,250);
+}
+function glDraw(){
+  var p=GL.p,b=glBox();
+  b.innerHTML='<button type="button" onclick="glGo()">'+GLI+'<span>'+(p.ss?'<small></small>':'')+'Go lighter: '+fmtW(p.w)+' '+wUnitName()+'</span></button>';
+  if(p.ss)b.querySelector('small').textContent=p.name;
+}
+function glTick(){
+  var o=GL.p,p=o&&GL.wk===CUR&&sessionOpen()?glPlan(o.id,o.i):null;
+  if(!GL.rest&&!document.hidden)GL.left-=250;
+  if(!p||(GL.rest?!timerInt:GL.left<=0)){glOff();return;}
+  GL.p=p;if(p.w!==o.w)glDraw();
+  glPlace();
+}
+function glPlace(){glBox().style.bottom=Math.round(innerHeight-overRest())+'px';}
+function glGo(){
+  var p=GL.p&&GL.wk===CUR?glPlan(GL.p.id,GL.p.i):null,A=DB.active[CUR],wk=CUR,n,was,same;
+  if(!p||!A){glOff();return;}
+  glHide();
+  n=p.left.length;was=JSON.stringify((A.draft||{})[p.id]||{});same=p.left.every(function(x){return x.w===p.w;});
+  p.left.forEach(function(x,k){draftSet(p.id,x.i,'w',x.w);glPut(p.id,x.i,x.w,k);});
+  glSave();try{vib(12);}catch(e){}
+  undoOffer((p.ss?p.name+': ':'')+(same?fmtW(p.w)+' '+wUnitName()+(n===1?' for your '+(p.last?'last':'next')+' set.':' for your next '+n+' sets.'):(p.ss?'y':'Y')+'our next '+n+' sets are lighter.'),function(){
+    var B=DB.active[wk];if(!B)return;
+    B.draft=B.draft||{};B.draft[p.id]=JSON.parse(was);
+    if(CUR===wk)p.left.forEach(function(x){if(!(B.entries[p.id]||[])[x.i])glPut(p.id,x.i);});
+    glSave();
+  });
+  if(GL.q.length)GL.t=setTimeout(glNext,900);
+}
+function glSave(){saveDB();try{plCards();}catch(e){}try{restNextPaint();}catch(e){}try{wearPush();}catch(e){}}
+// The number in its box, with a small jump so it is seen to change. Without a weight the box goes back to what it had.
+function glPut(id,i,w,k){
+  var el=document.getElementById('w-'+id+'-'+i),d;if(!el||el.type==='hidden')return;
+  if(w===undefined){
+    d=draftOf(DB.active[CUR],id,i);boxPlan(id,i,el,null);
+    if(d&&d.w!=null){el.dataset.lb=d.w;inpOwn(el,fmtW(d.w));}else inpGhost(el);
+    return;
+  }
+  inpOwn(el,fmtW(w));el.dataset.lb=w;
+  if(el.animate&&!lvlCalm())el.animate([{transform:'none'},{transform:'scale(1.35)',color:'#ffc65a'},{transform:'none'}],{duration:560,delay:k*110,easing:'cubic-bezier(.3,1.4,.4,1)'});
 }
 // ---- one lift open at a time (v5.292) ----
 // SF.id is the row the lifter is on. A superset opens and shuts as one, because its halves take
@@ -19257,7 +19177,7 @@ function exUsual(id){
   });
   // A saved workout can hold a number from long ago (v5.401: preacher curl at 15, lifting 105).
   // Its sets, reps and rest are still his; a weight far under his last session is not.
-  if(hit){try{var lo=rfLow(id,EX[id].name,hit.sets.split('\n'));if(lo)hit.sets=lo.to.join('\n');}catch(e){}return hit;}
+  if(hit){try{var lo=farUnder(id,hit.sets.split('\n'));if(lo)hit.sets=lo.join('\n');}catch(e){}return hit;}
   var sets=String(EX[id].sets||''),lw=0;
   try{lw=forgeLastW(id);}catch(e){}
   if(lw>0)sets=sets.split('\n').map(function(line){var t=parseTarget(line);
@@ -19871,7 +19791,7 @@ function pyroFinIn(ms){
 }
 // ---- what a finished workout may ask (v5.472) ----
 // Somebody opening the app is about to lift, so these are not said at the door: where a backup goes, once ever,
-// or else whether a raise was too heavy. They wait for the finish screen to be left, by Done or by the back
+// or else whether a number was too heavy twice. They wait for the finish screen to be left, by Done or by the back
 // button, and stand down if he has opened something. FINDID is that workout and the lifts he did in it.
 var FINDID=null;
 function finLeft(){
@@ -19956,7 +19876,7 @@ function finishNow(){
   // The name rides on the log so history can still say what it was after the workout is deleted.
   // The minutes ride on the log too (v5.177): first set to finish, rounded, never under one.
   var mins=sessMins(A);
-  DB.logs.push({day:wk,name:(W[wk]||{}).name||'',date:A.date,entries:entries,note:A.note||'',swaps:A.swaps||{},sealed:1,wk:A.wk||dayGuess(wk),mins:mins});
+  DB.logs.push({day:wk,name:(W[wk]||{}).name||'',date:A.date,entries:entries,note:A.note||'',swaps:A.swaps||{},sealed:1,wk:A.wk||dayGuess(wk),mins:mins,plan:planOf(A)});
   }
   delete DB.active[wk];
   saveDB();
@@ -22778,7 +22698,6 @@ function backCloses(id){
 function closeOvl(id){
   if(id==='instrOvl')insAnimStop();
   if(id==='lvlOvl')lvlStop();
-  if(id==='rfOvl')rfStop();
   if(id==='editOvl'&&LVN.pick)lvnBack();
   document.getElementById(id).classList.remove('on');
   if(id==='exportOvl'){BKHOLD=0;finLeft();}
@@ -22850,7 +22769,7 @@ function sheetLeave(id){
 // own sheet, and not in the first moment, or a double tap on the button that opened it would.
 // While the keyboard is up the tap only puts the keyboard away.
 // Questions wait for an answer, and picks not saved yet are never lost to a stray tap.
-var TAPDN=null,TAPKB=false,TAPASK={askOvl:1,exportOvl:1,rfOvl:1,backOvl:1,easeOvl:1,lastOvl:1,exEditOvl:1,calRepOvl:1,lvfOvl:1,wkvOvl:1,bkqOvl:1};
+var TAPDN=null,TAPKB=false,TAPASK={askOvl:1,exportOvl:1,backOvl:1,easeOvl:1,lastOvl:1,exEditOvl:1,calRepOvl:1,lvfOvl:1,wkvOvl:1,bkqOvl:1};
 function tapStay(id){
   if(TAPASK[id])return true;
   try{
@@ -23832,11 +23751,10 @@ function sfx(fn){
   }catch(e){}
 }
 function vib(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}
-// ---- Level up and Reforge sounds, v5.363 (owner's picks, 8 Dec) ----
+// ---- Level up sounds, v5.363 (owner's picks, 8 Dec) ----
 // On the rack: each lift that lands is a bar set down on steel, a little higher for each one.
 // The light quench: a level up picked, a hiss that EASES in over 160ms (the old quench
-// hit .40 in 30ms and he found it abrupt). The thud: Reforge. Coals: the
-// sword striking into the fire on Reforge. All of them go through sfx(), so a hidden page or a
+// hit .40 in 30ms and he found it abrupt). All of them go through sfx(), so a hidden page or a
 // suspended context plays nothing.
 function luNoise(t,dur,type,f,q,peak,att){
   var c=actx,s=c.createBufferSource();s.buffer=nbuf;s.loop=true;
@@ -23866,13 +23784,6 @@ function luQuench(t){
   f.frequency.setValueAtTime(4200,t);f.frequency.exponentialRampToValueAtTime(650,t+len*0.9);
   luDrop(t,140,55,0.45,0.1);
   for(var k=0;k<3;k++)luNoise(t+0.4+Math.random()*0.5,0.01,'bandpass',2200+Math.random()*2400,4,0.07);
-}
-function luThud(t){luNoise(t,0.05,'lowpass',900,0.7,0.25);luTone(t,110,0.12,0.15);}
-function luCoals(t){
-  luDrop(t,120,50,0.3,0.4);
-  for(var k=0;k<6;k++)luNoise(t+k*0.03,0.04,'bandpass',700+Math.random()*900,3,0.2);
-  var f=luNoise(t+0.1,1.6,'lowpass',250,0.9,0.12,0.5);
-  f.frequency.setValueAtTime(250,t+0.1);f.frequency.exponentialRampToValueAtTime(900,t+1.6);
 }
 // Sparks and embers: additive streaks on a canvas laid over a sheet. One loop per layer, and it
 // stops itself when the last particle dies.
@@ -25586,6 +25497,7 @@ function wearFix(id,i,w,r){
     wCarry(id,i,was,lb);
     saveDB();
     try{renderSession();}catch(e){}
+    if(E)try{glAgain(id);}catch(e){}
   }else WEARJUST={id:id,i:i,g:'none',t:''};
   wearPush();
 }
@@ -25610,6 +25522,7 @@ function wearDoLog(id,i,w,r){
       try{gradeAgain(nx.exId);WEARJUST={id:nx.id,i:nx.i,g:E.g,t:wearSetText(E)};}catch(e){}
       saveDB();
       try{renderSession();}catch(e){}
+      try{glAgain(nx.id);}catch(e){}
     }
     WEARREDO=null;WEARSET=null;
     wearPush();
