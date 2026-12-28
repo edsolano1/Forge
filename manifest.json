@@ -1,0 +1,28 @@
+{
+  "name": "Forge",
+  "short_name": "Forge",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0605",
+  "theme_color": "#0a0605",
+  "icons": [
+    {
+      "src": "icons/arcanum-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/arcanum-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/arcanum-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
