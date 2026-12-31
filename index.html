@@ -957,6 +957,9 @@ body.forge #home::before{display:none}
 body.forge #bg > .bg-light{top:auto;bottom:-34vh;left:50%;width:120vw;height:70vw;max-width:none;max-height:none;background:radial-gradient(closest-side,rgba(255,120,30,.22),transparent 70%);animation:hearthbreath 5.2s ease-in-out infinite;transform:translateX(-50%)}
 @keyframes hearthbreath{0%,100%{opacity:.5}50%{opacity:.9}}
 body.forge .bg-wm svg{opacity:.045}
+.bg-wm{transition:opacity .25s}
+body.calon .bg-wm{opacity:0}
+body.forge #monthBox .calg{margin-top:8px;padding:8px 6px;border:1px solid #4a2c1c;border-radius:12px;background:#0e0806}
 body.forge .bg-motes i:nth-child(n+15){display:none}
 body.forge .bg-motes i{animation-name:emberlow}
 @keyframes emberlow{0%{transform:translate3d(0,104vh,0) rotate(var(--ln,16deg)) scale(.5);opacity:0}8%{opacity:1}45%{transform:translate3d(calc(var(--dx,1) * 5vw),74vh,0) rotate(var(--ln,16deg)) scale(.9);opacity:.85}75%{opacity:.4}100%{transform:translate3d(calc(var(--dx,1) * 9vw),52vh,0) rotate(var(--ln,16deg)) scale(.7);opacity:0}}
@@ -3688,7 +3691,7 @@ function figOf(c){var a=String(c),b=a.replace(/^p_/,'');a=FIGMAP[a]||FIGMAP[b]||
 var insAnimRAF=0;
 function insAnimStop(){if(insAnimRAF){cancelAnimationFrame(insAnimRAF);insAnimRAF=0}}
 function insAnimShow(j){insAnimStop();var e=document.getElementById("insAnim");if(!e)return;var h=document.getElementById("insCvF").getContext("2d");var i=document.getElementById("insCvS").getContext("2d");var a=figOf(j);if(!a){e.style.display="none";return}{e.style.display="flex";var b=FIGLIB.FIG,g=function(d){var c=a.pose(FIGLIB.kOf(a,d));b.draw(h,a.views[0],c.p,c.gear,a.lit,a.cx[0],a.ground,b.zoomOf(a,a.views[0]));b.draw(i,a.views[1],c.p,c.gear,a.lit,a.cx[1],a.ground,b.zoomOf(a,a.views[1]))};g(0);var f=function(d){g(d);insAnimRAF=requestAnimationFrame(f)};insAnimRAF=requestAnimationFrame(f)}}
-var APPV='v5.515';
+var APPV='v5.516';
 var DB={logs:[],active:{},custom:{},slots:{},plan:[],cex:{},up:{},upSkip:{},extra:[],dayEdit:{},vOvr:{},walks:[],walkRun:null};
 async function loadDB(){var b=await Store.get(KEY),c=null;try{var i=localStorage.getItem(KEY+':bak');var f=i?JSON.parse(i):null;if(f&&f.db&&f.db.logs)c=f.db}catch(m){}if(c){if(!b||!b.logs)b=c;else{var g=function(j){return j.logs.length*1000+Object.keys(j.active||{}).length};if(g(c)>g(b))b=c}}if(b&&b.logs){DB=b;if(!DB.active)DB.active={};if(!DB.up)DB.up={};if(!DB.upSkip)DB.upSkip={};if(!DB.extra)DB.extra=[];if(!DB.plan)DB.plan=[];if(!DB.walks)DB.walks=[];if(DB.walkRun===undefined)DB.walkRun=null}try{var h=function(a){return typeof a==='string'?a.replace(/(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)/g,'$2'):a};for(var k in(DB.custom||{})){((DB.custom[k]||{}).sections||[]).forEach(function(n){(n.rows||[]).forEach(function(a){if(a&&a[1]&&a[1].rest)a[1].rest=h(a[1].rest)})})}for(var l in(DB.dayEdit||{})){var d=DB.dayEdit[l];for(var e in d){if(d[e]&&d[e].rest)d[e].rest=h(d[e].rest)}}}catch(m){}mergeCustom()}
 var saveT=null;
