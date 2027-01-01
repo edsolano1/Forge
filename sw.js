@@ -1,5 +1,5 @@
 // (c) 2026 edsolano1. All rights reserved.
-var CACHE='arcanum-v861';
+var CACHE='arcanum-v862';
 var SHELL=['./','./index.html','./manifest.json','./icons/arcanum-192.png','./icons/arcanum-512.png'];
 function keyFor(b){var a=new URL(b.url);a.search='';a.hash='';return new Request(a.toString(),{method:'GET',credentials:'omit'})}
 self.addEventListener('install',function(d){d.waitUntil(caches.open(CACHE).then(function(c){return Promise.all(SHELL.map(function(a){return fetch(new Request(a,{cache:'reload'})).then(function(b){if(!b||!b.ok)throw new Error(a);return c.put(keyFor(new Request(a)),b)}).catch(function(e){if(a==='./'||a==='./index.html')throw e})}))}).then(function(){return self.skipWaiting()}))});
